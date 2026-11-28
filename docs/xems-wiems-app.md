@@ -483,6 +483,24 @@ command-prefixed form. All on `77645cb2` only, zero current; firmware char and t
 written. Still a guess, not a known key — if the unlock is a signed/per-device token none open it. New helpers
 `Probe.le/be(value,width)`. Tests unchanged (ProbeTest 20, dynamic candidate count).
 
+## v1.41 — the quota search gets a fair chance before a real start (report #39, 17.11)
+Report #39 (1.40): the probe ran at all — a sign-in into the owner's own WiemsPro account, baked into every build
+(1.40, encoded, no build secret), then v1.27's search — but got only to candidate 2/23 before the owner's own ▶ tap
+cancelled it 2 s after the link (as it always does: `MainActivity` cancels the probe the instant the session leaves
+IDLE). So the search has never converged on this unit; every real link restarts near candidate 1, and the Dur ladder
+(41 → 20 → 1 → 0) is the only thing that ever ran to its end — all four refused ("02"), the unit fully locked
+(counter 73223, vendor sold 73200).
+- **First ▶ on a fresh, unexhausted search holds the real start** up to `PROBE_HOLD_MS` = 20 s and lets the probe run
+  instead (note: "Търся начин да заобиколи лимита на модула… ще стартира до N с"); the search finishing (win or
+  exhausted) or the 20 s starts the real training at once. A **second ▶ during the hold** cancels the search and
+  starts right away — the owner is never made to wait twice, and never more than once. Once a unit's search is
+  exhausted (every candidate in `tried_<mac>`) or a key is found, `probe.start()` returns instantly and this never
+  holds again.
+- Login (entrenador returned "Login not allowed" for 1.40 — a version-gate on the vendor side, not fatal: the app
+  never depends on that call) and the quota search are independent; the WiEMS unit itself never needs the internet.
+- Tests: `wiems/app/test/run.sh` (93+97+65+20 checks) green with the change; no new BLE write, every arm still at
+  zero current.
+
 ## v1.37 — the self-update retries a failed install by itself (owner: the client tablet must update with no one there)
 Reports #17/#22/#27/#28/#29: the install reaches the installer, then fails with **status 3
 `INSTALL_FAILED_VERIFICATION_FAILURE`** — the device's package verifier (Play Protect) rejects it, a **transient**

@@ -157,6 +157,17 @@ public final class MainActivity extends Activity implements Ble.Listener, Host, 
     private boolean wantProbe, wantVerify;
     /** Candidate keys already tried and seen fail for this unit (prefs tried_&lt;mac&gt;), so the search converges. */
     private java.util.List<String> triedKeys = new java.util.ArrayList<String>();
+    /**
+     * v1.41 — a ▶ tap on a tight unit with no known key, while the probe is running, used to cancel the search at
+     * once (candidate 1 or 2, every time — log 39: the owner tapped within 2 s of the link). The search never got
+     * far enough to converge. Now the first ▶ on a fresh search holds the real start for a short grace (below) and
+     * lets the search run instead; a SECOND tap during that wait starts right away (no one is ever made to wait more
+     * than once, and never more than the grace). Once the search is exhausted for a unit (or a key is found), this
+     * never triggers again (probe.start() skips already-tried candidates and returns at once).
+     */
+    private boolean startQueuedForProbe;
+    private long probeHoldSince;
+    static final long PROBE_HOLD_MS = 20000;
     /** The last op written (its name), for a refused write's message. */
     String lastOp = "";
 
@@ -606,6 +617,7 @@ public final class MainActivity extends Activity implements Ble.Listener, Host, 
             session.stop();
             disconnectWhenIdle = true;
         }
+        startQueuedForProbe = false;
         held = null;
         lastMac = null;
         save();
@@ -614,7 +626,15 @@ public final class MainActivity extends Activity implements Ble.Listener, Host, 
     public void startPause() {
         if (session == null) return;
         if (session.state() == Session.RUNNING || session.startPending()) session.pause(now());
-        else session.start(now());
+        else if (startQueuedForProbe) {                 // v1.41: second tap during the hold — start right away
+            startQueuedForProbe = false;
+            cancelProbe("training started");
+            session.start(now());
+        } else if (probe.running() && session.state() == Session.IDLE) {   // v1.41: first tap — hold briefly, let it search
+            startQueuedForProbe = true;
+            probeHoldSince = now();
+            setNote("Търся начин да заобиколя лимита на модула… ще стартира до " + (PROBE_HOLD_MS / 1000) + " с", false);
+        } else session.start(now());
     }
 
     /**
@@ -761,6 +781,7 @@ public final class MainActivity extends Activity implements Ble.Listener, Host, 
         cancelProbe("link lost");
         wantProbe = false;
         wantVerify = false;
+        startQueuedForProbe = false;
         if (linkingMac != null && session == null) linkFailed(why);
         // keep the training (unless it was being closed): the last unit reconnects by itself and it goes on
         if (session != null && !disconnectWhenIdle && lastMac != null) {
@@ -890,10 +911,23 @@ public final class MainActivity extends Activity implements Ble.Listener, Host, 
             setNote(Dev.SHORT[linkingKind] + " не отговори — включен ли е?", true);
             linkFailed("no answer in 15 s");
         }
-        if (probe.running()) {                       // v1.27: the owner tapping ▶ (session busy / preparing) cancels it
-            if (session == null || session.state() != Session.IDLE || session.busy() || session.preparing())
-                cancelProbe("training started");
-            else probe.tick(t);
+        if (probe.running()) {
+            if (startQueuedForProbe) {                // v1.41: held by the first ▶ — let the search run, bounded
+                probe.tick(t);
+                if (!probe.running()) {               // the search finished (won or exhausted) → start now
+                    startQueuedForProbe = false;
+                    if (session != null) session.start(now());
+                } else if (t - probeHoldSince >= PROBE_HOLD_MS) {
+                    startQueuedForProbe = false;
+                    cancelProbe("hold timed out, starting");
+                    if (session != null) session.start(now());
+                } else {
+                    setNote("Търся начин да заобиколя лимита на модула… ще стартира до "
+                            + ((PROBE_HOLD_MS - (t - probeHoldSince)) / 1000 + 1) + " с", false);
+                }
+            } else if (session == null || session.state() != Session.IDLE || session.busy() || session.preparing()) {
+                cancelProbe("training started");       // v1.27: any other way the session got busy cancels it
+            } else probe.tick(t);
         }
         if (session != null) {
             boolean was = session.state() != Session.IDLE;

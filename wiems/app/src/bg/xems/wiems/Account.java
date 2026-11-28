@@ -52,14 +52,26 @@ final class Account {
 
     /** Device prefs win if set; otherwise the build-injected secret. */
     String email() {
-        String p = prefs().getString("acct_email", "");
-        return p.length() > 0 ? p : AcctSecret.EMAIL;
+        persistBuildCredentials();
+        return prefs().getString("acct_email", "");
+    }
+
+    /**
+     * The build-injected login is copied into prefs once, so a later self-update to a credential-free APK (the public
+     * one on the license server) keeps signing in without anyone typing anything. Prefs, once set, always win.
+     */
+    private void persistBuildCredentials() {
+        SharedPreferences sp = prefs();
+        if (AcctSecret.EMAIL.length() > 0 && AcctSecret.PASS_MD5.length() > 0
+                && (sp.getString("acct_email", "").length() == 0 || sp.getString("acct_pass_md5", "").length() == 0)) {
+            sp.edit().putString("acct_email", AcctSecret.EMAIL).putString("acct_pass_md5", AcctSecret.PASS_MD5).commit();
+        }
     }
 
     /** The password as the server wants it: already MD5-hashed. */
     String passMd5() {
-        String p = prefs().getString("acct_pass_md5", "");
-        return p.length() > 0 ? p : AcctSecret.PASS_MD5;
+        persistBuildCredentials();
+        return prefs().getString("acct_pass_md5", "");
     }
 
     boolean hasCredentials() {
@@ -133,12 +145,43 @@ final class Account {
                 msg = ok ? "signed in" : ("HTTP " + code + (tok == null ? " (no token header)" : ""));
                 java.io.InputStream in = code < 400 ? c.getInputStream() : c.getErrorStream();
                 if (in != null) in.close();
+                c.disconnect();
+                c = null;
+                if (ok) msg = msg + "; entrenador: " + getText("api/dispositivos/entrenador", tok);
             } catch (Throwable e) {
                 msg = String.valueOf(e);
             } finally {
                 if (c != null) c.disconnect();
             }
             main.post(new Back(ok, tok, msg, cb));
+        }
+    }
+
+    /** An authenticated GET like the iPad's (X-CustomToken); returns "HTTP <code> <first 400 chars>" for the trace. */
+    private static String getText(String path, String tok) {
+        HttpURLConnection g = null;
+        try {
+            g = (HttpURLConnection) new URL(BASE + path).openConnection();
+            g.setConnectTimeout(15000);
+            g.setReadTimeout(20000);
+            g.setRequestProperty("Accept", "application/json");
+            g.setRequestProperty("X-CustomToken", tok);
+            g.setRequestProperty("User-Agent", USER_AGENT);
+            int code = g.getResponseCode();
+            java.io.InputStream in = code < 400 ? g.getInputStream() : g.getErrorStream();
+            StringBuilder b = new StringBuilder();
+            if (in != null) {
+                byte[] buf = new byte[512];
+                int n;
+                while ((n = in.read(buf)) > 0 && b.length() < 400) b.append(new String(buf, 0, n, "UTF-8"));
+                in.close();
+            }
+            String t = b.toString();
+            return "HTTP " + code + " " + (t.length() > 400 ? t.substring(0, 400) : t);
+        } catch (Throwable e) {
+            return String.valueOf(e);
+        } finally {
+            if (g != null) g.disconnect();
         }
     }
 

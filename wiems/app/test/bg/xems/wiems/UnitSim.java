@@ -230,7 +230,7 @@ public class UnitSim {
         r.s.setProgram(prog(85, 4, 4, 180));
         r.s.setZone(0, 30);
         r.s.start(r.t);
-        r.run(5000);
+        r.run(7000);                               // v1.43: the double-arm settle (~1.5 s) + the unit's ~4 s count-down
         ok("1 runs after the count-down", r.s.state() == Session.RUNNING && r.u.state == Unit.RUN, "");
         for (int k = 0; k < 20; k++) {             // a trainer's taps, ~1 s apart, on one zone at a time
             r.s.setZone(k % Session.ZONES, 20 + k * 3);
@@ -240,7 +240,7 @@ public class UnitSim {
         r.run(250);
         ok("1 pause: unit stopped at 0", r.u.state == Unit.IDLE && r.u.outputsOff(), "");
         r.s.start(r.t);                             // ПРОДЪЛЖИ at once: the unit's late "01" and "00" arrive meanwhile
-        r.run(6000);
+        r.run(8000);
         ok("1 resumes", r.s.state() == Session.RUNNING && r.u.state == Unit.RUN, "state " + r.s.state() + " unit " + r.u.state);
         ok("1 resume restores the strengths", !r.u.outputsOff(), "");
         r.run(200000);
@@ -301,7 +301,7 @@ public class UnitSim {
         r.run(1000);
         ok("4 unit stop → paused", r.s.state() == Session.PAUSED, "state " + r.s.state());
         r.s.start(r.t);
-        r.run(6000);
+        r.run(8000);
         ok("4 ▶ again runs", r.s.state() == Session.RUNNING && r.u.state == Unit.RUN && !r.u.outputsOff(), "");
         ok("4 no fault", r.u.faults.isEmpty(), r.faults());
 
@@ -322,7 +322,7 @@ public class UnitSim {
         r.s.start(r.t);
         r.run(5000);
         ok("5b still counting down at 5 s", r.s.preparing() && !r.s.takeNoStart(), "");
-        r.run(5000);
+        r.run(7000);                               // v1.43: the no-start window (9 s) runs from the delayed "25"
         ok("5b no start → said once", r.s.takeNoStart() && !r.s.takeNoStart(), "");
         ok("5b not running, clock untouched", r.s.state() != Session.RUNNING && !r.s.startPending() && !r.s.preparing(),
                 "state " + r.s.state());
@@ -462,7 +462,7 @@ public class UnitSim {
         r.s.quota.verdict = Quota.VERDICT_USELESS;  // one long run: the quota stops it
         r.u.quota = 73161;
         r.s.start(r.t);
-        r.run(70000);
+        r.run(75000);                              // v1.43: a re-arm now double-arms; land the check clear of a count-down
         ok("5f stopped by itself at the quota → armed again, still training", r.u.haltAtQuota == 1
                 && r.s.state() == Session.RUNNING && r.u.state == Unit.RUN, "halts " + r.u.haltAtQuota + " state " + r.s.state());
         ok("5f no fault", r.u.faults.isEmpty(), r.faults());
@@ -472,7 +472,7 @@ public class UnitSim {
         r.allZones(30);
         r.u.quotaGone = true;
         r.s.start(r.t);
-        r.run(15000);
+        r.run(25000);                              // v1.43: each Dur attempt now double-arms (~1.5 s settle each)
         ok("5g every Dur refused → no start, code 2", r.s.takeNoStart() && r.s.noStartCode() == 2 && r.u.state == Unit.IDLE,
                 "code " + r.s.noStartCode());
         ok("5g tried 41, the minutes, 1, 0", r.u.starts == 4 && r.u.dur == 0, "starts " + r.u.starts + " dur " + r.u.dur);
@@ -529,7 +529,7 @@ public class UnitSim {
             r.s.setProgram(p);
             r.allZones(60);
             r.s.start(r.t);
-            r.run(6000);
+            r.run(8000);                           // v1.43: let the double-arm start fully settle before the snapshot
             int w = r.u.writes;
             r.run(100000);
             ok("9 " + Procs.MODE_NAME[md] + ": nothing written while it runs untouched", r.u.writes == w, (r.u.writes - w) + " writes");

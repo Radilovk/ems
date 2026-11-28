@@ -483,6 +483,21 @@ command-prefixed form. All on `77645cb2` only, zero current; firmware char and t
 written. Still a guess, not a known key — if the unlock is a signed/per-device token none open it. New helpers
 `Probe.le/be(value,width)`. Tests unchanged (ProbeTest 20, dynamic candidate count).
 
+## v1.43 — the real cause: the start sequence, not the minutes (vendor capture 2, 2026-11-28)
+A BLE capture of the **vendor's own iPad app starting this exact unit** (`wiems/PROTOCOL.md` "capture 2") settled it:
+the unit **ran** — 184 "01" notifications, no "02" ever — with its minutes counter frozen at **73226**, i.e. *above*
+the 73200 the whole v1.25–1.42 quota saga assumed was a hard cap. So "02" was never the minutes quota. The 17 versions
+of quota workarounds (Dur ladder, segments, the `77645cb2` key probe) were chasing a wall that is not there.
+- **What the vendor does that we did not:** it arms the unit, **waits ~1.5 s, arms the SAME block again, and only then
+  sends "25"** (capture 2: program/rest/widths/currents at t≈25.7 s, again at t≈27.6 s, "25" at t≈28.0 s, "01" at
+  t≈32 s). Our app sent the arm block once and "25" ~250 ms later; the unit refused that with "02" in ~40 ms (a
+  "program not latched / not ready" reject, which we had misread as the quota).
+- **Fix:** `Session` now mirrors the vendor — `WI_ARM` sends the first arm block, `tick()` sends the second block +
+  "25" after `ARM_GAP_MS` (1.5 s), on the initial start, on a re-arm and on the "02" fallback. Zero current
+  throughout (no output on the body). The Dur ladder / probe stay as a harmless fallback but should never fire now.
+- Tests: `wiems/app/test/run.sh` (94+97+65+20) green; `AppTest` golden sequences updated to the double-arm, `UnitSim`
+  budgets widened for the ~1.5 s settle.
+
 ## v1.42 — the hold covers a full pass (report #40, 17.11)
 Report #40 (1.41) proved the 1.41 hold works: 13/23 candidates tried in one link (was 1-2), all refused ("02"), none
 opened the gate — the 20 s ran out mid-candidate 14, the real start fell back to the Dur ladder (refused too, unit

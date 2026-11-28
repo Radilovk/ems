@@ -143,6 +143,22 @@ path (e.g. a crafted packet on `7764a25c`/firmware, or `776439af`/`776416cb`). B
 step must read the firmware (`EMS_V1.bin`) to learn the exact `77645cb2` contract, or capture a real distributor
 provisioning. The probe stays installed and safe (zero current); it records these 6 as tried and will not repeat them.
 
+## Capture 2 (2026-11-28) — the vendor starting THIS unit, and what "02" really is
+Second HCI capture (same method, owner's iPad, Wiems 1.8.45), of the **vendor app running a session on the owner's
+unit** while its counter reads **073226** (ASCII, read at 7764d000). Decisive findings:
+- **The unit RUNS at 73226.** 184 "01" notifications on the run char `7764eda8`, never a "02", counter frozen at
+  73226 the whole session. So the "used ≥ bought (73200)" gate is **not** what stops our app — 73226 > 73200 and it
+  still runs. The entire minutes-quota theory (and the `77645cb2` key search) was chasing a non-existent wall.
+- **The start is a DOUBLE-ARM with a settle.** The vendor writes, per start:
+  `776439af` program (phase 02) → `7764e8bc` rest → `7764e556` widths → `966e06c6` currents=0, **then ~1.5–1.9 s
+  later the SAME four writes again**, then `7764eda8` = `25`. "01" comes ~4 s after "25". A single arm + an immediate
+  "25" (what XEMS WiEMS did through 1.42) is refused with "02" in ~40 ms — a "program not latched" reject, not a quota.
+- `776416cb` (uuidExtra2) byte 8: `0c` at connect (idle), `01`/`02` are the start-state, not a refusal we ever saw.
+- `7764f19a` is **written once at disconnect** (`aa27ef…` → `aa27f0…`, a session-end counter write-back), never a
+  start unlock. Rest `7764e8bc` byte 1 = `0x64` (100 %) in the vendor's writes (XEMS WiEMS sent 0 for a plain
+  program — harmless to the start, left as is since changing it risks output in the pause).
+- Fix shipped in XEMS WiEMS 1.43 (`docs/xems-wiems-app.md` "v1.43"): arm, wait ~1.5 s, arm again, then "25".
+
 ## Sequences seen
 Connect: MTU → read 2A25, 2A24 → CCCD on 2A19, 0x0031, 0x0035 → read 0x0039, 0x003d, 0x0043 (`00`) → CCCD 0x0043
 → read 0x004d → write 0x0043 `00`.

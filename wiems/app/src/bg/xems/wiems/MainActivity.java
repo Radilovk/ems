@@ -749,19 +749,23 @@ public final class MainActivity extends Activity implements Ble.Listener, Host, 
                 + (linkingKind == Dev.WIEMS ? " · run notifications " + (ble.runNotifyOk() ? "on" : "OFF") : "")
                 + (ble.setupFail().length() > 0 ? " · " + ble.setupFail() : ""));
         if (linkingKind == Dev.WIEMS) {
-            if (!back) {                  // v1.26: what this app learnt about this unit's minutes quota
+            if (!back) {
+                // v1.44: capture 2 proved this unit has NO minutes-quota wall — it ran at counter 73226, above the
+                // 73200 the v1.25-1.42 saga assumed was a hard cap. The "02" was the start sequence (fixed in 1.43 by
+                // the vendor's double-arm), never the minutes. So the quota PROBE / key / Dur-ladder are retired: the
+                // probe armed the unit with "25" at zero current on every link, which the owner heard as a phantom
+                // "ready" beep + a first start before the real ▶ (two starts instead of one). We keep only the counter
+                // for the trace; the unit is never marked "tight", and the probe / verify never run.
                 SharedPreferences pr = getSharedPreferences("wiems", MODE_PRIVATE);
                 session.quota.load(pr.getString("quota_" + linkingMac, null));
+                session.quota.tight = false;          // never gate the start on a quota that does not exist
+                session.quota.keyed = false;
                 quotaMac = linkingMac;
-                // v1.27: a reset found earlier for this unit → send it at this link so the quota never bites;
-                // a tight unit with none → run the probe once (idle), to find it
-                knownReset = Probe.load(pr.getString("reset_" + linkingMac, null));
+                knownReset = null;
                 triedKeys = splitKeys(pr.getString("tried_" + linkingMac, null));
                 resetVerified = false;
-                session.quota.keyed = false;          // v1.29: only a key verified on this link switches the cycles off
-                wantVerify = knownReset != null;      // v1.28: prove the stored key still works, silently, before use
-                wantProbe = knownReset == null && session.quota.tight;
-                if (knownReset != null) trace("quota reset known for this unit: " + Probe.save(knownReset) + " (will re-verify)");
+                wantVerify = false;
+                wantProbe = false;
             }
             long n = unitMinutes != null ? Quota.parse(unitMinutes.getBytes()) : -1;
             if (n >= 0) session.minutes(n);

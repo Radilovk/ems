@@ -483,6 +483,16 @@ command-prefixed form. All on `77645cb2` only, zero current; firmware char and t
 written. Still a guess, not a known key — if the unlock is a signed/per-device token none open it. New helpers
 `Probe.le/be(value,width)`. Tests unchanged (ProbeTest 20, dynamic candidate count).
 
+## v1.44 — retire the quota probe (it was the phantom second start) (owner, 2026-11-28)
+After 1.43 the unit started, but the owner heard it "start twice": a ready-beep + a start the moment the training
+screen opened (no impulses), then a second start on ▶ where the strengths work. Cause: the unit is still marked
+"tight" in prefs from the 1.25–1.42 era, so **on every link the quota key probe ran and armed the unit with "25" at
+zero current** — a real start the unit beeps for, with no output. Since capture 2 proved there is no quota wall
+(v1.43), the probe is pointless and this was its only visible effect. Fix: at link the unit is never marked tight,
+`knownReset` is dropped and `wantProbe` / `wantVerify` stay false — the probe and verify never run, so the only start
+is the owner's ▶ (the clean double-arm), exactly one ready-beep, as the vendor app does. The `Probe` / `Quota` classes
+stay in the tree (still unit-tested) but are no longer triggered from a link.
+
 ## v1.43 — the real cause: the start sequence, not the minutes (vendor capture 2, 2026-11-28)
 A BLE capture of the **vendor's own iPad app starting this exact unit** (`wiems/PROTOCOL.md` "capture 2") settled it:
 the unit **ran** — 184 "01" notifications, no "02" ever — with its minutes counter frozen at **73226**, i.e. *above*

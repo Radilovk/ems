@@ -483,6 +483,15 @@ command-prefixed form. All on `77645cb2` only, zero current; firmware char and t
 written. Still a guess, not a known key — if the unlock is a signed/per-device token none open it. New helpers
 `Probe.le/be(value,width)`. Tests unchanged (ProbeTest 20, dynamic candidate count).
 
+## v1.42 — the hold covers a full pass (report #40, 17.11)
+Report #40 (1.41) proved the 1.41 hold works: 13/23 candidates tried in one link (was 1-2), all refused ("02"), none
+opened the gate — the 20 s ran out mid-candidate 14, the real start fell back to the Dur ladder (refused too, unit
+still fully locked). Timed from the report: ~1.95 s/candidate, so a clean 23-candidate pass is ~45 s.
+`PROBE_HOLD_MS` → 50 000 ms, enough margin for a full fresh pass in one hold; a second ▶ still escapes it at once,
+any time. If this full pass still finds no winner (candidates 14-23 are still just guesses — ascii / BCD / a
+command-prefixed form — the vendor app itself never writes this characteristic, confirmed in 1.35), the unit has
+nothing left to try and the Dur ladder stays the only fallback until a real vendor top-up capture narrows the format.
+
 ## v1.41 — the quota search gets a fair chance before a real start (report #39, 17.11)
 Report #39 (1.40): the probe ran at all — a sign-in into the owner's own WiemsPro account, baked into every build
 (1.40, encoded, no build secret), then v1.27's search — but got only to candidate 2/23 before the owner's own ▶ tap

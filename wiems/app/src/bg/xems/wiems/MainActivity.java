@@ -167,7 +167,13 @@ public final class MainActivity extends Activity implements Ble.Listener, Host, 
      */
     private boolean startQueuedForProbe;
     private long probeHoldSince;
-    static final long PROBE_HOLD_MS = 20000;
+    /**
+     * v1.42 — report #40 (1.41): the 20 s hold let the search through 13/23 candidates (was 1-2) but ran out before
+     * the list did, so the real start still fell back to the refused Dur ladder. Each candidate takes ~1.95 s
+     * (report #40: candidates 2-14, 23.4 s / 12); 23 from a clean unit is ~45 s. 50 s covers a full fresh pass with
+     * margin, still bounded, and a second ▶ always escapes it at once regardless.
+     */
+    static final long PROBE_HOLD_MS = 50000;
     /** The last op written (its name), for a refused write's message. */
     String lastOp = "";
 

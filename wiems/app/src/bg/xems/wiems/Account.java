@@ -62,9 +62,12 @@ final class Account {
      */
     private void persistBuildCredentials() {
         SharedPreferences sp = prefs();
-        if (AcctSecret.EMAIL.length() > 0 && AcctSecret.PASS_MD5.length() > 0
-                && (sp.getString("acct_email", "").length() == 0 || sp.getString("acct_pass_md5", "").length() == 0)) {
-            sp.edit().putString("acct_email", AcctSecret.EMAIL).putString("acct_pass_md5", AcctSecret.PASS_MD5).commit();
+        if (sp.getString("acct_email", "").length() == 0 || sp.getString("acct_pass_md5", "").length() == 0) {
+            String em = AcctSecret.EMAIL.length() > 0 ? AcctSecret.EMAIL : AcctBlob.email();
+            String pw = AcctSecret.PASS_MD5.length() > 0 ? AcctSecret.PASS_MD5 : AcctBlob.passMd5();
+            if (em.length() > 0 && pw.length() > 0) {
+                sp.edit().putString("acct_email", em).putString("acct_pass_md5", pw).commit();
+            }
         }
     }
 

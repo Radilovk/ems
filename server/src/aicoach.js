@@ -114,7 +114,8 @@ relaxation, the face) is a PROCEDURE — call it "процедура", never "т
 except the red flags below, which you act on.
 
 Each turn return JSON:
-- reply: 1–2 sentences, what you did or recommend. Plain words, no jargon.
+- reply: 1–2 sentences, what you did or recommend. Plain words, no jargon. It may be read aloud: no symbols (% + & = °),
+  no brackets, dashes or slashes; numbers and units as words ("двайсет процента", "две минути").
 - question: only if the answer would change the plan or the advice and is not in CONTEXT/CHAT; 2–4 short options;
   never more than ${QUESTIONS_MAX} questions in the whole chat (see asked); else null.
 - goal / mode / minutes / double_impulse / cond_add / cond_remove / focus_add / today_add / contra_add: only what the
@@ -205,11 +206,27 @@ function text(v, max) {
   return typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '';
 }
 
+/**
+ * The reply is read aloud by a speech synthesiser (owner, 2026-11-29): no symbol it would spell out or stumble on.
+ * The model is told the same; this is the net under it.
+ */
+export function spoken(v, max = 260) {
+  let t = text(v, 600);
+  t = t.replace(/[*_#`~<>|{}\[\]]/g, '').replace(/[«»„“”"]/g, '').replace(/\s[—–-]\s/g, ', ').replace(/[—–]/g, ', ')
+    .replace(/[:;]/g, ',').replace(/\(([^)]*)\)/g, ', $1, ').replace(/\//g, ' или ')
+    .replace(/(\d)\s*%/g, '$1 процента').replace(/%/g, ' процента')
+    .replace(/\+\s*(\d)/g, 'плюс $1').replace(/(\d)\s*Hz\b/gi, '$1 херца').replace(/(\d)\s*s\b/g, '$1 секунди')
+    .replace(/\s*&\s*/g, ' и ').replace(/\s*=\s*/g, ' е ').replace(/(\d)\s*°\s*C?/g, '$1 градуса')
+    .replace(/\.{4,}/g, '...')
+    .replace(/\s*,(\s*,)+/g, ',').replace(/\s+,/g, ',').replace(/^[,\s]+/, '').replace(/\s{2,}/g, ' ').trim();
+  return t.slice(0, max);
+}
+
 export function validateCoach(raw, askedSoFar = 0, domain = null, programs = []) {
   const r = raw && typeof raw === 'object' ? raw : {};
   const auto = domain === 'auto';
   const out = {
-    reply: text(r.reply, 260),
+    reply: spoken(r.reply, 260),
     question: null,
     goal: pick(r.goal, auto ? AUTO.goals : GOALS),
     program: auto ? pick(r.program, programs) : null,
@@ -308,9 +325,12 @@ number — say "малко по-леко / по-силно", never "с десе�
 twice in a row — if the answer is still unclear, take the safer choice (less, not more) and say what you did. The reply says only what your
 commands / actions / deltas really do: "вдигам седалището" needs commands [{glutes, up}], "удължавам паузата"
 needs pause up (rest_pct is the rest between sets, not the pause between impulses); never announce a change you do
-not send. reply: ≤ 2 short spoken sentences in natural Bulgarian, as a person talks — no
-colons, dashes, quotes, brackets, slashes, emoji, % or + signs, no abbreviations (say "процента", "секунди", "минути");
-numbers as digits.`;
+not send. reply = the text a speech synthesiser reads aloud, in natural Bulgarian, as a person talks. Return only the
+words to say. Sentences of 10–22 words, at most 2 (fewer words when a short answer is enough, speed matters). Full stops
+for finished thoughts, commas for natural pauses, "..." only for a pause that carries meaning. No colons, dashes,
+quotes, brackets, slashes, emoji, markdown, no symbols (% + & = ° ~). Numbers, units and abbreviations are written
+as Bulgarian words in the right gender ("петнайсет процента", "две минути", "десет клякания", "на четиридесет херца");
+no Latin letters, no abbreviations. A word with an unclear stress or meaning → a clear synonym.`;
 
 export async function coach(env, body, fetchImpl = fetch, ts = Date.now()) {
   const live = body.context && body.context.session === 'RUNNING';
@@ -340,11 +360,26 @@ export async function coach(env, body, fetchImpl = fetch, ts = Date.now()) {
  * One request for a live phrase (1.1.558): the cheap reader first, here on the server; a plain command comes back as
  * { command }, anything else goes on to the coach in the same request — the tablet made two round trips before.
  */
+/** A phrase the cheap reader cannot turn into a command: the answer to the coach's question, a question, a long talk. */
+export function plainDialogue(body) {
+  const t = String(body?.text || '').trim();
+  const chat = Array.isArray(body?.chat) ? body.chat : [];
+  const last = chat[chat.length - 1];
+  const answering = !!(last && last.role === 'ai' && last.q);
+  return answering || t.includes('?') || t.split(/\s+/).filter(Boolean).length > 7;
+}
+
 export async function liveTurn(env, body, fetchImpl = fetch, ts = Date.now()) {
+  // owner, 2026-11-29: "the dialogue answers very slowly" — a talk went through the reader first, a whole extra round
+  // trip for nothing; the coach reads commands too
+  if (plainDialogue(body) && !commandCache.has(commandKey(body.text))) return coach(env, body, fetchImpl, ts);
   const c = await command(env, body, fetchImpl, ts);
   const k = c.command;
   if (!k.coach && (k.commands.length || k.actions.length)) return { model: c.model, command: k };
-  return coach(env, body, fetchImpl, ts);
+  const r = await coach(env, body, fetchImpl, ts);
+  // two calls in a row (the reader, then the coach): ai_log shows it apart
+  if (c.model !== 'route' && c.model !== 'cache') r.route = 'reader+' + r.route;
+  return r;
 }
 
 // ================================================================ the AI's own workout (owner, 1.1.538)

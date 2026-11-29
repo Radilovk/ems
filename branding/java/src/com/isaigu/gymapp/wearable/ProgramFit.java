@@ -169,6 +169,7 @@ public final class ProgramFit {
             }
             if (content != null) {
                 com.isaigu.gymapp.dialog.ParamDialogUi.style(content);
+                com.isaigu.gymapp.bodytech.SuitStandard.inDialog(content);
             }
         } catch (Throwable t) {
             XemsGuard.report("ProgramFit.attachSwitch", t);

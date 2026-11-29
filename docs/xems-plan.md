@@ -66,3 +66,13 @@
 ## Статус в таба
 ✓ проведена — има запис от 45 мин преди до 60 мин след часа; ✗ пропусната — няма, а часът е минал с 30 мин;
 „сега“, „след N мин“, „? клиент“ (не е разпознат — натисни и избери).
+
+## 1.1.602 — the admin's suit standard at the next client; Demo first (owner, 2026-11-29)
+Only on an unlocked (admin setup) tablet — a locked one has one standard (XEMS) and sees none of this.
+- **Next client:** the question asks "С какъв костюм е?" — XEMS | X-Body (`SuitStandard.chooser`), the suit's
+  current standard preselected; a tap sets that suit's standard at once (`bodytech/SuitStandard`, kept per MAC).
+- **The row's ⚙ (program parameters):** the same switch in the dialog's header, left of ✕ (`SuitStandard.editing`
+  from `BtGear.open`, `SuitStandard.inDialog` from `ProgramFit.attachSwitch`); not for ⚙ Master or a bodytech suit.
+  A running row gets its strengths again on the new channels at once (`onParamsChange`).
+- **Start picker:** the Demo client (id −1) is always first (`ClientSort.view`).
+- Check: `sh tools/app-sim/run.sh -Dtest=SimStandard` (needs dl.google.com for the first Maven run).

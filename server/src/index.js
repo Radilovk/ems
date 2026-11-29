@@ -544,6 +544,29 @@ async function handleSttSelftest(request, env) {
   }
 }
 
+/**
+ * How long each AI answer took (owner, 2026-11-29: "the dialogue answers very slowly"): one row per answer in ai_log —
+ * kind, the route (fast / careful / command / cache), the model, ms, words asked. No text is kept. Best effort.
+ */
+async function aiDone(env, body, deviceId, t0, r, response) {
+  const ms = Date.now() - t0;
+  try {
+    const live = body?.context?.session === 'RUNNING' ? 1 : 0;
+    const what = r.command && !r.coach ? 'command' : String(body.kind || 'brief');
+    const words = String(body.text || '').trim().split(/\s+/).filter(Boolean).length;
+    await env.DB.prepare('INSERT INTO ai_log (ts, device, kind, live, route, model, ms, words) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(Math.floor(t0 / 1000), String(deviceId || '').slice(0, 40), what.slice(0, 20), live,
+        String(r.route || '').slice(0, 20), String(r.model || '').slice(0, 60), ms, words).run();
+    if (Math.random() < 0.05) {
+      await env.DB.prepare('DELETE FROM ai_log WHERE ts < ?').bind(Math.floor(t0 / 1000) - 14 * 86400).run();
+    }
+  } catch {
+    // the table not migrated yet: the answer still goes out
+  }
+  response.headers.set('Server-Timing', `ai;dur=${ms}`);
+  return response;
+}
+
 /** The AI layer over the planner (docs/xems-ai-brief.md): the trainer's text → a validated patch of its inputs. */
 async function handleAiBrief(request, env) {
   const body = await readJsonBody(request, BRIEF_MAX_BYTES);
@@ -561,27 +584,28 @@ async function handleAiBrief(request, env) {
   const lic = await env.DB.prepare('SELECT status, expires_at FROM licenses WHERE id = ?').bind(licId).first();
   if (!lic || lic.status === 'disabled' || lic.status === 'revoked') return err('revoked', 'License revoked');
   if (lic.expires_at && lic.expires_at < now()) return err('expired', 'License expired');
+  const t0 = Date.now();
   try {
     if (body.kind === 'command') {
       const r = await command(env, body);
-      return json({ ok: true, model: r.model, command: r.command });
+      return aiDone(env, body, deviceId, t0, r, json({ ok: true, model: r.model, command: r.command }));
     }
     if (body.kind === 'workout') {
       const r = await workout(env, body);
-      return json({ ok: true, model: r.model, coach: r.coach });
+      return aiDone(env, body, deviceId, t0, r, json({ ok: true, model: r.model, coach: r.coach }));
     }
     if (body.kind === 'coach' && body.reader === true && body.context && body.context.session === 'RUNNING') {
       // one round trip for a live phrase (1.1.558): the cheap reader, then the coach only if it is not a command
       const r = await liveTurn(env, body);
-      if (r.command) return json({ ok: true, model: r.model, command: r.command });
-      return json({ ok: true, model: r.model, coach: r.coach });
+      if (r.command) return aiDone(env, body, deviceId, t0, r, json({ ok: true, model: r.model, command: r.command }));
+      return aiDone(env, body, deviceId, t0, r, json({ ok: true, model: r.model, coach: r.coach }));
     }
     if (body.kind === 'coach') {
       const r = await coach(env, body);
-      return json({ ok: true, model: r.model, coach: r.coach });
+      return aiDone(env, body, deviceId, t0, r, json({ ok: true, model: r.model, coach: r.coach }));
     }
     const r = await brief(env, body);
-    return json({ ok: true, model: r.model, patch: r.patch });
+    return aiDone(env, body, deviceId, t0, r, json({ ok: true, model: r.model, patch: r.patch }));
   } catch (e) {
     return json({ ok: false, error: 'ai_unavailable', message: String(e?.message || e).slice(0, 80) }, 503);
   }

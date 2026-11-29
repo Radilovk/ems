@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 619
+    .line 630
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 620
+    .line 631
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/ClientSort$Done;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
-    .line 621
+    .line 632
     return-void
 .end method
 
@@ -42,7 +42,7 @@
     .registers 3
 
     .prologue
-    .line 626
+    .line 637
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/ClientSort$Done;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
@@ -52,11 +52,11 @@
     :try_end_7
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_7} :catch_8
 
-    .line 629
+    .line 640
     :goto_7
     return-void
 
-    .line 627
+    .line 638
     :catch_8
     move-exception v0
 

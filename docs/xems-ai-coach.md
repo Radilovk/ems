@@ -634,3 +634,19 @@ it, the warm-up runs softer by design); "s" read aloud as a letter → "секу
 - **Safety:** `AiVoiceCmd.VOICE_MAX_LEVEL` = 90 replaces the +10 step cap: a spoken / AI command never takes a channel
   over 90 (a level set higher by hand is kept); "силата / всичко на N" sets the strength so the highest channel is N
   (`AutoSession.maxShare`, `MapRunner.maxShare`); a bare "100" / "сто" stays the misheard "стоп" → pause.
+
+## 2026-11-29 — the coach's words for the voice; a faster live dialogue; ai_log
+- **Owner:** the voice reads better with TTS rules (short sentences, real punctuation, numbers and units as words, no
+  symbols, Latin or abbreviations, a clear synonym for an ambiguous stress); "the dialogue answers very slowly".
+- **Words:** `LIVE_NOTE` / `COACH_SYSTEM` carry the rules; `spoken()` (aicoach.js) is the net under the model's reply —
+  markdown, brackets, dashes, colons, slashes go; %, +, Hz, s, °, &, = become words.
+- **Speed (server only):** a live talk (an answer to the coach's question, a "?", more than 7 words) skips the cheap
+  reader — one Gemini call, not two in a row (`plainDialogue`); a plain live reply thinks `minimal` (symptoms keep
+  `medium`).
+- **Rejected:** speaking the first sentence while the model still writes (streaming). The reply is ≤ 2 sentences, the
+  whole JSON is out ~0.3 s after its first token and the voice already streams PCM — little gain, and the words would
+  be heard before the tablet checks the changes against the limits (it can refuse one the words announced).
+- **ai_log** (migration 0020): one row per `/v1/ai/brief` answer — kind, live, route (`fast`, `careful`,
+  `reader+fast` = two calls), model, ms, words; no text; 14 days; `Server-Timing: ai;dur=…` on the answer. With
+  `stt_log` it shows where a slow answer's time went:
+  `npx wrangler d1 execute xems-license --remote --command "SELECT route, model, COUNT(*), AVG(ms), MAX(ms) FROM ai_log WHERE live = 1 GROUP BY route, model"`.

@@ -27,7 +27,7 @@
     .line 157
     if-nez p0, :cond_3
 
-    .line 176
+    .line 177
     :cond_2
     :goto_2
     return-void
@@ -47,7 +47,7 @@
 
     instance-of v1, v1, Landroid/view/View;
 
-    if-eqz v1, :cond_2e
+    if-eqz v1, :cond_31
 
     .line 163
     invoke-virtual {v2}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
@@ -59,11 +59,11 @@
     .line 164
     instance-of v4, v1, Landroid/widget/ScrollView;
 
-    if-eqz v4, :cond_2c
+    if-eqz v4, :cond_2f
 
     instance-of v4, v2, Landroid/view/ViewGroup;
 
-    if-eqz v4, :cond_2c
+    if-eqz v4, :cond_2f
 
     .line 165
     move-object v0, v2
@@ -78,29 +78,32 @@
 
     .line 171
     invoke-static {v1}, Lcom/isaigu/gymapp/dialog/ParamDialogUi;->style(Landroid/view/ViewGroup;)V
-    :try_end_24
-    .catch Ljava/lang/Throwable; {:try_start_5 .. :try_end_24} :catch_25
+
+    .line 172
+    invoke-static {v1}, Lcom/isaigu/gymapp/bodytech/SuitStandard;->inDialog(Landroid/view/ViewGroup;)V
+    :try_end_27
+    .catch Ljava/lang/Throwable; {:try_start_5 .. :try_end_27} :catch_28
 
     goto :goto_2
 
-    .line 173
-    :catch_25
+    .line 174
+    :catch_28
     move-exception v1
 
-    .line 174
+    .line 175
     const-string v2, "ProgramFit.attachSwitch"
 
     invoke-static {v2, v1}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto :goto_2
 
-    :cond_2c
+    :cond_2f
     move-object v2, v1
 
     .line 169
     goto :goto_5
 
-    :cond_2e
+    :cond_31
     move-object v1, v3
 
     goto :goto_1f

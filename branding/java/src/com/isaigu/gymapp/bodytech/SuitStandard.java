@@ -24,7 +24,9 @@ import java.lang.ref.WeakReference;
  * suit (by MAC). ONLY on an unlocked (admin setup) tablet: a locked tablet never shows the column and always sends
  * XEMS. Hooks (scripts/apply-suit-standard.py): CommandSender.sendCommend start → {@link #toSuit} (cmd 1 = the ten
  * channel strengths, main and second impulse); the pickers' initView end → {@link #picker}, updateSelectedDevice
- * start → {@link #device}.
+ * start → {@link #device}. Also (owner, 2026-11-29, admin only): a compact XEMS | X-Body switch in the row's program
+ * parameters dialog ({@link #editing} from the row's gear, {@link #inDialog} from the dialog's onStart) and in the
+ * "next client" question ({@link #chooser}) — a tap changes that suit's standard at once.
  */
 public final class SuitStandard {
     private static final String TAG = "xems_suit_standard";
@@ -111,6 +113,128 @@ public final class SuitStandard {
             for (int ch = 0; ch < 10; ch++) pdu[1 + ch] = m[XBODY_SRC[ch]];
         } catch (Throwable t) {
             XemsGuard.report("SuitStandard.toSuit", t);
+        }
+    }
+
+    // ================================================================ the compact switch (dialog, next client)
+
+    private static final String SWITCH_TAG = "xems_suit_standard_switch";
+    private static WeakReference<com.isaigu.gymapp.train.model.TrainItem> editing;
+    private static long editingAt;
+
+    /** The row's gear (BtGear.open): the parameters dialog about to open is for this row's suit. */
+    public static void editing(com.isaigu.gymapp.train.model.TrainItem item) {
+        editing = item != null ? new WeakReference<com.isaigu.gymapp.train.model.TrainItem>(item) : null;
+        editingAt = System.currentTimeMillis();
+    }
+
+    /**
+     * The parameters dialog's onStart (ProgramFit.attachSwitch, after ParamDialogUi built the header): the switch
+     * goes into the header, left of ✕ — only for one row (⚙ Master opens without a gear tap) and unlocked.
+     */
+    public static void inDialog(ViewGroup card) {
+        try {
+            if (card == null || !unlocked()) return;
+            com.isaigu.gymapp.train.model.TrainItem it = editing != null ? editing.get() : null;
+            if (it == null || it.data == null || it.data.macAddress == null
+                    || System.currentTimeMillis() - editingAt > 4000) {
+                return;
+            }
+            editing = null;
+            if (BtBridge.isBodytechMac(it.data.macAddress) || card.findViewWithTag(SWITCH_TAG) != null) return;
+            View head = card.findViewWithTag(com.isaigu.gymapp.dialog.ParamDialogUi.HEADER);
+            if (!(head instanceof LinearLayout)) return;
+            LinearLayout h = (LinearLayout) head;
+            View sw = chooser(card.getContext(), it.data.macAddress, it);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.rightMargin = XemsUi.dp(card.getContext(), 12);
+            h.addView(sw, Math.max(0, h.getChildCount() - 1), lp);
+        } catch (Throwable t) {
+            XemsGuard.report("SuitStandard.inDialog", t);
+        }
+    }
+
+    /**
+     * "Костюм  [XEMS] [X-Body]": the suit's standard, one tap changes it. {@code item} (may be null): a running row
+     * gets its strengths again at once, on the new channels. Null on a locked tablet or without a suit.
+     */
+    public static View chooser(Context c, String mac, com.isaigu.gymapp.train.model.TrainItem item) {
+        if (c == null || mac == null || mac.length() == 0 || !unlocked()) return null;
+        XemsUi.init(c);
+        LinearLayout row = new LinearLayout(c);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setTag(SWITCH_TAG);
+        TextView label = XemsUi.text(c, XemsLang.tr("Костюм", "Suit"), 14, XemsUi.MUTED, false);
+        label.setPadding(0, 0, XemsUi.dp(c, 10), 0);
+        row.addView(label);
+        Mini m = new Mini(c, mac, item);
+        for (int i = 0; i < 2; i++) {
+            TextView t = XemsUi.text(c, "", 16, XemsUi.TEXT, true);
+            t.setGravity(Gravity.CENTER);
+            t.setMinWidth(XemsUi.dp(c, 96));
+            t.setPadding(XemsUi.dp(c, 14), 0, XemsUi.dp(c, 14), 0);
+            t.setOnClickListener(new MiniPick(m, i));
+            XemsUi.pressable(t);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                    XemsUi.dp(c, 44));
+            if (i == 1) lp.leftMargin = XemsUi.dp(c, 8);
+            row.addView(t, lp);
+            m.tiles[i] = t;
+        }
+        m.render();
+        return row;
+    }
+
+    static final class Mini {
+        final Context c;
+        final String mac;
+        final WeakReference<com.isaigu.gymapp.train.model.TrainItem> item;
+        final TextView[] tiles = new TextView[2];
+
+        Mini(Context c, String mac, com.isaigu.gymapp.train.model.TrainItem item) {
+            this.c = c;
+            this.mac = mac;
+            this.item = new WeakReference<com.isaigu.gymapp.train.model.TrainItem>(item);
+        }
+
+        void render() {
+            int cur = get(mac);
+            float r = XemsUi.dp(c, 14);
+            for (int i = 0; i < 2; i++) {
+                boolean sel = i == cur;
+                tiles[i].setText((sel ? "✓ " : "") + (i == 0 ? "XEMS" : "X-Body"));
+                tiles[i].setTextColor(sel ? XemsUi.ON_ACCENT : XemsUi.TEXT);
+                tiles[i].setBackgroundDrawable(XemsUi.ripple(sel ? XemsUi.glow(c, XemsUi.ACCENT, r)
+                        : XemsUi.rounded(XemsUi.SURFACE, r, XemsUi.STROKE, XemsUi.dp(c, 1)), XemsUi.TEXT, r));
+            }
+        }
+    }
+
+    static final class MiniPick implements View.OnClickListener {
+        final Mini m;
+        final int std;
+
+        MiniPick(Mini m, int std) {
+            this.m = m;
+            this.std = std;
+        }
+
+        @Override
+        public void onClick(View v) {
+            try {
+                if (!unlocked() || get(m.mac) == std) return;
+                XemsUi.haptic(v);
+                set(m.c, m.mac, std);
+                m.render();
+                com.isaigu.gymapp.train.model.TrainItem it = m.item.get();
+                if (it != null && it.data != null && it.data.start) {
+                    it.onParamsChange();          // the running suit gets its strengths on the new channels now
+                }
+            } catch (Throwable t) {
+                XemsGuard.report("SuitStandard.miniPick", t);
+            }
         }
     }
 

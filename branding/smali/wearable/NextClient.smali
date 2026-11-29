@@ -1433,7 +1433,7 @@
 
     .line 418
     :cond_384
-    if-eqz v7, :cond_5b6
+    if-eqz v7, :cond_5ef
 
     const/16 v2, 0xc
 
@@ -1447,20 +1447,82 @@
     invoke-virtual {v6, v10, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 420
+    move-object/from16 v0, p3
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
+
+    if-eqz v2, :cond_5f2
+
+    move-object/from16 v0, p3
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
+
+    iget-object v2, v2, Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;->macAddress:Ljava/lang/String;
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, p3
+
+    invoke-static {v0, v2, v1}, Lcom/isaigu/gymapp/bodytech/SuitStandard;->chooser(Landroid/content/Context;Ljava/lang/String;Lcom/isaigu/gymapp/train/model/TrainItem;)Landroid/view/View;
+
+    move-result-object v2
+
+    .line 422
+    :goto_3a5
+    if-eqz v2, :cond_3ca
+
+    .line 423
+    invoke-static/range {p0 .. p0}, Lcom/isaigu/gymapp/widget/XemsUi;->surface(Landroid/content/Context;)Landroid/widget/LinearLayout;
+
+    move-result-object v3
+
+    .line 424
+    const-string v7, "\u0421 \u043a\u0430\u043a\u044a\u0432 \u043a\u043e\u0441\u0442\u044e\u043c \u0435?"
+
+    const-string v8, "Which suit standard?"
+
+    invoke-static {v7, v8}, Lcom/isaigu/gymapp/wearable/NextClient;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    move-object/from16 v0, p0
+
+    invoke-static {v0, v7}, Lcom/isaigu/gymapp/widget/XemsUi;->label(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v7
+
+    invoke-virtual {v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 425
+    invoke-virtual {v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 426
+    const/16 v2, 0xc
+
+    move-object/from16 v0, p0
+
+    invoke-static {v0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v2
+
+    invoke-virtual {v6, v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 429
+    :cond_3ca
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 421
+    .line 430
     iget-wide v2, v4, Lcom/isaigu/gymapp/wearable/NextPlan$Rec;->nextApptMs:J
 
     const-wide/16 v8, 0x0
 
     cmp-long v2, v2, v8
 
-    if-lez v2, :cond_3c3
+    if-lez v2, :cond_3fc
 
-    .line 422
+    .line 431
     const-string v2, "\u0421\u043b\u0435\u0434\u0432\u0430\u0449 \u0447\u0430\u0441: "
 
     const-string v3, "Next appointment: "
@@ -1497,13 +1559,13 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 424
-    :cond_3c3
+    .line 433
+    :cond_3fc
     move-object/from16 v0, p3
 
     iget-object v2, v0, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
 
-    if-eqz v2, :cond_5b9
+    if-eqz v2, :cond_5f5
 
     move-object/from16 v0, p3
 
@@ -1511,7 +1573,7 @@
 
     iget-object v2, v2, Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;->trainUser:Lcom/isaigu/gymapp/bean/TrainUser;
 
-    if-eqz v2, :cond_5b9
+    if-eqz v2, :cond_5f5
 
     move-object/from16 v0, p3
 
@@ -1523,15 +1585,15 @@
 
     move-object v3, v2
 
-    .line 425
-    :goto_3da
-    if-eqz v3, :cond_439
+    .line 434
+    :goto_413
+    if-eqz v3, :cond_472
 
     move-object/from16 v0, p1
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/Schedule$Appt;->user:Lcom/isaigu/gymapp/bean/TrainUser;
 
-    if-eqz v2, :cond_439
+    if-eqz v2, :cond_472
 
     move-object/from16 v0, p3
 
@@ -1549,18 +1611,18 @@
 
     cmp-long v2, v8, v10
 
-    if-eqz v2, :cond_439
+    if-eqz v2, :cond_472
 
-    .line 426
+    .line 435
     invoke-virtual {v7}, Ljava/lang/StringBuilder;->length()I
 
     move-result v2
 
-    if-lez v2, :cond_5bd
+    if-lez v2, :cond_5f9
 
     const-string v2, "  \u00b7  "
 
-    :goto_3fc
+    :goto_435
     invoke-virtual {v7, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
@@ -1619,8 +1681,8 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 428
-    :cond_439
+    .line 437
+    :cond_472
     move-object/from16 v0, p1
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/Schedule$Appt;->title:Ljava/lang/String;
@@ -1629,7 +1691,7 @@
 
     move-result v2
 
-    if-lez v2, :cond_464
+    if-lez v2, :cond_49d
 
     move-object/from16 v0, p1
 
@@ -1643,18 +1705,18 @@
 
     move-result v2
 
-    if-nez v2, :cond_464
+    if-nez v2, :cond_49d
 
-    .line 429
+    .line 438
     invoke-virtual {v7}, Ljava/lang/StringBuilder;->length()I
 
     move-result v2
 
-    if-lez v2, :cond_5c1
+    if-lez v2, :cond_5fd
 
     const-string v2, "  \u00b7  "
 
-    :goto_459
+    :goto_492
     invoke-virtual {v7, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
@@ -1665,15 +1727,15 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 431
-    :cond_464
+    .line 440
+    :cond_49d
     invoke-virtual {v7}, Ljava/lang/StringBuilder;->length()I
 
     move-result v2
 
-    if-lez v2, :cond_491
+    if-lez v2, :cond_4ca
 
-    .line 432
+    .line 441
     invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v2
@@ -1690,7 +1752,7 @@
 
     move-result-object v2
 
-    .line 433
+    .line 442
     const/high16 v3, 0x40000000    # 2.0f
 
     move-object/from16 v0, p0
@@ -1713,11 +1775,11 @@
 
     invoke-virtual {v2, v3, v7, v8, v9}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 434
+    .line 443
     invoke-virtual {v6, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 436
-    :cond_491
+    .line 445
+    :cond_4ca
     const-string v2, "\u041d\u0435 \u0437\u0430 \u0442\u043e\u0437\u0438 \u0447\u0430\u0441"
 
     const-string v3, "Not for this appointment"
@@ -1738,7 +1800,7 @@
 
     move-result-object v2
 
-    .line 437
+    .line 446
     const/high16 v3, 0x40000000    # 2.0f
 
     move-object/from16 v0, p0
@@ -1767,23 +1829,23 @@
 
     invoke-virtual {v2, v3, v7, v8, v9}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 438
+    .line 447
     new-instance v3, Lcom/isaigu/gymapp/wearable/NextClient$Skip;
 
     invoke-direct {v3}, Lcom/isaigu/gymapp/wearable/NextClient$Skip;-><init>()V
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 439
+    .line 448
     invoke-virtual {v6, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 440
+    .line 449
     invoke-static {v6}, Lcom/isaigu/gymapp/widget/XemsUi;->enter(Landroid/view/View;)V
 
-    .line 442
+    .line 451
     iget-object v2, v5, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->footer:Landroid/widget/LinearLayout;
 
-    .line 443
+    .line 452
     const-string v3, "\u041f\u043e-\u043a\u044a\u0441\u043d\u043e"
 
     const-string v6, "Later"
@@ -1800,14 +1862,14 @@
 
     move-result-object v3
 
-    .line 444
+    .line 453
     new-instance v6, Lcom/isaigu/gymapp/wearable/NextClient$Later;
 
     invoke-direct {v6}, Lcom/isaigu/gymapp/wearable/NextClient$Later;-><init>()V
 
     invoke-virtual {v3, v6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 445
+    .line 454
     const v6, 0x3f4ccccd    # 0.8f
 
     const/4 v7, 0x0
@@ -1820,16 +1882,16 @@
 
     invoke-virtual {v2, v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 446
+    .line 455
     iget-object v3, v4, Lcom/isaigu/gymapp/wearable/NextPlan$Rec;->last:Lcom/isaigu/gymapp/wearable/NextPlan$Snap;
 
-    if-eqz v3, :cond_522
+    if-eqz v3, :cond_55b
 
     iget-boolean v3, v4, Lcom/isaigu/gymapp/wearable/NextPlan$Rec;->same:Z
 
-    if-nez v3, :cond_522
+    if-nez v3, :cond_55b
 
-    .line 447
+    .line 456
     const-string v3, "\u041a\u0430\u0442\u043e \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u044f"
 
     const-string v4, "As last time"
@@ -1846,7 +1908,7 @@
 
     move-result-object v3
 
-    .line 448
+    .line 457
     new-instance v4, Lcom/isaigu/gymapp/wearable/NextClient$Load;
 
     const/4 v6, 0x0
@@ -1855,7 +1917,7 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 449
+    .line 458
     const v4, 0x3f8ccccd    # 1.1f
 
     const/16 v6, 0x8
@@ -1868,8 +1930,8 @@
 
     invoke-virtual {v2, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 451
-    :cond_522
+    .line 460
+    :cond_55b
     const-string v3, "\u0417\u0430\u0440\u0435\u0434\u0438"
 
     const-string v4, "Load"
@@ -1886,7 +1948,7 @@
 
     move-result-object v3
 
-    .line 452
+    .line 461
     new-instance v4, Lcom/isaigu/gymapp/wearable/NextClient$Load;
 
     const/4 v6, 0x1
@@ -1895,7 +1957,7 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 453
+    .line 462
     const v4, 0x3fb33333    # 1.4f
 
     const/16 v6, 0x8
@@ -1908,7 +1970,7 @@
 
     invoke-virtual {v2, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 454
+    .line 463
     iget-object v2, v5, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->dialog:Landroid/app/Dialog;
 
     new-instance v3, Lcom/isaigu/gymapp/wearable/NextClient$Dismissed;
@@ -1917,26 +1979,26 @@
 
     invoke-virtual {v2, v3}, Landroid/app/Dialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 455
+    .line 464
     iget-object v2, v5, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->dialog:Landroid/app/Dialog;
 
     const/4 v3, 0x0
 
     invoke-virtual {v2, v3}, Landroid/app/Dialog;->setCanceledOnTouchOutside(Z)V
 
-    .line 456
+    .line 465
     const v2, 0x3f666666    # 0.9f
 
     move-object/from16 v0, p0
 
     invoke-static {v0, v5, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->fitHeight(Landroid/app/Activity;Lcom/isaigu/gymapp/widget/XemsUi$Shell;F)V
 
-    .line 457
+    .line 466
     iget-object v2, v5, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->dialog:Landroid/app/Dialog;
 
     invoke-virtual {v2}, Landroid/app/Dialog;->show()V
 
-    .line 458
+    .line 467
     const-string v3, "next"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -2001,12 +2063,12 @@
 
     move-result-object v4
 
-    .line 459
-    if-eqz p4, :cond_5c5
+    .line 468
+    if-eqz p4, :cond_601
 
     const-string v2, " (plan)"
 
-    :goto_5aa
+    :goto_5e3
     invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
@@ -2015,43 +2077,49 @@
 
     move-result-object v2
 
-    .line 458
+    .line 467
     invoke-static {v3, v2}, Lcom/isaigu/gymapp/wearable/WearableBleDiagLog;->log(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 460
+    .line 469
     return-void
 
     .line 418
-    :cond_5b6
+    :cond_5ef
     const/4 v2, 0x0
 
     goto/16 :goto_388
 
-    .line 424
-    :cond_5b9
+    .line 421
+    :cond_5f2
+    const/4 v2, 0x0
+
+    goto/16 :goto_3a5
+
+    .line 433
+    :cond_5f5
     const/4 v2, 0x0
 
     move-object v3, v2
 
-    goto/16 :goto_3da
+    goto/16 :goto_413
 
-    .line 426
-    :cond_5bd
+    .line 435
+    :cond_5f9
     const-string v2, ""
 
-    goto/16 :goto_3fc
+    goto/16 :goto_435
 
-    .line 429
-    :cond_5c1
+    .line 438
+    :cond_5fd
     const-string v2, ""
 
-    goto/16 :goto_459
+    goto/16 :goto_492
 
-    .line 459
-    :cond_5c5
+    .line 468
+    :cond_601
     const-string v2, ""
 
-    goto :goto_5aa
+    goto :goto_5e3
 .end method
 
 .method private static assistBusy()Z
@@ -2100,13 +2168,13 @@
     .registers 1
 
     .prologue
-    .line 616
+    .line 625
     sget-object v0, Lcom/isaigu/gymapp/wearable/NextClient;->shown:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
-    .line 618
+    .line 627
     if-eqz v0, :cond_9
 
-    .line 619
+    .line 628
     :try_start_4
     iget-object v0, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->dialog:Landroid/app/Dialog;
 
@@ -2114,12 +2182,12 @@
     :try_end_9
     .catch Ljava/lang/Throwable; {:try_start_4 .. :try_end_9} :catch_a
 
-    .line 623
+    .line 632
     :cond_9
     :goto_9
     return-void
 
-    .line 621
+    .line 630
     :catch_a
     move-exception v0
 
@@ -2130,7 +2198,7 @@
     .registers 3
 
     .prologue
-    .line 506
+    .line 515
     const-string v0, "menopause"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2147,12 +2215,12 @@
 
     move-result-object p0
 
-    .line 525
+    .line 534
     :cond_10
     :goto_10
     return-object p0
 
-    .line 507
+    .line 516
     :cond_11
     const-string v0, "prediabetes"
 
@@ -2172,7 +2240,7 @@
 
     goto :goto_10
 
-    .line 508
+    .line 517
     :cond_22
     const-string v0, "pcos"
 
@@ -2192,7 +2260,7 @@
 
     goto :goto_10
 
-    .line 509
+    .line 518
     :cond_33
     const-string v0, "thyroid"
 
@@ -2212,7 +2280,7 @@
 
     goto :goto_10
 
-    .line 510
+    .line 519
     :cond_44
     const-string v0, "water"
 
@@ -2232,7 +2300,7 @@
 
     goto :goto_10
 
-    .line 511
+    .line 520
     :cond_55
     const-string v0, "postpartum"
 
@@ -2252,7 +2320,7 @@
 
     goto :goto_10
 
-    .line 512
+    .line 521
     :cond_66
     const-string v0, "back"
 
@@ -2272,7 +2340,7 @@
 
     goto :goto_10
 
-    .line 513
+    .line 522
     :cond_77
     const-string v0, "neck"
 
@@ -2292,7 +2360,7 @@
 
     goto :goto_10
 
-    .line 514
+    .line 523
     :cond_88
     const-string v0, "knees"
 
@@ -2312,7 +2380,7 @@
 
     goto/16 :goto_10
 
-    .line 515
+    .line 524
     :cond_9a
     const-string v0, "joints"
 
@@ -2332,7 +2400,7 @@
 
     goto/16 :goto_10
 
-    .line 516
+    .line 525
     :cond_ac
     const-string v0, "injury"
 
@@ -2352,7 +2420,7 @@
 
     goto/16 :goto_10
 
-    .line 517
+    .line 526
     :cond_be
     const-string v0, "diastasis"
 
@@ -2372,7 +2440,7 @@
 
     goto/16 :goto_10
 
-    .line 518
+    .line 527
     :cond_d0
     const-string v0, "osteo"
 
@@ -2392,7 +2460,7 @@
 
     goto/16 :goto_10
 
-    .line 519
+    .line 528
     :cond_e2
     const-string v0, "varicose"
 
@@ -2412,7 +2480,7 @@
 
     goto/16 :goto_10
 
-    .line 520
+    .line 529
     :cond_f4
     const-string v0, "desk"
 
@@ -2432,7 +2500,7 @@
 
     goto/16 :goto_10
 
-    .line 521
+    .line 530
     :cond_106
     const-string v0, "stress"
 
@@ -2452,7 +2520,7 @@
 
     goto/16 :goto_10
 
-    .line 522
+    .line 531
     :cond_118
     const-string v0, "sleep"
 
@@ -2472,7 +2540,7 @@
 
     goto/16 :goto_10
 
-    .line 523
+    .line 532
     :cond_12a
     const-string v0, "senior"
 
@@ -2492,7 +2560,7 @@
 
     goto/16 :goto_10
 
-    .line 524
+    .line 533
     :cond_13c
     const-string v0, "sensitive"
 
@@ -2517,7 +2585,7 @@
     .registers 3
 
     .prologue
-    .line 529
+    .line 538
     const-string v0, "pregnancy"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2534,12 +2602,12 @@
 
     move-result-object p0
 
-    .line 542
+    .line 551
     :cond_10
     :goto_10
     return-object p0
 
-    .line 530
+    .line 539
     :cond_11
     const-string v0, "implant"
 
@@ -2559,7 +2627,7 @@
 
     goto :goto_10
 
-    .line 531
+    .line 540
     :cond_22
     const-string v0, "cardiovascular"
 
@@ -2579,7 +2647,7 @@
 
     goto :goto_10
 
-    .line 532
+    .line 541
     :cond_33
     const-string v0, "circulation"
 
@@ -2599,7 +2667,7 @@
 
     goto :goto_10
 
-    .line 533
+    .line 542
     :cond_44
     const-string v0, "hernia"
 
@@ -2619,7 +2687,7 @@
 
     goto :goto_10
 
-    .line 534
+    .line 543
     :cond_55
     const-string v0, "cancer"
 
@@ -2639,7 +2707,7 @@
 
     goto :goto_10
 
-    .line 535
+    .line 544
     :cond_66
     const-string v0, "bleeding"
 
@@ -2659,7 +2727,7 @@
 
     goto :goto_10
 
-    .line 536
+    .line 545
     :cond_77
     const-string v0, "epilepsy"
 
@@ -2679,7 +2747,7 @@
 
     goto :goto_10
 
-    .line 537
+    .line 546
     :cond_88
     const-string v0, "neurological"
 
@@ -2699,7 +2767,7 @@
 
     goto/16 :goto_10
 
-    .line 538
+    .line 547
     :cond_9a
     const-string v0, "recent_surgery"
 
@@ -2719,7 +2787,7 @@
 
     goto/16 :goto_10
 
-    .line 539
+    .line 548
     :cond_ac
     const-string v0, "skin_lesion"
 
@@ -2739,7 +2807,7 @@
 
     goto/16 :goto_10
 
-    .line 540
+    .line 549
     :cond_be
     const-string v0, "kidney"
 
@@ -2759,7 +2827,7 @@
 
     goto/16 :goto_10
 
-    .line 541
+    .line 550
     :cond_d0
     const-string v0, "tuberculosis"
 
@@ -2922,17 +2990,17 @@
 
     const/4 v2, 0x0
 
-    .line 464
+    .line 473
     if-nez p1, :cond_b
 
-    .line 465
+    .line 474
     const/4 v0, 0x0
 
-    .line 501
+    .line 510
     :goto_a
     return-object v0
 
-    .line 467
+    .line 476
     :cond_b
     const-string v0, "xems_user_profiles"
 
@@ -2940,7 +3008,7 @@
 
     move-result-object v0
 
-    .line 468
+    .line 477
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2975,20 +3043,20 @@
 
     move-result-object v0
 
-    .line 469
+    .line 478
     array-length v1, v0
 
     if-le v1, v6, :cond_54
 
     aget-object v0, v0, v6
 
-    .line 470
+    .line 479
     :goto_38
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/wearable/NextPlan;->own(Landroid/content/Context;Lcom/isaigu/gymapp/bean/TrainUser;)[Ljava/lang/String;
 
     move-result-object v5
 
-    .line 471
+    .line 480
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v1
@@ -3011,36 +3079,36 @@
 
     if-nez v1, :cond_57
 
-    .line 472
+    .line 481
     const/4 v0, 0x0
 
     goto :goto_a
 
-    .line 469
+    .line 478
     :cond_54
     const-string v0, ""
 
     goto :goto_38
 
-    .line 474
+    .line 483
     :cond_57
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v3
 
-    .line 475
+    .line 484
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v1
 
     if-lez v1, :cond_ed
 
-    .line 476
+    .line 485
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 477
+    .line 486
     const-string v1, ","
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -3056,7 +3124,7 @@
 
     aget-object v9, v7, v4
 
-    .line 478
+    .line 487
     invoke-virtual {v6}, Ljava/lang/StringBuilder;->length()I
 
     move-result v1
@@ -3076,20 +3144,20 @@
 
     invoke-virtual {v1, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 477
+    .line 486
     add-int/lit8 v1, v4, 0x1
 
     move v4, v1
 
     goto :goto_6e
 
-    .line 478
+    .line 487
     :cond_89
     const-string v1, ""
 
     goto :goto_7a
 
-    .line 480
+    .line 489
     :cond_8c
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -3129,7 +3197,7 @@
 
     move-result-object v1
 
-    .line 482
+    .line 491
     invoke-static {p0, v12}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v4
@@ -3148,7 +3216,7 @@
 
     invoke-virtual {v1, v4, v6, v7, v8}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 483
+    .line 492
     sget v4, Lcom/isaigu/gymapp/widget/XemsUi;->DANGER:I
 
     const/16 v6, 0x22
@@ -3169,7 +3237,7 @@
 
     const/16 v8, 0x66
 
-    .line 484
+    .line 493
     invoke-static {v7, v8}, Lcom/isaigu/gymapp/widget/XemsUi;->alpha(II)I
 
     move-result v7
@@ -3180,17 +3248,17 @@
 
     move-result v8
 
-    .line 483
+    .line 492
     invoke-static {v4, v6, v7, v8}, Lcom/isaigu/gymapp/widget/XemsUi;->rounded(IFII)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v4
 
     invoke-virtual {v1, v4}, Landroid/widget/TextView;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 485
+    .line 494
     invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 487
+    .line 496
     :cond_ed
     aget-object v1, v5, v2
 
@@ -3208,11 +3276,11 @@
 
     if-lez v1, :cond_173
 
-    .line 488
+    .line 497
     :cond_fd
     new-array v1, v10, [Landroid/widget/LinearLayout;
 
-    .line 489
+    .line 498
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->chipRow(Landroid/content/Context;[Landroid/widget/LinearLayout;)Landroid/widget/HorizontalScrollView;
 
     move-result-object v4
@@ -3232,7 +3300,7 @@
 
     invoke-virtual {v3, v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 490
+    .line 499
     aget-object v0, v5, v10
 
     const-string v4, ","
@@ -3250,14 +3318,14 @@
 
     aget-object v7, v4, v0
 
-    .line 491
+    .line 500
     invoke-virtual {v7}, Ljava/lang/String;->length()I
 
     move-result v8
 
     if-lez v8, :cond_135
 
-    .line 492
+    .line 501
     aget-object v8, v1, v2
 
     invoke-static {v7}, Lcom/isaigu/gymapp/wearable/NextClient;->condName(Ljava/lang/String;)Ljava/lang/String;
@@ -3272,7 +3340,7 @@
 
     invoke-static {p0, v8, v7}, Lcom/isaigu/gymapp/widget/XemsUi;->addChip(Landroid/content/Context;Landroid/widget/LinearLayout;Landroid/view/View;)V
 
-    .line 490
+    .line 499
     :cond_135
     add-int/lit8 v0, v0, 0x1
 
@@ -3281,10 +3349,10 @@
     :cond_138
     move v0, v2
 
-    .line 489
+    .line 498
     goto :goto_10b
 
-    .line 495
+    .line 504
     :cond_13a
     aget-object v0, v5, v2
 
@@ -3303,14 +3371,14 @@
 
     aget-object v6, v4, v0
 
-    .line 496
+    .line 505
     invoke-virtual {v6}, Ljava/lang/String;->length()I
 
     move-result v7
 
     if-lez v7, :cond_170
 
-    .line 497
+    .line 506
     aget-object v7, v1, v2
 
     new-instance v8, Ljava/lang/StringBuilder;
@@ -3343,7 +3411,7 @@
 
     invoke-static {p0, v7, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->addChip(Landroid/content/Context;Landroid/widget/LinearLayout;Landroid/view/View;)V
 
-    .line 495
+    .line 504
     :cond_170
     add-int/lit8 v0, v0, 0x1
 
@@ -3352,7 +3420,7 @@
     :cond_173
     move-object v0, v3
 
-    .line 501
+    .line 510
     goto/16 :goto_a
 .end method
 
@@ -3524,7 +3592,7 @@
 
     const/4 v6, 0x1
 
-    .line 629
+    .line 638
     :try_start_2
     invoke-static {}, Lcom/isaigu/gymapp/wearable/WearableSyncHelper;->getItemManager()Lcom/isaigu/gymapp/train/TrainItemManager;
 
@@ -3532,7 +3600,7 @@
 
     if-eqz v0, :cond_3e
 
-    .line 630
+    .line 639
     invoke-static {}, Lcom/isaigu/gymapp/wearable/WearableSyncHelper;->getItemManager()Lcom/isaigu/gymapp/train/TrainItemManager;
 
     move-result-object v0
@@ -3541,7 +3609,7 @@
 
     move-result-object v0
 
-    .line 631
+    .line 640
     :goto_10
     if-eqz v0, :cond_40
 
@@ -3561,7 +3629,7 @@
 
     move-object v3, v0
 
-    .line 632
+    .line 641
     :goto_21
     if-eqz v3, :cond_2d
 
@@ -3575,7 +3643,7 @@
 
     if-nez v0, :cond_42
 
-    .line 633
+    .line 642
     :cond_2d
     const-string v0, "\u041a\u043e\u0441\u0442\u044e\u043c\u044a\u0442 \u0432\u0435\u0447\u0435 \u043d\u0435 \u0435 \u0441\u0432\u044a\u0440\u0437\u0430\u043d."
 
@@ -3593,23 +3661,23 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 661
+    .line 670
     :goto_3d
     return-void
 
     :cond_3e
     move-object v0, v1
 
-    .line 630
+    .line 639
     goto :goto_10
 
     :cond_40
     move-object v3, v1
 
-    .line 631
+    .line 640
     goto :goto_21
 
-    .line 636
+    .line 645
     :cond_42
     iget-object v0, v3, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
 
@@ -3617,7 +3685,7 @@
 
     if-eqz v0, :cond_82
 
-    .line 637
+    .line 646
     const-string v0, "\u041a\u043e\u0441\u0442\u044e\u043c\u044a\u0442 \u0442\u0440\u0435\u043d\u0438\u0440\u0430 \u2014 \u043d\u0435 \u0441\u0435 \u0441\u043c\u0435\u043d\u044f."
 
     const-string v1, "The suit is training \u2014 not changed."
@@ -3638,11 +3706,11 @@
 
     goto :goto_3d
 
-    .line 657
+    .line 666
     :catch_59
     move-exception v0
 
-    .line 658
+    .line 667
     const-string v1, "next"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -3665,7 +3733,7 @@
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/wearable/WearableBleDiagLog;->log(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 659
+    .line 668
     const-string v0, "\u041a\u043b\u0438\u0435\u043d\u0442\u044a\u0442 \u043d\u0435 \u0441\u0435 \u0437\u0430\u0440\u0435\u0434\u0438."
 
     const-string v1, "Could not load the client."
@@ -3682,13 +3750,13 @@
 
     goto :goto_3d
 
-    .line 640
+    .line 649
     :cond_82
     if-nez p2, :cond_132
 
     move-object v2, v1
 
-    .line 641
+    .line 650
     :goto_85
     :try_start_85
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/Schedule$Appt;->user:Lcom/isaigu/gymapp/bean/TrainUser;
@@ -3697,7 +3765,7 @@
 
     move-result-object v4
 
-    .line 642
+    .line 651
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/Schedule$Appt;->user:Lcom/isaigu/gymapp/bean/TrainUser;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/utils/BeanUtils;->cloneObject(Ljava/lang/Object;)Ljava/lang/Object;
@@ -3706,27 +3774,27 @@
 
     check-cast v0, Lcom/isaigu/gymapp/bean/TrainUser;
 
-    .line 643
+    .line 652
     if-nez v0, :cond_14b
 
-    .line 644
+    .line 653
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/Schedule$Appt;->user:Lcom/isaigu/gymapp/bean/TrainUser;
 
     move-object v1, v0
 
-    .line 646
+    .line 655
     :goto_98
     iget-object v0, v3, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
 
     iput-object v1, v0, Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;->trainUser:Lcom/isaigu/gymapp/bean/TrainUser;
 
-    .line 647
+    .line 656
     if-eqz v4, :cond_a1
 
-    .line 648
+    .line 657
     invoke-virtual {v3, v4}, Lcom/isaigu/gymapp/train/model/TrainItem;->setTrainProgram(Lcom/isaigu/gymapp/bean/TrainProgram;)V
 
-    .line 650
+    .line 659
     :cond_a1
     sget-object v0, Lcom/isaigu/gymapp/wearable/NextClient;->LOADED:Ljava/util/Map;
 
@@ -3744,20 +3812,20 @@
 
     invoke-interface {v0, v3, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 651
+    .line 660
     sput p3, Lcom/isaigu/gymapp/wearable/NextClient;->lastSlot:I
 
-    .line 652
+    .line 661
     invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v0
 
     invoke-static {v0, p1}, Lcom/isaigu/gymapp/wearable/NextClient;->markDone(Landroid/content/Context;Lcom/isaigu/gymapp/wearable/Schedule$Appt;)V
 
-    .line 653
+    .line 662
     invoke-static {p0}, Lcom/isaigu/gymapp/wearable/NextClient;->refreshRows(Landroid/app/Activity;)V
 
-    .line 654
+    .line 663
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -3811,7 +3879,7 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 655
+    .line 664
     const-string v3, "next"
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -3846,7 +3914,7 @@
 
     move-result-object v1
 
-    .line 656
+    .line 665
     if-eqz v2, :cond_145
 
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/NextPlan;->line(Lcom/isaigu/gymapp/wearable/NextPlan$Snap;)Ljava/lang/String;
@@ -3871,12 +3939,12 @@
 
     move-result-object v0
 
-    .line 655
+    .line 664
     invoke-static {v3, v0}, Lcom/isaigu/gymapp/wearable/WearableBleDiagLog;->log(Ljava/lang/String;Ljava/lang/String;)V
 
     goto/16 :goto_3d
 
-    .line 640
+    .line 649
     :cond_132
     if-eqz p4, :cond_13d
 
@@ -3897,13 +3965,13 @@
 
     goto/16 :goto_85
 
-    .line 654
+    .line 663
     :cond_142
     const-string v0, ""
 
     goto :goto_e4
 
-    .line 656
+    .line 665
     :cond_145
     const-string v0, "own program"
 
@@ -4145,12 +4213,12 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 673
+    .line 682
     instance-of v1, p0, Landroid/support/v7/widget/RecyclerView;
 
     if-eqz v1, :cond_2f
 
-    .line 675
+    .line 684
     :try_start_5
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -4174,10 +4242,10 @@
 
     move-result-object v0
 
-    .line 676
+    .line 685
     if-eqz v0, :cond_2e
 
-    .line 677
+    .line 686
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -4200,21 +4268,21 @@
     :try_end_2e
     .catch Ljava/lang/Throwable; {:try_start_5 .. :try_end_2e} :catch_45
 
-    .line 689
+    .line 698
     :cond_2e
     :goto_2e
     return-void
 
-    .line 683
+    .line 692
     :cond_2f
     instance-of v1, p0, Landroid/view/ViewGroup;
 
     if-eqz v1, :cond_2e
 
-    .line 684
+    .line 693
     check-cast p0, Landroid/view/ViewGroup;
 
-    .line 685
+    .line 694
     :goto_35
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
@@ -4222,19 +4290,19 @@
 
     if-ge v0, v1, :cond_2e
 
-    .line 686
+    .line 695
     invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
 
     invoke-static {v1}, Lcom/isaigu/gymapp/wearable/NextClient;->notifyLists(Landroid/view/View;)V
 
-    .line 685
+    .line 694
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_35
 
-    .line 679
+    .line 688
     :catch_45
     move-exception v0
 
@@ -4705,7 +4773,7 @@
     .registers 5
 
     .prologue
-    .line 666
+    .line 675
     :try_start_0
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
@@ -4719,15 +4787,15 @@
     :try_end_b
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_b} :catch_c
 
-    .line 670
+    .line 679
     :goto_b
     return-void
 
-    .line 667
+    .line 676
     :catch_c
     move-exception v0
 
-    .line 668
+    .line 677
     const-string v1, "next"
 
     new-instance v2, Ljava/lang/StringBuilder;

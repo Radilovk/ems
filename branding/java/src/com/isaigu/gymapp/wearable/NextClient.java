@@ -416,6 +416,15 @@ public final class NextClient {
             hero.addView(why);
         }
         body.addView(hero, XemsUi.matchWrap(a, flags != null ? 12 : 0));
+        // the admin's setup (owner, 2026-11-29): which suit standard this client wears — asked here, one tap
+        View std = item.data != null ? com.isaigu.gymapp.bodytech.SuitStandard.chooser(a, item.data.macAddress, item)
+                : null;
+        if (std != null) {
+            LinearLayout q = XemsUi.surface(a);
+            q.addView(XemsUi.label(a, tr("С какъв костюм е?", "Which suit standard?")));
+            q.addView(std);
+            body.addView(q, XemsUi.matchWrap(a, 12));
+        }
         // 4. context, small
         StringBuilder ctx = new StringBuilder();
         if (rec.nextApptMs > 0) {

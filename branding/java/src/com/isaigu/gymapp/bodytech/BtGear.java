@@ -35,6 +35,7 @@ public final class BtGear {
                 return false;
             }
             if (item == null || item.data == null || gear == null) return false;
+            SuitStandard.editing(item);               // the dialog's XEMS | X-Body switch (admin only)
             String mac = item.data.macAddress;
             freeSecond = false;
             if (!BtBridge.isBodytechMac(mac)) return false;

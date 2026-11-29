@@ -57,6 +57,8 @@ public final class ClientSort {
     static final String BAR_TAG = "xems_client_sort";
     static final long DAY = 24L * 3600L * 1000L;
 
+    /** XemsLocalStore.SAMPLE_USER_ID: the Demo client. */
+    static final long DEMO_ID = -1L;
     static final int SORT_NAME = 0;
     static final int SORT_LAST = 1;
     static final int SORT_MOST = 2;
@@ -187,6 +189,15 @@ public final class ClientSort {
                 }
             }
             out.addAll(0, first);
+        }
+        // the admin's setup (owner, 2026-11-29): the Demo client always first in the picker
+        if (picker && com.isaigu.gymapp.bodytech.SuitStandard.unlocked()) {
+            for (int i = 1; i < out.size(); i++) {
+                if (out.get(i).id == DEMO_ID) {
+                    out.add(0, out.remove(i));
+                    break;
+                }
+            }
         }
         return out;
     }

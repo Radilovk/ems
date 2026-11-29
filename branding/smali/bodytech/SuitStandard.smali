@@ -6,6 +6,8 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
+        Lcom/isaigu/gymapp/bodytech/SuitStandard$Mini;,
+        Lcom/isaigu/gymapp/bodytech/SuitStandard$MiniPick;,
         Lcom/isaigu/gymapp/bodytech/SuitStandard$Col;,
         Lcom/isaigu/gymapp/bodytech/SuitStandard$Pick;
     }
@@ -18,6 +20,8 @@
 .field static final EN:[Ljava/lang/String;
 
 .field private static final PREFS:Ljava/lang/String; = "xems_suit_standard"
+
+.field private static final SWITCH_TAG:Ljava/lang/String; = "xems_suit_standard_switch"
 
 .field private static final TAG:Ljava/lang/String; = "xems_suit_standard"
 
@@ -40,6 +44,19 @@
     .end annotation
 .end field
 
+.field private static editing:Ljava/lang/ref/WeakReference;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/lang/ref/WeakReference",
+            "<",
+            "Lcom/isaigu/gymapp/train/model/TrainItem;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static editingAt:J
+
 
 # direct methods
 .method static constructor <clinit>()V
@@ -56,7 +73,7 @@
 
     const/16 v3, 0xa
 
-    .line 36
+    .line 38
     new-array v0, v3, [Ljava/lang/String;
 
     const-string v1, "\u0413\u044a\u0440\u0434\u0438"
@@ -113,7 +130,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/bodytech/SuitStandard;->BG:[Ljava/lang/String;
 
-    .line 38
+    .line 40
     new-array v0, v3, [Ljava/lang/String;
 
     const-string v1, "Chest"
@@ -170,7 +187,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/bodytech/SuitStandard;->EN:[Ljava/lang/String;
 
-    .line 46
+    .line 48
     new-array v0, v3, [I
 
     fill-array-data v0, :array_76
@@ -198,10 +215,198 @@
     .registers 1
 
     .prologue
-    .line 51
+    .line 53
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
+.end method
+
+.method public static chooser(Landroid/content/Context;Ljava/lang/String;Lcom/isaigu/gymapp/train/model/TrainItem;)Landroid/view/View;
+    .registers 13
+
+    .prologue
+    const/4 v9, 0x1
+
+    const/high16 v8, 0x41600000    # 14.0f
+
+    const/4 v2, 0x0
+
+    .line 163
+    if-eqz p0, :cond_14
+
+    if-eqz p1, :cond_14
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    if-eqz v0, :cond_14
+
+    invoke-static {}, Lcom/isaigu/gymapp/bodytech/SuitStandard;->unlocked()Z
+
+    move-result v0
+
+    if-nez v0, :cond_16
+
+    :cond_14
+    const/4 v0, 0x0
+
+    .line 187
+    :goto_15
+    return-object v0
+
+    .line 164
+    :cond_16
+    invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->init(Landroid/content/Context;)V
+
+    .line 165
+    new-instance v0, Landroid/widget/LinearLayout;
+
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 166
+    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 167
+    const/16 v1, 0x10
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 168
+    const-string v1, "xems_suit_standard_switch"
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
+
+    .line 169
+    const-string v1, "\u041a\u043e\u0441\u0442\u044e\u043c"
+
+    const-string v3, "Suit"
+
+    invoke-static {v1, v3}, Lcom/isaigu/gymapp/widget/XemsLang;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    sget v3, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
+
+    invoke-static {p0, v1, v8, v3, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    .line 170
+    const/high16 v3, 0x41200000    # 10.0f
+
+    invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v3
+
+    invoke-virtual {v1, v2, v2, v3, v2}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 171
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 172
+    new-instance v3, Lcom/isaigu/gymapp/bodytech/SuitStandard$Mini;
+
+    invoke-direct {v3, p0, p1, p2}, Lcom/isaigu/gymapp/bodytech/SuitStandard$Mini;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/isaigu/gymapp/train/model/TrainItem;)V
+
+    move v1, v2
+
+    .line 173
+    :goto_4b
+    const/4 v4, 0x2
+
+    if-ge v1, v4, :cond_9c
+
+    .line 174
+    const-string v4, ""
+
+    const/high16 v5, 0x41800000    # 16.0f
+
+    sget v6, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
+
+    invoke-static {p0, v4, v5, v6, v9}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
+
+    move-result-object v4
+
+    .line 175
+    const/16 v5, 0x11
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 176
+    const/high16 v5, 0x42c00000    # 96.0f
+
+    invoke-static {p0, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v5
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setMinWidth(I)V
+
+    .line 177
+    invoke-static {p0, v8}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v5
+
+    invoke-static {p0, v8}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v6
+
+    invoke-virtual {v4, v5, v2, v6, v2}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 178
+    new-instance v5, Lcom/isaigu/gymapp/bodytech/SuitStandard$MiniPick;
+
+    invoke-direct {v5, v3, v1}, Lcom/isaigu/gymapp/bodytech/SuitStandard$MiniPick;-><init>(Lcom/isaigu/gymapp/bodytech/SuitStandard$Mini;I)V
+
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 179
+    invoke-static {v4}, Lcom/isaigu/gymapp/widget/XemsUi;->pressable(Landroid/view/View;)V
+
+    .line 180
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v6, -0x2
+
+    const/high16 v7, 0x42300000    # 44.0f
+
+    .line 181
+    invoke-static {p0, v7}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v7
+
+    invoke-direct {v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 182
+    if-ne v1, v9, :cond_92
+
+    const/high16 v6, 0x41000000    # 8.0f
+
+    invoke-static {p0, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v6
+
+    iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    .line 183
+    :cond_92
+    invoke-virtual {v0, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 184
+    iget-object v5, v3, Lcom/isaigu/gymapp/bodytech/SuitStandard$Mini;->tiles:[Landroid/widget/TextView;
+
+    aput-object v4, v5, v1
+
+    .line 173
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_4b
+
+    .line 186
+    :cond_9c
+    invoke-virtual {v3}, Lcom/isaigu/gymapp/bodytech/SuitStandard$Mini;->render()V
+
+    goto/16 :goto_15
 .end method
 
 .method public static device(Lcom/isaigu/gymapp/bean/DeviceBean;)V
@@ -210,7 +415,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 148
+    .line 272
     :try_start_1
     sget-object v0, Lcom/isaigu/gymapp/bodytech/SuitStandard;->column:Ljava/lang/ref/WeakReference;
 
@@ -226,21 +431,21 @@
 
     move-object v2, v0
 
-    .line 149
+    .line 273
     :goto_e
     if-nez v2, :cond_13
 
-    .line 155
+    .line 279
     :goto_10
     return-void
 
     :cond_11
     move-object v2, v1
 
-    .line 148
+    .line 272
     goto :goto_e
 
-    .line 150
+    .line 274
     :cond_13
     if-eqz p0, :cond_24
 
@@ -249,18 +454,18 @@
     :goto_17
     iput-object v0, v2, Lcom/isaigu/gymapp/bodytech/SuitStandard$Col;->mac:Ljava/lang/String;
 
-    .line 151
+    .line 275
     invoke-virtual {v2}, Lcom/isaigu/gymapp/bodytech/SuitStandard$Col;->render()V
     :try_end_1c
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_1c} :catch_1d
 
     goto :goto_10
 
-    .line 152
+    .line 276
     :catch_1d
     move-exception v0
 
-    .line 153
+    .line 277
     const-string v1, "SuitStandard.device"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -270,8 +475,39 @@
     :cond_24
     move-object v0, v1
 
-    .line 150
+    .line 274
     goto :goto_17
+.end method
+
+.method public static editing(Lcom/isaigu/gymapp/train/model/TrainItem;)V
+    .registers 3
+
+    .prologue
+    .line 127
+    if-eqz p0, :cond_10
+
+    new-instance v0, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v0, p0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    :goto_7
+    sput-object v0, Lcom/isaigu/gymapp/bodytech/SuitStandard;->editing:Ljava/lang/ref/WeakReference;
+
+    .line 128
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    sput-wide v0, Lcom/isaigu/gymapp/bodytech/SuitStandard;->editingAt:J
+
+    .line 129
+    return-void
+
+    .line 127
+    :cond_10
+    const/4 v0, 0x0
+
+    goto :goto_7
 .end method
 
 .method public static get(Ljava/lang/String;)I
@@ -282,7 +518,7 @@
 
     const/4 v1, 0x0
 
-    .line 91
+    .line 93
     if-eqz p0, :cond_a
 
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/SuitStandard;->unlocked()Z
@@ -294,12 +530,12 @@
     :cond_a
     move v0, v1
 
-    .line 94
+    .line 96
     :cond_b
     :goto_b
     return v0
 
-    .line 92
+    .line 94
     :cond_c
     const/4 v2, 0x0
 
@@ -307,7 +543,7 @@
 
     move-result-object v3
 
-    .line 93
+    .line 95
     invoke-static {p0}, Lcom/isaigu/gymapp/bodytech/WiBridge;->isWiemsMac(Ljava/lang/String;)Z
 
     move-result v2
@@ -316,7 +552,7 @@
 
     move v2, v0
 
-    .line 94
+    .line 96
     :goto_18
     if-eqz v3, :cond_24
 
@@ -338,22 +574,199 @@
     :cond_26
     move v2, v1
 
-    .line 93
+    .line 95
     goto :goto_18
+.end method
+
+.method public static inDialog(Landroid/view/ViewGroup;)V
+    .registers 7
+
+    .prologue
+    const/4 v0, 0x0
+
+    .line 137
+    if-eqz p0, :cond_9
+
+    :try_start_3
+    invoke-static {}, Lcom/isaigu/gymapp/bodytech/SuitStandard;->unlocked()Z
+
+    move-result v1
+
+    if-nez v1, :cond_a
+
+    .line 156
+    :cond_9
+    :goto_9
+    return-void
+
+    .line 138
+    :cond_a
+    sget-object v1, Lcom/isaigu/gymapp/bodytech/SuitStandard;->editing:Ljava/lang/ref/WeakReference;
+
+    if-eqz v1, :cond_86
+
+    sget-object v0, Lcom/isaigu/gymapp/bodytech/SuitStandard;->editing:Ljava/lang/ref/WeakReference;
+
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/isaigu/gymapp/train/model/TrainItem;
+
+    move-object v1, v0
+
+    .line 139
+    :goto_17
+    if-eqz v1, :cond_9
+
+    iget-object v0, v1, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
+
+    if-eqz v0, :cond_9
+
+    iget-object v0, v1, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
+
+    iget-object v0, v0, Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;->macAddress:Ljava/lang/String;
+
+    if-eqz v0, :cond_9
+
+    .line 140
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    sget-wide v4, Lcom/isaigu/gymapp/bodytech/SuitStandard;->editingAt:J
+
+    sub-long/2addr v2, v4
+
+    const-wide/16 v4, 0xfa0
+
+    cmp-long v0, v2, v4
+
+    if-gtz v0, :cond_9
+
+    .line 143
+    const/4 v0, 0x0
+
+    sput-object v0, Lcom/isaigu/gymapp/bodytech/SuitStandard;->editing:Ljava/lang/ref/WeakReference;
+
+    .line 144
+    iget-object v0, v1, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
+
+    iget-object v0, v0, Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;->macAddress:Ljava/lang/String;
+
+    invoke-static {v0}, Lcom/isaigu/gymapp/bodytech/BtBridge;->isBodytechMac(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    const-string v0, "xems_suit_standard_switch"
+
+    invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v0
+
+    if-nez v0, :cond_9
+
+    .line 145
+    const-string v0, "xems_param_header"
+
+    invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+
+    move-result-object v0
+
+    .line 146
+    instance-of v2, v0, Landroid/widget/LinearLayout;
+
+    if-eqz v2, :cond_9
+
+    .line 147
+    check-cast v0, Landroid/widget/LinearLayout;
+
+    .line 148
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    iget-object v3, v1, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
+
+    iget-object v3, v3, Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;->macAddress:Ljava/lang/String;
+
+    invoke-static {v2, v3, v1}, Lcom/isaigu/gymapp/bodytech/SuitStandard;->chooser(Landroid/content/Context;Ljava/lang/String;Lcom/isaigu/gymapp/train/model/TrainItem;)Landroid/view/View;
+
+    move-result-object v1
+
+    .line 149
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v3, -0x2
+
+    const/4 v4, -0x2
+
+    invoke-direct {v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 151
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->getContext()Landroid/content/Context;
+
+    move-result-object v3
+
+    const/high16 v4, 0x41400000    # 12.0f
+
+    invoke-static {v3, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v3
+
+    iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+
+    .line 152
+    const/4 v3, 0x0
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
+
+    move-result v4
+
+    add-int/lit8 v4, v4, -0x1
+
+    invoke-static {v3, v4}, Ljava/lang/Math;->max(II)I
+
+    move-result v3
+
+    invoke-virtual {v0, v1, v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+    :try_end_7e
+    .catch Ljava/lang/Throwable; {:try_start_3 .. :try_end_7e} :catch_7f
+
+    goto :goto_9
+
+    .line 153
+    :catch_7f
+    move-exception v0
+
+    .line 154
+    const-string v1, "SuitStandard.inDialog"
+
+    invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    goto :goto_9
+
+    :cond_86
+    move-object v1, v0
+
+    .line 138
+    goto :goto_17
 .end method
 
 .method static key(Ljava/lang/String;)Ljava/lang/String;
     .registers 5
 
     .prologue
-    .line 78
+    .line 80
     new-instance v1, Ljava/lang/StringBuilder;
 
     const-string v0, "std_"
 
     invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    .line 79
+    .line 81
     const/4 v0, 0x0
 
     :goto_8
@@ -365,7 +778,7 @@
 
     if-ge v0, v2, :cond_2e
 
-    .line 80
+    .line 82
     invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
 
     move-result v2
@@ -374,7 +787,7 @@
 
     move-result v2
 
-    .line 81
+    .line 83
     const/16 v3, 0x30
 
     if-lt v2, v3, :cond_20
@@ -395,13 +808,13 @@
     :cond_28
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 79
+    .line 81
     :cond_2b
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_8
 
-    .line 83
+    .line 85
     :cond_2e
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -416,13 +829,13 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 122
+    .line 246
     const/4 v2, 0x0
 
     :try_start_2
     sput-object v2, Lcom/isaigu/gymapp/bodytech/SuitStandard;->column:Ljava/lang/ref/WeakReference;
 
-    .line 123
+    .line 247
     if-eqz p0, :cond_c
 
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/SuitStandard;->unlocked()Z
@@ -431,18 +844,18 @@
 
     if-nez v2, :cond_d
 
-    .line 143
+    .line 267
     :cond_c
     :goto_c
     return-void
 
-    .line 124
+    .line 248
     :cond_d
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v4
 
-    .line 125
+    .line 249
     invoke-virtual {v4}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -459,7 +872,7 @@
 
     move-result v2
 
-    .line 126
+    .line 250
     if-eqz v2, :cond_27
 
     invoke-virtual {p0, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -469,7 +882,7 @@
     :cond_27
     move-object v3, v1
 
-    .line 127
+    .line 251
     :goto_28
     if-eqz v3, :cond_51
 
@@ -481,14 +894,14 @@
 
     if-eqz v1, :cond_51
 
-    .line 128
+    .line 252
     invoke-virtual {v3}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v1
 
     check-cast v1, Landroid/view/View;
 
-    .line 129
+    .line 253
     instance-of v2, v1, Landroid/widget/LinearLayout;
 
     if-eqz v2, :cond_90
@@ -511,7 +924,7 @@
 
     move-object v2, v0
 
-    .line 130
+    .line 254
     invoke-virtual {v2}, Landroid/widget/LinearLayout;->getChildCount()I
 
     move-result v2
@@ -520,7 +933,7 @@
 
     if-lt v2, v5, :cond_90
 
-    .line 133
+    .line 257
     :cond_51
     if-eqz v3, :cond_c
 
@@ -532,32 +945,32 @@
 
     if-eqz v1, :cond_c
 
-    .line 134
+    .line 258
     invoke-virtual {v3}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v1
 
     check-cast v1, Landroid/widget/LinearLayout;
 
-    .line 135
+    .line 259
     const-string v2, "xems_suit_standard"
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
     move-result-object v2
 
-    .line 136
+    .line 260
     if-eqz v2, :cond_6c
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
 
-    .line 137
+    .line 261
     :cond_6c
     new-instance v2, Lcom/isaigu/gymapp/bodytech/SuitStandard$Col;
 
     invoke-direct {v2, v4, v3}, Lcom/isaigu/gymapp/bodytech/SuitStandard$Col;-><init>(Landroid/content/Context;Landroid/view/View;)V
 
-    .line 138
+    .line 262
     iget-object v4, v2, Lcom/isaigu/gymapp/bodytech/SuitStandard$Col;->view:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->indexOfChild(Landroid/view/View;)I
@@ -572,7 +985,7 @@
 
     invoke-virtual {v1, v4, v5, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
-    .line 139
+    .line 263
     new-instance v1, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v1, v2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -583,11 +996,11 @@
 
     goto :goto_c
 
-    .line 140
+    .line 264
     :catch_88
     move-exception v1
 
-    .line 141
+    .line 265
     const-string v2, "SuitStandard.picker"
 
     invoke-static {v2, v1}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -597,7 +1010,7 @@
     :cond_90
     move-object v3, v1
 
-    .line 132
+    .line 256
     goto :goto_28
 .end method
 
@@ -609,7 +1022,7 @@
 
     const/4 v4, 0x0
 
-    .line 66
+    .line 68
     sget-object v0, Lcom/isaigu/gymapp/bodytech/SuitStandard;->app:Landroid/content/Context;
 
     if-nez v0, :cond_14
@@ -629,13 +1042,13 @@
     :cond_12
     sput-object p0, Lcom/isaigu/gymapp/bodytech/SuitStandard;->app:Landroid/content/Context;
 
-    .line 67
+    .line 69
     :cond_14
     sget-object v0, Lcom/isaigu/gymapp/bodytech/SuitStandard;->app:Landroid/content/Context;
 
     if-nez v0, :cond_37
 
-    .line 69
+    .line 71
     :try_start_18
     const-string v0, "android.app.ActivityThread"
 
@@ -663,7 +1076,7 @@
 
     move-result-object v0
 
-    .line 70
+    .line 72
     instance-of v2, v0, Landroid/content/Context;
 
     if-eqz v2, :cond_37
@@ -674,7 +1087,7 @@
     :try_end_37
     .catch Ljava/lang/Throwable; {:try_start_18 .. :try_end_37} :catch_46
 
-    .line 74
+    .line 76
     :cond_37
     :goto_37
     sget-object v0, Lcom/isaigu/gymapp/bodytech/SuitStandard;->app:Landroid/content/Context;
@@ -697,7 +1110,7 @@
 
     goto :goto_3c
 
-    .line 71
+    .line 73
     :catch_46
     move-exception v0
 
@@ -710,22 +1123,22 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 98
+    .line 100
     invoke-static {p0}, Lcom/isaigu/gymapp/bodytech/SuitStandard;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v1
 
-    .line 99
+    .line 101
     if-eqz v1, :cond_9
 
     if-nez p1, :cond_a
 
-    .line 101
+    .line 103
     :cond_9
     :goto_9
     return-void
 
-    .line 100
+    .line 102
     :cond_a
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
@@ -762,7 +1175,7 @@
 
     const/4 v3, 0x1
 
-    .line 106
+    .line 108
     if-ne p1, v3, :cond_f
 
     if-eqz p0, :cond_f
@@ -776,12 +1189,12 @@
 
     if-ge v1, v2, :cond_10
 
-    .line 115
+    .line 117
     :cond_f
     :goto_f
     return-void
 
-    .line 108
+    .line 110
     :cond_10
     invoke-virtual {p0}, Lcom/clj/fastble/data/BleDevice;->getMac()Ljava/lang/String;
 
@@ -805,12 +1218,12 @@
 
     if-nez v1, :cond_f
 
-    .line 109
+    .line 111
     const/16 v1, 0xa
 
     new-array v1, v1, [B
 
-    .line 110
+    .line 112
     const/4 v2, 0x1
 
     const/4 v3, 0x0
@@ -819,7 +1232,7 @@
 
     invoke-static {p2, v2, v1, v3, v4}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 111
+    .line 113
     :goto_31
     if-ge v0, v5, :cond_f
 
@@ -839,11 +1252,11 @@
 
     goto :goto_31
 
-    .line 112
+    .line 114
     :catch_40
     move-exception v0
 
-    .line 113
+    .line 115
     const-string v1, "SuitStandard.toSuit"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -857,7 +1270,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 57
+    .line 59
     :try_start_1
     const-string v1, "com.isaigu.gymapp.widget.XemsLocalStore"
 
@@ -881,12 +1294,12 @@
 
     new-array v3, v3, [Ljava/lang/Object;
 
-    .line 58
+    .line 60
     invoke-virtual {v1, v2, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
-    .line 59
+    .line 61
     sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     invoke-virtual {v2, v1}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
@@ -895,11 +1308,11 @@
 
     move-result v0
 
-    .line 61
+    .line 63
     :goto_1e
     return v0
 
-    .line 60
+    .line 62
     :catch_1f
     move-exception v1
 

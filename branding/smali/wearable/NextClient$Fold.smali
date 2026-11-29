@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 549
+    .line 558
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 550
+    .line 559
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/NextClient$Fold;->target:Landroid/view/View;
 
-    .line 551
+    .line 560
     return-void
 .end method
 
@@ -44,7 +44,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 555
+    .line 564
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/NextClient$Fold;->target:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
@@ -55,7 +55,7 @@
 
     const/4 v0, 0x1
 
-    .line 556
+    .line 565
     :goto_a
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/NextClient$Fold;->target:Landroid/view/View;
 
@@ -64,28 +64,28 @@
     :goto_e
     invoke-virtual {v2, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 557
+    .line 566
     if-eqz v0, :cond_18
 
-    .line 558
+    .line 567
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/NextClient$Fold;->target:Landroid/view/View;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->enter(Landroid/view/View;)V
 
-    .line 560
+    .line 569
     :cond_18
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 561
+    .line 570
     return-void
 
     :cond_1c
     move v0, v1
 
-    .line 555
+    .line 564
     goto :goto_a
 
-    .line 556
+    .line 565
     :cond_1e
     const/16 v1, 0x8
 

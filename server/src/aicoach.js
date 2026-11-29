@@ -376,7 +376,10 @@ export async function liveTurn(env, body, fetchImpl = fetch, ts = Date.now()) {
   const c = await command(env, body, fetchImpl, ts);
   const k = c.command;
   if (!k.coach && (k.commands.length || k.actions.length)) return { model: c.model, command: k };
-  return coach(env, body, fetchImpl, ts);
+  const r = await coach(env, body, fetchImpl, ts);
+  // two calls in a row (the reader, then the coach): ai_log shows it apart
+  if (c.model !== 'route' && c.model !== 'cache') r.route = 'reader+' + r.route;
+  return r;
 }
 
 // ================================================================ the AI's own workout (owner, 1.1.538)

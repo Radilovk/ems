@@ -216,8 +216,12 @@ public class AppTest {
         s.setZone(8, 50);                                // Ръце → unit channel 4: 50 % × 40 % = 20 % → byte 4
         s.start(1000);
         eq("waits for the count-down", Session.IDLE, s.state());
-        eq("start ops (Ru 1 s, nothing in the pause)", "[012955040401007e050204, 0205000000000000" + "00a5a0, 037f7f6d497f7f64527f52, 0000000000000000000000, 0425]",
+        // v1.43: the vendor's double-arm — first the program block (program, rest, widths, 0), NO "25" yet …
+        eq("first arm (no \"25\" yet)", "[012955040401007e050204, 0205000000000000" + "00a5a0, 037f7f6d497f7f64527f52, 0000000000000000000000]",
                 drain(s, 1000));
+        s.tick(3000);                                   // … ~1.7 s settle, then the SAME block again + "25" (as the vendor)
+        eq("second arm + \"25\" after the settle", "[012955040401007e050204, 0205000000000000" + "00a5a0, 037f7f6d497f7f64527f52, 0000000000000000000000, 0425]",
+                drain(s, 3000));
         s.runNotify(new byte[] {1}, 5100);
         s.tick(5100);
         eq("running", Session.RUNNING, s.state());
@@ -238,10 +242,12 @@ public class AppTest {
         s.pause(13500);
         eq("pause → 0 + stop", "[0000000000000000000000, 0400]", drain(s, 13500));
         s.start(14000);
-        drain(s, 14000);
-        s.runNotify(new byte[] {1}, 14600);              // a "01" left from before the stop …
-        s.tick(14600);
-        eq("… does not end the new count-down", "[]", drain(s, 14600));
+        drain(s, 14000);                                 // the first arm (program block, no "25" yet)
+        s.tick(15800);                                   // the settle → the second arm + "25"
+        drain(s, 15800);
+        s.runNotify(new byte[] {1}, 16000);              // a "01" too soon after "25" (leftover) …
+        s.tick(16000);
+        eq("… does not end the new count-down", "[]", drain(s, 16000));
         s.runNotify(new byte[] {1}, 18100);
         s.tick(18100);
         eq("resume: the strengths again", "003232b232b219b2b23232", drain(s, 18100).get(2));
@@ -249,7 +255,9 @@ public class AppTest {
         eq("unit stop seen", Session.PAUSED + " true", s.state() + " " + s.takeUnitStopped());
         eq("… and it gets 0 + stop", "[0000000000000000000000, 0400]", drain(s, 19000));
         s.start(20000);
-        eq("▶ arms it again", "0425", drain(s, 20000).get(4));
+        drain(s, 20000);                                 // the first arm …
+        s.tick(21800);                                   // … the settle, then the second arm + "25"
+        eq("▶ arms it again", "0425", drain(s, 21800).get(4));
         // the unit's check bits = the vendor's own frames from the capture, byte for byte
         eq("vendor frame 1", "0009000000800000800000", hex(com.isaigu.gymapp.bodytech.WiProto.currents(new int[] {9, 0, 0, 0, 0, 0, 0, 0, 0, 0})));
         eq("vendor frame 2", "00120f0f8f0f0f0f8f0c00", hex(com.isaigu.gymapp.bodytech.WiProto.currents(new int[] {18, 15, 15, 15, 15, 15, 15, 15, 12, 0})));
@@ -292,7 +300,9 @@ public class AppTest {
         sm.setStrength(100);
         sm.setZone(2, 50);                               // Седалище: part 6 → unit channel 4 after the swap
         sm.start(1000);
-        drain(sm, 1000);
+        drain(sm, 1000);                                 // first arm
+        sm.tick(3000);                                   // settle → second arm + "25"
+        drain(sm, 3000);
         sm.runNotify(new byte[] {1}, 5100);
         sm.tick(5100);
         eq("Седалище goes out on channel 4 (50 % → 63)", hex(com.isaigu.gymapp.bodytech.WiProto.currents(new int[] {0, 0, 0, 0, 63, 0, 0, 0, 0, 0})),
@@ -325,7 +335,9 @@ public class AppTest {
         w.linked();
         drain(w, 0);
         w.start(-4000);
-        drain(w, -4000);
+        drain(w, -4000);                                 // first arm
+        w.tick(-2000);                                   // settle → second arm + "25"
+        drain(w, -2000);
         w.runNotify(new byte[] {1}, 100);
         w.tick(100);
         List<String> wl = drain(w, 100);
@@ -345,6 +357,8 @@ public class AppTest {
         d.start(-4000);
         List<String> ds = drain(d, -4000);
         eq("dbl rest", "02073c000000000000a59e", ds.get(1));
+        d.tick(-2000);                                   // settle → second arm + "25"
+        drain(d, -2000);
         d.runNotify(new byte[] {1}, 100);
         d.tick(100);
         drain(d, 100);
@@ -381,6 +395,8 @@ public class AppTest {
         List<String> co = drain(cs, -4000);
         eq("cardio program 7 Hz 20/10", "012907140a00007e0502", co.get(0).substring(0, 20));
         eq("cardio rest = 7 Hz 100 %", "020764", co.get(1).substring(0, 6));
+        cs.tick(-2000);                                  // settle → second arm + "25"
+        drain(cs, -2000);
         cs.runNotify(new byte[] {1}, 100);
         cs.tick(100);
         drain(cs, 100);
@@ -404,6 +420,8 @@ public class AppTest {
         eq("plan sets the time", 25 * 60, ps.secondsLeft(0));
         ps.start(-4000);
         eq("warm-up 5 Hz 10/1", "0129050a0100007e0502", drain(ps, -4000).get(0).substring(0, 20));
+        ps.tick(-2000);                                  // settle → second arm + "25"
+        drain(ps, -2000);
         ps.runNotify(new byte[] {1}, 100);
         ps.tick(100);
         List<String> w0 = drain(ps, 100);

@@ -68,7 +68,7 @@ final class Session {
     static final int ACK_TIMEOUT_MS = 1500, LEVELS_GAP_MS = 800, LEVELS_SETTLE_MS = 300;
     /** The unit's top strength byte (the vendor's 100 %). */
     static final int UNIT_MAX = WiProto.UNIT_MAX;
-    private static final int WI_IDLE = 0, WI_COUNT = 1, WI_RUN = 2;
+    private static final int WI_IDLE = 0, WI_COUNT = 1, WI_RUN = 2, WI_ARM = 3;
     private static final int T_PLAIN = 0, T_LEVELS = 1, T_PROG = 2;
 
     private static final class Item {
@@ -332,14 +332,16 @@ final class Session {
                 log("quota key active: the vendor's Dur " + DUR_VENDOR + " (was " + dur + ")");
                 dur = DUR_VENDOR;
             }
-            // the unit gets the program and starts its count-down now; the clock runs when the unit does (tick)
-            push(program(WiProto.PHASE_ARM), T_PROG);
-            push(rest(cur), T_PROG);
-            push(WiProto.widths(muscleOfChannel()), T_PROG);
-            push(WiProto.zero(), T_PROG);
-            push(WiProto.run(true), T_PROG);
-            wi = WI_COUNT;
+            // v1.43: arm the unit the way the vendor's own app does (capture 2, 2026-11-28) — send the program
+            // block, wait ~1.7 s, send the SAME block again, and only THEN "25". Our old single-arm + immediate
+            // "25" made THIS unit refuse the start with "02" in ~40 ms; the vendor's run characteristic in the
+            // capture only ever gives "01"/"00", never "02", at the same minutes counter (73226, over the old
+            // assumed 73200 "cap") — so the "02" was the start sequence, not a minutes quota. tick() sends the
+            // second arm + "25" once WI_ARM has waited {@link #ARM_GAP_MS}. The clock runs when the unit does.
+            sendArmBlock();
+            wi = WI_ARM;
             wiGo = false;
+            armAt = now;
             wiAt = now;
             countCode = -1;
             durTries = 0;
@@ -367,6 +369,22 @@ final class Session {
         levels();                                       // WiEMS: the unit rises by itself (Ru) — as the vendor
     }
 
+    /**
+     * v1.43 — the vendor's double-arm: the program block (program, rest, widths, currents=0). start() and rearm()
+     * send it once, then {@link #tick()} sends it again + "25" after {@link #ARM_GAP_MS} (so the unit's program is
+     * latched before the start, as the vendor's own app does). Zero current throughout — no output on the body.
+     */
+    private void sendArmBlock() {
+        push(program(WiProto.PHASE_ARM), T_PROG);
+        push(rest(cur), T_PROG);
+        push(WiProto.widths(muscleOfChannel()), T_PROG);
+        push(WiProto.zero(), T_PROG);
+    }
+
+    /** v1.43: the settle between the first arm and the second arm + "25" (vendor capture 2: a ~1.3–1.9 s gap). */
+    static final long ARM_GAP_MS = 1500;
+    private long armAt;
+
     /** The unit's rest: continuous = the same Hz at full; the double impulse's Hz and %; else 0 % (nothing). */
     private static byte[] rest(Program p) {
         if (p.cont) return WiProto.rest(p.hz, 100);
@@ -382,13 +400,13 @@ final class Session {
     void pause(long now) {
         log("PAUSE (state " + state + ", unit " + wi + ")");
         startWanted = false;
-        if (kind == Dev.WIEMS && wi == WI_COUNT && state != RUNNING) {    // cancelled in the count-down: what was not sent never goes
+        if (kind == Dev.WIEMS && (wi == WI_COUNT || wi == WI_ARM) && state != RUNNING) {    // cancelled while arming / counting down: what was not sent never goes
             dropQueued(T_PROG);
             push(WiProto.zero(), T_PLAIN);
             stopUnit();
         }
         if (state != RUNNING) return;
-        if (kind == Dev.WIEMS && wi == WI_COUNT) dropQueued(T_PROG);    // a re-arm under way never goes on
+        if (kind == Dev.WIEMS && (wi == WI_COUNT || wi == WI_ARM)) dropQueued(T_PROG);    // a re-arm under way never goes on
         rearm = false;
         remainMs = Math.max(0, endMs - now);
         state = PAUSED;
@@ -403,7 +421,7 @@ final class Session {
         state = IDLE;
         on = false;
         remainMs = 0;
-        if (was && kind == Dev.WIEMS && wi == WI_COUNT) dropQueued(T_PROG);
+        if (was && kind == Dev.WIEMS && (wi == WI_COUNT || wi == WI_ARM)) dropQueued(T_PROG);
         rearm = false;
         if (was) outputsOff(true);
         else if (wi != WI_IDLE) {
@@ -445,6 +463,15 @@ final class Session {
         }
         // the count-down is over at the unit's first "01" (the vendor waits for it), else after 6 s; then, as the
         // vendor: strengths 0, the program with phase 0 — and start() sends the strengths
+        // v1.43: the vendor's double-arm — the first arm block has drained and settled ~1.7 s; now send the SAME
+        // block again and "25". This is what makes the unit accept the start ("01") instead of refusing ("02").
+        if (wi == WI_ARM && !progQueued() && now - armAt >= ARM_GAP_MS) {
+            sendArmBlock();
+            push(WiProto.run(true), T_PROG);
+            wi = WI_COUNT;
+            wiGo = false;
+            wiAt = now;
+        }
         // v1.19 (owner: "it links, ▶ does nothing, its LEDs stay dark"): with the run notifications on, a unit
         // that took "25" and gave no "01" in NO_START_MS did NOT start — say so instead of running the clock blind
         if (wi == WI_COUNT && !progQueued() && !wiGo && runNotifyArmed && now - wiAt >= NO_START_MS) {
@@ -574,13 +601,10 @@ final class Session {
         push(WiProto.zero(), T_PLAIN);
         sent = null;
         push(WiProto.run(false), T_PLAIN);
-        push(program(WiProto.PHASE_ARM), T_PROG);
-        push(rest(cur), T_PROG);
-        push(WiProto.widths(muscleOfChannel()), T_PROG);
-        push(WiProto.zero(), T_PROG);
-        push(WiProto.run(true), T_PROG);
-        wi = WI_COUNT;
+        sendArmBlock();                                 // v1.43: double-arm on a re-arm too (tick sends arm 2 + "25")
+        wi = WI_ARM;
         wiGo = false;
+        armAt = now;
         wiAt = now;
         countCode = -1;
         durTries = 0;
@@ -720,11 +744,9 @@ final class Session {
         dur = next;
         dropQueued(T_PROG);
         push(WiProto.run(false), T_PROG);
-        push(program(WiProto.PHASE_ARM), T_PROG);
-        push(rest(cur), T_PROG);
-        push(WiProto.widths(muscleOfChannel()), T_PROG);
-        push(WiProto.zero(), T_PROG);
-        push(WiProto.run(true), T_PROG);
+        sendArmBlock();                                 // v1.43: double-arm here too (tick sends arm 2 + "25")
+        wi = WI_ARM;
+        armAt = now;
         wiAt = now;
         wiGo = false;
         countCode = -1;
@@ -860,7 +882,7 @@ final class Session {
     }
 
     boolean preparing() {
-        return wi == WI_COUNT || progQueued();
+        return wi == WI_COUNT || wi == WI_ARM || progQueued();
     }
 
     int battery() {

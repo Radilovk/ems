@@ -958,6 +958,12 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L54 ## Languages (1.1.160-ai)
   - L60 ## One training, shown at the end (1.1.162-ai)
 
+`docs/xbody-go.md` (25L)
+  - L1 # XBody Go (Actiwear G2, Windows tablet) — what is known, plan
+  - L5 ## Facts (sources: FDA K242926 / K221200, xbodyworld accessories, owner's photo 2026-11-28)
+  - L17 ## Unknown
+  - L20 ## Plan
+
 `docs/xbody-os.md` (72L)
   - L1 # XBody unit — operating system map
   - L8 ## Platform

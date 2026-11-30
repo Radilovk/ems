@@ -22,3 +22,10 @@ GATT services / characteristics, frame format, pairing / NFC key exchange, how 6
 2. Static analysis: UUIDs, frame builders, constants (as for Newave, `docs/xbody-protocol.md`).
 3. If not enough: nRF Connect scan of an Actiwear, then BLE capture (`wiems/pklg_att.py` reads HCI logs).
 4. Driver as one more suit (pattern: `bodytech/`, `wiems/`), simulator first (`scripts/ble-sim`).
+
+## Public search, done 2026-11-30 (nothing usable)
+No GitHub project, SDK, manual, FCC/SIG listing or installer for XBody / Actiwave / Actiwear exists publicly.
+The app ships on the tablet; updates are installed remotely by XBody support (xbodyworks.dk Actiwave update page),
+so the package is only obtainable from the distributor / support or from the tablet itself.
+FDA K221200: the Go has a **"Go out" mode** (free customised training, new vs Newave) and cites WiemsPro (K181955)
+as a reference device (regulatory only). Wi-Fi vs BLE differs between filings; owner confirms BLE.

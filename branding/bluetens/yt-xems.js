@@ -284,11 +284,28 @@
   let V = null;
   let hold = true;                 // XEMS decides when it plays (YouTube's autoplay is held)
   let adMuted = false;
+  // A paused video is not buffered by YouTube: once per clip it plays a moment silently, then waits at 0, ready
+  let primed = false, priming = false;
+  function prime(v) {
+    primed = true;
+    priming = true;
+    const done = () => {
+      if (!priming) return;
+      priming = false;
+      try { v.pause(); v.currentTime = 0; if (!adMuted) v.muted = false; } catch (e) { /* */ }
+    };
+    const tu = () => { if (v.currentTime > 0.3) { v.removeEventListener('timeupdate', tu); done(); } };
+    v.addEventListener('timeupdate', tu);
+    setTimeout(done, 5000);
+    try { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => { priming = false; }); } catch (e) { priming = false; }
+  }
   const vid = () => {
     const v = document.querySelector('video');
     if (v && v !== V) {
       V = v;
-      v.addEventListener('play', () => { if (hold && !adShowing()) { try { v.pause(); } catch (e) { /* */ } } });
+      primed = false;
+      v.addEventListener('play', () => { if (hold && !priming && !adShowing()) { try { v.pause(); } catch (e) { /* */ } } });
+      v.addEventListener('loadstart', () => { primed = false; });
       v.addEventListener('ended', () => { if (L) learnEnd(); });
     }
     return V;
@@ -310,6 +327,7 @@
   // 0 none · 1 loading · 2 ready (paused) · 3 playing · 4 buffering · 5 ad · 6 ended · 7 error
   function state(v) {
     if (adShowing()) return 5;
+    if (priming) return 1;
     if (v.error) return 7;
     if (v.ended) return 6;
     if (!v.paused) return v.readyState < 3 ? 4 : 3;
@@ -324,6 +342,7 @@
     if (!v) { b.t(-1, 0, 1, 1, videoId(), document.title || ''); return; }
     if (adShowing()) skipAd(v);
     else if (adMuted) { adMuted = false; v.muted = false; }
+    if (hold && !primed && !adShowing() && v.readyState >= 1) prime(v);
     b.t(v.currentTime, isFinite(v.duration) ? v.duration : 0, state(v), v.playbackRate, videoId(), document.title || '');
     const now = Date.now();
     if (L && L.rows.length && now - lastRows > 700) {
@@ -369,7 +388,7 @@
   }
 
   window.XEMSYT = {
-    play() { hold = false; const v = vid(); if (v) { if (ctx) ctx.resume(); if (out) out.gain.value = 1; v.play(); } },
+    play() { hold = false; priming = false; const v = vid(); if (v) { if (ctx) ctx.resume(); if (out) out.gain.value = 1; v.muted = false; v.play(); } },
     pause() { hold = true; const v = vid(); if (v) v.pause(); },
     seek(ms) { const v = vid(); if (v) v.currentTime = Math.max(0, ms / 1000); },
     rate(r) { const v = vid(); if (v) v.playbackRate = r; },
@@ -411,6 +430,8 @@
       src.connect(proc);
       proc.connect(ctx.destination);
       hold = false;
+      priming = false;
+      v.muted = false;
       v.playbackRate = rate;
       v.currentTime = 0;
       ctx.resume();

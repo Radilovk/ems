@@ -57,6 +57,17 @@ public final class BluetensShell {
     public boolean running;
     /** Files {@link #upload}ed and confirmed on the pad (same md5, or sent). */
     public int filesDone;
+    /** The conversation, newest last (→ sent, ← heard, ⌛ no answer): what the pad really says, for the trainer. */
+    public final List<String> log = new ArrayList<String>();
+    long t0 = System.currentTimeMillis();
+
+    void note(String s) {
+        long ms = System.currentTimeMillis() - t0;
+        log.add(String.format(Locale.ROOT, "%6.1f  %s", ms / 1000.0, s));
+        if (log.size() > 120) {
+            log.remove(0);
+        }
+    }
     /** Seconds the pad says the program has run (from {@code >stat}). */
     public int tickS;
     public boolean uploading;
@@ -261,6 +272,7 @@ public final class BluetensShell {
             uploading = true;
             ev.onUpload(this, true);
             send(cur.cmd);
+            note("→ [" + cur.content.length + " B програма]");
             io.send(cur.content);
         } else if (cur.kind == FLUSH) {
             io.send(ascii("\r\n"));
@@ -274,6 +286,7 @@ public final class BluetensShell {
     }
 
     void send(String s) {
+        note("→ " + s);
         io.send(ascii(s + "\r\n"));
     }
 
@@ -293,6 +306,7 @@ public final class BluetensShell {
             return;
         }
         Req r = cur;
+        note("⌛ без отговор: " + r.cmd);
         if (r.kind == FLUSH) {                               // nothing to say back is fine
             done();
             return;
@@ -385,6 +399,7 @@ public final class BluetensShell {
         if (l.length() == 0) {
             return;
         }
+        note("← " + (l.length() > 90 ? l.substring(0, 90) + "…" : l));
         if (l.startsWith("NOTIFY ")) {
             notify(l.substring(7).trim());
             return;

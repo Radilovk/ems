@@ -111,6 +111,8 @@ final class BluetensMusicTab {
     boolean cut;
     String signature = "";
     final Map<String, String> padHas = new HashMap<String, String>();
+    /** Pad mac → failed uploads of this playlist; from 2 it waits for "Опитай пак" (no endless retries). */
+    final Map<String, Integer> padFail = new HashMap<String, Integer>();
     int feel;
     int syncMs;
     Uri reading;
@@ -692,14 +694,19 @@ final class BluetensMusicTab {
         }
         readyRow.removeAllViews();
         if (v.pads.isEmpty()) {
-            readyChip(tr("Търся Bluetens…", "Looking for Bluetens…"), XemsUi.AMBER);
+            readyChip(tr("Търся Bluetens…", "Looking for Bluetens…"), XemsUi.AMBER, null);
         }
+        boolean failed = false;
         int up = 0, upAll = 0;
         for (int i = 0; i < v.pads.size(); i++) {
             BluetensScreen.Pad p = v.pads.get(i);
             boolean ok = p.link.state == BluetensLink.READY;
-            readyChip((i + 1) + " · " + p.name.getText() + (ok ? " ✓" : tr(" · свързвам", " · linking")),
-                    ok ? XemsUi.GO_TEXT : XemsUi.AMBER);
+            Integer f = padFail.get(p.link.mac);
+            boolean bad = f != null && f >= 2;
+            failed |= bad;
+            readyChip((i + 1) + " · " + p.name.getText() + (bad ? tr(" ✗ · дневник", " ✗ · log") : ok ? " ✓"
+                    : tr(" · свързвам", " · linking")), bad ? XemsUi.DANGER : ok ? XemsUi.GO_TEXT : XemsUi.AMBER,
+                    new Log(this));
             if (ok && parts != null) {
                 upAll += parts.size();
                 up += signature.equals(padHas.get(p.link.mac)) ? Math.min(p.link.shell.filesDone, parts.size()) : 0;
@@ -712,21 +719,27 @@ final class BluetensMusicTab {
         }
         if (!list.isEmpty()) {
             readyChip(tr("Карти ", "Maps ") + maps + "/" + list.size() + (maps == list.size() ? " ✓" : ""),
-                    maps == list.size() ? XemsUi.GO_TEXT : XemsUi.AMBER);
+                    maps == list.size() ? XemsUi.GO_TEXT : XemsUi.AMBER, null);
         }
         if (upAll > 0) {
-            readyChip(up >= upAll ? tr("В устройствата ✓", "On the pads ✓") : tr("В устройствата ", "On the pads ")
-                    + up + "/" + upAll, up >= upAll ? XemsUi.GO_TEXT : XemsUi.AMBER);
+            readyChip(up >= upAll ? tr("В устройствата ✓", "On the pads ✓") : (failed ? tr("В устройствата ✗ ", "On the pads ✗ ")
+                    : tr("В устройствата ", "On the pads ")) + up + "/" + upAll, up >= upAll ? XemsUi.GO_TEXT
+                    : failed ? XemsUi.DANGER : XemsUi.AMBER, new Log(this));
         }
         Track first = order.isEmpty() ? null : order.get(0);
         if (first != null && first.yt.length() > 0) {
             boolean r = tube().ready(first.yt);
-            readyChip(r ? tr("YouTube ✓", "YouTube ✓") : tr("YouTube зарежда", "YouTube loading"), r ? XemsUi.GO_TEXT : XemsUi.AMBER);
+            readyChip(r ? tr("YouTube ✓", "YouTube ✓") : tr("YouTube зарежда · виж", "YouTube loading · look"),
+                    r ? XemsUi.GO_TEXT : XemsUi.AMBER, new ShowTube(this));
         }
     }
 
-    void readyChip(String text, int color) {
+    void readyChip(String text, int color, View.OnClickListener click) {
         TextView c = XemsUi.text(v.a, text, 13, color, true);
+        if (click != null) {
+            c.setOnClickListener(click);
+            XemsUi.pressable(c);
+        }
         c.setPadding(dp(12), dp(6), dp(12), dp(6));
         c.setBackground(XemsUi.rounded(XemsUi.alpha(color, 0x1F), dp(14), XemsUi.alpha(color, 0x66), dp(1)));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -829,6 +842,97 @@ final class BluetensMusicTab {
         if (id.equals(iv.getTag())) {
             iv.setImageBitmap(b);
         }
+    }
+
+    // ---- what the pads said, and the YouTube page itself — for when something does not go
+
+    /** Every pad's conversation (→ sent, ← heard, ⌛ no answer), copyable; "Опитай пак" clears the failures. */
+    void logDialog() {
+        android.app.Dialog d = new android.app.Dialog(v.a);
+        d.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+        LinearLayout c = XemsUi.card(v.a);
+        c.setPadding(dp(20), dp(18), dp(20), dp(18));
+        c.addView(XemsUi.text(v.a, tr("Какво казват устройствата", "What the pads say"), 18, XemsUi.TEXT, true));
+        StringBuilder s = new StringBuilder();
+        for (int i = 0; i < v.pads.size(); i++) {
+            BluetensScreen.Pad p = v.pads.get(i);
+            BluetensShell sh = p.link.shell;
+            s.append("== ").append(i + 1).append(" · ").append(p.name.getText()).append(" · ").append(p.link.mac)
+                    .append(" · v").append(sh.version).append(sh.v2 ? " (v2)" : "").append(" · файлове ")
+                    .append(sh.filesDone).append('/').append(parts != null ? parts.size() : 0).append('\n');
+            for (String l : sh.log) {
+                s.append(l).append('\n');
+            }
+            s.append('\n');
+        }
+        if (parts != null) {
+            s.append("== части: ");
+            for (Part p : parts) {
+                s.append(p.file).append(' ').append(p.bytes.length).append(" B  ");
+            }
+            s.append('\n');
+        }
+        String text = s.toString();
+        TextView log = XemsUi.text(v.a, text, 11.5f, XemsUi.MUTED, false);
+        log.setTypeface(android.graphics.Typeface.MONOSPACE);
+        log.setTextIsSelectable(true);
+        android.widget.ScrollView sv = new android.widget.ScrollView(v.a);
+        sv.addView(log);
+        c.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                (int) (v.a.getResources().getDisplayMetrics().heightPixels * 0.55f)));
+        LinearLayout row = XemsUi.horizontal(v.a);
+        TextView copy = XemsUi.button(v.a, tr("Копирай", "Copy"), XemsUi.SECONDARY);
+        copy.setOnClickListener(new CopyLog(this, text));
+        TextView again = XemsUi.button(v.a, tr("Опитай пак", "Try again"), XemsUi.PRIMARY);
+        again.setOnClickListener(new Retry(this, d));
+        row.addView(copy, new LinearLayout.LayoutParams(0, dp(52), 1f));
+        LinearLayout.LayoutParams al = new LinearLayout.LayoutParams(0, dp(52), 1f);
+        al.leftMargin = dp(12);
+        row.addView(again, al);
+        c.addView(row, XemsUi.matchWrap(v.a, 14));
+        d.setContentView(c);
+        android.view.Window w = d.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+            w.setLayout((int) (v.a.getResources().getDisplayMetrics().widthPixels * 0.8f), ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+        d.show();
+    }
+
+    void copyLog(String text) {
+        try {
+            ClipboardManager cm = (ClipboardManager) v.a.getSystemService(Context.CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(ClipData.newPlainText("XEMS Bluetens", text));
+            v.hintText = tr("✓ Копирано — изпрати го.", "✓ Copied — send it.");
+            v.render();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    void retry() {
+        padFail.clear();
+        padHas.clear();
+        v.hintText = null;
+        v.render();
+    }
+
+    /** The YouTube page as it is now (consent, an error, the clip), full screen; back puts it away. */
+    void showTube() {
+        if (tube == null) {
+            return;
+        }
+        android.app.Dialog d = new android.app.Dialog(v.a, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
+        FrameLayout root = new FrameLayout(v.a);
+        tube.attach(root, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        TextView x = XemsUi.iconButton(v.a, "✕", 0x99000000, XemsUi.TEXT, 52);
+        x.setOnClickListener(new Close(d));
+        FrameLayout.LayoutParams xl = new FrameLayout.LayoutParams(dp(52), dp(52), Gravity.TOP | Gravity.END);
+        xl.topMargin = dp(12);
+        xl.rightMargin = dp(12);
+        root.addView(x, xl);
+        d.setContentView(root);
+        d.setOnDismissListener(new TubeBack(this));
+        d.show();
     }
 
     // ---- ⚙: the rare settings (how it feels, sound against the body), each with a word why
@@ -1543,6 +1647,7 @@ final class BluetensMusicTab {
         for (Part p : out) {
             sig.append(BluetensShell.md5(p.bytes));
         }
+        padFail.clear();
         parts = out;
         signature = sig.toString();
         if (!v.running) {
@@ -1566,7 +1671,13 @@ final class BluetensMusicTab {
         for (BluetensScreen.Pad p : v.pads) {
             BluetensShell sh = p.link.shell;
             if (signature.equals(padHas.get(p.link.mac)) && sh.idle() && sh.filesDone < parts.size()) {
-                padHas.remove(p.link.mac);
+                padHas.remove(p.link.mac);                    // an upload failed on the way
+                Integer f = padFail.get(p.link.mac);
+                padFail.put(p.link.mac, f != null ? f + 1 : 1);
+            }
+            Integer fails = padFail.get(p.link.mac);
+            if (fails != null && fails >= 2) {
+                continue;                                     // the trainer sees ✗ and the log; "Опитай пак" clears
             }
             if (p.link.state != BluetensLink.READY || signature.equals(padHas.get(p.link.mac)) || !sh.idle()) {
                 continue;
@@ -2093,6 +2204,76 @@ final class BluetensMusicTab {
     }
 
     // ------------------------------------------------------------------ named callbacks (dx: no anonymous classes)
+
+    static final class Log implements View.OnClickListener {
+        final BluetensMusicTab m;
+
+        Log(BluetensMusicTab m) {
+            this.m = m;
+        }
+
+        @Override
+        public void onClick(View view) {
+            m.logDialog();
+        }
+    }
+
+    static final class CopyLog implements View.OnClickListener {
+        final BluetensMusicTab m;
+        final String text;
+
+        CopyLog(BluetensMusicTab m, String text) {
+            this.m = m;
+            this.text = text;
+        }
+
+        @Override
+        public void onClick(View view) {
+            m.copyLog(text);
+        }
+    }
+
+    static final class Retry implements View.OnClickListener {
+        final BluetensMusicTab m;
+        final android.app.Dialog d;
+
+        Retry(BluetensMusicTab m, android.app.Dialog d) {
+            this.m = m;
+            this.d = d;
+        }
+
+        @Override
+        public void onClick(View view) {
+            d.dismiss();
+            m.retry();
+        }
+    }
+
+    static final class ShowTube implements View.OnClickListener {
+        final BluetensMusicTab m;
+
+        ShowTube(BluetensMusicTab m) {
+            this.m = m;
+        }
+
+        @Override
+        public void onClick(View view) {
+            m.showTube();
+        }
+    }
+
+    static final class TubeBack implements DialogInterface.OnDismissListener {
+        final BluetensMusicTab m;
+
+        TubeBack(BluetensMusicTab m) {
+            this.m = m;
+        }
+
+        @Override
+        public void onDismiss(DialogInterface d) {
+            m.v.fillPrograms();
+        }
+    }
 
     static final class Source implements XemsUi.OnIndex {
         final BluetensMusicTab m;

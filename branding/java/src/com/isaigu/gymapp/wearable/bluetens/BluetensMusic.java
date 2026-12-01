@@ -111,7 +111,29 @@ public final class BluetensMusic {
         }
     }
 
+    /** A whole song / clip read once: felt level over all of it (one reference for all its parts) and its beat. */
+    public static final class Song {
+        public float[] felt, rhythm, tone;
+        public int n;
+        /** Null = no grid (hits stay on the 20 ms analysis grid). */
+        public BluetensBeat beat;
+
+        public int ms() {
+            return n * WINDOW_MS;
+        }
+    }
+
     private BluetensMusic() {}
+
+    public static Song analyse(float[] db, float[] rhythm, float[] tone, int n) {
+        Song s = new Song();
+        s.felt = felt(db, n);
+        s.rhythm = rhythm;
+        s.tone = tone;
+        s.n = n;
+        s.beat = BluetensBeat.track(rhythm, n);
+        return s;
+    }
 
     /** One song alone: the lead-in, then the song. */
     public static Result build(float[] db, float[] rhythm, float[] tone, int n, int feel) {
@@ -124,18 +146,28 @@ public final class BluetensMusic {
      * @param tone   0 bass … 1 treble per 20 ms (stretched over the track's own range)
      */
     public static Result build(float[] db, float[] rhythm, float[] tone, int n, int feel, Frame f) {
-        float[] felt = felt(db, n);
+        Song s = analyse(db, rhythm, tone, n);
+        return part(s, 0, s.ms(), feel, f);
+    }
+
+    /**
+     * The program for {@code fromMs … toMs} of a song (a long clip goes in parts; a resume starts mid-way), framed by
+     * {@code f}. Times in the result are the file's own (the part starts at {@link Result#songStartMs}).
+     */
+    public static Result part(Song s, int fromMs, int toMs, int feel, Frame f) {
+        int b0 = Math.max(0, Math.min(s.n - 1, fromMs / WINDOW_MS));
+        int b1 = Math.max(b0 + 1, Math.min(s.n, (toMs + WINDOW_MS - 1) / WINDOW_MS));
         Result r = null;
         for (int coarse = 0; coarse <= 3; coarse++) {
-            r = render(felt, rhythm, tone, n, feel, coarse, 0f, f);
+            r = render(s, b0, b1, feel, coarse, 0f, f);
             if (r.text.length() <= MAX_BYTES) {
                 return r;
             }
         }
-        // still too big (a long, dense song): the weakest hits go first, until it fits
+        // still too big (a long, dense part): the weakest hits go first, until it fits
         for (int k = 0; k < 12 && r.text.length() > MAX_BYTES; k++) {
             float floor = cut(r, 1f - 0.9f * MAX_BYTES / r.text.length());
-            r = render(felt, rhythm, tone, n, feel, 3, floor, f);
+            r = render(s, b0, b1, feel, 3, floor, f);
             r.coarse = 4;
         }
         return r;
@@ -219,12 +251,16 @@ public final class BluetensMusic {
         return h.kind == KIND_HIGH ? h.level * 0.75f : h.level;
     }
 
-    static Result render(float[] felt, float[] rhythm, float[] tone, int n, int feel, int coarse, float floor,
-            Frame f) {
+    static Result render(Song song, int b0, int b1, int feel, int coarse, float floor, Frame f) {
+        float[] felt = song.felt;
+        float[] rhythm = song.rhythm;
+        float[] tone = song.tone;
+        int all = song.n;
+        int base = b0 * WINDOW_MS;
         Result r = new Result();
         r.coarse = coarse;
         r.felt = felt;
-        r.musicMs = n * WINDOW_MS;
+        r.musicMs = (b1 - b0) * WINDOW_MS;
         r.songStartMs = f.leadMs + f.preMs;
         r.totalMs = r.songStartMs + r.musicMs + f.tailMs;
         int at0 = r.songStartMs;
@@ -237,15 +273,17 @@ public final class BluetensMusic {
         int minGap = coarse >= 3 ? 140 : 90;
         int pwStep = coarse == 0 ? 10 : coarse == 1 ? 20 : 30;
         List<Hit> beats = new ArrayList<Hit>();
-        for (int i = 1; i < n; i++) {
+        for (int i = Math.max(1, b0); i < b1; i++) {
             float s = rhythm[i];
             if (s < gate || s < rhythm[i - 1] + 0.08f || felt[i] <= 0f) {
                 continue;
             }
-            if (i + 1 < n && rhythm[i + 1] > s) {
+            if (i + 1 < all && rhythm[i + 1] > s) {
                 s = rhythm[i + 1];                             // the peak may land one bucket later
             }
-            int at = i * WINDOW_MS;
+            // on the song's own grid (the nearest 16th of its beat) when it has a steady one
+            int abs = song.beat != null ? song.beat.snap(i * WINDOW_MS) : i * WINDOW_MS;
+            int at = Math.max(0, Math.min(r.musicMs - 1, abs - base));
             Hit last = beats.isEmpty() ? null : beats.get(beats.size() - 1);
             if (last != null && at - last.startMs < minGap) {
                 if (s > last.level) {                          // two onsets too close: keep the stronger
@@ -281,12 +319,12 @@ public final class BluetensMusic {
             int step = coarse == 1 ? 40 : 30;
             int next = 0;
             int bi = 0;
-            for (int i = 0; i < n; i++) {
-                int at = i * WINDOW_MS;
+            for (int i = b0; i < b1; i++) {
+                int at = (i - b0) * WINDOW_MS;
                 if (at < next) {
                     continue;
                 }
-                float l = avg(felt, i, 10, n);
+                float l = avg(felt, i, 10, all);
                 if (l < 0.45f) {                               // mostly silence around: no melody
                     next = at + WINDOW_MS;
                     continue;
@@ -298,7 +336,7 @@ public final class BluetensMusic {
                     next = at + WINDOW_MS;
                     continue;
                 }
-                float tn = avg(tone, i, 10, n);
+                float tn = avg(tone, i, 10, all);
                 int period = coarse >= 1 ? 240 : tn > 0.66f ? 120 : tn > 0.33f ? 160 : 240;
                 int pw = quant((int) ((180 - 80 * tn) * l), step);
                 melody.add(hit(at, KIND_MELODY, 1000, 1, pw, l * 0.6f));

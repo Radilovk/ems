@@ -15,19 +15,15 @@
 
 
 # instance fields
-.field db:[F
-
 .field failed:Z
-
-.field n:I
 
 .field name:Ljava/lang/String;
 
-.field rhythm:[F
-
-.field tone:[F
+.field song:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
 
 .field uri:Landroid/net/Uri;
+
+.field video:Z
 
 
 # direct methods
@@ -35,10 +31,10 @@
     .registers 2
 
     .prologue
-    .line 60
+    .line 71
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 62
+    .line 73
     const-string v0, ""
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->name:Ljava/lang/String;

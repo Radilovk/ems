@@ -1,4 +1,5 @@
 import com.isaigu.gymapp.wearable.bluetens.BluetensAdvert;
+import com.isaigu.gymapp.wearable.bluetens.BluetensBeat;
 import com.isaigu.gymapp.wearable.bluetens.BluetensLibrary;
 import com.isaigu.gymapp.wearable.bluetens.BluetensLok;
 import com.isaigu.gymapp.wearable.bluetens.BluetensMusic;
@@ -730,7 +731,10 @@ public final class BluetensSim {
             float sec = i / 50f;
             loud[i] = sec < 60 ? 0.063f : sec < 110 ? 1f : 0f;              // −24 dB verse, chorus, silence
         }
-        BluetensMusic.Result r = BluetensMusic.build(db(loud), s[1], s[2], loud.length, BluetensMusic.FEEL_FULL);
+        BluetensMusic.Song sg = BluetensMusic.analyse(db(loud), s[1], s[2], loud.length);
+        sg.beat = null;                                       // the analysis grid: lead checked to the bucket
+        BluetensMusic.Result r = BluetensMusic.part(sg, 0, sg.ms(), BluetensMusic.FEEL_FULL,
+                new BluetensMusic.Frame(BluetensMusic.LEAD_MS, 0, 0));
         musicChecks(r, "verse / chorus");
         double qv = 0, qc = 0;
         int nv = 0, nc = 0, after = 0;
@@ -764,6 +768,72 @@ public final class BluetensSim {
         check(p.songStartMs == 300 && p.totalMs == 300 + loud.length * 20 + 3000, "frame: " + p.songStartMs + " / "
                 + p.totalMs);
         System.out.println("verse / chorus: bass " + Math.round(qv) + " / " + Math.round(qc) + " µs");
+    }
+
+    /** A workout clip at 140 BPM played live (±20 ms): tempo found, the hits on its grid, a long clip in parts. */
+    static void tempo() throws Exception {
+        float[][] lv = live(600, 140, new Random(140));
+        int n = lv[0].length;
+        BluetensMusic.Song s = BluetensMusic.analyse(db(lv[0]), lv[1], lv[2], n);
+        check(s.beat.steady() && Math.abs(s.beat.bpm - 140f) < 1.5f, "tempo " + s.beat.bpm + " BPM, confidence "
+                + s.beat.confidence);
+        // a 10-minute clip in 2-minute parts: each fits, together they are the clip, to the millisecond
+        int total = 0;
+        int part = 120000;
+        double spread = 0;
+        int gaps = 0;
+        for (int from = 0; from < s.ms(); from += part) {
+            int to = Math.min(s.ms(), from + part);
+            BluetensMusic.Result r = BluetensMusic.part(s, from, to, BluetensMusic.FEEL_FULL,
+                    new BluetensMusic.Frame(from == 0 ? BluetensMusic.LEAD_MS : 0, from == 0 ? 0 : 300, 3000));
+            musicChecks(r, "part " + from / 1000);
+            check(r.text.length() <= BluetensMusic.MAX_BYTES, "part fits: " + r.text.length());
+            check(r.coarse <= 1, "a 2-minute part keeps its detail: coarse " + r.coarse);
+            total += r.musicMs;
+            // kicks on the grid: the gaps between bass hits are whole beats (428.6 ms) within a few ms
+            int last = -1;
+            for (BluetensMusic.Hit h : r.hits) {
+                if (h.kind != BluetensMusic.KIND_BASS) {
+                    continue;
+                }
+                if (last >= 0) {
+                    double beats = (h.startMs - last) / (60000.0 / 140);
+                    spread += Math.abs(beats - Math.round(beats)) * 60000.0 / 140;
+                    gaps++;
+                }
+                last = h.startMs;
+            }
+        }
+        check(total == s.ms(), "parts add up to the clip: " + total + " vs " + s.ms());
+        double off = spread / Math.max(1, gaps);
+        double raw = gridOff(s);
+        check(off < raw * 0.7, "hits on the beat grid: off by " + Math.round(off * 10) / 10.0 + " ms, without the grid "
+                + Math.round(raw * 10) / 10.0 + " ms");
+        System.out.println("tempo: " + s.beat.bpm + " BPM (" + Math.round(s.beat.confidence * 100) + " %), grid off "
+                + Math.round(off * 10) / 10.0 + " ms");
+    }
+
+    /** The same measure with no grid (hits on the 20 ms analysis buckets). */
+    static double gridOff(BluetensMusic.Song s) {
+        BluetensBeat keep = s.beat;
+        s.beat = null;
+        BluetensMusic.Result r = BluetensMusic.part(s, 0, Math.min(s.ms(), 120000), BluetensMusic.FEEL_BEATS,
+                new BluetensMusic.Frame(0, 0, 0));
+        s.beat = keep;
+        double spread = 0;
+        int gaps = 0;
+        int last = -1;
+        for (BluetensMusic.Hit h : r.hits) {
+            if (h.kind == BluetensMusic.KIND_BASS) {
+                if (last >= 0) {
+                    double beats = (h.startMs - last) / (60000.0 / 140);
+                    spread += Math.abs(beats - Math.round(beats)) * 60000.0 / 140;
+                    gaps++;
+                }
+                last = h.startMs;
+            }
+        }
+        return spread / Math.max(1, gaps);
     }
 
     static void musicChecks(BluetensMusic.Result r, String what) {
@@ -821,6 +891,7 @@ public final class BluetensSim {
         aussie(out);
         music(out);
         normalising(out);
+        tempo();
         library(new File(System.getProperty("repo", ".")));
         if (fails > 0) {
             System.out.println(fails + " FAILED");

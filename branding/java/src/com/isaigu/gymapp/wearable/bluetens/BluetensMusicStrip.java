@@ -12,8 +12,33 @@ import java.util.List;
 /**
  * The song as the muscles will get it: one bar per hit across the whole track (bass / mid / high / melody, height =
  * how strong), and a play head while it runs. Shows at a glance where the song hits hard and where it is calm.
+ * While paused, a touch moves the play head there ({@link Seek}).
  */
 public final class BluetensMusicStrip extends View {
+    public interface Seek {
+        void onSeek(float fraction);
+    }
+
+    private Seek seek;
+
+    public void seekable(Seek s) {
+        seek = s;
+    }
+
+    @Override
+    public boolean onTouchEvent(android.view.MotionEvent e) {
+        if (seek == null || getWidth() <= 0) {
+            return false;
+        }
+        int a = e.getActionMasked();
+        if (a == android.view.MotionEvent.ACTION_DOWN || a == android.view.MotionEvent.ACTION_MOVE
+                || a == android.view.MotionEvent.ACTION_UP) {
+            seek.onSeek(Math.max(0f, Math.min(1f, e.getX() / getWidth())));
+            return true;
+        }
+        return a == android.view.MotionEvent.ACTION_DOWN;
+    }
+
     public static final int C_BASS = 0xFFE04BD0, C_MID = 0xFF37D0EB, C_HIGH = 0xFFF5B021;
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -64,7 +89,7 @@ public final class BluetensMusicStrip extends View {
                 if (x.kind == BluetensMusic.KIND_LEAD || (x.kind == BluetensMusic.KIND_MELODY) != (pass == 0)) {
                     continue;
                 }
-                float f = (x.startMs - BluetensMusic.LEAD_MS) / (float) r.musicMs;
+                float f = (x.startMs - r.songStartMs) / (float) r.musicMs;
                 float px = f * w;
                 float top = base - span * Math.max(0.08f, Math.min(1f, x.level));
                 int col = color(x.kind);

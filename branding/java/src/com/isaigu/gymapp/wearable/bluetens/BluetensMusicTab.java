@@ -3,6 +3,8 @@ package com.isaigu.gymapp.wearable.bluetens;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.media.AudioManager;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Handler;
@@ -11,6 +13,7 @@ import android.os.SystemClock;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -27,54 +30,77 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * The "Музика" tab of the Bluetens page (owner, 2026-12-01: "the music felt in the muscles — hearing it with the
- * body"; "a playlist, each song straight after the other, no pause; several pads, one per person"). docs/xems-bluetens.md.
+ * The "Музика" tab of the Bluetens page — songs and workout clips felt in the muscles (owner, 2026-12-01; docs/
+ * xems-bluetens.md § Music).
  * <ul>
- * <li><b>Playlist:</b> tap songs of the player's library in the order to play (numbers 1, 2, 3 …; tap again to take
- * one out). Each song is read by the music engine ({@code MusicPlayerEngine}) and turned into its own program by
- * {@link BluetensMusic} (file {@code XM00} … — the first with the lead-in, the rest with {@link #PRE_MS} before and a
- * tail after, so a pad never stops between songs).</li>
- * <li><b>Ready before ▶:</b> as soon as the songs are read and the pads linked, every program goes to every pad
- * (only what a pad does not have — md5); ▶ waits for that.</li>
- * <li><b>Gapless:</b> the audio is the clock. Songs follow each other without a gap ({@code setNextMediaPlayer});
- * the next song's program is started on every pad ({@code >ssta} + the strength back) so that it lands where the
- * audio lands, every song — so pad and sound never drift apart for longer than one song.</li>
+ * <li><b>Playlist:</b> tap songs / clips of the player's library in the order to play (numbers; tap again = out).
+ * Each is read once by the music engine ({@code MusicPlayerEngine} — a clip's sound track the same way), its felt
+ * level and beat worked out ({@link BluetensMusic#analyse}), then cut into parts of ≤ {@link #PART_MS} (a 40-minute
+ * clip fits the pad too) — files {@code XM00 …}: the first with the lead-in, the rest with {@link #PRE_MS} before and
+ * a tail after, so a pad never stops between them.</li>
+ * <li><b>Ready before ▶:</b> every part goes to every linked pad (only what it does not have — md5); ▶ waits.</li>
+ * <li><b>The sound is the clock:</b> songs chain with no gap ({@code setNextMediaPlayer}); every 40 ms the position
+ * is read and the next part is started on every pad ({@code >ssta} + the strength back) where its music will be
+ * heard. A clip plays its picture in the page or ⛶ full screen; after a clip the next item starts 220 ms later
+ * (pictures do not chain), with the pads.</li>
+ * <li><b>Pause / move:</b> ⏸ stops the pads and the sound; while paused the strip moves the play head; ▶ renders the
+ * rest of that part from there ({@link #RESUME}), sends it (a few seconds) and goes on in step.</li>
  * </ul>
  */
 final class BluetensMusicTab {
     static final int MAX_SONGS = 10;
+    /** At most this many part files on a pad (~12 KB each at most). */
+    static final int MAX_FILES = 30;
+    /** A part: 2 minutes keep full detail (≈ 10 KB) and make a resume quick (≤ 2 min to send again). */
+    static final int PART_MS = 120000;
+    static final String RESUME = "XMRS";
     /** Tablet audio output is about this late after start() (speaker, mixer). */
     static final int AUDIO_LATENCY_MS = 120;
     /** From {@code >ssta} sent to the pad's program running. */
     static final int BLE_MS = 40;
-    /** Silence before a later song in its file: the strength comes back before the music does. */
+    /** Silence before a later part in its file: the strength comes back before the music does. */
     static final int PRE_MS = 300;
-    /** After a song: the pad keeps going until the next one replaces it (and ends the session on the last one). */
+    /** After a part: the pad keeps going until the next one replaces it (and ends the session on the last one). */
     static final int TAIL_MS = 3000;
     static final int SYNC_STEP_MS = 20, SYNC_MAX_MS = 600;
     /** Strength comes back to this share of the last music session's on that pad (from 1, during the lead-in). */
     static final float RAMP_SHARE = 0.7f;
     static final int UPLOAD_BPS = 700;
 
-    /** One song read by the music engine. */
+    /** One song / clip read by the music engine. */
     static final class Track {
         Uri uri;
         String name = "";
-        float[] db, rhythm, tone;
-        int n;
+        BluetensMusic.Song song;
+        boolean video;
         boolean failed;
+    }
+
+    /** One file on the pads: a stretch of one track. */
+    static final class Part {
+        int track;
+        int fromMs;
+        int toMs;
+        BluetensMusic.Result r;
+        byte[] bytes;
+        String file;
     }
 
     final BluetensScreen.Page v;
     final Context app;
     final SharedPreferences prefs;
     final Handler main = new Handler(Looper.getMainLooper());
+    final BluetensVideo video;
     List<MusicPlaylistEntry> library = new ArrayList<MusicPlaylistEntry>();
     final List<Uri> list = new ArrayList<Uri>();
     final Map<String, Track> tracks = new HashMap<String, Track>();
-    /** The programs of the playlist, in order (null until every song is read). */
-    List<BluetensMusic.Result> programs;
-    final List<byte[]> bytes = new ArrayList<byte[]>();
+    /** The playlist's tracks that play (read, not failed), in order; {@link Part#track} points here. */
+    List<Track> order = new ArrayList<Track>();
+    /** All parts in order (null until every track is read and rendered). */
+    List<Part> parts;
+    boolean building;
+    int buildToken;
+    boolean cut;
     String signature = "";
     /** Pad mac → the playlist signature it has. */
     final Map<String, String> padHas = new HashMap<String, String>();
@@ -84,11 +110,20 @@ final class BluetensMusicTab {
     int token;
     // ---- playing
     MediaPlayer player, nextPlayer;
+    /** {@code player} and {@code nextPlayer} are chained without a gap (both sound only). */
+    boolean chained;
     int song;
-    int padSong;
+    int padPart;
     boolean playing;
     long padStartAt;
     final Map<String, Integer> strongest = new HashMap<String, Integer>();
+    // ---- pause
+    boolean paused;
+    boolean resuming;
+    boolean resumeArmed;
+    int pausedPos;
+    long pausedAt;
+    final Map<String, Integer> pauseStr = new HashMap<String, Integer>();
     // ---- views
     BluetensMusicStrip strip;
     TextView status;
@@ -99,6 +134,7 @@ final class BluetensMusicTab {
         this.v = v;
         app = v.a.getApplicationContext();
         prefs = v.prefs;
+        video = new BluetensVideo(this);
         feel = prefs.getInt("music_feel", BluetensMusic.FEEL_FULL);
         syncMs = prefs.getInt("music_sync", 0);
         for (String s : prefs.getString("music_list", "").split("\n")) {
@@ -122,15 +158,15 @@ final class BluetensMusicTab {
 
     // ------------------------------------------------------------------ what the page asks
 
-    /** The first song's program (what ▶ needs to exist), null until the playlist is read. */
+    /** The first part's program (what ▶ needs to exist), null until the playlist is read. */
     BluetensLok lok() {
         readNext();
-        return programs != null && !programs.isEmpty() ? programs.get(0).lok : null;
+        return parts != null && !parts.isEmpty() ? parts.get(0).r.lok : null;
     }
 
-    /** Every pad that is linked has every song. */
+    /** Every linked pad has every part. */
     boolean ready() {
-        if (programs == null || programs.isEmpty()) {
+        if (parts == null || parts.isEmpty()) {
             return false;
         }
         int linked = 0;
@@ -139,36 +175,50 @@ final class BluetensMusicTab {
                 continue;
             }
             linked++;
-            if (!signature.equals(padHas.get(p.link.mac)) || p.link.shell.filesDone < bytes.size()) {
+            if (!signature.equals(padHas.get(p.link.mac)) || p.link.shell.filesDone < parts.size()) {
                 return false;
             }
         }
         return linked > 0;
     }
 
-    String name() {
-        if (list.isEmpty()) {
-            return tr("Музика", "Music");
-        }
-        int i = v.running ? Math.min(song, list.size() - 1) : 0;
-        Track t = tracks.get(list.get(i).toString());
-        String n = t != null && t.name.length() > 0 ? t.name : tr("Музика", "Music");
-        return list.size() > 1 ? (i + 1) + "/" + list.size() + " · " + n : n;
+    Track current() {
+        return order.isEmpty() ? null : order.get(Math.max(0, Math.min(order.size() - 1, v.running ? song : 0)));
     }
 
-    /** Whole playlist on the pads, ms. */
+    String name() {
+        Track t = current();
+        if (t == null) {
+            return tr("Музика", "Music");
+        }
+        String n = t.name.length() > 0 ? t.name : tr("Музика", "Music");
+        return order.size() > 1 ? (Math.min(song, order.size() - 1) + 1) + "/" + order.size() + " · " + n : n;
+    }
+
+    /** The whole playlist on the pads, ms. */
     long totalMs() {
         long s = 0;
-        if (programs != null) {
-            for (BluetensMusic.Result r : programs) {
-                s += r.songStartMs + r.musicMs;
+        if (parts != null) {
+            for (Part p : parts) {
+                s += p.r.songStartMs + p.r.musicMs;
             }
             s += TAIL_MS;
         }
         return s;
     }
 
+    boolean canPause() {
+        return v.running && !resuming && (playing || paused);
+    }
+
     String hint(boolean running) {
+        if (resuming) {
+            return tr("Подготвям продължението…", "Preparing to go on…");
+        }
+        if (paused) {
+            return tr("Пауза. Докосни лентата, за да превъртиш; ▶ Продължи — оттам.",
+                    "Paused. Touch the strip to move; ▶ Resume goes on from there.");
+        }
         if (running) {
             return v.pads.size() > 1
                     ? tr("„Всички“ вдига всеки до неговия таван. Свалиш ли някого с −, това става неговият таван.",
@@ -177,13 +227,18 @@ final class BluetensMusicTab {
                     "The music is in the muscles. Lower the strength with − and that becomes the limit.");
         }
         if (list.isEmpty()) {
-            return tr("Докосни песните отляво в реда, в който да вървят.", "Tap the songs on the left in the order to play.");
+            return tr("Докосни песните или клиповете отляво в реда, в който да вървят.",
+                    "Tap the songs or clips on the left in the order to play.");
         }
-        if (reading != null) {
-            return tr("Слушам песните…", "Listening to the songs…");
+        if (reading != null || building) {
+            return tr("Слушам записите…", "Listening to the recordings…");
         }
-        if (programs != null && !ready() && !v.pads.isEmpty()) {
-            return tr("Слагам песните в устройствата — около ", "Putting the songs on the pads — about ")
+        if (cut) {
+            return tr("Плейлистът е по-дълъг, отколкото събират устройствата — последните записи са извън него.",
+                    "The playlist is longer than the pads hold — the last items are left out.");
+        }
+        if (parts != null && !ready() && !v.pads.isEmpty()) {
+            return tr("Слагам записите в устройствата — около ", "Putting the recordings on the pads — about ")
                     + Math.max(1, uploadLeft() / UPLOAD_BPS) + " s";
         }
         return null;
@@ -192,14 +247,14 @@ final class BluetensMusicTab {
     /** Bytes still to send to the slowest pad (as far as known). */
     int uploadLeft() {
         int all = 0;
-        for (byte[] b : bytes) {
-            all += b.length;
+        for (Part p : parts) {
+            all += p.bytes.length;
         }
         int left = 0;
-        for (BluetensScreen.Pad p : v.pads) {
+        for (BluetensScreen.Pad pad : v.pads) {
             int done = 0;
-            for (int i = 0; i < Math.min(p.link.shell.filesDone, bytes.size()); i++) {
-                done += bytes.get(i).length;
+            for (int i = 0; i < Math.min(pad.link.shell.filesDone, parts.size()); i++) {
+                done += parts.get(i).bytes.length;
             }
             left = Math.max(left, all - done);
         }
@@ -211,47 +266,51 @@ final class BluetensMusicTab {
     void fill(LinearLayout col) {
         boolean running = v.running;
         library = MusicPlaylistStorage.load(v.a);
-        LinearLayout head = XemsUi.horizontal(v.a);
-        head.setGravity(Gravity.CENTER_VERTICAL);
-        long ms = 0;
-        for (Uri u : list) {
-            Track t = tracks.get(u.toString());
-            ms += t != null ? t.n * BluetensMusic.WINDOW_MS : 0;
+        Track cur = current();
+        if (running && cur != null && cur.video) {
+            col.addView(picture(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(270)));
+        } else {
+            LinearLayout head = XemsUi.horizontal(v.a);
+            head.setGravity(Gravity.CENTER_VERTICAL);
+            long ms = 0;
+            for (Uri u : list) {
+                Track t = tracks.get(u.toString());
+                ms += t != null && t.song != null ? t.song.ms() : 0;
+            }
+            String title = list.isEmpty() ? tr("Песни и клипове", "Songs and clips") : tr("Плейлист · ", "Playlist · ")
+                    + list.size() + (ms > 0 ? String.format(Locale.ROOT, " · %d:%02d", ms / 60000, ms / 1000 % 60) : "");
+            head.addView(XemsUi.label(v.a, title), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            if (!list.isEmpty()) {
+                TextView clear = XemsUi.chip(v.a, tr("Изчисти", "Clear"), false, XemsUi.MUTED);
+                clear.setOnClickListener(new Clear(this));
+                clear.setAlpha(running ? 0.4f : 1f);
+                LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT);
+                cl.rightMargin = dp(6);
+                head.addView(clear, cl);
+            }
+            TextView add = XemsUi.chip(v.a, tr("＋ Песен / клип", "＋ Song / clip"), false, XemsUi.ACCENT);
+            add.setOnClickListener(new Add(this));
+            add.setAlpha(running ? 0.4f : 1f);
+            head.addView(add);
+            col.addView(head, XemsUi.matchWrap(v.a, 8));
+            if (library.isEmpty()) {
+                col.addView(XemsUi.text(v.a, tr("Добави песни или клипове от таблета с „＋“ — същият списък като в плейъра.",
+                        "Add songs or clips from the tablet with “＋” — the same list as the player's."),
+                        13, XemsUi.MUTED, false), XemsUi.matchWrap(v.a, 6));
+            }
+            for (MusicPlaylistEntry e : library) {
+                col.addView(songRow(e, running), XemsUi.matchWrap(v.a, 3));
+            }
+            LinearLayout kind = XemsUi.segmented(v.a, new String[] {tr("Само ударите", "Beats only"),
+                    tr("Цялата музика", "The whole music")}, feel, new Feel(this));
+            kind.setAlpha(running ? 0.4f : 1f);
+            col.addView(kind, XemsUi.matchWrap(v.a, 12));
         }
-        String title = list.isEmpty() ? tr("Песни", "Songs") : tr("Плейлист · ", "Playlist · ") + list.size()
-                + (ms > 0 ? String.format(Locale.ROOT, " · %d:%02d", ms / 60000, ms / 1000 % 60) : "");
-        head.addView(XemsUi.label(v.a, title), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        if (!list.isEmpty()) {
-            TextView clear = XemsUi.chip(v.a, tr("Изчисти", "Clear"), false, XemsUi.MUTED);
-            clear.setOnClickListener(new Clear(this));
-            clear.setAlpha(running ? 0.4f : 1f);
-            LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT);
-            cl.rightMargin = dp(6);
-            head.addView(clear, cl);
-        }
-        TextView add = XemsUi.chip(v.a, tr("＋ Песни", "＋ Songs"), false, XemsUi.ACCENT);
-        add.setOnClickListener(new Add(this));
-        add.setAlpha(running ? 0.4f : 1f);
-        head.addView(add);
-        col.addView(head, XemsUi.matchWrap(v.a, 8));
-
-        if (library.isEmpty()) {
-            col.addView(XemsUi.text(v.a, tr("Добави песни от таблета с „＋ Песни“ — същият списък като в плейъра.",
-                    "Add songs from the tablet with “＋ Songs” — the same list as the player's."),
-                    13, XemsUi.MUTED, false), XemsUi.matchWrap(v.a, 6));
-        }
-        for (MusicPlaylistEntry e : library) {
-            col.addView(songRow(e, running), XemsUi.matchWrap(v.a, 3));
-        }
-
-        LinearLayout kind = XemsUi.segmented(v.a, new String[] {tr("Само ударите", "Beats only"),
-                tr("Цялата музика", "The whole music")}, feel, new Feel(this));
-        kind.setAlpha(running ? 0.4f : 1f);
-        col.addView(kind, XemsUi.matchWrap(v.a, 12));
 
         strip = new BluetensMusicStrip(v.a);
-        strip.set(shown());
+        strip.set(view(cur));
+        strip.seekable(new Seek(this));
         LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(62));
         sl.topMargin = dp(10);
         col.addView(strip, sl);
@@ -265,12 +324,29 @@ final class BluetensMusicTab {
         sync = XemsUi.stepper(v.a, "", "", 18, new Sync(this));
         col.addView(sync.view, XemsUi.matchWrap(v.a, 4));
         renderInfo();
+        headNow();
+    }
+
+    /** The clip's picture in the page, ⛶ for full screen. */
+    View picture() {
+        FrameLayout f = new FrameLayout(v.a);
+        f.setBackground(XemsUi.rounded(0xFF000000, dp(14), 0, 0));
+        f.addView(video.view(), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT));
+        TextView big = XemsUi.iconButton(v.a, "⛶", 0x99000000, XemsUi.TEXT, 44);
+        big.setOnClickListener(new Full(this));
+        FrameLayout.LayoutParams bl = new FrameLayout.LayoutParams(dp(44), dp(44), Gravity.TOP | Gravity.END);
+        bl.topMargin = dp(8);
+        bl.rightMargin = dp(8);
+        f.addView(big, bl);
+        return f;
     }
 
     View songRow(MusicPlaylistEntry e, boolean running) {
         int at = list.indexOf(e.uri);
         boolean in = at >= 0;
-        boolean now = running && in && at == song;
+        Track tr = tracks.get(e.uri.toString());
+        boolean now = running && in && current() == tr;
         int tint = BluetensMusicStrip.C_BASS;
         LinearLayout r = XemsUi.horizontal(v.a);
         r.setGravity(Gravity.CENTER_VERTICAL);
@@ -282,7 +358,8 @@ final class BluetensMusicTab {
         r.setClickable(true);
         r.setOnClickListener(new Toggle(this, e));
         XemsUi.pressable(r);
-        TextView dot = XemsUi.text(v.a, in ? String.valueOf(at + 1) : "♪", 13, XemsUi.ON_ACCENT, true);
+        TextView dot = XemsUi.text(v.a, in ? String.valueOf(at + 1) : tr != null && tr.video ? "▶" : "♪", 13,
+                XemsUi.ON_ACCENT, true);
         dot.setGravity(Gravity.CENTER);
         dot.setBackground(XemsUi.rounded(in ? tint : XemsUi.alpha(tint, 0x44), dp(12), 0, 0));
         r.addView(dot, new LinearLayout.LayoutParams(dp(24), dp(24)));
@@ -292,20 +369,54 @@ final class BluetensMusicTab {
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         tp.leftMargin = dp(10);
         r.addView(t, tp);
-        Track tr = tracks.get(e.uri.toString());
-        String right = !in ? "" : tr == null || e.uri.equals(reading) ? "…" : tr.failed ? "✗"
-                : String.format(Locale.ROOT, "%d:%02d", tr.n / 3000, tr.n / 50 % 60);
+        String right = "";
+        if (in) {
+            if (tr == null || e.uri.equals(reading)) {
+                right = "…";
+            } else if (tr.failed) {
+                right = "✗";
+            } else {
+                int s = tr.song.ms() / 1000;
+                right = (tr.video ? "▶ " : "") + (tr.song.beat != null && tr.song.beat.steady()
+                        ? Math.round(tr.song.beat.bpm) + " BPM · " : "") + String.format(Locale.ROOT, "%d:%02d", s / 60, s % 60);
+            }
+        }
         r.addView(XemsUi.text(v.a, right, 12.5f, tr != null && tr.failed ? XemsUi.DANGER : XemsUi.MUTED, false));
         r.setAlpha(running && !in ? 0.4f : 1f);
         return r;
     }
 
-    /** The song the strip shows: the one playing, or the first. */
-    BluetensMusic.Result shown() {
-        if (programs == null || programs.isEmpty()) {
+    /** A whole track as one strip (all its parts), or null. */
+    BluetensMusic.Result view(Track t) {
+        if (t == null || parts == null || t.song == null) {
             return null;
         }
-        return programs.get(v.running ? Math.min(song, programs.size() - 1) : 0);
+        int ti = order.indexOf(t);
+        BluetensMusic.Result all = new BluetensMusic.Result();
+        all.musicMs = t.song.ms();
+        for (Part p : parts) {
+            if (p.track != ti) {
+                continue;
+            }
+            for (BluetensMusic.Hit h : p.r.hits) {
+                if (h.kind == BluetensMusic.KIND_LEAD) {
+                    continue;
+                }
+                BluetensMusic.Hit c = new BluetensMusic.Hit();
+                c.startMs = p.fromMs + h.startMs - p.r.songStartMs;
+                c.kind = h.kind;
+                c.level = h.level;
+                c.hz = h.hz;
+                c.pulses = h.pulses;
+                all.hits.add(c);
+            }
+            all.bass += p.r.bass;
+            all.mid += p.r.mid;
+            all.high += p.r.high;
+            all.coarse = Math.max(all.coarse, p.r.coarse);
+        }
+        all.perMinute = all.musicMs > 0 ? (int) ((all.bass + all.mid + all.high) * 60000L / all.musicMs) : 0;
+        return all;
     }
 
     void renderInfo() {
@@ -316,34 +427,38 @@ final class BluetensMusicTab {
             sync.set((syncMs > 0 ? "+" : "") + syncMs + tr(" мс", " ms"), syncMs == 0 ? tr("заедно", "together")
                     : syncMs > 0 ? tr("звукът по-късно", "sound later") : tr("звукът по-рано", "sound earlier"));
         }
-        BluetensMusic.Result r = shown();
+        Track t = current();
+        BluetensMusic.Result r = view(t);
         String s;
-        if (reading != null && programs == null) {
-            s = tr("Слушам песните и ги превръщам в импулси…", "Listening and turning the songs into impulses…");
+        if ((reading != null || building) && parts == null) {
+            s = tr("Слушам записите и ги превръщам в импулси…", "Listening and turning the recordings into impulses…");
         } else if (r == null) {
             s = "";
         } else {
             s = String.format(Locale.ROOT, tr("● бас %d   ● удари %d   ● високи %d   · %d в минута",
                     "● bass %d   ● hits %d   ● highs %d   · %d a minute"), r.bass, r.mid, r.high, r.perMinute);
+            if (t.song.beat != null && t.song.beat.steady()) {
+                s += String.format(Locale.ROOT, tr(" · ритъм %d BPM", " · beat %d BPM"), Math.round(t.song.beat.bpm));
+            }
             if (r.coarse > 0) {
-                s += tr(" · опростена, за да се побере", " · simplified to fit the pad");
+                s += tr(" · опростено, за да се побере", " · simplified to fit the pad");
             }
         }
         status.setText(s);
         if (prep != null) {
             String p = "";
-            if (programs != null && !v.pads.isEmpty() && !v.running) {
+            if (parts != null && !v.pads.isEmpty() && !v.running) {
                 int done = 0;
                 int all = 0;
                 for (BluetensScreen.Pad pad : v.pads) {
                     if (pad.link.state == BluetensLink.READY) {
-                        all += bytes.size();
+                        all += parts.size();
                         done += signature.equals(padHas.get(pad.link.mac))
-                                ? Math.min(pad.link.shell.filesDone, bytes.size()) : 0;
+                                ? Math.min(pad.link.shell.filesDone, parts.size()) : 0;
                     }
                 }
-                p = all == 0 ? "" : done >= all ? tr("✓ Песните са във всички устройства", "✓ The songs are on every pad")
-                        : tr("Слагам песните в устройствата · ", "Putting the songs on the pads · ") + done + "/" + all;
+                p = all == 0 ? "" : done >= all ? tr("✓ Записите са във всички устройства", "✓ On every pad")
+                        : tr("Слагам записите в устройствата · ", "Putting the recordings on the pads · ") + done + "/" + all;
             }
             prep.setText(p);
             prep.setTextColor(p.startsWith("✓") ? XemsUi.GO_TEXT : XemsUi.MUTED);
@@ -359,7 +474,7 @@ final class BluetensMusicTab {
         }
         if (!list.remove(e.uri)) {
             if (list.size() >= MAX_SONGS) {
-                v.hintText = tr("До " + MAX_SONGS + " песни в плейлиста.", "Up to " + MAX_SONGS + " songs.");
+                v.hintText = tr("До " + MAX_SONGS + " записа в плейлиста.", "Up to " + MAX_SONGS + " items.");
                 v.render();
                 return;
             }
@@ -393,7 +508,7 @@ final class BluetensMusicTab {
         v.render();
     }
 
-    /** Read the first song of the list not read yet (one at a time, in the background). */
+    /** Read the first item of the list not read yet (one at a time, in the background). */
     void readNext() {
         if (reading != null) {
             return;
@@ -401,7 +516,7 @@ final class BluetensMusicTab {
         for (Uri u : list) {
             if (!tracks.containsKey(u.toString())) {
                 reading = u;
-                Thread t = new Thread(new Analyse(this, u, token), "xems-bluetens-music");
+                Thread t = new Thread(new Analyse(this, u), "xems-bluetens-music");
                 t.setDaemon(true);
                 t.start();
                 return;
@@ -409,23 +524,25 @@ final class BluetensMusicTab {
         }
     }
 
-    /** Background: the music engine's analysis of one song. */
-    static void work(BluetensMusicTab m, Uri u, int tok) {
+    /** Background: the music engine's analysis of one song / clip (its sound track), its felt level and beat. */
+    static void work(BluetensMusicTab m, Uri u) {
         Track t = new Track();
         t.uri = u;
         try {
+            t.video = hasVideo(m.app, u);
             MusicPlayerEngine.Envelope env = MusicPlayerEngine.buildEnvelope(m.app, u);
             if (env != null && env.length > 1) {
-                t.n = env.length;
-                t.db = new float[t.n];
-                t.rhythm = new float[t.n];
-                t.tone = new float[t.n];
-                for (int i = 0; i < t.n; i++) {
+                int n = env.length;
+                float[] db = new float[n];
+                float[] rh = new float[n];
+                float[] tn = new float[n];
+                for (int i = 0; i < n; i++) {
                     double rms = env.loudRms[i];
-                    t.db[i] = rms > 0 ? (float) (20 * Math.log10(rms)) : -100f;
-                    t.rhythm[i] = env.rhythm[i];
-                    t.tone[i] = env.tone != null ? env.tone[i] : 0.5f;
+                    db[i] = rms > 0 ? (float) (20 * Math.log10(rms)) : -100f;
+                    rh[i] = env.rhythm[i];
+                    tn[i] = env.tone != null ? env.tone[i] : 0.5f;
                 }
+                t.song = BluetensMusic.analyse(db, rh, tn, n);
             } else {
                 t.failed = true;
             }
@@ -433,10 +550,27 @@ final class BluetensMusicTab {
             XemsGuard.report("BluetensMusic.analyse", e);
             t.failed = true;
         }
-        m.main.post(new Analysed(m, tok, t));
+        m.main.post(new Analysed(m, t));
     }
 
-    void analysed(int tok, Track t) {
+    static boolean hasVideo(Context c, Uri u) {
+        MediaExtractor x = new MediaExtractor();
+        try {
+            x.setDataSource(c, u, null);
+            for (int i = 0; i < x.getTrackCount(); i++) {
+                String mime = x.getTrackFormat(i).getString(MediaFormat.KEY_MIME);
+                if (mime != null && mime.startsWith("video/")) {
+                    return true;
+                }
+            }
+        } catch (Throwable ignored) {
+        } finally {
+            x.release();
+        }
+        return false;
+    }
+
+    void analysed(Track t) {
         if (v.closed) {
             return;
         }
@@ -455,59 +589,95 @@ final class BluetensMusicTab {
         v.render();
     }
 
-    /** Every song read → the programs (the first with the lead-in, the rest framed for a gapless follow-on). */
+    /** Every item read → its parts, rendered in the background (a long clip takes a moment). */
     void rebuild() {
-        programs = null;
-        bytes.clear();
+        parts = null;
         signature = "";
-        List<BluetensMusic.Result> out = new ArrayList<BluetensMusic.Result>();
-        StringBuilder sig = new StringBuilder();
-        for (int i = 0; i < list.size(); i++) {
-            Track t = tracks.get(list.get(i).toString());
+        cut = false;
+        List<Track> ts = new ArrayList<Track>();
+        for (Uri u : list) {
+            Track t = tracks.get(u.toString());
             if (t == null) {
-                return;
+                building = false;
+                buildToken++;
+                return;                                       // still reading
             }
-            if (t.failed) {
-                continue;
+            if (!t.failed) {
+                ts.add(t);
             }
-            BluetensMusic.Frame f = out.isEmpty() ? new BluetensMusic.Frame(BluetensMusic.LEAD_MS, 0, TAIL_MS)
-                    : new BluetensMusic.Frame(0, PRE_MS, TAIL_MS);
-            BluetensMusic.Result r = BluetensMusic.build(t.db, t.rhythm, t.tone, t.n, feel, f);
-            byte[] b = BluetensShell.ascii(r.text);
-            out.add(r);
-            bytes.add(b);
-            sig.append(BluetensShell.md5(b));
         }
+        order = ts;
+        building = !ts.isEmpty();
+        int tok = ++buildToken;
+        if (building) {
+            Thread th = new Thread(new Build(this, tok, ts, feel), "xems-bluetens-parts");
+            th.setDaemon(true);
+            th.start();
+        }
+    }
+
+    static void build(BluetensMusicTab m, int tok, List<Track> ts, int feel) {
+        List<Part> out = new ArrayList<Part>();
+        boolean cut = false;
+        try {
+            for (int ti = 0; ti < ts.size() && !cut; ti++) {
+                BluetensMusic.Song s = ts.get(ti).song;
+                int ms = s.ms();
+                int from = 0;
+                while (from < ms) {
+                    if (out.size() >= MAX_FILES) {
+                        cut = true;
+                        break;
+                    }
+                    int to = from + PART_MS >= ms - PART_MS / 6 ? ms : from + PART_MS;   // no tiny last part
+                    BluetensMusic.Frame f = out.isEmpty() ? new BluetensMusic.Frame(BluetensMusic.LEAD_MS, 0, TAIL_MS)
+                            : new BluetensMusic.Frame(0, PRE_MS, TAIL_MS);
+                    Part p = new Part();
+                    p.track = ti;
+                    p.fromMs = from;
+                    p.toMs = to;
+                    p.r = BluetensMusic.part(s, from, to, feel, f);
+                    p.bytes = BluetensShell.ascii(p.r.text);
+                    p.file = file(out.size());
+                    out.add(p);
+                    from = to;
+                }
+            }
+        } catch (Throwable t) {
+            XemsGuard.report("BluetensMusic.build", t);
+        }
+        m.main.post(new Built(m, tok, out, cut));
+    }
+
+    void built(int tok, List<Part> out, boolean wasCut) {
+        if (tok != buildToken || v.closed) {
+            return;
+        }
+        building = false;
+        cut = wasCut;
         if (out.isEmpty()) {
             return;
         }
-        programs = out;
+        StringBuilder sig = new StringBuilder();
+        for (Part p : out) {
+            sig.append(BluetensShell.md5(p.bytes));
+        }
+        parts = out;
         signature = sig.toString();
-        if (strip != null) {
-            strip.set(shown());
+        if (!v.running) {
+            v.fillPrograms();
         }
+        v.render();
     }
 
-    /** The playable songs (failed ones left out), in order — the programs follow the same order. */
-    List<Track> playable() {
-        List<Track> o = new ArrayList<Track>();
-        for (Uri u : list) {
-            Track t = tracks.get(u.toString());
-            if (t != null && !t.failed) {
-                o.add(t);
-            }
-        }
-        return o;
-    }
-
-    /** Not running: every linked pad gets the programs it does not have (called on every page render). */
+    /** Not running: every linked pad gets the parts it does not have (called on every page render). */
     void prepare() {
-        if (v.running || programs == null) {
+        if (v.running || parts == null) {
             return;
         }
         for (BluetensScreen.Pad p : v.pads) {
             BluetensShell sh = p.link.shell;
-            if (signature.equals(padHas.get(p.link.mac)) && sh.idle() && sh.filesDone < bytes.size()) {
+            if (signature.equals(padHas.get(p.link.mac)) && sh.idle() && sh.filesDone < parts.size()) {
                 padHas.remove(p.link.mac);                    // an upload failed on the way: again (md5 skips the rest)
             }
             if (p.link.state != BluetensLink.READY || signature.equals(padHas.get(p.link.mac)) || !sh.idle()) {
@@ -515,8 +685,8 @@ final class BluetensMusicTab {
             }
             padHas.put(p.link.mac, signature);
             sh.filesDone = 0;
-            for (int i = 0; i < bytes.size(); i++) {
-                sh.upload(file(i), bytes.get(i));
+            for (Part part : parts) {
+                sh.upload(part.file, part.bytes);
             }
         }
         renderInfo();
@@ -561,7 +731,7 @@ final class BluetensMusicTab {
 
     // ------------------------------------------------------------------ run
 
-    /** ▶: the first song on every ready pad (it is already there), the clock for the whole playlist. */
+    /** ▶: the first part on every ready pad (it is already there), the clock for the whole playlist. */
     void go() {
         if (!ready()) {
             return;
@@ -571,18 +741,20 @@ final class BluetensMusicTab {
         v.finished = false;
         for (BluetensScreen.Pad p : v.pads) {
             if (p.link.state == BluetensLink.READY) {
-                p.link.shell.start(file(0), bytes.get(0));
+                p.link.shell.start(parts.get(0).file, parts.get(0).bytes);
             }
         }
         v.render();
     }
 
-    /** The pads started: the strength comes up during the lead-in, the first song plays after it. */
+    /** The pads started: the strength comes up during the lead-in, the first item plays after it. */
     void started() {
         padStartAt = SystemClock.elapsedRealtime();
         song = 0;
-        padSong = 0;
+        padPart = 0;
         playing = false;
+        paused = false;
+        resuming = false;
         strongest.clear();
         int tok = ++token;
         boolean ramp = false;
@@ -598,30 +770,40 @@ final class BluetensMusicTab {
         if (ramp) {
             main.postDelayed(new Ramp(this, tok), 250);
         }
-        List<Track> ts = playable();
-        if (ts.isEmpty()) {
+        if (order.isEmpty()) {
             return;
         }
-        player = open(ts.get(0).uri);
+        player = open(order.get(0));
+        surfaceChanged();
         int delay = BluetensMusic.LEAD_MS - AUDIO_LATENCY_MS + syncMs;
         main.postDelayed(new StartAudio(this, tok, delay), Math.max(0, delay));
         main.postDelayed(new Watch(this, tok), 200);
-        if (strip != null) {
-            strip.set(shown());
-        }
+        v.fillPrograms();
     }
 
-    MediaPlayer open(Uri u) {
+    MediaPlayer open(Track t) {
         try {
             MediaPlayer mp = new MediaPlayer();
             mp.setAudioStreamType(AudioManager.STREAM_MUSIC);
-            mp.setDataSource(app, u);
-            mp.prepare();
+            mp.setDataSource(app, t.uri);
+            mp.prepare();                                     // the picture: surfaceChanged() once it is the one playing
             mp.setOnCompletionListener(new Done(this));
             return mp;
-        } catch (Throwable t) {
-            XemsGuard.report("BluetensMusic.open", t);
+        } catch (Throwable e) {
+            XemsGuard.report("BluetensMusic.open", e);
             return null;
+        }
+    }
+
+    /** The picture moves to the newest live surface (or the sound plays alone). */
+    void surfaceChanged() {
+        Track t = current();
+        if (player != null && t != null && t.video) {
+            try {
+                player.setSurface(video.current());
+            } catch (Throwable ignored) {
+            }
+            video.fitAll();
         }
     }
 
@@ -633,58 +815,82 @@ final class BluetensMusicTab {
             player.seekTo(Math.max(0, -delay));
             player.start();
             playing = true;
+            video.fitAll();
             queueNext();
-        } catch (Throwable t) {
-            XemsGuard.report("BluetensMusic.start", t);
+        } catch (Throwable e) {
+            XemsGuard.report("BluetensMusic.start", e);
         }
     }
 
-    /** The song after this one, prepared and chained for a gapless follow-on. */
+    /** The item after this one, prepared; chained with no gap when both are sound only. */
     void queueNext() {
-        List<Track> ts = playable();
-        if (song + 1 >= ts.size() || player == null) {
+        chained = false;
+        if (song + 1 >= order.size() || player == null || nextPlayer != null) {
             return;
         }
-        nextPlayer = open(ts.get(song + 1).uri);
-        if (nextPlayer != null) {
+        Track a = order.get(song);
+        Track b = order.get(song + 1);
+        nextPlayer = open(b);
+        if (nextPlayer != null && !a.video && !b.video) {
             try {
                 player.setNextMediaPlayer(nextPlayer);
-            } catch (Throwable t) {
-                XemsGuard.report("BluetensMusic.next", t);
+                chained = true;
+            } catch (Throwable e) {
+                XemsGuard.report("BluetensMusic.next", e);
             }
         }
     }
 
-    /** A song finished: the chained one is already sounding. */
+    int firstPart(int track) {
+        for (int i = 0; parts != null && i < parts.size(); i++) {
+            if (parts.get(i).track == track) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /** An item finished: the chained one is already sounding, or (a clip) the next one starts now with the pads. */
     void completed(MediaPlayer mp) {
         if (mp != player) {
             return;
         }
+        boolean wasChained = chained;
         try {
             mp.release();
         } catch (Throwable ignored) {
         }
         player = nextPlayer;
         nextPlayer = null;
+        chained = false;
         song++;
         if (player == null) {
             playing = false;
             return;
         }
-        queueNext();
-        if (strip != null) {
-            strip.set(shown());
+        if (!wasChained) {
+            int np = firstPart(song);
+            if (np >= 0 && np > padPart) {
+                padPart = np;
+                nextOnPads(np);
+            }
+            playing = false;
+            surfaceChanged();
+            int delay = BLE_MS + PRE_MS + syncMs - AUDIO_LATENCY_MS;
+            main.postDelayed(new StartAudio(this, token, delay), Math.max(0, delay));
+        } else {
+            queueNext();
         }
         v.fillPrograms();
         v.render();
     }
 
     /**
-     * Every 40 ms: where the audio is. Near the end of a song, the next song's program is started on the pads so that
-     * its music (after {@link #PRE_MS}) begins when the next song is heard (+ "Звук спрямо тялото").
+     * Every 40 ms: where the sound is. Before the next part is heard (inside this item, or the chained next song),
+     * it is started on every pad so that its music (after {@link #PRE_MS}) begins when it is heard (+ sync).
      */
     void watch() {
-        if (!v.running) {
+        if (!v.running || paused) {
             return;
         }
         int tok = token;
@@ -695,38 +901,212 @@ final class BluetensMusicTab {
                 strongest.put(p.link.mac, Math.max(was != null ? was : 0, p.link.shell.strength));
             }
         }
-        if (playing && player != null && padSong == song && padSong + 1 < playable().size()) {
+        int next = padPart + 1;
+        if (playing && player != null && parts != null && next < parts.size()) {
             try {
-                long left = player.getDuration() - player.getCurrentPosition();
-                long heard = now + left + AUDIO_LATENCY_MS;            // the next song reaches the ears
-                long send = heard - syncMs - PRE_MS - BLE_MS;
-                if (send - now <= 80) {
-                    padSong++;
-                    main.postDelayed(new NextOnPads(this, tok, padSong), Math.max(0, send - now));
+                Part np = parts.get(next);
+                long left = -1;
+                if (np.track == song) {
+                    left = np.fromMs - player.getCurrentPosition();
+                } else if (np.track == song + 1 && chained) {
+                    left = player.getDuration() - player.getCurrentPosition();
+                }
+                if (left >= 0 || np.track == song) {
+                    long heard = now + Math.max(0, left) + AUDIO_LATENCY_MS;
+                    long send = heard - syncMs - PRE_MS - BLE_MS;
+                    if (send - now <= 80) {
+                        padPart = next;
+                        main.postDelayed(new NextOnPads(this, tok, next), Math.max(0, send - now));
+                    }
                 }
             } catch (Throwable ignored) {
             }
         }
-        if (strip != null) {
-            float f = 0f;
-            try {
-                if (playing && player != null && player.getDuration() > 0) {
-                    f = player.getCurrentPosition() / (float) player.getDuration();
-                }
-            } catch (Throwable ignored) {
-            }
-            strip.head(f);
-        }
+        headNow();
+        video.renderFull();
         main.postDelayed(new Watch(this, tok), 40);
     }
 
+    void headNow() {
+        if (strip == null) {
+            return;
+        }
+        float f = -1f;
+        try {
+            if (paused && player != null && player.getDuration() > 0) {
+                f = pausedPos / (float) player.getDuration();
+            } else if (playing && player != null && player.getDuration() > 0) {
+                f = player.getCurrentPosition() / (float) player.getDuration();
+            } else if (v.running) {
+                f = 0f;
+            }
+        } catch (Throwable ignored) {
+        }
+        strip.head(f);
+    }
+
     void nextOnPads(int i) {
-        for (BluetensScreen.Pad p : v.pads) {
-            BluetensShell sh = p.link.shell;
-            if (sh.running && p.link.state == BluetensLink.READY) {
-                sh.play(file(i), sh.strength);
+        Part p = parts.get(i);
+        for (BluetensScreen.Pad pad : v.pads) {
+            BluetensShell sh = pad.link.shell;
+            if (sh.running && pad.link.state == BluetensLink.READY) {
+                sh.play(p.file, sh.strength);
             }
         }
+        Track t = current();
+        if (strip != null && t != null) {
+            strip.set(view(t));
+        }
+    }
+
+    // ------------------------------------------------------------------ pause / move / go on
+
+    void pauseOrResume() {
+        if (paused) {
+            resume();
+        } else {
+            pause();
+        }
+    }
+
+    void pause() {
+        if (!canPause() || paused || player == null) {
+            return;
+        }
+        paused = true;
+        pausedAt = SystemClock.elapsedRealtime();
+        token++;                                              // the watch and any part switch on the way stop
+        try {
+            player.pause();
+            pausedPos = player.getCurrentPosition();
+        } catch (Throwable ignored) {
+        }
+        playing = false;
+        pauseStr.clear();
+        for (BluetensScreen.Pad p : v.pads) {
+            BluetensShell sh = p.link.shell;
+            if (sh.running) {
+                pauseStr.put(p.link.mac, sh.strength);
+                sh.stop();
+            }
+        }
+        v.fillPrograms();
+        v.render();
+        video.renderFull();
+    }
+
+    void seek(float f) {
+        if (!paused || resuming || player == null) {
+            return;
+        }
+        try {
+            pausedPos = (int) (f * player.getDuration());
+            player.seekTo(pausedPos);
+        } catch (Throwable ignored) {
+        }
+        headNow();
+    }
+
+    /** The rest of the part from the pause point, to every pad, then on in step. */
+    void resume() {
+        if (!paused || resuming || parts == null) {
+            return;
+        }
+        Track t = current();
+        int pos = pausedPos / BluetensMusic.WINDOW_MS * BluetensMusic.WINDOW_MS;
+        int p = -1;
+        for (int i = 0; i < parts.size(); i++) {
+            Part x = parts.get(i);
+            if (x.track == song && (p < 0 || x.fromMs <= pos)) {
+                p = i;
+            }
+        }
+        if (p < 0 || t == null) {
+            return;
+        }
+        Part part = parts.get(p);
+        BluetensMusic.Result r = BluetensMusic.part(t.song, pos, part.toMs, feel,
+                new BluetensMusic.Frame(0, PRE_MS, TAIL_MS));
+        byte[] b = BluetensShell.ascii(r.text);
+        padPart = p;
+        resuming = true;
+        resumeArmed = false;
+        token++;
+        for (BluetensScreen.Pad pad : v.pads) {
+            BluetensShell sh = pad.link.shell;
+            if (pad.link.state != BluetensLink.READY) {
+                continue;
+            }
+            Integer keep = pauseStr.get(pad.link.mac);
+            sh.upload(RESUME, b);
+            sh.play(RESUME, keep != null ? keep : 1);
+        }
+        v.hintText = tr("Подготвям продължението · около ", "Preparing to go on · about ")
+                + Math.max(1, b.length / UPLOAD_BPS) + " s";
+        v.render();
+        video.renderFull();
+    }
+
+    /**
+     * A pad's running state, before the page reads it: while paused its stop is ours (not the end); while resuming
+     * the first pad that runs again starts the sound. True = handled here.
+     */
+    boolean padRunning(BluetensShell sh, boolean on) {
+        if (resuming && on) {
+            if (!resumeArmed) {
+                resumeArmed = true;
+                int delay = PRE_MS - 20 + syncMs - AUDIO_LATENCY_MS;     // the ack is ~20 ms after the pad started
+                main.postDelayed(new Resumed(this, token, delay), Math.max(0, delay));
+            }
+            return true;
+        }
+        if (resuming && !on) {
+            boolean any = false;
+            for (BluetensScreen.Pad p : v.pads) {
+                any |= p.link.shell.running;
+            }
+            if (!any && !resumeArmed) {
+                resuming = false;                            // the pads did not take it: still paused
+                v.hintText = tr("Устройствата не продължиха — опитай пак.", "The pads did not go on — try again.");
+            }
+            return true;
+        }
+        return paused && !on;
+    }
+
+    void resumed(int delay) {
+        if (player == null || !v.running) {
+            return;
+        }
+        try {
+            if (delay < 0) {
+                player.seekTo(pausedPos - delay);
+            }
+            player.start();
+        } catch (Throwable e) {
+            XemsGuard.report("BluetensMusic.resume", e);
+        }
+        v.startedAt += SystemClock.elapsedRealtime() - pausedAt;
+        paused = false;
+        resuming = false;
+        playing = true;
+        v.hintText = null;
+        main.postDelayed(new Watch(this, token), 40);
+        v.fillPrograms();
+        v.render();
+        video.renderFull();
+    }
+
+    /** ■ while paused: the session ends (the pads are stopped already). */
+    void finishPaused() {
+        paused = false;
+        resuming = false;
+        v.running = false;
+        v.finished = false;
+        stopped();
+        v.fillPrograms();
+        v.fillMinutes();
+        v.render();
     }
 
     void stopped() {
@@ -738,11 +1118,11 @@ final class BluetensMusicTab {
         }
         strongest.clear();
         releasePlayers();
+        video.closeFull();
         song = 0;
-        padSong = 0;
-        if (strip != null) {
-            strip.set(shown());
-        }
+        padPart = 0;
+        paused = false;
+        resuming = false;
     }
 
     void ramp() {
@@ -799,6 +1179,7 @@ final class BluetensMusicTab {
         player = null;
         nextPlayer = null;
         playing = false;
+        chained = false;
     }
 
     void close() {
@@ -830,6 +1211,19 @@ final class BluetensMusicTab {
         @Override
         public void onClick(View view) {
             m.clear();
+        }
+    }
+
+    static final class Full implements View.OnClickListener {
+        final BluetensMusicTab m;
+
+        Full(BluetensMusicTab m) {
+            this.m = m;
+        }
+
+        @Override
+        public void onClick(View view) {
+            m.video.openFull();
         }
     }
 
@@ -887,37 +1281,84 @@ final class BluetensMusicTab {
         }
     }
 
+    static final class Seek implements BluetensMusicStrip.Seek {
+        final BluetensMusicTab m;
+
+        Seek(BluetensMusicTab m) {
+            this.m = m;
+        }
+
+        @Override
+        public void onSeek(float fraction) {
+            m.seek(fraction);
+        }
+    }
+
     static final class Analyse implements Runnable {
         final BluetensMusicTab m;
         final Uri u;
-        final int tok;
 
-        Analyse(BluetensMusicTab m, Uri u, int tok) {
+        Analyse(BluetensMusicTab m, Uri u) {
             this.m = m;
             this.u = u;
-            this.tok = tok;
         }
 
         @Override
         public void run() {
-            work(m, u, tok);
+            work(m, u);
         }
     }
 
     static final class Analysed implements Runnable {
         final BluetensMusicTab m;
-        final int tok;
         final Track t;
 
-        Analysed(BluetensMusicTab m, int tok, Track t) {
+        Analysed(BluetensMusicTab m, Track t) {
             this.m = m;
-            this.tok = tok;
             this.t = t;
         }
 
         @Override
         public void run() {
-            m.analysed(tok, t);
+            m.analysed(t);
+        }
+    }
+
+    static final class Build implements Runnable {
+        final BluetensMusicTab m;
+        final int tok;
+        final List<Track> ts;
+        final int feel;
+
+        Build(BluetensMusicTab m, int tok, List<Track> ts, int feel) {
+            this.m = m;
+            this.tok = tok;
+            this.ts = ts;
+            this.feel = feel;
+        }
+
+        @Override
+        public void run() {
+            build(m, tok, ts, feel);
+        }
+    }
+
+    static final class Built implements Runnable {
+        final BluetensMusicTab m;
+        final int tok;
+        final List<Part> out;
+        final boolean cut;
+
+        Built(BluetensMusicTab m, int tok, List<Part> out, boolean cut) {
+            this.m = m;
+            this.tok = tok;
+            this.out = out;
+            this.cut = cut;
+        }
+
+        @Override
+        public void run() {
+            m.built(tok, out, cut);
         }
     }
 
@@ -949,6 +1390,25 @@ final class BluetensMusicTab {
         public void run() {
             if (tok == m.token) {
                 m.startAudio(delay);
+            }
+        }
+    }
+
+    static final class Resumed implements Runnable {
+        final BluetensMusicTab m;
+        final int tok;
+        final int delay;
+
+        Resumed(BluetensMusicTab m, int tok, int delay) {
+            this.m = m;
+            this.tok = tok;
+            this.delay = delay;
+        }
+
+        @Override
+        public void run() {
+            if (tok == m.token) {
+                m.resumed(delay);
             }
         }
     }

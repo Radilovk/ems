@@ -192,6 +192,7 @@ public final class BluetensScreen {
         TextView hint;
         TextView go;
         LinearLayout allCard;
+        TextView pause;
         View allControl;
         int goStyle = -1;
 
@@ -264,6 +265,12 @@ public final class BluetensScreen {
             hint = XemsUi.text(a, "", 14, XemsUi.MUTED, false);
             hint.setGravity(Gravity.CENTER_VERTICAL);
             s.footer.addView(hint, new LinearLayout.LayoutParams(0, dp(56), 1f));
+            pause = XemsUi.button(a, "", XemsUi.SECONDARY);
+            pause.setOnClickListener(new Pause(this));
+            LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(dp(200), dp(56));
+            pp.leftMargin = dp(16);
+            s.footer.addView(pause, pp);
+            pause.setVisibility(View.GONE);
             go = XemsUi.button(a, "", XemsUi.PRIMARY);
             go.setOnClickListener(new Go(this));
             LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(dp(260), dp(56));
@@ -1083,6 +1090,13 @@ public final class BluetensScreen {
                     : tr("Търся Bluetens…", "Looking for Bluetens…"));
 
             go.setText(running ? tr("■  Спри", "■  Stop") : tr("▶  Пусни", "▶  Start"));
+            boolean pz = musicTab && running && music != null;
+            pause.setVisibility(pz ? View.VISIBLE : View.GONE);
+            if (pz) {
+                pause.setText(music.paused ? tr("▶  Продължи", "▶  Resume") : tr("⏸  Пауза", "⏸  Pause"));
+                pause.setEnabled(music.canPause());
+                pause.setAlpha(music.canPause() ? 1f : 0.4f);
+            }
             int style = running ? XemsUi.DANGER_BTN : XemsUi.PRIMARY;
             if (style != goStyle) {
                 goStyle = style;
@@ -1268,6 +1282,10 @@ public final class BluetensScreen {
 
         void go() {
             hintText = null;
+            if (running && musicTab && music != null && music.paused) {
+                music.finishPaused();                          // ■ in a pause: the pads are stopped already
+                return;
+            }
             if (running) {
                 for (Pad p : pads) {
                     p.link.shell.stop();
@@ -1405,6 +1423,10 @@ public final class BluetensScreen {
 
         @Override
         public void onRunning(BluetensShell sh, boolean on) {
+            if (musicTab && music != null && music.padRunning(sh, on)) {
+                render();
+                return;
+            }
             boolean any = false;
             for (Pad p : pads) {
                 any |= p.link.shell.running;
@@ -1631,6 +1653,21 @@ public final class BluetensScreen {
         @Override
         public void onClick(View view) {
             v.pickMinutes(m);
+        }
+    }
+
+    static final class Pause implements View.OnClickListener {
+        final Page v;
+
+        Pause(Page v) {
+            this.v = v;
+        }
+
+        @Override
+        public void onClick(View view) {
+            if (v.music != null) {
+                v.music.pauseOrResume();
+            }
         }
     }
 

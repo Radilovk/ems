@@ -117,7 +117,7 @@ of it mixes into the training screen. The owner has a classic pad and a Duo.
     and `BluetensScreen.open` does nothing.
 - Not done yet: no device test (protocol from the vendor app only); `>mode` (async, Eurocept) is not sent.
 
-## Music in the muscles (1.1.603–604-ai) — tab "Музика"
+## Music in the muscles (1.1.603–605-ai) — tab "Музика"
 Owner, 2026-12-01: "the same engine as Music EMS on Bluetens — the most real feel of the music in the muscles,
 hearing it with the body"; then (1.1.604) "a playlist, songs straight after each other; several pads, one per
 person; all together and each alone, up to what the person bears; quiet sounds felt too, at their own frequency".
@@ -162,6 +162,23 @@ through a headless fragment; songs join the player's playlist, `MusicPlaylistSto
   up only to each one's 🔒 limit. A person's limit = the value the trainer lowers them to with their own − ("what
   they bear"); their + stops there; tap 🔒 to lift it. Lead-in: each pad comes back from 1 to 70 % of what it had last
   music session (by pad), never over its limit; any − / + stops that.
+- **Workout clips (1.1.605):** "＋ Песен / клип" takes audio and video. A clip's sound track is read by the same
+  engine (`MusicPlayerEngine` picks the file's audio track). Its picture plays in the left card while it runs (⛶ =
+  full screen, `BluetensVideo`: pause / resume, "Всички" − / +, each person's strength with 🔒, ✕ back), letterboxed.
+  Pictures do not chain: after a clip the next item starts 220 ms later, with its part on the pads.
+- **Parts:** every item is cut into ≤ 2-minute parts (no part under 20 s), one file each (`XM00…`, at most 30): a
+  40-minute clip fits, every part keeps full detail (≈ 10 KB), and a resume re-sends at most one part. The felt level
+  and the beat are worked out over the whole item once (`BluetensMusic.analyse` → `Song`), so the parts match.
+  Inside an item the next part is switched on the pads where the sound reaches its start.
+- **Beat grid (`BluetensBeat`):** tempo by a comb over the first 3 min (70–190 BPM, ½ BPM steps, mild preference around
+  120 against half / double), then a phase-locked walk (an onset near the expected beat pulls the beat 20 % and the
+  period 5 %, at most ±4 %; none = keep the count). When steady (≥ 60 % of beats found an onset), every hit within
+  35 ms of a 16th of the beat goes onto it. Test: a live 140 BPM clip (±20 ms) → 139.95 BPM, 100 %, kicks on whole
+  beats within ~5 ms. The tempo shows by the item ("140 BPM · 3:24") and under the strip.
+- **Pause / move:** ⏸ (footer or full screen) pauses the sound and stops the pads (their strength kept); while paused a
+  touch on the strip moves the play head (whole item); ▶ Продължи renders that part from there (`XMRS`), sends it to
+  every pad (~1–15 s by how much of the part is left), starts it with the strength back, and the sound follows
+  `300 − 20 − 120 ms + sync` after the first pad answers. ■ in a pause ends the session.
 - Not verified on a pad yet: the pad's clock drift, its file-system room for 10 songs (≤ 120 KB; NOTIFY "insufficient
   space" shows), the real `>ssta` delay, ssta-while-running on every firmware. App-sim `SimBluetensMusic` needs
   dl.google.com.

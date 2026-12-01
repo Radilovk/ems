@@ -85,14 +85,15 @@ public class SimBluetensMusic {
             Uri u = Uri.parse("content://sim/" + s);
             set(tr, "uri", u);
             set(tr, "name", "Песен " + s);
-            set(tr, "db", db);
-            set(tr, "rhythm", rhythm);
-            set(tr, "tone", tone);
-            set(tr, "n", n);
+            Object song = Class.forName("com.isaigu.gymapp.wearable.bluetens.BluetensMusic")
+                    .getMethod("analyse", float[].class, float[].class, float[].class, int.class)
+                    .invoke(null, db, rhythm, tone, n);
+            set(tr, "song", song);
             tracks.put(u.toString(), tr);
             order.add(u);
         }
         call(music, "rebuild");
+        Ui.real(3000);                                   // the parts are rendered in the background
         call(page, "show");
         Ui.real(800);
         Ui.shot(Ui.root(a), "bluetens-music");
@@ -101,7 +102,7 @@ public class SimBluetensMusic {
         strip.getClass().getMethod("head", float.class).invoke(strip, 0.4f);
         Ui.real(300);
         Ui.shot(Ui.root(a), "bluetens-music-run");
-        Object res = ((List<?>) get(music, "programs")).get(0);
+        Object res = get(((List<?>) get(music, "parts")).get(0), "r");
         System.out.println("SIM music " + get(res, "bass") + " bass, " + get(res, "mid") + " mid, " + get(res, "high")
                 + " high, " + get(res, "melody") + " melody, " + ((String) get(res, "text")).length() + " B, coarse "
                 + get(res, "coarse"));

@@ -32,7 +32,7 @@
     .registers 1
 
     .prologue
-    .line 358
+    .line 396
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -44,7 +44,7 @@
     .registers 5
 
     .prologue
-    .line 361
+    .line 399
     iget v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->startMs:I
 
     iget v1, p2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->startMs:I
@@ -77,7 +77,7 @@
     .registers 4
 
     .prologue
-    .line 358
+    .line 396
     check-cast p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;
 
     check-cast p2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;

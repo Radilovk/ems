@@ -26,12 +26,23 @@ public final class BluetensMusicPick {
     static final String TAG = "xems_bluetens_music_pick";
     static final int REQ = 0x4260;
     static Done pending;
+    /** One file, only read (a YouTube clip's own copy for its map): not added to the library. */
+    static boolean one;
 
     private BluetensMusicPick() {}
 
     public static void pick(Activity a, Done cb) {
+        start(a, cb, false);
+    }
+
+    public static void pickOne(Activity a, Done cb) {
+        start(a, cb, true);
+    }
+
+    static void start(Activity a, Done cb, boolean single) {
         try {
             pending = cb;
+            one = single;
             FragmentManager fm = a.getFragmentManager();
             Fragment old = fm.findFragmentByTag(TAG);
             if (old != null) {
@@ -73,7 +84,7 @@ public final class BluetensMusicPick {
                 i.addCategory(Intent.CATEGORY_OPENABLE);
                 i.setType("*/*");
                 i.putExtra(Intent.EXTRA_MIME_TYPES, new String[] {"audio/*", "video/*"});   // songs and workout clips
-                i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, !one);
                 i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
                 startActivityForResult(i, REQ);
             } catch (Throwable t) {
@@ -89,7 +100,12 @@ public final class BluetensMusicPick {
             pending = null;
             Uri last = null;
             Activity a = getActivity();
-            if (req == REQ && res == Activity.RESULT_OK && data != null && a != null) {
+            if (req == REQ && res == Activity.RESULT_OK && data != null && a != null && one) {
+                last = data.getData();
+                if (last == null && data.getClipData() != null && data.getClipData().getItemCount() > 0) {
+                    last = data.getClipData().getItemAt(0).getUri();
+                }
+            } else if (req == REQ && res == Activity.RESULT_OK && data != null && a != null) {
                 try {
                     List<MusicPlaylistEntry> list = MusicPlaylistStorage.load(a);
                     ClipData clip = data.getClipData();

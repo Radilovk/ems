@@ -17,6 +17,8 @@
 # instance fields
 .field failed:Z
 
+.field learnFail:Z
+
 .field name:Ljava/lang/String;
 
 .field song:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
@@ -25,16 +27,23 @@
 
 .field video:Z
 
+.field yt:Ljava/lang/String;
+
 
 # direct methods
 .method constructor <init>()V
     .registers 2
 
     .prologue
-    .line 71
+    .line 75
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 73
+    .line 77
+    const-string v0, ""
+
+    iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->yt:Ljava/lang/String;
+
+    .line 78
     const-string v0, ""
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->name:Ljava/lang/String;

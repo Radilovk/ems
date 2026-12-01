@@ -45,6 +45,8 @@ public final class XemsIcon extends Drawable {
     public static final int BLUETOOTH = 20;
     /** A microphone: the voice commands. */
     public static final int MIC = 21;
+    /** A note with a pulse: music felt in the body (Bluetens "Ритъм"). */
+    public static final int BEAT = 22;
 
     private final Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -97,6 +99,22 @@ public final class XemsIcon extends Drawable {
                 r.set(15f, 6f, 17.5f, 18f);
                 c.drawRoundRect(r, 1.2f, 1.2f, stroke);
                 c.drawLine(9f, 12f, 15f, 12f, stroke);
+                break;
+            case BEAT:
+                c.drawCircle(6.5f, 17.5f, 2.8f, stroke);
+                path.reset();
+                path.moveTo(9.3f, 17.5f);
+                path.lineTo(9.3f, 3.5f);
+                path.quadTo(12.5f, 5f, 14f, 8.5f);
+                c.drawPath(path, stroke);
+                path.reset();
+                path.moveTo(12.5f, 15f);
+                path.lineTo(15f, 15f);
+                path.lineTo(16.5f, 11f);
+                path.lineTo(18.5f, 19.5f);
+                path.lineTo(20f, 15f);
+                path.lineTo(22f, 15f);
+                c.drawPath(path, stroke);
                 break;
             case MIC:
                 r.set(9f, 2.5f, 15f, 14.5f);

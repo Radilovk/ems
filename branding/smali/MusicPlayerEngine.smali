@@ -68,7 +68,7 @@
     return-void
 .end method
 
-.method static synthetic access$000(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;)Z
+.method static synthetic access$500(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;)Z
     .registers 2
 
     .prologue
@@ -78,7 +78,7 @@
     return v0
 .end method
 
-.method static synthetic access$100(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;)Landroid/media/MediaPlayer;
+.method static synthetic access$600(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;)Landroid/media/MediaPlayer;
     .registers 2
 
     .prologue
@@ -88,7 +88,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$200(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;)Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;
+.method static synthetic access$700(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;)Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;
     .registers 2
 
     .prologue
@@ -98,7 +98,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$300(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;)Landroid/os/Handler;
+.method static synthetic access$800(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;)Landroid/os/Handler;
     .registers 2
 
     .prologue
@@ -591,6 +591,75 @@
     goto/16 :goto_29
 .end method
 
+.method public static fromBuckets([F[F[F[FI)Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;
+    .registers 11
+
+    .prologue
+    .line 190
+    new-instance v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;
+
+    const v1, 0xac44
+
+    invoke-direct {v0, v1}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;-><init>(I)V
+
+    .line 191
+    # setter for: Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
+    invoke-static {v0, p0}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->access$002(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;[F)[F
+
+    .line 192
+    # setter for: Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bass:[F
+    invoke-static {v0, p1}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->access$102(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;[F)[F
+
+    .line 193
+    # setter for: Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->mid:[F
+    invoke-static {v0, p2}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->access$202(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;[F)[F
+
+    .line 194
+    # setter for: Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
+    invoke-static {v0, p3}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->access$302(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;[F)[F
+
+    .line 195
+    const/4 v1, 0x0
+
+    array-length v2, p0
+
+    array-length v3, p1
+
+    array-length v4, p2
+
+    array-length v5, p3
+
+    invoke-static {v4, v5}, Ljava/lang/Math;->min(II)I
+
+    move-result v4
+
+    invoke-static {v3, v4}, Ljava/lang/Math;->min(II)I
+
+    move-result v3
+
+    invoke-static {v2, v3}, Ljava/lang/Math;->min(II)I
+
+    move-result v2
+
+    invoke-static {p4, v2}, Ljava/lang/Math;->min(II)I
+
+    move-result v2
+
+    invoke-static {v1, v2}, Ljava/lang/Math;->max(II)I
+
+    move-result v1
+
+    # setter for: Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+    invoke-static {v0, v1}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->access$402(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;I)I
+
+    .line 196
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->finish()Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
 .method private openPlayer(Landroid/content/Context;Landroid/net/Uri;Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;)V
     .registers 6
     .annotation system Ldalvik/annotation/Throws;
@@ -602,24 +671,24 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 468
+    .line 482
     invoke-virtual {p0}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->release()V
 
-    .line 469
+    .line 483
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->callbacksOpen:Z
 
-    .line 470
+    .line 484
     iput-boolean v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->started:Z
 
-    .line 471
+    .line 485
     iput-boolean v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->prepared:Z
 
-    .line 472
+    .line 486
     iput-object p3, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->envelope:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;
 
-    .line 473
+    .line 487
     if-eqz p1, :cond_1b
 
     if-eqz p2, :cond_1b
@@ -634,7 +703,7 @@
 
     if-nez v0, :cond_23
 
-    .line 474
+    .line 488
     :cond_1b
     new-instance v0, Ljava/lang/IllegalStateException;
 
@@ -644,7 +713,7 @@
 
     throw v0
 
-    .line 476
+    .line 490
     :cond_23
     new-instance v0, Landroid/media/MediaPlayer;
 
@@ -652,12 +721,12 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
-    .line 477
+    .line 491
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0, p1, p2}, Landroid/media/MediaPlayer;->setDataSource(Landroid/content/Context;Landroid/net/Uri;)V
 
-    .line 478
+    .line 492
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
     new-instance v1, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$CompletionHandler;
@@ -666,7 +735,7 @@
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnCompletionListener(Landroid/media/MediaPlayer$OnCompletionListener;)V
 
-    .line 479
+    .line 493
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
     new-instance v1, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$ErrorHandler;
@@ -675,7 +744,7 @@
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnErrorListener(Landroid/media/MediaPlayer$OnErrorListener;)V
 
-    .line 480
+    .line 494
     return-void
 .end method
 
@@ -683,7 +752,7 @@
     .registers 4
 
     .prologue
-    .line 417
+    .line 431
     if-eqz p0, :cond_8
 
     invoke-virtual {p0, p1}, Landroid/media/MediaFormat;->containsKey(Ljava/lang/String;)Z
@@ -692,12 +761,12 @@
 
     if-nez v0, :cond_9
 
-    .line 423
+    .line 437
     :cond_8
     :goto_8
     return p2
 
-    .line 421
+    .line 435
     :cond_9
     :try_start_9
     invoke-virtual {p0, p1}, Landroid/media/MediaFormat;->getInteger(Ljava/lang/String;)I
@@ -708,7 +777,7 @@
 
     goto :goto_8
 
-    .line 422
+    .line 436
     :catch_e
     move-exception v0
 
@@ -721,7 +790,7 @@
     .registers 3
 
     .prologue
-    .line 615
+    .line 629
     iget-boolean v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->callbacksOpen:Z
 
     if-eqz v0, :cond_8
@@ -730,36 +799,36 @@
 
     if-nez v0, :cond_9
 
-    .line 625
+    .line 639
     :cond_8
     :goto_8
     return-void
 
-    .line 618
+    .line 632
     :cond_9
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->tracking:Z
 
-    .line 619
+    .line 633
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->syncRunnable:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$SyncRunnable;
 
     if-eqz v0, :cond_17
 
-    .line 620
+    .line 634
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->handler:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->syncRunnable:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$SyncRunnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 622
+    .line 636
     :cond_17
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->listener:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Listener;
 
     if-eqz v0, :cond_8
 
-    .line 623
+    .line 637
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->listener:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Listener;
 
     invoke-interface {v0}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Listener;->onPlaybackEnded()V
@@ -771,35 +840,35 @@
     .registers 3
 
     .prologue
-    .line 628
+    .line 642
     iget-boolean v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->callbacksOpen:Z
 
     if-nez v0, :cond_5
 
-    .line 644
+    .line 658
     :cond_4
     :goto_4
     return-void
 
-    .line 631
+    .line 645
     :cond_5
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->tracking:Z
 
-    .line 632
+    .line 646
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->syncRunnable:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$SyncRunnable;
 
     if-eqz v0, :cond_13
 
-    .line 633
+    .line 647
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->handler:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->syncRunnable:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$SyncRunnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 635
+    .line 649
     :cond_13
     iget-boolean v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->started:Z
 
@@ -809,26 +878,26 @@
 
     if-eqz v0, :cond_24
 
-    .line 636
+    .line 650
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->prepareCallback:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$PrepareCallback;
 
-    .line 637
+    .line 651
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->prepareCallback:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$PrepareCallback;
 
-    .line 638
+    .line 652
     invoke-interface {v0}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$PrepareCallback;->onPrepareFailed()V
 
     goto :goto_4
 
-    .line 641
+    .line 655
     :cond_24
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->listener:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Listener;
 
     if-eqz v0, :cond_4
 
-    .line 642
+    .line 656
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->listener:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Listener;
 
     invoke-interface {v0}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Listener;->onError()V
@@ -842,7 +911,7 @@
     .prologue
     const/high16 v6, 0x42c80000    # 100.0f
 
-    .line 483
+    .line 497
     iget-boolean v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->tracking:Z
 
     if-eqz v0, :cond_12
@@ -859,12 +928,12 @@
 
     if-nez v0, :cond_13
 
-    .line 506
+    .line 520
     :cond_12
     :goto_12
     return-void
 
-    .line 487
+    .line 501
     :cond_13
     :try_start_13
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
@@ -875,13 +944,13 @@
 
     if-eqz v0, :cond_12
 
-    .line 490
+    .line 504
     if-gez p1, :cond_72
 
-    .line 491
+    .line 505
     const/4 v0, 0x0
 
-    .line 493
+    .line 507
     :goto_1e
     iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->envelope:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;
 
@@ -889,20 +958,20 @@
 
     if-lt v0, v1, :cond_2a
 
-    .line 494
+    .line 508
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->envelope:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;
 
     iget v0, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;->length:I
 
     add-int/lit8 v0, v0, -0x1
 
-    .line 497
+    .line 511
     :cond_2a
     mul-int/lit8 v1, v0, 0x14
 
     invoke-static {v1}, Lcom/isaigu/gymapp/train/utils/MusicSync;->followAutoTune(I)V
 
-    .line 499
+    .line 513
     iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->envelope:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;->loudRms:[F
@@ -915,17 +984,17 @@
 
     iget-wide v4, v1, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;->peakRms:D
 
-    .line 500
+    .line 514
     invoke-static {}, Lcom/isaigu/gymapp/train/utils/MusicSync;->getSensitivity()I
 
     move-result v1
 
-    .line 499
+    .line 513
     invoke-static {v2, v3, v4, v5, v1}, Lcom/isaigu/gymapp/train/utils/SoundEnvelopeMapper;->rmsToPercent(DDI)I
 
     move-result v1
 
-    .line 501
+    .line 515
     iget-object v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->envelope:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;->rhythm:[F
@@ -938,7 +1007,7 @@
 
     move-result v2
 
-    .line 502
+    .line 516
     iget-object v3, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->listener:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Listener;
 
     iget-object v4, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->envelope:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;
@@ -962,7 +1031,7 @@
     :goto_60
     invoke-interface {v3, v0}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Listener;->onTone(I)V
 
-    .line 503
+    .line 517
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->listener:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Listener;
 
     invoke-static {v1, v2}, Lcom/isaigu/gymapp/train/utils/MusicSync;->mixLevels(II)I
@@ -975,13 +1044,13 @@
 
     goto :goto_12
 
-    .line 504
+    .line 518
     :catch_6d
     move-exception v0
 
     goto :goto_12
 
-    .line 502
+    .line 516
     :cond_6f
     const/16 v0, 0x32
 
@@ -997,7 +1066,7 @@
     .registers 3
 
     .prologue
-    .line 603
+    .line 617
     iget-boolean v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->callbacksOpen:Z
 
     if-eqz v0, :cond_8
@@ -1006,29 +1075,29 @@
 
     if-eqz v0, :cond_9
 
-    .line 612
+    .line 626
     :cond_8
     :goto_8
     return-void
 
-    .line 606
+    .line 620
     :cond_9
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->prepared:Z
 
-    .line 607
+    .line 621
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->prepareCallback:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$PrepareCallback;
 
-    .line 608
+    .line 622
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->prepareCallback:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$PrepareCallback;
 
-    .line 609
+    .line 623
     if-eqz v0, :cond_8
 
-    .line 610
+    .line 624
     invoke-interface {v0}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$PrepareCallback;->onPrepared()V
 
     goto :goto_8
@@ -1040,17 +1109,17 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 538
+    .line 552
     iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
     if-nez v1, :cond_6
 
-    .line 545
+    .line 559
     :cond_5
     :goto_5
     return v0
 
-    .line 542
+    .line 556
     :cond_6
     :try_start_6
     iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
@@ -1061,14 +1130,14 @@
 
     move-result v1
 
-    .line 543
+    .line 557
     if-ltz v1, :cond_5
 
     move v0, v1
 
     goto :goto_5
 
-    .line 544
+    .line 558
     :catch_10
     move-exception v1
 
@@ -1081,16 +1150,16 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 550
+    .line 564
     iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
     if-nez v1, :cond_6
 
-    .line 556
+    .line 570
     :goto_5
     return v0
 
-    .line 554
+    .line 568
     :cond_6
     :try_start_6
     iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
@@ -1103,7 +1172,7 @@
 
     goto :goto_5
 
-    .line 555
+    .line 569
     :catch_d
     move-exception v1
 
@@ -1114,17 +1183,17 @@
     .registers 2
 
     .prologue
-    .line 579
+    .line 593
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
     if-nez v0, :cond_5
 
-    .line 588
+    .line 602
     :cond_4
     :goto_4
     return-void
 
-    .line 583
+    .line 597
     :cond_5
     :try_start_5
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
@@ -1135,7 +1204,7 @@
 
     if-eqz v0, :cond_4
 
-    .line 584
+    .line 598
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->pause()V
@@ -1144,7 +1213,7 @@
 
     goto :goto_4
 
-    .line 586
+    .line 600
     :catch_13
     move-exception v0
 
@@ -1160,13 +1229,13 @@
     .end annotation
 
     .prologue
-    .line 445
+    .line 459
     invoke-direct {p0, p1, p2, p3}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->openPlayer(Landroid/content/Context;Landroid/net/Uri;Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;)V
 
-    .line 446
+    .line 460
     iput-object p4, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->prepareCallback:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$PrepareCallback;
 
-    .line 447
+    .line 461
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
     new-instance v1, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$PreparedHandler;
@@ -1175,12 +1244,12 @@
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnPreparedListener(Landroid/media/MediaPlayer$OnPreparedListener;)V
 
-    .line 448
+    .line 462
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->prepareAsync()V
 
-    .line 449
+    .line 463
     return-void
 .end method
 
@@ -1192,43 +1261,43 @@
 
     const/4 v2, 0x0
 
-    .line 647
+    .line 661
     iput-boolean v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->callbacksOpen:Z
 
-    .line 648
+    .line 662
     iput-boolean v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->tracking:Z
 
-    .line 649
+    .line 663
     iput-boolean v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->prepared:Z
 
-    .line 650
+    .line 664
     iput-boolean v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->started:Z
 
-    .line 651
+    .line 665
     iput-object v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->prepareCallback:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$PrepareCallback;
 
-    .line 652
+    .line 666
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->syncRunnable:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$SyncRunnable;
 
     if-eqz v0, :cond_19
 
-    .line 653
+    .line 667
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->handler:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->syncRunnable:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$SyncRunnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 654
+    .line 668
     iput-object v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->syncRunnable:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$SyncRunnable;
 
-    .line 656
+    .line 670
     :cond_19
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
     if-eqz v0, :cond_31
 
-    .line 658
+    .line 672
     :try_start_1d
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
@@ -1238,14 +1307,14 @@
 
     if-eqz v0, :cond_2a
 
-    .line 659
+    .line 673
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->stop()V
     :try_end_2a
     .catch Ljava/lang/Throwable; {:try_start_1d .. :try_end_2a} :catch_38
 
-    .line 664
+    .line 678
     :cond_2a
     :goto_2a
     :try_start_2a
@@ -1255,27 +1324,27 @@
     :try_end_2f
     .catch Ljava/lang/Throwable; {:try_start_2a .. :try_end_2f} :catch_36
 
-    .line 667
+    .line 681
     :goto_2f
     iput-object v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
-    .line 669
+    .line 683
     :cond_31
     iput-object v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->envelope:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;
 
-    .line 670
+    .line 684
     iput-object v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->listener:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Listener;
 
-    .line 671
+    .line 685
     return-void
 
-    .line 665
+    .line 679
     :catch_36
     move-exception v0
 
     goto :goto_2f
 
-    .line 661
+    .line 675
     :catch_38
     move-exception v0
 
@@ -1288,7 +1357,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 509
+    .line 523
     iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->envelope:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;
 
     if-eqz v1, :cond_b
@@ -1299,12 +1368,12 @@
 
     if-nez v1, :cond_c
 
-    .line 522
+    .line 536
     :cond_b
     :goto_b
     return v0
 
-    .line 514
+    .line 528
     :cond_c
     invoke-static {}, Lcom/isaigu/gymapp/train/utils/MusicSync;->getPlayerLeadMs()I
 
@@ -1312,21 +1381,21 @@
 
     add-int/2addr v1, p1
 
-    .line 515
+    .line 529
     if-gez v1, :cond_22
 
-    .line 518
+    .line 532
     :goto_13
     div-int/lit8 v0, v0, 0x14
 
-    .line 519
+    .line 533
     iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->envelope:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;
 
     iget v1, v1, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;->length:I
 
     if-lt v0, v1, :cond_b
 
-    .line 520
+    .line 534
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->envelope:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;
 
     iget v0, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;->length:I
@@ -1347,17 +1416,17 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 526
+    .line 540
     iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
     if-nez v1, :cond_6
 
-    .line 533
+    .line 547
     :cond_5
     :goto_5
     return v0
 
-    .line 530
+    .line 544
     :cond_6
     :try_start_6
     iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
@@ -1368,14 +1437,14 @@
 
     move-result v1
 
-    .line 531
+    .line 545
     if-ltz v1, :cond_5
 
     move v0, v1
 
     goto :goto_5
 
-    .line 532
+    .line 546
     :catch_10
     move-exception v1
 
@@ -1386,17 +1455,17 @@
     .registers 2
 
     .prologue
-    .line 591
+    .line 605
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
     if-nez v0, :cond_5
 
-    .line 600
+    .line 614
     :cond_4
     :goto_4
     return-void
 
-    .line 595
+    .line 609
     :cond_5
     :try_start_5
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
@@ -1407,7 +1476,7 @@
 
     if-nez v0, :cond_4
 
-    .line 596
+    .line 610
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->start()V
@@ -1416,7 +1485,7 @@
 
     goto :goto_4
 
-    .line 598
+    .line 612
     :catch_13
     move-exception v0
 
@@ -1427,35 +1496,35 @@
     .registers 4
 
     .prologue
-    .line 561
+    .line 575
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
     if-nez v0, :cond_5
 
-    .line 576
+    .line 590
     :goto_4
     return-void
 
-    .line 565
+    .line 579
     :cond_5
     :try_start_5
     invoke-virtual {p0}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->getDurationMs()I
 
     move-result v0
 
-    .line 567
+    .line 581
     if-gez p1, :cond_1a
 
-    .line 568
+    .line 582
     const/4 v1, 0x0
 
-    .line 570
+    .line 584
     :goto_c
     if-lez v0, :cond_18
 
     if-le v1, v0, :cond_18
 
-    .line 573
+    .line 587
     :goto_10
     iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
@@ -1465,7 +1534,7 @@
 
     goto :goto_4
 
-    .line 574
+    .line 588
     :catch_16
     move-exception v0
 
@@ -1486,10 +1555,10 @@
     .registers 2
 
     .prologue
-    .line 464
+    .line 478
     iput-object p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->listener:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Listener;
 
-    .line 465
+    .line 479
     return-void
 .end method
 
@@ -1504,43 +1573,43 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 429
+    .line 443
     invoke-direct {p0, p1, p2, p3}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->openPlayer(Landroid/content/Context;Landroid/net/Uri;Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;)V
 
-    .line 430
+    .line 444
     iput-object p4, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->listener:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Listener;
 
-    .line 431
+    .line 445
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->prepare()V
 
-    .line 432
+    .line 446
     iput-boolean v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->started:Z
 
-    .line 433
+    .line 447
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->start()V
 
-    .line 434
+    .line 448
     iput-boolean v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->tracking:Z
 
-    .line 435
+    .line 449
     new-instance v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$SyncRunnable;
 
     invoke-direct {v0, p0}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$SyncRunnable;-><init>(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->syncRunnable:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$SyncRunnable;
 
-    .line 436
+    .line 450
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->handler:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->syncRunnable:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$SyncRunnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 437
+    .line 451
     return-void
 .end method
 
@@ -1550,7 +1619,7 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 453
+    .line 467
     iget-boolean v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->prepared:Z
 
     if-eqz v0, :cond_d
@@ -1563,7 +1632,7 @@
 
     if-nez v0, :cond_15
 
-    .line 454
+    .line 468
     :cond_d
     new-instance v0, Ljava/lang/IllegalStateException;
 
@@ -1573,32 +1642,32 @@
 
     throw v0
 
-    .line 456
+    .line 470
     :cond_15
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->player:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->start()V
 
-    .line 457
+    .line 471
     iput-boolean v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->started:Z
 
-    .line 458
+    .line 472
     iput-boolean v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->tracking:Z
 
-    .line 459
+    .line 473
     new-instance v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$SyncRunnable;
 
     invoke-direct {v0, p0}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$SyncRunnable;-><init>(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->syncRunnable:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$SyncRunnable;
 
-    .line 460
+    .line 474
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->handler:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->syncRunnable:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$SyncRunnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 461
+    .line 475
     return-void
 .end method

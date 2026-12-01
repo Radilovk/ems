@@ -183,6 +183,20 @@ public final class MusicPlayerEngine {
     }
 
     /**
+     * The same curves from bands measured elsewhere (Bluetens learning a YouTube clip in the page's WebAudio, by the
+     * clip's own time): per 20 ms bucket the full-band RMS and the bass / mid / treble energies, on the 16-bit scale.
+     */
+    public static Envelope fromBuckets(float[] loud, float[] bass, float[] mid, float[] treble, int n) {
+        EnvelopeBuilder b = new EnvelopeBuilder(44100);
+        b.loud = loud;
+        b.bass = bass;
+        b.mid = mid;
+        b.treble = treble;
+        b.count = Math.max(0, Math.min(n, Math.min(loud.length, Math.min(bass.length, Math.min(mid.length, treble.length)))));
+        return b.finish();
+    }
+
+    /**
      * Streams mono PCM into 20 ms buckets: full-band RMS and bass (~150 Hz, 2-pole) energy.
      * {@link #finish()} turns bass/full-band energy jumps into a decaying onset curve.
      */

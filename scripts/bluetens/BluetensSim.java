@@ -2,6 +2,7 @@ import com.isaigu.gymapp.wearable.bluetens.BluetensAdvert;
 import com.isaigu.gymapp.wearable.bluetens.BluetensBeat;
 import com.isaigu.gymapp.wearable.bluetens.BluetensLibrary;
 import com.isaigu.gymapp.wearable.bluetens.BluetensLok;
+import com.isaigu.gymapp.wearable.bluetens.BluetensMaps;
 import com.isaigu.gymapp.wearable.bluetens.BluetensMusic;
 import com.isaigu.gymapp.wearable.bluetens.BluetensProgram;
 import com.isaigu.gymapp.wearable.bluetens.BluetensPrograms;
@@ -836,6 +837,47 @@ public final class BluetensSim {
         return spread / Math.max(1, gaps);
     }
 
+    /** YouTube links → ids; a map on the tablet written and read back (4 bytes a bucket). */
+    static void maps(File out) throws Exception {
+        String[][] links = {
+            {"https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=42s", "dQw4w9WgXcQ"},
+            {"https://youtu.be/dQw4w9WgXcQ?si=abc", "dQw4w9WgXcQ"},
+            {"https://m.youtube.com/shorts/aBcD_eF-123", "aBcD_eF-123"},
+            {"Виж това: https://youtube.com/live/aBcD_eF-123?feature=share", "aBcD_eF-123"},
+            {"dQw4w9WgXcQ", "dQw4w9WgXcQ"},
+            {"https://example.com/watch?v=short", ""},
+            {"", ""},
+        };
+        for (String[] l : links) {
+            check(BluetensMaps.youtubeId(l[0]).equals(l[1]), "youtube id of " + l[0] + " = " + BluetensMaps.youtubeId(l[0]));
+        }
+        check(BluetensMaps.key("yt:dQw4w9WgXcQ").equals("yt_dQw4w9WgXcQ"), "map key " + BluetensMaps.key("yt:dQw4w9WgXcQ"));
+        check(BluetensMaps.key("content://x/1").startsWith("f_"), "file key " + BluetensMaps.key("content://x/1"));
+        float[][] s = live(240, 140, new Random(9));
+        float[] d = db(s[0]);
+        File dir = new File(out, "maps");
+        BluetensMaps.save(dir, "yt_test", "Тренировка 140", d, s[1], s[2], d.length);
+        BluetensMaps.Map m = BluetensMaps.load(dir, "yt_test");
+        check(m != null && m.n == d.length && "Тренировка 140".equals(m.name), "map read back");
+        long size = new File(dir, "yt_test.map").length();
+        check(size < d.length * 4 + 64, "4 bytes a bucket: " + size + " B for " + d.length / 50 + " s");
+        double err = 0;
+        for (int i = 0; i < d.length; i++) {
+            err = Math.max(err, Math.abs(m.rhythm[i] - s[1][i]) + Math.abs(m.tone[i] - s[2][i])
+                    + (d[i] > -90 ? Math.abs(m.db[i] - d[i]) / 10 : 0));
+        }
+        check(err < 0.02, "map values within rounding: " + err);
+        // the map makes the same pads' programs as the original curves
+        BluetensMusic.Result a = BluetensMusic.part(BluetensMusic.analyse(d, s[1], s[2], d.length), 0, 120000, 1,
+                new BluetensMusic.Frame(0, 300, 3000));
+        BluetensMusic.Result b = BluetensMusic.part(BluetensMusic.analyse(m.db, m.rhythm, m.tone, m.n), 0, 120000, 1,
+                new BluetensMusic.Frame(0, 300, 3000));
+        check(Math.abs(a.bass + a.mid + a.high - b.bass - b.mid - b.high) <= 3, "same hits from the map: "
+                + (a.bass + a.mid + a.high) + " vs " + (b.bass + b.mid + b.high));
+        check(BluetensMaps.load(dir, "missing") == null, "no map → null");
+        System.out.println("maps: " + size + " B for " + d.length / 50 + " s (" + size * 60 / (d.length / 50) / 1024 + " KB a minute)");
+    }
+
     static void musicChecks(BluetensMusic.Result r, String what) {
         BluetensLok back = BluetensLok.parse(r.text);
         check(Math.abs(r.lok.ms() - r.totalMs) < 0.001, what + ": program lasts the song exactly: " + r.lok.ms() + " vs "
@@ -892,6 +934,7 @@ public final class BluetensSim {
         music(out);
         normalising(out);
         tempo();
+        maps(out);
         library(new File(System.getProperty("repo", ".")));
         if (fails > 0) {
             System.out.println(fails + " FAILED");

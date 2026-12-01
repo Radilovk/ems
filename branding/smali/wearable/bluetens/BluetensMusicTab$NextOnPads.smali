@@ -30,19 +30,19 @@
     .registers 4
 
     .prologue
-    .line 1455
+    .line 2105
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1456
+    .line 2106
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$NextOnPads;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    .line 1457
+    .line 2107
     iput p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$NextOnPads;->tok:I
 
-    .line 1458
+    .line 2108
     iput p3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$NextOnPads;->i:I
 
-    .line 1459
+    .line 2109
     return-void
 .end method
 
@@ -52,7 +52,7 @@
     .registers 3
 
     .prologue
-    .line 1463
+    .line 2113
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$NextOnPads;->tok:I
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$NextOnPads;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
@@ -61,14 +61,14 @@
 
     if-ne v0, v1, :cond_f
 
-    .line 1464
+    .line 2114
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$NextOnPads;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$NextOnPads;->i:I
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->nextOnPads(I)V
 
-    .line 1466
+    .line 2116
     :cond_f
     return-void
 .end method

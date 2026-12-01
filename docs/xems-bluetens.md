@@ -117,7 +117,7 @@ of it mixes into the training screen. The owner has a classic pad and a Duo.
     and `BluetensScreen.open` does nothing.
 - Not done yet: no device test (protocol from the vendor app only); `>mode` (async, Eurocept) is not sent.
 
-## Music in the muscles (1.1.603–605-ai) — tab "Музика"
+## Music in the muscles (1.1.603–606-ai) — tab "Музика"
 Owner, 2026-12-01: "the same engine as Music EMS on Bluetens — the most real feel of the music in the muscles,
 hearing it with the body"; then (1.1.604) "a playlist, songs straight after each other; several pads, one per
 person; all together and each alone, up to what the person bears; quiet sounds felt too, at their own frequency".
@@ -179,6 +179,34 @@ through a headless fragment; songs join the player's playlist, `MusicPlaylistSto
   touch on the strip moves the play head (whole item); ▶ Продължи renders that part from there (`XMRS`), sends it to
   every pad (~1–15 s by how much of the part is left), starts it with the strength back, and the sound follows
   `300 − 20 − 120 ms + sync` after the first pad answers. ■ in a pause ends the session.
+- **YouTube (1.1.606) — first in the tab:** "＋ Линк" takes a YouTube link (straight from the clipboard when one is
+  there; otherwise a field). Nothing of the clip is kept on the tablet: it plays from YouTube in the page
+  (`BluetensTube`, one WebView with m.youtube.com), and the tablet keeps only its **map** (`BluetensMaps`, filesDir
+  `xems_bluetens_maps/yt_<id>.map`: per 20 ms level dB×100 + rhythm + tone, 4 B ≈ 11 KB a minute; felt level, beat and
+  the pads' programs are worked out from it again). Title from YouTube's public oEmbed, else the page title.
+  - **Ads:** `assets/xems/yt-xems.js` carries YT Контрол's data layer verbatim (Radilovk/Game `yt-control/src/hook.js`,
+    the owner's project): ads and Shorts are cut out of YouTube's JSON before the player sees them. Injected before the
+    page's own code via the WebView's support-library glue (`BluetensDocStart` — what androidx's
+    `addDocumentStartJavaScript` does, by reflection, the vendor app has no androidx); without that feature, at page
+    start + a DOM fallback (an ad that gets through is muted and skipped). Only https YouTube / consent hosts load inside.
+  - **Clock:** the page reports the video's own `currentTime` every 40 ms; `BluetensTube.position` smooths it (re-anchors
+    on a jump > 120 ms, else 15 % toward it). YouTube's own start delay is measured each time (`yt_latency`, EMA) and
+    the start is asked that much earlier. The page shows only the picture (YouTube's controls hidden; XEMS drives
+    play / pause / seek / speed; YouTube's autoplay held). Buffering / an ad mid-way = an automatic pause of sound and
+    pads, and an automatic resume when the clip has data again.
+  - **A map — two ways:** 🎧 **Научи**: the clip plays once in the page at 2×, silent (🔈 to hear it); its sound goes
+    through WebAudio (`createMediaElementSource` on the video — YouTube's MSE stream is same-origin) into the music
+    engine's bands (full RMS, bass ≤ 150 Hz 2-pole, mid, treble ≥ 2.5 kHz) per 20 ms of the **clip's** time, so 2× and
+    dropped blocks do not shift it → `MusicPlayerEngine.fromBuckets` → the same curves as a file. No permission, no
+    sound kept. Checked in headless Chromium (a 140 BPM test clip, 20 s): learned in 10 s, 998 contiguous buckets,
+    47 kicks found (46.7 expected), 7.6 ms mean off the true beat (the 20 ms grid). 📁 **От файл**: the same clip from a
+    file, read once (not added to the library, not kept) — its map is used for the YouTube item (start assumed equal;
+    "Звук спрямо тялото" fixes a constant offset).
+  - Items without a map stay out of the playlist (hint says so). A YouTube item after another item starts when it is
+    loaded (its pads wait: the part before ends in a 20 s faint tail). Files keep a map too (no second decode).
+  - Risks (not on a tablet yet): YouTube page changes (CSS selectors, `.ad-showing`), the EU consent page (shown big
+    once, accept inside), WebView versions without document-start (fallback), WebAudio on a progressive (non-MSE)
+    stream = silence → "дай файла му с 📁".
 - Not verified on a pad yet: the pad's clock drift, its file-system room for 10 songs (≤ 120 KB; NOTIFY "insufficient
   space" shows), the real `>ssta` delay, ssta-while-running on every firmware. App-sim `SimBluetensMusic` needs
   dl.google.com.

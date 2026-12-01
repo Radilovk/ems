@@ -63,34 +63,34 @@
     .registers 3
 
     .prologue
-    .line 42
+    .line 41
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 35
+    .line 34
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->live:Ljava/util/List;
 
-    .line 36
+    .line 35
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->bySt:Ljava/util/Map;
 
-    .line 37
+    .line 36
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->views:Ljava/util/Map;
 
-    .line 43
+    .line 42
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    .line 44
+    .line 43
     return-void
 .end method
 
@@ -100,35 +100,35 @@
     .registers 5
 
     .prologue
-    .line 58
+    .line 57
     new-instance v0, Landroid/view/Surface;
 
     invoke-direct {v0, p2}, Landroid/view/Surface;-><init>(Landroid/graphics/SurfaceTexture;)V
 
-    .line 59
+    .line 58
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->bySt:Ljava/util/Map;
 
     invoke-interface {v1, p2, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 60
+    .line 59
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->views:Ljava/util/Map;
 
     invoke-interface {v1, p2, p1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 61
+    .line 60
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->live:Ljava/util/List;
 
     invoke-interface {v1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 62
+    .line 61
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->surfaceChanged()V
 
-    .line 63
+    .line 62
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->fit(Landroid/view/TextureView;)V
 
-    .line 64
+    .line 63
     return-void
 .end method
 
@@ -136,19 +136,19 @@
     .registers 3
 
     .prologue
-    .line 198
+    .line 202
     if-nez p1, :cond_8
 
-    .line 199
+    .line 203
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pauseOrResume()V
 
-    .line 203
+    .line 207
     :goto_7
     return-void
 
-    .line 201
+    .line 205
     :cond_8
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->closeFull()V
 
@@ -159,24 +159,24 @@
     .registers 2
 
     .prologue
-    .line 163
+    .line 167
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->full:Landroid/app/Dialog;
 
-    .line 164
+    .line 168
     if-eqz v0, :cond_7
 
-    .line 166
+    .line 170
     :try_start_4
     invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
     :try_end_7
     .catch Ljava/lang/Throwable; {:try_start_4 .. :try_end_7} :catch_8
 
-    .line 170
+    .line 174
     :cond_7
     :goto_7
     return-void
 
-    .line 167
+    .line 171
     :catch_8
     move-exception v0
 
@@ -187,7 +187,7 @@
     .registers 3
 
     .prologue
-    .line 47
+    .line 46
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->live:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
@@ -225,7 +225,7 @@
     .registers 4
 
     .prologue
-    .line 67
+    .line 66
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->bySt:Ljava/util/Map;
 
     invoke-interface {v0, p1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
@@ -234,175 +234,190 @@
 
     check-cast v0, Landroid/view/Surface;
 
-    .line 68
+    .line 67
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->views:Ljava/util/Map;
 
     invoke-interface {v1, p1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 69
+    .line 68
     if-eqz v0, :cond_1c
 
-    .line 70
+    .line 69
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->live:Ljava/util/List;
 
     invoke-interface {v1, v0}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
 
-    .line 71
+    .line 70
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     invoke-virtual {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->surfaceChanged()V
 
-    .line 72
+    .line 71
     invoke-virtual {v0}, Landroid/view/Surface;->release()V
 
-    .line 74
+    .line 73
     :cond_1c
     return-void
 .end method
 
 .method fit(Landroid/view/TextureView;)V
-    .registers 10
+    .registers 11
 
     .prologue
-    const/4 v1, 0x0
+    const/4 v3, 0x0
 
-    const/high16 v7, 0x40000000    # 2.0f
+    const/high16 v8, 0x40000000    # 2.0f
 
-    .line 84
-    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
+    .line 83
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Landroid/media/MediaPlayer;
+    iget-object v2, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
+
+    .line 86
+    :try_start_7
+    instance-of v1, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;
+
+    if-eqz v1, :cond_54
 
     .line 87
-    if-eqz v0, :cond_4a
+    move-object v0, v2
 
-    .line 88
-    :try_start_9
-    invoke-virtual {v0}, Landroid/media/MediaPlayer;->getVideoWidth()I
-    :try_end_c
-    .catch Ljava/lang/Throwable; {:try_start_9 .. :try_end_c} :catch_45
+    check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;
 
-    move-result v2
+    move-object v1, v0
 
-    .line 89
-    :try_start_d
-    invoke-virtual {v0}, Landroid/media/MediaPlayer;->getVideoHeight()I
-    :try_end_10
-    .catch Ljava/lang/Throwable; {:try_start_d .. :try_end_10} :catch_48
-
-    move-result v0
-
-    :goto_11
-    move v1, v0
-
-    .line 93
-    :goto_12
-    invoke-virtual {p1}, Landroid/view/TextureView;->getWidth()I
-
-    move-result v0
-
-    .line 94
-    invoke-virtual {p1}, Landroid/view/TextureView;->getHeight()I
-
-    move-result v3
-
-    .line 95
-    if-lez v2, :cond_22
-
-    if-lez v1, :cond_22
-
-    if-lez v0, :cond_22
-
-    if-gtz v3, :cond_23
-
-    .line 104
-    :cond_22
-    :goto_22
-    return-void
-
-    .line 98
-    :cond_23
-    int-to-float v4, v0
-
-    int-to-float v5, v2
-
-    div-float/2addr v4, v5
-
-    int-to-float v5, v3
-
-    int-to-float v6, v1
-
-    div-float/2addr v5, v6
-
-    invoke-static {v4, v5}, Ljava/lang/Math;->min(FF)F
+    invoke-virtual {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->videoWidth()I
+    :try_end_12
+    .catch Ljava/lang/Throwable; {:try_start_7 .. :try_end_12} :catch_2b
 
     move-result v4
 
-    .line 99
-    int-to-float v2, v2
+    .line 88
+    :try_start_13
+    check-cast v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;
 
-    mul-float/2addr v2, v4
+    invoke-virtual {v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->videoHeight()I
+    :try_end_18
+    .catch Ljava/lang/Throwable; {:try_start_13 .. :try_end_18} :catch_51
 
-    int-to-float v5, v0
+    move-result v1
 
-    div-float/2addr v2, v5
+    move v2, v4
 
-    .line 100
-    int-to-float v1, v1
+    .line 92
+    :goto_1a
+    invoke-virtual {p1}, Landroid/view/TextureView;->getWidth()I
 
-    mul-float/2addr v1, v4
+    move-result v3
 
-    int-to-float v4, v3
+    .line 93
+    invoke-virtual {p1}, Landroid/view/TextureView;->getHeight()I
 
-    div-float/2addr v1, v4
+    move-result v4
 
-    .line 101
-    new-instance v4, Landroid/graphics/Matrix;
+    .line 94
+    if-lez v2, :cond_2a
 
-    invoke-direct {v4}, Landroid/graphics/Matrix;-><init>()V
+    if-lez v1, :cond_2a
 
-    .line 102
-    int-to-float v0, v0
+    if-lez v3, :cond_2a
 
-    div-float/2addr v0, v7
-
-    int-to-float v3, v3
-
-    div-float/2addr v3, v7
-
-    invoke-virtual {v4, v2, v1, v0, v3}, Landroid/graphics/Matrix;->setScale(FFFF)V
+    if-gtz v4, :cond_2f
 
     .line 103
-    invoke-virtual {p1, v4}, Landroid/view/TextureView;->setTransform(Landroid/graphics/Matrix;)V
+    :cond_2a
+    :goto_2a
+    return-void
 
-    goto :goto_22
+    .line 90
+    :catch_2b
+    move-exception v1
 
-    .line 91
-    :catch_45
-    move-exception v0
+    move v2, v3
 
-    move v2, v1
+    :goto_2d
+    move v1, v3
 
-    goto :goto_12
+    goto :goto_1a
 
-    :catch_48
-    move-exception v0
+    .line 97
+    :cond_2f
+    int-to-float v5, v3
 
-    goto :goto_12
+    int-to-float v6, v2
 
-    :cond_4a
-    move v0, v1
+    div-float/2addr v5, v6
 
-    move v2, v1
+    int-to-float v6, v4
 
-    goto :goto_11
+    int-to-float v7, v1
+
+    div-float/2addr v6, v7
+
+    invoke-static {v5, v6}, Ljava/lang/Math;->min(FF)F
+
+    move-result v5
+
+    .line 98
+    int-to-float v2, v2
+
+    mul-float/2addr v2, v5
+
+    int-to-float v6, v3
+
+    div-float/2addr v2, v6
+
+    .line 99
+    int-to-float v1, v1
+
+    mul-float/2addr v1, v5
+
+    int-to-float v5, v4
+
+    div-float/2addr v1, v5
+
+    .line 100
+    new-instance v5, Landroid/graphics/Matrix;
+
+    invoke-direct {v5}, Landroid/graphics/Matrix;-><init>()V
+
+    .line 101
+    int-to-float v3, v3
+
+    div-float/2addr v3, v8
+
+    int-to-float v4, v4
+
+    div-float/2addr v4, v8
+
+    invoke-virtual {v5, v2, v1, v3, v4}, Landroid/graphics/Matrix;->setScale(FFFF)V
+
+    .line 102
+    invoke-virtual {p1, v5}, Landroid/view/TextureView;->setTransform(Landroid/graphics/Matrix;)V
+
+    goto :goto_2a
+
+    .line 90
+    :catch_51
+    move-exception v1
+
+    move v2, v4
+
+    goto :goto_2d
+
+    :cond_54
+    move v1, v3
+
+    move v2, v3
+
+    goto :goto_1a
 .end method
 
 .method fitAll()V
     .registers 3
 
     .prologue
-    .line 78
+    .line 77
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->views:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->values()Ljava/util/Collection;
@@ -426,12 +441,12 @@
 
     check-cast v0, Landroid/view/TextureView;
 
-    .line 79
+    .line 78
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->fit(Landroid/view/TextureView;)V
 
     goto :goto_a
 
-    .line 81
+    .line 80
     :cond_1a
     return-void
 .end method
@@ -450,16 +465,16 @@
 
     const/4 v8, -0x2
 
-    .line 109
+    .line 108
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->full:Landroid/app/Dialog;
 
     if-eqz v0, :cond_c
 
-    .line 160
+    .line 164
     :goto_b
     return-void
 
-    .line 112
+    .line 111
     :cond_c
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
@@ -467,60 +482,73 @@
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
 
-    .line 113
+    .line 112
     new-instance v1, Landroid/app/Dialog;
 
     const v2, 0x103000a
 
     invoke-direct {v1, v0, v2}, Landroid/app/Dialog;-><init>(Landroid/content/Context;I)V
 
-    .line 114
+    .line 113
     new-instance v2, Landroid/widget/FrameLayout;
 
     invoke-direct {v2, v0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 115
+    .line 114
     const/high16 v3, -0x1000000
 
     invoke-virtual {v2, v3}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
 
-    .line 116
-    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->view()Landroid/view/TextureView;
+    .line 115
+    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
 
-    move-result-object v3
+    invoke-direct {v3, v9, v9}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    new-instance v4, Landroid/widget/FrameLayout$LayoutParams;
+    .line 117
+    iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    invoke-direct {v4, v9, v9}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    iget-object v4, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
-    invoke-virtual {v2, v3, v4}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    instance-of v4, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;
+
+    if-eqz v4, :cond_13e
 
     .line 118
+    iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
+
+    invoke-virtual {v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->attach(Landroid/view/ViewGroup;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 122
+    :goto_3a
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v3
 
-    .line 119
+    .line 123
     const/16 v4, 0x10
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 120
+    .line 124
     const/high16 v4, 0x41400000    # 12.0f
 
     invoke-static {v0, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v4
 
-    .line 121
+    .line 125
     invoke-virtual {v3, v4, v4, v4, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 122
+    .line 126
     const/high16 v4, -0x67000000
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    .line 123
+    .line 127
     const-string v4, ""
 
     const/4 v5, 0x2
@@ -531,7 +559,7 @@
 
     iput-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->fPause:Landroid/widget/TextView;
 
-    .line 124
+    .line 128
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->fPause:Landroid/widget/TextView;
 
     new-instance v5, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo$Click;
@@ -542,7 +570,7 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 125
+    .line 129
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->fPause:Landroid/widget/TextView;
 
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
@@ -563,7 +591,7 @@
 
     invoke-virtual {v3, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 126
+    .line 130
     const-string v4, "\u0412\u0441\u0438\u0447\u043a\u0438"
 
     const-string v5, "All"
@@ -580,12 +608,12 @@
 
     move-result-object v4
 
-    .line 127
+    .line 131
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v5, v8, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 129
+    .line 133
     const/high16 v6, 0x41c00000    # 24.0f
 
     invoke-static {v0, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -594,17 +622,17 @@
 
     iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 130
+    .line 134
     invoke-static {v0, v12}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v6
 
     iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 131
+    .line 135
     invoke-virtual {v3, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 132
+    .line 136
     const-string v4, "\u2212"
 
     sget v5, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
@@ -615,7 +643,7 @@
 
     move-result-object v4
 
-    .line 133
+    .line 137
     const-string v5, "+"
 
     sget v6, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
@@ -626,7 +654,7 @@
 
     move-result-object v5
 
-    .line 134
+    .line 138
     new-instance v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$StepAll;
 
     iget-object v7, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
@@ -637,7 +665,7 @@
 
     invoke-static {v4, v6, v9}, Lcom/isaigu/gymapp/widget/XemsUi;->repeatOnHold(Landroid/view/View;Lcom/isaigu/gymapp/widget/XemsUi$OnStep;I)V
 
-    .line 135
+    .line 139
     new-instance v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$StepAll;
 
     iget-object v7, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
@@ -648,25 +676,25 @@
 
     invoke-static {v5, v6, v10}, Lcom/isaigu/gymapp/widget/XemsUi;->repeatOnHold(Landroid/view/View;Lcom/isaigu/gymapp/widget/XemsUi$OnStep;I)V
 
-    .line 136
+    .line 140
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 137
+    .line 141
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v4, v8, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 139
+    .line 143
     invoke-static {v0, v12}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v6
 
     iput v6, v4, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 140
+    .line 144
     invoke-virtual {v3, v5, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 141
+    .line 145
     const-string v4, ""
 
     const/high16 v5, 0x41900000    # 18.0f
@@ -679,7 +707,7 @@
 
     iput-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->fPads:Landroid/widget/TextView;
 
-    .line 142
+    .line 146
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v5, 0x0
@@ -688,7 +716,7 @@
 
     invoke-direct {v4, v5, v8, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 143
+    .line 147
     const/high16 v5, 0x41c00000    # 24.0f
 
     invoke-static {v0, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -697,12 +725,12 @@
 
     iput v5, v4, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 144
+    .line 148
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->fPads:Landroid/widget/TextView;
 
     invoke-virtual {v3, v5, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 145
+    .line 149
     const-string v4, "\u2715"
 
     sget v5, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
@@ -713,77 +741,87 @@
 
     move-result-object v0
 
-    .line 146
+    .line 150
     new-instance v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo$Click;
 
     invoke-direct {v4, p0, v10}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo$Click;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;I)V
 
     invoke-virtual {v0, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 147
+    .line 151
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 148
+    .line 152
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
 
     const/16 v4, 0x50
 
     invoke-direct {v0, v9, v8, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    .line 150
+    .line 154
     invoke-virtual {v2, v3, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 151
+    .line 155
     invoke-virtual {v1, v2}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
 
-    .line 152
+    .line 156
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo$Gone;
 
     invoke-direct {v0, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo$Gone;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;)V
 
     invoke-virtual {v1, v0}, Landroid/app/Dialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 153
+    .line 157
     invoke-virtual {v1}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
     move-result-object v0
 
-    .line 154
-    if-eqz v0, :cond_12a
+    .line 158
+    if-eqz v0, :cond_134
 
-    .line 155
+    .line 159
     const/16 v2, 0x80
 
     invoke-virtual {v0, v2}, Landroid/view/Window;->addFlags(I)V
 
-    .line 157
-    :cond_12a
+    .line 161
+    :cond_134
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->full:Landroid/app/Dialog;
 
-    .line 158
+    .line 162
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->renderFull()V
 
-    .line 159
+    .line 163
     invoke-virtual {v1}, Landroid/app/Dialog;->show()V
 
     goto/16 :goto_b
+
+    .line 120
+    :cond_13e
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->view()Landroid/view/TextureView;
+
+    move-result-object v4
+
+    invoke-virtual {v2, v4, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    goto/16 :goto_3a
 .end method
 
 .method renderFull()V
     .registers 7
 
     .prologue
-    .line 174
+    .line 178
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->full:Landroid/app/Dialog;
 
     if-nez v0, :cond_5
 
-    .line 195
+    .line 199
     :cond_4
     :goto_4
     return-void
 
-    .line 177
+    .line 181
     :cond_5
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->fPause:Landroid/widget/TextView;
 
@@ -804,7 +842,7 @@
     :goto_15
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 179
+    .line 183
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->fPause:Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
@@ -815,7 +853,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setEnabled(Z)V
 
-    .line 180
+    .line 184
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->fPause:Landroid/widget/TextView;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
@@ -831,15 +869,15 @@
     :goto_2f
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setAlpha(F)V
 
-    .line 181
+    .line 185
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 182
+    .line 186
     const/4 v0, 0x0
 
-    .line 183
+    .line 187
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -866,10 +904,10 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 184
+    .line 188
     add-int/lit8 v1, v1, 0x1
 
-    .line 185
+    .line 189
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
@@ -878,7 +916,7 @@
 
     if-eqz v2, :cond_43
 
-    .line 186
+    .line 190
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->length()I
 
     move-result v2
@@ -910,19 +948,19 @@
 
     invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    .line 187
+    .line 191
     iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->ceiling:I
 
     if-lez v0, :cond_43
 
-    .line 188
+    .line 192
     const-string v0, " \ud83d\udd12"
 
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     goto :goto_43
 
-    .line 178
+    .line 182
     :cond_82
     const-string v0, "\u23f8  \u041f\u0430\u0443\u0437\u0430"
 
@@ -934,19 +972,19 @@
 
     goto :goto_15
 
-    .line 180
+    .line 184
     :cond_8b
     const v0, 0x3ecccccd    # 0.4f
 
     goto :goto_2f
 
-    .line 186
+    .line 190
     :cond_8f
     const-string v2, ""
 
     goto :goto_61
 
-    .line 192
+    .line 196
     :cond_92
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -968,7 +1006,7 @@
 
     if-nez v0, :cond_4
 
-    .line 193
+    .line 197
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->fPads:Landroid/widget/TextView;
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -980,7 +1018,7 @@
     .registers 3
 
     .prologue
-    .line 52
+    .line 51
     new-instance v0, Landroid/view/TextureView;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
@@ -991,13 +1029,13 @@
 
     invoke-direct {v0, v1}, Landroid/view/TextureView;-><init>(Landroid/content/Context;)V
 
-    .line 53
+    .line 52
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo$Tex;
 
     invoke-direct {v1, p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo$Tex;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;Landroid/view/TextureView;)V
 
     invoke-virtual {v0, v1}, Landroid/view/TextureView;->setSurfaceTextureListener(Landroid/view/TextureView$SurfaceTextureListener;)V
 
-    .line 54
+    .line 53
     return-object v0
 .end method

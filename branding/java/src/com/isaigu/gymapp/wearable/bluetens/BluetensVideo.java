@@ -4,7 +4,6 @@ import android.app.Dialog;
 import android.content.DialogInterface;
 import android.graphics.Matrix;
 import android.graphics.SurfaceTexture;
-import android.media.MediaPlayer;
 import android.view.Gravity;
 import android.view.Surface;
 import android.view.TextureView;
@@ -81,12 +80,12 @@ final class BluetensVideo {
     }
 
     void fit(TextureView tv) {
-        MediaPlayer p = m.player;
+        BluetensMedia p = m.player;
         int vw = 0, vh = 0;
         try {
-            if (p != null) {
-                vw = p.getVideoWidth();
-                vh = p.getVideoHeight();
+            if (p instanceof BluetensMedia.Local) {
+                vw = ((BluetensMedia.Local) p).videoWidth();
+                vh = ((BluetensMedia.Local) p).videoHeight();
             }
         } catch (Throwable ignored) {
         }
@@ -113,8 +112,13 @@ final class BluetensVideo {
         Dialog d = new Dialog(a, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
         FrameLayout root = new FrameLayout(a);
         root.setBackgroundColor(0xFF000000);
-        root.addView(view(), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT));
+        FrameLayout.LayoutParams fill = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT);
+        if (m.player instanceof BluetensMedia.Tube) {
+            m.tube().attach(root, fill);                       // the one YouTube page moves here
+        } else {
+            root.addView(view(), fill);
+        }
         LinearLayout bar = XemsUi.horizontal(a);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         int pad = XemsUi.dp(a, 12);
@@ -260,6 +264,7 @@ final class BluetensVideo {
             v.full = null;
             v.fPause = null;
             v.fPads = null;
+            v.m.v.fillPrograms();                              // the YouTube page goes back into the page
         }
     }
 }

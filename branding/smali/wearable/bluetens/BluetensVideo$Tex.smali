@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 211
+    .line 215
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 212
+    .line 216
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo$Tex;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;
 
-    .line 213
+    .line 217
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo$Tex;->tv:Landroid/view/TextureView;
 
-    .line 214
+    .line 218
     return-void
 .end method
 
@@ -47,14 +47,14 @@
     .registers 6
 
     .prologue
-    .line 218
+    .line 222
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo$Tex;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo$Tex;->tv:Landroid/view/TextureView;
 
     invoke-virtual {v0, v1, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->available(Landroid/view/TextureView;Landroid/graphics/SurfaceTexture;)V
 
-    .line 219
+    .line 223
     return-void
 .end method
 
@@ -62,12 +62,12 @@
     .registers 3
 
     .prologue
-    .line 228
+    .line 232
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo$Tex;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;
 
     invoke-virtual {v0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->destroyed(Landroid/graphics/SurfaceTexture;)V
 
-    .line 229
+    .line 233
     const/4 v0, 0x1
 
     return v0
@@ -77,14 +77,14 @@
     .registers 6
 
     .prologue
-    .line 223
+    .line 227
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo$Tex;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo$Tex;->tv:Landroid/view/TextureView;
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->fit(Landroid/view/TextureView;)V
 
-    .line 224
+    .line 228
     return-void
 .end method
 
@@ -92,6 +92,6 @@
     .registers 2
 
     .prologue
-    .line 233
+    .line 237
     return-void
 .end method

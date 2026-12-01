@@ -1,9 +1,9 @@
-.class final Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Done;
+.class final Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$YtAdd;
 .super Ljava/lang/Object;
 .source "BluetensMusicTab.java"
 
 # interfaces
-.implements Landroid/media/MediaPlayer$OnCompletionListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -13,7 +13,7 @@
 
 .annotation system Ldalvik/annotation/InnerClass;
     accessFlags = 0x18
-    name = "Done"
+    name = "YtAdd"
 .end annotation
 
 
@@ -26,27 +26,27 @@
     .registers 2
 
     .prologue
-    .line 1368
+    .line 1686
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1369
-    iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Done;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
+    .line 1687
+    iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$YtAdd;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    .line 1370
+    .line 1688
     return-void
 .end method
 
 
 # virtual methods
-.method public onCompletion(Landroid/media/MediaPlayer;)V
+.method public onClick(Landroid/view/View;)V
     .registers 3
 
     .prologue
-    .line 1374
-    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Done;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
+    .line 1692
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$YtAdd;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    invoke-virtual {v0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->completed(Landroid/media/MediaPlayer;)V
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytAdd()V
 
-    .line 1375
+    .line 1693
     return-void
 .end method

@@ -33,7 +33,7 @@
     .registers 1
 
     .prologue
-    .line 43
+    .line 68
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -45,7 +45,7 @@
     .registers 3
 
     .prologue
-    .line 53
+    .line 78
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->pulses:I
 
     mul-int/lit16 v0, v0, 0x3e8

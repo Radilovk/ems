@@ -30,19 +30,19 @@
     .registers 4
 
     .prologue
-    .line 1754
+    .line 1888
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1755
+    .line 1889
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$LibraryChip;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
-    .line 1756
+    .line 1890
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$LibraryChip;->id:Ljava/lang/String;
 
-    .line 1757
+    .line 1891
     iput-boolean p3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$LibraryChip;->part:Z
 
-    .line 1758
+    .line 1892
     return-void
 .end method
 
@@ -52,7 +52,7 @@
     .registers 5
 
     .prologue
-    .line 1762
+    .line 1896
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$LibraryChip;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$LibraryChip;->id:Ljava/lang/String;
@@ -61,6 +61,6 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->libraryChip(Ljava/lang/String;Z)V
 
-    .line 1763
+    .line 1897
     return-void
 .end method

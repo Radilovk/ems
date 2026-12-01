@@ -19,6 +19,8 @@
 
 .field public coarse:I
 
+.field public felt:[F
+
 .field public high:I
 
 .field public final hits:Ljava/util/List;
@@ -42,6 +44,8 @@
 
 .field public perMinute:I
 
+.field public songStartMs:I
+
 .field public text:Ljava/lang/String;
 
 .field public totalMs:I
@@ -52,10 +56,10 @@
     .registers 2
 
     .prologue
-    .line 57
+    .line 82
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 60
+    .line 85
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V

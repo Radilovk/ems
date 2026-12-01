@@ -18,77 +18,49 @@
 
 
 # instance fields
-.field final count:I
-
-.field final lo:[F
-
 .field final m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-.field final mp:Landroid/media/MediaPlayer;
-
-.field final rh:[F
-
-.field final tn:[F
+.field final t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
 .field final tok:I
 
 
 # direct methods
-.method constructor <init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;I[F[F[FILandroid/media/MediaPlayer;)V
-    .registers 8
+.method constructor <init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;ILcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)V
+    .registers 4
 
     .prologue
-    .line 569
+    .line 912
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 570
+    .line 913
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Analysed;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    .line 571
+    .line 914
     iput p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Analysed;->tok:I
 
-    .line 572
-    iput-object p3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Analysed;->lo:[F
+    .line 915
+    iput-object p3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Analysed;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 573
-    iput-object p4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Analysed;->rh:[F
-
-    .line 574
-    iput-object p5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Analysed;->tn:[F
-
-    .line 575
-    iput p6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Analysed;->count:I
-
-    .line 576
-    iput-object p7, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Analysed;->mp:Landroid/media/MediaPlayer;
-
-    .line 577
+    .line 916
     return-void
 .end method
 
 
 # virtual methods
 .method public run()V
-    .registers 8
+    .registers 4
 
     .prologue
-    .line 581
+    .line 920
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Analysed;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Analysed;->tok:I
 
-    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Analysed;->lo:[F
+    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Analysed;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Analysed;->rh:[F
+    invoke-virtual {v0, v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->analysed(ILcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)V
 
-    iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Analysed;->tn:[F
-
-    iget v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Analysed;->count:I
-
-    iget-object v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Analysed;->mp:Landroid/media/MediaPlayer;
-
-    invoke-virtual/range {v0 .. v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->analysed(I[F[F[FILandroid/media/MediaPlayer;)V
-
-    .line 582
+    .line 921
     return-void
 .end method

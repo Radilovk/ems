@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 1391
+    .line 1497
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1392
+    .line 1498
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$StartScan;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
-    .line 1393
+    .line 1499
     return-void
 .end method
 
@@ -42,7 +42,7 @@
     .registers 3
 
     .prologue
-    .line 1398
+    .line 1504
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$StartScan;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -50,15 +50,15 @@
     :try_end_5
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_5} :catch_6
 
-    .line 1402
+    .line 1508
     :goto_5
     return-void
 
-    .line 1399
+    .line 1505
     :catch_6
     move-exception v0
 
-    .line 1400
+    .line 1506
     const-string v1, "BluetensScreen.scan"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V

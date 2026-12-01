@@ -1,4 +1,4 @@
-.class final Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Head;
+.class final Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;
 .super Ljava/lang/Object;
 .source "BluetensMusicTab.java"
 
@@ -13,7 +13,7 @@
 
 .annotation system Ldalvik/annotation/InnerClass;
     accessFlags = 0x18
-    name = "Head"
+    name = "Watch"
 .end annotation
 
 
@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 625
+    .line 977
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 626
-    iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Head;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
+    .line 978
+    iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    .line 627
-    iput p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Head;->tok:I
+    .line 979
+    iput p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;->tok:I
 
-    .line 628
+    .line 980
     return-void
 .end method
 
@@ -47,21 +47,21 @@
     .registers 3
 
     .prologue
-    .line 632
-    iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Head;->tok:I
+    .line 984
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;->tok:I
 
-    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Head;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     iget v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->token:I
 
     if-ne v0, v1, :cond_d
 
-    .line 633
-    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Head;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
+    .line 985
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->head()V
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->watch()V
 
-    .line 635
+    .line 987
     :cond_d
     return-void
 .end method

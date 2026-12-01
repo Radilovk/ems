@@ -1,4 +1,4 @@
-.class final Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Pick;
+.class final Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Toggle;
 .super Ljava/lang/Object;
 .source "BluetensMusicTab.java"
 
@@ -13,7 +13,7 @@
 
 .annotation system Ldalvik/annotation/InnerClass;
     accessFlags = 0x18
-    name = "Pick"
+    name = "Toggle"
 .end annotation
 
 
@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 508
+    .line 853
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 509
-    iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Pick;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
+    .line 854
+    iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Toggle;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    .line 510
-    iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Pick;->e:Lcom/isaigu/gymapp/dialog/MusicPlaylistEntry;
+    .line 855
+    iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Toggle;->e:Lcom/isaigu/gymapp/dialog/MusicPlaylistEntry;
 
-    .line 511
+    .line 856
     return-void
 .end method
 
@@ -47,13 +47,13 @@
     .registers 4
 
     .prologue
-    .line 515
-    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Pick;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
+    .line 860
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Toggle;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Pick;->e:Lcom/isaigu/gymapp/dialog/MusicPlaylistEntry;
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Toggle;->e:Lcom/isaigu/gymapp/dialog/MusicPlaylistEntry;
 
-    invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pick(Lcom/isaigu/gymapp/dialog/MusicPlaylistEntry;)V
+    invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->toggle(Lcom/isaigu/gymapp/dialog/MusicPlaylistEntry;)V
 
-    .line 516
+    .line 861
     return-void
 .end method

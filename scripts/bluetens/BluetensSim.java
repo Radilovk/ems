@@ -681,7 +681,7 @@ public final class BluetensSim {
         for (int feel = 0; feel <= 1; feel++) {
             float[][] s = song(200, 120, false);
             int n = s[0].length;
-            BluetensMusic.Result r = BluetensMusic.build(s[0], s[1], s[2], n, feel);
+            BluetensMusic.Result r = BluetensMusic.build(db(s[0]), s[1], s[2], n, feel);
             musicChecks(r, "music feel " + feel);
             check(r.bass >= 150 && r.mid >= 70, "kicks / snares found: bass " + r.bass + " mid " + r.mid);
             check(r.high >= 150, "hi-hats found: " + r.high);
@@ -693,7 +693,7 @@ public final class BluetensSim {
         }
         // a dense, long song: 16ths at 150 bpm for 7 minutes must still fit the pad
         float[][] d = song(420, 150, true);
-        BluetensMusic.Result r = BluetensMusic.build(d[0], d[1], d[2], d[0].length, BluetensMusic.FEEL_FULL);
+        BluetensMusic.Result r = BluetensMusic.build(db(d[0]), d[1], d[2], d[0].length, BluetensMusic.FEEL_FULL);
         musicChecks(r, "dense song");
         check(r.text.length() <= BluetensMusic.MAX_BYTES, "dense song fits: " + r.text.length() + " B");
         System.out.println("dense song: " + r.text.length() + " B, coarse " + r.coarse);
@@ -701,7 +701,7 @@ public final class BluetensSim {
         // a live recording: every hit a bit early / late and of its own strength, loudness breathing
         for (int sec = 120; sec <= 360; sec += 120) {
             float[][] lv = live(sec, 128, new Random(sec));
-            BluetensMusic.Result l = BluetensMusic.build(lv[0], lv[1], lv[2], lv[0].length, BluetensMusic.FEEL_FULL);
+            BluetensMusic.Result l = BluetensMusic.build(db(lv[0]), lv[1], lv[2], lv[0].length, BluetensMusic.FEEL_FULL);
             musicChecks(l, "live " + sec + " s");
             check(l.text.length() <= BluetensMusic.MAX_BYTES, "live song fits: " + l.text.length() + " B");
             check(sec > 120 || l.coarse <= 1, "a 2-minute live song keeps its detail: coarse " + l.coarse);
@@ -710,8 +710,60 @@ public final class BluetensSim {
         }
         // silence only: lead-in, faint ticks, still the exact length
         int n = 50 * 90;
-        BluetensMusic.Result q = BluetensMusic.build(new float[n], new float[n], new float[n], n, 1);
+        BluetensMusic.Result q = BluetensMusic.build(db(new float[n]), new float[n], new float[n], n, 1);
         musicChecks(q, "silence");
+    }
+
+    static float[] db(float[] level) {
+        float[] o = new float[level.length];
+        for (int i = 0; i < o.length; i++) {
+            o[i] = level[i] > 0 ? (float) (20 * Math.log10(level[i])) : -100f;
+        }
+        return o;
+    }
+
+    /** The processor: a quiet verse (−24 dB) is still felt (and at its own lower level), silence is not. */
+    static void normalising(File out) throws Exception {
+        float[][] s = song(120, 120, false);
+        float[] loud = s[0];
+        for (int i = 0; i < loud.length; i++) {
+            float sec = i / 50f;
+            loud[i] = sec < 60 ? 0.063f : sec < 110 ? 1f : 0f;              // −24 dB verse, chorus, silence
+        }
+        BluetensMusic.Result r = BluetensMusic.build(db(loud), s[1], s[2], loud.length, BluetensMusic.FEEL_FULL);
+        musicChecks(r, "verse / chorus");
+        double qv = 0, qc = 0;
+        int nv = 0, nc = 0, after = 0;
+        for (BluetensMusic.Hit h : r.hits) {
+            if (h.kind != BluetensMusic.KIND_BASS) {
+                continue;
+            }
+            int t = h.startMs - r.songStartMs + BluetensMusic.lead(h.kind);
+            check(t % 20 == 0, "bass hit leads the sound by " + BluetensMusic.lead(h.kind) + " ms: " + t);
+            if (t < 55000 && t > 5000) {
+                qv += h.pw;
+                nv++;
+            } else if (t > 65000 && t < 105000) {
+                qc += h.pw;
+                nc++;
+            } else if (t > 111000) {
+                after++;
+            }
+        }
+        qv /= Math.max(1, nv);
+        qc /= Math.max(1, nc);
+        check(nv > 40 && nc > 30, "hits felt in the quiet verse too: " + nv + " / " + nc);
+        check(qv / qc > 0.7 && qv / qc < 0.97, "verse width " + Math.round(qv) + " µs vs chorus " + Math.round(qc)
+                + " — up, but still under (ratio " + Math.round(qv / qc * 100) + " %)");
+        check(after == 0, "nothing in the silence: " + after);
+        check(qc <= BluetensMusic.PW_BASS, "bass width ≤ " + BluetensMusic.PW_BASS + ": " + qc);
+        // in a playlist: the song after a short silence, a tail, the file still lasts exactly its frame
+        BluetensMusic.Result p = BluetensMusic.build(db(loud), s[1], s[2], loud.length, 1,
+                new BluetensMusic.Frame(0, 300, 3000));
+        musicChecks(p, "playlist frame");
+        check(p.songStartMs == 300 && p.totalMs == 300 + loud.length * 20 + 3000, "frame: " + p.songStartMs + " / "
+                + p.totalMs);
+        System.out.println("verse / chorus: bass " + Math.round(qv) + " / " + Math.round(qc) + " µs");
     }
 
     static void musicChecks(BluetensMusic.Result r, String what) {
@@ -727,7 +779,7 @@ public final class BluetensSim {
             check(sec.blocks.size() <= BluetensMusic.SECTION_BLOCKS, what + ": section of " + sec.blocks.size());
             for (int sr = 0; sr < sec.repeat; sr++)
             for (BluetensLok.Block b : sec.blocks) {
-                blocks++;
+                blocks += sr == 0 ? 1 : 0;                    // blocks as written (a section's R repeats them)
                 int hz = b.freq10 / 10;
                 check(hz == 50 || hz == 100 || hz == 1000, what + ": Hz divides 1000: " + hz);
                 check(b.impulse <= BluetensMusic.PW_MAX, what + ": width " + b.impulse);
@@ -768,6 +820,7 @@ public final class BluetensSim {
         manual(out);
         aussie(out);
         music(out);
+        normalising(out);
         library(new File(System.getProperty("repo", ".")));
         if (fails > 0) {
             System.out.println(fails + " FAILED");

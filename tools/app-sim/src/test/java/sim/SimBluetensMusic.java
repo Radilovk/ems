@@ -28,8 +28,7 @@ public class SimBluetensMusic {
     @Test
     public void musicTab() throws Exception {
         Activity a = App.launch();
-        a.getSharedPreferences("xems_bluetens", Context.MODE_PRIVATE).edit().putBoolean("music", true)
-                .putString("music_uri", "content://sim/2").putString("music_name", "Imagine Dragons — Believer").commit();
+        a.getSharedPreferences("xems_bluetens", Context.MODE_PRIVATE).edit().putBoolean("music", true).commit();
         Class<?> entry = Class.forName("com.isaigu.gymapp.dialog.MusicPlaylistEntry");
         Constructor<?> ec = entry.getConstructor(Uri.class, String.class);
         List<Object> list = new ArrayList<Object>();
@@ -69,10 +68,30 @@ public class SimBluetensMusic {
             rhythm[i] = held < 0.15f ? 0f : held;
             tone[i] = tn;
         }
-        set(music, "loud", loud);
-        set(music, "rhythm", rhythm);
-        set(music, "tone", tone);
-        set(music, "n", n);
+        float[] db = new float[n];
+        for (int i = 0; i < n; i++) {
+            db[i] = (float) (20 * Math.log10(Math.max(1e-5, loud[i])));
+        }
+        Class<?> tc = Class.forName("com.isaigu.gymapp.wearable.bluetens.BluetensMusicTab$Track");
+        Constructor<?> tk = tc.getDeclaredConstructor();
+        tk.setAccessible(true);
+        @SuppressWarnings("unchecked")
+        java.util.Map<String, Object> tracks = (java.util.Map<String, Object>) get(music, "tracks");
+        @SuppressWarnings("unchecked")
+        List<Uri> order = (List<Uri>) get(music, "list");
+        order.clear();
+        for (int s = 1; s <= 3; s++) {
+            Object tr = tk.newInstance();
+            Uri u = Uri.parse("content://sim/" + s);
+            set(tr, "uri", u);
+            set(tr, "name", "Песен " + s);
+            set(tr, "db", db);
+            set(tr, "rhythm", rhythm);
+            set(tr, "tone", tone);
+            set(tr, "n", n);
+            tracks.put(u.toString(), tr);
+            order.add(u);
+        }
         call(music, "rebuild");
         call(page, "show");
         Ui.real(800);
@@ -82,7 +101,7 @@ public class SimBluetensMusic {
         strip.getClass().getMethod("head", float.class).invoke(strip, 0.4f);
         Ui.real(300);
         Ui.shot(Ui.root(a), "bluetens-music-run");
-        Object res = get(music, "result");
+        Object res = ((List<?>) get(music, "programs")).get(0);
         System.out.println("SIM music " + get(res, "bass") + " bass, " + get(res, "mid") + " mid, " + get(res, "high")
                 + " high, " + get(res, "melody") + " melody, " + ((String) get(res, "text")).length() + " B, coarse "
                 + get(res, "coarse"));

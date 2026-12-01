@@ -19,17 +19,23 @@
 
 .field card:Landroid/widget/LinearLayout;
 
+.field ceiling:I
+
 .field control:Landroid/widget/LinearLayout;
 
 .field hideWarn:Ljava/lang/Runnable;
 
 .field link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
+.field lock:Landroid/widget/TextView;
+
 .field minus:Landroid/widget/TextView;
 
 .field name:Landroid/widget/TextView;
 
 .field plus:Landroid/widget/TextView;
+
+.field rampTo:I
 
 .field status:Landroid/widget/TextView;
 
@@ -43,7 +49,7 @@
     .registers 1
 
     .prologue
-    .line 115
+    .line 116
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

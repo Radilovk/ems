@@ -55,6 +55,8 @@ public final class BluetensShell {
     public int batteryMv = -1;
     public int strength;
     public boolean running;
+    /** Files {@link #upload}ed and confirmed on the pad (same md5, or sent). */
+    public int filesDone;
     /** Seconds the pad says the program has run (from {@code >stat}). */
     public int tickS;
     public boolean uploading;
@@ -147,6 +149,40 @@ public final class BluetensShell {
         add(s);
         Req k = new Req(STR, ">str");
         k.value = keep;
+        add(k);
+    }
+
+    /**
+     * Put a program on the pad without starting it (a playlist is sent before ▶): only when the pad does not have this
+     * exact file ({@code >md5}). {@link #filesDone} counts each one that is there.
+     */
+    public void upload(String file, byte[] content) {
+        Req m = new Req(MD5, ">md5 " + file);
+        m.file = file;
+        m.content = content;
+        m.md5 = md5(content);
+        m.value = -1;                                         // no start follows
+        add(m);
+    }
+
+    /**
+     * Next song of a playlist, already on the pad: start it in place of the one running and bring the strength
+     * straight back ({@code >ssta} restarts at 1). The end of the one before is not the end of the session.
+     */
+    public void play(String file, int keep) {
+        for (int i = queue.size() - 1; i >= 0; i--) {
+            if (queue.get(i).kind == STR) {
+                keep = queue.get(i).value;
+                queue.remove(i);
+            }
+        }
+        swapping = true;
+        Req s = new Req(SSTA, ">ssta " + file);
+        s.file = file;
+        s.swap = true;
+        add(s);
+        Req k = new Req(STR, ">str");
+        k.value = Math.max(1, Math.min(MAX_STRENGTH, keep));
         add(k);
     }
 
@@ -386,7 +422,10 @@ public final class BluetensShell {
                     Req c = new Req(CAT, ">cat " + r.file + " -l=" + r.content.length);
                     c.file = r.file;
                     c.content = r.content;
+                    c.value = r.value;
                     queue.add(0, c);
+                } else if (r.value == -1) {
+                    filesDone++;
                 }
                 done();
                 break;
@@ -394,6 +433,9 @@ public final class BluetensShell {
             case CAT: {
                 int code = status(l);
                 if (code == 3) {
+                    if (cur.value == -1) {
+                        filesDone++;
+                    }
                     done();
                 } else if (code < 0 && code != Integer.MIN_VALUE) {
                     Req r = cur;

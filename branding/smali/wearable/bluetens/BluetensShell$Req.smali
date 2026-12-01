@@ -37,15 +37,15 @@
     .registers 3
 
     .prologue
-    .line 89
+    .line 91
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 90
+    .line 92
     iput p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
 
-    .line 91
+    .line 93
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->cmd:Ljava/lang/String;
 
-    .line 92
+    .line 94
     return-void
 .end method

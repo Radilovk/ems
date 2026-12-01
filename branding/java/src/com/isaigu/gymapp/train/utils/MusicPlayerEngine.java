@@ -60,11 +60,11 @@ public final class MusicPlayerEngine {
      * balance, because {@code tone} itself is stretched to this track's own range.
      */
     public static final class Envelope {
-        final float[] loudRms;
-        final float[] rhythm;
-        final float[] tone;
-        final int length;
-        final double peakRms;
+        public final float[] loudRms;
+        public final float[] rhythm;
+        public final float[] tone;
+        public final int length;
+        public final double peakRms;
         /** 90th − 10th percentile of treble-minus-bass, dB. Near 0 = the tone barely moves. */
         final double toneSpanDb;
         /** Median treble-minus-bass, dB. Negative = the track is bassy. */

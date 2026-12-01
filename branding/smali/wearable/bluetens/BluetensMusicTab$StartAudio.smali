@@ -30,19 +30,19 @@
     .registers 4
 
     .prologue
-    .line 2033
+    .line 2616
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2034
+    .line 2617
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$StartAudio;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    .line 2035
+    .line 2618
     iput p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$StartAudio;->tok:I
 
-    .line 2036
+    .line 2619
     iput p3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$StartAudio;->delay:I
 
-    .line 2037
+    .line 2620
     return-void
 .end method
 
@@ -52,7 +52,7 @@
     .registers 3
 
     .prologue
-    .line 2041
+    .line 2624
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$StartAudio;->tok:I
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$StartAudio;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
@@ -61,14 +61,14 @@
 
     if-ne v0, v1, :cond_f
 
-    .line 2042
+    .line 2625
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$StartAudio;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$StartAudio;->delay:I
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->startAudio(I)V
 
-    .line 2044
+    .line 2627
     :cond_f
     return-void
 .end method

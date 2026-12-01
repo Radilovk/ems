@@ -60,13 +60,25 @@ public final class BluetensScreen {
     }
 
     public static void open(Activity a) {
+        open(a, false);
+    }
+
+    /**
+     * "Ритъм" (menu / bar): music and YouTube clips felt in the body — the same pads, a page of its own
+     * ({@link BluetensMusicTab}). One Bluetens window at a time: the other kind is closed first (its pads stop).
+     */
+    public static void openMusic(Activity a) {
+        open(a, true);
+    }
+
+    static void open(Activity a, boolean music) {
         try {
             if (!allowed()) {
                 return;
             }
             Page c = current;
             if (c != null && !c.closed) {
-                if (c.a == a && !a.isFinishing()) {
+                if (c.a == a && !a.isFinishing() && c.musicPage == music) {
                     c.restore();
                     return;
                 }
@@ -75,7 +87,7 @@ public final class BluetensScreen {
                 } catch (Throwable ignored) {
                 }
             }
-            current = new Page(a);
+            current = new Page(a, music);
             current.show();
         } catch (Throwable t) {
             XemsGuard.report("BluetensScreen.open", t);
@@ -97,9 +109,7 @@ public final class BluetensScreen {
                 p.stopAll();
             }
         } else if ("plus".equals(cmd) || "minus".equals(cmd)) {
-            for (Pad pad : p.pads) {
-                p.step(pad, "plus".equals(cmd) ? 1 : -1);
-            }
+            p.stepAll("plus".equals(cmd) ? 1 : -1);                // a voice step is for everybody, never a 🔒
         }
         return true;
     }
@@ -130,6 +140,10 @@ public final class BluetensScreen {
         /** Music lead-in: the strength this pad comes back to (0 = none). */
         int rampTo;
         TextView lock;
+        /** The same pad as one compact row (the "Ритъм" page: every person in sight at once). */
+        LinearLayout prow;
+        TextView pBadge, pName, pStatus, pValue, pLock;
+        View pControl;
     }
 
     static final class Page implements BluetensScan.Listener, BluetensLink.Listener, BluetensShell.Events {
@@ -160,6 +174,9 @@ public final class BluetensScreen {
         String libLokFile = "";
         /** "Музика" tab: a song rendered into hits for the pads, played on the tablet in step ({@link BluetensMusicTab}). */
         boolean musicTab;
+        /** Opened as "Ритъм": the music page's own layout ({@link BluetensMusicTab#fillPage}) instead of the tabs. */
+        final boolean musicPage;
+        LinearLayout musicBody;
         BluetensMusicTab music;
         BluetensMini mini;
         boolean minimized;
@@ -196,8 +213,9 @@ public final class BluetensScreen {
         View allControl;
         int goStyle = -1;
 
-        Page(Activity a) {
+        Page(Activity a, boolean musicPage) {
             this.a = a;
+            this.musicPage = musicPage;
             prefs = a.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
             program = prefs.getInt("program", BluetensPrograms.RECOVER);
             minutes = prefs.getInt("minutes", BluetensPrograms.defaultMinutes(program));
@@ -205,7 +223,7 @@ public final class BluetensScreen {
             mineId = prefs.getString("mine_id", "");
             live = prefs.getBoolean("live", false);
             libTab = prefs.getBoolean("lib", false);
-            musicTab = prefs.getBoolean("music", false);
+            musicTab = musicPage;
             libPart = prefs.getString("lib_part", "");
             libCat = prefs.getString("lib_cat", "");
             libFile = prefs.getString("lib_file", "");
@@ -230,7 +248,9 @@ public final class BluetensScreen {
 
         void show() {
             XemsUi.init(a);
-            s = XemsUi.shell(a, "Bluetens", tr("Електростимулация с Bluetens — отделно от костюма",
+            s = musicPage ? XemsUi.shell(a, tr("Ритъм", "Rhythm"), tr("Музика и клипове, усетени в тялото · Bluetens",
+                    "Music and clips felt in the body · Bluetens"), 1280)
+                    : XemsUi.shell(a, "Bluetens", tr("Електростимулация с Bluetens — отделно от костюма",
                     "Bluetens stimulation — apart from the suit"), 1280);
             modal();
             s.info.setVisibility(View.VISIBLE);
@@ -261,6 +281,11 @@ public final class BluetensScreen {
             empty = emptyCard();
             right.addView(empty, XemsUi.matchWrap(a, 14));
             s.body.addView(row, XemsUi.matchWrap(a, 4));
+            if (musicPage) {
+                row.setVisibility(View.GONE);                  // the tabs' layout stays for the shared parts, unseen
+                musicBody = XemsUi.vertical(a);
+                s.body.addView(musicBody, XemsUi.matchWrap(a, 0));
+            }
 
             hint = XemsUi.text(a, "", 14, XemsUi.MUTED, false);
             hint.setGravity(Gravity.CENTER_VERTICAL);
@@ -359,17 +384,17 @@ public final class BluetensScreen {
         }
 
         void fillPrograms() {
+            if (musicPage) {
+                music().fillPage(musicBody);
+                return;
+            }
             tabHolder.removeAllViews();
             LinearLayout seg = XemsUi.segmented(a, new String[] {tr("Готови", "Ready"), tr("Мои · ръчно", "Mine · manual"),
-                    tr("На живо", "Live"), "Bluetens", tr("Музика", "Music")}, tab(), new Tab(this));
+                    tr("На живо", "Live"), "Bluetens"}, tab(), new Tab(this));
             seg.setAlpha(running ? 0.4f : 1f);
             tabHolder.addView(seg);
             programList.removeAllViews();
             minuteBox.setVisibility(musicTab || libTab || (mine && !live) ? View.GONE : View.VISIBLE);
-            if (musicTab) {
-                music().fill(programList);
-                return;
-            }
             if (libTab) {
                 fillLibrary();
                 return;
@@ -828,7 +853,7 @@ public final class BluetensScreen {
         }
 
         int tab() {
-            return musicTab ? 4 : libTab ? 3 : live ? 2 : mine ? 1 : 0;
+            return libTab ? 3 : live ? 2 : mine ? 1 : 0;
         }
 
         void setTab(int i) {
@@ -838,9 +863,7 @@ public final class BluetensScreen {
             mine = i == 1;
             live = i == 2;
             libTab = i == 3;
-            musicTab = i == 4;
-            prefs.edit().putBoolean("mine", mine).putBoolean("live", live).putBoolean("lib", libTab)
-                    .putBoolean("music", musicTab).apply();
+            prefs.edit().putBoolean("mine", mine).putBoolean("live", live).putBoolean("lib", libTab).apply();
             finished = false;
             fillPrograms();
             render();
@@ -1141,6 +1164,48 @@ public final class BluetensScreen {
             }
         }
 
+        /** One person: number, name + state, 🔒, − strength + (all ≥ 52 dp). */
+        void personRow(Pad p) {
+            LinearLayout r = XemsUi.horizontal(a);
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            r.setPadding(dp(12), dp(8), dp(10), dp(8));
+            r.setBackground(XemsUi.rounded(XemsUi.SURFACE, dp(16), XemsUi.STROKE, dp(1)));
+            p.pBadge = XemsUi.text(a, "", 15, XemsUi.ON_ACCENT, true);
+            p.pBadge.setGravity(Gravity.CENTER);
+            r.addView(p.pBadge, new LinearLayout.LayoutParams(dp(34), dp(34)));
+            LinearLayout texts = XemsUi.vertical(a);
+            p.pName = XemsUi.text(a, "", 16, XemsUi.TEXT, true);
+            p.pName.setSingleLine(true);
+            p.pStatus = XemsUi.text(a, "", 12, XemsUi.MUTED, false);
+            p.pStatus.setSingleLine(true);
+            texts.addView(p.pName);
+            texts.addView(p.pStatus);
+            LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            tl.leftMargin = dp(10);
+            r.addView(texts, tl);
+            p.pLock = XemsUi.chip(a, "", true, XemsUi.AMBER);
+            p.pLock.setOnClickListener(new Unlock(this, p));
+            LinearLayout.LayoutParams kl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            kl.rightMargin = dp(8);
+            r.addView(p.pLock, kl);
+            LinearLayout ctl = XemsUi.horizontal(a);
+            ctl.setGravity(Gravity.CENTER_VERTICAL);
+            TextView minus = XemsUi.iconButton(a, "−", XemsUi.CARD, XemsUi.TEXT, 52);
+            TextView plus = XemsUi.iconButton(a, "+", XemsUi.CARD, XemsUi.TEXT, 52);
+            XemsUi.repeatOnHold(minus, new Step(this, p), -1);
+            XemsUi.repeatOnHold(plus, new Step(this, p), +1);
+            p.pValue = XemsUi.text(a, "0", 34, XemsUi.TEXT, true);
+            p.pValue.setGravity(Gravity.CENTER);
+            p.pValue.setIncludeFontPadding(false);
+            ctl.addView(minus);
+            ctl.addView(p.pValue, new LinearLayout.LayoutParams(dp(68), ViewGroup.LayoutParams.WRAP_CONTENT));
+            ctl.addView(plus);
+            p.pControl = ctl;
+            r.addView(ctl);
+            p.prow = r;
+        }
+
         void renderPad(Pad p, int index) {
             BluetensLink l = p.link;
             BluetensShell sh = l.shell;
@@ -1167,6 +1232,18 @@ public final class BluetensScreen {
             p.lock.setText("🔒 " + p.ceiling);
             p.lock.setVisibility(p.ceiling > 0 ? View.VISIBLE : View.GONE);
             boolean live = sh.running && l.state == BluetensLink.READY;
+            if (p.prow != null) {
+                int tint = BluetensMusicStrip.personColor(index);
+                p.pBadge.setText(String.valueOf(index + 1));
+                p.pBadge.setBackground(XemsUi.rounded(tint, dp(17), 0, 0));
+                p.pName.setText(p.name.getText());
+                p.pStatus.setText(st + (pct >= 0 ? "  ·  ▮ " + pct + " %" : ""));
+                p.pStatus.setTextColor(col);
+                p.pValue.setText(String.valueOf(sh.running ? sh.strength : 0));
+                p.pLock.setText("🔒 " + p.ceiling);
+                p.pLock.setVisibility(p.ceiling > 0 ? View.VISIBLE : View.GONE);
+                p.pControl.setAlpha(live ? 1f : 0.4f);
+            }
             p.control.setAlpha(live ? 1f : 0.4f);
             p.minus.setEnabled(live);
             p.plus.setEnabled(live);
@@ -1204,6 +1281,7 @@ public final class BluetensScreen {
                 lp.leftMargin = dp(14);
             }
             padRow.addView(p.card, lp);
+            personRow(p);
             XemsUi.enter(p.card);
             if (pads.size() >= MAX_PADS && scan != null) {
                 scan.stop();
@@ -1333,6 +1411,9 @@ public final class BluetensScreen {
                 sh.strength = v;                              // shown at once; the pad confirms
                 sh.strength(v);
                 p.value.setText(String.valueOf(v));
+                if (p.pValue != null) {
+                    p.pValue.setText(String.valueOf(v));
+                }
                 if (dir < 0) {
                     p.ceiling = v;                            // lowered for this person: what they bear
                     renderPad(p, pads.indexOf(p));
@@ -1358,6 +1439,9 @@ public final class BluetensScreen {
                     sh.strength = v;
                     sh.strength(v);
                     p.value.setText(String.valueOf(v));
+                    if (p.pValue != null) {
+                        p.pValue.setText(String.valueOf(v));
+                    }
                 }
             }
             if (capped && dir > 0) {
@@ -1418,6 +1502,9 @@ public final class BluetensScreen {
             Pad p = find(sh);
             if (p != null) {
                 p.value.setText(String.valueOf(sh.running ? value : 0));
+                if (p.pValue != null) {
+                    p.pValue.setText(String.valueOf(sh.running ? value : 0));
+                }
             }
         }
 

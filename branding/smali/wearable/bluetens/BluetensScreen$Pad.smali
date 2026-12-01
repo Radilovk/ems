@@ -33,7 +33,21 @@
 
 .field name:Landroid/widget/TextView;
 
+.field pBadge:Landroid/widget/TextView;
+
+.field pControl:Landroid/view/View;
+
+.field pLock:Landroid/widget/TextView;
+
+.field pName:Landroid/widget/TextView;
+
+.field pStatus:Landroid/widget/TextView;
+
+.field pValue:Landroid/widget/TextView;
+
 .field plus:Landroid/widget/TextView;
+
+.field prow:Landroid/widget/LinearLayout;
 
 .field rampTo:I
 
@@ -49,7 +63,7 @@
     .registers 1
 
     .prologue
-    .line 116
+    .line 126
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

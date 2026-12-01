@@ -215,6 +215,9 @@ public final class XemsNav {
     /** MASTOGO H-024B TENS / EMS unit (wearable/mastogo): a page of its own, apart from the suit (owner, 2026-10-27). */
     static final String K_MASTOGO = "mastogo";
     static final int MASTOGO_TINT = 0xFFA78BFA;
+    /** "Ритъм": music and YouTube clips felt in the body through the Bluetens pads (owner, 2026-12-01). */
+    static final String K_RHYTHM = "rhythm";
+    static final int RHYTHM_TINT = 0xFFE04BD0;
     private static final String PREFS = "xems_nav";
     private static final int BAR_MAX = 7;
     private static final int[] MOD_ORDER = {M_TIMER, M_MUSIC, M_PULSE, M_AUTO, M_AI, M_VR};
@@ -268,6 +271,7 @@ public final class XemsNav {
         out.add(K_PROGRAMS);
         if (bluetensAllowed()) {
             out.add(K_BLUETENS);
+            out.add(K_RHYTHM);
             out.add(K_MASTOGO);
         }
         for (int m : MOD_ORDER) {
@@ -386,6 +390,11 @@ public final class XemsNav {
             label = "Bluetens";
             tint = BLUETENS_TINT;
             click = new BluetensClick();
+        } else if (K_RHYTHM.equals(k)) {
+            glyph = XemsIcon.BEAT;
+            label = tr("Ритъм", "Rhythm");
+            tint = RHYTHM_TINT;
+            click = new RhythmClick();
         } else if (K_MASTOGO.equals(k)) {
             glyph = XemsIcon.BOLT;
             label = "Mastogo";
@@ -476,6 +485,9 @@ public final class XemsNav {
                 row = extraRow(c, XemsIcon.DUMBBELL, tr("Програми", "Programs"), 0xFF22E3FF, new WorkoutsClick());
             } else if (K_BLUETENS.equals(k)) {
                 row = extraRow(c, XemsIcon.PADS, "Bluetens", BLUETENS_TINT, new BluetensClick());
+            } else if (K_RHYTHM.equals(k)) {
+                row = extraRow(c, XemsIcon.BEAT, tr("Ритъм — музика и клипове в тялото", "Rhythm — music and clips in the body"),
+                        RHYTHM_TINT, new RhythmClick());
             } else if (K_MASTOGO.equals(k)) {
                 row = extraRow(c, XemsIcon.BOLT, "Mastogo", MASTOGO_TINT, new MastogoClick());
 
@@ -1064,6 +1076,19 @@ public final class XemsNav {
             Activity a = com.isaigu.gymapp.ai.AiSession.activityOf(v);
             if (a != null) {
                 com.isaigu.gymapp.wearable.bluetens.BluetensScreen.open(a);
+            }
+        }
+    }
+
+    static final class RhythmClick implements View.OnClickListener {
+        @Override
+        public void onClick(View v) {
+            if (menu != null) {
+                menu.dismiss();
+            }
+            Activity a = com.isaigu.gymapp.ai.AiSession.activityOf(v);
+            if (a != null) {
+                com.isaigu.gymapp.wearable.bluetens.BluetensScreen.openMusic(a);
             }
         }
     }

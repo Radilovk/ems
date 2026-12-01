@@ -23,13 +23,13 @@
     .registers 2
 
     .prologue
-    .line 444
+    .line 430
     invoke-direct {p0}, Landroid/webkit/WebViewClient;-><init>()V
 
-    .line 445
+    .line 431
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Client;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
-    .line 446
+    .line 432
     return-void
 .end method
 
@@ -39,7 +39,7 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 460
+    .line 446
     invoke-virtual {p0}, Landroid/net/Uri;->getHost()Ljava/lang/String;
 
     move-result-object v0
@@ -50,7 +50,7 @@
 
     move-result-object v0
 
-    .line 461
+    .line 447
     :goto_b
     const-string v2, "https"
 
@@ -64,17 +64,17 @@
 
     if-nez v2, :cond_1b
 
-    .line 464
+    .line 450
     :goto_17
     return v1
 
-    .line 460
+    .line 446
     :cond_18
     const-string v0, ""
 
     goto :goto_b
 
-    .line 464
+    .line 450
     :cond_1b
     const-string v2, "m.youtube.com"
 
@@ -102,7 +102,7 @@
 
     const-string v2, ".youtube.com"
 
-    .line 465
+    .line 451
     invoke-virtual {v0, v2}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result v2
@@ -130,10 +130,10 @@
     :goto_4c
     move v1, v0
 
-    .line 464
+    .line 450
     goto :goto_17
 
-    .line 465
+    .line 451
     :cond_4e
     const/4 v0, 0x0
 
@@ -146,12 +146,12 @@
     .registers 5
 
     .prologue
-    .line 480
+    .line 466
     invoke-static {p2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object v0
 
-    .line 481
+    .line 467
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Client;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     iget-boolean v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->docStart:Z
@@ -180,7 +180,7 @@
 
     if-eqz v0, :cond_28
 
-    .line 482
+    .line 468
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Client;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->script:Ljava/lang/String;
@@ -189,7 +189,7 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/webkit/WebView;->evaluateJavascript(Ljava/lang/String;Landroid/webkit/ValueCallback;)V
 
-    .line 484
+    .line 470
     :cond_28
     return-void
 .end method
@@ -198,12 +198,12 @@
     .registers 8
 
     .prologue
-    .line 470
+    .line 456
     invoke-static {p2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object v1
 
-    .line 471
+    .line 457
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Client;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     invoke-virtual {v1}, Landroid/net/Uri;->getHost()Ljava/lang/String;
@@ -229,7 +229,7 @@
     :goto_19
     iput-boolean v0, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->consent:Z
 
-    .line 472
+    .line 458
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Client;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->docStart:Z
@@ -258,7 +258,7 @@
 
     if-eqz v0, :cond_3f
 
-    .line 473
+    .line 459
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Client;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->script:Ljava/lang/String;
@@ -267,7 +267,7 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/webkit/WebView;->evaluateJavascript(Ljava/lang/String;Landroid/webkit/ValueCallback;)V
 
-    .line 475
+    .line 461
     :cond_3f
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Client;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
@@ -277,10 +277,10 @@
 
     invoke-interface {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Listener;->onTube(Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;)V
 
-    .line 476
+    .line 462
     return-void
 
-    .line 471
+    .line 457
     :cond_49
     const/4 v0, 0x0
 
@@ -291,7 +291,7 @@
     .registers 4
 
     .prologue
-    .line 450
+    .line 436
     invoke-interface {p2}, Landroid/webkit/WebResourceRequest;->getUrl()Landroid/net/Uri;
 
     move-result-object v0
@@ -307,7 +307,7 @@
     .registers 4
 
     .prologue
-    .line 456
+    .line 442
     invoke-static {p2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object v0

@@ -14,13 +14,31 @@
 # static fields
 .field static final MAGIC:I = 0x58424d31
 
+.field static final YT:Ljava/util/regex/Pattern;
+
 
 # direct methods
-.method private constructor <init>()V
+.method static constructor <clinit>()V
     .registers 1
 
     .prologue
     .line 27
+    const-string v0, "(?:youtu\\.be/|[?&]v=|/shorts/|/embed/|/live/|/v/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])"
+
+    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps;->YT:Ljava/util/regex/Pattern;
+
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .registers 1
+
+    .prologue
+    .line 30
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -30,7 +48,7 @@
     .registers 5
 
     .prologue
-    .line 37
+    .line 53
     new-instance v0, Ljava/io/File;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -60,7 +78,7 @@
     .registers 3
 
     .prologue
-    .line 41
+    .line 57
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps;->file(Ljava/io/File;Ljava/lang/String;)Ljava/io/File;
 
     move-result-object v0
@@ -76,7 +94,7 @@
     .registers 5
 
     .prologue
-    .line 30
+    .line 46
     const-string v0, "yt:"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -85,7 +103,7 @@
 
     if-eqz v0, :cond_29
 
-    .line 31
+    .line 47
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -118,7 +136,7 @@
 
     move-result-object v0
 
-    .line 33
+    .line 49
     :goto_28
     return-object v0
 
@@ -166,24 +184,24 @@
 
     const/4 v0, 0x0
 
-    .line 68
+    .line 84
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps;->file(Ljava/io/File;Ljava/lang/String;)Ljava/io/File;
 
     move-result-object v1
 
-    .line 69
+    .line 85
     invoke-virtual {v1}, Ljava/io/File;->isFile()Z
 
     move-result v2
 
     if-nez v2, :cond_e
 
-    .line 94
+    .line 110
     :cond_d
     :goto_d
     return-object v0
 
-    .line 74
+    .line 90
     :cond_e
     :try_start_e
     new-instance v2, Ljava/io/DataInputStream;
@@ -201,7 +219,7 @@
     .catch Ljava/lang/Throwable; {:try_start_e .. :try_end_1d} :catch_98
     .catchall {:try_start_e .. :try_end_1d} :catchall_a4
 
-    .line 75
+    .line 91
     :try_start_1d
     invoke-virtual {v2}, Ljava/io/DataInputStream;->readInt()I
     :try_end_20
@@ -214,10 +232,10 @@
 
     if-eq v1, v3, :cond_2e
 
-    .line 96
+    .line 112
     if-eqz v2, :cond_d
 
-    .line 98
+    .line 114
     :try_start_28
     invoke-virtual {v2}, Ljava/io/DataInputStream;->close()V
     :try_end_2b
@@ -225,34 +243,34 @@
 
     goto :goto_d
 
-    .line 99
+    .line 115
     :catch_2c
     move-exception v1
 
     goto :goto_d
 
-    .line 78
+    .line 94
     :cond_2e
     :try_start_2e
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps$Map;
 
     invoke-direct {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps$Map;-><init>()V
 
-    .line 79
+    .line 95
     invoke-virtual {v2}, Ljava/io/DataInputStream;->readUTF()Ljava/lang/String;
 
     move-result-object v3
 
     iput-object v3, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps$Map;->name:Ljava/lang/String;
 
-    .line 80
+    .line 96
     invoke-virtual {v2}, Ljava/io/DataInputStream;->readInt()I
 
     move-result v3
 
     iput v3, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps$Map;->n:I
 
-    .line 81
+    .line 97
     iget v3, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps$Map;->n:I
 
     if-lez v3, :cond_4a
@@ -266,11 +284,11 @@
 
     if-le v3, v4, :cond_52
 
-    .line 96
+    .line 112
     :cond_4a
     if-eqz v2, :cond_d
 
-    .line 98
+    .line 114
     :try_start_4c
     invoke-virtual {v2}, Ljava/io/DataInputStream;->close()V
     :try_end_4f
@@ -278,13 +296,13 @@
 
     goto :goto_d
 
-    .line 99
+    .line 115
     :catch_50
     move-exception v1
 
     goto :goto_d
 
-    .line 84
+    .line 100
     :cond_52
     :try_start_52
     iget v3, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps$Map;->n:I
@@ -293,21 +311,21 @@
 
     iput-object v3, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps$Map;->db:[F
 
-    .line 85
+    .line 101
     iget v3, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps$Map;->n:I
 
     new-array v3, v3, [F
 
     iput-object v3, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps$Map;->rhythm:[F
 
-    .line 86
+    .line 102
     iget v3, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps$Map;->n:I
 
     new-array v3, v3, [F
 
     iput-object v3, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps$Map;->tone:[F
 
-    .line 87
+    .line 103
     const/4 v3, 0x0
 
     :goto_65
@@ -315,7 +333,7 @@
 
     if-ge v3, v4, :cond_90
 
-    .line 88
+    .line 104
     iget-object v4, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps$Map;->db:[F
 
     invoke-virtual {v2}, Ljava/io/DataInputStream;->readShort()S
@@ -330,7 +348,7 @@
 
     aput v5, v4, v3
 
-    .line 89
+    .line 105
     iget-object v4, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps$Map;->rhythm:[F
 
     invoke-virtual {v2}, Ljava/io/DataInputStream;->readByte()B
@@ -345,7 +363,7 @@
 
     aput v5, v4, v3
 
-    .line 90
+    .line 106
     iget-object v4, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps$Map;->tone:[F
 
     invoke-virtual {v2}, Ljava/io/DataInputStream;->readByte()B
@@ -363,16 +381,16 @@
     .catch Ljava/lang/Throwable; {:try_start_52 .. :try_end_8d} :catch_b3
     .catchall {:try_start_52 .. :try_end_8d} :catchall_b0
 
-    .line 87
+    .line 103
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_65
 
-    .line 96
+    .line 112
     :cond_90
     if-eqz v2, :cond_95
 
-    .line 98
+    .line 114
     :try_start_92
     invoke-virtual {v2}, Ljava/io/DataInputStream;->close()V
     :try_end_95
@@ -382,20 +400,20 @@
     :goto_95
     move-object v0, v1
 
-    .line 92
+    .line 108
     goto/16 :goto_d
 
-    .line 93
+    .line 109
     :catch_98
     move-exception v1
 
     move-object v1, v0
 
-    .line 96
+    .line 112
     :goto_9a
     if-eqz v1, :cond_d
 
-    .line 98
+    .line 114
     :try_start_9c
     invoke-virtual {v1}, Ljava/io/DataInputStream;->close()V
     :try_end_9f
@@ -403,13 +421,13 @@
 
     goto/16 :goto_d
 
-    .line 99
+    .line 115
     :catch_a1
     move-exception v1
 
     goto/16 :goto_d
 
-    .line 96
+    .line 112
     :catchall_a4
     move-exception v1
 
@@ -418,18 +436,18 @@
     :goto_a6
     if-eqz v2, :cond_ab
 
-    .line 98
+    .line 114
     :try_start_a8
     invoke-virtual {v2}, Ljava/io/DataInputStream;->close()V
     :try_end_ab
     .catch Ljava/lang/Throwable; {:try_start_a8 .. :try_end_ab} :catch_ae
 
-    .line 102
+    .line 118
     :cond_ab
     :goto_ab
     throw v1
 
-    .line 99
+    .line 115
     :catch_ac
     move-exception v0
 
@@ -440,7 +458,7 @@
 
     goto :goto_ab
 
-    .line 96
+    .line 112
     :catchall_b0
     move-exception v0
 
@@ -448,7 +466,7 @@
 
     goto :goto_a6
 
-    .line 93
+    .line 109
     :catch_b3
     move-exception v1
 
@@ -461,14 +479,14 @@
     .registers 3
 
     .prologue
-    .line 106
+    .line 122
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps;->file(Ljava/io/File;Ljava/lang/String;)Ljava/io/File;
 
     move-result-object v0
 
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
-    .line 107
+    .line 123
     return-void
 .end method
 
@@ -483,10 +501,10 @@
     .prologue
     const/high16 v7, 0x437f0000    # 255.0f
 
-    .line 46
+    .line 62
     invoke-virtual {p0}, Ljava/io/File;->mkdirs()Z
 
-    .line 47
+    .line 63
     new-instance v1, Ljava/io/File;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -509,7 +527,7 @@
 
     invoke-direct {v1, p0, v0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 48
+    .line 64
     new-instance v2, Ljava/io/DataOutputStream;
 
     new-instance v0, Ljava/io/BufferedOutputStream;
@@ -522,28 +540,28 @@
 
     invoke-direct {v2, v0}, Ljava/io/DataOutputStream;-><init>(Ljava/io/OutputStream;)V
 
-    .line 50
+    .line 66
     const v0, 0x58424d31
 
     :try_start_2f
     invoke-virtual {v2, v0}, Ljava/io/DataOutputStream;->writeInt(I)V
 
-    .line 51
+    .line 67
     if-eqz p2, :cond_83
 
     :goto_34
     invoke-virtual {v2, p2}, Ljava/io/DataOutputStream;->writeUTF(Ljava/lang/String;)V
 
-    .line 52
+    .line 68
     invoke-virtual {v2, p6}, Ljava/io/DataOutputStream;->writeInt(I)V
 
-    .line 53
+    .line 69
     const/4 v0, 0x0
 
     :goto_3b
     if-ge v0, p6, :cond_86
 
-    .line 54
+    .line 70
     const/16 v3, -0x7d00
 
     const/16 v4, 0x7d00
@@ -570,7 +588,7 @@
 
     invoke-virtual {v2, v3}, Ljava/io/DataOutputStream;->writeShort(I)V
 
-    .line 55
+    .line 71
     const/4 v3, 0x0
 
     const/high16 v4, 0x3f800000    # 1.0f
@@ -593,7 +611,7 @@
 
     invoke-virtual {v2, v3}, Ljava/io/DataOutputStream;->writeByte(I)V
 
-    .line 56
+    .line 72
     const/4 v3, 0x0
 
     const/high16 v4, 0x3f800000    # 1.0f
@@ -616,12 +634,12 @@
 
     invoke-virtual {v2, v3}, Ljava/io/DataOutputStream;->writeByte(I)V
 
-    .line 53
+    .line 69
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_3b
 
-    .line 51
+    .line 67
     :cond_83
     const-string p2, ""
     :try_end_85
@@ -629,11 +647,11 @@
 
     goto :goto_34
 
-    .line 59
+    .line 75
     :cond_86
     invoke-virtual {v2}, Ljava/io/DataOutputStream;->close()V
 
-    .line 61
+    .line 77
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps;->file(Ljava/io/File;Ljava/lang/String;)Ljava/io/File;
 
     move-result-object v0
@@ -644,7 +662,7 @@
 
     if-nez v0, :cond_b1
 
-    .line 62
+    .line 78
     new-instance v0, Ljava/io/IOException;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -669,16 +687,74 @@
 
     throw v0
 
-    .line 59
+    .line 75
     :catchall_ac
     move-exception v0
 
     invoke-virtual {v2}, Ljava/io/DataOutputStream;->close()V
 
-    .line 60
+    .line 76
     throw v0
 
-    .line 64
+    .line 80
     :cond_b1
     return-void
+.end method
+
+.method public static youtubeId(Ljava/lang/String;)Ljava/lang/String;
+    .registers 3
+
+    .prologue
+    .line 34
+    if-nez p0, :cond_5
+
+    .line 35
+    const-string v0, ""
+
+    .line 42
+    :cond_4
+    :goto_4
+    return-object v0
+
+    .line 37
+    :cond_5
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 38
+    const-string v1, "[A-Za-z0-9_-]{11}"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_4
+
+    .line 41
+    sget-object v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps;->YT:Ljava/util/regex/Pattern;
+
+    invoke-virtual {v1, v0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+
+    move-result-object v0
+
+    .line 42
+    invoke-virtual {v0}, Ljava/util/regex/Matcher;->find()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_23
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_4
+
+    :cond_23
+    const-string v0, ""
+
+    goto :goto_4
 .end method

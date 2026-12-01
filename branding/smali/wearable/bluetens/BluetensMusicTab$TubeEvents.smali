@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 1655
+    .line 2238
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1656
+    .line 2239
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$TubeEvents;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    .line 1657
+    .line 2240
     return-void
 .end method
 
@@ -42,12 +42,12 @@
     .registers 6
 
     .prologue
-    .line 1666
+    .line 2249
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$TubeEvents;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     invoke-virtual {v0, p2, p3, p4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learned(Ljava/lang/String;Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;Ljava/lang/String;)V
 
-    .line 1667
+    .line 2250
     return-void
 .end method
 
@@ -55,11 +55,11 @@
     .registers 3
 
     .prologue
-    .line 1661
+    .line 2244
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$TubeEvents;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     invoke-virtual {v0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->onTube(Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;)V
 
-    .line 1662
+    .line 2245
     return-void
 .end method

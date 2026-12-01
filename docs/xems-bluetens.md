@@ -117,7 +117,7 @@ of it mixes into the training screen. The owner has a classic pad and a Duo.
     and `BluetensScreen.open` does nothing.
 - Not done yet: no device test (protocol from the vendor app only); `>mode` (async, Eurocept) is not sent.
 
-## Music in the muscles (1.1.603–606-ai) — tab "Музика"
+## Music in the muscles (1.1.603–607-ai) — tab "Музика"
 Owner, 2026-12-01: "the same engine as Music EMS on Bluetens — the most real feel of the music in the muscles,
 hearing it with the body"; then (1.1.604) "a playlist, songs straight after each other; several pads, one per
 person; all together and each alone, up to what the person bears; quiet sounds felt too, at their own frequency".
@@ -207,6 +207,25 @@ through a headless fragment; songs join the player's playlist, `MusicPlaylistSto
   - Risks (not on a tablet yet): YouTube page changes (CSS selectors, `.ad-showing`), the EU consent page (shown big
     once, accept inside), WebView versions without document-start (fallback), WebAudio on a progressive (non-MSE)
     stream = silence → "дай файла му с 📁".
+- **"Ритъм" — its own page (1.1.607, owner: "the best practical design, easy, intuitive").** Menu / bar tile
+  "Ритъм" (`XemsNav.K_RHYTHM`, icon `XemsIcon.BEAT`, magenta) → `BluetensScreen.openMusic`; the Bluetens page keeps its
+  4 tabs. The page body is `BluetensMusicTab.fillPage` (the tabs' layout stays built but hidden: links, footer, render
+  shared). Landscape, side by side — checked in app-sim (`SimBluetensMusic` → `tools/app-sim/out/rhythm-*.png`):
+  - **Preparing:** left — sources, `▶ YouTube | ♪ От таблета`: one wide "＋ Постави линк от YouTube" (from the
+    clipboard), rows with YouTube's thumbnail (kept in the maps folder), title, one state line (✓ 140 BPM · 15:00 /
+    уча · 34 % / ще го науча / не се чу), one big ＋ / ✓ (in the playlist) and ⋯ (научи отново · карта от файл ·
+    махни). A clip without a map **is learned by itself** (the playlist's ones, one at a time) in a panel over the list
+    (picture, %, 🔇/🔈, ✕). Right — "Плейлист" (count · total time) + ⚙; a **readiness line** of chips (each pad ✓ /
+    свързвам · Карти 3/3 · В устройствата 6/6 · YouTube ✓); the playlist as **cards sliding sideways** (picture with its
+    number, title, state, ◀ ✕ ▶; a tap shows its strip); the strip of hits + "Ритъм 128 BPM · 256 удара в минута" and the
+    colour key (● бас дълбоко · ● удари · ● високи леко). ▶ in the footer lights up when everything is ready.
+  - **⚙** (rare): Усещане (само ударите / цялата музика) and Звук спрямо тялото, each with one line why.
+  - **Session:** left — the stage: "2/3 · title" + time left; the YouTube / clip picture big (⛶), or for a song a
+    **"now" window** (10 s, the play head at a third, every hit its true width, the coming ones bright); under it the
+    whole item's strip (seek while paused). Right — "Всички заедно" − / + and **one row per person** (colour number,
+    name + link / battery, 🔒 limit, − strength +, 52 dp). Footer: ⏸ Пауза · ■ Спри.
+  - The strip draws one column per pixel (the strongest hit there, its kind's colour; the melody soft under it), so a
+    30-minute clip reads as its shape, not a block.
 - Not verified on a pad yet: the pad's clock drift, its file-system room for 10 songs (≤ 120 KB; NOTIFY "insufficient
   space" shows), the real `>ssta` delay, ssta-while-running on every firmware. App-sim `SimBluetensMusic` needs
   dl.google.com.

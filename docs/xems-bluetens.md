@@ -117,6 +117,33 @@ of it mixes into the training screen. The owner has a classic pad and a Duo.
     and `BluetensScreen.open` does nothing.
 - Not done yet: no device test (protocol from the vendor app only); `>mode` (async, Eurocept) is not sent.
 
+## Music in the muscles (1.1.603-ai) — tab "Музика"
+Owner, 2026-12-01: "the same engine as Music EMS on Bluetens — the most real feel of the music in the muscles,
+hearing it with the body". Code (compile:wearable): `BluetensMusic` (pure: song → .lok), `BluetensMusicTab` (the
+tab: songs, analysis, audio, sync), `BluetensMusicStrip` (the song's hits as bars + play head), `BluetensMusicPick`
+(system picker through a headless fragment; the songs join the music player's playlist, `MusicPlaylistStorage`).
+Offline test: `bash scripts/bluetens/run.sh` (`music()` in `BluetensSim`).
+- **Why rendered, not streamed:** the pad has no live Hz / width command (only `>str`), and BLE gives ~10 updates/s.
+  So the song is read by the music engine (`MusicPlayerEngine.buildEnvelope`: loudness, rhythm onsets per band, tone
+  bass … treble, 20 ms buckets) and **written into the program**; the pad plays it on its own clock, every hit timed to
+  the millisecond in the file. Only Hz that divide 1000 (50 / 100 / 1000) → whole-ms blocks → file time = song time.
+- **Mapping:** onset of the rhythm curve → a hit by the tone at that moment: bass → 2 / 3 pulses at 50 Hz (deep thump),
+  mid → 3 / 5 at 100 Hz (punch), high → a 3 / 5 ms burst of 1 kHz (light tingle). Pulse width 60–250 µs = how loud /
+  how strong the hit is (the music's dynamics); the pad's strength stays the trainer's overall level. "Цялата
+  музика" adds the melody between the hits: single pulses 4–8 a second (faster when brighter), width by loudness.
+  "Само ударите" = hits only. Limits: ≤ 250 µs everywhere, a fused stretch ≤ 80 ms, the rest ≤ 8 Hz.
+- **Size:** the vendor's files reach 12.8 KB / 2 896 blocks / 501 a section, so ≤ 12 000 B, ≤ 300 blocks a section,
+  ≤ 60 sections. Repeated bars → a section with R (loops cost almost nothing). Otherwise, in turn: coarser widths,
+  slower melody, no melody, then the weakest hits (hi-hats first). A live-recorded 2-min song ≈ 10 KB with melody,
+  4 min ≈ all hits without melody, 6 min ≈ hi-hats thinned. Upload ≈ 700 B/s (20 bytes / 27 ms) → up to ~16 s the
+  first time; the md5 skips it when the same song plays again.
+- **Run:** ▶ → upload (`XMUS`) → `>ssta` → a 3 s lead-in of 2 light ticks a second while the strength rises from 1 to
+  70 % of the last music session's (stops at the trainer's first − / +) → the audio starts on the tablet
+  (`LEAD_MS − 120 ms` output latency + "Звук спрямо тялото", ±20 ms steps up to ±600 ms, kept; while it plays it
+  seeks the audio). ■ / the pad's stop / closing the window stop the audio.
+- Not verified on a pad yet: how fast the pad's clock drifts from the tablet's over a song, the pad's real file-size
+  limit, the exact delay of `>ssta`. The app-sim test `SimBluetensMusic` (shots of the tab) needs dl.google.com.
+
 ## Notes
 - Legal: talking to the device for interoperability is normally allowed; copying the vendor's programs or app
   code is not. The owner decided (2026-10-14) to ship the Bluetens app's program files and catalog in XEMS

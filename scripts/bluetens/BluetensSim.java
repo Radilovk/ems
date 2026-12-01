@@ -1,6 +1,7 @@
 import com.isaigu.gymapp.wearable.bluetens.BluetensAdvert;
 import com.isaigu.gymapp.wearable.bluetens.BluetensLibrary;
 import com.isaigu.gymapp.wearable.bluetens.BluetensLok;
+import com.isaigu.gymapp.wearable.bluetens.BluetensMusic;
 import com.isaigu.gymapp.wearable.bluetens.BluetensProgram;
 import com.isaigu.gymapp.wearable.bluetens.BluetensPrograms;
 import com.isaigu.gymapp.wearable.bluetens.BluetensShell;
@@ -613,6 +614,149 @@ public final class BluetensSim {
         check(lib.desc.get("abdominal_tonicity") != null, "library: description kept");
     }
 
+    // ------------------------------------------------------------------ music → hits (BluetensMusic)
+
+    /** A synthetic song: kick on every beat (bass), snare on 2 and 4 (mid), hi-hat on the off-beats (high). */
+    static float[][] song(int seconds, int bpm, boolean sixteenths) {
+        int n = seconds * 50;
+        float[] loud = new float[n], rhythm = new float[n], tone = new float[n];
+        int beat = 60000 / bpm;
+        int sub = sixteenths ? beat / 4 : beat / 2;
+        float held = 0f;
+        for (int i = 0; i < n; i++) {
+            int ms = i * 20;
+            float sec = ms / 1000f;
+            float lvl = sec < 20 ? 0.35f : sec > seconds - 10 ? 0.0f : (sec / 30) % 2 < 1 ? 0.6f : 0.95f;
+            loud[i] = lvl;
+            float onset = 0f;
+            float tn = 0.5f;
+            int inBeat = ms % beat;
+            if (inBeat < 20) {
+                int k = ms / beat % 4;
+                onset = 1f;
+                tn = k == 1 || k == 3 ? 0.55f : 0.15f;
+            } else if (ms % sub < 20) {
+                onset = 0.5f;
+                tn = 0.9f;
+            }
+            if (lvl <= 0f) {
+                onset = 0f;
+            }
+            held = Math.max(onset, held * 0.72f);
+            rhythm[i] = held < 0.15f ? 0f : held;
+            tone[i] = onset > 0 ? tn : tone[Math.max(0, i - 1)];
+        }
+        return new float[][] {loud, rhythm, tone};
+    }
+
+    static float[][] live(int seconds, int bpm, Random rnd) {
+        int n = seconds * 50;
+        float[] loud = new float[n], rhythm = new float[n], tone = new float[n];
+        float beat = 60000f / bpm / 20f;                       // buckets per beat
+        float held = 0f;
+        float tn = 0.5f;
+        int nextHit = 0;
+        int k = 0;
+        for (int i = 0; i < n; i++) {
+            float sec = i / 50f;
+            loud[i] = Math.max(0f, Math.min(1f, (sec < 15 ? 0.3f : 0.75f) + 0.15f * (float) Math.sin(sec / 7)
+                    + 0.05f * (float) rnd.nextGaussian()));
+            float onset = 0f;
+            if (i >= nextHit) {
+                boolean on = k % 2 == 0;
+                onset = on ? 0.6f + 0.4f * rnd.nextFloat() : 0.25f + 0.4f * rnd.nextFloat();
+                tn = on ? (k % 4 == 0 ? 0.1f + 0.2f * rnd.nextFloat() : 0.45f + 0.2f * rnd.nextFloat())
+                        : 0.75f + 0.2f * rnd.nextFloat();
+                k++;
+                nextHit = Math.round(k * beat / 2) + rnd.nextInt(3) - 1;
+            }
+            held = Math.max(onset, held * 0.72f);
+            rhythm[i] = held < 0.15f ? 0f : held;
+            tone[i] = Math.max(0f, Math.min(1f, tn + 0.05f * (float) rnd.nextGaussian()));
+        }
+        return new float[][] {loud, rhythm, tone};
+    }
+
+    static void music(File out) throws Exception {
+        for (int feel = 0; feel <= 1; feel++) {
+            float[][] s = song(200, 120, false);
+            int n = s[0].length;
+            BluetensMusic.Result r = BluetensMusic.build(s[0], s[1], s[2], n, feel);
+            musicChecks(r, "music feel " + feel);
+            check(r.bass >= 150 && r.mid >= 70, "kicks / snares found: bass " + r.bass + " mid " + r.mid);
+            check(r.high >= 150, "hi-hats found: " + r.high);
+            check(feel == 0 ? r.melody == 0 : r.melody > 100, "melody only in the full feel: " + r.melody);
+            check(r.coarse == 0, "a normal song fits in full detail (coarse " + r.coarse + ", " + r.text.length() + " B)");
+            write(out, "MUSIC" + feel + ".lok", r.text);
+            System.out.println("music feel " + feel + ": " + r.text.length() + " B, bass " + r.bass + " mid " + r.mid
+                    + " high " + r.high + " melody " + r.melody + ", " + r.perMinute + "/min");
+        }
+        // a dense, long song: 16ths at 150 bpm for 7 minutes must still fit the pad
+        float[][] d = song(420, 150, true);
+        BluetensMusic.Result r = BluetensMusic.build(d[0], d[1], d[2], d[0].length, BluetensMusic.FEEL_FULL);
+        musicChecks(r, "dense song");
+        check(r.text.length() <= BluetensMusic.MAX_BYTES, "dense song fits: " + r.text.length() + " B");
+        System.out.println("dense song: " + r.text.length() + " B, coarse " + r.coarse);
+        write(out, "MUSICD.lok", r.text);
+        // a live recording: every hit a bit early / late and of its own strength, loudness breathing
+        for (int sec = 120; sec <= 360; sec += 120) {
+            float[][] lv = live(sec, 128, new Random(sec));
+            BluetensMusic.Result l = BluetensMusic.build(lv[0], lv[1], lv[2], lv[0].length, BluetensMusic.FEEL_FULL);
+            musicChecks(l, "live " + sec + " s");
+            check(l.text.length() <= BluetensMusic.MAX_BYTES, "live song fits: " + l.text.length() + " B");
+            check(sec > 120 || l.coarse <= 1, "a 2-minute live song keeps its detail: coarse " + l.coarse);
+            System.out.println("live " + sec + " s: " + l.text.length() + " B, coarse " + l.coarse + ", bass " + l.bass
+                    + " mid " + l.mid + " high " + l.high + " melody " + l.melody + ", sections " + l.lok.sections.size());
+        }
+        // silence only: lead-in, faint ticks, still the exact length
+        int n = 50 * 90;
+        BluetensMusic.Result q = BluetensMusic.build(new float[n], new float[n], new float[n], n, 1);
+        musicChecks(q, "silence");
+    }
+
+    static void musicChecks(BluetensMusic.Result r, String what) {
+        BluetensLok back = BluetensLok.parse(r.text);
+        check(Math.abs(r.lok.ms() - r.totalMs) < 0.001, what + ": program lasts the song exactly: " + r.lok.ms() + " vs "
+                + r.totalMs);
+        check(Math.abs(back.ms() - r.totalMs) < 0.001, what + ": re-read lasts the same: " + back.ms());
+        int blocks = 0;
+        double t = 0;
+        List<Double> starts = new ArrayList<Double>();
+        check(back.sections.size() <= 60, what + ": sections " + back.sections.size());
+        for (BluetensLok.Section sec : back.sections) {
+            check(sec.blocks.size() <= BluetensMusic.SECTION_BLOCKS, what + ": section of " + sec.blocks.size());
+            for (int sr = 0; sr < sec.repeat; sr++)
+            for (BluetensLok.Block b : sec.blocks) {
+                blocks++;
+                int hz = b.freq10 / 10;
+                check(hz == 50 || hz == 100 || hz == 1000, what + ": Hz divides 1000: " + hz);
+                check(b.impulse <= BluetensMusic.PW_MAX, what + ": width " + b.impulse);
+                double on = 10000.0 / b.freq10 * b.cluster;
+                check(on <= 80.001, what + ": a fused stretch ≤ 80 ms: " + on);
+                check(b.interval <= 30000, what + ": pause " + b.interval);
+                for (int k = 0; k < b.repeat; k++) {
+                    starts.add(t);
+                    t += on + b.interval;
+                }
+            }
+        }
+        check(blocks <= 2896, what + ": blocks " + blocks);
+        int j = 0;
+        for (BluetensMusic.Hit h : r.hits) {
+            while (j < starts.size() && starts.get(j) < h.startMs - 0.001) {
+                j++;                                          // faint gap ticks sit between hits
+            }
+            check(j < starts.size() && Math.abs(starts.get(j) - h.startMs) < 0.001, what + ": hit at " + h.startMs
+                    + " ms lands at " + (j < starts.size() ? starts.get(j) : -1));
+        }
+    }
+
+    static void write(File dir, String name, String text) throws Exception {
+        java.io.FileOutputStream o = new java.io.FileOutputStream(new File(dir, name));
+        o.write(text.getBytes("US-ASCII"));
+        o.close();
+    }
+
     public static void main(String[] a) throws Exception {
         parsing();
         adverts();
@@ -623,6 +767,7 @@ public final class BluetensSim {
         programs(out);
         manual(out);
         aussie(out);
+        music(out);
         library(new File(System.getProperty("repo", ".")));
         if (fails > 0) {
             System.out.println(fails + " FAILED");

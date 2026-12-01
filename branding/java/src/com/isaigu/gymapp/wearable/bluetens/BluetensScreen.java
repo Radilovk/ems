@@ -152,6 +152,9 @@ public final class BluetensScreen {
         String libFile = "";
         BluetensLok libLok;
         String libLokFile = "";
+        /** "Музика" tab: a song rendered into hits for the pads, played on the tablet in step ({@link BluetensMusicTab}). */
+        boolean musicTab;
+        BluetensMusicTab music;
         BluetensMini mini;
         boolean minimized;
         BluetensProgram.Step liveStep;
@@ -193,6 +196,7 @@ public final class BluetensScreen {
             mineId = prefs.getString("mine_id", "");
             live = prefs.getBoolean("live", false);
             libTab = prefs.getBoolean("lib", false);
+            musicTab = prefs.getBoolean("music", false);
             libPart = prefs.getString("lib_part", "");
             libCat = prefs.getString("lib_cat", "");
             libFile = prefs.getString("lib_file", "");
@@ -336,11 +340,15 @@ public final class BluetensScreen {
         void fillPrograms() {
             tabHolder.removeAllViews();
             LinearLayout seg = XemsUi.segmented(a, new String[] {tr("Готови", "Ready"), tr("Мои · ръчно", "Mine · manual"),
-                    tr("На живо", "Live"), "Bluetens"}, tab(), new Tab(this));
+                    tr("На живо", "Live"), "Bluetens", tr("Музика", "Music")}, tab(), new Tab(this));
             seg.setAlpha(running ? 0.4f : 1f);
             tabHolder.addView(seg);
             programList.removeAllViews();
-            minuteBox.setVisibility(libTab || (mine && !live) ? View.GONE : View.VISIBLE);
+            minuteBox.setVisibility(musicTab || libTab || (mine && !live) ? View.GONE : View.VISIBLE);
+            if (musicTab) {
+                music().fill(programList);
+                return;
+            }
             if (libTab) {
                 fillLibrary();
                 return;
@@ -799,7 +807,7 @@ public final class BluetensScreen {
         }
 
         int tab() {
-            return libTab ? 3 : live ? 2 : mine ? 1 : 0;
+            return musicTab ? 4 : libTab ? 3 : live ? 2 : mine ? 1 : 0;
         }
 
         void setTab(int i) {
@@ -809,7 +817,9 @@ public final class BluetensScreen {
             mine = i == 1;
             live = i == 2;
             libTab = i == 3;
-            prefs.edit().putBoolean("mine", mine).putBoolean("live", live).putBoolean("lib", libTab).apply();
+            musicTab = i == 4;
+            prefs.edit().putBoolean("mine", mine).putBoolean("live", live).putBoolean("lib", libTab)
+                    .putBoolean("music", musicTab).apply();
             finished = false;
             fillPrograms();
             render();
@@ -858,6 +868,9 @@ public final class BluetensScreen {
 
         /** What ▶ would run now: null when "Мои" has nothing chosen. */
         BluetensLok currentLok() {
+            if (musicTab) {
+                return music().lok();
+            }
             if (libTab) {
                 BluetensLibrary.Prog p = libProg();
                 if (p == null) {
@@ -879,7 +892,17 @@ public final class BluetensScreen {
             return p != null ? p.toLok() : null;
         }
 
+        BluetensMusicTab music() {
+            if (music == null) {
+                music = new BluetensMusicTab(this);
+            }
+            return music;
+        }
+
         String currentName() {
+            if (musicTab) {
+                return music().name();
+            }
             if (libTab) {
                 BluetensLibrary.Prog p = libProg();
                 return p != null ? p.name(bg()) : "";
@@ -1040,8 +1063,13 @@ public final class BluetensScreen {
                 h = tr("Прилагам новите стойности…", "Applying the new values…");
             } else if (hintText != null) {
                 h = hintText;
+            } else if (uploading && musicTab) {
+                h = tr("Качвам песента в устройството… около ", "Sending the song to the pad… about ")
+                        + music().uploadSeconds() + " s";
             } else if (uploading) {
                 h = tr("Качвам програмата в устройството…", "Sending the program to the pad…");
+            } else if (musicTab && music().hint(running) != null) {
+                h = music().hint(running);
             } else if (running && live) {
                 h = tr("Променяй отляво — устройството следва за около секунда.",
                         "Change the values on the left — the pad follows in about a second.");
@@ -1218,7 +1246,7 @@ public final class BluetensScreen {
             byte[] content = BluetensShell.ascii(libTab ? libProg().lok : lok.build());
             // own programs share one file on the pad (it is replaced when it changes — the md5 decides)
             liveFile = LIVE_A;
-            String file = libTab ? BluetensLibrary.FILE : live ? LIVE_A : mine ? "XMINE"
+            String file = musicTab ? BluetensMusicTab.FILE : libTab ? BluetensLibrary.FILE : live ? LIVE_A : mine ? "XMINE"
                     : BluetensPrograms.fileName(program, minutes);
             lengthMs = (long) lok.ms();
             finished = false;
@@ -1237,6 +1265,9 @@ public final class BluetensScreen {
             }
             int v = Math.max(1, Math.min(BluetensShell.MAX_STRENGTH, sh.strength + dir));
             if (v != sh.strength) {
+                if (music != null) {
+                    music.manual();
+                }
                 sh.strength = v;                              // shown at once; the pad confirms
                 sh.strength(v);
                 p.value.setText(String.valueOf(v));
@@ -1278,9 +1309,15 @@ public final class BluetensScreen {
                 fillPrograms();
                 fillMinutes();
                 main.postDelayed(new Tick(this), 1000);
+                if (musicTab) {
+                    music().started();
+                }
             } else if (!any && running) {
                 running = false;
                 finished = System.currentTimeMillis() - startedAt >= lengthMs - 5000;
+                if (music != null) {
+                    music.stopped();
+                }
                 fillPrograms();
                 fillMinutes();
             }
@@ -1330,6 +1367,9 @@ public final class BluetensScreen {
             }
             if (current == this) {
                 current = null;
+            }
+            if (music != null) {
+                music.close();
             }
             if (scan != null) {
                 scan.stop();

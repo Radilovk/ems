@@ -1589,7 +1589,7 @@
     .registers 7
 
     .prologue
-    .line 1352
+    .line 1357
     iget v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->connectToken:I
 
     if-ne p1, v0, :cond_10
@@ -1606,12 +1606,12 @@
 
     if-eqz v0, :cond_11
 
-    .line 1359
+    .line 1364
     :cond_10
     :goto_10
     return-void
 
-    .line 1355
+    .line 1360
     :cond_11
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -1633,15 +1633,15 @@
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->log(Ljava/lang/String;)V
 
-    .line 1356
+    .line 1361
     const-string v0, "connect timeout"
 
     invoke-virtual {p0, p2, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->skip(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1357
+    .line 1362
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->closeGatt()V
 
-    .line 1358
+    .line 1363
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->main:Landroid/os/Handler;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Retry;
@@ -5960,22 +5960,22 @@
     .registers 2
 
     .prologue
-    .line 1183
+    .line 1185
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->busy:Z
 
-    .line 1184
+    .line 1186
     iget v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->opToken:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->opToken:I
 
-    .line 1185
+    .line 1187
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->pump()V
 
-    .line 1186
+    .line 1188
     return-void
 .end method
 
@@ -6046,14 +6046,22 @@
 
     if-nez v0, :cond_c
 
-    .line 1180
+    .line 1182
     :cond_b
     :goto_b
     return-void
 
-    .line 1147
+    .line 1149
     :cond_c
     :goto_c
+    iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->busy:Z
+
+    if-nez v0, :cond_b
+
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->gatt:Landroid/bluetooth/BluetoothGatt;
+
+    if-eqz v0, :cond_b
+
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->ops:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
@@ -6062,7 +6070,7 @@
 
     if-nez v0, :cond_b
 
-    .line 1148
+    .line 1150
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->ops:Ljava/util/List;
 
     invoke-interface {v0, v2}, Ljava/util/List;->remove(I)Ljava/lang/Object;
@@ -6071,26 +6079,26 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;
 
-    .line 1151
-    :try_start_1c
+    .line 1153
+    :try_start_24
     iget v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->kind:I
 
     const/4 v5, 0x4
 
-    if-ne v3, v5, :cond_54
+    if-ne v3, v5, :cond_5c
 
-    .line 1152
+    .line 1154
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->onReady()V
-    :try_end_24
-    .catch Ljava/lang/Throwable; {:try_start_1c .. :try_end_24} :catch_25
+    :try_end_2c
+    .catch Ljava/lang/Throwable; {:try_start_24 .. :try_end_2c} :catch_2d
 
     goto :goto_c
 
-    .line 1171
-    :catch_25
+    .line 1173
+    :catch_2d
     move-exception v0
 
-    .line 1172
+    .line 1174
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -6113,14 +6121,14 @@
 
     move v0, v2
 
-    .line 1174
-    :goto_3d
+    .line 1176
+    :goto_45
     if-eqz v0, :cond_c
 
-    .line 1175
+    .line 1177
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->busy:Z
 
-    .line 1176
+    .line 1178
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->main:Landroid/os/Handler;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$OpTimeout;
@@ -6139,34 +6147,34 @@
 
     goto :goto_b
 
-    .line 1154
-    :cond_54
-    :try_start_54
+    .line 1156
+    :cond_5c
+    :try_start_5c
     iget v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->kind:I
 
     const/4 v5, 0x6
 
-    if-ne v3, v5, :cond_5d
+    if-ne v3, v5, :cond_65
 
-    .line 1155
+    .line 1157
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->lefuAuthStart()V
 
     goto :goto_c
 
-    .line 1157
-    :cond_5d
+    .line 1159
+    :cond_65
     iget v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->kind:I
 
     const/4 v5, 0x5
 
-    if-ne v3, v5, :cond_76
+    if-ne v3, v5, :cond_7e
 
-    .line 1158
+    .line 1160
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v3, 0x15
 
-    if-lt v0, v3, :cond_74
+    if-lt v0, v3, :cond_7c
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->gatt:Landroid/bluetooth/BluetoothGatt;
 
@@ -6176,31 +6184,31 @@
 
     move-result v0
 
-    if-eqz v0, :cond_74
+    if-eqz v0, :cond_7c
 
     move v0, v1
 
-    goto :goto_3d
+    goto :goto_45
 
-    :cond_74
+    :cond_7c
     move v0, v2
 
-    goto :goto_3d
+    goto :goto_45
 
-    .line 1159
-    :cond_76
+    .line 1161
+    :cond_7e
     iget v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->kind:I
 
-    if-ne v3, v1, :cond_8a
+    if-ne v3, v1, :cond_92
 
-    .line 1160
+    .line 1162
     iget-object v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->desc:Landroid/bluetooth/BluetoothGattDescriptor;
 
     iget-object v5, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->data:[B
 
     invoke-virtual {v3, v5}, Landroid/bluetooth/BluetoothGattDescriptor;->setValue([B)Z
 
-    .line 1161
+    .line 1163
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->gatt:Landroid/bluetooth/BluetoothGatt;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->desc:Landroid/bluetooth/BluetoothGattDescriptor;
@@ -6209,23 +6217,23 @@
 
     move-result v0
 
-    goto :goto_3d
+    goto :goto_45
 
-    .line 1163
-    :cond_8a
+    .line 1165
+    :cond_92
     iget-object v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->ch:Landroid/bluetooth/BluetoothGattCharacteristic;
 
-    if-eqz v3, :cond_ad
+    if-eqz v3, :cond_b5
 
     iget-object v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->ch:Landroid/bluetooth/BluetoothGattCharacteristic;
 
     move-object v5, v3
 
-    .line 1165
-    :goto_91
+    .line 1167
+    :goto_99
     iget v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->kind:I
 
-    if-ne v3, v4, :cond_b1
+    if-ne v3, v4, :cond_b9
 
     invoke-virtual {v5}, Landroid/bluetooth/BluetoothGattCharacteristic;->getProperties()I
 
@@ -6233,43 +6241,43 @@
 
     and-int/lit8 v3, v3, 0x8
 
-    if-eqz v3, :cond_b1
+    if-eqz v3, :cond_b9
 
     move v3, v4
 
-    .line 1164
-    :goto_9e
+    .line 1166
+    :goto_a6
     invoke-virtual {v5, v3}, Landroid/bluetooth/BluetoothGattCharacteristic;->setWriteType(I)V
 
-    .line 1168
+    .line 1170
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->data:[B
 
     invoke-virtual {v5, v0}, Landroid/bluetooth/BluetoothGattCharacteristic;->setValue([B)Z
 
-    .line 1169
+    .line 1171
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->gatt:Landroid/bluetooth/BluetoothGatt;
 
     invoke-virtual {v0, v5}, Landroid/bluetooth/BluetoothGatt;->writeCharacteristic(Landroid/bluetooth/BluetoothGattCharacteristic;)Z
 
     move-result v0
 
-    goto :goto_3d
+    goto :goto_45
 
-    .line 1163
-    :cond_ad
+    .line 1165
+    :cond_b5
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->write:Landroid/bluetooth/BluetoothGattCharacteristic;
-    :try_end_af
-    .catch Ljava/lang/Throwable; {:try_start_54 .. :try_end_af} :catch_25
+    :try_end_b7
+    .catch Ljava/lang/Throwable; {:try_start_5c .. :try_end_b7} :catch_2d
 
     move-object v5, v3
 
-    goto :goto_91
+    goto :goto_99
 
-    :cond_b1
+    :cond_b9
     move v3, v1
 
-    .line 1167
-    goto :goto_9e
+    .line 1169
+    goto :goto_a6
 .end method
 
 .method resetSession()V
@@ -6842,7 +6850,7 @@
     .registers 9
 
     .prologue
-    .line 1344
+    .line 1349
     if-eqz p1, :cond_e
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->app:Landroid/content/Context;
@@ -6857,12 +6865,12 @@
 
     if-eqz v0, :cond_f
 
-    .line 1349
+    .line 1354
     :cond_e
     :goto_e
     return-void
 
-    .line 1347
+    .line 1352
     :cond_f
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->backoff:Ljava/util/Map;
 
@@ -6880,7 +6888,7 @@
 
     invoke-interface {v0, p1, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1348
+    .line 1353
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V

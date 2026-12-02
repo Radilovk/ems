@@ -207,6 +207,11 @@ The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, n
   6 s without an answer → go on) → time + start. `ScaleLefu.Auth`, tested against a simulated unit in scale-sim.
   Also a hand-picked unit without a model name is Lefu by its GATT properties (FFF1 and FFF2 write + notify, FFF3
   notify; Senssun's FFF1 is notify-only).
+- **C0 lost its second packet (1.1.622-ai)** — the first real log with the handshake: C0 sent (2 packets), no C1, the
+  unit hangs up ~4 s after connect, every time. Cause: `pump()` ran AUTH inline, the nested `pump()` started packet 1,
+  and the outer loop then wrote packet 2 while the first was in flight (dropped) → half a C0. The loop now re-checks
+  `busy` each round; a non-zero GATT op status is logged (`op status N`). **Next:** `L auth: the unit answered (C1)` /
+  `accepted (C3)` in the log; if C1 still never comes, the key / packet format is what to check.
 - **The log on the server (1.1.621-ai):** a scale page that closes after a link without a result (or any Lefu link)
   sends the scale's log to `POST /v1/devlog` (`ScaleLogSend`, kind `scale`) → D1 `device_log`, 14 days. Live after
   the server deploys (merge to main).

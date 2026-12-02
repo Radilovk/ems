@@ -1144,7 +1144,9 @@ public final class ScaleLink {
         if (busy || gatt == null) {
             return;
         }
-        while (!ops.isEmpty()) {
+        // busy is re-checked each round: READY / AUTH run inline and queue writes (a nested pump starts the first
+        // one) — without the check the outer loop pushed the second packet of C0 into a busy stack and lost it
+        while (!busy && gatt != null && !ops.isEmpty()) {
             Op op = ops.remove(0);
             boolean started = false;
             try {
@@ -1313,6 +1315,9 @@ public final class ScaleLink {
                 } else if (kind == CHANGED) {
                     link.onChanged(uuid, data);
                 } else {
+                    if (a != 0) {
+                        link.log("op status " + a);
+                    }
                     link.opDone();
                 }
             } catch (Throwable t) {

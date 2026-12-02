@@ -331,14 +331,27 @@
     if (v.error) return 7;
     if (v.ended) return 6;
     if (!v.paused) return v.readyState < 3 ? 4 : 3;
-    return v.readyState >= 2 ? 2 : 1;
+    return v.readyState >= 1 && isFinite(v.duration) && v.duration > 0 ? 2 : 1;
   }
-  let lastRows = 0;
+  let lastRows = 0, lastInfo = 0;
+  /** Every 2 s: what the page shows — so the trainer's log says why a clip does not come (no video, an error). */
+  function info(b, v) {
+    const now = Date.now();
+    if (!b.info || now - lastInfo < 2000) return;
+    lastInfo = now;
+    const err = document.querySelector('.ytp-error,.ytm-player-error-message-renderer,ytm-player-error-message-renderer,.player-error-message');
+    const s = location.href.slice(0, 90) + ' · ' + (v ? 'video rs=' + v.readyState + ' paused=' + v.paused + ' t=' +
+      v.currentTime.toFixed(1) + ' muted=' + v.muted + (priming ? ' priming' : '') + (primed ? ' primed' : '') : 'няма <video>') +
+      (err ? ' · грешка: ' + (err.innerText || '').replace(/\s+/g, ' ').slice(0, 120) : '') +
+      ' · ' + (document.title || '').slice(0, 60);
+    try { b.info(s); } catch (e) { /* */ }
+  }
   function tick() {
     style();
     const b = B();
     const v = vid();
     if (!b) return;
+    info(b, v);
     if (!v) { b.t(-1, 0, 1, 1, videoId(), document.title || ''); return; }
     if (adShowing()) skipAd(v);
     else if (adMuted) { adMuted = false; v.muted = false; }

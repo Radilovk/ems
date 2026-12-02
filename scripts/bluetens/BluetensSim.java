@@ -78,6 +78,16 @@ public final class BluetensSim {
         boolean busyCat;
         /** Lose this many bytes of the next upload (a dropped BLE write): the pad then waits for them for ever. */
         int lose;
+        /** Bytes the pad can hold (Duo 3.0.12: a new file past it → "1028: failure"). */
+        int capacity = Integer.MAX_VALUE;
+
+        int used() {
+            int s = 0;
+            for (byte[] f : files.values()) {
+                s += f.length;
+            }
+            return s;
+        }
         boolean stopOnSwitch;
         int stopsSent;
         final Random rnd = new Random(7);
@@ -133,6 +143,16 @@ public final class BluetensSim {
                 answer(f == null ? "-2: no such file" : BluetensShell.md5(f).toLowerCase());
             } else if (">cat".equals(k) && busyCat && running != null) {
                 answer("-5: busy");
+            } else if (">cat".equals(k) && !files.containsKey(p[1])
+                    && used() + Integer.parseInt(p[2].substring(3)) > capacity) {
+                answer("1028: failure");                  // as the owner's Duo: a new file does not fit
+            } else if (">ls".equals(k)) {
+                for (Map.Entry<String, byte[]> f : files.entrySet()) {
+                    answer(f.getKey() + " " + f.getValue().length);
+                }
+                answer("0: ok");
+            } else if (">rm".equals(k)) {
+                answer(files.remove(p[1]) != null ? "0: ok" : "1002: failure");
             } else if (">cat".equals(k)) {
                 catName = p[1];
                 catLeft = Integer.parseInt(p[2].substring(3));
@@ -287,6 +307,97 @@ public final class BluetensSim {
             noted |= l.contains("заклещ") || l.contains("довършвам");
         }
         check(noted, "the log says what happened");
+    }
+
+    /** A full pad (the owner's Duo): the shell clears our older files it does not use and uploads again. */
+    static void full() {
+        Pad pad = new Pad();
+        Ev ev = new Ev();
+        BluetensShell sh = new BluetensShell(pad, ev, false);
+        pad.shell = sh;
+        pad.capacity = 12000;
+        byte[] old = new byte[5000];
+        java.util.Arrays.fill(old, (byte) '|');
+        pad.files.put("XM00", old);
+        pad.files.put("XM01", old.clone());
+        pad.files.put("AEB_A", new byte[1500]);              // the vendor's: must stay
+        sh.hello();
+        advance(1000);
+        byte[] prog = BluetensShell.ascii(BluetensPrograms.build(BluetensPrograms.ACTIVATE, 10).build());
+        byte[] big = new byte[3000];
+        java.util.Arrays.fill(big, (byte) '|');
+        sh.start("XACT10", big);
+        advance(60000);
+        check(java.util.Arrays.equals(pad.files.get("XACT10"), big), "full pad: uploaded after making room");
+        check(pad.files.containsKey("AEB_A"), "the vendor's file stays");
+        check(!pad.files.containsKey("XM00") || !pad.files.containsKey("XM01"), "our old files gave room");
+        check("XACT10".equals(pad.running), "and it runs: " + pad.running);
+        boolean early = true;
+        for (String c : pad.log) {
+            early &= !c.startsWith("V1D16") && !c.startsWith("|");
+        }
+        check(early, "no program bytes in the command line after a refusal: " + pad.log);
+        // nothing of ours to remove: a clear failure, not a hang
+        Pad p2 = new Pad();
+        Ev e2 = new Ev();
+        BluetensShell s2 = new BluetensShell(p2, e2, false);
+        p2.shell = s2;
+        p2.capacity = 1000;
+        p2.files.put("AEB_A", new byte[900]);
+        s2.hello();
+        advance(1000);
+        s2.start("XACT10", prog.length > 200 ? prog : big);
+        advance(60000);
+        check(e2.failed.contains("full"), "full and nothing to remove → 'full': " + e2.failed);
+        check(p2.files.containsKey("AEB_A"), "vendor file kept");
+        sh.stop();
+        advance(2000);
+        sh.clearMemory();
+        advance(20000);
+        check(pad.files.containsKey("AEB_A") && pad.files.containsKey("XACT10") == false, "clear: ours gone, vendor's kept "
+                + pad.files.keySet());
+    }
+
+    /** "Ритъм" as a stream: two slots on the pad; the next 30 s go into the free one while the other plays. */
+    static void stream() {
+        Pad pad = new Pad();
+        Ev ev = new Ev();
+        BluetensShell sh = new BluetensShell(pad, ev, false);
+        pad.shell = sh;
+        pad.capacity = 7000;                                  // a small memory: two parts and a little
+        sh.hello();
+        advance(1000);
+        float[][] s = live(180, 140, new Random(3));
+        BluetensMusic.Song song = BluetensMusic.analyse(db(s[0]), s[1], s[2], s[0].length);
+        java.util.List<byte[]> parts = new java.util.ArrayList<byte[]>();
+        int max = 0;
+        for (int from = 0; from < song.ms(); from += 30000) {
+            BluetensMusic.Result r = BluetensMusic.part(song, from, Math.min(song.ms(), from + 30000), 1,
+                    new BluetensMusic.Frame(from == 0 ? BluetensMusic.LEAD_MS : 0, from == 0 ? 0 : 300, 8000));
+            parts.add(BluetensShell.ascii(r.text));
+            max = Math.max(max, r.text.length());
+        }
+        check(max < 3500, "a 30 s part is small: " + max + " B");
+        sh.upload("XMA", parts.get(0));
+        sh.upload("XMB", parts.get(1));
+        advance(30000);
+        check(sh.has("XMA", parts.get(0)) && sh.has("XMB", parts.get(1)), "two parts before the start");
+        sh.start("XMA", parts.get(0));
+        advance(2000);
+        check("XMA".equals(pad.running), "part 1 plays");
+        for (int i = 1; i < parts.size(); i++) {
+            String f = i % 2 == 0 ? "XMA" : "XMB";
+            if (i >= 2) {
+                sh.upload(f, parts.get(i));                    // while the other slot plays
+                advance(15000);
+            }
+            check(sh.has(f, parts.get(i)), "part " + (i + 1) + " on the pad while part " + i + " plays");
+            sh.play(f, 20);
+            advance(2000);
+            check(f.equals(pad.running) && pad.strength == 20, "part " + (i + 1) + " plays at the same strength");
+        }
+        check(pad.used() <= pad.capacity, "never more than the memory holds: " + pad.used());
+        System.out.println("stream: " + parts.size() + " parts of ≤ " + max + " B through 2 slots");
     }
 
     static void shellFlow() {
@@ -982,6 +1093,8 @@ public final class BluetensSim {
         adverts();
         shellFlow();
         stuck();
+        full();
+        stream();
         liveSwap();
         faceWidth();
         File out = new File(a.length > 0 ? a[0] : ".");

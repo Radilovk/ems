@@ -152,35 +152,56 @@
 .end method
 
 .method stalled()Z
-    .registers 3
+    .registers 7
 
     .prologue
-    .line 219
-    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;->t()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
-
-    move-result-object v0
-
-    iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->state:I
-
-    .line 220
-    const/4 v1, 0x4
-
-    if-eq v0, v1, :cond_c
-
-    const/4 v1, 0x5
-
-    if-ne v0, v1, :cond_e
-
-    :cond_c
-    const/4 v0, 0x1
-
-    :goto_d
-    return v0
-
-    :cond_e
     const/4 v0, 0x0
 
-    goto :goto_d
+    .line 219
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v2
+
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;->t()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
+
+    move-result-object v1
+
+    iget-wide v4, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->playAsked:J
+
+    sub-long/2addr v2, v4
+
+    const-wide/16 v4, 0x1770
+
+    cmp-long v1, v2, v4
+
+    if-gez v1, :cond_13
+
+    .line 223
+    :cond_12
+    :goto_12
+    return v0
+
+    .line 222
+    :cond_13
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;->t()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
+
+    move-result-object v1
+
+    iget v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->state:I
+
+    .line 223
+    const/4 v2, 0x4
+
+    if-eq v1, v2, :cond_1f
+
+    const/4 v2, 0x5
+
+    if-ne v1, v2, :cond_12
+
+    :cond_1f
+    const/4 v0, 0x1
+
+    goto :goto_12
 .end method
 
 .method start()V
@@ -202,7 +223,7 @@
     .registers 2
 
     .prologue
-    .line 225
+    .line 228
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;->t()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     move-result-object v0

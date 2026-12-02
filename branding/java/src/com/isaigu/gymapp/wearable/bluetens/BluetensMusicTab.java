@@ -57,8 +57,18 @@ import java.util.Map;
  */
 final class BluetensMusicTab {
     static final int MAX_SONGS = 10;
-    static final int MAX_FILES = 30;
-    static final int PART_MS = 120000;
+    /** Parts of a playlist (≈ 30 s each — about 5 hours). */
+    static final int MAX_FILES = 600;
+    /**
+     * A part: 30 s, ≈ 2–3 KB. The pad holds only two at a time — files {@code XMA} / {@code XMB} — and the next part is
+     * sent while the one before plays (owner, Duo 3.0.12: a small memory, "1028: failure" when full; "a long training
+     * cannot sit in the pad — small pieces, one after the other, during the training itself").
+     */
+    static final int PART_MS = 30000;
+    /** Parts on every pad before ▶. */
+    static final int PREFETCH = 2;
+    /** After a part inside an item: the pad keeps going until the next part replaces it. */
+    static final int TAIL_PART_MS = 8000;
     static final String RESUME = "XMRS";
     static final int AUDIO_LATENCY_MS = 120;
     static final int BLE_MS = 40;
@@ -113,6 +123,7 @@ final class BluetensMusicTab {
     final Map<String, String> padHas = new HashMap<String, String>();
     /** Pad mac → failed uploads of this playlist; from 2 it waits for "Опитай пак" (no endless retries). */
     final Map<String, Integer> padFail = new HashMap<String, Integer>();
+    final Map<String, Integer> tries = new HashMap<String, Integer>();
     int feel;
     int syncMs;
     Uri reading;
@@ -182,8 +193,35 @@ final class BluetensMusicTab {
         return XemsUi.dp(v.a, x);
     }
 
+    /** Two slots on the pad, taking turns: part i plays from one while i + 1 goes into the other. */
     static String file(int i) {
-        return String.format(Locale.ROOT, "XM%02d", i);
+        return i % 2 == 0 ? "XMA" : "XMB";
+    }
+
+    /** Part {@code i} (this content) is on that pad. */
+    boolean onPad(BluetensShell sh, int i) {
+        Part p = parts.get(i);
+        return sh.has(p.file, p.bytes);
+    }
+
+    /** Send part {@code i} to a pad unless it is there or on its way; three tries, then ✗ and the log. */
+    void sendPart(BluetensScreen.Pad pad, int i) {
+        BluetensShell sh = pad.link.shell;
+        if (i >= parts.size() || pad.link.state != BluetensLink.READY || onPad(sh, i) || sh.sending(parts.get(i).file)) {
+            return;
+        }
+        Integer f = padFail.get(pad.link.mac);
+        if (f != null && f >= 2) {
+            return;
+        }
+        String key = pad.link.mac + "#" + i + "#" + BluetensShell.md5(parts.get(i).bytes);
+        Integer n = tries.get(key);
+        if (n != null && n >= 3) {
+            padFail.put(pad.link.mac, 2);
+            return;
+        }
+        tries.put(key, n != null ? n + 1 : 1);
+        sh.upload(parts.get(i).file, parts.get(i).bytes);
     }
 
     static Uri ytUri(String id) {
@@ -219,8 +257,10 @@ final class BluetensMusicTab {
                 continue;
             }
             linked++;
-            if (!signature.equals(padHas.get(p.link.mac)) || p.link.shell.filesDone < parts.size()) {
-                return false;
+            for (int i = 0; i < Math.min(PREFETCH, parts.size()); i++) {
+                if (!onPad(p.link.shell, i)) {
+                    return false;
+                }
             }
         }
         return linked > 0;
@@ -310,17 +350,13 @@ final class BluetensMusicTab {
     }
 
     int uploadLeft() {
-        int all = 0;
-        for (Part p : parts) {
-            all += p.bytes.length;
-        }
         int left = 0;
         for (BluetensScreen.Pad pad : v.pads) {
-            int done = 0;
-            for (int i = 0; i < Math.min(pad.link.shell.filesDone, parts.size()); i++) {
-                done += parts.get(i).bytes.length;
+            int l = 0;
+            for (int i = 0; i < Math.min(PREFETCH, parts.size()); i++) {
+                l += onPad(pad.link.shell, i) ? 0 : parts.get(i).bytes.length;
             }
-            left = Math.max(left, all - done);
+            left = Math.max(left, l);
         }
         return left;
     }
@@ -708,8 +744,10 @@ final class BluetensMusicTab {
                     : tr(" · свързвам", " · linking")), bad ? XemsUi.DANGER : ok ? XemsUi.GO_TEXT : XemsUi.AMBER,
                     new Log(this));
             if (ok && parts != null) {
-                upAll += parts.size();
-                up += signature.equals(padHas.get(p.link.mac)) ? Math.min(p.link.shell.filesDone, parts.size()) : 0;
+                for (int k = 0; k < Math.min(PREFETCH, parts.size()); k++) {
+                    upAll++;
+                    up += onPad(p.link.shell, k) ? 1 : 0;
+                }
             }
         }
         int maps = 0;
@@ -899,6 +937,21 @@ final class BluetensMusicTab {
         d.show();
     }
 
+    String partsInfo() {
+        StringBuilder s = new StringBuilder();
+        if (parts != null) {
+            s.append("== части: ");
+            for (Part p : parts) {
+                s.append(p.file).append(' ').append(p.bytes.length).append(" B  ");
+            }
+            s.append('\n');
+        }
+        if (tube != null) {
+            s.append(tube.diag()).append('\n');
+        }
+        return s.toString();
+    }
+
     void copyLog(String text) {
         try {
             ClipboardManager cm = (ClipboardManager) v.a.getSystemService(Context.CLIPBOARD_SERVICE);
@@ -911,6 +964,7 @@ final class BluetensMusicTab {
 
     void retry() {
         padFail.clear();
+        tries.clear();
         padHas.clear();
         v.hintText = null;
         v.render();
@@ -1616,7 +1670,7 @@ final class BluetensMusicTab {
                         break;
                     }
                     int to = from + PART_MS >= ms - PART_MS / 6 ? ms : from + PART_MS;   // no tiny last part
-                    int tail = to < ms ? TAIL_MS : ti + 1 < ts.size() ? TAIL_NEXT_MS : TAIL_MS;
+                    int tail = to < ms ? TAIL_PART_MS : ti + 1 < ts.size() ? TAIL_NEXT_MS : TAIL_MS;
                     BluetensMusic.Frame f = out.isEmpty() ? new BluetensMusic.Frame(BluetensMusic.LEAD_MS, 0, tail)
                             : new BluetensMusic.Frame(0, PRE_MS, tail);
                     Part p = new Part();
@@ -1671,23 +1725,8 @@ final class BluetensMusicTab {
             }
         }
         for (BluetensScreen.Pad p : v.pads) {
-            BluetensShell sh = p.link.shell;
-            if (signature.equals(padHas.get(p.link.mac)) && sh.idle() && sh.filesDone < parts.size()) {
-                padHas.remove(p.link.mac);                    // an upload failed on the way
-                Integer f = padFail.get(p.link.mac);
-                padFail.put(p.link.mac, f != null ? f + 1 : 1);
-            }
-            Integer fails = padFail.get(p.link.mac);
-            if (fails != null && fails >= 2) {
-                continue;                                     // the trainer sees ✗ and the log; "Опитай пак" clears
-            }
-            if (p.link.state != BluetensLink.READY || signature.equals(padHas.get(p.link.mac)) || !sh.idle()) {
-                continue;
-            }
-            padHas.put(p.link.mac, signature);
-            sh.filesDone = 0;
-            for (Part part : parts) {
-                sh.upload(part.file, part.bytes);
+            for (int i = 0; i < Math.min(PREFETCH, parts.size()); i++) {
+                sendPart(p, i);                               // only the first two: the rest goes during the session
             }
         }
         renderInfo();
@@ -1911,7 +1950,14 @@ final class BluetensMusicTab {
             return;
         }
         int next = padPart + 1;
-        if (playing && player != null && parts != null && next < parts.size() && pendingPart < 0) {
+        if (parts != null && next < parts.size()) {
+            for (BluetensScreen.Pad pad : v.pads) {
+                if (pad.link.shell.running) {
+                    sendPart(pad, next);                      // into the slot that is not playing
+                }
+            }
+        }
+        if (playing && player != null && parts != null && next < parts.size() && pendingPart < 0 && nextReady(next)) {
             try {
                 Part np = parts.get(next);
                 long left = -1;
@@ -1957,6 +2003,16 @@ final class BluetensMusicTab {
         if (now != null) {
             now.head(Math.max(0f, f));
         }
+    }
+
+    /** Every running pad has part {@code i} (sent while the one before played). */
+    boolean nextReady(int i) {
+        for (BluetensScreen.Pad pad : v.pads) {
+            if (pad.link.shell.running && pad.link.state == BluetensLink.READY && !onPad(pad.link.shell, i)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     void nextOnPads(int i) {
@@ -2045,7 +2101,7 @@ final class BluetensMusicTab {
         }
         Part part = parts.get(p);
         BluetensMusic.Result r = BluetensMusic.part(t.song, pos, part.toMs, feel,
-                new BluetensMusic.Frame(0, PRE_MS, part.toMs < t.song.ms() ? TAIL_MS : TAIL_NEXT_MS));
+                new BluetensMusic.Frame(0, PRE_MS, part.toMs < t.song.ms() ? TAIL_PART_MS : TAIL_NEXT_MS));
         byte[] b = BluetensShell.ascii(r.text);
         padPart = p;
         resuming = true;
@@ -2216,7 +2272,7 @@ final class BluetensMusicTab {
 
         @Override
         public void onClick(View view) {
-            m.logDialog();
+            m.v.logDialog(m.partsInfo());
         }
     }
 

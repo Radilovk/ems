@@ -60,6 +60,11 @@ final class BluetensTube {
     double durMs;
     double rate = 1;
     boolean consent;
+    String url = "";
+    String info = "";
+    long lastReport;
+    /** Wall time of the last play(): YouTube's own start-up buffering is not a stall. */
+    long playAsked;
     // the smoothed clock
     double anchorMs;
     long anchorWall;
@@ -152,6 +157,7 @@ final class BluetensTube {
 
     void play() {
         startAsked = SystemClock.elapsedRealtime();
+        playAsked = startAsked;
         startFrom = anchorMs;
         js("XEMSYT.play()");
     }
@@ -288,8 +294,18 @@ final class BluetensTube {
 
     // ------------------------------------------------------------------ the page's reports (main thread)
 
+    /** One line for the log: where the page is and what it says. */
+    String diag() {
+        long ago = lastReport == 0 ? -1 : (SystemClock.elapsedRealtime() - lastReport) / 1000;
+        return "== YouTube: " + (web == null ? "няма страница" : url) + " · заредено " + loaded + " · видео " + videoId
+                + " · състояние " + state + " · " + Math.round(position() / 100) / 10.0 + "/" + Math.round(durMs / 100) / 10.0
+                + " s · преди " + ago + " s · document-start " + docStart + (consent ? " · СЪГЛАСИЕ" : "")
+                + (info.length() > 0 ? "\n   страницата: " + info : "");
+    }
+
     void report(double sec, double dur, int st, double r, String vid, String ttl) {
         long now = SystemClock.elapsedRealtime();
+        lastReport = now;
         int was = state;
         if (sec < 0) {
             state = S_LOADING;
@@ -366,6 +382,11 @@ final class BluetensTube {
         }
 
         @JavascriptInterface
+        public void info(String s) {
+            t.main.post(new Info(t, s));
+        }
+
+        @JavascriptInterface
         public void learnEnd() {
             t.main.post(new End(t));
         }
@@ -407,6 +428,21 @@ final class BluetensTube {
         @Override
         public void run() {
             t.rows(rows, heard);
+        }
+    }
+
+    static final class Info implements Runnable {
+        final BluetensTube t;
+        final String s;
+
+        Info(BluetensTube t, String s) {
+            this.t = t;
+            this.s = s;
+        }
+
+        @Override
+        public void run() {
+            t.info = s != null ? s : "";
         }
     }
 
@@ -454,6 +490,7 @@ final class BluetensTube {
         @Override
         public void onPageStarted(WebView view, String url, Bitmap favicon) {
             Uri u = Uri.parse(url);
+            t.url = url;
             t.consent = u.getHost() != null && u.getHost().startsWith("consent.");
             if (!t.docStart && t.script.length() > 0 && "m.youtube.com".equals(u.getHost())) {
                 view.evaluateJavascript(t.script, null);       // as early as it gets without document-start

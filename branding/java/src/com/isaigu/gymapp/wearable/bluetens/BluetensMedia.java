@@ -216,6 +216,9 @@ abstract class BluetensMedia {
 
         @Override
         boolean stalled() {
+            if (android.os.SystemClock.elapsedRealtime() - t().playAsked < 6000) {
+                return false;                                 // YouTube's own start-up buffering
+            }
             int s = t().state;
             return s == BluetensTube.S_BUFFERING || s == BluetensTube.S_AD;
         }

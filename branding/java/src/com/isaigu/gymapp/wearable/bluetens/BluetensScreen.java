@@ -1482,11 +1482,16 @@ public final class BluetensScreen {
             c.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                     (int) (a.getResources().getDisplayMetrics().heightPixels * 0.55f)));
             LinearLayout row = XemsUi.horizontal(a);
-            TextView copy = XemsUi.button(a, tr("Копирай", "Copy"), XemsUi.PRIMARY);
+            TextView copy = XemsUi.button(a, tr("Копирай", "Copy"), XemsUi.SECONDARY);
             copy.setOnClickListener(new CopyText(this, text));
-            TextView close = XemsUi.button(a, tr("Затвори", "Close"), XemsUi.SECONDARY);
+            TextView clear = XemsUi.button(a, tr("🧹  Изчисти паметта", "🧹  Clear the memory"), XemsUi.SECONDARY);
+            clear.setOnClickListener(new ClearMemory(this, d));
+            TextView close = XemsUi.button(a, tr("Затвори", "Close"), XemsUi.PRIMARY);
             close.setOnClickListener(new Dismiss(d));
             row.addView(copy, new LinearLayout.LayoutParams(0, dp(52), 1f));
+            LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(0, dp(52), 1.3f);
+            ml.leftMargin = dp(12);
+            row.addView(clear, ml);
             LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(0, dp(52), 1f);
             cl.leftMargin = dp(12);
             row.addView(close, cl);
@@ -1498,6 +1503,23 @@ public final class BluetensScreen {
                 w.setLayout((int) (a.getResources().getDisplayMetrics().widthPixels * 0.8f), ViewGroup.LayoutParams.WRAP_CONTENT);
             }
             d.show();
+        }
+
+        /** 🧹 every linked pad's memory: our files go (the vendor's programs stay); whatever is needed comes back. */
+        void clearMemory() {
+            int n = 0;
+            for (Pad p : pads) {
+                if (p.link.state == BluetensLink.READY) {
+                    p.link.shell.clearMemory();
+                    n++;
+                }
+            }
+            if (music != null) {
+                music.retry();                                // the playlist goes on again afterwards
+            }
+            hintText = n == 0 ? tr("Няма свързано устройство.", "No pad linked.")
+                    : tr("🧹 Чистя паметта — програмите на производителя остават.", "🧹 Clearing — the vendor's programs stay.");
+            render();
         }
 
         void unlock(Pad p) {
@@ -1616,7 +1638,10 @@ public final class BluetensScreen {
 
         @Override
         public void onFailed(BluetensShell sh, String what) {
-            if (!"str".equals(what) && !"bat".equals(what)) {
+            if ("full".equals(what)) {
+                hintText = tr("Паметта на устройството е пълна и не се освободи — докосни тук за подробности.",
+                        "The pad's memory is full — tap here for details.");
+            } else if (!"str".equals(what) && !"bat".equals(what)) {
                 hintText = tr("Устройството не отговори — докосни тук, за да видиш какво каза.",
                         "The pad did not answer — tap here to see what it said.");
             }
@@ -1841,6 +1866,22 @@ public final class BluetensScreen {
                 v.render();
             } catch (Throwable ignored) {
             }
+        }
+    }
+
+    static final class ClearMemory implements View.OnClickListener {
+        final Page v;
+        final android.app.Dialog d;
+
+        ClearMemory(Page v, android.app.Dialog d) {
+            this.v = v;
+            this.d = d;
+        }
+
+        @Override
+        public void onClick(View view) {
+            d.dismiss();
+            v.clearMemory();
         }
     }
 

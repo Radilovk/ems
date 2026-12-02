@@ -207,11 +207,32 @@ The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, n
   6 s without an answer → go on) → time + start. `ScaleLefu.Auth`, tested against a simulated unit in scale-sim.
   Also a hand-picked unit without a model name is Lefu by its GATT properties (FFF1 and FFF2 write + notify, FFF3
   notify; Senssun's FFF1 is notify-only).
+- **C0 lost its second packet (1.1.622-ai)** — the first real log with the handshake: C0 sent (2 packets), no C1, the
+  unit hangs up ~4 s after connect, every time. Cause: `pump()` ran AUTH inline, the nested `pump()` started packet 1,
+  and the outer loop then wrote packet 2 while the first was in flight (dropped) → half a C0. The loop now re-checks
+  `busy` each round; a non-zero GATT op status is logged (`op status N`). **Next:** `L auth: the unit answered (C1)` /
+  `accepted (C3)` in the log; if C1 still never comes, the key / packet format is what to check.
+- **SDK order (1.1.623-ai)** — read from `ppbluetoothkit` 4.6.29 (`TorreDelegate$targetF2$1`): CCCDs F1 (+ a read of F1), F2,
+  F3; then, when the unit needs auth, **C0 at once and the MTU only after C3** (`onAuthResult` → `requestMtu`); no auth →
+  MTU first. Ours matches now (before: MTU, then C0). Not done, by the SDK's flow optional: the F1 read, the current user
+  on the unit (`F2 050306 …` + user id, end `050107`, 8-electrode only) and `deviceBindStatus` (`1C0201..`). If after
+  `accepted (C3)` the unit still sends no weight, the user step is next. **Guest / new client:** the scale page opens
+  only from a client row (`ClientRow` / `ReportBridge`, keyed by `TrainUser.id`); a guest (`AutoSession.isGuest()`,
+  `userId 0`) has no row, so no scale path yet.
 - **The log on the server (1.1.621-ai):** a scale page that closes after a link without a result (or any Lefu link)
   sends the scale's log to `POST /v1/devlog` (`ScaleLogSend`, kind `scale`) → D1 `device_log`, 14 days. Live after
   the server deploys (merge to main).
 - No conflict with the suits (they advertise FFF0, but the scale takes a device only by name, FFB0, XS advert or the
   saved MAC) nor with MASTOGO (needs FFF4 / FFF5). The link lives only while the scale page is open.
+
+## Guest with the scale (1.1.624-ai)
+A guest (AI intake, no row: `AutoSession.isGuest()`) has a **⚖ Кантар** chip at the end of the sex / age / height /
+weight line (`AiWizard.client`). It opens the scale page for a temporary client (`ai/AiGuestScale`: id −7, sex / age /
+height from the intake). The weigh-in lives under that id **for this session only**: `ScaleUploader.schedule` skips ids
+≤ 0 (nothing to the server), `ScaleScreen.cardWeight` writes no card, `ScaleStore.forget` wipes it when the intake
+opens and when it closes. When the page closes (`ScaleScreen.open(a, u, after)`) the measurement goes into the intake's
+input as for a client (`AutoSession.beginSetup`: weight, fat, channel fat, muscle, readiness) and the plan follows
+(`AiTrain.changed`). Not tested on the tablet; app-sim could not run in the cloud session.
 
 ## EMS use (1.1.286-ai)
 1. **Readiness → today's strength.** `ScaleInsight.readiness`: per segment Δρ = ρ / median(ρ of up to 8 earlier

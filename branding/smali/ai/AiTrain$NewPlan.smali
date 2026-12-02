@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 1649
+    .line 1656
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1650
+    .line 1657
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/AiTrain$NewPlan;->p:Lcom/isaigu/gymapp/ai/AiWorkout$Plan;
 
-    .line 1651
+    .line 1658
     return-void
 .end method
 
@@ -42,11 +42,11 @@
     .registers 2
 
     .prologue
-    .line 1655
+    .line 1662
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AiTrain$NewPlan;->p:Lcom/isaigu/gymapp/ai/AiWorkout$Plan;
 
     sput-object v0, Lcom/isaigu/gymapp/ai/AiTrain;->freePlan:Lcom/isaigu/gymapp/ai/AiWorkout$Plan;
 
-    .line 1656
+    .line 1663
     return-void
 .end method

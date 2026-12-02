@@ -36,25 +36,25 @@
     .registers 6
 
     .prologue
-    .line 2347
+    .line 2356
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2348
+    .line 2357
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Columns;->a:Landroid/app/Activity;
 
-    .line 2349
+    .line 2358
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Columns;->row:Landroid/widget/LinearLayout;
 
-    .line 2350
+    .line 2359
     iput-object p3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Columns;->weights:[F
 
-    .line 2351
+    .line 2360
     iput-object p4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Columns;->tallDp:[I
 
-    .line 2352
+    .line 2361
     iput p5, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Columns;->offsetDp:I
 
-    .line 2353
+    .line 2362
     return-void
 .end method
 
@@ -68,7 +68,7 @@
 
     const/4 v1, 0x0
 
-    .line 2371
+    .line 2380
     if-eqz p2, :cond_43
 
     const/4 v0, 0x1
@@ -78,7 +78,7 @@
 
     move v0, v1
 
-    .line 2372
+    .line 2381
     :goto_b
     invoke-virtual {p1}, Landroid/widget/LinearLayout;->getChildCount()I
 
@@ -86,22 +86,22 @@
 
     if-ge v0, v2, :cond_5f
 
-    .line 2376
+    .line 2385
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v4
 
-    .line 2377
+    .line 2386
     if-eqz p2, :cond_49
 
-    .line 2378
+    .line 2387
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, -0x2
 
     invoke-direct {v3, v6, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 2380
+    .line 2389
     if-lez v0, :cond_45
 
     invoke-static {p0, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -111,7 +111,7 @@
     :goto_23
     iput v2, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 2381
+    .line 2390
     aget v2, p4, v0
 
     if-lez v2, :cond_47
@@ -129,7 +129,7 @@
 
     move-object v2, v3
 
-    .line 2387
+    .line 2396
     :goto_34
     invoke-virtual {p1}, Landroid/widget/LinearLayout;->getOrientation()I
 
@@ -137,14 +137,14 @@
 
     if-nez v3, :cond_3d
 
-    .line 2388
+    .line 2397
     invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->setBaselineAligned(Z)V
 
-    .line 2390
+    .line 2399
     :cond_3d
     invoke-virtual {v4, v2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2372
+    .line 2381
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_b
@@ -152,22 +152,22 @@
     :cond_43
     move v0, v1
 
-    .line 2371
+    .line 2380
     goto :goto_7
 
     :cond_45
     move v2, v1
 
-    .line 2380
+    .line 2389
     goto :goto_23
 
     :cond_47
     move v2, v1
 
-    .line 2381
+    .line 2390
     goto :goto_30
 
-    .line 2383
+    .line 2392
     :cond_49
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -175,7 +175,7 @@
 
     invoke-direct {v3, v1, v6, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 2384
+    .line 2393
     if-lez v0, :cond_5d
 
     invoke-static {p0, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -185,7 +185,7 @@
     :goto_56
     iput v2, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 2385
+    .line 2394
     invoke-virtual {v4, p5}, Landroid/view/View;->setMinimumHeight(I)V
 
     move-object v2, v3
@@ -195,10 +195,10 @@
     :cond_5d
     move v2, v1
 
-    .line 2384
+    .line 2393
     goto :goto_56
 
-    .line 2392
+    .line 2401
     :cond_5f
     return-void
 .end method
@@ -207,7 +207,7 @@
     .registers 13
 
     .prologue
-    .line 2396
+    .line 2405
     new-instance v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Columns;
 
     move-object v1, p0
@@ -222,14 +222,14 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Columns;-><init>(Landroid/app/Activity;Landroid/widget/LinearLayout;[F[II)V
 
-    .line 2397
+    .line 2406
     invoke-static {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Columns;->portrait(Landroid/app/Activity;)Z
 
     move-result v1
 
     iput-boolean v1, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Columns;->portrait:Z
 
-    .line 2398
+    .line 2407
     iget-boolean v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Columns;->portrait:Z
 
     invoke-static {p0, p5}, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Columns;->landH(Landroid/app/Activity;I)I
@@ -246,7 +246,7 @@
 
     invoke-static/range {v1 .. v6}, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Columns;->apply(Landroid/app/Activity;Landroid/widget/LinearLayout;Z[F[II)V
 
-    .line 2399
+    .line 2408
     iget-object v1, p1, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->dialog:Landroid/app/Dialog;
 
     invoke-virtual {v1}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
@@ -255,7 +255,7 @@
 
     if-eqz v1, :cond_32
 
-    .line 2400
+    .line 2409
     iget-object v1, p1, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->dialog:Landroid/app/Dialog;
 
     invoke-virtual {v1}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
@@ -268,7 +268,7 @@
 
     invoke-virtual {v1, v0}, Landroid/view/View;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    .line 2402
+    .line 2411
     :cond_32
     return-void
 .end method
@@ -277,7 +277,7 @@
     .registers 5
 
     .prologue
-    .line 2367
+    .line 2376
     const/high16 v0, 0x43dc0000    # 440.0f
 
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -313,7 +313,7 @@
     .registers 4
 
     .prologue
-    .line 2362
+    .line 2371
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -322,7 +322,7 @@
 
     move-result-object v0
 
-    .line 2363
+    .line 2372
     iget v1, v0, Landroid/util/DisplayMetrics;->widthPixels:I
 
     int-to-float v1, v1
@@ -358,7 +358,7 @@
     .registers 3
 
     .prologue
-    .line 2356
+    .line 2365
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -367,7 +367,7 @@
 
     move-result-object v0
 
-    .line 2357
+    .line 2366
     iget v1, v0, Landroid/util/DisplayMetrics;->heightPixels:I
 
     iget v0, v0, Landroid/util/DisplayMetrics;->widthPixels:I
@@ -391,7 +391,7 @@
     .registers 12
 
     .prologue
-    .line 2406
+    .line 2415
     sub-int v0, p5, p3
 
     sub-int v1, p4, p2
@@ -400,7 +400,7 @@
 
     const/4 v0, 0x1
 
-    .line 2407
+    .line 2416
     :goto_7
     iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Columns;->portrait:Z
 
@@ -410,15 +410,15 @@
 
     if-lez v1, :cond_20
 
-    .line 2408
+    .line 2417
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Columns;->portrait:Z
 
-    .line 2409
+    .line 2418
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Columns;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Dens;->hold(Landroid/app/Activity;)V
 
-    .line 2410
+    .line 2419
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Columns;->row:Landroid/widget/LinearLayout;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Relayout;
@@ -427,11 +427,11 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->post(Ljava/lang/Runnable;)Z
 
-    .line 2412
+    .line 2421
     :cond_20
     return-void
 
-    .line 2406
+    .line 2415
     :cond_21
     const/4 v0, 0x0
 

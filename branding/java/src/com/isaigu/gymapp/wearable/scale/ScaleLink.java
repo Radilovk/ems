@@ -592,10 +592,16 @@ public final class ScaleLink {
             subscribe(g, lf.getCharacteristic(ScaleLefu.F3));
             // MTU first (the handshake's packets are 21 bytes), then the handshake when the advert asks for it or
             // says nothing (a unit that does not want it ignores C0: the wait ends and the session goes on)
-            ops.add(new Op(Op.MTU, null, null));
+            // The SDK's order (TorreDelegate$targetF2$1): needAuth → C0 straight after the CCCDs and the MTU only
+            // after the unit's verdict; no auth → MTU, then the commands.
             Integer au = lefuAuthFlag.get(mac.toUpperCase(Locale.ROOT));
             log("L advert: auth " + (au == null ? "unknown" : au.intValue() == 1 ? "required" : "not required"));
-            ops.add(new Op(au != null && au.intValue() == 0 ? Op.READY : Op.AUTH, null, null));
+            if (au != null && au.intValue() == 0) {
+                ops.add(new Op(Op.MTU, null, null));
+                ops.add(new Op(Op.READY, null, null));
+            } else {
+                ops.add(new Op(Op.AUTH, null, null));
+            }
             pump();
             return;
         }
@@ -971,6 +977,7 @@ public final class ScaleLink {
         if (!ok) {
             log("L auth failed — going on, the unit may still send");
         }
+        ops.add(new Op(Op.MTU, null, null));     // the SDK asks for the MTU only after the handshake
         ops.add(new Op(Op.READY, null, null));
         pump();
     }
@@ -1144,7 +1151,9 @@ public final class ScaleLink {
         if (busy || gatt == null) {
             return;
         }
-        while (!ops.isEmpty()) {
+        // busy is re-checked each round: READY / AUTH run inline and queue writes (a nested pump starts the first
+        // one) — without the check the outer loop pushed the second packet of C0 into a busy stack and lost it
+        while (!busy && gatt != null && !ops.isEmpty()) {
             Op op = ops.remove(0);
             boolean started = false;
             try {
@@ -1313,6 +1322,9 @@ public final class ScaleLink {
                 } else if (kind == CHANGED) {
                     link.onChanged(uuid, data);
                 } else {
+                    if (a != 0) {
+                        link.log("op status " + a);
+                    }
                     link.opDone();
                 }
             } catch (Throwable t) {

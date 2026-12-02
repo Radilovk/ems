@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 985
+    .line 994
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 986
+    .line 995
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/AiWizard$Phrase;->phrase:Ljava/lang/String;
 
-    .line 987
+    .line 996
     return-void
 .end method
 
@@ -42,26 +42,26 @@
     .registers 5
 
     .prologue
-    .line 991
+    .line 1000
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 992
+    .line 1001
     sget v0, Lcom/isaigu/gymapp/ai/AiWizard;->page:I
 
     const/4 v1, 0x3
 
     if-ge v0, v1, :cond_e
 
-    .line 993
+    .line 1002
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AiWizard$Phrase;->phrase:Ljava/lang/String;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/AiTrain;->addToDraft(Ljava/lang/String;)V
 
-    .line 997
+    .line 1006
     :goto_d
     return-void
 
-    .line 996
+    .line 1005
     :cond_e
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 

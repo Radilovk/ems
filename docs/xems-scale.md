@@ -203,7 +203,7 @@ The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, n
   (obfuscated `g`, `G`, `a`, `f0`): key = MD5(MAC upper, no colons) hex → AES-128-CBC, PKCS7, IV sixteen ASCII "2",
   cipher text as hex of its Base64. On FFF2: app `C0` (random 15-char token) → unit `C1` (its token) → app `C2`
   ("mine_its") → unit `C3 01 00 01 00` = accepted. Packets: head, count, index, total bytes, ≤ 15 bytes, XOR.
-  Order here: notifications → MTU 247 (the packets are 21 bytes) → handshake (when the advert asks or says nothing;
+  Order here (1.1.621, changed in 1.1.623 — see below): notifications → MTU 247 → handshake (when the advert asks or says nothing;
   6 s without an answer → go on) → time + start. `ScaleLefu.Auth`, tested against a simulated unit in scale-sim.
   Also a hand-picked unit without a model name is Lefu by its GATT properties (FFF1 and FFF2 write + notify, FFF3
   notify; Senssun's FFF1 is notify-only).
@@ -228,6 +228,40 @@ The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, n
 - **The log on the server (1.1.621-ai):** a scale page that closes after a link without a result (or any Lefu link)
   sends the scale's log to `POST /v1/devlog` (`ScaleLogSend`, kind `scale`) → D1 `device_log`, 14 days. Live after
   the server deploys (merge to main).
+- **Unique Health's extra values, our way (1.1.626-ai)** — owner: "take every value the native app computes, add it
+  to ours, judge their algorithm". `PPBodyFatModel` lists ~60 fields; BH270 has **one** measured quantity (TBW
+  from the ten impedances) and fixed fractions for the rest (ECW 0.369·TBW, protein 0.275·TBW, cell mass 0.905·TBW,
+  WHR from BMI…), so their extra numbers add no information on their own. Already ours: fat / water / protein /
+  bone / muscle / skeletal / subcutaneous / visceral / BMR / body age / BMI / FFM / segments / control / ALMI (=
+  their SMI) / heart rate / body type. Added (`ScaleDetail`, tiles + rows, every two-frequency scale, not only Lefu):
+  **Извънклетъчна вода** `ecwPct` — ECW/TBW from the four limbs' ρ (Hanai: ∝ (Z100/Z20)^(2/3)), anchored 38 % at
+  ρ 0.88 (`ScaleModel.RHO`), InBody normal 36–39 %; sub-line ECW / ICW kg and **cell mass** (ICW + protein, InBody's
+  definition); one-frequency (`f1`) → none. **Мускулен баланс** — the worst of arms L/R, legs L/R, arms vs legs (%
+  of their norms): < 5 balanced, 5–10 slight, > 10 uneven. **Дневни калории** — BMR × 1.55 (FAO/WHO PAL).
+  **Степен на затлъстяване** — W / standard weight (BMI 22 / 21); over 110 % with normal fat = muscle, shown as
+  normal, not red. **Оценка на тялото** — InBody's rule on our control values: 80 − kg fat over healthy − kg lean
+  missing + kg lean over the floor (≤ 20). Not taken: WHR (BH270 guesses it from BMI and Zt — no waist is
+  measured), kcal per sport (Korean list, MET × weight adds nothing to the page), mineral (in the composition bar),
+  segment fat/muscle levels (our zones already). scale-sim: ECW rises with ρ, absent on one frequency, the athletic
+  owner's 121 % is not an alarm.
+- **Unique Health's sheet of the same standing** (owner, 02.12.2026 20:05, male 40, 175 cm, 81.85 kg): TBW 55 kg
+  (67 % of weight), FFM 75.1, fat 11.1 % / 9.1 kg, protein 14.9, minerals 5.2, ECW 20.1 / ICW 34.9 (ECW/TBW 36.5 %),
+  cell mass 49.5, SMM 43.6 kg (53 % of weight), BMR 1992, obesity 121 %, ideal 67.4, standard 88.3, weight / fat
+  control +6.5 / +6.5, body age 43, score 103, kcal 2589, WHR 0.8. Read against their code:
+  - **Fat is cosmetically raised:** `CalculateHelper8.filterFat` adds 3–8 points to any fat under 10 % (≥ 6 → +3,
+    5–6 → +4 … < 1 → +8). Raw BH270 here = 1 − 75.1/81.85 = 8.2 % → shown 11.1 %; hence FFM + fat = 84.2 ≠ 81.85.
+    It is also non-monotonic (raw 9.9 → 12.9 shown, raw 10.0 → 10.0). XEMS uses the raw BH270 (via TBW), never the
+    filter.
+  - **TBW 67 % of weight / SMM 53 %** sit at the edge of human data (Janssen's MRI men ≈ 30–45 % SMM); the one
+    regression drives every value after it (BMR = Katch–McArdle 370 + 21.6·75.1 = 1992, exact; standard weight =
+    FFM / 0.85 = 88.3, so "fat control +6.5 kg" advises gaining fat). Ours blends it with Sun 2003 for this reason.
+  - **Body age 43** = `CalculateUtil.calcuteBodyAge(BMI, age)` — from BMI only, so the athletic owner reads older;
+    ours is from muscle, fat and resting HR. **Score 103** is not capped; ours is 0–100. **kcal** = BMR × 1.3; ours
+    × 1.55 (EMS clients train). **Obesity 121 % and ideal 67.4 kg** match ours exactly (`ScaleSim` checks).
+  - The bh2 fixed fractions above (ICW 0.631·TBW − 1.33, protein 0.275·TBW − 1.36) do not reproduce bh5's sheet
+    (34.9 / 14.9 vs 33.4 / 13.8): product 5's coefficients differ; only TBW is ported, so nothing of ours depends on them.
+  - **Open:** the raw impedances of that standing from our `scale` log (`L result … z20 … z100`) → `ScaleLefu.tbw`
+    must give 55.0 kg; that proves the BH270 port and the CF577_2 trim.
 - No conflict with the suits (they advertise FFF0, but the scale takes a device only by name, FFB0, XS advert or the
   saved MAC) nor with MASTOGO (needs FFF4 / FFF5). The link lives only while the scale page is open.
 

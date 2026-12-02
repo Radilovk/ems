@@ -273,7 +273,7 @@ public final class ScaleDetail {
         out.add(new Row("w", "Тегло", "Weight", w, " кг", 1, ws));
         double bmi = m.optDouble("bmi", Double.NaN);
         out.add(new Row("bmi", "ИТМ", "BMI", bmi, "", 1, Double.isNaN(bmi) ? S_NONE
-                : bmi < 18.5 ? S_LOW : bmi < 25 ? S_STD : bmi < 30 ? S_HIGH : S_VERY_HIGH));
+                : bmi < 18.5 ? S_LOW : bmi < 25 || fatOk(m, male, age) ? S_STD : bmi < 30 ? S_HIGH : S_VERY_HIGH));
         if (!m.has("fat")) {
             return out;
         }
@@ -309,6 +309,8 @@ public final class ScaleDetail {
         if (!Double.isNaN(ecw)) {
             out.add(new Row("ecw", "Извънклетъчна вода", "Extracellular water", ecw, " %", 1,
                     ecw < 36 ? S_LOW : ecw <= 39 ? S_STD : S_HIGH));
+            out.add(new Row("icw", "Вътреклетъчна вода", "Intracellular water",
+                    w * water / 100 * (1 - ecw / 100), " кг", 1, ecw > 39 ? S_LOW : ecw < 36 ? S_GOOD : S_STD));
             out.add(new Row("bcm", "Клетъчна маса", "Body cell mass", cellMass(m, ecw), " кг", 1, S_NONE));
         }
         double subc = m.optDouble("subc", Double.NaN);
@@ -325,7 +327,7 @@ public final class ScaleDetail {
             out.add(new Row("dci", "Дневни калории", "Daily calories", bmr * PAL, " kcal", 0, S_NONE));
         }
         double ob = obesity(m, male, heightCm);
-        out.add(new Row("obes", "Степен на затлъстяване", "Obesity degree", ob, " %", 0, Double.isNaN(ob) ? S_NONE
+        out.add(new Row("obes", "Тегло спрямо стандарта", "Weight vs standard", ob, " %", 0, Double.isNaN(ob) ? S_NONE
                 : ob < 90 ? S_LOW : ob <= 110 || fatOk(m, male, age) ? S_STD : ob <= 120 ? S_HIGH : S_VERY_HIGH));
         double bw = worst(balance(m, male, heightCm));
         if (!Double.isNaN(bw)) {
@@ -397,7 +399,10 @@ public final class ScaleDetail {
                 z[i].fatKg = f.optDouble(i);
                 if (std > 0) {
                     z[i].fatPct = z[i].fatKg / std * 100;
-                    z[i].fatStatus = z[i].fatPct < 80 ? S_LOW : z[i].fatPct <= 160 ? S_STD : S_HIGH;
+                    // less fat in a zone is never a warning (it painted lean arms amber on the fat figure while
+                    // a 150 % trunk stayed "standard"); over 120 % of its standard is where the excess sits
+                    z[i].fatStatus = z[i].fatPct < 80 ? S_GOOD : z[i].fatPct <= 120 ? S_STD
+                            : z[i].fatPct <= 160 ? S_HIGH : S_VERY_HIGH;
                 }
             }
             if (!k.isNull(i)) {
@@ -654,10 +659,8 @@ public final class ScaleDetail {
             ec.value = ecw;
             ec.unit = " %";
             double tbw = w * m.optDouble("water", Double.NaN) / 100;
-            ec.subBg = kg(true, tbw * ecw / 100) + " извън · " + kg(true, tbw * (1 - ecw / 100))
-                    + " в клетките · клетъчна маса " + kg(true, cellMass(m, ecw));
-            ec.subEn = kg(false, tbw * ecw / 100) + " outside · " + kg(false, tbw * (1 - ecw / 100))
-                    + " in the cells · cell mass " + kg(false, cellMass(m, ecw));
+            ec.subBg = kg(true, tbw * ecw / 100) + " · клетъчна маса " + kg(true, cellMass(m, ecw));
+            ec.subEn = kg(false, tbw * ecw / 100) + " · cell mass " + kg(false, cellMass(m, ecw));
             ec.dir = 0;
             put(ec, ScaleInsight.norm(new double[] {33, 35, 36, 39, 40, 43}, ScaleInsight.BOTH, both, ecw, " %", 1,
                     "Hanai · InBody 36–39 %"), M_BOTH);
@@ -668,6 +671,19 @@ public final class ScaleDetail {
                     + "fluid retention) and when the cells lose water. From the two frequencies — the change between "
                     + "weigh-ins is the surest part.";
             out.add(ec);
+            Metric ic = new Metric("icw", G_BUILD, "Вътреклетъчна вода", "Intracellular water");
+            ic.value = 100 - ecw;
+            ic.unit = " %";
+            ic.subBg = kg(true, tbw * (1 - ecw / 100)) + " · " + Math.round(100 - ecw) + " % от водата";
+            ic.subEn = kg(false, tbw * (1 - ecw / 100)) + " · " + Math.round(100 - ecw) + " % of the water";
+            ic.dir = 1;
+            put(ic, ScaleInsight.norm(new double[] {57, 60, 61, 64, 65, 67}, ScaleInsight.MORE, more, ic.value, " %",
+                    1, "Hanai · InBody 61–64 %"), M_MORE);
+            ic.whatBg = "Водата в клетките — главно в мускулите. Расте с мускулната маса и с доброто възстановяване; "
+                    + "пада при обезводняване на клетките и при загуба на мускули. Повече е по-добре.";
+            ic.whatEn = "The water inside the cells — mostly in muscle. It grows with muscle and good recovery and "
+                    + "falls when the cells dry out or muscle is lost. More is better.";
+            out.add(ic);
         }
         Metric bo = new Metric("bone", G_BUILD, "Костна маса", "Bone mass");
         bo.value = m.optDouble("bone", Double.NaN);
@@ -700,6 +716,11 @@ public final class ScaleDetail {
         bm.value = m.optDouble("bmi", Double.NaN);
         bm.dir = 0;
         put(bm, ScaleInsight.bmiNorm(bm.value, both), M_BOTH);
+        if (bm.value >= 25 && fatOk(m, male, age)) {
+            bm.status = S_STD;    // the weight over BMI 25 is muscle: the fat % decides, not BMI
+            bm.subBg = "над 25 от мускули, не от мазнини";
+            bm.subEn = "over 25 by muscle, not fat";
+        }
         bm.whatBg = "Съотношение тегло/ръст. Не различава мускули от мазнини и при атлетично телосложение надценява.";
         bm.whatEn = "Weight relative to height. It does not tell muscle from fat and overrates athletic builds.";
         out.add(bm);
@@ -729,7 +750,7 @@ public final class ScaleDetail {
         }
         double obv = obesity(m, male, heightCm);
         if (!Double.isNaN(obv)) {
-            Metric ob = new Metric("obes", G_BODY, "Степен на затлъстяване", "Obesity degree");
+            Metric ob = new Metric("obes", G_BODY, "Тегло спрямо стандарта", "Weight vs standard");
             ob.value = obv;
             ob.unit = " %";
             ob.decimals = 0;
@@ -743,7 +764,7 @@ public final class ScaleDetail {
                 ob.subBg += " — над него от мускули";
                 ob.subEn += " — above it by muscle";
             }
-            ob.whatBg = "Теглото спрямо стандартното за ръста (ИТМ " + (male ? "22" : "21") + "). Като ИТМ не "
+            ob.whatBg = "(В Unique Health / InBody: „степен на затлъстяване“.) Теглото спрямо стандартното за ръста (ИТМ " + (male ? "22" : "21") + "). Като ИТМ не "
                     + "различава мускули от мазнини — за мазнините гледайте процента мазнини.";
             ob.whatEn = "The weight against the standard for the height (BMI " + (male ? "22" : "21") + "). Like BMI "
                     + "it does not tell muscle from fat.";
@@ -809,10 +830,10 @@ public final class ScaleDetail {
 
     /** The zone's fat (% of standard) and muscle (% of standard) on their bars. */
     public static ScaleInsight.Norm zoneFatNorm(double pct, boolean bg) {
-        return ScaleInsight.norm(new double[] {20, 50, 80, 160, 220, 300}, ScaleInsight.LESS,
-                pick(bg, new String[] {"много ниско", "ниско", "норма", "високо", "много високо"},
-                        new String[] {"very low", "low", "standard", "high", "very high"}), pct, " %", 0,
-                "WLA25 / Fitdays");
+        return ScaleInsight.norm(new double[] {20, 50, 80, 120, 160, 300}, ScaleInsight.LESS,
+                pick(bg, new String[] {"много ниско", "ниско", "норма", "повишено", "високо"},
+                        new String[] {"very low", "low", "standard", "elevated", "high"}), pct, " %", 0,
+                "WLA25 / Fitdays · XEMS 120 %");
     }
 
     public static ScaleInsight.Norm zoneMuscleNorm(double pct, boolean arm, boolean bg) {

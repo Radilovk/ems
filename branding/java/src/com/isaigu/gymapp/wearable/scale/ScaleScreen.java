@@ -671,8 +671,8 @@ public final class ScaleScreen {
                             "BMI only relates weight to height and does not tell muscle from fat. The build is rated "
                                     + "from body composition.");
                     bars.add(ScaleInsight.bmiNorm(m != null ? m.optDouble("bmi", Double.NaN) : Double.NaN, names(
-                            new String[] {"много нисък", "нисък", "норма", "наднормено тегло", "затлъстяване"},
-                            new String[] {"very low", "low", "normal", "above", "obese"})));
+                            new String[] {"много нисък", "нисък", "норма", "висок ИТМ", "много висок ИТМ"},
+                            new String[] {"very low", "low", "normal", "high BMI", "very high BMI"})));
                 } else if ("ready".equals(key)) {
                     title = tr("Готовност за тренировка", "Training readiness");
                     text = tr("Състоянието на тъканите спрямо личната база на клиента. При непълно възстановяване "

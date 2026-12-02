@@ -31,6 +31,9 @@ abstract class BluetensMedia {
 
     abstract void release();
 
+    /** Sounding now (a file playing; YouTube playing — not paused by the trainer in it, not buffering, not an ad). */
+    abstract boolean playing();
+
     /** Can start now (YouTube: the clip loaded, its start buffered). */
     boolean ready() {
         return true;
@@ -106,6 +109,15 @@ abstract class BluetensMedia {
         @Override
         int position() {
             return mp.getCurrentPosition();
+        }
+
+        @Override
+        boolean playing() {
+            try {
+                return mp.isPlaying();
+            } catch (Throwable e) {
+                return false;
+            }
         }
 
         @Override
@@ -199,6 +211,11 @@ abstract class BluetensMedia {
         }
 
         @Override
+        boolean playing() {
+            return t().state == BluetensTube.S_PLAYING;
+        }
+
+        @Override
         int duration() {
             int d = t().durationMs();
             return d > 0 ? d : track.song != null ? track.song.ms() : 0;
@@ -216,6 +233,9 @@ abstract class BluetensMedia {
 
         @Override
         boolean stalled() {
+            if (android.os.SystemClock.elapsedRealtime() - t().playAsked < 6000) {
+                return false;                                 // YouTube's own start-up buffering
+            }
             int s = t().state;
             return s == BluetensTube.S_BUFFERING || s == BluetensTube.S_AD;
         }

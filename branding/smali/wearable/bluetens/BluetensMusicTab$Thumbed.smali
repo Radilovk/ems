@@ -32,22 +32,22 @@
     .registers 5
 
     .prologue
-    .line 2222
+    .line 2414
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2223
+    .line 2415
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Thumbed;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    .line 2224
+    .line 2416
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Thumbed;->id:Ljava/lang/String;
 
-    .line 2225
+    .line 2417
     iput-object p3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Thumbed;->iv:Landroid/widget/ImageView;
 
-    .line 2226
+    .line 2418
     iput-object p4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Thumbed;->b:Landroid/graphics/Bitmap;
 
-    .line 2227
+    .line 2419
     return-void
 .end method
 
@@ -57,7 +57,7 @@
     .registers 5
 
     .prologue
-    .line 2231
+    .line 2423
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Thumbed;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Thumbed;->id:Ljava/lang/String;
@@ -68,6 +68,6 @@
 
     invoke-virtual {v0, v1, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->thumbed(Ljava/lang/String;Landroid/widget/ImageView;Landroid/graphics/Bitmap;)V
 
-    .line 2232
+    .line 2424
     return-void
 .end method

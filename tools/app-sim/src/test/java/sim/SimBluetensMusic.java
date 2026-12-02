@@ -116,6 +116,11 @@ public class SimBluetensMusic {
         Ui.shot(Ui.root(a), "rhythm-prep-tablet");
         src.invoke(music, 0);
 
+        call(music, "logDialog");
+        Ui.real(500);
+        Ui.shot(Ui.root(a), "rhythm-log");
+        List<android.view.View> ws = Ui.windows();
+        ws.get(ws.size() - 1).setVisibility(android.view.View.GONE);
         call(music, "settings");
         Ui.real(500);
         Ui.shot(Ui.root(a), "rhythm-settings");

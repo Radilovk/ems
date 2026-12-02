@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 352
+    .line 384
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 353
+    .line 385
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Retry;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
-    .line 354
+    .line 386
     return-void
 .end method
 
@@ -42,7 +42,7 @@
     .registers 2
 
     .prologue
-    .line 358
+    .line 390
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Retry;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->closed:Z
@@ -55,12 +55,12 @@
 
     if-nez v0, :cond_11
 
-    .line 359
+    .line 391
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Retry;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->connect()V
 
-    .line 361
+    .line 393
     :cond_11
     return-void
 .end method

@@ -267,7 +267,7 @@
     'ytm-mobile-topbar-renderer,#header-bar,header,ytm-pivot-bar-renderer,.watch-below-the-player,' +
     'ytm-single-column-watch-next-results-renderer,ytm-item-section-renderer,ytm-engagement-panel,' +
     'ytm-slim-video-metadata-section-renderer,.related-chips-slot-wrapper,ytm-companion-ad-renderer,' +
-    '#player-control-container,.player-controls-content,.ytp-unmute,.ytm-autonav-bar,ytm-paid-content-overlay-renderer' +
+    '.ytp-unmute,.ytm-autonav-bar,ytm-paid-content-overlay-renderer' +
     '{display:none!important}' +
     '#player-container-id,.player-container{position:fixed!important;left:0!important;top:0!important;' +
     'width:100vw!important;height:100vh!important;max-height:none!important;z-index:2147483000!important;background:#000!important}' +
@@ -284,11 +284,28 @@
   let V = null;
   let hold = true;                 // XEMS decides when it plays (YouTube's autoplay is held)
   let adMuted = false;
+  // A paused video is not buffered by YouTube: once per clip it plays a moment silently, then waits at 0, ready
+  let primed = false, priming = false;
+  function prime(v) {
+    primed = true;
+    priming = true;
+    const done = () => {
+      if (!priming) return;
+      priming = false;
+      try { v.pause(); v.currentTime = 0; if (!adMuted) v.muted = false; } catch (e) { /* */ }
+    };
+    const tu = () => { if (v.currentTime > 0.3) { v.removeEventListener('timeupdate', tu); done(); } };
+    v.addEventListener('timeupdate', tu);
+    setTimeout(done, 5000);
+    try { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => { priming = false; }); } catch (e) { priming = false; }
+  }
   const vid = () => {
     const v = document.querySelector('video');
     if (v && v !== V) {
       V = v;
-      v.addEventListener('play', () => { if (hold && !adShowing()) { try { v.pause(); } catch (e) { /* */ } } });
+      primed = false;
+      v.addEventListener('play', () => { if (hold && !priming && !adShowing()) { try { v.pause(); } catch (e) { /* */ } } });
+      v.addEventListener('loadstart', () => { primed = false; });
       v.addEventListener('ended', () => { if (L) learnEnd(); });
     }
     return V;
@@ -310,20 +327,43 @@
   // 0 none · 1 loading · 2 ready (paused) · 3 playing · 4 buffering · 5 ad · 6 ended · 7 error
   function state(v) {
     if (adShowing()) return 5;
+    if (priming) return 1;
     if (v.error) return 7;
     if (v.ended) return 6;
     if (!v.paused) return v.readyState < 3 ? 4 : 3;
-    return v.readyState >= 2 ? 2 : 1;
+    return v.readyState >= 1 && isFinite(v.duration) && v.duration > 0 ? 2 : 1;
   }
-  let lastRows = 0;
+  let lastRows = 0, lastInfo = 0;
+  /** Every 2 s: what the page shows — so the trainer's log says why a clip does not come (no video, an error). */
+  function info(b, v) {
+    const now = Date.now();
+    if (!b.info || now - lastInfo < 2000) return;
+    lastInfo = now;
+    const err = document.querySelector('.ytp-error,.ytm-player-error-message-renderer,ytm-player-error-message-renderer,.player-error-message');
+    const s = location.href.slice(0, 90) + ' · ' + (v ? 'video rs=' + v.readyState + ' paused=' + v.paused + ' t=' +
+      v.currentTime.toFixed(1) + ' muted=' + v.muted + (priming ? ' priming' : '') + (primed ? ' primed' : '') : 'няма <video>') +
+      (err ? ' · грешка: ' + (err.innerText || '').replace(/\s+/g, ' ').slice(0, 120) : '') +
+      ' · ' + (document.title || '').slice(0, 60);
+    try { b.info(s); } catch (e) { /* */ }
+    // the device's sound delay, measured by the browser (a Bluetooth speaker included) — the pads move by it
+    try {
+      if (!latCtx) latCtx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (latCtx.state === 'suspended' && V && !V.paused) latCtx.resume();
+      const l = ((latCtx.baseLatency || 0) + (latCtx.outputLatency || 0)) * 1000;
+      if (b.lat && latCtx.outputLatency > 0) b.lat(l);       // only a real measurement (a running context)
+    } catch (e) { /* */ }
+  }
+  let latCtx = null;
   function tick() {
     style();
     const b = B();
     const v = vid();
     if (!b) return;
+    info(b, v);
     if (!v) { b.t(-1, 0, 1, 1, videoId(), document.title || ''); return; }
     if (adShowing()) skipAd(v);
     else if (adMuted) { adMuted = false; v.muted = false; }
+    if (hold && !primed && !adShowing() && v.readyState >= 1) prime(v);
     b.t(v.currentTime, isFinite(v.duration) ? v.duration : 0, state(v), v.playbackRate, videoId(), document.title || '');
     const now = Date.now();
     if (L && L.rows.length && now - lastRows > 700) {
@@ -369,8 +409,8 @@
   }
 
   window.XEMSYT = {
-    play() { hold = false; const v = vid(); if (v) { if (ctx) ctx.resume(); if (out) out.gain.value = 1; v.play(); } },
-    pause() { hold = true; const v = vid(); if (v) v.pause(); },
+    play() { hold = false; primed = true; priming = false; const v = vid(); if (v) { if (ctx) ctx.resume(); if (out) out.gain.value = 1; v.muted = false; v.play(); } },
+    pause() { const v = vid(); if (v) v.pause(); },   // the trainer may play it again in YouTube itself: the pads follow
     seek(ms) { const v = vid(); if (v) v.currentTime = Math.max(0, ms / 1000); },
     rate(r) { const v = vid(); if (v) v.playbackRate = r; },
     learn(rate, silent) {
@@ -411,6 +451,8 @@
       src.connect(proc);
       proc.connect(ctx.destination);
       hold = false;
+      priming = false;
+      v.muted = false;
       v.playbackRate = rate;
       v.currentTime = 0;
       ctx.resume();

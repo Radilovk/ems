@@ -43,7 +43,18 @@ public final class BluetensShell {
     public static final long TIMEOUT_MS = 8000;
     public static final long KEEP_ALIVE_MS = 20000;
 
-    static final int VER = 1, BAT = 2, STAT = 3, MD5 = 4, CAT = 5, SSTA = 6, STR = 7, OSTO = 8, FLUSH = 9;
+    static final int VER = 1, BAT = 2, STAT = 3, MD5 = 4, CAT = 5, SSTA = 6, STR = 7, OSTO = 8, FLUSH = 9, LS = 10, RM = 11, PROBE = 12;
+    /**
+     * Read-only questions for a firmware's hidden commands (the vendor app only ever sends {@code >str} live): help
+     * screens and info. Never anything that writes, erases, resets or powers off.
+     */
+    static final String[] PROBES = {">help", ">?", ">h", ">cmd", ">cmds", ">list", ">info", ">mode", ">sdef", ">stat"};
+    /** After {@code >cat}: a pad that will not take the file says so at once ("1028: failure", Duo 3.0.12) — the bytes
+     *  wait this long, so a refused program never lands in its command line. */
+    static final long CAT_WAIT_MS = 450;
+    static final long LS_MS = 2500;
+    /** Our own files on a pad (the vendor's never start with X): what a full memory may lose. */
+    static final java.util.regex.Pattern OURS = java.util.regex.Pattern.compile("X[A-Z0-9_]{2,10}");
     static final long FLUSH_MS = 500;
 
     final Io io;
@@ -55,8 +66,49 @@ public final class BluetensShell {
     public int batteryMv = -1;
     public int strength;
     public boolean running;
+    /** Files this link put on the pad or found there (md5): never cleared to make room. */
+    final java.util.Set<String> keep = new java.util.HashSet<String>();
+    /** Round trip of a {@code >str} (sent → answered), ms, smoothed — "Ритъм" sends each strength half of it early. */
+    public int rttMs = 120;
+    long strSentAt;
+    /** "Ритъм" live: every strength change is a note in the log otherwise — 10 a second would bury the rest. */
+    public boolean quietStr;
+
+    /** The file the pad plays now (never removed to make room). */
+    String runningFile;
+    /** What is on the pad, as far as this link knows: file → md5 of its content (an upload or a matching md5). */
+    public final java.util.Map<String, String> have = new java.util.HashMap<String, String>();
+
+    /** This exact content is on the pad under this name. */
+    public boolean has(String file, byte[] content) {
+        return md5(content).equals(have.get(file));
+    }
+
+    /** An upload of this file is queued or on its way. */
+    public boolean sending(String file) {
+        if (cur != null && file.equals(cur.file) && (cur.kind == MD5 || cur.kind == CAT || cur.kind == LS)) {
+            return true;
+        }
+        for (Req r : queue) {
+            if (file.equals(r.file) && (r.kind == MD5 || r.kind == CAT)) {
+                return true;
+            }
+        }
+        return false;
+    }
     /** Files {@link #upload}ed and confirmed on the pad (same md5, or sent). */
     public int filesDone;
+    /** The conversation, newest last (→ sent, ← heard, ⌛ no answer): what the pad really says, for the trainer. */
+    public final List<String> log = new ArrayList<String>();
+    long t0 = System.currentTimeMillis();
+
+    void note(String s) {
+        long ms = System.currentTimeMillis() - t0;
+        log.add(String.format(Locale.ROOT, "%6.1f  %s", ms / 1000.0, s));
+        if (log.size() > 120) {
+            log.remove(0);
+        }
+    }
     /** Seconds the pad says the program has run (from {@code >stat}). */
     public int tickS;
     public boolean uploading;
@@ -81,6 +133,13 @@ public final class BluetensShell {
         final int kind;
         final String cmd;
         String file;
+        /** CAT: its bytes are on their way (after {@link #CAT_WAIT_MS} without a "no"). */
+        boolean sent;
+        /** CAT: the pad's memory was already cleared once for it. */
+        boolean cleaned;
+        /** LS: the upload to try again once the old files are gone. */
+        Req then;
+        final List<String> names = new ArrayList<String>();
         byte[] content;
         String md5;
         int value;
@@ -95,6 +154,31 @@ public final class BluetensShell {
     }
 
     // ------------------------------------------------------------------ what the screen asks
+
+    /** A pad that did not answer the first {@code >ver}: maybe still inside an unfinished upload — finish it once. */
+    boolean unstuck;
+    /** The largest program we ever send; finishing a stuck upload sends this many line ends. */
+    static final int STUCK_FILL = 13000;
+
+    /**
+     * Fill whatever upload the pad may be waiting for with line ends: a pad left inside {@code >cat} (bytes lost on
+     * the way) takes every command as file data and answers nothing until it has its bytes. The extra line ends are
+     * empty commands afterwards. Then the conversation starts again.
+     */
+    void unstick() {
+        note("⚠ падът не отговаря — може да е останал в качване; довършвам го");
+        queue.add(0, fill(STUCK_FILL));
+    }
+
+    /** {@code n} bytes that finish any upload still open: spaces, then one line end — the rest is one blank line. */
+    static Req fill(int n) {
+        Req f = new Req(FLUSH, "");
+        f.content = new byte[Math.max(2, n)];
+        java.util.Arrays.fill(f.content, (byte) ' ');
+        f.content[f.content.length - 2] = '\r';
+        f.content[f.content.length - 1] = '\n';
+        return f;
+    }
 
     /** Right after the link is up: firmware, battery, what runs. */
     public void hello() {
@@ -256,24 +340,123 @@ public final class BluetensShell {
         cur = queue.remove(0);
         int t = ++token;
         if (cur.kind == STR) {
-            send(">str " + cur.value);
+            strSentAt = System.currentTimeMillis();
+            if (quietStr) {
+                io.send(ascii(">str " + cur.value + "\r\n"));
+            } else {
+                send(">str " + cur.value);
+            }
         } else if (cur.kind == CAT) {
             uploading = true;
             ev.onUpload(this, true);
             send(cur.cmd);
-            io.send(cur.content);
+            io.later(new CatGo(this, t), CAT_WAIT_MS);          // the bytes, unless the pad says no at once
+        } else if (cur.kind == LS) {
+            send(">ls");
+            io.later(new Timeout(this, t), LS_MS);
+            return;
+        } else if (cur.kind == PROBE) {
+            send(cur.cmd);
+            io.later(new Timeout(this, t), 1500);            // collect every line it says, then the next
+            return;
         } else if (cur.kind == FLUSH) {
-            io.send(ascii("\r\n"));
-            io.later(new Timeout(this, t), FLUSH_MS);
+            io.send(cur.content != null ? cur.content : ascii("\r\n"));
+            io.later(new Timeout(this, t), FLUSH_MS + (cur.content != null ? cur.content.length * 2L : 0));
             return;
         } else {
             send(cur.cmd);
         }
-        long wait = TIMEOUT_MS + (cur.kind == CAT ? cur.content.length * 4L : 0);
+        long wait = TIMEOUT_MS + (cur.kind == CAT ? CAT_WAIT_MS + cur.content.length * 4L : 0);
         io.later(new Timeout(this, t), wait);
     }
 
+    void catGo(int t) {
+        if (t != token || cur == null || cur.kind != CAT || cur.sent) {
+            return;
+        }
+        cur.sent = true;
+        String head = new String(cur.content, 0, Math.min(cur.content.length, 120), java.nio.charset.StandardCharsets.US_ASCII);
+        note("→ [" + cur.content.length + " B] " + head + (cur.content.length > 120 ? "…" : ""));
+        io.send(cur.content);
+    }
+
+    /** A status that says no: negative (as the old firmware), or 1000 and up ("1002: failure", "1028: failure"). */
+    static boolean refused(int code) {
+        return code != Integer.MIN_VALUE && (code < 0 || code >= 1000);
+    }
+
+    /**
+     * The pad would not take a new file (Duo 3.0.12: "1028: failure" — its memory full of our older uploads): list its
+     * files, remove ours that this link does not use, then the same upload once more.
+     */
+    void makeRoom(Req failed) {
+        Req again = new Req(CAT, failed.cmd);
+        again.file = failed.file;
+        again.content = failed.content;
+        again.value = failed.value;
+        again.swap = failed.swap;
+        again.retried = failed.retried;
+        again.cleaned = true;
+        Req ls = new Req(LS, ">ls");
+        ls.then = again;
+        queue.add(0, ls);
+        note("⚠ устройството не прие нов файл — правя място (махам наши стари файлове)");
+    }
+
+    /** 🔎 Every probe in turn; whatever the pad answers (within 1.5 s each) goes into the log. */
+    public void probe() {
+        note("🔎 питам устройството за скрити команди (само четене)");
+        for (String c : PROBES) {
+            add(new Req(PROBE, c));
+        }
+    }
+
+    /**
+     * "Изчисти паметта" (the pad has no button for it): every file of ours goes, except the one playing; the vendor's
+     * programs stay. Files are uploaded again when needed (the md5 tells).
+     */
+    public void clearMemory() {
+        keep.clear();
+        if (running && runningFile != null) {
+            keep.add(runningFile);
+        }
+        add(new Req(LS, ">ls"));
+        note("🧹 чистя паметта — махам нашите файлове, програмите на производителя остават");
+    }
+
+    void lsDone(Req ls) {
+        java.util.Set<String> gone = new java.util.LinkedHashSet<String>();
+        for (String n : ls.names) {
+            if (!keep.contains(n) && (ls.then == null || !n.equals(ls.then.file))) {
+                gone.add(n);
+            }
+        }
+        // the big ones of "Ритъм", whether the list showed them or not
+        for (int i = 0; i < 30; i++) {
+            String n = String.format(Locale.ROOT, "XM%02d", i);
+            if (!keep.contains(n) && (ls.then == null || !n.equals(ls.then.file))) {
+                gone.add(n);
+            }
+        }
+        for (String n : new String[] {"XMRS", "XMUS"}) {
+            if (!keep.contains(n)) {
+                gone.add(n);
+            }
+        }
+        int at = 0;
+        for (String n : gone) {
+            Req rm = new Req(RM, ">rm " + n);
+            rm.file = n;
+            queue.add(at++, rm);
+        }
+        if (ls.then != null) {
+            queue.add(at, ls.then);
+        }
+        note("   файлове на устройството: " + ls.names + " → махам " + gone.size());
+    }
+
     void send(String s) {
+        note("→ " + s);
         io.send(ascii(s + "\r\n"));
     }
 
@@ -293,6 +476,18 @@ public final class BluetensShell {
             return;
         }
         Req r = cur;
+        if (r.kind == LS) {                                  // the list has no end line on every firmware: what came is it
+            cur = null;
+            token++;
+            lsDone(r);
+            next();
+            return;
+        }
+        if (r.kind == RM || r.kind == PROBE) {
+            done();
+            return;
+        }
+        note("⌛ без отговор: " + r.cmd);
         if (r.kind == FLUSH) {                               // nothing to say back is fine
             done();
             return;
@@ -300,6 +495,20 @@ public final class BluetensShell {
         if (r.kind == STR) {
             strength = r.value;                              // as the vendor app: assume it took
             ev.onStrength(this, strength, false);
+        }
+        if (r.kind == VER && !unstuck) {
+            unstuck = true;                                  // no answer to the very first question: unstick, ask again
+            cur = null;
+            token++;
+            queue.clear();
+            unstick();
+            hello();
+            return;
+        }
+        if (r.kind == CAT && r.sent) {
+            // an upload that never ended: the pad may still be counting bytes — finish it, or it stays deaf
+            queue.add(0, fill(r.content.length));
+            note("⚠ качването не завърши — довършвам го с празни редове");
         }
         if (r.kind == SSTA || r.kind == CAT || r.kind == MD5) {
             dropStart();
@@ -385,6 +594,9 @@ public final class BluetensShell {
         if (l.length() == 0) {
             return;
         }
+        if (!(quietStr && cur != null && cur.kind == STR)) {
+            note("← " + (l.length() > 90 ? l.substring(0, 90) + "…" : l));
+        }
         if (l.startsWith("NOTIFY ")) {
             notify(l.substring(7).trim());
             return;
@@ -427,6 +639,12 @@ public final class BluetensShell {
                 } else if (r.value == -1) {
                     filesDone++;
                 }
+                if (got.equals(r.md5)) {
+                    keep.add(r.file);
+                    have.put(r.file, r.md5);
+                } else {
+                    have.remove(r.file);
+                }
                 done();
                 break;
             }
@@ -436,26 +654,64 @@ public final class BluetensShell {
                     if (cur.value == -1) {
                         filesDone++;
                     }
+                    if (cur.file != null) {
+                        keep.add(cur.file);
+                        have.put(cur.file, md5(cur.content));
+                    }
                     done();
-                } else if (code < 0 && code != Integer.MIN_VALUE) {
+                } else if (refused(code)) {
                     Req r = cur;
-                    if (r.swap && !r.retried) {
+                    boolean early = !r.sent;
+                    r.sent = true;                           // no bytes after a "no"
+                    if (!early) {
+                        note("   (отказът дойде след програмата)");
+                    }
+                    if (!r.cleaned) {
+                        makeRoom(r);
+                    } else if (r.swap && !r.retried) {
                         // the pad would not take a file while running: the bytes we sent after >cat went into its
                         // command line — end that line, stop, then the newest swap again (from a stopped pad)
                         retrySwap(r);
                     } else {
                         dropStart();
                         endSwap();
-                        ev.onFailed(this, "cat");
+                        ev.onFailed(this, "full");
                     }
                     done();
                 }
                 break;
             }
+            case LS: {
+                if (status(l) != Integer.MIN_VALUE && !l.matches("X[A-Z0-9_]{2,10}.*")) {
+                    Req r = cur;
+                    cur = null;
+                    token++;
+                    lsDone(r);                               // the removals go first, then the upload again
+                    next();
+                } else {
+                    java.util.regex.Matcher m = OURS.matcher(l);
+                    while (m.find()) {
+                        cur.names.add(m.group());
+                    }
+                }
+                break;
+            }
+            case PROBE:
+                break;                                       // the line is in the log already; the timer moves on
+            case RM:
+                if (status(l) != Integer.MIN_VALUE) {
+                    have.remove(cur.file);
+                    done();
+                }
+                break;
             case SSTA: {
                 int code = status(l);
                 if (code != Integer.MIN_VALUE) {
-                    if (code >= 0) {                         // the vendor app takes any status as started
+                    if (code >= 0 && code < 1000) {          // the vendor app takes any status as started (not "1xxx: failure")
+                        if (cur.file != null) {
+                            keep.add(cur.file);
+                            runningFile = cur.file;
+                        }
                         boolean was = running;
                         running = true;
                         strength = 1;
@@ -482,6 +738,8 @@ public final class BluetensShell {
             case STR: {
                 int v = strengthOf(l);
                 if (v >= 0) {
+                    int rtt = (int) Math.max(10, Math.min(1000, System.currentTimeMillis() - strSentAt));
+                    rttMs = (rttMs * 7 + rtt) / 8;
                     strength = v;
                     ev.onStrength(this, v, false);
                     done();
@@ -489,7 +747,9 @@ public final class BluetensShell {
                 break;
             }
             case FLUSH:
-                done();
+                if (cur.content == null) {
+                    done();                                  // a filling waits its time: the pad's reply to it is not the next one's
+                }
                 break;
             case OSTO:
                 if (status(l) != Integer.MIN_VALUE) {
@@ -665,6 +925,21 @@ public final class BluetensShell {
     }
 
     // ------------------------------------------------------------------ named runnables (dx: no anonymous classes)
+
+    static final class CatGo implements Runnable {
+        final BluetensShell s;
+        final int t;
+
+        CatGo(BluetensShell s, int t) {
+            this.s = s;
+            this.t = t;
+        }
+
+        @Override
+        public void run() {
+            s.catGo(t);
+        }
+    }
 
     static final class Timeout implements Runnable {
         final BluetensShell s;

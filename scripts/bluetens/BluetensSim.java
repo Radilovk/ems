@@ -1,6 +1,7 @@
 import com.isaigu.gymapp.wearable.bluetens.BluetensAdvert;
 import com.isaigu.gymapp.wearable.bluetens.BluetensBeat;
 import com.isaigu.gymapp.wearable.bluetens.BluetensLibrary;
+import com.isaigu.gymapp.wearable.bluetens.BluetensLive;
 import com.isaigu.gymapp.wearable.bluetens.BluetensLok;
 import com.isaigu.gymapp.wearable.bluetens.BluetensMaps;
 import com.isaigu.gymapp.wearable.bluetens.BluetensMusic;
@@ -76,6 +77,18 @@ public final class BluetensSim {
         boolean mute;
         /** Firmware variants we cannot rule out: no upload while running; a stop line when a new program starts. */
         boolean busyCat;
+        /** Lose this many bytes of the next upload (a dropped BLE write): the pad then waits for them for ever. */
+        int lose;
+        /** Bytes the pad can hold (Duo 3.0.12: a new file past it → "1028: failure"). */
+        int capacity = Integer.MAX_VALUE;
+
+        int used() {
+            int s = 0;
+            for (byte[] f : files.values()) {
+                s += f.length;
+            }
+            return s;
+        }
         boolean stopOnSwitch;
         int stopsSent;
         final Random rnd = new Random(7);
@@ -84,6 +97,10 @@ public final class BluetensSim {
         public void send(byte[] data) {
             for (byte b : data) {
                 if (catLeft > 0) {
+                    if (lose > 0) {
+                        lose--;                           // never arrives
+                        continue;
+                    }
                     catBuf.write(b);
                     if (--catLeft == 0) {
                         files.put(catName, catBuf.toByteArray());
@@ -107,6 +124,9 @@ public final class BluetensSim {
         }
 
         void command(String c) {
+            if (c.trim().length() == 0) {
+                return;                                   // an empty line: nothing (what the FLUSH relies on)
+            }
             log.add(c);
             if (mute) {
                 return;
@@ -124,6 +144,16 @@ public final class BluetensSim {
                 answer(f == null ? "-2: no such file" : BluetensShell.md5(f).toLowerCase());
             } else if (">cat".equals(k) && busyCat && running != null) {
                 answer("-5: busy");
+            } else if (">cat".equals(k) && !files.containsKey(p[1])
+                    && used() + Integer.parseInt(p[2].substring(3)) > capacity) {
+                answer("1028: failure");                  // as the owner's Duo: a new file does not fit
+            } else if (">ls".equals(k)) {
+                for (Map.Entry<String, byte[]> f : files.entrySet()) {
+                    answer(f.getKey() + " " + f.getValue().length);
+                }
+                answer("0: ok");
+            } else if (">rm".equals(k)) {
+                answer(files.remove(p[1]) != null ? "0: ok" : "1002: failure");
             } else if (">cat".equals(k)) {
                 catName = p[1];
                 catLeft = Integer.parseInt(p[2].substring(3));
@@ -232,6 +262,196 @@ public final class BluetensSim {
     }
 
     // ------------------------------------------------------------------ tests
+
+    /** A write lost in the middle of an upload leaves the pad deaf; the shell finishes it and the pad talks again. */
+    static void stuck() {
+        Pad pad = new Pad();
+        Ev ev = new Ev();
+        BluetensShell sh = new BluetensShell(pad, ev, false);
+        pad.shell = sh;
+        sh.hello();
+        advance(1000);
+        byte[] big = new byte[9000];
+        java.util.Arrays.fill(big, (byte) '|');
+        pad.lose = 20;
+        sh.filesDone = 0;
+        sh.upload("XM00", big);
+        advance(120000);
+        check(pad.catLeft == 0, "stuck upload finished by the shell (pad still waits for " + pad.catLeft + ")");
+        check(sh.filesDone == 0, "a broken upload is not counted");
+        sh.version = "";
+        sh.hello();
+        advance(3000);
+        check("1.3.12".equals(sh.version), "the pad answers again after the unstick: " + sh.version);
+        if (!"1.3.12".equals(sh.version)) {
+            for (String l : sh.log) {
+                System.out.println("LOG " + l);
+            }
+            System.out.println("PADLOG " + pad.log + " catLeft " + pad.catLeft + " in=" + pad.in.length());
+        }
+        sh.upload("XM00", big);
+        advance(60000);
+        check(sh.filesDone == 1 && java.util.Arrays.equals(pad.files.get("XM00"), big), "second upload whole");
+        // a pad already stuck when we link (left so by an earlier session): the first >ver unsticks it
+        Pad p2 = new Pad();
+        Ev e2 = new Ev();
+        BluetensShell s2 = new BluetensShell(p2, e2, false);
+        p2.shell = s2;
+        p2.catName = "OLD";
+        p2.catLeft = 4000;
+        p2.catBuf = new java.io.ByteArrayOutputStream();
+        s2.hello();
+        advance(90000);
+        check("1.3.12".equals(s2.version) && p2.catLeft == 0, "stuck at link → unstuck, version " + s2.version);
+        boolean noted = false;
+        for (String l : s2.log) {
+            noted |= l.contains("заклещ") || l.contains("довършвам");
+        }
+        check(noted, "the log says what happened");
+    }
+
+    /** A full pad (the owner's Duo): the shell clears our older files it does not use and uploads again. */
+    static void full() {
+        Pad pad = new Pad();
+        Ev ev = new Ev();
+        BluetensShell sh = new BluetensShell(pad, ev, false);
+        pad.shell = sh;
+        pad.capacity = 12000;
+        byte[] old = new byte[5000];
+        java.util.Arrays.fill(old, (byte) '|');
+        pad.files.put("XM00", old);
+        pad.files.put("XM01", old.clone());
+        pad.files.put("AEB_A", new byte[1500]);              // the vendor's: must stay
+        sh.hello();
+        advance(1000);
+        byte[] prog = BluetensShell.ascii(BluetensPrograms.build(BluetensPrograms.ACTIVATE, 10).build());
+        byte[] big = new byte[3000];
+        java.util.Arrays.fill(big, (byte) '|');
+        sh.start("XACT10", big);
+        advance(60000);
+        check(java.util.Arrays.equals(pad.files.get("XACT10"), big), "full pad: uploaded after making room");
+        check(pad.files.containsKey("AEB_A"), "the vendor's file stays");
+        check(!pad.files.containsKey("XM00") || !pad.files.containsKey("XM01"), "our old files gave room");
+        check("XACT10".equals(pad.running), "and it runs: " + pad.running);
+        boolean early = true;
+        for (String c : pad.log) {
+            early &= !c.startsWith("V1D16") && !c.startsWith("|");
+        }
+        check(early, "no program bytes in the command line after a refusal: " + pad.log);
+        // nothing of ours to remove: a clear failure, not a hang
+        Pad p2 = new Pad();
+        Ev e2 = new Ev();
+        BluetensShell s2 = new BluetensShell(p2, e2, false);
+        p2.shell = s2;
+        p2.capacity = 1000;
+        p2.files.put("AEB_A", new byte[900]);
+        s2.hello();
+        advance(1000);
+        s2.start("XACT10", prog.length > 200 ? prog : big);
+        advance(60000);
+        check(e2.failed.contains("full"), "full and nothing to remove → 'full': " + e2.failed);
+        check(p2.files.containsKey("AEB_A"), "vendor file kept");
+        sh.stop();
+        advance(2000);
+        sh.clearMemory();
+        advance(20000);
+        check(pad.files.containsKey("AEB_A") && pad.files.containsKey("XACT10") == false, "clear: ours gone, vendor's kept "
+                + pad.files.keySet());
+    }
+
+    /** "Ритъм" as a stream: two slots on the pad; the next 30 s go into the free one while the other plays. */
+    static void stream() {
+        Pad pad = new Pad();
+        Ev ev = new Ev();
+        BluetensShell sh = new BluetensShell(pad, ev, false);
+        pad.shell = sh;
+        pad.capacity = 7000;                                  // a small memory: two parts and a little
+        sh.hello();
+        advance(1000);
+        float[][] s = live(180, 140, new Random(3));
+        BluetensMusic.Song song = BluetensMusic.analyse(db(s[0]), s[1], s[2], s[0].length);
+        java.util.List<byte[]> parts = new java.util.ArrayList<byte[]>();
+        int max = 0;
+        for (int from = 0; from < song.ms(); from += 30000) {
+            BluetensMusic.Result r = BluetensMusic.part(song, from, Math.min(song.ms(), from + 30000), 1,
+                    new BluetensMusic.Frame(from == 0 ? BluetensMusic.LEAD_MS : 0, from == 0 ? 0 : 300, 8000));
+            parts.add(BluetensShell.ascii(r.text));
+            max = Math.max(max, r.text.length());
+        }
+        check(max < 3500, "a 30 s part is small: " + max + " B");
+        sh.upload("XMA", parts.get(0));
+        sh.upload("XMB", parts.get(1));
+        advance(30000);
+        check(sh.has("XMA", parts.get(0)) && sh.has("XMB", parts.get(1)), "two parts before the start");
+        sh.start("XMA", parts.get(0));
+        advance(2000);
+        check("XMA".equals(pad.running), "part 1 plays");
+        for (int i = 1; i < parts.size(); i++) {
+            String f = i % 2 == 0 ? "XMA" : "XMB";
+            if (i >= 2) {
+                sh.upload(f, parts.get(i));                    // while the other slot plays
+                advance(15000);
+            }
+            check(sh.has(f, parts.get(i)), "part " + (i + 1) + " on the pad while part " + i + " plays");
+            sh.play(f, 20);
+            advance(2000);
+            check(f.equals(pad.running) && pad.strength == 20, "part " + (i + 1) + " plays at the same strength");
+        }
+        check(pad.used() <= pad.capacity, "never more than the memory holds: " + pad.used());
+        System.out.println("stream: " + parts.size() + " parts of ≤ " + max + " B through 2 slots");
+    }
+
+    /** "Ритъм" live: four sensations on the pad, the right one switched in before each hit, the strength per 20 ms. */
+    static void liveDrive() {
+        for (int k = 0; k < 4; k++) {
+            String bt = BluetensLive.program(k).build();
+            check(bt.length() < 60 && Math.abs(BluetensLok.parse(bt).ms() - 3600000) < 40000,
+                    "sensation " + k + ": tiny, about an hour: " + bt + " " + BluetensLok.parse(bt).ms());
+        }
+        float[][] s = live(120, 140, new Random(5));
+        BluetensMusic.Song song = BluetensMusic.analyse(db(s[0]), s[1], s[2], s[0].length);
+        BluetensMusic.Result r = BluetensMusic.part(song, 0, song.ms(), 1, new BluetensMusic.Frame(0, 0, 0));
+        BluetensLive.Drive d = BluetensLive.drive(r, 1);
+        check(d.n == (song.ms() + 19) / 20, "a level per 20 ms: " + d.n);
+        int[] kinds = new int[4];
+        int onsets = 0, onBeat = 0;
+        for (int w = 1; w < d.n; w++) {
+            if (d.level[w] >= 60 && d.level[w - 1] < 60) {
+                onsets++;
+                kinds[d.kind[w]]++;
+                double eighths = w * 20 / (30000.0 / 140);
+                onBeat += Math.abs(eighths - Math.round(eighths)) * (30000.0 / 140) < 45 ? 1 : 0;
+            }
+        }
+        check(kinds[BluetensLive.K_BASS] > 50 && kinds[BluetensLive.K_MID] > 50, "bass and punch both: "
+                + java.util.Arrays.toString(kinds));
+        check(onBeat > onsets * 0.7, "hits start on the beat grid (eighths, ±45 ms): " + onBeat + "/" + onsets);
+        int strong = 0;
+        for (int w = 0; w < d.n; w++) {
+            if (w >= 50 && d.level[w - 50] >= 60) {
+                strong--;
+            }
+            strong += d.level[w] >= 60 ? 1 : 0;
+            check(strong <= 20, "fatigue: ≤ 400 ms strong a second, at " + w);
+            if (strong > 20) {
+                break;
+            }
+        }
+        // the switch before a hit: the next hit and its sensation are found in the quiet before it
+        int switches = 0, kindNow = -1;
+        for (int ms = 0; ms < song.ms(); ms += 20) {
+            int[] nx = BluetensLive.nextHit(d, ms, 700);
+            if (BluetensLive.level(d, ms) < BluetensLive.STRONG && nx != null && nx[1] != kindNow && nx[0] - ms >= 260) {
+                kindNow = nx[1];
+                switches++;
+            }
+        }
+        check(switches > 40, "the sensation follows the music: " + switches + " switches in 2 min");
+        check(BluetensLive.strength(0, 30) == 1 && BluetensLive.strength(100, 30) == 30
+                && BluetensLive.strength(50, 30) == 15 && BluetensLive.strength(100, 80) == 60, "strength under the maximum");
+        System.out.println("live: " + onsets + " hits (" + onBeat + " on the beat), sensations " + java.util.Arrays.toString(kinds)
+                + ", " + switches + " switches");
+    }
 
     static void shellFlow() {
         Pad pad = new Pad();
@@ -925,6 +1145,10 @@ public final class BluetensSim {
         parsing();
         adverts();
         shellFlow();
+        stuck();
+        full();
+        stream();
+        liveDrive();
         liveSwap();
         faceWidth();
         File out = new File(a.length > 0 ? a[0] : ".");

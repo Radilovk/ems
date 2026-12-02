@@ -116,6 +116,47 @@ of it mixes into the training screen. The owner has a classic pad and a Duo.
   - **Only on an unlocked (admin) tablet** (`SuitStandard.unlocked()`): a locked tablet has no dock tile, no menu row,
     and `BluetensScreen.open` does nothing.
 - Not done yet: no device test (protocol from the vendor app only); `>mode` (async, Eurocept) is not sent.
+- **1.1.613 (owner: "no manual sync — it must correct itself, precisely, in real time"; "not one frequency for the
+  whole rhythm"):** four sensation programs on the pad (uploaded once, ~25 B each, an hour): `XKB` deep thump 50 Hz ·
+  250 µs, `XKM` punch 100 Hz · 200 µs, `XKH` tingle 5 ms of 1 kHz × 25/s · 150 µs, `XKL` melody taps 8/s · 180 µs.
+  `BluetensLive.drive` per **20 ms**: level + sensation (bass / punch hold 80 ms, highs 40 ms lighter, melody faint;
+  ≤ 400 ms strong a second). Every 20 ms: `position − audio latency + RTT/2 + 40 ms` → level; **before each main hit**
+  (bass ↔ punch) the pads are switched to its program (`>ssta` + `>str 1`, ≈ 2 RTT) once the hit before has ended —
+  highs ride on the current program (an eighth-note hat is closer than a switch takes); only-highs passages get the
+  tingle. Sync is **measured, never set**: the pads' `>str` round trip (EMA), YouTube's audio output latency from the
+  page (WebAudio `baseLatency + outputLatency` of a running context — Bluetooth speakers included), a file's from
+  Android (`AudioManager.getOutputLatency`, 120 ms if unknown). The manual "Звук спрямо тялото" is gone. Test:
+  `liveDrive()` — 140 BPM live clip: every hit on the eighth grid, bass + punch + tingle, ~2 switches a second.
+- **Third test (owner, 1.1.611): "terrible sync — the file is reloaded every time; neither the start nor the stop is
+  on time; YouTube must be started again by hand".** Rendering the music into files was the wrong model for this pad:
+  every start / pause / seek / next part = an upload (~700 B/s) + `>ssta` (restarts). **1.1.612 — live** (`BluetensLive`),
+  as Music EMS drives the suit: one base program (`XBASE`, 50 Hz · 200 µs, an hour, 22 B — uploaded once, md5 after),
+  and the music **as the strength**: every 40 ms the media's own clock (file or YouTube — whatever the trainer does in
+  YouTube's own controls, now visible) → the map's level per 100 ms (`BluetensLive.drive`: bass / mid hit = its felt
+  level, highs lighter, melody faint, 0 between; ≤ 4 strong windows a second) read at `position − 120 ms (sound) + RTT/2
+  (the pad's measured `>str` round trip, ~70–100 ms) + 40 ms (muscle) − sync` → each person's strength = level × their
+  maximum (sent only on a change; 1 = nothing). − / + and "Всички" set the maximum (🔒 as before). Start = `>ssta XBASE`
+  + play; pause / seek / resume / next song = the media only. Lost: the per-hit frequency and width (the pad has no live
+  command for them) — the beat, the dynamics and the timing are what the strength carries. Test: `liveDrive()`.
+- **Second device test (owner's log, Duo 3.0.12, 1.1.610):** `>md5 XACT10` → `1002: failure` (no file); `>cat XACT10
+  -l=84` → `1028: failure` at once — **a new file is refused when the memory is full** (filled by the earlier "Ритъм"
+  parts); rewriting an existing file (`XLIVA`) works, so "На живо" and the face (files already there) ran, "Готови"
+  did not. Codes are 4-digit on this firmware (0 = ok, 3 = end of cat, 1000+ = failure). 1.1.611: (1) `refused()` = a
+  negative or 1000+ code; (2) the program's bytes wait 450 ms after `>cat` and are not sent after a refusal (before,
+  they landed in the command line); (3) on a refusal `>ls`, `>rm` of **our** files (`X…`; the vendor's never start
+  with X) that this link does not use, then the upload once more; (4) "🧹 Изчисти паметта" in the log window (the pad
+  has no button for it); (5) "Ритъм" as a **stream**: 30 s parts (≈ 2–3 KB), only two on the pad (`XMA` / `XMB`), the
+  next one sent while the other plays — a training of any length, never more than ~6 KB in the pad. Tested offline:
+  `full()`, `stream()` in `BluetensSim` (a 7 KB pad).
+- **First device test (owner's Duo, 1.1.607–608, 2026-12-02): uploads of the "Ритъм" parts (~10 KB) never finished, and
+  after that the plain Bluetens page did not work either.** Cause (1.1.609): `BluetensLink.pump` dropped a 20-byte write
+  when Android refused it (GATT busy) and sent the next one — rare with small programs, near certain over 500 writes. A
+  pad that misses bytes of a `>cat` keeps counting: every later command is file data to it, it answers nothing — deaf
+  until power-off. Fix: a piece leaves the queue only once delivered (refused → the same bytes again after 40 ms, up to
+  100×; a write that returns an error → again, up to 3×). Recovery: an upload with no "end of cat" is finished with
+  spaces + one line end of its own length (`BluetensShell.fill`); a pad that does not answer the first `>ver` after
+  linking gets 13 000 of them (stuck from an earlier session), then the hello again. The pads' conversation is in
+  `BluetensShell.log` (the "Ритъм" readiness chips open it). Offline test: `stuck()` in `BluetensSim`.
 
 ## Music in the muscles (1.1.603–607-ai) — tab "Музика"
 Owner, 2026-12-01: "the same engine as Music EMS on Bluetens — the most real feel of the music in the muscles,

@@ -32,6 +32,9 @@ public final class VrBridge {
 
     public static synchronized void attach(Context context) {
         trainingOpen = trainingOpen || !held;
+        if (receiver != null && context != null) {
+            VrCoach.bind(receiver, context);            // the training screen opened over a held receiver
+        }
         if (receiver != null || context == null) {
             return;
         }
@@ -40,8 +43,10 @@ public final class VrBridge {
             VrTelemetryReceiver r = new VrTelemetryReceiver(context, new VrHapticRouter());
             r.setControl(new VrControl());              // the game's own impulse dock (XEMS Studio)
             r.setZoneSink(new VrZoneRouter());          // zone hits from the bHaptics listener (bhaptics-spy/)
+            r.setViewSink(new VrCoach());               // the trainer's pult: the game's VIEW in, CMDs out
             r.start();
             receiver = r;
+            VrCoach.bind(r, context);
             WearableBleDiagLog.log("vr", "listening udp " + VrWire.PORT);
         } catch (Throwable t) {
             XemsGuard.report("VrBridge.attach", t);
@@ -58,6 +63,7 @@ public final class VrBridge {
         if (r == null) {
             return;
         }
+        VrCoach.unbind();
         try {
             r.stop();                                   // a linked headset → onVrLink(false) → suit to 0
         } catch (Throwable t) {

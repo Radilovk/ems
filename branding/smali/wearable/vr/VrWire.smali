@@ -4,6 +4,28 @@
 
 
 # static fields
+.field public static final CMD_FINISH:I = 0x4
+
+.field public static final CMD_LEVEL:I = 0x5
+
+.field public static final CMD_MARK:I = 0x9
+
+.field public static final CMD_PAUSE:I = 0x2
+
+.field public static final CMD_RECENTER:I = 0x1
+
+.field public static final CMD_ROOM:I = 0xa
+
+.field public static final CMD_SAY:I = 0x6
+
+.field public static final CMD_SKIP:I = 0x7
+
+.field public static final CMD_START:I = 0x3
+
+.field public static final CMD_TRACK:I = 0x8
+
+.field public static final CMD_TUTORIAL:I = 0xb
+
 .field public static final CTRL_FLOOR:I = 0x3
 
 .field public static final CTRL_PAUSE:I = 0x1
@@ -40,6 +62,8 @@
 
 .field public static final HF_PCM:I = 0x8
 
+.field public static final LEN_CMD:I = 0x64
+
 .field public static final LEN_CTRL:I = 0x20
 
 .field public static final LEN_HAPTIC:I = 0x28
@@ -51,6 +75,8 @@
 .field public static final LEN_STATE:I = 0x30
 
 .field public static final LEN_STOP:I = 0x1c
+
+.field public static final LEN_VIEW:I = 0xa8
 
 .field public static final LEN_ZHIT:I = 0x40
 
@@ -74,6 +100,8 @@
 
 .field public static final T_ACK:I = 0x81
 
+.field public static final T_CMD:I = 0x84
+
 .field public static final T_CTRL:I = 0x5
 
 .field public static final T_HAPTIC:I = 0x1
@@ -87,6 +115,8 @@
 .field public static final T_STATE:I = 0x83
 
 .field public static final T_STOP:I = 0x2
+
+.field public static final T_VIEW:I = 0x7
 
 .field public static final T_ZHIT:I = 0x6
 

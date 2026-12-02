@@ -13,9 +13,12 @@ ROOT = Path(__file__).resolve().parents[1]
 DECOMPILED = ROOT / "build" / "decompiled"
 MANIFEST = DECOMPILED / "AndroidManifest.xml"
 PERMISSIONS = ("android.permission.WAKE_LOCK", "android.permission.CHANGE_WIFI_MULTICAST_STATE",
-               "android.permission.INTERNET")
+               "android.permission.INTERNET",
+               "android.permission.SYSTEM_ALERT_WINDOW")   # the trainer's pult floating over Meta's cast (VrCoachOverlay)
+HORIZON = "com.oculus.twilight"                            # Meta Horizon: seen by the pult (Android 11+ package visibility)
 VR_CLASSES = ("VrTelemetryReceiver", "VrHapticRouter", "VrDrive", "VrPulses", "VrNoiseGate", "VrZones", "VrBridge", "VrMainCall",
-              "VrSettings", "VrPanel", "VrZoneRouter", "VrZoneMap", "VrZoneHit", "VrHitPanel", "VrHitSettings", "VrHitParams")
+              "VrSettings", "VrPanel", "VrZoneRouter", "VrZoneMap", "VrZoneHit", "VrHitPanel", "VrHitSettings", "VrHitParams",
+              "VrView", "VrCoach", "VrTwinView", "VrCoachScreen", "VrCoachOverlay")
 CALLS = {
     "wearable/NotifyWearableBridge.smali": (
         "Lcom/isaigu/gymapp/wearable/vr/VrBridge;->attach(Landroid/content/Context;)V",
@@ -36,6 +39,10 @@ CALLS = {
     "wearable/vr/VrZoneRouter.smali": (             # zone hits (bHaptics listener) → suit channels + the Mastogo unit
         "Lcom/isaigu/gymapp/wearable/vr/VrPulses;->pulse(IFJZZJ)V",
         "Lcom/isaigu/gymapp/wearable/mastogo/MastogoScreen;->vrHit(J)V",
+    ),
+    "wearable/vr/VrBridge.smali": (                 # the trainer's pult: VIEWs in, CMDs out (VrCoach)
+        "Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->setViewSink(Lcom/isaigu/gymapp/wearable/vr/VrViewSink;)V",
+        "Lcom/isaigu/gymapp/wearable/vr/VrCoach;->bind(Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;Landroid/content/Context;)V",
     ),
     "wearable/vr/VrZones.smali": (
         "Lcom/isaigu/gymapp/train/model/TrainItem;->partsDisabled:[Z",
@@ -73,6 +80,9 @@ def main() -> int:
             raise RuntimeError("AndroidManifest: <application not found")
         text = text.replace(marker, f'<uses-permission android:name="{perm}"/>\n    {marker}', 1)
         added.append(perm.rsplit(".", 1)[1])
+    if f'android:name="{HORIZON}"' not in text:
+        text = text.replace("<application", f'<queries><package android:name="{HORIZON}"/></queries>\n    <application', 1)
+        added.append("queries " + HORIZON)
     MANIFEST.write_text(text, encoding="utf-8")
     print("AndroidManifest: VR bridge permissions " + (", ".join(added) + " added" if added else "already there"))
 

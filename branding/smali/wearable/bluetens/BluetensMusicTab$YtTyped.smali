@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 2475
+    .line 2698
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2476
+    .line 2699
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$YtTyped;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    .line 2477
+    .line 2700
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$YtTyped;->in:Landroid/widget/EditText;
 
-    .line 2478
+    .line 2701
     return-void
 .end method
 
@@ -47,7 +47,7 @@
     .registers 5
 
     .prologue
-    .line 2482
+    .line 2705
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$YtTyped;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$YtTyped;->in:Landroid/widget/EditText;
@@ -66,6 +66,6 @@
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytAdded(Ljava/lang/String;)V
 
-    .line 2483
+    .line 2706
     return-void
 .end method

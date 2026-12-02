@@ -93,6 +93,8 @@ final class BluetensMusicTab {
         boolean learnFail;
         /** Level and sensation per 20 ms ({@link BluetensLive#drive}) — what the pads get while it plays. */
         BluetensLive.Drive drive;
+        /** The song's beats on the pad's tempo ({@link BluetensMetro#grid}); null = no steady beat. */
+        float[] grid;
     }
 
     static final class Part {
@@ -980,16 +982,26 @@ final class BluetensMusicTab {
         d.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
         LinearLayout c = XemsUi.card(v.a);
         c.setPadding(dp(22), dp(20), dp(22), dp(20));
-        c.addView(XemsUi.text(v.a, tr("Усещане", "Feel"), 18, XemsUi.TEXT, true));
-        c.addView(XemsUi.segmented(v.a, new String[] {tr("Само ударите", "Beats only"), tr("Цялата музика", "The whole music")},
+        c.addView(XemsUi.text(v.a, tr("Темпо", "Tempo"), 18, XemsUi.TEXT, true));
+        String[] tempi = new String[BluetensMetro.TEMPI.length];
+        int ti = 0;
+        for (int i = 0; i < tempi.length; i++) {
+            tempi[i] = BluetensMetro.TEMPI[i] == 0 ? tr("На песента", "The song's") : String.valueOf(BluetensMetro.TEMPI[i]);
+            if (BluetensMetro.TEMPI[i] == tempo()) {
+                ti = i;
+            }
+        }
+        c.addView(XemsUi.segmented(v.a, tempi, ti, new Tempo(this)), XemsUi.matchWrap(v.a, 10));
+        c.addView(XemsUi.text(v.a, tr("Устройството държи ритъма само, по своя часовник; музиката леко се ускорява или "
+                + "забавя (тонът остава), за да падне точно върху него.", "The pad keeps the beat on its own clock; the music "
+                + "is sped up or slowed a little (pitch kept) to land on it."), 12.5f, XemsUi.MUTED, false),
+                XemsUi.matchWrap(v.a, 6));
+        c.addView(XemsUi.text(v.a, tr("Усещане", "Feel"), 18, XemsUi.TEXT, true), XemsUi.matchWrap(v.a, 16));
+        c.addView(XemsUi.segmented(v.a, new String[] {tr("Само ударите", "Beats only"), tr("Удари + фон", "Beats + background")},
                 feel, new Feel(this)), XemsUi.matchWrap(v.a, 10));
-        c.addView(XemsUi.text(v.a, tr("„Цялата музика“ добавя и мелодията между ударите — по-бързо и по-леко при светъл звук, "
-                + "по-бавно и по-дълбоко при тъмен.", "“The whole music” adds the melody between the hits."), 12.5f, XemsUi.MUTED,
-                false), XemsUi.matchWrap(v.a, 6));
-        c.addView(XemsUi.text(v.a, tr("Синхронът се нагласява сам през цялото време: мери колко бързо отговаря всяко "
-                + "устройство и колко закъснява звукът на таблета или колоната.", "Sync adjusts itself all the time: each "
-                + "pad's answer time and the sound's delay are measured."), 12.5f, XemsUi.MUTED, false),
-                XemsUi.matchWrap(v.a, 16));
+        c.addView(XemsUi.text(v.a, tr("Силен удар на всеки бийт (50 Hz); „фон“ добавя леки потупвания между тях — на "
+                + "шестнайсетините.", "A strong hit on every beat (50 Hz); “background” adds light taps on the 16ths."),
+                12.5f, XemsUi.MUTED, false), XemsUi.matchWrap(v.a, 16));
         TextView ok = XemsUi.button(v.a, tr("Готово", "Done"), XemsUi.PRIMARY);
         ok.setOnClickListener(new Close(d));
         c.addView(ok, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52)));
@@ -1673,6 +1685,10 @@ final class BluetensMusicTab {
         }
         padFail.clear();
         parts = out;
+        padMs = BluetensMetro.padBeatMs(tempo(), order.get(0).song.beat);
+        for (Track t : order) {
+            t.grid = t.song != null ? BluetensMetro.grid(t.song.beat, padMs) : null;
+        }
         signature = sig.toString();
         if (!v.running) {
             v.fillPrograms();
@@ -1698,20 +1714,18 @@ final class BluetensMusicTab {
             if (p.link.state != BluetensLink.READY || (f != null && f >= 2)) {
                 continue;
             }
-            for (int k = 0; k < BluetensLive.KINDS.length; k++) {
-                String file = BluetensLive.KINDS[k];
-                if (sh.has(file, kindBytes(k)) || sh.sending(file)) {
-                    continue;
-                }
-                String key = p.link.mac + "#" + file;
-                Integer n = tries.get(key);
-                if (n != null && n >= 3) {
-                    padFail.put(p.link.mac, 2);
-                    break;
-                }
-                tries.put(key, n != null ? n + 1 : 1);
-                sh.upload(file, kindBytes(k));                 // once — four tiny programs; then the music is live
+            String file = BluetensMetro.FILE;
+            if (sh.has(file, baseBytes()) || sh.sending(file)) {
+                continue;
             }
+            String key = p.link.mac + "#" + file + "#" + padMs + "#" + feel;
+            Integer n = tries.get(key);
+            if (n != null && n >= 3) {
+                padFail.put(p.link.mac, 2);
+                continue;
+            }
+            tries.put(key, n != null ? n + 1 : 1);
+            sh.upload(file, baseBytes());                      // once — one tiny metronome; then nothing is uploaded
         }
         renderInfo();
     }
@@ -1726,6 +1740,16 @@ final class BluetensMusicTab {
         }
         feel = f;
         prefs.edit().putInt("music_feel", f).apply();
+        rebuild();
+        v.fillPrograms();
+        v.render();
+    }
+
+    void tempo(int bpm) {
+        if (v.running || bpm == tempo()) {
+            return;
+        }
+        prefs.edit().putInt("metro_bpm", bpm).apply();
         rebuild();
         v.fillPrograms();
         v.render();
@@ -1754,18 +1778,31 @@ final class BluetensMusicTab {
 
     // ------------------------------------------------------------------ run — live: one base program, the music as strength
 
-    /** The muscle's lead: a contraction peaks 40–60 ms after the change. */
-    static final int BODY_LEAD_MS = 40;
     /** Per pad (mac): the person's maximum (− / + and "Всички" set it), and the strength last sent. */
     final Map<String, Integer> maxOf = new HashMap<String, Integer>();
     final Map<String, Integer> sentOf = new HashMap<String, Integer>();
+    final Map<String, Long> sentAt = new HashMap<String, Long>();
     boolean pendingStart;
     int liveLevel;
-    /** The sensation the pads play now, and when they were last switched. */
-    int padKind;
-    long switchedAt;
     static int localLatency = -1;
     long lastNote;
+    // ---- the metronome (BluetensMetro): the pad keeps the beat, the music follows it
+    /** The pad's ms a beat (from the tempo chosen, or the first song's). */
+    int padMs = BluetensMetro.beatMs(140f);
+    final Map<String, BluetensMetro.Clock> clocks = new HashMap<String, BluetensMetro.Clock>();
+    /** Per pad: the >ssta / >stat answers already given to its clock. */
+    final Map<String, Long> seenSsta = new HashMap<String, Long>(), seenStat = new HashMap<String, Long>();
+    final Map<String, Long> realignAt = new HashMap<String, Long>();
+    final Map<String, Integer> realigns = new HashMap<String, Integer>();
+    final BluetensMetro.Lock lock = new BluetensMetro.Lock();
+    long speedAt, seekAt, pollAt;
+    boolean toldForeign;
+    static final int POLL_MS = 60, STR_EVERY_MS = 400;
+
+    /** The tempo chosen in ⚙ (0 = the first song's own). */
+    int tempo() {
+        return prefs.getInt("metro_bpm", 0);
+    }
 
     /** A line in every running pad's log (the live session: switches, and once a second where it stands). */
     void note(String s) {
@@ -1776,31 +1813,22 @@ final class BluetensMusicTab {
         }
     }
 
-    static byte[][] kindBytes;
+    String bytesKey = "";
+    byte[] bytes;
 
-    static byte[] kindBytes(int k) {
-        if (kindBytes == null) {
-            byte[][] b = new byte[BluetensLive.KINDS.length][];
-            for (int i = 0; i < b.length; i++) {
-                b[i] = BluetensShell.ascii(BluetensLive.program(i).build());
-            }
-            kindBytes = b;
-        }
-        return kindBytes[k];
-    }
-
+    /** The metronome for this tempo and feel (taps between the hits with "Удари + фон"). */
     byte[] baseBytes() {
-        return kindBytes(BluetensLive.K_BASS);
+        String k = padMs + "/" + feel;
+        if (bytes == null || !k.equals(bytesKey)) {
+            bytes = BluetensShell.ascii(BluetensMetro.program(padMs, feel == BluetensMusic.FEEL_FULL).build());
+            bytesKey = k;
+        }
+        return bytes;
     }
 
-    /** All four sensations are on the pad. */
+    /** The metronome is on the pad. */
     boolean hasBase(BluetensShell sh) {
-        for (int k = 0; k < BluetensLive.KINDS.length; k++) {
-            if (!sh.has(BluetensLive.KINDS[k], kindBytes(k))) {
-                return false;
-            }
-        }
-        return true;
+        return sh.has(BluetensMetro.FILE, baseBytes());
     }
 
     int maxFor(BluetensScreen.Pad p) {
@@ -1819,10 +1847,17 @@ final class BluetensMusicTab {
         for (BluetensScreen.Pad p : v.pads) {
             if (p.link.state == BluetensLink.READY) {
                 p.link.shell.quietStr = true;
-                p.link.shell.start(BluetensLive.KINDS[BluetensLive.K_BASS], baseBytes());
+                p.link.shell.quietStat = true;
+                p.link.shell.start(BluetensMetro.FILE, baseBytes());
             }
         }
-        padKind = BluetensLive.K_BASS;
+        clocks.clear();
+        seenSsta.clear();
+        seenStat.clear();
+        realignAt.clear();
+        realigns.clear();
+        lock.reset();
+        toldForeign = false;
         v.render();
     }
 
@@ -1850,9 +1885,82 @@ final class BluetensMusicTab {
         }
         player = BluetensMedia.open(this, order.get(0));
         surfaceChanged();
-        startMedia();
+        long wait = firstBeatWait(order.get(0));
+        note(String.format(Locale.ROOT, "♪ метроном %d ms (%.1f BPM) · песен %s · музиката тръгва след %d ms", padMs,
+                60000f / padMs, order.get(0).grid != null ? String.format(Locale.ROOT, "%.1f BPM",
+                order.get(0).song.beat.bpm) : "без ясен ритъм", wait));
+        if (wait > 0) {
+            main.postDelayed(new StartMedia(this, tok), wait);
+        } else {
+            startMedia();
+        }
         main.postDelayed(new Watch(this, tok), 40);
         v.fillPrograms();
+    }
+
+    /**
+     * ms to wait before the music starts so its first beat is heard on a beat the pad gives (felt): the pad started
+     * at the middle of its >ssta round trip; the song's first beat sounds start + its delay + the sound's delay.
+     */
+    long firstBeatWait(Track t) {
+        BluetensMetro.Clock c = masterClock();
+        if (t == null || t.grid == null || c == null || player == null) {
+            return 0;
+        }
+        long now = BluetensShell.nowMs();
+        float sp = BluetensMetro.clampf((t.grid.length > 1 ? t.grid[1] - t.grid[0] : padMs) / (float) padMs, 0.88f, 1.12f);
+        long felt = c.t0() + BluetensMetro.BODY_LEAD_MS;
+        long heardAfter = player.startLatency() + audioLatency() + syncMs + Math.round(t.grid[0] / sp);
+        long at = felt - heardAfter;
+        while (at < now + 30) {
+            at += padMs;
+        }
+        return Math.min(padMs + 30, at - now);
+    }
+
+    /** The first running pad that knows its start: the music follows its beat. */
+    BluetensMetro.Clock masterClock() {
+        for (BluetensScreen.Pad p : v.pads) {
+            if (p.link.shell.running) {
+                BluetensMetro.Clock c = clockOf(p.link.shell, p.link.mac);
+                if (c.known()) {
+                    return c;
+                }
+            }
+        }
+        return null;
+    }
+
+    /** The pad's clock, fed with what its shell heard since the last look. */
+    BluetensMetro.Clock clockOf(BluetensShell sh, String mac) {
+        BluetensMetro.Clock c = clocks.get(mac);
+        if (c == null) {
+            c = new BluetensMetro.Clock();
+            clocks.put(mac, c);
+        }
+        Long ss = seenSsta.get(mac);
+        if (sh.sstaGotMs != 0 && (ss == null || ss != sh.sstaGotMs)) {
+            seenSsta.put(mac, sh.sstaGotMs);
+            c.started(sh.sstaSentMs, sh.sstaGotMs);
+            if (mac.equals(masterMac())) {
+                lock.reset();
+            }
+        }
+        Long st = seenStat.get(mac);
+        if (sh.statGotMs != 0 && sh.statGotMs > sh.sstaGotMs && (st == null || st != sh.statGotMs)) {
+            seenStat.put(mac, sh.statGotMs);
+            c.stat(sh.statSentMs, sh.statGotMs, sh.tickExact, sh.tickFraction);
+        }
+        return c;
+    }
+
+    String masterMac() {
+        for (BluetensScreen.Pad p : v.pads) {
+            if (p.link.shell.running) {
+                return p.link.mac;
+            }
+        }
+        return "";
     }
 
     void surfaceChanged() {
@@ -1952,66 +2060,127 @@ final class BluetensMusicTab {
         if (pendingStart && player != null && player.ready()) {
             startMedia();
         }
+        long now = BluetensShell.nowMs();
         boolean on = player != null && !paused && player.playing();
         Track t = current();
-        int level = 0;
-        int rtt = 0, n = 0;
+        // ---- every pad's clock; >stat whenever its line is free
         for (BluetensScreen.Pad p : v.pads) {
-            if (p.link.shell.running) {
-                rtt += p.link.shell.rttMs;
-                n++;
+            BluetensShell sh = p.link.shell;
+            if (!sh.running || p.link.state != BluetensLink.READY) {
+                continue;
+            }
+            clockOf(sh, p.link.mac);
+            if (sh.idle() && now - pollAt >= POLL_MS / Math.max(1, v.pads.size())) {
+                pollAt = now;
+                sh.statNow();
             }
         }
-        rtt = n > 0 ? rtt / n : 120;
-        if (on && t != null && t.drive != null) {
-            // what is heard now + what the pad will do by the time this command acts — all measured, nothing to set
-            int ms = player.position() - audioLatency() + rtt / 2 + BODY_LEAD_MS;
-            level = BluetensLive.level(t.drive, ms);
-            // the next hit's sensation, switched in the quiet before it (a switch = >ssta + >str ≈ 2 round trips)
-            int need = 2 * rtt + 60;
-            int[] next = BluetensLive.nextHit(t.drive, ms, need + 500);
-            long nowMs = SystemClock.elapsedRealtime();
-            if (level < BluetensLive.STRONG && next != null && next[1] != padKind && next[0] - ms >= need
-                    && nowMs - switchedAt > 150) {
-                padKind = next[1];
-                switchedAt = nowMs;
-                note(String.format(Locale.ROOT, "♪ %.2f s → %s за удар в %.2f s (rtt %d, звук %d)", ms / 1000.0,
-                        BluetensLive.KINDS[padKind], next[0] / 1000.0, rtt, audioLatency()));
-                for (BluetensScreen.Pad p : v.pads) {
-                    BluetensShell sh = p.link.shell;
-                    if (sh.running && p.link.state == BluetensLink.READY) {
-                        sh.play(BluetensLive.KINDS[padKind], 1);
-                        sentOf.put(p.link.mac, 1);
-                    }
+        BluetensMetro.Clock master = masterClock();
+        if (master != null && master.tickForeign && !toldForeign) {
+            toldForeign = true;
+            note("♪ tick не брои от старта — фазата е само от ssta (±" + master.doubt() + " ms)");
+        }
+        // ---- the music on the pad's beat
+        int level = 0;
+        float heard = 0f;
+        if (on && t != null) {
+            int pos = player.position();
+            heard = pos - (audioLatency() + syncMs) * player.speedSet;
+            if (t.grid != null && master != null) {
+                long t0 = master.t0() + BluetensMetro.BODY_LEAD_MS;
+                float sp = lock.update(now, heard, t.grid, t0, padMs);
+                if (player instanceof BluetensMedia.Local && Math.abs(lock.rawError) > 90 && now - seekAt > 3000
+                        && now - speedAt > 300) {
+                    // far off (a start, a move, the next song): jump the music onto the beat; small ones by speed
+                    seekAt = now;
+                    int to = Math.max(0, Math.round(pos + lock.rawError * player.speedSet));
+                    note(String.format(Locale.ROOT, "♪ фаза %+.0f ms → музиката скача на %.2f s", lock.rawError, to / 1000.0));
+                    player.seekTo(to);
+                    lock.reset();
+                } else if (Math.abs(sp - player.speedSet) > 0.0015f && now - speedAt > 250) {
+                    speedAt = now;
+                    player.speed(sp);
+                }
+            } else if (Math.abs(player.speedSet - 1f) > 0.0005f) {
+                player.speed(1f);
+            }
+            // how loud about now: the strongest felt level over the next beat
+            if (t.drive != null) {
+                for (int ms = 0; ms < padMs; ms += BluetensLive.STEP_MS) {
+                    level = Math.max(level, BluetensLive.level(t.drive, (int) heard + ms));
                 }
             }
         }
         liveLevel = level;
-        long nowW = SystemClock.elapsedRealtime();
-        if (on && nowW - lastNote >= 1000) {
-            lastNote = nowW;
-            note(String.format(Locale.ROOT, "♪ клип %.2f s · ниво %d · rtt %d · звук %d · %s", player.position() / 1000.0,
-                    level, rtt, audioLatency(), BluetensLive.KINDS[padKind]));
+        if (on && now - lastNote >= 1000) {
+            lastNote = now;
+            note(String.format(Locale.ROOT, "♪ %.2f s · пад %.1f BPM · песен %s · скорост %.3f · фаза %s · часовник %s ±%d (rtt %d, tick−ssta %+d, %d сек.) · ниво %d",
+                    heard / 1000.0, 60000f / padMs, t != null && t.grid != null ? String.format(Locale.ROOT, "%.1f",
+                    60000f * lock.base / padMs) : "—", player.speedSet, t != null && t.grid != null && master != null
+                    ? String.format(Locale.ROOT, "%+.0f ms%s", lock.error, lock.locked ? " ✓" : "") : "—",
+                    master == null ? "—" : master.fromTick() ? "tick" : "ssta", master != null ? master.doubt() : 0,
+                    master != null ? master.sstaRtt : 0, master != null ? master.tickVsSsta() : 0,
+                    master != null ? master.edges : 0, level));
         }
+        // ---- strength: slow (loud / quiet parts); the beat itself is in the pad's program
+        String mm = masterMac();
         for (BluetensScreen.Pad p : v.pads) {
             BluetensShell sh = p.link.shell;
             if (!sh.running || p.link.state != BluetensLink.READY) {
                 continue;
             }
             int max = maxFor(p);
-            int s = BluetensLive.strength(level, max);
+            int s = on ? BluetensMetro.strength(level, max) : 1;
             Integer last = sentOf.get(p.link.mac);
-            if (last == null || last != s) {
+            Long at = sentAt.get(p.link.mac);
+            if ((last == null || last != s) && (s == 1 || at == null || now - at >= STR_EVERY_MS)) {
                 sh.strength(s);
                 sentOf.put(p.link.mac, s);
+                sentAt.put(p.link.mac, now);
             }
             Integer was = strongest.get(p.link.mac);
             strongest.put(p.link.mac, Math.max(was != null ? was : 0, max));
+            if (master != null && !p.link.mac.equals(mm)) {
+                realign(p, master, now);
+            }
         }
         headNow();
         renderClock();
         video.renderFull();
         main.postDelayed(new Watch(this, tok), BluetensLive.STEP_MS);
+    }
+
+    /**
+     * A second pad started a little apart from the first (one BLE line after the other): once both clocks are sure,
+     * it is started again so its beat lands on the first pad's — its >ssta sent half a round trip before that beat.
+     */
+    void realign(BluetensScreen.Pad p, BluetensMetro.Clock master, long now) {
+        BluetensMetro.Clock c = clocks.get(p.link.mac);
+        if (c == null || !c.known() || master.doubt() > 40 || c.doubt() > 40) {
+            return;
+        }
+        float d = BluetensMetro.wrap(c.t0() - master.t0(), padMs);
+        Long at = realignAt.get(p.link.mac);
+        Integer n = realigns.get(p.link.mac);
+        if (Math.abs(d) <= 25 || (at != null && now - at < 5000) || (n != null && n >= 5)) {
+            return;
+        }
+        realignAt.put(p.link.mac, now);
+        realigns.put(p.link.mac, n != null ? n + 1 : 1);
+        int half = Math.max(10, c.sstaRtt / 2);
+        long beat = master.t0();
+        long k = (now + half + 60 - beat + padMs - 1) / padMs;
+        long sendAt = beat + k * padMs - half;
+        note(String.format(Locale.ROOT, "♪ %s е %+.0f ms от първото — пускам го отново в такт", p.name.getText(), d));
+        main.postDelayed(new Realign(this, p, token), Math.max(0, sendAt - now));
+    }
+
+    void realignNow(BluetensScreen.Pad p) {
+        BluetensShell sh = p.link.shell;
+        if (v.running && sh.running && p.link.state == BluetensLink.READY) {
+            Integer s = sentOf.get(p.link.mac);
+            sh.play(BluetensMetro.FILE, s != null ? s : 1);
+        }
     }
 
     /**
@@ -2180,7 +2349,12 @@ final class BluetensMusicTab {
         playing = false;
         for (BluetensScreen.Pad p : v.pads) {
             p.link.shell.quietStr = false;
+            p.link.shell.quietStat = false;
         }
+        if (tube != null) {
+            tube.speed(1);                                    // the metronome's speed stays with the page otherwise
+        }
+        lock.reset();
     }
 
     void syncChange(int dir) {
@@ -2215,6 +2389,55 @@ final class BluetensMusicTab {
     }
 
     // ------------------------------------------------------------------ named callbacks (dx: no anonymous classes)
+
+    static final class StartMedia implements Runnable {
+        final BluetensMusicTab m;
+        final int tok;
+
+        StartMedia(BluetensMusicTab m, int tok) {
+            this.m = m;
+            this.tok = tok;
+        }
+
+        @Override
+        public void run() {
+            if (tok == m.token) {
+                m.startMedia();
+            }
+        }
+    }
+
+    static final class Realign implements Runnable {
+        final BluetensMusicTab m;
+        final BluetensScreen.Pad p;
+        final int tok;
+
+        Realign(BluetensMusicTab m, BluetensScreen.Pad p, int tok) {
+            this.m = m;
+            this.p = p;
+            this.tok = tok;
+        }
+
+        @Override
+        public void run() {
+            if (tok == m.token) {
+                m.realignNow(p);
+            }
+        }
+    }
+
+    static final class Tempo implements XemsUi.OnIndex {
+        final BluetensMusicTab m;
+
+        Tempo(BluetensMusicTab m) {
+            this.m = m;
+        }
+
+        @Override
+        public void onIndex(int index) {
+            m.tempo(BluetensMetro.TEMPI[index]);
+        }
+    }
 
     static final class Log implements View.OnClickListener {
         final BluetensMusicTab m;

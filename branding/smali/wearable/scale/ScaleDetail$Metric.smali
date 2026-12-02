@@ -49,25 +49,25 @@
     .registers 7
 
     .prologue
-    .line 327
+    .line 336
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 316
+    .line 325
     const-wide/high16 v0, 0x7ff8000000000000L    # Double.NaN
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Metric;->value:D
 
-    .line 317
+    .line 326
     const-string v0, ""
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Metric;->unit:Ljava/lang/String;
 
-    .line 318
+    .line 327
     const/4 v0, 0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Metric;->decimals:I
 
-    .line 320
+    .line 329
     const-string v0, ""
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Metric;->subBg:Ljava/lang/String;
@@ -76,12 +76,12 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Metric;->subEn:Ljava/lang/String;
 
-    .line 322
+    .line 331
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Metric;->status:I
 
-    .line 325
+    .line 334
     const-string v0, ""
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Metric;->whatBg:Ljava/lang/String;
@@ -90,19 +90,19 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Metric;->whatEn:Ljava/lang/String;
 
-    .line 328
+    .line 337
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Metric;->key:Ljava/lang/String;
 
-    .line 329
+    .line 338
     iput p2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Metric;->group:I
 
-    .line 330
+    .line 339
     iput-object p3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Metric;->bg:Ljava/lang/String;
 
-    .line 331
+    .line 340
     iput-object p4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Metric;->en:Ljava/lang/String;
 
-    .line 332
+    .line 341
     return-void
 .end method
 
@@ -114,7 +114,7 @@
     .prologue
     const-wide/high16 v2, 0x4024000000000000L    # 10.0
 
-    .line 335
+    .line 344
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Metric;->value:D
 
     invoke-static {v0, v1}, Ljava/lang/Double;->isNaN(D)Z
@@ -145,7 +145,7 @@
 
     goto :goto_c
 
-    .line 336
+    .line 345
     :cond_1c
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Metric;->value:D
 

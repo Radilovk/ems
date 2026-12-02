@@ -162,6 +162,27 @@ numeric comparison is done the clean way: **one weigh-in → our page and Unique
 standing** (the `scale` log keeps the raw impedances) → calibrate where they differ.
 **Next:** a weigh-in on the PS577 with the tablet (Unique Health closed) → `scale` log (`rx L …`, `L result …`).
 
+### BH270 read statically — what was taken, what was left (1.1.619-ai)
+The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, no execution needed:
+- **Calibration** `z_trim_leFu_CF577` (product 1): 5 segments → 6 hand/foot paths (`Impedance5To6`), × 12 factors
+  0.90–0.94 (20 kHz paths 0–5, 100 kHz 6–11), back (`Impedance6To5`). Taken: `ScaleLefu.trim`. The PS577 may be
+  product 5 (`CF577_2`, bh5) — its factors differ by ≤ 2 % per path; not verified.
+- **Core** = one TBW regression (no sex, no age): trunk re-weighted `0.4·Zt + 48 + 0.006·ΣZarms + 0.012·ΣZlegs`
+  (0.1 Ω), then `542.736 − 6.152·H + 0.246·W10 + H²·(−3350/Zt20 + 8560/Zt100 − 35040/ΣA20 − 822210/ΣL20 +
+  266460/ΣA100 + 807250/ΣL100 + 201.221) − 0.445·BMI10`, clamp 25–72.5 % W; FFM = TBW/0.733 (≤ 0.97 W).
+  Taken: `ScaleLefu.tbw` / `fatPct`, float in the vendor's order (matches a separate float32 port to 0.1 kg).
+  **Use:** for `lf` readings `ScaleModel.fatPct` = mean(Sun 2003, BH270) for both sexes — BH270 replaces WLA25
+  (iComon's equation for the P1 electrodes). Kalman, Janssen, the WLA25 chain from the smoothed fat stay.
+- **Everything else is a fixed fraction**, so left: ICW = 0.631·TBW − 1.33, ECW = 0.369·TBW + 1.33 (no ρ —
+  our readiness from ρ carries real information, theirs none); protein 0.275·TBW − 1.36; mineral = W − TBW − fat −
+  protein; bone 0.812·mineral − 0.24; cell mass 0.905·TBW; SMM linear in FFM; BMR Katch–McArdle (same as ours);
+  visceral = linear in Zt, PBF, W; WHR = 1.129 + 0.206·BMI10 + 0.158·Zt100 (a guess from BMI, not shown);
+  segment fat = linear in total fat split L/R by Z100 (ours is per segment).
+- **Added to our page** (the parameters that carry information): limb muscle index (ALMI, kg/m², EWGSOP2
+  sarcopenia cut-off 7.0 / 5.5, tile `almi` under "Мускулатура"), heart rate through the PS577's handles
+  (frame 11 bits 6–7, stored `hr`, tile "Пулс на кантара"; standing, so **not** fed into physical age).
+  Stored: `lf` = 1 (Lefu reading), `hr`.
+
 ## EMS use (1.1.286-ai)
 1. **Readiness → today's strength.** `ScaleInsight.readiness`: per segment Δρ = ρ / median(ρ of up to 8 earlier
    measurements ≥ 6 h before) − 1; arms weigh 0.7 (they get a fraction of the current). Worst ≥ 1.2 % → ×0.85,

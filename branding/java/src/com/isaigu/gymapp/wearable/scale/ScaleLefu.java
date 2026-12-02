@@ -99,6 +99,97 @@ public final class ScaleLefu {
         return (f[i] & 0xFFL) | (f[i + 1] & 0xFFL) << 8 | (f[i + 2] & 0xFFL) << 16 | (f[i + 3] & 0xFFL) << 24;
     }
 
+    // ------------------------------------------------------------------ the vendor's body model (BH270)
+
+    /**
+     * Lefu's per-device calibration of the CF577 (BestHealth's {@code z_trim_leFu_CF577}, product 1 of
+     * {@code libbh2BodyComposition.so}): the five segments become the six electrode paths a hand-to-foot meter
+     * sees (foot–foot, hand–hand, LA–LL, RA–RL, RA–LL, LA–RL), each path is scaled by its factor (20 kHz paths
+     * 0–5, 100 kHz 6–11), and back to segments. The factors (0.90–0.94) are the hardware's own offset against the
+     * vendor's reference meter; they matter for the vendor's equation below, which was fitted on trimmed values.
+     */
+    static final double[] TRIM_CF577 = {0.9381, 0.9027, 0.9211, 0.9208, 0.9226, 0.9193, 0.9231, 0.9165, 0.921,
+            0.9195, 0.9221, 0.9184};
+
+    /** Segments in the vendor's order (RA, LA, trunk, RL, LL), Ω×10 → trimmed, the same order. Integer as theirs. */
+    static int[] trim(int[] s, int off) {
+        int[] p = {s[3] + s[4], s[0] + s[1], s[1] + s[2] + s[4], s[0] + s[2] + s[3], s[0] + s[2] + s[4],
+                s[1] + s[2] + s[3]};
+        for (int i = 0; i < 6; i++) {
+            p[i] = (int) (p[i] * (float) TRIM_CF577[off + i] + 0.5f) & 0xFFFF;
+        }
+        int[] o = new int[5];
+        o[4] = (2 * p[0] + p[2] - p[3] + p[4] - p[5]) >> 2;
+        o[3] = (2 * p[0] - p[2] + p[3] - p[4] + p[5]) >> 2;
+        o[0] = (2 * p[1] - p[2] + p[3] + p[4] - p[5]) >> 2;
+        o[1] = (2 * p[1] + p[2] - p[3] - p[4] + p[5]) >> 2;
+        o[2] = (p[2] + p[3] - p[1] - p[0]) >> 1;
+        return o;
+    }
+
+    /** Ω by {@link ScaleProtocol} index → Ω×10 in the vendor's order; null when a segment is missing. */
+    static int[] vendorOrder(double[] z) {
+        int[] idx = {ScaleProtocol.RIGHT_ARM, ScaleProtocol.LEFT_ARM, ScaleProtocol.TRUNK, ScaleProtocol.RIGHT_LEG,
+                ScaleProtocol.LEFT_LEG};
+        int[] o = new int[5];
+        for (int i = 0; i < 5; i++) {
+            double v = z[idx[i]];
+            if (Double.isNaN(v) || v <= 0) {
+                return null;
+            }
+            o[i] = (int) Math.round(v * 10);
+        }
+        return o;
+    }
+
+    /**
+     * Total body water, kg, by BestHealth's BH270 (the InBody-270-style equation in the Unique Health app, read from
+     * {@code libbh2BodyComposition.so}): trimmed segments, the trunk re-weighted with the limbs
+     * (0.4·Zt + 4.8 Ω + 0.006·ΣZarms + 0.012·ΣZlegs), then one regression over height, weight, BMI and the six
+     * 1/Z terms at both frequencies, clamped to 25–72.5 % of the weight. No sex and no age in it. NaN when the
+     * vendor's own gates refuse the reading (weight 10–200 kg, height 90–220 cm, trunk 5–100 Ω, limbs 100–700 Ω).
+     */
+    public static double tbw(ScaleProtocol.Reading r, int heightCm) {
+        int[] a = vendorOrder(r.z20), b = vendorOrder(r.z100);
+        int w10 = (int) Math.round(r.weightKg * 10);
+        if (a == null || b == null || w10 < 100 || w10 > 2000 || heightCm < 90 || heightCm > 220) {
+            return Double.NaN;
+        }
+        for (int[] z : new int[][] {a, b}) {
+            if (z[2] < 50 || z[2] > 1000) {
+                return Double.NaN;
+            }
+            for (int i : new int[] {0, 1, 3, 4}) {
+                if (z[i] < 1000 || z[i] > 7000) {
+                    return Double.NaN;
+                }
+            }
+        }
+        a = trim(a, 0);
+        b = trim(b, 6);
+        a[2] = (int) (a[2] * 0.4f + 48 + (a[0] + a[1]) * 0.006f + (a[3] + a[4]) * 0.012f);
+        b[2] = (int) (b[2] * 0.4f + 48 + (b[0] + b[1]) * 0.006f + (b[3] + b[4]) * 0.012f);
+        // float, in the vendor's order of operations — the result matches theirs to the 0.1 kg
+        float h2 = (float) (heightCm * heightCm) / 10000f;
+        int bmi10 = (int) (w10 / h2);
+        float t = (542.736f - 6.152f * heightCm) + 0.246f * w10 + h2 * -3350f / a[2] + h2 * 8560f / b[2]
+                + h2 * -35040f / (a[0] + a[1]) + h2 * -822210f / (a[3] + a[4]) + h2 * 266460f / (b[0] + b[1])
+                + h2 * 807250f / (b[3] + b[4]) + 201.221f * h2;
+        t -= 0.445f * bmi10;
+        t = Math.max((int) (0.25f * w10 + 0.5f), Math.min((int) (0.725f * w10 + 0.5f), t));
+        return (int) (t + 0.5f) / 10.0;
+    }
+
+    /** Body fat %, BH270: fat-free mass = water / 0.733 (at most 97 % of the weight). NaN as {@link #tbw}. */
+    public static double fatPct(ScaleProtocol.Reading r, int heightCm) {
+        double tbw = tbw(r, heightCm);
+        if (Double.isNaN(tbw)) {
+            return Double.NaN;
+        }
+        double ffm = Math.min(tbw / 0.733, 0.97 * r.weightKg);
+        return 100 * (r.weightKg - ffm) / r.weightKg;
+    }
+
     // ------------------------------------------------------------------ FFF3 reader
 
     /** One weigh-in as the frames build it. */
@@ -192,6 +283,8 @@ public final class ScaleLefu {
             r.weightKg = kg;
             r.stable = true;
             r.result = true;
+            r.lefu = true;
+            r.bpm = bpm;
             if (failMask == 0 && complete8()) {
                 for (int i = 0; i < 5; i++) {
                     r.z20[i] = z20[i] / 10.0;

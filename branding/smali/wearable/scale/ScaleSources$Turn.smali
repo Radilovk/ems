@@ -27,13 +27,13 @@
     .registers 2
 
     .prologue
-    .line 479
+    .line 492
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 480
+    .line 493
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleSources$Turn;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleSources;
 
-    .line 481
+    .line 494
     return-void
 .end method
 
@@ -47,7 +47,7 @@
 
     const/4 v2, 0x0
 
-    .line 485
+    .line 498
     sub-int v0, p4, p2
 
     if-lez v0, :cond_20
@@ -67,7 +67,7 @@
 
     if-eq v0, v3, :cond_20
 
-    .line 486
+    .line 499
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleSources$Turn;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleSources;
 
     sub-int v3, p5, p3
@@ -79,23 +79,23 @@
     :goto_1b
     iput-boolean v1, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleSources;->portrait:Z
 
-    .line 487
+    .line 500
     invoke-virtual {p1, p0}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
-    .line 489
+    .line 502
     :cond_20
     return-void
 
     :cond_21
     move v0, v2
 
-    .line 485
+    .line 498
     goto :goto_d
 
     :cond_23
     move v1, v2
 
-    .line 486
+    .line 499
     goto :goto_1b
 .end method
 
@@ -103,11 +103,11 @@
     .registers 2
 
     .prologue
-    .line 493
+    .line 506
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleSources$Turn;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleSources;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleSources;->build()V
 
-    .line 494
+    .line 507
     return-void
 .end method

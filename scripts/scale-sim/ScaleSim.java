@@ -599,7 +599,7 @@ public final class ScaleSim {
             ok("athletic owner: healthy weight above the BMI-22 one", c.target > 77.7);
             eq("muscle control 0 for an athletic man", c.muscle, 0, 0.001);
             java.util.List<ScaleDetail.Metric> ms = ScaleDetail.metrics(e, true, 40, 175, true);
-            ok("analysis: 13 tiles in 4 groups", ms.size() == 13);
+            ok("analysis: 14 tiles in 4 groups (+ limb muscle index)", ms.size() == 14);
             boolean match = true;
             for (ScaleDetail.Metric x : ms) {
                 if (x.norm != null && x.status == ScaleDetail.S_NONE && !Double.isNaN(x.value)) {
@@ -1156,7 +1156,7 @@ public final class ScaleSim {
         ok("L arms", r.add(lefuZ(0x03, z20[2], z100[2], z20[1], z100[1])) == ScaleLefu.Reader.IMPEDANCE);
         ok("L trunk + right leg", r.add(lefuZ(0x0C, z20[0], z100[0], z20[4], z100[4])) == ScaleLefu.Reader.IMPEDANCE);
         ok("L left leg", r.add(lefuZ(0x10, z20[3], z100[3], 0, 0)) == ScaleLefu.Reader.IMPEDANCE && r.complete8());
-        ok("L complete", r.add(hex("11 00 25 80 b2 1f 00 48 00 00 00 00 00 00 00 00")) == ScaleLefu.Reader.DONE);
+        ok("L complete", r.add(hex("11 00 a5 80 b2 1f 00 48 00 00 00 00 00 00 00 00")) == ScaleLefu.Reader.DONE);
         ScaleProtocol.Reading m = r.reading();
         eq("L kg", m.weightKg, 81.14, 1e-9);
         for (int i = 0; i < 5; i++) {
@@ -1167,6 +1167,37 @@ public final class ScaleSim {
         ScaleBody p1 = ScaleBody.of(reading(81.14, Double.NaN, z20, z100), true, 43, 180);
         ok("L → the same analysis as the P1 (" + (b == null ? "null" : b.fatKg + " kg fat") + ")", b != null
                 && b.fatKg == p1.fatKg && b.muscleKg == p1.muscleKg);
+        // the vendor's body model (BH270, libbh2BodyComposition.so) — checked against a separate Python port
+        int[] tr = ScaleLefu.trim(new int[] {3343, 3558, 232, 2419, 2420}, 0);
+        ok("L CF577 trim " + java.util.Arrays.toString(tr), java.util.Arrays.equals(tr, new int[] {3020, 3209, 235, 2263, 2275}));
+        int[] tr100 = ScaleLefu.trim(new int[] {2948, 3153, 190, 2202, 2188}, 6);
+        ok("L CF577 trim 100 " + java.util.Arrays.toString(tr100), java.util.Arrays.equals(tr100, new int[] {2704, 2887, 180, 2025, 2026}));
+        eq("L BH270 water", ScaleLefu.tbw(m, 180), 46.2, 1e-9);
+        eq("L BH270 fat %", ScaleLefu.fatPct(m, 180), 100 * (81.14 - 46.2 / 0.733) / 81.14, 1e-9);
+        ok("L BH270 refuses a bad trunk", Double.isNaN(ScaleLefu.tbw(reading(81.14, Double.NaN,
+                new double[] {200, 355.8, 334.3, 242, 241.9}, z100), 180)));
+        ok("L flagged", m.lefu && m.bpm == 72);
+        double sun = ScaleModel.fatPct(reading(81.14, Double.NaN, z20, z100), true, 43, 180);
+        double lf = ScaleModel.fatPct(m, true, 43, 180);
+        System.out.println("   L model fat: P1 path " + Math.round(sun * 10) / 10.0 + " %, Lefu (Sun + BH270) "
+                + Math.round(lf * 10) / 10.0 + " %, BH270 alone " + Math.round(ScaleLefu.fatPct(m, 180) * 10) / 10.0 + " %");
+        ok("L model = Sun + BH270, both sexes", Math.abs(ScaleModel.fatPct(m, false, 43, 180)
+                - ScaleModel.fatPct(reading(81.14, Double.NaN, z20, z100), false, 43, 180) / 2
+                - ScaleLefu.fatPct(m, 180) / 2) < 0.05 && !Double.isNaN(lf));
+        try {
+            org.json.JSONObject st = ScaleModel.entry(m, true, 43, 180, 1700000000000L, new ScaleModel.State());
+            ScaleProtocol.Reading back = ScaleModel.reading(st);
+            ok("L stored: lf + hr survive", st.optInt("lf") == 1 && st.optInt("hr") == 72 && back.lefu && back.bpm == 72);
+            st.put("hc", 180);
+            boolean al = false, hr = false;
+            for (ScaleDetail.Metric x : ScaleDetail.metrics(st, true, 43, 180, true)) {
+                al |= x.key.equals("almi") && x.value > 5 && x.value < 13 && x.status >= 0;
+                hr |= x.key.equals("hr") && x.value == 72 && x.status == ScaleDetail.S_STD;
+            }
+            ok("L tiles: limb muscle index + heart rate", al && hr);
+        } catch (org.json.JSONException e) {
+            ok("L stored " + e, false);
+        }
         ScaleLefu.Reader f = new ScaleLefu.Reader();
         f.add(lefuZ(0x03, z20[2], z100[2], z20[1], z100[1]));
         ok("L failed segment", f.add(hex("16 00 00 00 08")) == ScaleLefu.Reader.FAILED);

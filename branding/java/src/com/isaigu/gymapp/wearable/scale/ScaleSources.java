@@ -150,6 +150,19 @@ public final class ScaleSources {
                         + "висцерални мазнини.",
                 "The sensor maker's algorithm (iComon WLA25): segmental analysis, bone mass and visceral fat.",
                 "iComon WLA25", "алгоритъм на производителя", "manufacturer's algorithm", 0, ""));
+        s.add(new Source(T_VENDOR, "Кантар Lefu (Webber PS577): вода и безмазнена маса",
+                "Lefu scale (Webber PS577): water and fat-free mass",
+                "При кантар Lefu процентът мазнини е средното от Sun 2003 и уравнението на производителя му (BH270) "
+                        + "върху импедансите, калибрирани с коефициентите на самия уред.",
+                "On a Lefu scale the fat percentage is the mean of Sun 2003 and its maker's equation (BH270) over "
+                        + "the impedances calibrated with the device's own factors.",
+                "BestHealth BH270 · Lefu CF577 калибриране", "алгоритъм на производителя", "manufacturer's algorithm",
+                0, ""));
+        s.add(new Source(T_STANDARD, "Индекс на мускулите на крайниците", "Limb muscle index",
+                "Мускулите на ръцете и краката на м² ръст; под 7,0 (мъже) / 5,5 (жени) — признак за саркопения.",
+                "Arm and leg muscle per m² of height; below 7.0 (men) / 5.5 (women) signals sarcopenia.",
+                "Cruz-Jentoft AJ et al. Age Ageing 2019;48:16–31 (EWGSOP2)", "европейски консенсус",
+                "European consensus", 0, "10.1093/ageing/afy169"));
         s.add(new Source(T_VENDOR, "Норми на костите и подкожните мазнини", "Bone and subcutaneous ranges",
                 "Референтни таблици за костна маса и подкожни мазнини.",
                 "Reference tables for bone mass and subcutaneous fat.",

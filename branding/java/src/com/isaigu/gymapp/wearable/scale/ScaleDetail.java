@@ -213,6 +213,15 @@ public final class ScaleDetail {
         double pa = b.physicalAge;
         out.add(new Row("page", "Възраст на тялото", "Body age", pa, "", 0, Double.isNaN(pa) ? S_NONE
                 : pa <= age - 2 ? S_GOOD : pa <= age + 2 ? S_STD : S_HIGH));
+        if (!Double.isNaN(b.almi)) {
+            out.add(new Row("almi", "Индекс на крайниците", "Limb muscle index", b.almi, " кг/м²", 1,
+                    b.almi < (male ? 7.0 : 5.5) ? S_LOW : S_STD));
+        }
+        if (m.optInt("hr", 0) > 0) {
+            int hr = m.optInt("hr");
+            out.add(new Row("hr", "Пулс на кантара", "Heart rate", hr, " уд/мин", 0,
+                    hr > 100 ? S_HIGH : S_STD));
+        }
         out.add(new Row("target", "Здравословно тегло", "Healthy weight", c.target, " кг", 1, S_NONE));
         Row t = new Row("type", "Тип тяло", "Body type", Double.NaN, "", 0, S_NONE);
         t.textBg = typeBg(b);
@@ -450,6 +459,22 @@ public final class ScaleDetail {
         le.whatBg = "Цялото тегло без мазнините: мускули, кости, вода и органи. Индексът спрямо ръста (FFMI) е по-точен от ИТМ.";
         le.whatEn = "All of the weight except fat: muscle, bone, water and organs. The index for the height (FFMI) is more accurate than BMI.";
         out.add(le);
+        if (!Double.isNaN(b.almi)) {
+            Metric al = new Metric("almi", G_MUSCLE, "Индекс на крайниците", "Limb muscle index");
+            al.value = b.almi;
+            al.unit = bg ? " кг/м²" : " kg/m²";
+            al.subBg = kg(true, b.almi * h2) + " в ръцете и краката";
+            al.subEn = kg(false, b.almi * h2) + " in the arms and legs";
+            al.dir = 1;
+            double[] ae = male ? new double[] {5.0, 6.0, 7.0, 9.3, 10.2, 12.0} : new double[] {3.8, 4.7, 5.5, 6.9, 7.4, 9.0};
+            put(al, ScaleInsight.norm(ae, ScaleInsight.MORE, more, al.value, al.unit, 1,
+                    "EWGSOP2 2019 · Imboden 2017"), M_MORE);
+            al.whatBg = "Мускулите на ръцете и краката спрямо ръста. Под " + (male ? "7,0" : "5,5")
+                    + " е признак за загуба на мускулна маса (саркопения) — точно това EMS възстановява.";
+            al.whatEn = "Arm and leg muscle for the height. Below " + (male ? "7.0" : "5.5")
+                    + " signals muscle loss (sarcopenia) — exactly what EMS rebuilds.";
+            out.add(al);
+        }
 
         // water and frame
         Metric wa = new Metric("water", G_BUILD, "Вода", "Body water");
@@ -535,6 +560,21 @@ public final class ScaleDetail {
         pa.whatEn = "Where the body stands among people of the same sex and age: muscle, fat"
                 + (heart ? " and resting heart rate" : "; a measured resting heart rate is included too") + ".";
         out.add(pa);
+        int hr = m.optInt("hr", 0);
+        if (hr > 0) {
+            Metric he = new Metric("hr", G_BODY, "Пулс на кантара", "Heart rate on the scale");
+            he.value = hr;
+            he.unit = bg ? " уд/мин" : " bpm";
+            he.decimals = 0;
+            he.dir = -1;
+            put(he, ScaleInsight.norm(new double[] {35, 50, 60, 90, 105, 140}, ScaleInsight.LESS,
+                    pick(bg, new String[] {"много нисък", "нисък", "норма", "висок", "много висок"},
+                            new String[] {"very low", "low", "normal", "high", "very high"}), he.value, he.unit, 0,
+                    "AHA"), new int[] {S_STD, S_GOOD, S_STD, S_HIGH, S_VERY_HIGH});
+            he.whatBg = "Пулсът, измерен през дръжките на кантара, прав. Прав е с 5–10 удара по-висок от пулса в покой легнал.";
+            he.whatEn = "The heart rate measured through the scale's handles, standing. Standing reads 5–10 beats above lying at rest.";
+            out.add(he);
+        }
         return out;
     }
 

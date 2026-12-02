@@ -120,6 +120,12 @@ public final class ScaleStore {
         if (r.single) {
             o.put("f1", 1);
         }
+        if (r.lefu) {
+            o.put("lf", 1);
+        }
+        if (r.bpm > 0) {
+            o.put("hr", r.bpm);
+        }
         if (b != null) {
             o.put("fat", b.fatPct);
             o.put("fatKg", b.fatKg);

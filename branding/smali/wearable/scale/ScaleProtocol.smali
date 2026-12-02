@@ -129,7 +129,7 @@
     .registers 6
 
     .prologue
-    .line 137
+    .line 141
     const/16 v0, 0xb0
 
     const/4 v1, 0x2
@@ -163,7 +163,7 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 351
+    .line 355
     const/4 v0, 0x3
 
     new-array v0, v0, [B
@@ -199,7 +199,7 @@
 
     const/4 v4, 0x0
 
-    .line 175
+    .line 179
     const/16 v0, 0xbc
 
     const/16 v1, 0x12
@@ -299,7 +299,7 @@
     .registers 5
 
     .prologue
-    .line 170
+    .line 174
     const/16 v0, 0xbd
 
     const/4 v1, 0x1
@@ -323,26 +323,26 @@
     .registers 5
 
     .prologue
-    .line 88
+    .line 92
     const/4 v0, 0x0
 
-    .line 89
+    .line 93
     :goto_1
     if-ge p1, p2, :cond_b
 
-    .line 90
+    .line 94
     aget-byte v1, p0, p1
 
     and-int/lit16 v1, v1, 0xff
 
     add-int/2addr v0, v1
 
-    .line 89
+    .line 93
     add-int/lit8 p1, p1, 0x1
 
     goto :goto_1
 
-    .line 92
+    .line 96
     :cond_b
     and-int/lit8 v0, v0, 0x1f
 
@@ -353,10 +353,10 @@
     .registers 4
 
     .prologue
-    .line 234
+    .line 238
     const/4 v1, 0x0
 
-    .line 235
+    .line 239
     const/4 v0, 0x3
 
     :goto_2
@@ -364,19 +364,19 @@
 
     if-ge v0, v2, :cond_e
 
-    .line 236
+    .line 240
     aget-byte v2, p0, v0
 
     and-int/lit16 v2, v2, 0xff
 
     add-int/2addr v1, v2
 
-    .line 235
+    .line 239
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_2
 
-    .line 238
+    .line 242
     :cond_e
     and-int/lit8 v0, v1, 0x1f
 
@@ -397,7 +397,7 @@
 
     const/4 v1, 0x1
 
-    .line 197
+    .line 201
     if-eqz p0, :cond_1a
 
     iget v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$FrameA;->type:I
@@ -421,24 +421,24 @@
 
     if-eq v2, v3, :cond_1c
 
-    .line 198
+    .line 202
     :cond_1a
     const/4 v0, 0x0
 
-    .line 218
+    .line 222
     :goto_1b
     return-object v0
 
-    .line 200
+    .line 204
     :cond_1c
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$FrameA;->payload:[B
 
-    .line 201
+    .line 205
     new-instance v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;
 
     invoke-direct {v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;-><init>()V
 
-    .line 202
+    .line 206
     aget-byte v4, v3, v0
 
     and-int/lit16 v4, v4, 0xff
@@ -479,7 +479,7 @@
 
     iput-wide v4, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->scaleTime:J
 
-    .line 204
+    .line 208
     const/4 v4, 0x5
 
     aget-byte v4, v3, v4
@@ -514,7 +514,7 @@
 
     iput-wide v4, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->weightKg:D
 
-    .line 205
+    .line 209
     const/16 v4, 0x23
 
     aget-byte v4, v3, v4
@@ -539,13 +539,13 @@
 
     iput-wide v4, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->scaleFatPct:D
 
-    .line 206
+    .line 210
     iput-boolean v1, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->result:Z
 
-    .line 207
+    .line 211
     iput-boolean v1, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->stable:Z
 
-    .line 208
+    .line 212
     iget v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$FrameA;->type:I
 
     const/16 v5, 0xa5
@@ -557,7 +557,7 @@
     :cond_81
     iput-boolean v0, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->stored:Z
 
-    .line 210
+    .line 214
     iget-object v0, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->z20:[D
 
     const/16 v4, 0xb
@@ -568,7 +568,7 @@
 
     aput-wide v4, v0, v1
 
-    .line 211
+    .line 215
     iget-object v0, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->z20:[D
 
     const/16 v4, 0xd
@@ -579,7 +579,7 @@
 
     aput-wide v4, v0, v8
 
-    .line 212
+    .line 216
     iget-object v0, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->z20:[D
 
     const/16 v4, 0xf
@@ -590,7 +590,7 @@
 
     aput-wide v4, v0, v10
 
-    .line 213
+    .line 217
     iget-object v0, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->z20:[D
 
     const/16 v4, 0x11
@@ -601,7 +601,7 @@
 
     aput-wide v4, v0, v9
 
-    .line 214
+    .line 218
     iget-object v0, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->z100:[D
 
     const/16 v4, 0x15
@@ -612,7 +612,7 @@
 
     aput-wide v4, v0, v1
 
-    .line 215
+    .line 219
     iget-object v0, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->z100:[D
 
     const/16 v1, 0x17
@@ -623,7 +623,7 @@
 
     aput-wide v4, v0, v8
 
-    .line 216
+    .line 220
     iget-object v0, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->z100:[D
 
     const/16 v1, 0x19
@@ -634,7 +634,7 @@
 
     aput-wide v4, v0, v10
 
-    .line 217
+    .line 221
     iget-object v0, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->z100:[D
 
     const/16 v1, 0x1b
@@ -647,7 +647,7 @@
 
     move-object v0, v2
 
-    .line 218
+    .line 222
     goto/16 :goto_1b
 .end method
 
@@ -665,7 +665,7 @@
 
     const/4 v1, 0x1
 
-    .line 360
+    .line 364
     if-eqz p0, :cond_f
 
     array-length v2, p0
@@ -674,31 +674,31 @@
 
     if-ge v2, v3, :cond_11
 
-    .line 361
+    .line 365
     :cond_f
     const/4 v0, 0x0
 
-    .line 385
+    .line 389
     :goto_10
     return-object v0
 
-    .line 363
+    .line 367
     :cond_11
     aget-byte v2, p0, v0
 
     and-int/lit16 v3, v2, 0xff
 
-    .line 364
+    .line 368
     new-instance v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;
 
     invoke-direct {v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;-><init>()V
 
-    .line 365
+    .line 369
     const/16 v4, 0xa2
 
     if-ne v3, v4, :cond_47
 
-    .line 366
+    .line 370
     aget-byte v3, p0, v6
 
     and-int/lit16 v3, v3, 0xff
@@ -727,7 +727,7 @@
 
     iput-wide v4, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->weightKg:D
 
-    .line 367
+    .line 371
     aget-byte v3, p0, v1
 
     const/4 v4, 0x2
@@ -750,10 +750,10 @@
 
     move-object v0, v2
 
-    .line 368
+    .line 372
     goto :goto_10
 
-    .line 370
+    .line 374
     :cond_47
     const/16 v4, 0xa3
 
@@ -765,7 +765,7 @@
 
     if-lt v3, v4, :cond_9a
 
-    .line 371
+    .line 375
     const/4 v3, 0x2
 
     aget-byte v3, p0, v3
@@ -794,19 +794,19 @@
 
     iput-wide v4, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->weightKg:D
 
-    .line 372
+    .line 376
     iput-boolean v1, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->result:Z
 
-    .line 373
+    .line 377
     iput-boolean v1, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->stable:Z
 
-    .line 375
+    .line 379
     :goto_6b
     const/16 v1, 0xa
 
     if-ge v0, v1, :cond_97
 
-    .line 376
+    .line 380
     mul-int/lit8 v1, v0, 0x2
 
     add-int/lit8 v1, v1, 0x6
@@ -833,23 +833,23 @@
 
     div-double/2addr v4, v6
 
-    .line 377
+    .line 381
     const/4 v1, 0x5
 
     if-ge v0, v1, :cond_90
 
-    .line 378
+    .line 382
     iget-object v1, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->z20:[D
 
     aput-wide v4, v1, v0
 
-    .line 375
+    .line 379
     :goto_8d
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_6b
 
-    .line 380
+    .line 384
     :cond_90
     iget-object v1, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->z100:[D
 
@@ -862,10 +862,10 @@
     :cond_97
     move-object v0, v2
 
-    .line 383
+    .line 387
     goto/16 :goto_10
 
-    .line 385
+    .line 389
     :cond_9a
     const/4 v0, 0x0
 
@@ -880,24 +880,24 @@
 
     const/4 v4, 0x0
 
-    .line 96
+    .line 100
     array-length v0, p2
 
     add-int/lit8 v0, v0, 0x1
 
-    .line 97
+    .line 101
     add-int/lit8 v1, v0, 0x4
 
     add-int/lit8 v1, v1, 0x1
 
     new-array v1, v1, [B
 
-    .line 98
+    .line 102
     int-to-byte v2, p0
 
     aput-byte v2, v1, v4
 
-    .line 99
+    .line 103
     const/4 v2, 0x1
 
     shr-int/lit8 v3, p0, 0x8
@@ -906,14 +906,14 @@
 
     aput-byte v3, v1, v2
 
-    .line 100
+    .line 104
     const/4 v2, 0x2
 
     int-to-byte v3, v0
 
     aput-byte v3, v1, v2
 
-    .line 101
+    .line 105
     const/4 v2, 0x3
 
     shr-int/lit8 v0, v0, 0x8
@@ -922,19 +922,19 @@
 
     aput-byte v0, v1, v2
 
-    .line 102
+    .line 106
     int-to-byte v0, p1
 
     aput-byte v0, v1, v5
 
-    .line 103
+    .line 107
     const/4 v0, 0x5
 
     array-length v2, p2
 
     invoke-static {p2, v4, v1, v0, v2}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 104
+    .line 108
     array-length v0, v1
 
     add-int/lit8 v0, v0, -0x1
@@ -951,7 +951,7 @@
 
     aput-byte v2, v1, v0
 
-    .line 105
+    .line 109
     return-object v1
 .end method
 
@@ -968,7 +968,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 263
+    .line 267
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
@@ -977,18 +977,18 @@
 
     move v2, v1
 
-    .line 267
+    .line 271
     :cond_8
     const/16 v4, 0x14
 
     new-array v4, v4, [B
 
-    .line 268
+    .line 272
     int-to-byte v5, p0
 
     aput-byte v5, v4, v1
 
-    .line 269
+    .line 273
     const/4 v5, 0x1
 
     array-length v6, p1
@@ -997,14 +997,14 @@
 
     aput-byte v6, v4, v5
 
-    .line 270
+    .line 274
     const/4 v5, 0x2
 
     int-to-byte v6, v2
 
     aput-byte v6, v4, v5
 
-    .line 271
+    .line 275
     const/4 v5, 0x3
 
     const/16 v6, 0x10
@@ -1019,7 +1019,7 @@
 
     invoke-static {p1, v0, v4, v5, v6}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 272
+    .line 276
     const/16 v5, 0x13
 
     invoke-static {v4}, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol;->checkB([B)I
@@ -1030,21 +1030,21 @@
 
     aput-byte v6, v4, v5
 
-    .line 273
+    .line 277
     invoke-interface {v3, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 274
+    .line 278
     add-int/lit8 v0, v0, 0x10
 
-    .line 275
+    .line 279
     add-int/lit8 v2, v2, 0x1
 
-    .line 276
+    .line 280
     array-length v4, p1
 
     if-lt v0, v4, :cond_8
 
-    .line 277
+    .line 281
     return-object v3
 .end method
 
@@ -1052,7 +1052,7 @@
     .registers 23
 
     .prologue
-    .line 159
+    .line 163
     const/16 v7, 0xac
 
     const-wide/high16 v8, 0x404e000000000000L    # 60.0
@@ -1103,19 +1103,19 @@
     .end annotation
 
     .prologue
-    .line 182
+    .line 186
     new-instance v13, Ljava/util/ArrayList;
 
     invoke-direct {v13}, Ljava/util/ArrayList;-><init>()V
 
-    .line 183
+    .line 187
     invoke-static/range {p0 .. p3}, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol;->guestA(IJI)[B
 
     move-result-object v2
 
     invoke-interface {v13, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 184
+    .line 188
     add-int/lit8 v2, p0, 0x1
 
     move/from16 v3, p4
@@ -1134,7 +1134,7 @@
 
     invoke-interface {v13, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 185
+    .line 189
     add-int/lit8 v3, p0, 0x2
 
     move-wide/from16 v4, p1
@@ -1157,7 +1157,7 @@
 
     invoke-interface {v13, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 186
+    .line 190
     add-int/lit8 v2, p0, 0x3
 
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol;->bdA(I)[B
@@ -1166,7 +1166,7 @@
 
     invoke-interface {v13, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 187
+    .line 191
     add-int/lit8 v2, p0, 0x4
 
     move-object/from16 v0, p9
@@ -1177,7 +1177,7 @@
 
     invoke-interface {v13, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 188
+    .line 192
     return-object v13
 .end method
 
@@ -1185,7 +1185,7 @@
     .registers 3
 
     .prologue
-    .line 133
+    .line 137
     const/16 v0, 0x32
 
     const/16 v1, 0xff
@@ -1205,7 +1205,7 @@
     .registers 6
 
     .prologue
-    .line 124
+    .line 128
     const-wide/16 v0, 0x0
 
     invoke-static {v0, v1, p0, p1}, Ljava/lang/Math;->max(DD)D
@@ -1222,7 +1222,7 @@
 
     long-to-int v0, v0
 
-    .line 125
+    .line 129
     const/4 v1, 0x2
 
     new-array v1, v1, [B
@@ -1248,7 +1248,7 @@
     .registers 5
 
     .prologue
-    .line 223
+    .line 227
     if-eqz p0, :cond_7
 
     array-length v0, p0
@@ -1257,11 +1257,11 @@
 
     if-eq v0, v1, :cond_a
 
-    .line 224
+    .line 228
     :cond_7
     const-wide/high16 v0, 0x7ff8000000000000L    # Double.NaN
 
-    .line 226
+    .line 230
     :goto_9
     return-wide v0
 
@@ -1307,7 +1307,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 254
+    .line 258
     invoke-static {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol;->validB([B)Z
 
     move-result v1
@@ -1320,12 +1320,12 @@
 
     if-eqz v1, :cond_e
 
-    .line 258
+    .line 262
     :cond_d
     :goto_d
     return v0
 
-    .line 257
+    .line 261
     :cond_e
     const/4 v1, 0x3
 
@@ -1333,7 +1333,7 @@
 
     and-int/lit16 v1, v1, 0xff
 
-    .line 258
+    .line 262
     const/4 v2, 0x2
 
     aget-byte v2, p0, v2
@@ -1358,7 +1358,7 @@
     .registers 6
 
     .prologue
-    .line 192
+    .line 196
     aget-byte v0, p0, p1
 
     and-int/lit16 v0, v0, 0xff
@@ -1386,7 +1386,7 @@
     .registers 1
 
     .prologue
-    .line 355
+    .line 359
     const/4 v0, 0x2
 
     new-array v0, v0, [B
@@ -1414,7 +1414,7 @@
 
     const/4 v5, 0x0
 
-    .line 110
+    .line 114
     if-eqz p0, :cond_9
 
     array-length v1, p0
@@ -1423,12 +1423,12 @@
 
     if-ge v1, v2, :cond_a
 
-    .line 120
+    .line 124
     :cond_9
     :goto_9
     return-object v0
 
-    .line 113
+    .line 117
     :cond_a
     aget-byte v1, p0, v5
 
@@ -1444,7 +1444,7 @@
 
     or-int/2addr v1, v2
 
-    .line 114
+    .line 118
     const/4 v2, 0x2
 
     aget-byte v2, p0, v2
@@ -1461,7 +1461,7 @@
 
     or-int/2addr v2, v3
 
-    .line 115
+    .line 119
     array-length v3, p0
 
     add-int/lit8 v3, v3, -0x5
@@ -1486,19 +1486,19 @@
 
     if-ne v3, v4, :cond_9
 
-    .line 118
+    .line 122
     add-int/lit8 v0, v2, -0x1
 
     new-array v2, v0, [B
 
-    .line 119
+    .line 123
     const/4 v0, 0x5
 
     array-length v3, v2
 
     invoke-static {p0, v0, v2, v5, v3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 120
+    .line 124
     new-instance v0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$FrameA;
 
     aget-byte v3, p0, v6
@@ -1524,12 +1524,12 @@
 
     const/4 v4, 0x0
 
-    .line 142
+    .line 146
     invoke-static {p2, p3}, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol;->kg100(D)[B
 
     move-result-object v0
 
-    .line 143
+    .line 147
     const/16 v1, 0xbf
 
     const/16 v2, 0x11
@@ -1629,7 +1629,7 @@
     .registers 27
 
     .prologue
-    .line 149
+    .line 153
     invoke-static/range {p5 .. p6}, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol;->kg100(D)[B
 
     move-result-object v2
@@ -1642,7 +1642,7 @@
 
     move-result-object v4
 
-    .line 150
+    .line 154
     const/16 v5, 0x16
 
     new-array v5, v5, [B
@@ -1713,7 +1713,7 @@
 
     const/4 v6, 0x7
 
-    .line 151
+    .line 155
     invoke-static {p4}, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol;->height(I)I
 
     move-result v7
@@ -1740,7 +1740,7 @@
 
     const/16 v2, 0xa
 
-    .line 152
+    .line 156
     invoke-static/range {p7 .. p8}, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol;->sexAge(ZI)I
 
     move-result v6
@@ -1837,7 +1837,7 @@
 
     aput-byte v3, v5, v2
 
-    .line 154
+    .line 158
     const/16 v2, 0xbe
 
     invoke-static {p0, v2, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol;->frameA(II[B)[B
@@ -1853,7 +1853,7 @@
     .prologue
     const/16 v6, 0x8
 
-    .line 315
+    .line 319
     const-wide/16 v0, 0x0
 
     invoke-static {v0, v1, p3, p4}, Ljava/lang/Math;->max(DD)D
@@ -1872,15 +1872,15 @@
 
     and-int/lit16 v0, v0, 0x7fff
 
-    .line 316
+    .line 320
     if-eqz v0, :cond_18
 
-    .line 317
+    .line 321
     const v1, 0x8000
 
     or-int/2addr v0, v1
 
-    .line 319
+    .line 323
     :cond_18
     new-array v1, v6, [B
 
@@ -1950,7 +1950,7 @@
 
     const/4 v0, 0x7
 
-    .line 320
+    .line 324
     invoke-static {p5, p6}, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol;->sexAge(ZI)I
 
     move-result v2
@@ -1959,7 +1959,7 @@
 
     aput-byte v2, v1, v0
 
-    .line 319
+    .line 323
     return-object v1
 .end method
 
@@ -1967,7 +1967,7 @@
     .registers 5
 
     .prologue
-    .line 129
+    .line 133
     if-eqz p0, :cond_11
 
     const/16 v0, 0x80
@@ -1999,24 +1999,24 @@
     .registers 16
 
     .prologue
-    .line 326
+    .line 330
     invoke-static/range {p2 .. p8}, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol;->recordB(JIDZI)[B
 
     move-result-object v0
 
-    .line 327
+    .line 331
     const/16 v1, 0x10
 
     new-array v1, v1, [B
 
-    .line 328
+    .line 332
     const/4 v2, 0x0
 
     const/16 v3, -0x46
 
     aput-byte v3, v1, v2
 
-    .line 329
+    .line 333
     const/4 v2, 0x1
 
     const/16 v3, 0x18
@@ -2029,7 +2029,7 @@
 
     aput-byte v3, v1, v2
 
-    .line 330
+    .line 334
     const/4 v2, 0x2
 
     const/16 v3, 0x10
@@ -2042,7 +2042,7 @@
 
     aput-byte v3, v1, v2
 
-    .line 331
+    .line 335
     const/4 v2, 0x3
 
     const/16 v3, 0x8
@@ -2055,7 +2055,7 @@
 
     aput-byte v3, v1, v2
 
-    .line 332
+    .line 336
     const/4 v2, 0x4
 
     long-to-int v3, p0
@@ -2064,21 +2064,21 @@
 
     aput-byte v3, v1, v2
 
-    .line 333
+    .line 337
     const/4 v2, 0x5
 
     const/4 v3, 0x0
 
     aput-byte v3, v1, v2
 
-    .line 334
+    .line 338
     const/4 v2, 0x6
 
     const/16 v3, 0x78
 
     aput-byte v3, v1, v2
 
-    .line 335
+    .line 339
     const/4 v2, 0x0
 
     const/4 v3, 0x7
@@ -2087,7 +2087,7 @@
 
     invoke-static {v0, v2, v1, v3, v4}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 336
+    .line 340
     const/16 v2, 0xf
 
     if-eqz p9, :cond_47
@@ -2099,10 +2099,10 @@
 
     aput-byte v0, v1, v2
 
-    .line 337
+    .line 341
     return-object v1
 
-    .line 336
+    .line 340
     :cond_47
     const/16 v0, 0x2f
 
@@ -2113,7 +2113,7 @@
     .registers 6
 
     .prologue
-    .line 390
+    .line 394
     const-wide v0, -0x61c8864680b583ebL
 
     mul-long/2addr v0, p0
@@ -2122,21 +2122,21 @@
 
     add-long/2addr v0, v2
 
-    .line 391
+    .line 395
     const/16 v2, 0x1d
 
     ushr-long v2, v0, v2
 
     xor-long/2addr v0, v2
 
-    .line 392
+    .line 396
     long-to-int v0, v0
 
     const/high16 v1, 0x1000000
 
     or-int/2addr v0, v1
 
-    .line 393
+    .line 397
     const/4 v1, 0x4
 
     new-array v1, v1, [B
@@ -2178,12 +2178,12 @@
     .registers 8
 
     .prologue
-    .line 397
+    .line 401
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol;->uidBytes(J)[B
 
     move-result-object v0
 
-    .line 398
+    .line 402
     const/4 v1, 0x0
 
     aget-byte v1, v0, v1
@@ -2237,7 +2237,7 @@
     .registers 29
 
     .prologue
-    .line 165
+    .line 169
     const/16 v16, 0xf
 
     const/4 v2, 0x2
@@ -2291,32 +2291,32 @@
 
     const/4 v4, 0x0
 
-    .line 342
+    .line 346
     invoke-static/range {p0 .. p6}, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol;->recordB(JIDZI)[B
 
     move-result-object v0
 
-    .line 343
+    .line 347
     const/16 v1, 0xa
 
     new-array v1, v1, [B
 
-    .line 344
+    .line 348
     const/16 v2, -0x45
 
     aput-byte v2, v1, v4
 
-    .line 345
+    .line 349
     aput-byte v3, v1, v3
 
-    .line 346
+    .line 350
     const/4 v2, 0x2
 
     const/16 v3, 0x8
 
     invoke-static {v0, v4, v1, v2, v3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 347
+    .line 351
     return-object v1
 .end method
 
@@ -2354,7 +2354,7 @@
     .registers 3
 
     .prologue
-    .line 246
+    .line 250
     if-eqz p0, :cond_15
 
     array-length v0, p0

@@ -961,25 +961,25 @@
     .line 31
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensBeat;->confidence:F
 
-    const v1, 0x3f19999a    # 0.6f
+    const/high16 v1, 0x3f400000    # 0.75f
 
     cmpl-float v0, v0, v1
 
-    if-ltz v0, :cond_11
+    if-ltz v0, :cond_10
 
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensBeat;->count:I
 
     const/16 v1, 0x8
 
-    if-lt v0, v1, :cond_11
+    if-lt v0, v1, :cond_10
 
     const/4 v0, 0x1
 
-    :goto_10
+    :goto_f
     return v0
 
-    :cond_11
+    :cond_10
     const/4 v0, 0x0
 
-    goto :goto_10
+    goto :goto_f
 .end method

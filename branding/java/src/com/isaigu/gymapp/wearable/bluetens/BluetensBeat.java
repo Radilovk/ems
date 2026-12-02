@@ -28,7 +28,7 @@ public final class BluetensBeat {
     public int count;
 
     public boolean steady() {
-        return confidence >= 0.6f && count >= 8;
+        return confidence >= 0.75f && count >= 8;            // a grid only when it is sure — a wrong one moves hits
     }
 
     public static BluetensBeat track(float[] rhythm, int n) {

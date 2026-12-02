@@ -44,7 +44,7 @@ public final class BluetensMaps {
 
     public static String key(String item) {
         if (item.startsWith("yt:")) {
-            return "yt_" + item.substring(3).replaceAll("[^A-Za-z0-9_-]", "_");
+            return "yt1x_" + item.substring(3).replaceAll("[^A-Za-z0-9_-]", "_");   // maps learned at 2× are not trusted
         }
         return "f_" + BluetensShell.md5(BluetensShell.ascii(item)).toLowerCase(java.util.Locale.ROOT);
     }

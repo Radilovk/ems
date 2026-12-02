@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 2519
+    .line 2674
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2520
+    .line 2675
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$LearnSound;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    .line 2521
+    .line 2676
     return-void
 .end method
 
@@ -42,11 +42,11 @@
     .registers 3
 
     .prologue
-    .line 2525
+    .line 2680
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$LearnSound;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnSound()V
 
-    .line 2526
+    .line 2681
     return-void
 .end method

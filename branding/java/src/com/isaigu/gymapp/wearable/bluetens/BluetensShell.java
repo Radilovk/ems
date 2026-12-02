@@ -74,6 +74,11 @@ public final class BluetensShell {
     /** "Ритъм" live: every strength change is a note in the log otherwise — 10 a second would bury the rest. */
     public boolean quietStr;
 
+    /** Every program start the pad confirmed: a counter and when (System.nanoTime of the "0: ok"). "Ритъм" keeps the
+     *  music on the pad's own clock from it. */
+    public int starts;
+    public long startedNs;
+
     /** The file the pad plays now (never removed to make room). */
     String runningFile;
     /** What is on the pad, as far as this link knows: file → md5 of its content (an upload or a matching md5). */
@@ -712,6 +717,8 @@ public final class BluetensShell {
                             keep.add(cur.file);
                             runningFile = cur.file;
                         }
+                        startedNs = System.nanoTime();
+                        starts++;
                         boolean was = running;
                         running = true;
                         strength = 1;

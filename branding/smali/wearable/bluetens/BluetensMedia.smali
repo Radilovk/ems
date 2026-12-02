@@ -41,7 +41,7 @@
     .registers 5
 
     .prologue
-    .line 64
+    .line 67
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->yt:Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -50,12 +50,12 @@
 
     if-lez v0, :cond_17
 
-    .line 65
+    .line 68
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;
 
     invoke-direct {v0, p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)V
 
-    .line 66
+    .line 69
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     move-result-object v1
@@ -64,18 +64,18 @@
 
     invoke-virtual {v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->load(Ljava/lang/String;)V
 
-    .line 70
+    .line 73
     :cond_16
     :goto_16
     return-object v0
 
-    .line 69
+    .line 72
     :cond_17
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;
 
     invoke-direct {v0, p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)V
 
-    .line 70
+    .line 73
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->mp:Landroid/media/MediaPlayer;
 
     if-nez v1, :cond_16
@@ -91,7 +91,7 @@
     .registers 3
 
     .prologue
-    .line 54
+    .line 57
     const/4 v0, 0x0
 
     return v0
@@ -109,11 +109,14 @@
 .method abstract position()I
 .end method
 
+.method abstract rate(F)V
+.end method
+
 .method ready()Z
     .registers 2
 
     .prologue
-    .line 39
+    .line 42
     const/4 v0, 0x1
 
     return v0
@@ -129,7 +132,7 @@
     .registers 2
 
     .prologue
-    .line 44
+    .line 47
     const/4 v0, 0x0
 
     return v0
@@ -142,7 +145,7 @@
     .registers 2
 
     .prologue
-    .line 49
+    .line 52
     const/4 v0, 0x0
 
     return v0
@@ -152,7 +155,7 @@
     .registers 2
 
     .prologue
-    .line 57
+    .line 60
     return-void
 .end method
 
@@ -160,7 +163,7 @@
     .registers 2
 
     .prologue
-    .line 60
+    .line 63
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->track:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->video:Z

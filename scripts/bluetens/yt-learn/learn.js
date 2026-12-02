@@ -13,9 +13,9 @@ const srv = http.createServer((q, r) => { const f = path.join(process.env.OUT, q
   await p.addInitScript({ path: path.join(__dirname, '../../../branding/bluetens/yt-xems.js') });
   await p.goto('http://127.0.0.1:8765/');
   await p.waitForFunction(() => document.querySelector('video').readyState >= 3);
-  const ok = await p.evaluate(() => XEMSYT.learn(2, true));
+  const ok = await p.evaluate(() => XEMSYT.learn(1, true));
   const t0 = Date.now();
-  while (!ended && Date.now() - t0 < 20000) await p.waitForTimeout(200);
+  while (!ended && Date.now() - t0 < 40000) await p.waitForTimeout(200);
   console.log('learn ok', ok, 'ended', ended, 'took', Date.now() - t0, 'ms, rows', rows.length);
   // onsets: bass energy jumps
   const m = new Map(); for (const r of rows) { const f = r.split(',').map(Number); if (!m.has(f[0]) || f[1] > m.get(f[0])[0]) m.set(f[0], [f[1], f[2]]); }

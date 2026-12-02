@@ -116,6 +116,20 @@ of it mixes into the training screen. The owner has a classic pad and a Duo.
   - **Only on an unlocked (admin) tablet** (`SuitStandard.unlocked()`): a locked tablet has no dock tile, no menu row,
     and `BluetensScreen.open` does nothing.
 - Not done yet: no device test (protocol from the vendor app only); `>mode` (async, Eurocept) is not sent.
+- **1.1.615 — the pad is the clock (owner's log of 1.1.614 + "acceptable: ~10–15 s per song before it starts").**
+  The log showed the cause: a `>ssta` before almost every hit (the live 4-sensation switching restarted the pad 1–2× a
+  second — the "reload" again), a map that missed the beat (140 BPM read as 93: learned at 2× where the tablet's video
+  clock is coarse), and YouTube's own stalls (16 s at 35.4 s, then half speed for 3 s). Now: each item is rendered into
+  the pad's own program again (frequencies, widths and hits inside, to the ms) in **2-minute segments** (`XSA` / `XSB`,
+  ≈ 10 KB, 20 s tail); the first one is sent before ▶, every next one while the one before plays, and started (one
+  `>ssta` per 2 min) so that its music begins where the segment before ends. **The pad is the clock**: its program time
+  = the confirmed start (`BluetensShell.startedNs`) − RTT/2; every 50 ms the heard music (`position − audio latency`,
+  measured) is compared with it: |error| < 25 ms nothing, ≤ 300 ms the music's speed 1 ± error/2500 (≤ 4 %, pitch kept —
+  YouTube's playbackRate / MediaPlayer PlaybackParams), ≤ 1.5 s a jump, more (a seek in YouTube, a long stall) → the
+  rest of the segment rendered from the heard position, sent (`XSR`) and started, the music waiting there. Pause = the
+  media pauses, the pads stop; ▶ = the same fresh start from there. The log gets each start and every 2 s
+  "звук / програма / разлика / скорост". Learning is 1× (`yt1x_` maps — the 2× ones are learned again by themselves);
+  the beat grid only at ≥ 75 % confidence.
 - **1.1.613 (owner: "no manual sync — it must correct itself, precisely, in real time"; "not one frequency for the
   whole rhythm"):** four sensation programs on the pad (uploaded once, ~25 B each, an hour): `XKB` deep thump 50 Hz ·
   250 µs, `XKM` punch 100 Hz · 200 µs, `XKH` tingle 5 ms of 1 kHz × 25/s · 150 µs, `XKL` melody taps 8/s · 180 µs.

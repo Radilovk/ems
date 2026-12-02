@@ -34,6 +34,9 @@ abstract class BluetensMedia {
     /** Sounding now (a file playing; YouTube playing — not paused by the trainer in it, not buffering, not an ad). */
     abstract boolean playing();
 
+    /** Play a little faster / slower (pitch kept): how the music follows the pad's clock. */
+    abstract void rate(float r);
+
     /** Can start now (YouTube: the clip loaded, its start buffered). */
     boolean ready() {
         return true;
@@ -117,6 +120,19 @@ abstract class BluetensMedia {
                 return mp.isPlaying();
             } catch (Throwable e) {
                 return false;
+            }
+        }
+
+        @Override
+        void rate(float r) {
+            if (android.os.Build.VERSION.SDK_INT < 23) {
+                return;
+            }
+            try {
+                if (mp.isPlaying()) {                        // on a paused player a speed would start it
+                    mp.setPlaybackParams(mp.getPlaybackParams().setSpeed(r));
+                }
+            } catch (Throwable ignored) {
             }
         }
 
@@ -213,6 +229,11 @@ abstract class BluetensMedia {
         @Override
         boolean playing() {
             return t().state == BluetensTube.S_PLAYING;
+        }
+
+        @Override
+        void rate(float r) {
+            t().speed(r);
         }
 
         @Override

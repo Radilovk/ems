@@ -208,7 +208,7 @@ final class BluetensTube {
         lMid = new float[4096];
         lTreble = new float[4096];
         lSet = new boolean[4096];
-        js("XEMSYT.learn(2," + silent + ")");
+        js("XEMSYT.learn(1," + silent + ")");                 // 1×: the tablet's clock of a 2× video was too coarse (owner, 1.1.614: 140 BPM read as 93)
     }
 
     void stopLearning() {

@@ -107,12 +107,12 @@
 
     const/4 v2, 0x0
 
-    .line 2208
+    .line 2201
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v3
 
-    .line 2209
+    .line 2202
     invoke-static {p0, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v0
@@ -135,7 +135,7 @@
 
     invoke-virtual {v3, v0, v1, v4, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 2210
+    .line 2203
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->AMBER:I
 
     const/16 v1, 0x1a
@@ -154,7 +154,7 @@
 
     const/16 v5, 0x88
 
-    .line 2211
+    .line 2204
     invoke-static {v4, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->alpha(II)I
 
     move-result v4
@@ -165,14 +165,14 @@
 
     move-result v5
 
-    .line 2210
+    .line 2203
     invoke-static {v0, v1, v4, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->rounded(IFII)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v0
 
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 2212
+    .line 2205
     if-eqz p1, :cond_91
 
     const-string v0, "\u041a\u043e\u0433\u0430 \u043d\u0435 \u2014 \u043f\u043e\u043f\u0438\u0442\u0430\u0439 \u043f\u0440\u0435\u0434\u0438 \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u0434\u0438\u0442\u0435"
@@ -186,7 +186,7 @@
 
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 2214
+    .line 2207
     if-eqz p1, :cond_94
 
     const/4 v0, 0x7
@@ -227,7 +227,7 @@
 
     aput-object v4, v0, v1
 
-    .line 2230
+    .line 2223
     :goto_74
     array-length v4, v0
 
@@ -238,7 +238,7 @@
 
     aget-object v5, v0, v1
 
-    .line 2231
+    .line 2224
     const/high16 v6, 0x41680000    # 14.5f
 
     sget v7, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
@@ -247,7 +247,7 @@
 
     move-result-object v5
 
-    .line 2232
+    .line 2225
     const/high16 v6, 0x40c00000    # 6.0f
 
     invoke-static {p0, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -256,21 +256,21 @@
 
     invoke-virtual {v5, v2, v6, v2, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 2233
+    .line 2226
     invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 2230
+    .line 2223
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_76
 
-    .line 2212
+    .line 2205
     :cond_91
     const-string v0, "When not \u2014 ask before the pads go on"
 
     goto :goto_47
 
-    .line 2222
+    .line 2215
     :cond_94
     const/4 v0, 0x7
 
@@ -312,7 +312,7 @@
 
     goto :goto_74
 
-    .line 2235
+    .line 2228
     :cond_b7
     return-object v3
 .end method

@@ -1071,7 +1071,7 @@ public final class BluetensSim {
         for (String[] l : links) {
             check(BluetensMaps.youtubeId(l[0]).equals(l[1]), "youtube id of " + l[0] + " = " + BluetensMaps.youtubeId(l[0]));
         }
-        check(BluetensMaps.key("yt:dQw4w9WgXcQ").equals("yt_dQw4w9WgXcQ"), "map key " + BluetensMaps.key("yt:dQw4w9WgXcQ"));
+        check(BluetensMaps.key("yt:dQw4w9WgXcQ").equals("yt1x_dQw4w9WgXcQ"), "map key " + BluetensMaps.key("yt:dQw4w9WgXcQ"));
         check(BluetensMaps.key("content://x/1").startsWith("f_"), "file key " + BluetensMaps.key("content://x/1"));
         float[][] s = live(240, 140, new Random(9));
         float[] d = db(s[0]);

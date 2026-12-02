@@ -212,6 +212,13 @@ The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, n
   and the outer loop then wrote packet 2 while the first was in flight (dropped) → half a C0. The loop now re-checks
   `busy` each round; a non-zero GATT op status is logged (`op status N`). **Next:** `L auth: the unit answered (C1)` /
   `accepted (C3)` in the log; if C1 still never comes, the key / packet format is what to check.
+- **SDK order (1.1.623-ai)** — read from `ppbluetoothkit` 4.6.29 (`TorreDelegate$targetF2$1`): CCCDs F1 (+ a read of F1), F2,
+  F3; then, when the unit needs auth, **C0 at once and the MTU only after C3** (`onAuthResult` → `requestMtu`); no auth →
+  MTU first. Ours matches now (before: MTU, then C0). Not done, by the SDK's flow optional: the F1 read, the current user
+  on the unit (`F2 050306 …` + user id, end `050107`, 8-electrode only) and `deviceBindStatus` (`1C0201..`). If after
+  `accepted (C3)` the unit still sends no weight, the user step is next. **Guest / new client:** the scale page opens
+  only from a client row (`ClientRow` / `ReportBridge`, keyed by `TrainUser.id`); a guest (`AutoSession.isGuest()`,
+  `userId 0`) has no row, so no scale path yet.
 - **The log on the server (1.1.621-ai):** a scale page that closes after a link without a result (or any Lefu link)
   sends the scale's log to `POST /v1/devlog` (`ScaleLogSend`, kind `scale`) → D1 `device_log`, 14 days. Live after
   the server deploys (merge to main).

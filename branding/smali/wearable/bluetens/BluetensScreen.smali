@@ -25,6 +25,9 @@
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Step;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Unlock;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$StepAll;,
+        Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Dismiss;,
+        Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$CopyText;,
+        Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$ShowLog;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pause;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$PickMinutes;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Edited;,
@@ -102,12 +105,12 @@
 
     const/4 v2, 0x0
 
-    .line 2029
+    .line 2128
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v3
 
-    .line 2030
+    .line 2129
     invoke-static {p0, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v0
@@ -130,7 +133,7 @@
 
     invoke-virtual {v3, v0, v1, v4, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 2031
+    .line 2130
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->AMBER:I
 
     const/16 v1, 0x1a
@@ -149,7 +152,7 @@
 
     const/16 v5, 0x88
 
-    .line 2032
+    .line 2131
     invoke-static {v4, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->alpha(II)I
 
     move-result v4
@@ -160,14 +163,14 @@
 
     move-result v5
 
-    .line 2031
+    .line 2130
     invoke-static {v0, v1, v4, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->rounded(IFII)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v0
 
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 2033
+    .line 2132
     if-eqz p1, :cond_91
 
     const-string v0, "\u041a\u043e\u0433\u0430 \u043d\u0435 \u2014 \u043f\u043e\u043f\u0438\u0442\u0430\u0439 \u043f\u0440\u0435\u0434\u0438 \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u0434\u0438\u0442\u0435"
@@ -181,7 +184,7 @@
 
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 2035
+    .line 2134
     if-eqz p1, :cond_94
 
     const/4 v0, 0x7
@@ -222,7 +225,7 @@
 
     aput-object v4, v0, v1
 
-    .line 2051
+    .line 2150
     :goto_74
     array-length v4, v0
 
@@ -233,7 +236,7 @@
 
     aget-object v5, v0, v1
 
-    .line 2052
+    .line 2151
     const/high16 v6, 0x41680000    # 14.5f
 
     sget v7, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
@@ -242,7 +245,7 @@
 
     move-result-object v5
 
-    .line 2053
+    .line 2152
     const/high16 v6, 0x40c00000    # 6.0f
 
     invoke-static {p0, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -251,21 +254,21 @@
 
     invoke-virtual {v5, v2, v6, v2, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 2054
+    .line 2153
     invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 2051
+    .line 2150
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_76
 
-    .line 2033
+    .line 2132
     :cond_91
     const-string v0, "When not \u2014 ask before the pads go on"
 
     goto :goto_47
 
-    .line 2043
+    .line 2142
     :cond_94
     const/4 v0, 0x7
 
@@ -307,7 +310,7 @@
 
     goto :goto_74
 
-    .line 2056
+    .line 2155
     :cond_b7
     return-object v3
 .end method

@@ -297,7 +297,8 @@ public final class BluetensShell {
             uploading = true;
             ev.onUpload(this, true);
             send(cur.cmd);
-            note("→ [" + cur.content.length + " B програма]");
+            String head = new String(cur.content, 0, Math.min(cur.content.length, 120), java.nio.charset.StandardCharsets.US_ASCII);
+            note("→ [" + cur.content.length + " B] " + head + (cur.content.length > 120 ? "…" : ""));
             io.send(cur.content);
         } else if (cur.kind == FLUSH) {
             io.send(cur.content != null ? cur.content : ascii("\r\n"));

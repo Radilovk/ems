@@ -123,7 +123,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/compile-interval-timer-java.sh` (103L, build:L113[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile interval timer + block program classes from Java to smali.
 - `scripts/compile-music-sync-java.sh` (220L, build:L103[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile BETA music-sync classes from Java to smali (avoids hand-written branch bugs).
 - `scripts/compile-softramp-java.sh` (44L, build:L83[SKIP_JAVA_RECOMPILE]) — Compile train/model/SoftRamp.java (the tablet-side ramp + the safety guard hook) to branding/smali/softramp/
-- `scripts/compile-wearable-java.sh` (329L, build:L118[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile the wearable bridge + band UI, the Smart Session and the automatic mode (ai package) from Java to smali.
+- `scripts/compile-wearable-java.sh` (330L, build:L118[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile the wearable bridge + band UI, the Smart Session and the automatic mode (ai package) from Java to smali.
 - `scripts/compile-xems-license-java.sh` (61L, build:L80[SKIP_JAVA_RECOMPILE]) — Compile XemsLicense*.java to branding/smali/widget/
 - `scripts/compile-xems-local-java.sh` (86L, build:L128[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile XemsLocal*.java to branding/smali/widget/
 - `scripts/design-apply.sh` (96L) — Sync studio → validate → apply train design → optional APK build
@@ -455,20 +455,21 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `BluetensLink.java` (396L, compile:music-sync*,wearable) — One Bluetens pad over BLE for as long as the Bluetens screen is open: connect, notify on FFE1, then hand the bytes to {…
 - `BluetensLive.java` (177L, compile:music-sync*,wearable) — "Ритъм" played live (owner, 2026-12-02: "terrible sync — the pad reloads a file every time"; then "no manual sync — it …
 - `BluetensLok.java` (276L, compile:music-sync*,wearable) — The Bluetens program file (.lok) — pure Java, the same grammar and serialisation as the vendor app (see docs/xems-bluet…
+- `BluetensMapShare.java` (126L, compile:music-sync*,wearable) — The shared library of YouTube clips' impulse maps on the licence server (server/src/maps.js; owner, 2026-12-02: "learni…
 - `BluetensMaps.java` (125L, compile:music-sync*,wearable) — The impulse maps on the tablet (owner, 2026-12-01: "not the whole video on the tablet — only the file made for the stim…
 - `BluetensMedia.java` (270L, compile:music-sync*,wearable) — What plays an item of the Bluetens music playlist — the clock the pads follow: a file on the tablet ({@link Local}, Med…
 - `BluetensMini.java` (282L, compile:music-sync*,wearable) — The Bluetens window folded to a pill that floats over XEMS (owner, 2026-10-14: "minimised, Bluetens keeps working; XEMS…
 - `BluetensMusic.java` (527L, compile:music-sync*,wearable) — Music → a Bluetens program (owner, 2026-12-01: "the most real feel of the music in the muscles — hearing the music with…
 - `BluetensMusicPick.java` (143L, compile:music-sync*,wearable) — "＋ Песни" on the Bluetens music tab: the system file picker (audio, several at once), with no hook in the activity — a …
 - `BluetensMusicStrip.java` (175L, compile:music-sync*,wearable) — The song as the muscles will get it: one bar per hit across the whole track (bass / mid / high / melody, height = how s…
-- `BluetensMusicTab.java` (2976L, compile:music-sync*,wearable) — The "Музика" tab of the Bluetens page — YouTube clips, songs and workout clips felt in the muscles (owner, 2026-12-01; …
+- `BluetensMusicTab.java` (3013L, compile:music-sync*,wearable) — The "Музика" tab of the Bluetens page — YouTube clips, songs and workout clips felt in the muscles (owner, 2026-12-01; …
 - `BluetensProgram.java` (272L, compile:music-sync*,wearable) — A Bluetens program the trainer makes (owner, 2026-10-13: "I want control over the parameters, with programs I create — …
 - `BluetensPrograms.java` (385L, compile:music-sync*,wearable) — XEMS's own programs for the Bluetens pads — built here, never copied from the vendor (docs/xems-bluetens.md).
 - `BluetensScan.java` (99L, compile:music-sync*,wearable) — Finds Bluetens pads while the screen is open ({@link BluetensAdvert} tells a pad); results on the main thread.
 - `BluetensScreen.java` (2293L, compile:music-sync*,wearable) — The Bluetens page (dock → "Bluetens"): a tool of its own, apart from the suit and its training — owner, 2026-10-13.
 - `BluetensShell.java` (981L, compile:music-sync*,wearable) — The conversation with one Bluetens pad — pure Java, no Android (the BLE link only moves bytes; the offline test drives …
 - `BluetensStore.java` (78L, compile:music-sync*,wearable) — The trainer's own Bluetens programs on this tablet (prefs "xems_bluetens", key "progs": one line each).
-- `BluetensTube.java` (527L, compile:music-sync*,wearable) — YouTube in the Bluetens music tab (owner, 2026-12-01: "a YouTube link — synchronised, nothing of the video kept on the …
+- `BluetensTube.java` (547L, compile:music-sync*,wearable) — YouTube in the Bluetens music tab (owner, 2026-12-01: "a YouTube link — synchronised, nothing of the video kept on the …
 - `BluetensVideo.java` (271L, compile:music-sync*,wearable) — The picture of a workout clip on the Bluetens music tab (owner, 2026-12-01: "a clip with a workout and its music — seen…
 
 **wearable/face/** (`branding/java/src/com/isaigu/gymapp/wearable/face/`)
@@ -645,8 +646,9 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `server/src/ems.js` (136L) — MAC адреси, които влизат в жетона (активни + чакащи дистанционно сдвояване).
 - `server/src/exercises.js` (89L) — The picker groups the admin may give an exercise ('' = the library's own).
 - `server/src/history.js` (77L) — A training id is its start time in ms: digits only, else null.
-- `server/src/index.js` (1624L) — Worker entry: routes /v1/license/activate|refresh, /v1/app/update, releases, admin API, rate limits
+- `server/src/index.js` (1635L) — Worker entry: routes /v1/license/activate|refresh, /v1/app/update, releases, admin API, rate limits
 - `server/src/limits.js` (38L) — Caps and rate-limit settings — stay safe on Workers free tier.
+- `server/src/maps.js` (61L) — Bluetens "Ритъм" — the shared library of YouTube clips' impulse maps (owner, 2026-12-02: "learning should take
 - `server/src/measures.js` (110L) — The client's scale measurements: the tablet sends each weigh-in's compact result (no impedances, no name);
 - `server/src/plans.js` (28L) — Plan presets → mods / feat arrays (applied at license creation).
 - `server/src/profile.js` (118L) — Client profiles from the booking PWA → the studio's tablets (validation, studio code, cheap limiter).
@@ -669,6 +671,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `server/test/ems.test.js` (15L) — 
 - `server/test/exercises.test.js` (78L) — 
 - `server/test/history.test.js` (97L) — D1-shaped wrapper over node:sqlite with the real migration.
+- `server/test/maps.test.js` (76L) — 
 - `server/test/measures.test.js` (116L) — 
 - `server/test/plans.test.js` (30L) — 
 - `server/test/profile.test.js` (74L) — 
@@ -700,6 +703,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `server/migrations/0018_certificates.sql` (11L) — 
 - `server/migrations/0019_stt_log.sql` (15L) — 
 - `server/migrations/0020_ai_log.sql` (16L) — 
+- `server/migrations/0021_yt_maps.sql` (12L) — 
 - `server/scripts/ai-smoke.mjs` (115L) — A real call to Gemini with the server's own prompts and schemas (CI, the GEMINI_API_KEY secret): proves the key,
 - `server/scripts/seed-release.sh` (25L) — Register current APK as a release on the license server.
 
@@ -1152,7 +1156,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L94 ### In VR the ramp is out (owner, 2026-11-26, 1.1.582-ai)
   - L99 ## 1.1.583-ai — "Удар във VR": the hit's own settings (owner, 2026-11-26)
 
-`docs/xems-bluetens.md` (292L)
+`docs/xems-bluetens.md` (301L)
   - L1 # Bluetens — protocol and the XEMS module plan
   - L7 ## Device
   - L13 ## Transport
@@ -1160,8 +1164,8 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L42 ## Program format (.lok) — `scripts/bluetens/lok.py`
   - L49 ## Unsolicited lines
   - L53 ## In XEMS (1.1.431-ai) — a page of its own, apart from the suit (owner, 2026-10-13)
-  - L175 ## Music in the muscles (1.1.603–607-ai) — tab "Музика"
-  - L288 ## Notes
+  - L184 ## Music in the muscles (1.1.603–607-ai) — tab "Музика"
+  - L297 ## Notes
 
 `docs/xems-bodytech.md` (387L)
   - L1 # Bodytech suit in XEMS — plain training (1.1.351-ai)

@@ -13,6 +13,7 @@ import { normalizePick, picksPayload, codeMatches, selectionPayload, APPS, appOf
 import { LIMITS, limitsSummary } from './limits.js';
 import { handleUnitUpdate, handleUnitPack, handleUnitLog, handleUnitLogRead, adminUnits } from './units.js';
 import { handleVrlogPut, handleVrlogGet } from './vrlog.js';
+import { handleMapPut, handleMapGet } from './maps.js';
 import { handleCertIssue } from './cert.js';
 import { brief, BRIEF_MAX_BYTES } from './aibrief.js';
 import { coach, workout, command, liveTurn } from './aicoach.js';
@@ -162,6 +163,16 @@ export default {
         return handleVrlogPut(request, env, url, (k, max, sec) => rateLimit(env, k, max, sec));
       }
       if (path.startsWith('/v1/vrlog/') && request.method === 'GET') return handleVrlogGet(env, path.slice('/v1/vrlog/'.length));
+
+      // Bluetens "Ритъм": the shared impulse maps of YouTube clips (src/maps.js).
+      if (path.startsWith('/v1/maps/yt/')) {
+        const id = path.slice('/v1/maps/yt/'.length);
+        if (request.method === 'GET') return handleMapGet(env, id);
+        if (request.method === 'PUT') {
+          return handleMapPut(request, env, id, (tok) => verifyToken(env.LICENSE_PRIVATE_KEY, tok),
+            (k, max, sec) => rateLimit(env, k, max, sec));
+        }
+      }
 
       // Trainer certificate: the page, and its serial number (src/cert.js).
       if ((path === '/cert' || path === '/cert/') && request.method === 'GET') {

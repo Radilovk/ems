@@ -38,31 +38,31 @@
     .registers 11
 
     .prologue
-    .line 410
+    .line 430
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 411
+    .line 431
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Report;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
-    .line 412
+    .line 432
     iput-wide p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Report;->sec:D
 
-    .line 413
+    .line 433
     iput-wide p4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Report;->dur:D
 
-    .line 414
+    .line 434
     iput p6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Report;->st:I
 
-    .line 415
+    .line 435
     iput-wide p7, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Report;->rate:D
 
-    .line 416
+    .line 436
     iput-object p9, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Report;->vid:Ljava/lang/String;
 
-    .line 417
+    .line 437
     iput-object p10, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Report;->title:Ljava/lang/String;
 
-    .line 418
+    .line 438
     return-void
 .end method
 
@@ -72,7 +72,7 @@
     .registers 12
 
     .prologue
-    .line 422
+    .line 442
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Report;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     iget-wide v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Report;->sec:D
@@ -89,6 +89,6 @@
 
     invoke-virtual/range {v1 .. v10}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->report(DDIDLjava/lang/String;Ljava/lang/String;)V
 
-    .line 423
+    .line 443
     return-void
 .end method

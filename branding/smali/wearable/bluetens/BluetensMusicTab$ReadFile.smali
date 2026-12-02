@@ -30,19 +30,19 @@
     .registers 4
 
     .prologue
-    .line 2732
+    .line 2769
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2733
+    .line 2770
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$ReadFile;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    .line 2734
+    .line 2771
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$ReadFile;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 2735
+    .line 2772
     iput-object p3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$ReadFile;->file:Landroid/net/Uri;
 
-    .line 2736
+    .line 2773
     return-void
 .end method
 
@@ -52,7 +52,7 @@
     .registers 4
 
     .prologue
-    .line 2740
+    .line 2777
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$ReadFile;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$ReadFile;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
@@ -61,6 +61,6 @@
 
     invoke-static {v0, v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->readFile(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;Landroid/net/Uri;)V
 
-    .line 2741
+    .line 2778
     return-void
 .end method

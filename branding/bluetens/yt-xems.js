@@ -396,6 +396,8 @@
   function learnEnd() {
     flush();
     const b = B();
+    // the quality: the samples' speed against the video's — far apart = the tablet dropped sound (learn slower)
+    try { if (b && b.learnQ && L.nominal) b.learnQ(L.slope / L.nominal); } catch (e) { /* */ }
     if (b) { b.learn(L.rows.join(';'), L.heard); b.learnEnd(); }
     L.rows = [];
     stopLearn();
@@ -419,19 +421,40 @@
       graph(v);
       out.gain.value = silent ? 0 : 1;
       const sr = ctx.sampleRate;
+      // pos: the clip's ms at the next block, counted from the samples themselves (exact at any speed); off: the
+      // video's own clock averaged over many blocks (coarse on a tablet, right on average) — the two together
       L = { a1: 1 - Math.exp(-2 * Math.PI * 150 / sr), a2: 1 - Math.exp(-2 * Math.PI * 2500 / sr), sr,
-        lp1: 0, lp2: 0, lpT: 0, b: -1, sq: 0, sb: 0, sm: 0, st: 0, f: 0, rows: [], heard: 0 };
+        lp1: 0, lp2: 0, lpT: 0, b: -1, sq: 0, sb: 0, sm: 0, st: 0, f: 0, rows: [], heard: 0, wait: true,
+        s: 0, k: 0, S: 0, C: 0, SS: 0, SC: 0 };
       proc = ctx.createScriptProcessor(2048, 1, 1);
       proc.onaudioprocess = (e) => {
         const o = e.outputBuffer.getChannelData(0);
         o.fill(0);
-        if (!L || !V || V.paused || adShowing()) return;
+        if (!L || !V || V.paused || V.readyState < 3 || adShowing()) { if (L) L.wait = true; return; }
         const x = e.inputBuffer.getChannelData(0);
         const n = x.length;
         const step = V.playbackRate * 1000 / L.sr;
-        const tEnd = V.currentTime * 1000;
+        const ct = V.currentTime * 1000;                       // ~ the end of this block
+        // the clip's ms of sample s: a straight line fitted through every (samples so far, video clock) — the samples
+        // give the fine steps, the video's clock (coarse on a tablet, and the true speed differs from the nominal at
+        // 4×) gives the slope and the start on average
+        const fit = (s) => {
+          if (L.k < 8) return L.C / L.k + (s - L.S / L.k) * step;
+          const d = L.k * L.SS - L.S * L.S;
+          const a = d !== 0 ? (L.k * L.SC - L.S * L.C) / d : step;
+          return (L.C - a * L.S) / L.k + a * s;
+        };
+        if (!L.wait && L.k > 0 && Math.abs(fit(L.s + n) - ct) > 600) L.wait = true;   // a seek / a stall
+        if (L.wait) { L.s = 0; L.k = 0; L.S = 0; L.C = 0; L.SS = 0; L.SC = 0; L.wait = false; }
+        const s0 = L.s;
+        L.s += n;
+        L.k++; L.S += L.s; L.C += ct; L.SS += L.s * L.s; L.SC += L.s * ct;
+        const t0 = fit(s0), t1 = fit(L.s);
+        const base = t0, stepNow = (t1 - t0) / n;
+        L.nominal = step;
+        L.slope = stepNow;
         for (let i = 0; i < n; i++) {
-          const t = tEnd - (n - 1 - i) * step;
+          const t = base + i * stepNow;
           const k = t <= 0 ? 0 : Math.floor(t / 20);
           if (k !== L.b) { flush(); L.b = k; }
           const s = x[i] * 32768;

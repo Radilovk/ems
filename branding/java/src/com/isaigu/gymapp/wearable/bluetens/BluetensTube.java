@@ -198,7 +198,18 @@ final class BluetensTube {
 
     // ------------------------------------------------------------------ learning
 
+    /** Learning speed: 3× (tested: 10 ms on a 140 BPM clip); 2× when the sound came with gaps at 3×. */
+    int learnRate = 3;
+    /** Samples' speed / the video's speed at the end of learning (1 = no sound lost). */
+    double quality = 1;
+
     void learn(String id, boolean silent) {
+        learn(id, silent, 3);
+    }
+
+    void learn(String id, boolean silent, int rate) {
+        learnRate = rate;
+        quality = 1;
         learning = true;
         learnId = id;
         lCount = 0;
@@ -208,7 +219,7 @@ final class BluetensTube {
         lMid = new float[4096];
         lTreble = new float[4096];
         lSet = new boolean[4096];
-        js("XEMSYT.learn(1," + silent + ")");                 // 1×: the tablet's clock of a 2× video was too coarse (owner, 1.1.614: 140 BPM read as 93)
+        js("XEMSYT.learn(" + rate + "," + silent + ")");                 // 1×: the tablet's clock of a 2× video was too coarse (owner, 1.1.614: 140 BPM read as 93)
     }
 
     void stopLearning() {
@@ -269,6 +280,10 @@ final class BluetensTube {
         String id = learnId;
         if (heard == 0 || lCount < 50) {
             l.onLearned(this, id, null, heard == 0 ? "silent" : "short");
+            return;
+        }
+        if (Math.abs(quality - 1) > 0.02 && learnRate > 2) {
+            l.onLearned(this, id, null, "redo");              // sound lost on the way: once more, slower
             return;
         }
         // a bucket the page missed (a dropped audio block) takes the one before
@@ -393,6 +408,11 @@ final class BluetensTube {
         @JavascriptInterface
         public void info(String s) {
             t.main.post(new Info(t, s));
+        }
+
+        @JavascriptInterface
+        public void learnQ(double q) {
+            t.quality = q;
         }
 
         @JavascriptInterface

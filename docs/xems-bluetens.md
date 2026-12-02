@@ -116,6 +116,15 @@ of it mixes into the training screen. The owner has a classic pad and a Duo.
   - **Only on an unlocked (admin) tablet** (`SuitStandard.unlocked()`): a locked tablet has no dock tile, no menu row,
     and `BluetensScreen.open` does nothing.
 - Not done yet: no device test (protocol from the vendor app only); `>mode` (async, Eurocept) is not sent.
+- **1.1.616 — learning in seconds (owner: "an extraction tool, as the XEMS engine does it?").** Extracting YouTube's
+  audio stream was declined again (YouTube's terms; the stream URLs are ciphered and change). Instead: (1) **learning at
+  3×** with a sample clock — the clip's ms of each sample is a straight line fitted through every (samples so far,
+  video clock) pair, so the tablet's coarse video clock and the true speed at 3× come out right on average (headless
+  Chromium, 140 BPM test clip: 2× 5.3 ms, 3× 10.2 ms mean error; 4× breaks — the browser loses sound); the page
+  reports samples' speed ÷ video speed, and a clip with > 2 % lost is learned again at 2× by itself. (2) **The shared
+  library** (`server/src/maps.js`, D1 `yt_maps`, `GET|PUT /v1/maps/yt/<id>`; PUT with the tablet's licence token): a
+  map is numbers, not sound — the first tablet that learns a clip (or reads its file) sends its map, every other tablet
+  gets it in a second ("· от библиотеката"). `BluetensMapShare`.
 - **1.1.615 — the pad is the clock (owner's log of 1.1.614 + "acceptable: ~10–15 s per song before it starts").**
   The log showed the cause: a `>ssta` before almost every hit (the live 4-sensation switching restarted the pad 1–2× a
   second — the "reload" again), a map that missed the beat (140 BPM read as 93: learned at 2× where the tablet's video

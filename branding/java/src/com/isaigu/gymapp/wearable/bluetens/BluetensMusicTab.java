@@ -95,6 +95,8 @@ final class BluetensMusicTab {
         boolean failed;
         /** Learning heard nothing (or broke): not tried again by itself. */
         boolean learnFail;
+        /** Its map came from the shared library (another tablet learned it). */
+        boolean fromLibrary;
         /** Level and sensation per 20 ms ({@link BluetensLive#drive}) — what the pads get while it plays. */
         BluetensLive.Drive drive;
     }
@@ -550,7 +552,8 @@ final class BluetensMusicTab {
         }
         int s = t.song.ms() / 1000;
         String bpm = t.song.beat != null && t.song.beat.steady() ? Math.round(t.song.beat.bpm) + " BPM · " : "";
-        return new String[] {"✓ " + bpm + String.format(Locale.ROOT, "%d:%02d", s / 60, s % 60), String.valueOf(XemsUi.GO_TEXT)};
+        return new String[] {"✓ " + bpm + String.format(Locale.ROOT, "%d:%02d", s / 60, s % 60)
+                + (t.fromLibrary ? tr(" · от библиотеката", " · from the library") : ""), String.valueOf(XemsUi.GO_TEXT)};
     }
 
     /** A playlist card: picture with its number, title, BPM · time, state, ◀ ✕ ▶. */
@@ -1339,7 +1342,7 @@ final class BluetensMusicTab {
             s = tr("Зареждам клипа…", "Loading the clip…");
         } else {
             int pct = Math.round(tube().learnShare() * 100);
-            s = tr("Уча клипа · ", "Learning · ") + pct + " %" + (learnSilent ? tr(" без звук", " silent") : "");
+            s = tr("Уча клипа · ", "Learning · ") + pct + " % · " + tube().learnRate + "×" + (learnSilent ? tr(" без звук", " silent") : "");
         }
         learnText.setText(s);
     }
@@ -1369,6 +1372,14 @@ final class BluetensMusicTab {
     }
 
     void learned(String id, MusicPlayerEngine.Envelope env, String why) {
+        if ("redo".equals(why) && learnTrack != null && tube != null) {
+            learnWaiting = false;
+            tube.load(id);
+            tube.seek(0);
+            tube.learn(id, learnSilent, 2);                    // the tablet lost sound at 3×: 2× is safe
+            v.fillPrograms();
+            return;
+        }
         Track t = learnTrack;
         learnTrack = null;
         learnWaiting = false;
@@ -1405,6 +1416,11 @@ final class BluetensMusicTab {
         }
         try {
             BluetensMaps.save(maps, BluetensMaps.key(t.uri.toString()), name, db, rh, tn, n);
+            if (t.yt.length() > 0) {                          // for every tablet: the next one gets it at once
+                Thread th = new Thread(new ShareMap(t.yt, maps, BluetensMaps.key(t.uri.toString())), "xems-map-share");
+                th.setDaemon(true);
+                th.start();
+            }
         } catch (Throwable e) {
             XemsGuard.report("BluetensMusic.store", e);
         }
@@ -1544,6 +1560,10 @@ final class BluetensMusicTab {
         try {
             String key = BluetensMaps.key(u.toString());
             BluetensMaps.Map map = BluetensMaps.load(m.maps, key);
+            if (map == null && yt && BluetensMapShare.fetch(t.yt, m.maps, key)) {
+                map = BluetensMaps.load(m.maps, key);         // another tablet learned it: here in a second
+                t.fromLibrary = true;
+            }
             if (!yt) {
                 t.video = hasVideo(m.app, u);
             }
@@ -2370,6 +2390,23 @@ final class BluetensMusicTab {
     }
 
     // ------------------------------------------------------------------ named callbacks (dx: no anonymous classes)
+
+    static final class ShareMap implements Runnable {
+        final String id;
+        final File dir;
+        final String key;
+
+        ShareMap(String id, File dir, String key) {
+            this.id = id;
+            this.dir = dir;
+            this.key = key;
+        }
+
+        @Override
+        public void run() {
+            BluetensMapShare.send(id, dir, key);
+        }
+    }
 
     static final class Log implements View.OnClickListener {
         final BluetensMusicTab m;

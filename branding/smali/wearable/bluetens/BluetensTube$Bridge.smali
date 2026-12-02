@@ -23,13 +23,13 @@
     .registers 2
 
     .prologue
-    .line 372
+    .line 387
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 373
+    .line 388
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Bridge;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
-    .line 374
+    .line 389
     return-void
 .end method
 
@@ -41,7 +41,7 @@
     .end annotation
 
     .prologue
-    .line 395
+    .line 410
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Bridge;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->main:Landroid/os/Handler;
@@ -54,7 +54,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 396
+    .line 411
     return-void
 .end method
 
@@ -64,7 +64,7 @@
     .end annotation
 
     .prologue
-    .line 388
+    .line 403
     const-wide/high16 v0, 0x4014000000000000L    # 5.0
 
     cmpl-double v0, p1, v0
@@ -77,7 +77,7 @@
 
     if-gez v0, :cond_18
 
-    .line 389
+    .line 404
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Bridge;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     invoke-static {p1, p2}, Ljava/lang/Math;->round(D)J
@@ -88,7 +88,7 @@
 
     iput v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->outLatencyMs:I
 
-    .line 391
+    .line 406
     :cond_18
     return-void
 .end method
@@ -99,7 +99,7 @@
     .end annotation
 
     .prologue
-    .line 383
+    .line 398
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Bridge;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->main:Landroid/os/Handler;
@@ -114,7 +114,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 384
+    .line 399
     return-void
 .end method
 
@@ -124,7 +124,7 @@
     .end annotation
 
     .prologue
-    .line 400
+    .line 420
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Bridge;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->main:Landroid/os/Handler;
@@ -137,7 +137,22 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 401
+    .line 421
+    return-void
+.end method
+
+.method public learnQ(D)V
+    .registers 4
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    .prologue
+    .line 415
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Bridge;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
+
+    iput-wide p1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->quality:D
+
+    .line 416
     return-void
 .end method
 
@@ -147,7 +162,7 @@
     .end annotation
 
     .prologue
-    .line 378
+    .line 393
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Bridge;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     iget-object v11, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->main:Landroid/os/Handler;
@@ -172,6 +187,6 @@
 
     invoke-virtual {v11, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 379
+    .line 394
     return-void
 .end method

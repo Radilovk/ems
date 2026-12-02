@@ -19,6 +19,8 @@
 
 .field failed:Z
 
+.field fromLibrary:Z
+
 .field learnFail:Z
 
 .field name:Ljava/lang/String;

@@ -39,18 +39,18 @@
     .registers 4
 
     .prologue
-    .line 1044
+    .line 1069
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1045
+    .line 1070
     iput p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->kind:I
 
-    .line 1046
+    .line 1071
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->desc:Landroid/bluetooth/BluetoothGattDescriptor;
 
-    .line 1047
+    .line 1072
     iput-object p3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->data:[B
 
-    .line 1048
+    .line 1073
     return-void
 .end method

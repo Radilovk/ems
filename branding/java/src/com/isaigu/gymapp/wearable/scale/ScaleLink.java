@@ -335,8 +335,17 @@ public final class ScaleLink {
         if (mac == null || notScales.contains(mac)) {
             return false;
         }
+        int lv = ScaleLefu.variant(adv);
+        if (lv > 0) {
+            lefuVariant.put(mac.toUpperCase(Locale.ROOT), lv);
+        }
         String saved = ScaleStore.mac(app);
         if (mac.equalsIgnoreCase(saved)) {
+            // the saved scale connects at once — still read a Senssun XS advert, so an unnamed Senssun stays Senssun
+            int[] sx = ScaleSenssun.xsAdvert(adv, mac);
+            if (sx != null) {
+                xsSeen.put(mac.toUpperCase(Locale.ROOT), sx);
+            }
             return true;
         }
         Long until = backoff.get(mac);
@@ -514,6 +523,7 @@ public final class ScaleLink {
             ScaleStore.setMac(app, mac);
             write = s.getCharacteristic(ScaleProtocol.WRITE);
             gen = s.getCharacteristic(ScaleProtocol.NAME_IMAGE) != null ? 'A' : 'B';
+            ScaleStore.setKind(app, gen, 0);
             log("gen " + gen);
             subscribe(g, s.getCharacteristic(ScaleProtocol.LIVE));
             subscribe(g, s.getCharacteristic(ScaleProtocol.FRAMES));
@@ -535,18 +545,29 @@ public final class ScaleLink {
             name = g.getDevice().getName();
         } catch (Throwable ignored) {
         }
+        if (name == null || name.length() == 0) {
+            Seen seen = nearby.get(mac);
+            name = seen != null ? seen.name : null;     // the advert's name: the GATT cache can be empty
+        }
+        boolean savedHere = mac.equalsIgnoreCase(ScaleStore.mac(app));
         boolean named = looksLikeScale(name) || ScaleSenssun.looksLike(name) || ScaleLefu.looksLike(name)
                 || mac.equalsIgnoreCase(ScaleStore.mac(app));
         // Lefu Torre (Webber PS577 / CF577, Unique Health): FFF0 with FFF1 + FFF2 + FFF3 — before Senssun, whose layout
-        // A is FFF0 / FFF1 / FFF2 too; a Senssun advert (xs) or a Senssun name keeps it Senssun
+        // A is FFF0 / FFF1 / FFF2 too. Only on proof: a Lefu model name, or the saved scale already known as Lefu. Not
+        // a generic "scale" name, and a Senssun name always stays Senssun. The xs advert does not decide here:
+        // Lefu's advert carries the MAC at the same place as Senssun's XS one.
         BluetoothGattService lf = g.getService(ScaleLefu.SERVICE);
         if (lf != null && lf.getCharacteristic(ScaleLefu.F1) != null && lf.getCharacteristic(ScaleLefu.F2) != null
-                && lf.getCharacteristic(ScaleLefu.F3) != null && xs == null && !ScaleSenssun.looksLike(name)
-                && (ScaleLefu.looksLike(name) || named)) {
+                && lf.getCharacteristic(ScaleLefu.F3) != null && !ScaleSenssun.looksLike(name)
+                && (ScaleLefu.looksLike(name) || savedHere && ScaleStore.kind(app) == 'L')) {
+            Integer v = lefuVariant.get(mac.toUpperCase(Locale.ROOT));
+            lefu.product = v != null ? v.intValue() : savedHere ? ScaleStore.lefuProduct(app) : 1;
+            xs = null;
             ScaleStore.setMac(app, mac);
+            ScaleStore.setKind(app, 'L', lefu.product);
             write = lf.getCharacteristic(ScaleLefu.F1);
             gen = 'L';
-            log("gen L (Lefu Torre FFF1-3) " + name);
+            log("gen L (Lefu Torre FFF1-3, calibration " + lefu.product + ") " + name);
             logServices(g);
             subscribe(g, lf.getCharacteristic(ScaleLefu.F1));
             subscribe(g, lf.getCharacteristic(ScaleLefu.F2));
@@ -561,6 +582,7 @@ public final class ScaleLink {
             ScaleStore.setMac(app, mac);
             write = wr;
             gen = 'S';
+            ScaleStore.setKind(app, 'S', 0);
             log("gen S (Senssun/MovingLife " + (sa != null ? "FFF0" : "FFB0") + ") " + name);
             logServices(g);
             subscribe(g, note);
@@ -829,6 +851,9 @@ public final class ScaleLink {
     // ------------------------------------------------------------------ Lefu Torre (ScaleLefu)
 
     final ScaleLefu.Reader lefu = new ScaleLefu.Reader();
+    /** Lefu calibration product by MAC, from the adverts ({@link ScaleLefu#variant}). */
+    final java.util.Map<String, Integer> lefuVariant = java.util.Collections.synchronizedMap(
+            new java.util.HashMap<String, Integer>());
 
     void onFrameL(java.util.UUID uuid, byte[] data) {
         if (rawLogged < RAW_CAP) {

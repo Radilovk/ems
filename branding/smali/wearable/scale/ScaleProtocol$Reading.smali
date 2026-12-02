@@ -17,7 +17,7 @@
 # instance fields
 .field public bpm:I
 
-.field public lefu:Z
+.field public lefu:I
 
 .field public result:Z
 
@@ -72,7 +72,7 @@
     .registers 1
 
     .prologue
-    .line 66
+    .line 69
     const/4 v0, 0x5
 
     new-array v0, v0, [D
@@ -101,7 +101,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 70
+    .line 73
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->z20:[D
 
     aget-wide v2, v1, v0

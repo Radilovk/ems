@@ -47,15 +47,40 @@ public final class ScaleLefu {
             return false;
         }
         String n = name.toLowerCase(Locale.ROOT).trim();
+        // model codes only: generic names ("SmartScale", "Body Pro") would pull in other brands' scales and
+        // non-scales — a Lefu decision must never take a Senssun / iComon / foreign device
         return n.contains("cf577") || n.contains("ps577") || n.contains("liora") || n.contains("webber")
                 || n.startsWith("lefu") || n.matches(".*\\bcf(5|6)\\d\\d.*") || n.startsWith("tm-420")
                 || n.startsWith("bc-ca380") || n.startsWith("te-750") || n.startsWith("h17-1")
                 || n.contains("kropsscanner") || n.startsWith("bs960k") || n.startsWith("body pilot")
-                || n.startsWith("body pro") || n.contains("honor scale") || n.startsWith("dietarius")
-                || n.startsWith("btwlfs") || n.startsWith("sp8x") || n.contains("royyt") || n.startsWith("nj001")
-                || n.startsWith("bio ultra") || n.startsWith("balance pro") || n.contains("smartscale")
-                || n.startsWith("omvi") || n.startsWith("hyg-p101") || n.contains("fitdex")
-                || n.startsWith("yx-b8") || n.startsWith("oa grip") || n.startsWith("onpoint");
+                || n.contains("honor scale") || n.startsWith("dietarius") || n.startsWith("btwlfs")
+                || n.startsWith("sp8x") || n.contains("royyt") || n.startsWith("hyg-p101") || n.contains("fitdex")
+                || n.startsWith("yx-b8");
+    }
+
+    /**
+     * Which of the vendor's two CF577 calibrations this unit uses, from its advert — exactly as Lefu's SDK picks it
+     * (DeviceFilterHelper, Torre): the last byte of the manufacturer data (AD 0xFF, company id included), bits
+     * 4–3: 00 → product 1 ({@code z_trim_leFu_CF577}, BH270 in bh2), 01 → product 5 ({@code CF577_2}, bh5 — the
+     * same equation). 0 = no manufacturer data / another value: the caller keeps what it had.
+     */
+    public static int variant(byte[] adv) {
+        int last = -1;
+        for (int i = 0; adv != null && i + 1 < adv.length; ) {
+            int len = adv[i] & 0xFF;
+            if (len == 0 || i + len >= adv.length + 1) {
+                break;
+            }
+            if ((adv[i + 1] & 0xFF) == 0xFF && len >= 2) {
+                last = adv[i + len] & 0xFF;
+            }
+            i += len + 1;
+        }
+        if (last < 0) {
+            return 0;
+        }
+        int bits = (last >> 3) & 3;
+        return bits == 0 ? 1 : bits == 1 ? 5 : 0;
     }
 
     // ------------------------------------------------------------------ commands (FFF1)
@@ -110,13 +135,21 @@ public final class ScaleLefu {
      */
     static final double[] TRIM_CF577 = {0.9381, 0.9027, 0.9211, 0.9208, 0.9226, 0.9193, 0.9231, 0.9165, 0.921,
             0.9195, 0.9221, 0.9184};
+    /** Product 5 ({@code z_trim_lEFU_CF577_2}, identical in bh2 and bh5): the units whose advert says 01. */
+    static final double[] TRIM_CF577_2 = {0.9476, 0.9124, 0.9293, 0.9317, 0.9311, 0.9299, 0.9083, 0.9152, 0.916,
+            0.9163, 0.9162, 0.9161};
 
     /** Segments in the vendor's order (RA, LA, trunk, RL, LL), Ω×10 → trimmed, the same order. Integer as theirs. */
     static int[] trim(int[] s, int off) {
+        return trim(s, off, 1);
+    }
+
+    static int[] trim(int[] s, int off, int product) {
+        double[] k = product == 5 ? TRIM_CF577_2 : TRIM_CF577;
         int[] p = {s[3] + s[4], s[0] + s[1], s[1] + s[2] + s[4], s[0] + s[2] + s[3], s[0] + s[2] + s[4],
                 s[1] + s[2] + s[3]};
         for (int i = 0; i < 6; i++) {
-            p[i] = (int) (p[i] * (float) TRIM_CF577[off + i] + 0.5f) & 0xFFFF;
+            p[i] = (int) (p[i] * (float) k[off + i] + 0.5f) & 0xFFFF;
         }
         int[] o = new int[5];
         o[4] = (2 * p[0] + p[2] - p[3] + p[4] - p[5]) >> 2;
@@ -165,8 +198,9 @@ public final class ScaleLefu {
                 }
             }
         }
-        a = trim(a, 0);
-        b = trim(b, 6);
+        int product = r.lefu == 5 ? 5 : 1;
+        a = trim(a, 0, product);
+        b = trim(b, 6, product);
         a[2] = (int) (a[2] * 0.4f + 48 + (a[0] + a[1]) * 0.006f + (a[3] + a[4]) * 0.012f);
         b[2] = (int) (b[2] * 0.4f + 48 + (b[0] + b[1]) * 0.006f + (b[3] + b[4]) * 0.012f);
         // float, in the vendor's order of operations — the result matches theirs to the 0.1 kg
@@ -205,6 +239,8 @@ public final class ScaleLefu {
         public final int[] z100 = new int[5];
         /** Segments that failed (frame 16), and a 4-electrode scale (logged, weight only). */
         public int failMask;
+        /** The calibration this unit's advert names ({@link #variant}): 1 or 5. */
+        public int product = 1;
         public boolean fourElectrodes;
         boolean anyNew;
 
@@ -283,7 +319,7 @@ public final class ScaleLefu {
             r.weightKg = kg;
             r.stable = true;
             r.result = true;
-            r.lefu = true;
+            r.lefu = product == 5 ? 5 : 1;
             r.bpm = bpm;
             if (failMask == 0 && complete8()) {
                 for (int i = 0; i < 5; i++) {

@@ -25,7 +25,7 @@
     .registers 1
 
     .prologue
-    .line 285
+    .line 288
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -45,19 +45,19 @@
 
     const/4 v0, 0x0
 
-    .line 291
+    .line 294
     invoke-static {p1}, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol;->validB([B)Z
 
     move-result v1
 
     if-nez v1, :cond_c
 
-    .line 314
+    .line 317
     :cond_b
     :goto_b
     return-object v0
 
-    .line 294
+    .line 297
     :cond_c
     const/4 v1, 0x1
 
@@ -65,34 +65,34 @@
 
     and-int/lit16 v1, v1, 0xff
 
-    .line 295
+    .line 298
     const/4 v2, 0x2
 
     aget-byte v2, p1, v2
 
     if-nez v2, :cond_47
 
-    .line 296
+    .line 299
     if-gt v1, v5, :cond_1e
 
-    .line 297
+    .line 300
     new-array v0, v1, [B
 
-    .line 298
+    .line 301
     invoke-static {p1, v4, v0, v3, v1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
     goto :goto_b
 
-    .line 301
+    .line 304
     :cond_1e
     new-array v1, v1, [B
 
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$AssemblerB;->buf:[B
 
-    .line 302
+    .line 305
     iput v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$AssemblerB;->have:I
 
-    .line 306
+    .line 309
     :cond_24
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$AssemblerB;->buf:[B
 
@@ -106,21 +106,21 @@
 
     move-result v1
 
-    .line 307
+    .line 310
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$AssemblerB;->buf:[B
 
     iget v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$AssemblerB;->have:I
 
     invoke-static {p1, v4, v2, v3, v1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 308
+    .line 311
     iget v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$AssemblerB;->have:I
 
     add-int/2addr v1, v2
 
     iput v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$AssemblerB;->have:I
 
-    .line 309
+    .line 312
     iget v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$AssemblerB;->have:I
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$AssemblerB;->buf:[B
@@ -129,18 +129,18 @@
 
     if-lt v1, v2, :cond_b
 
-    .line 310
+    .line 313
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$AssemblerB;->buf:[B
 
-    .line 311
+    .line 314
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$AssemblerB;->buf:[B
 
     move-object v0, v1
 
-    .line 312
+    .line 315
     goto :goto_b
 
-    .line 303
+    .line 306
     :cond_47
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$AssemblerB;->buf:[B
 

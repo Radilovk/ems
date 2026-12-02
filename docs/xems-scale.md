@@ -181,7 +181,24 @@ The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, n
 - **Added to our page** (the parameters that carry information): limb muscle index (ALMI, kg/m², EWGSOP2
   sarcopenia cut-off 7.0 / 5.5, tile `almi` under "Мускулатура"), heart rate through the PS577's handles
   (frame 11 bits 6–7, stored `hr`, tile "Пулс на кантара"; standing, so **not** fed into physical age).
-  Stored: `lf` = 1 (Lefu reading), `hr`.
+  Stored: `lf` = calibration product (1 / 5; 0 = not Lefu), `hr`.
+
+### Lefu without disturbing the other scales (1.1.620-ai)
+- **Calibration from the advert**, as Lefu's `DeviceFilterHelper` (Torre): the manufacturer data's last byte, bits
+  4–3: `00` → product 1 (`z_trim_leFu_CF577`, calcType 4 → `CalculateHelper8_172` → bh2), `01` → product 5
+  (`CF577_2`, calcType 12 → `CalculateHelper8` → bh5). bh5 was decompiled too: the same equation and the same
+  trim tables, so only the table differs. `ScaleLefu.variant` → `ScaleLink.lefuVariant` by MAC → `Reader.product`;
+  saved with the scale (`ScaleStore.setKind(…, 'L', product)`) for a reconnect without a fresh advert.
+- **Gen L only on proof:** FFF0 with FFF1 + FFF2 + FFF3 **and** a Lefu model name (advert name when the GATT
+  cache has none) or the saved scale already known as `L`. A generic "scale" name no longer decides; a Senssun
+  name always stays Senssun. The XS advert check does not decide either: Lefu's advert carries the MAC at the
+  same offset as Senssun's XS one, so a PS577 would otherwise look like an XS.
+- **Generic names removed** from `ScaleLefu.looksLike` (SmartScale, Body Pro, Balance Pro, Bio Ultra, OnPoint, OMVI,
+  NJ001, OA Grip): they pulled foreign devices into a connect attempt (the scan stops while it runs).
+- **Saved Senssun without a name:** the saved MAC returned before the XS advert was read, so `xs` was empty — now
+  read first; with `kind` saved the next connect takes the same branch.
+- No conflict with the suits (they advertise FFF0, but the scale takes a device only by name, FFB0, XS advert or the
+  saved MAC) nor with MASTOGO (needs FFF4 / FFF5). The link lives only while the scale page is open.
 
 ## EMS use (1.1.286-ai)
 1. **Readiness → today's strength.** `ScaleInsight.readiness`: per segment Δρ = ρ / median(ρ of up to 8 earlier

@@ -1144,6 +1144,14 @@ public final class ScaleSim {
         eq("L time", hex(ScaleLefu.time(1790000000123L, 2 * 3600000)), "0406" + "803bb16a" + "02" + "01");
         eq("L time west, half hour", hex(ScaleLefu.time(1790000000000L, -(3 * 3600000 + 1800000))),
                 "0406" + "7834b16a" + "83" + "01");
+        ok("L generic names are not Lefu", !ScaleLefu.looksLike("SmartScale") && !ScaleLefu.looksLike("Body Pro")
+                && !ScaleLefu.looksLike("Balance Pro") && !ScaleLefu.looksLike("OnPoint") && !ScaleLefu.looksLike("IF_B7")
+                && !ScaleLefu.looksLike("Body Fat Scale") && !ScaleLefu.looksLike("FG2001ULB"));
+        // the calibration from the advert, as Lefu's DeviceFilterHelper: manufacturer data's last byte, bits 4-3
+        eq("L variant 00", ScaleLefu.variant(hex("02 01 06 0a ff c0 ff 11 22 33 44 55 66 01")), 1, 0);
+        eq("L variant 01", ScaleLefu.variant(hex("02 01 06 0a ff c0 ff 11 22 33 44 55 66 09")), 5, 0);
+        eq("L variant other", ScaleLefu.variant(hex("02 01 06 0a ff c0 ff 11 22 33 44 55 66 18")), 0, 0);
+        eq("L variant none", ScaleLefu.variant(hex("02 01 06 05 09 43 46 35 37")), 0, 0);
         ok("L names", ScaleLefu.looksLike("CF577") && ScaleLefu.looksLike("LEFU-CF577") && ScaleLefu.looksLike("Webber PS577")
                 && ScaleLefu.looksLike("Liora") && ScaleLefu.looksLike("CF636_BG") && !ScaleLefu.looksLike("XEMS suit")
                 && !ScaleLefu.looksLike("Klausberg KB-7853"));
@@ -1176,7 +1184,14 @@ public final class ScaleSim {
         eq("L BH270 fat %", ScaleLefu.fatPct(m, 180), 100 * (81.14 - 46.2 / 0.733) / 81.14, 1e-9);
         ok("L BH270 refuses a bad trunk", Double.isNaN(ScaleLefu.tbw(reading(81.14, Double.NaN,
                 new double[] {200, 355.8, 334.3, 242, 241.9}, z100), 180)));
-        ok("L flagged", m.lefu && m.bpm == 72);
+        ok("L flagged", m.lefu == 1 && m.bpm == 72);
+        r.product = 5;
+        ScaleProtocol.Reading m5 = r.reading();
+        r.product = 1;
+        int[] t5 = ScaleLefu.trim(new int[] {3343, 3558, 232, 2419, 2420}, 0, 5);
+        ok("L CF577_2 trim differs " + java.util.Arrays.toString(t5), m5.lefu == 5 && t5[0] != tr[0]);
+        double w5 = ScaleLefu.tbw(m5, 180);
+        ok("L CF577_2 water " + w5 + " kg (product 1: 46.2)", Math.abs(w5 - 46.2) < 1.5 && w5 != 46.2);
         double sun = ScaleModel.fatPct(reading(81.14, Double.NaN, z20, z100), true, 43, 180);
         double lf = ScaleModel.fatPct(m, true, 43, 180);
         System.out.println("   L model fat: P1 path " + Math.round(sun * 10) / 10.0 + " %, Lefu (Sun + BH270) "
@@ -1187,7 +1202,7 @@ public final class ScaleSim {
         try {
             org.json.JSONObject st = ScaleModel.entry(m, true, 43, 180, 1700000000000L, new ScaleModel.State());
             ScaleProtocol.Reading back = ScaleModel.reading(st);
-            ok("L stored: lf + hr survive", st.optInt("lf") == 1 && st.optInt("hr") == 72 && back.lefu && back.bpm == 72);
+            ok("L stored: lf + hr survive", st.optInt("lf") == 1 && st.optInt("hr") == 72 && back.lefu == 1 && back.bpm == 72);
             st.put("hc", 180);
             boolean al = false, hr = false;
             for (ScaleDetail.Metric x : ScaleDetail.metrics(st, true, 43, 180, true)) {

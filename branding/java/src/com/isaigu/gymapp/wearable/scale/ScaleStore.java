@@ -120,8 +120,8 @@ public final class ScaleStore {
         if (r.single) {
             o.put("f1", 1);
         }
-        if (r.lefu) {
-            o.put("lf", 1);
+        if (r.lefu > 0) {
+            o.put("lf", r.lefu);
         }
         if (r.bpm > 0) {
             o.put("hr", r.bpm);
@@ -260,5 +260,19 @@ public final class ScaleStore {
 
     public static void setMac(Context c, String mac) {
         prefs(c).edit().putString("mac", mac != null ? mac : "").apply();
+    }
+
+    /** The saved scale's protocol ('A', 'B', 'S', 'L', 'X'; 0 = not known yet) and Lefu calibration product. */
+    public static char kind(Context c) {
+        String k = prefs(c).getString("kind", "");
+        return k.length() == 1 ? k.charAt(0) : 0;
+    }
+
+    public static void setKind(Context c, char kind, int lefuProduct) {
+        prefs(c).edit().putString("kind", String.valueOf(kind)).putInt("lfp", lefuProduct).apply();
+    }
+
+    public static int lefuProduct(Context c) {
+        return prefs(c).getInt("lfp", 1);
     }
 }

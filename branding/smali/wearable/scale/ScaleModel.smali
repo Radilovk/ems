@@ -725,9 +725,9 @@
     move-result-wide v6
 
     .line 147
-    iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->lefu:Z
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->lefu:I
 
-    if-eqz v0, :cond_4b
+    if-lez v0, :cond_4b
 
     .line 150
     invoke-static {p0, p3}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu;->fatPct(Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;I)D
@@ -1332,9 +1332,9 @@
     .registers 12
 
     .prologue
-    const/4 v5, 0x0
-
     const/4 v4, 0x1
+
+    const/4 v5, 0x0
 
     const-wide/high16 v2, 0x7ff8000000000000L    # Double.NaN
 
@@ -1448,7 +1448,7 @@
 
     move-result v0
 
-    if-ne v0, v4, :cond_71
+    if-ne v0, v4, :cond_6f
 
     move v0, v4
 
@@ -1458,14 +1458,11 @@
     .line 326
     const-string v0, "lf"
 
-    invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
+    invoke-virtual {p0, v0, v5}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
 
     move-result v0
 
-    if-ne v0, v4, :cond_73
-
-    :goto_66
-    iput-boolean v4, v7, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->lefu:Z
+    iput v0, v7, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->lefu:I
 
     .line 327
     const-string v0, "hr"
@@ -1479,17 +1476,11 @@
     .line 328
     return-object v7
 
-    :cond_71
+    :cond_6f
     move v0, v5
 
     .line 325
     goto :goto_5c
-
-    :cond_73
-    move v4, v5
-
-    .line 326
-    goto :goto_66
 .end method
 
 .method public static rebuild(Lorg/json/JSONArray;ZII)Lorg/json/JSONArray;

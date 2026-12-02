@@ -144,7 +144,7 @@ public final class ScaleModel {
         }
         double w = r.weightKg;
         double sun = clamp(100 * (w - ffmSun(male, heightCm, w, res)) / w, 3, 60);
-        if (r.lefu) {
+        if (r.lefu > 0) {
             // a Lefu scale: its maker's own equation (BH270 over its hardware-trimmed impedances) takes WLA25's
             // place — WLA25 is iComon's equation for the P1's electrodes; BH270 has no sex term, Sun 2003 brings it
             double bh = ScaleLefu.fatPct(r, heightCm);
@@ -323,7 +323,7 @@ public final class ScaleModel {
         }
         r.scaleFatPct = m.optDouble("sfat", Double.NaN);
         r.single = m.optInt("f1") == 1;
-        r.lefu = m.optInt("lf") == 1;
+        r.lefu = m.optInt("lf", 0);
         r.bpm = m.optInt("hr", 0);
         return r;
     }

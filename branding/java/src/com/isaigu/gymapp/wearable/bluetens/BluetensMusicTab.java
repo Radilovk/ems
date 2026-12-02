@@ -91,8 +91,8 @@ final class BluetensMusicTab {
         boolean failed;
         /** Learning heard nothing (or broke): not tried again by itself. */
         boolean learnFail;
-        /** The strength level per 100 ms ({@link BluetensLive#drive}) — what the pads get while it plays. */
-        byte[] drive;
+        /** Level and sensation per 20 ms ({@link BluetensLive#drive}) — what the pads get while it plays. */
+        BluetensLive.Drive drive;
     }
 
     static final class Part {
@@ -173,7 +173,7 @@ final class BluetensMusicTab {
         maps = new File(app.getFilesDir(), "xems_bluetens_maps");
         video = new BluetensVideo(this);
         feel = prefs.getInt("music_feel", BluetensMusic.FEEL_FULL);
-        syncMs = prefs.getInt("music_sync", 0);
+        syncMs = 0;                                           // no manual sync: measured all the time
         for (String s : prefs.getString("music_list", "").split("\n")) {
             if (s.length() > 0 && list.size() < MAX_SONGS) {
                 list.add(Uri.parse(s));
@@ -986,13 +986,10 @@ final class BluetensMusicTab {
         c.addView(XemsUi.text(v.a, tr("„Цялата музика“ добавя и мелодията между ударите — по-бързо и по-леко при светъл звук, "
                 + "по-бавно и по-дълбоко при тъмен.", "“The whole music” adds the melody between the hits."), 12.5f, XemsUi.MUTED,
                 false), XemsUi.matchWrap(v.a, 6));
-        c.addView(XemsUi.text(v.a, tr("Звук спрямо тялото", "Sound against the body"), 18, XemsUi.TEXT, true),
-                XemsUi.matchWrap(v.a, 20));
-        sync = XemsUi.stepper(v.a, "", "", 20, new Sync(this));
-        c.addView(sync.view, XemsUi.matchWrap(v.a, 10));
-        c.addView(XemsUi.text(v.a, tr("Ако ударът се усеща преди да се чуе (Bluetooth колонка) — плюс; ако след това — минус. "
-                + "Запомня се.", "Felt before heard (a Bluetooth speaker) — plus; after — minus. Kept."), 12.5f, XemsUi.MUTED,
-                false), XemsUi.matchWrap(v.a, 6));
+        c.addView(XemsUi.text(v.a, tr("Синхронът се нагласява сам през цялото време: мери колко бързо отговаря всяко "
+                + "устройство и колко закъснява звукът на таблета или колоната.", "Sync adjusts itself all the time: each "
+                + "pad's answer time and the sound's delay are measured."), 12.5f, XemsUi.MUTED, false),
+                XemsUi.matchWrap(v.a, 16));
         TextView ok = XemsUi.button(v.a, tr("Готово", "Done"), XemsUi.PRIMARY);
         ok.setOnClickListener(new Close(d));
         c.addView(ok, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52)));
@@ -1695,22 +1692,26 @@ final class BluetensMusicTab {
                 v.fillPrograms();                              // the page needs a window to load
             }
         }
-        byte[] base = baseBytes();
         for (BluetensScreen.Pad p : v.pads) {
             BluetensShell sh = p.link.shell;
             Integer f = padFail.get(p.link.mac);
-            if (p.link.state != BluetensLink.READY || hasBase(sh) || sh.sending(BluetensLive.BASE_FILE)
-                    || (f != null && f >= 2)) {
+            if (p.link.state != BluetensLink.READY || (f != null && f >= 2)) {
                 continue;
             }
-            String key = p.link.mac + "#base";
-            Integer n = tries.get(key);
-            if (n != null && n >= 3) {
-                padFail.put(p.link.mac, 2);
-                continue;
+            for (int k = 0; k < BluetensLive.KINDS.length; k++) {
+                String file = BluetensLive.KINDS[k];
+                if (sh.has(file, kindBytes(k)) || sh.sending(file)) {
+                    continue;
+                }
+                String key = p.link.mac + "#" + file;
+                Integer n = tries.get(key);
+                if (n != null && n >= 3) {
+                    padFail.put(p.link.mac, 2);
+                    break;
+                }
+                tries.put(key, n != null ? n + 1 : 1);
+                sh.upload(file, kindBytes(k));                 // once — four tiny programs; then the music is live
             }
-            tries.put(key, n != null ? n + 1 : 1);
-            sh.upload(BluetensLive.BASE_FILE, base);           // once — tiny; then only the strength moves
         }
         renderInfo();
     }
@@ -1760,13 +1761,36 @@ final class BluetensMusicTab {
     final Map<String, Integer> sentOf = new HashMap<String, Integer>();
     boolean pendingStart;
     int liveLevel;
+    /** The sensation the pads play now, and when they were last switched. */
+    int padKind;
+    long switchedAt;
+    static int localLatency = -1;
 
-    byte[] baseBytes() {
-        return BluetensShell.ascii(BluetensLive.base().build());
+    static byte[][] kindBytes;
+
+    static byte[] kindBytes(int k) {
+        if (kindBytes == null) {
+            byte[][] b = new byte[BluetensLive.KINDS.length][];
+            for (int i = 0; i < b.length; i++) {
+                b[i] = BluetensShell.ascii(BluetensLive.program(i).build());
+            }
+            kindBytes = b;
+        }
+        return kindBytes[k];
     }
 
+    byte[] baseBytes() {
+        return kindBytes(BluetensLive.K_BASS);
+    }
+
+    /** All four sensations are on the pad. */
     boolean hasBase(BluetensShell sh) {
-        return sh.has(BluetensLive.BASE_FILE, baseBytes());
+        for (int k = 0; k < BluetensLive.KINDS.length; k++) {
+            if (!sh.has(BluetensLive.KINDS[k], kindBytes(k))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     int maxFor(BluetensScreen.Pad p) {
@@ -1782,13 +1806,13 @@ final class BluetensMusicTab {
         v.hintText = null;
         v.lengthMs = totalMs();
         v.finished = false;
-        byte[] b = baseBytes();
         for (BluetensScreen.Pad p : v.pads) {
             if (p.link.state == BluetensLink.READY) {
                 p.link.shell.quietStr = true;
-                p.link.shell.start(BluetensLive.BASE_FILE, b);
+                p.link.shell.start(BluetensLive.KINDS[BluetensLive.K_BASS], baseBytes());
             }
         }
+        padKind = BluetensLive.K_BASS;
         v.render();
     }
 
@@ -1921,17 +1945,34 @@ final class BluetensMusicTab {
         boolean on = player != null && !paused && player.playing();
         Track t = current();
         int level = 0;
+        int rtt = 0, n = 0;
+        for (BluetensScreen.Pad p : v.pads) {
+            if (p.link.shell.running) {
+                rtt += p.link.shell.rttMs;
+                n++;
+            }
+        }
+        rtt = n > 0 ? rtt / n : 120;
         if (on && t != null && t.drive != null) {
-            int rtt = 0, n = 0;
-            for (BluetensScreen.Pad p : v.pads) {
-                if (p.link.shell.running) {
-                    rtt += p.link.shell.rttMs;
-                    n++;
+            // what is heard now + what the pad will do by the time this command acts — all measured, nothing to set
+            int ms = player.position() - audioLatency() + rtt / 2 + BODY_LEAD_MS;
+            level = BluetensLive.level(t.drive, ms);
+            // the next hit's sensation, switched in the quiet before it (a switch = >ssta + >str ≈ 2 round trips)
+            int need = 2 * rtt + 60;
+            int[] next = BluetensLive.nextHit(t.drive, ms, need + 500);
+            long nowMs = SystemClock.elapsedRealtime();
+            if (level < BluetensLive.STRONG && next != null && next[1] != padKind && next[0] - ms >= need
+                    && nowMs - switchedAt > 150) {
+                padKind = next[1];
+                switchedAt = nowMs;
+                for (BluetensScreen.Pad p : v.pads) {
+                    BluetensShell sh = p.link.shell;
+                    if (sh.running && p.link.state == BluetensLink.READY) {
+                        sh.play(BluetensLive.KINDS[padKind], 1);
+                        sentOf.put(p.link.mac, 1);
+                    }
                 }
             }
-            rtt = n > 0 ? rtt / n : 120;
-            int ms = player.position() - AUDIO_LATENCY_MS + rtt / 2 + BODY_LEAD_MS - syncMs;
-            level = BluetensLive.at(t.drive, ms);
         }
         liveLevel = level;
         for (BluetensScreen.Pad p : v.pads) {
@@ -1952,7 +1993,30 @@ final class BluetensMusicTab {
         headNow();
         renderClock();
         video.renderFull();
-        main.postDelayed(new Watch(this, tok), 40);
+        main.postDelayed(new Watch(this, tok), BluetensLive.STEP_MS);
+    }
+
+    /**
+     * How late the sound reaches the ears after the media's clock — measured, not set: YouTube's page reports its audio
+     * output latency (WebAudio), a file uses Android's figure for the music stream; 120 ms if neither is known.
+     */
+    int audioLatency() {
+        if (player instanceof BluetensMedia.Tube && tube != null && tube.outLatencyMs > 0) {
+            return tube.outLatencyMs;
+        }
+        if (localLatency < 0) {
+            localLatency = 120;
+            try {
+                android.media.AudioManager am = (android.media.AudioManager) app.getSystemService(Context.AUDIO_SERVICE);
+                Object o = android.media.AudioManager.class.getMethod("getOutputLatency", int.class)
+                        .invoke(am, android.media.AudioManager.STREAM_MUSIC);
+                if (o instanceof Integer && (Integer) o > 0 && (Integer) o < 800) {
+                    localLatency = (Integer) o;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return localLatency;
     }
 
     void headNow() {

@@ -43,7 +43,12 @@ public final class BluetensShell {
     public static final long TIMEOUT_MS = 8000;
     public static final long KEEP_ALIVE_MS = 20000;
 
-    static final int VER = 1, BAT = 2, STAT = 3, MD5 = 4, CAT = 5, SSTA = 6, STR = 7, OSTO = 8, FLUSH = 9, LS = 10, RM = 11;
+    static final int VER = 1, BAT = 2, STAT = 3, MD5 = 4, CAT = 5, SSTA = 6, STR = 7, OSTO = 8, FLUSH = 9, LS = 10, RM = 11, PROBE = 12;
+    /**
+     * Read-only questions for a firmware's hidden commands (the vendor app only ever sends {@code >str} live): help
+     * screens and info. Never anything that writes, erases, resets or powers off.
+     */
+    static final String[] PROBES = {">help", ">?", ">h", ">cmd", ">cmds", ">list", ">info", ">mode", ">sdef", ">stat"};
     /** After {@code >cat}: a pad that will not take the file says so at once ("1028: failure", Duo 3.0.12) — the bytes
      *  wait this long, so a refused program never lands in its command line. */
     static final long CAT_WAIT_MS = 450;
@@ -350,6 +355,10 @@ public final class BluetensShell {
             send(">ls");
             io.later(new Timeout(this, t), LS_MS);
             return;
+        } else if (cur.kind == PROBE) {
+            send(cur.cmd);
+            io.later(new Timeout(this, t), 1500);            // collect every line it says, then the next
+            return;
         } else if (cur.kind == FLUSH) {
             io.send(cur.content != null ? cur.content : ascii("\r\n"));
             io.later(new Timeout(this, t), FLUSH_MS + (cur.content != null ? cur.content.length * 2L : 0));
@@ -392,6 +401,14 @@ public final class BluetensShell {
         ls.then = again;
         queue.add(0, ls);
         note("⚠ устройството не прие нов файл — правя място (махам наши стари файлове)");
+    }
+
+    /** 🔎 Every probe in turn; whatever the pad answers (within 1.5 s each) goes into the log. */
+    public void probe() {
+        note("🔎 питам устройството за скрити команди (само четене)");
+        for (String c : PROBES) {
+            add(new Req(PROBE, c));
+        }
     }
 
     /**
@@ -466,7 +483,7 @@ public final class BluetensShell {
             next();
             return;
         }
-        if (r.kind == RM) {
+        if (r.kind == RM || r.kind == PROBE) {
             done();
             return;
         }
@@ -679,6 +696,8 @@ public final class BluetensShell {
                 }
                 break;
             }
+            case PROBE:
+                break;                                       // the line is in the log already; the timer moves on
             case RM:
                 if (status(l) != Integer.MIN_VALUE) {
                     have.remove(cur.file);

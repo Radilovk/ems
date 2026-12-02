@@ -53,6 +53,10 @@
 
 .field static final OURS:Ljava/util/regex/Pattern;
 
+.field static final PROBE:I = 0xc
+
+.field static final PROBES:[Ljava/lang/String;
+
 .field static final RM:I = 0xb
 
 .field static final SSTA:I = 0x6
@@ -163,10 +167,77 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .registers 1
+    .registers 3
 
     .prologue
-    .line 52
+    .line 51
+    const/16 v0, 0xa
+
+    new-array v0, v0, [Ljava/lang/String;
+
+    const/4 v1, 0x0
+
+    const-string v2, ">help"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x1
+
+    const-string v2, ">?"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x2
+
+    const-string v2, ">h"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x3
+
+    const-string v2, ">cmd"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x4
+
+    const-string v2, ">cmds"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x5
+
+    const-string v2, ">list"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x6
+
+    const-string v2, ">info"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x7
+
+    const-string v2, ">mode"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x8
+
+    const-string v2, ">sdef"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x9
+
+    const-string v2, ">stat"
+
+    aput-object v2, v0, v1
+
+    sput-object v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->PROBES:[Ljava/lang/String;
+
+    .line 57
     const-string v0, "X[A-Z0-9_]{2,10}"
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
@@ -182,76 +253,76 @@
     .registers 6
 
     .prologue
-    .line 121
+    .line 126
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 60
+    .line 65
     const-string v0, ""
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->version:Ljava/lang/String;
 
-    .line 61
+    .line 66
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->batteryMv:I
 
-    .line 65
+    .line 70
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->keep:Ljava/util/Set;
 
-    .line 67
+    .line 72
     const/16 v0, 0x78
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->rttMs:I
 
-    .line 75
+    .line 80
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->have:Ljava/util/Map;
 
-    .line 97
+    .line 102
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->log:Ljava/util/List;
 
-    .line 98
+    .line 103
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->t0:J
 
-    .line 113
+    .line 118
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
-    .line 117
+    .line 122
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->line:Ljava/lang/StringBuilder;
 
-    .line 122
+    .line 127
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->io:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Io;
 
-    .line 123
+    .line 128
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
-    .line 124
+    .line 129
     iput-boolean p3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->v2:Z
 
-    .line 125
+    .line 130
     return-void
 .end method
 
@@ -259,14 +330,14 @@
     .registers 4
 
     .prologue
-    .line 888
+    .line 907
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
 
     new-array v1, v0, [B
 
-    .line 889
+    .line 908
     const/4 v0, 0x0
 
     :goto_7
@@ -274,7 +345,7 @@
 
     if-ge v0, v2, :cond_14
 
-    .line 890
+    .line 909
     invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
 
     move-result v2
@@ -283,12 +354,12 @@
 
     aput-byte v2, v1, v0
 
-    .line 889
+    .line 908
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_7
 
-    .line 892
+    .line 911
     :cond_14
     return-object v1
 .end method
@@ -297,7 +368,7 @@
     .registers 5
 
     .prologue
-    .line 840
+    .line 859
     if-nez p1, :cond_d
 
     const-string v0, "32769:"
@@ -308,14 +379,14 @@
 
     if-eqz v0, :cond_d
 
-    .line 841
+    .line 860
     const/16 v0, 0x1388
 
-    .line 850
+    .line 869
     :goto_c
     return v0
 
-    .line 843
+    .line 862
     :cond_d
     const-string v0, " "
 
@@ -323,7 +394,7 @@
 
     move-result-object v0
 
-    .line 844
+    .line 863
     array-length v1, v0
 
     const/4 v2, 0x2
@@ -342,7 +413,7 @@
 
     if-eqz v1, :cond_2f
 
-    .line 846
+    .line 865
     const/4 v1, 0x0
 
     :try_start_23
@@ -360,11 +431,11 @@
 
     goto :goto_c
 
-    .line 847
+    .line 866
     :catch_2e
     move-exception v0
 
-    .line 850
+    .line 869
     :cond_2f
     const/4 v0, -0x1
 
@@ -375,7 +446,7 @@
     .registers 5
 
     .prologue
-    .line 170
+    .line 175
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     const/16 v1, 0x9
@@ -384,7 +455,7 @@
 
     invoke-direct {v0, v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;-><init>(ILjava/lang/String;)V
 
-    .line 171
+    .line 176
     const/4 v1, 0x2
 
     invoke-static {v1, p0}, Ljava/lang/Math;->max(II)I
@@ -395,14 +466,14 @@
 
     iput-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->content:[B
 
-    .line 172
+    .line 177
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->content:[B
 
     const/16 v2, 0x20
 
     invoke-static {v1, v2}, Ljava/util/Arrays;->fill([BB)V
 
-    .line 173
+    .line 178
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->content:[B
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->content:[B
@@ -415,7 +486,7 @@
 
     aput-byte v3, v1, v2
 
-    .line 174
+    .line 179
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->content:[B
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->content:[B
@@ -428,7 +499,7 @@
 
     aput-byte v3, v1, v2
 
-    .line 175
+    .line 180
     return-object v0
 .end method
 
@@ -438,7 +509,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 897
+    .line 916
     :try_start_1
     const-string v1, "MD5"
 
@@ -450,12 +521,12 @@
 
     move-result-object v1
 
-    .line 898
+    .line 917
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 899
+    .line 918
     array-length v3, v1
 
     :goto_11
@@ -463,7 +534,7 @@
 
     aget-byte v4, v1, v0
 
-    .line 900
+    .line 919
     sget-object v5, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     const-string v6, "%02X"
@@ -488,12 +559,12 @@
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 899
+    .line 918
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_11
 
-    .line 902
+    .line 921
     :cond_2f
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
     :try_end_32
@@ -501,15 +572,15 @@
 
     move-result-object v0
 
-    .line 904
+    .line 923
     :goto_33
     return-object v0
 
-    .line 903
+    .line 922
     :catch_34
     move-exception v0
 
-    .line 904
+    .line 923
     const-string v0, ""
 
     goto :goto_33
@@ -519,7 +590,7 @@
     .registers 2
 
     .prologue
-    .line 376
+    .line 385
     const/high16 v0, -0x80000000
 
     if-eq p0, v0, :cond_c
@@ -548,21 +619,21 @@
     .prologue
     const/high16 v0, -0x80000000
 
-    .line 827
+    .line 846
     const/16 v1, 0x3a
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->indexOf(I)I
 
     move-result v1
 
-    .line 828
+    .line 847
     if-gtz v1, :cond_b
 
-    .line 834
+    .line 853
     :goto_a
     return v0
 
-    .line 832
+    .line 851
     :cond_b
     const/4 v2, 0x0
 
@@ -583,7 +654,7 @@
 
     goto :goto_a
 
-    .line 833
+    .line 852
     :catch_19
     move-exception v1
 
@@ -600,14 +671,14 @@
 
     const/4 v0, -0x1
 
-    .line 855
+    .line 874
     const-string v1, "="
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v1
 
-    .line 856
+    .line 875
     array-length v2, v1
 
     const/4 v3, 0x2
@@ -630,15 +701,15 @@
 
     aget-object v1, v1, v5
 
-    .line 857
+    .line 876
     :goto_1d
     if-nez v1, :cond_28
 
-    .line 863
+    .line 882
     :goto_1f
     return v0
 
-    .line 856
+    .line 875
     :cond_20
     array-length v2, v1
 
@@ -653,7 +724,7 @@
 
     goto :goto_1d
 
-    .line 861
+    .line 880
     :cond_28
     :try_start_28
     invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -668,7 +739,7 @@
 
     goto :goto_1f
 
-    .line 862
+    .line 881
     :catch_31
     move-exception v1
 
@@ -681,24 +752,24 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 869
+    .line 888
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 870
+    .line 889
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 871
+    .line 890
     new-instance v5, Ljava/util/ArrayList;
 
     invoke-direct {v5}, Ljava/util/ArrayList;-><init>()V
 
     move v0, v1
 
-    .line 872
+    .line 891
     :goto_11
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
@@ -706,7 +777,7 @@
 
     if-gt v0, v2, :cond_43
 
-    .line 873
+    .line 892
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v2
@@ -717,7 +788,7 @@
 
     move-result v2
 
-    .line 874
+    .line 893
     :goto_21
     const/16 v6, 0x30
 
@@ -727,23 +798,23 @@
 
     if-gt v2, v6, :cond_32
 
-    .line 875
+    .line 894
     invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 872
+    .line 891
     :cond_2c
     :goto_2c
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_11
 
-    .line 873
+    .line 892
     :cond_2f
     const/16 v2, 0x20
 
     goto :goto_21
 
-    .line 876
+    .line 895
     :cond_32
     invoke-virtual {v4}, Ljava/lang/StringBuilder;->length()I
 
@@ -751,19 +822,19 @@
 
     if-lez v2, :cond_2c
 
-    .line 877
+    .line 896
     invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v2
 
     invoke-interface {v5, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 878
+    .line 897
     invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->setLength(I)V
 
     goto :goto_2c
 
-    .line 881
+    .line 900
     :cond_43
     invoke-interface {v5}, Ljava/util/List;->size()I
 
@@ -784,7 +855,7 @@
 
     if-ge v1, v0, :cond_70
 
-    .line 882
+    .line 901
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->length()I
 
     move-result v0
@@ -806,20 +877,20 @@
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 881
+    .line 900
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0
 
     goto :goto_4e
 
-    .line 882
+    .line 901
     :cond_6d
     const-string v0, ""
 
     goto :goto_5c
 
-    .line 884
+    .line 903
     :cond_70
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -834,22 +905,22 @@
     .registers 3
 
     .prologue
-    .line 324
+    .line 329
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->closed:Z
 
     if-eqz v0, :cond_5
 
-    .line 329
+    .line 334
     :goto_4
     return-void
 
-    .line 327
+    .line 332
     :cond_5
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 328
+    .line 333
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->next()V
 
     goto :goto_4
@@ -861,7 +932,7 @@
     .prologue
     const/4 v4, 0x1
 
-    .line 218
+    .line 223
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     const/4 v1, 0x5
@@ -898,25 +969,25 @@
 
     invoke-direct {v0, v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;-><init>(ILjava/lang/String;)V
 
-    .line 219
+    .line 224
     iput-object p1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->file:Ljava/lang/String;
 
-    .line 220
+    .line 225
     iput-object p2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->content:[B
 
-    .line 221
+    .line 226
     iput-boolean v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->swap:Z
 
-    .line 222
+    .line 227
     iput-boolean p4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->retried:Z
 
-    .line 223
+    .line 228
     iput p3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->value:I
 
-    .line 224
+    .line 229
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->add(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
-    .line 225
+    .line 230
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     const/4 v1, 0x6
@@ -941,16 +1012,16 @@
 
     invoke-direct {v0, v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;-><init>(ILjava/lang/String;)V
 
-    .line 226
+    .line 231
     iput-object p1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->file:Ljava/lang/String;
 
-    .line 227
+    .line 232
     iput-boolean v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->swap:Z
 
-    .line 228
+    .line 233
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->add(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
-    .line 229
+    .line 234
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     const/4 v1, 0x7
@@ -959,13 +1030,13 @@
 
     invoke-direct {v0, v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;-><init>(ILjava/lang/String;)V
 
-    .line 230
+    .line 235
     iput p3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->value:I
 
-    .line 231
+    .line 236
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->add(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
-    .line 232
+    .line 237
     return-void
 .end method
 
@@ -973,7 +1044,7 @@
     .registers 4
 
     .prologue
-    .line 294
+    .line 299
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     const/4 v1, 0x2
@@ -984,7 +1055,7 @@
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->add(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
-    .line 295
+    .line 300
     return-void
 .end method
 
@@ -992,25 +1063,25 @@
     .registers 4
 
     .prologue
-    .line 311
+    .line 316
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->batteryMv:I
 
     if-gez v0, :cond_6
 
-    .line 312
+    .line 317
     const/4 v0, -0x1
 
-    .line 318
+    .line 323
     :goto_5
     return v0
 
-    .line 314
+    .line 319
     :cond_6
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->v2:Z
 
     if-eqz v0, :cond_1c
 
-    .line 315
+    .line 320
     const/4 v0, 0x0
 
     const/16 v1, 0x64
@@ -1031,7 +1102,7 @@
 
     goto :goto_5
 
-    .line 317
+    .line 322
     :cond_1c
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->batteryMv:I
 
@@ -1041,13 +1112,13 @@
 
     const/4 v0, 0x1
 
-    .line 318
+    .line 323
     :goto_23
     mul-int/lit8 v0, v0, 0x19
 
     goto :goto_5
 
-    .line 317
+    .line 322
     :cond_26
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->batteryMv:I
 
@@ -1082,7 +1153,7 @@
     .prologue
     const/16 v5, 0x78
 
-    .line 365
+    .line 374
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->token:I
 
     if-ne p1, v0, :cond_17
@@ -1105,12 +1176,12 @@
 
     if-eqz v0, :cond_18
 
-    .line 372
+    .line 381
     :cond_17
     :goto_17
     return-void
 
-    .line 368
+    .line 377
     :cond_18
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
@@ -1118,7 +1189,7 @@
 
     iput-boolean v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->sent:Z
 
-    .line 369
+    .line 378
     new-instance v0, Ljava/lang/String;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
@@ -1141,7 +1212,7 @@
 
     invoke-direct {v0, v1, v2, v3, v4}, Ljava/lang/String;-><init>([BIILjava/nio/charset/Charset;)V
 
-    .line 370
+    .line 379
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1193,7 +1264,7 @@
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->note(Ljava/lang/String;)V
 
-    .line 371
+    .line 380
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->io:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Io;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
@@ -1204,7 +1275,7 @@
 
     goto :goto_17
 
-    .line 370
+    .line 379
     :cond_6e
     const-string v0, ""
 
@@ -1215,12 +1286,12 @@
     .registers 4
 
     .prologue
-    .line 402
+    .line 419
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->keep:Ljava/util/Set;
 
     invoke-interface {v0}, Ljava/util/Set;->clear()V
 
-    .line 403
+    .line 420
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->running:Z
 
     if-eqz v0, :cond_14
@@ -1229,14 +1300,14 @@
 
     if-eqz v0, :cond_14
 
-    .line 404
+    .line 421
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->keep:Ljava/util/Set;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->runningFile:Ljava/lang/String;
 
     invoke-interface {v0, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 406
+    .line 423
     :cond_14
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
@@ -1248,12 +1319,12 @@
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->add(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
-    .line 407
+    .line 424
     const-string v0, "\ud83e\uddf9 \u0447\u0438\u0441\u0442\u044f \u043f\u0430\u043c\u0435\u0442\u0442\u0430 \u2014 \u043c\u0430\u0445\u0430\u043c \u043d\u0430\u0448\u0438\u0442\u0435 \u0444\u0430\u0439\u043b\u043e\u0432\u0435, \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0438\u0442\u0435 \u043d\u0430 \u043f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f \u043e\u0441\u0442\u0430\u0432\u0430\u0442"
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->note(Ljava/lang/String;)V
 
-    .line 408
+    .line 425
     return-void
 .end method
 
@@ -1261,36 +1332,36 @@
     .registers 2
 
     .prologue
-    .line 302
+    .line 307
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->closed:Z
 
-    .line 303
+    .line 308
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 304
+    .line 309
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
-    .line 305
+    .line 310
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->token:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->token:I
 
-    .line 306
+    .line 311
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->keepAliveToken:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->keepAliveToken:I
 
-    .line 307
+    .line 312
     return-void
 .end method
 
@@ -1300,22 +1371,22 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 447
+    .line 464
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
-    .line 448
+    .line 465
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
-    .line 449
+    .line 466
     iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->token:I
 
     add-int/lit8 v1, v1, 0x1
 
     iput v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->token:I
 
-    .line 450
+    .line 467
     if-eqz v0, :cond_1a
 
     iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
@@ -1324,19 +1395,19 @@
 
     if-ne v0, v1, :cond_1a
 
-    .line 451
+    .line 468
     iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->uploading:Z
 
-    .line 452
+    .line 469
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     invoke-interface {v0, p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;->onUpload(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;Z)V
 
-    .line 454
+    .line 471
     :cond_1a
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->next()V
 
-    .line 455
+    .line 472
     return-void
 .end method
 
@@ -1344,7 +1415,7 @@
     .registers 4
 
     .prologue
-    .line 537
+    .line 554
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -1358,7 +1429,7 @@
     :goto_9
     if-ltz v1, :cond_27
 
-    .line 538
+    .line 555
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -1369,7 +1440,7 @@
 
     iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
 
-    .line 539
+    .line 556
     const/4 v2, 0x6
 
     if-eq v0, v2, :cond_1e
@@ -1382,13 +1453,13 @@
 
     if-ne v0, v2, :cond_23
 
-    .line 540
+    .line 557
     :cond_1e
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    .line 537
+    .line 554
     :cond_23
     add-int/lit8 v0, v1, -0x1
 
@@ -1396,7 +1467,7 @@
 
     goto :goto_9
 
-    .line 543
+    .line 560
     :cond_27
     return-void
 .end method
@@ -1407,25 +1478,25 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 527
+    .line 544
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->swapping:Z
 
     if-eqz v0, :cond_10
 
-    .line 528
+    .line 545
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->swapping:Z
 
-    .line 529
+    .line 546
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->running:Z
 
     if-nez v0, :cond_10
 
-    .line 530
+    .line 547
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     invoke-interface {v0, p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;->onRunning(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;Z)V
 
-    .line 533
+    .line 550
     :cond_10
     return-void
 .end method
@@ -1434,7 +1505,7 @@
     .registers 5
 
     .prologue
-    .line 79
+    .line 84
     invoke-static {p2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->md5([B)Ljava/lang/String;
 
     move-result-object v0
@@ -1456,7 +1527,7 @@
     .registers 4
 
     .prologue
-    .line 180
+    .line 185
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     const/4 v1, 0x1
@@ -1467,7 +1538,7 @@
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->add(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
-    .line 181
+    .line 186
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     const/4 v1, 0x2
@@ -1478,7 +1549,7 @@
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->add(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
-    .line 182
+    .line 187
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     const/4 v1, 0x3
@@ -1489,7 +1560,7 @@
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->add(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
-    .line 183
+    .line 188
     return-void
 .end method
 
@@ -1497,7 +1568,7 @@
     .registers 2
 
     .prologue
-    .line 298
+    .line 303
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     if-nez v0, :cond_e
@@ -1525,7 +1596,7 @@
     .registers 6
 
     .prologue
-    .line 814
+    .line 833
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->keepAliveToken:I
 
     if-ne p1, v0, :cond_c
@@ -1538,12 +1609,12 @@
 
     if-nez v0, :cond_d
 
-    .line 821
+    .line 840
     :cond_c
     :goto_c
     return-void
 
-    .line 817
+    .line 836
     :cond_d
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->idle()Z
 
@@ -1551,10 +1622,10 @@
 
     if-eqz v0, :cond_16
 
-    .line 818
+    .line 837
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->battery()V
 
-    .line 820
+    .line 839
     :cond_16
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->io:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Io;
 
@@ -1577,12 +1648,12 @@
 
     const/4 v1, 0x0
 
-    .line 411
+    .line 428
     new-instance v2, Ljava/util/LinkedHashSet;
 
     invoke-direct {v2}, Ljava/util/LinkedHashSet;-><init>()V
 
-    .line 412
+    .line 429
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->names:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -1603,7 +1674,7 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 413
+    .line 430
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->keep:Ljava/util/Set;
 
     invoke-interface {v4, v0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
@@ -1626,7 +1697,7 @@
 
     if-nez v4, :cond_d
 
-    .line 414
+    .line 431
     :cond_2f
     invoke-interface {v2, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
@@ -1635,13 +1706,13 @@
     :cond_33
     move v0, v1
 
-    .line 418
+    .line 435
     :goto_34
     const/16 v3, 0x1e
 
     if-ge v0, v3, :cond_64
 
-    .line 419
+    .line 436
     sget-object v3, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     const-string v4, "XM%02d"
@@ -1658,7 +1729,7 @@
 
     move-result-object v3
 
-    .line 420
+    .line 437
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->keep:Ljava/util/Set;
 
     invoke-interface {v4, v3}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
@@ -1681,17 +1752,17 @@
 
     if-nez v4, :cond_61
 
-    .line 421
+    .line 438
     :cond_5e
     invoke-interface {v2, v3}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 418
+    .line 435
     :cond_61
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_34
 
-    .line 424
+    .line 441
     :cond_64
     const/4 v0, 0x2
 
@@ -1714,7 +1785,7 @@
 
     aget-object v5, v3, v0
 
-    .line 425
+    .line 442
     iget-object v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->keep:Ljava/util/Set;
 
     invoke-interface {v6, v5}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
@@ -1723,16 +1794,16 @@
 
     if-nez v6, :cond_80
 
-    .line 426
+    .line 443
     invoke-interface {v2, v5}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 424
+    .line 441
     :cond_80
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_71
 
-    .line 430
+    .line 447
     :cond_83
     invoke-interface {v2}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
 
@@ -1751,7 +1822,7 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 431
+    .line 448
     new-instance v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     const/16 v5, 0xb
@@ -1776,10 +1847,10 @@
 
     invoke-direct {v4, v5, v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;-><init>(ILjava/lang/String;)V
 
-    .line 432
+    .line 449
     iput-object v0, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->file:Ljava/lang/String;
 
-    .line 433
+    .line 450
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     add-int/lit8 v0, v1, 0x1
@@ -1788,23 +1859,23 @@
 
     move v1, v0
 
-    .line 434
+    .line 451
     goto :goto_87
 
-    .line 435
+    .line 452
     :cond_b8
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->then:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     if-eqz v0, :cond_c3
 
-    .line 436
+    .line 453
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     iget-object v3, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->then:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     invoke-interface {v0, v1, v3}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
-    .line 438
+    .line 455
     :cond_c3
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -1842,7 +1913,7 @@
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->note(Ljava/lang/String;)V
 
-    .line 439
+    .line 456
     return-void
 .end method
 
@@ -1850,7 +1921,7 @@
     .registers 6
 
     .prologue
-    .line 384
+    .line 393
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     const/4 v1, 0x5
@@ -1859,37 +1930,37 @@
 
     invoke-direct {v0, v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;-><init>(ILjava/lang/String;)V
 
-    .line 385
+    .line 394
     iget-object v1, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->file:Ljava/lang/String;
 
     iput-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->file:Ljava/lang/String;
 
-    .line 386
+    .line 395
     iget-object v1, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->content:[B
 
     iput-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->content:[B
 
-    .line 387
+    .line 396
     iget v1, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->value:I
 
     iput v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->value:I
 
-    .line 388
+    .line 397
     iget-boolean v1, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->swap:Z
 
     iput-boolean v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->swap:Z
 
-    .line 389
+    .line 398
     iget-boolean v1, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->retried:Z
 
     iput-boolean v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->retried:Z
 
-    .line 390
+    .line 399
     const/4 v1, 0x1
 
     iput-boolean v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->cleaned:Z
 
-    .line 391
+    .line 400
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     const/16 v2, 0xa
@@ -1898,22 +1969,22 @@
 
     invoke-direct {v1, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;-><init>(ILjava/lang/String;)V
 
-    .line 392
+    .line 401
     iput-object v0, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->then:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
-    .line 393
+    .line 402
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     const/4 v2, 0x0
 
     invoke-interface {v0, v2, v1}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
-    .line 394
+    .line 403
     const-string v0, "\u26a0 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e\u0442\u043e \u043d\u0435 \u043f\u0440\u0438\u0435 \u043d\u043e\u0432 \u0444\u0430\u0439\u043b \u2014 \u043f\u0440\u0430\u0432\u044f \u043c\u044f\u0441\u0442\u043e (\u043c\u0430\u0445\u0430\u043c \u043d\u0430\u0448\u0438 \u0441\u0442\u0430\u0440\u0438 \u0444\u0430\u0439\u043b\u043e\u0432\u0435)"
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->note(Ljava/lang/String;)V
 
-    .line 395
+    .line 404
     return-void
 .end method
 
@@ -1929,7 +2000,7 @@
 
     const/4 v5, 0x1
 
-    .line 332
+    .line 337
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     if-nez v0, :cond_16
@@ -1946,12 +2017,12 @@
 
     if-eqz v0, :cond_17
 
-    .line 362
+    .line 371
     :cond_16
     :goto_16
     return-void
 
-    .line 335
+    .line 340
     :cond_17
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
@@ -1965,14 +2036,14 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
-    .line 336
+    .line 341
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->token:I
 
     add-int/lit8 v1, v0, 0x1
 
     iput v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->token:I
 
-    .line 337
+    .line 342
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
@@ -1981,19 +2052,19 @@
 
     if-ne v0, v4, :cond_98
 
-    .line 338
+    .line 343
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v4
 
     iput-wide v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->strSentAt:J
 
-    .line 339
+    .line 344
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->quietStr:Z
 
     if-eqz v0, :cond_7d
 
-    .line 340
+    .line 345
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->io:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Io;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -2030,7 +2101,7 @@
 
     invoke-interface {v0, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Io;->send([B)V
 
-    .line 360
+    .line 369
     :goto_5f
     const-wide/16 v4, 0x1f40
 
@@ -2057,7 +2128,7 @@
     :cond_71
     add-long/2addr v2, v4
 
-    .line 361
+    .line 370
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->io:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Io;
 
     new-instance v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Timeout;
@@ -2068,7 +2139,7 @@
 
     goto :goto_16
 
-    .line 342
+    .line 347
     :cond_7d
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -2096,7 +2167,7 @@
 
     goto :goto_5f
 
-    .line 344
+    .line 349
     :cond_98
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
@@ -2104,22 +2175,22 @@
 
     if-ne v0, v6, :cond_b7
 
-    .line 345
+    .line 350
     iput-boolean v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->uploading:Z
 
-    .line 346
+    .line 351
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     invoke-interface {v0, p0, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;->onUpload(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;Z)V
 
-    .line 347
+    .line 352
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->cmd:Ljava/lang/String;
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->send(Ljava/lang/String;)V
 
-    .line 348
+    .line 353
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->io:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Io;
 
     new-instance v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$CatGo;
@@ -2130,7 +2201,7 @@
 
     goto :goto_5f
 
-    .line 349
+    .line 354
     :cond_b7
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
@@ -2140,12 +2211,12 @@
 
     if-ne v0, v4, :cond_d2
 
-    .line 350
+    .line 355
     const-string v0, ">ls"
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->send(Ljava/lang/String;)V
 
-    .line 351
+    .line 356
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->io:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Io;
 
     new-instance v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Timeout;
@@ -2158,33 +2229,63 @@
 
     goto/16 :goto_16
 
-    .line 353
+    .line 358
     :cond_d2
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
+
+    iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
+
+    const/16 v4, 0xc
+
+    if-ne v0, v4, :cond_ef
+
+    .line 359
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
+
+    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->cmd:Ljava/lang/String;
+
+    invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->send(Ljava/lang/String;)V
+
+    .line 360
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->io:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Io;
+
+    new-instance v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Timeout;
+
+    invoke-direct {v2, p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Timeout;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;I)V
+
+    const-wide/16 v4, 0x5dc
+
+    invoke-interface {v0, v2, v4, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Io;->later(Ljava/lang/Runnable;J)V
+
+    goto/16 :goto_16
+
+    .line 362
+    :cond_ef
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
 
     const/16 v4, 0x9
 
-    if-ne v0, v4, :cond_110
+    if-ne v0, v4, :cond_12d
 
-    .line 354
+    .line 363
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->io:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Io;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->content:[B
 
-    if-eqz v0, :cond_107
+    if-eqz v0, :cond_124
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->content:[B
 
-    :goto_e6
+    :goto_103
     invoke-interface {v4, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Io;->send([B)V
 
-    .line 355
+    .line 364
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->io:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Io;
 
     new-instance v5, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Timeout;
@@ -2197,7 +2298,7 @@
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->content:[B
 
-    if-eqz v0, :cond_10e
+    if-eqz v0, :cond_12b
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
@@ -2211,31 +2312,31 @@
 
     mul-long/2addr v0, v2
 
-    :goto_101
+    :goto_11e
     add-long/2addr v0, v6
 
     invoke-interface {v4, v5, v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Io;->later(Ljava/lang/Runnable;J)V
 
     goto/16 :goto_16
 
-    .line 354
-    :cond_107
+    .line 363
+    :cond_124
     const-string v0, "\r\n"
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ascii(Ljava/lang/String;)[B
 
     move-result-object v0
 
-    goto :goto_e6
+    goto :goto_103
 
-    :cond_10e
+    :cond_12b
     move-wide v0, v2
 
-    .line 355
-    goto :goto_101
+    .line 364
+    goto :goto_11e
 
-    .line 358
-    :cond_110
+    .line 367
+    :cond_12d
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->cmd:Ljava/lang/String;
@@ -2251,7 +2352,7 @@
     .prologue
     const/4 v8, 0x0
 
-    .line 101
+    .line 106
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
@@ -2260,7 +2361,7 @@
 
     sub-long/2addr v0, v2
 
-    .line 102
+    .line 107
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->log:Ljava/util/List;
 
     sget-object v3, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
@@ -2293,7 +2394,7 @@
 
     invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 103
+    .line 108
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->log:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -2304,12 +2405,12 @@
 
     if-le v0, v1, :cond_37
 
-    .line 104
+    .line 109
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->log:Ljava/util/List;
 
     invoke-interface {v0, v8}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    .line 106
+    .line 111
     :cond_37
     return-void
 .end method
@@ -2322,17 +2423,17 @@
 
     const/4 v3, 0x0
 
-    .line 747
+    .line 766
     const-string v0, " "
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v0
 
-    .line 748
+    .line 767
     aget-object v1, v0, v3
 
-    .line 749
+    .line 768
     const-string v2, "strength"
 
     invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2345,7 +2446,7 @@
 
     if-le v2, v4, :cond_2b
 
-    .line 751
+    .line 770
     const/4 v1, 0x1
 
     :try_start_16
@@ -2359,13 +2460,13 @@
 
     move-result v0
 
-    .line 752
+    .line 771
     if-ltz v0, :cond_2a
 
-    .line 753
+    .line 772
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->strength:I
 
-    .line 754
+    .line 773
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     const/4 v2, 0x1
@@ -2374,12 +2475,12 @@
     :try_end_2a
     .catch Ljava/lang/NumberFormatException; {:try_start_16 .. :try_end_2a} :catch_9e
 
-    .line 778
+    .line 797
     :cond_2a
     :goto_2a
     return-void
 
-    .line 758
+    .line 777
     :cond_2b
     const-string v0, "stop"
 
@@ -2389,10 +2490,10 @@
 
     if-eqz v0, :cond_3d
 
-    .line 759
+    .line 778
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->setStopped()V
 
-    .line 760
+    .line 779
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     const/4 v1, 0x6
@@ -2401,7 +2502,7 @@
 
     goto :goto_2a
 
-    .line 761
+    .line 780
     :cond_3d
     const-string v0, "noload"
 
@@ -2411,14 +2512,14 @@
 
     if-eqz v0, :cond_4b
 
-    .line 762
+    .line 781
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     invoke-interface {v0, p0, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;->onNotice(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;I)V
 
     goto :goto_2a
 
-    .line 763
+    .line 782
     :cond_4b
     const-string v0, "low"
 
@@ -2428,13 +2529,13 @@
 
     if-eqz v0, :cond_5f
 
-    .line 764
+    .line 783
     iput-boolean v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->swapping:Z
 
-    .line 765
+    .line 784
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->setStopped()V
 
-    .line 766
+    .line 785
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     const/4 v1, 0x2
@@ -2443,7 +2544,7 @@
 
     goto :goto_2a
 
-    .line 767
+    .line 786
     :cond_5f
     const-string v0, "shutdown"
 
@@ -2461,14 +2562,14 @@
 
     if-eqz v0, :cond_7b
 
-    .line 768
+    .line 787
     :cond_6f
     iput-boolean v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->swapping:Z
 
-    .line 769
+    .line 788
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->setStopped()V
 
-    .line 770
+    .line 789
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     const/4 v1, 0x3
@@ -2477,7 +2578,7 @@
 
     goto :goto_2a
 
-    .line 771
+    .line 790
     :cond_7b
     const-string v0, "error"
 
@@ -2487,13 +2588,13 @@
 
     if-eqz v0, :cond_8f
 
-    .line 772
+    .line 791
     iput-boolean v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->swapping:Z
 
-    .line 773
+    .line 792
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->setStopped()V
 
-    .line 774
+    .line 793
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     const/4 v1, 0x4
@@ -2502,7 +2603,7 @@
 
     goto :goto_2a
 
-    .line 775
+    .line 794
     :cond_8f
     const-string v0, "insufficient"
 
@@ -2512,7 +2613,7 @@
 
     if-eqz v0, :cond_2a
 
-    .line 776
+    .line 795
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     const/4 v1, 0x5
@@ -2521,7 +2622,7 @@
 
     goto :goto_2a
 
-    .line 756
+    .line 775
     :catch_9e
     move-exception v0
 
@@ -2536,18 +2637,18 @@
 
     const/4 v1, 0x0
 
-    .line 548
+    .line 565
     if-eqz p1, :cond_9
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->closed:Z
 
     if-eqz v0, :cond_a
 
-    .line 573
+    .line 590
     :cond_9
     return-void
 
-    .line 551
+    .line 568
     :cond_a
     array-length v2, p1
 
@@ -2558,12 +2659,12 @@
 
     aget-byte v3, p1, v0
 
-    .line 552
+    .line 569
     and-int/lit16 v3, v3, 0xff
 
     int-to-char v3, v3
 
-    .line 553
+    .line 570
     const/16 v4, 0xa
 
     if-ne v3, v4, :cond_2e
@@ -2572,46 +2673,46 @@
 
     if-eqz v4, :cond_2e
 
-    .line 554
+    .line 571
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cr:Z
 
-    .line 555
+    .line 572
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->line:Ljava/lang/StringBuilder;
 
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v3
 
-    .line 556
+    .line 573
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->line:Ljava/lang/StringBuilder;
 
     invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->setLength(I)V
 
-    .line 557
+    .line 574
     invoke-virtual {p0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->onLine(Ljava/lang/String;)V
 
-    .line 551
+    .line 568
     :cond_2b
     :goto_2b
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_c
 
-    .line 558
+    .line 575
     :cond_2e
     if-ne v3, v6, :cond_3d
 
-    .line 559
+    .line 576
     iget-boolean v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cr:Z
 
     if-eqz v3, :cond_39
 
-    .line 560
+    .line 577
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->line:Ljava/lang/StringBuilder;
 
     invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 562
+    .line 579
     :cond_39
     const/4 v3, 0x1
 
@@ -2619,21 +2720,21 @@
 
     goto :goto_2b
 
-    .line 564
+    .line 581
     :cond_3d
     iget-boolean v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cr:Z
 
     if-eqz v4, :cond_48
 
-    .line 565
+    .line 582
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->line:Ljava/lang/StringBuilder;
 
     invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 566
+    .line 583
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cr:Z
 
-    .line 568
+    .line 585
     :cond_48
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->line:Ljava/lang/StringBuilder;
 
@@ -2645,7 +2746,7 @@
 
     if-ge v4, v5, :cond_2b
 
-    .line 569
+    .line 586
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->line:Ljava/lang/StringBuilder;
 
     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
@@ -2667,24 +2768,25 @@
 
     const/4 v3, 0x0
 
-    .line 576
+    .line 593
     invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 577
+    .line 594
     invoke-virtual {v1}, Ljava/lang/String;->length()I
 
     move-result v0
 
     if-nez v0, :cond_11
 
-    .line 744
+    .line 763
     :cond_10
     :goto_10
+    :pswitch_10
     return-void
 
-    .line 580
+    .line 597
     :cond_11
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->quietStr:Z
 
@@ -2700,7 +2802,7 @@
 
     if-eq v0, v8, :cond_56
 
-    .line 581
+    .line 598
     :cond_1f
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -2755,7 +2857,7 @@
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->note(Ljava/lang/String;)V
 
-    .line 583
+    .line 600
     :cond_56
     const-string v0, "NOTIFY "
 
@@ -2765,7 +2867,7 @@
 
     if-eqz v0, :cond_6c
 
-    .line 584
+    .line 601
     invoke-virtual {v1, v8}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object v0
@@ -2781,16 +2883,16 @@
     :cond_6a
     move-object v0, v1
 
-    .line 581
+    .line 598
     goto :goto_4b
 
-    .line 587
+    .line 604
     :cond_6c
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     if-eqz v0, :cond_10
 
-    .line 590
+    .line 607
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
@@ -2799,7 +2901,7 @@
 
     goto :goto_10
 
-    .line 592
+    .line 609
     :pswitch_78
     const-string v0, "v."
 
@@ -2817,7 +2919,7 @@
 
     if-eqz v0, :cond_10
 
-    .line 593
+    .line 610
     :cond_88
     invoke-static {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->versionOf(Ljava/lang/String;)Ljava/lang/String;
 
@@ -2825,17 +2927,17 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->version:Ljava/lang/String;
 
-    .line 594
+    .line 611
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     invoke-interface {v0, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;->onInfo(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;)V
 
-    .line 595
+    .line 612
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->done()V
 
     goto/16 :goto_10
 
-    .line 599
+    .line 616
     :pswitch_98
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->v2:Z
 
@@ -2843,23 +2945,23 @@
 
     move-result v0
 
-    .line 600
+    .line 617
     if-ltz v0, :cond_10
 
-    .line 601
+    .line 618
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->batteryMv:I
 
-    .line 602
+    .line 619
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     invoke-interface {v0, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;->onInfo(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;)V
 
-    .line 603
+    .line 620
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->done()V
 
     goto/16 :goto_10
 
-    .line 608
+    .line 625
     :pswitch_ac
     const-string v0, "tick"
 
@@ -2877,27 +2979,27 @@
 
     if-eqz v0, :cond_10
 
-    .line 609
+    .line 626
     :cond_bc
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->stat(Ljava/lang/String;)V
 
-    .line 610
+    .line 627
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->done()V
 
     goto/16 :goto_10
 
-    .line 614
+    .line 631
     :pswitch_c4
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
-    .line 615
+    .line 632
     sget-object v2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->toUpperCase(Ljava/util/Locale;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 616
+    .line 633
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->md5:Ljava/lang/String;
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2906,7 +3008,7 @@
 
     if-nez v2, :cond_12a
 
-    .line 617
+    .line 634
     new-instance v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     const/4 v4, 0x5
@@ -2947,27 +3049,27 @@
 
     invoke-direct {v2, v4, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;-><init>(ILjava/lang/String;)V
 
-    .line 618
+    .line 635
     iget-object v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->file:Ljava/lang/String;
 
     iput-object v4, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->file:Ljava/lang/String;
 
-    .line 619
+    .line 636
     iget-object v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->content:[B
 
     iput-object v4, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->content:[B
 
-    .line 620
+    .line 637
     iget v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->value:I
 
     iput v4, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->value:I
 
-    .line 621
+    .line 638
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v4, v3, v2}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
-    .line 625
+    .line 642
     :cond_10d
     :goto_10d
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->md5:Ljava/lang/String;
@@ -2978,14 +3080,14 @@
 
     if-eqz v1, :cond_135
 
-    .line 626
+    .line 643
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->keep:Ljava/util/Set;
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->file:Ljava/lang/String;
 
     invoke-interface {v1, v2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 627
+    .line 644
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->have:Ljava/util/Map;
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->file:Ljava/lang/String;
@@ -2994,19 +3096,19 @@
 
     invoke-interface {v1, v2, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 631
+    .line 648
     :goto_125
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->done()V
 
     goto/16 :goto_10
 
-    .line 622
+    .line 639
     :cond_12a
     iget v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->value:I
 
     if-ne v2, v7, :cond_10d
 
-    .line 623
+    .line 640
     iget v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->filesDone:I
 
     add-int/lit8 v2, v2, 0x1
@@ -3015,7 +3117,7 @@
 
     goto :goto_10d
 
-    .line 629
+    .line 646
     :cond_135
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->have:Ljava/util/Map;
 
@@ -3025,32 +3127,32 @@
 
     goto :goto_125
 
-    .line 635
+    .line 652
     :pswitch_13d
     invoke-static {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->status(Ljava/lang/String;)I
 
     move-result v0
 
-    .line 636
+    .line 653
     const/4 v1, 0x3
 
     if-ne v0, v1, :cond_175
 
-    .line 637
+    .line 654
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->value:I
 
     if-ne v0, v7, :cond_150
 
-    .line 638
+    .line 655
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->filesDone:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->filesDone:I
 
-    .line 640
+    .line 657
     :cond_150
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
@@ -3058,7 +3160,7 @@
 
     if-eqz v0, :cond_170
 
-    .line 641
+    .line 658
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->keep:Ljava/util/Set;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
@@ -3067,7 +3169,7 @@
 
     invoke-interface {v0, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 642
+    .line 659
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->have:Ljava/util/Map;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
@@ -3084,13 +3186,13 @@
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 644
+    .line 661
     :cond_170
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->done()V
 
     goto/16 :goto_10
 
-    .line 645
+    .line 662
     :cond_175
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->refused(I)Z
 
@@ -3098,38 +3200,38 @@
 
     if-eqz v0, :cond_10
 
-    .line 646
+    .line 663
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
-    .line 647
+    .line 664
     iget-boolean v0, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->sent:Z
 
     if-nez v0, :cond_197
 
     move v0, v2
 
-    .line 648
+    .line 665
     :goto_182
     iput-boolean v2, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->sent:Z
 
-    .line 649
+    .line 666
     if-nez v0, :cond_18b
 
-    .line 650
+    .line 667
     const-string v0, "   (\u043e\u0442\u043a\u0430\u0437\u044a\u0442 \u0434\u043e\u0439\u0434\u0435 \u0441\u043b\u0435\u0434 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0430\u0442\u0430)"
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->note(Ljava/lang/String;)V
 
-    .line 652
+    .line 669
     :cond_18b
     iget-boolean v0, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->cleaned:Z
 
     if-nez v0, :cond_199
 
-    .line 653
+    .line 670
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->makeRoom(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
-    .line 663
+    .line 680
     :goto_192
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->done()V
 
@@ -3138,10 +3240,10 @@
     :cond_197
     move v0, v3
 
-    .line 647
+    .line 664
     goto :goto_182
 
-    .line 654
+    .line 671
     :cond_199
     iget-boolean v0, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->swap:Z
 
@@ -3151,19 +3253,19 @@
 
     if-nez v0, :cond_1a5
 
-    .line 657
+    .line 674
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->retrySwap(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
     goto :goto_192
 
-    .line 659
+    .line 676
     :cond_1a5
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->dropStart()V
 
-    .line 660
+    .line 677
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->endSwap()V
 
-    .line 661
+    .line 678
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     const-string v1, "full"
@@ -3172,7 +3274,7 @@
 
     goto :goto_192
 
-    .line 668
+    .line 685
     :pswitch_1b3
     invoke-static {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->status(Ljava/lang/String;)I
 
@@ -3188,30 +3290,30 @@
 
     if-nez v0, :cond_1d4
 
-    .line 669
+    .line 686
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
-    .line 670
+    .line 687
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
-    .line 671
+    .line 688
     iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->token:I
 
     add-int/lit8 v1, v1, 0x1
 
     iput v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->token:I
 
-    .line 672
+    .line 689
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->lsDone(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
-    .line 673
+    .line 690
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->next()V
 
     goto/16 :goto_10
 
-    .line 675
+    .line 692
     :cond_1d4
     sget-object v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->OURS:Ljava/util/regex/Pattern;
 
@@ -3219,7 +3321,7 @@
 
     move-result-object v0
 
-    .line 676
+    .line 693
     :goto_1da
     invoke-virtual {v0}, Ljava/util/regex/Matcher;->find()Z
 
@@ -3227,7 +3329,7 @@
 
     if-eqz v1, :cond_10
 
-    .line 677
+    .line 694
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->names:Ljava/util/List;
@@ -3240,7 +3342,7 @@
 
     goto :goto_1da
 
-    .line 683
+    .line 702
     :pswitch_1ec
     invoke-static {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->status(Ljava/lang/String;)I
 
@@ -3248,7 +3350,7 @@
 
     if-eq v0, v6, :cond_10
 
-    .line 684
+    .line 703
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->have:Ljava/util/Map;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
@@ -3257,35 +3359,35 @@
 
     invoke-interface {v0, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 685
+    .line 704
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->done()V
 
     goto/16 :goto_10
 
-    .line 689
+    .line 708
     :pswitch_200
     invoke-static {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->status(Ljava/lang/String;)I
 
     move-result v0
 
-    .line 690
+    .line 709
     if-eq v0, v6, :cond_10
 
-    .line 691
+    .line 710
     if-ltz v0, :cond_24b
 
     const/16 v1, 0x3e8
 
     if-ge v0, v1, :cond_24b
 
-    .line 692
+    .line 711
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->file:Ljava/lang/String;
 
     if-eqz v0, :cond_221
 
-    .line 693
+    .line 712
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->keep:Ljava/util/Set;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
@@ -3294,76 +3396,76 @@
 
     invoke-interface {v0, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 694
+    .line 713
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->file:Ljava/lang/String;
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->runningFile:Ljava/lang/String;
 
-    .line 696
+    .line 715
     :cond_221
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->running:Z
 
-    .line 697
+    .line 716
     iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->running:Z
 
-    .line 698
+    .line 717
     iput v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->strength:I
 
-    .line 699
+    .line 718
     iput v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->tickS:I
 
-    .line 700
+    .line 719
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     iget-boolean v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->swap:Z
 
     if-eqz v1, :cond_240
 
-    .line 701
+    .line 720
     iput-boolean v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->swapping:Z
 
-    .line 702
+    .line 721
     if-nez v0, :cond_238
 
-    .line 703
+    .line 722
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     invoke-interface {v0, p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;->onRunning(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;Z)V
 
-    .line 709
+    .line 728
     :cond_238
     :goto_238
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->startKeepAlive()V
 
-    .line 715
+    .line 734
     :goto_23b
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->done()V
 
     goto/16 :goto_10
 
-    .line 706
+    .line 725
     :cond_240
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     invoke-interface {v0, p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;->onRunning(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;Z)V
 
-    .line 707
+    .line 726
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     invoke-interface {v0, p0, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;->onStrength(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;IZ)V
 
     goto :goto_238
 
-    .line 711
+    .line 730
     :cond_24b
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->dropStart()V
 
-    .line 712
+    .line 731
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->endSwap()V
 
-    .line 713
+    .line 732
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     const-string v1, "ssta"
@@ -3372,16 +3474,16 @@
 
     goto :goto_23b
 
-    .line 720
+    .line 739
     :pswitch_259
     invoke-static {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->strengthOf(Ljava/lang/String;)I
 
     move-result v0
 
-    .line 721
+    .line 740
     if-ltz v0, :cond_10
 
-    .line 722
+    .line 741
     const-wide/16 v4, 0xa
 
     const-wide/16 v6, 0x3e8
@@ -3404,7 +3506,7 @@
 
     long-to-int v1, v4
 
-    .line 723
+    .line 742
     iget v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->rttMs:I
 
     mul-int/lit8 v2, v2, 0x7
@@ -3415,20 +3517,20 @@
 
     iput v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->rttMs:I
 
-    .line 724
+    .line 743
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->strength:I
 
-    .line 725
+    .line 744
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     invoke-interface {v1, p0, v0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;->onStrength(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;IZ)V
 
-    .line 726
+    .line 745
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->done()V
 
     goto/16 :goto_10
 
-    .line 731
+    .line 750
     :pswitch_288
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
@@ -3436,12 +3538,12 @@
 
     if-nez v0, :cond_10
 
-    .line 732
+    .line 751
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->done()V
 
     goto/16 :goto_10
 
-    .line 736
+    .line 755
     :pswitch_293
     invoke-static {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->status(Ljava/lang/String;)I
 
@@ -3449,15 +3551,15 @@
 
     if-eq v0, v6, :cond_10
 
-    .line 737
+    .line 756
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->setStopped()V
 
-    .line 738
+    .line 757
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->done()V
 
     goto/16 :goto_10
 
-    .line 590
+    .line 607
     nop
 
     :pswitch_data_2a2
@@ -3473,6 +3575,7 @@
         :pswitch_288
         :pswitch_1b3
         :pswitch_1ec
+        :pswitch_10
     .end packed-switch
 .end method
 
@@ -3484,7 +3587,7 @@
 
     const/4 v5, 0x1
 
-    .line 252
+    .line 257
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -3500,7 +3603,7 @@
     :goto_c
     if-ltz v2, :cond_2d
 
-    .line 253
+    .line 258
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -3513,7 +3616,7 @@
 
     if-ne v0, v6, :cond_66
 
-    .line 254
+    .line 259
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -3524,12 +3627,12 @@
 
     iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->value:I
 
-    .line 255
+    .line 260
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v1, v2}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    .line 252
+    .line 257
     :goto_29
     add-int/lit8 v2, v2, -0x1
 
@@ -3537,11 +3640,11 @@
 
     goto :goto_c
 
-    .line 258
+    .line 263
     :cond_2d
     iput-boolean v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->swapping:Z
 
-    .line 259
+    .line 264
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     const/4 v2, 0x6
@@ -3566,23 +3669,23 @@
 
     invoke-direct {v0, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;-><init>(ILjava/lang/String;)V
 
-    .line 260
+    .line 265
     iput-object p1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->file:Ljava/lang/String;
 
-    .line 261
+    .line 266
     iput-boolean v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->swap:Z
 
-    .line 262
+    .line 267
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->add(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
-    .line 263
+    .line 268
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     const-string v2, ">str"
 
     invoke-direct {v0, v6, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;-><init>(ILjava/lang/String;)V
 
-    .line 264
+    .line 269
     const/16 v2, 0x3c
 
     invoke-static {v2, v1}, Ljava/lang/Math;->min(II)I
@@ -3595,10 +3698,10 @@
 
     iput v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->value:I
 
-    .line 265
+    .line 270
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->add(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
-    .line 266
+    .line 271
     return-void
 
     :cond_66
@@ -3607,19 +3710,59 @@
     goto :goto_29
 .end method
 
+.method public probe()V
+    .registers 7
+
+    .prologue
+    .line 408
+    const-string v0, "\ud83d\udd0e \u043f\u0438\u0442\u0430\u043c \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e\u0442\u043e \u0437\u0430 \u0441\u043a\u0440\u0438\u0442\u0438 \u043a\u043e\u043c\u0430\u043d\u0434\u0438 (\u0441\u0430\u043c\u043e \u0447\u0435\u0442\u0435\u043d\u0435)"
+
+    invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->note(Ljava/lang/String;)V
+
+    .line 409
+    sget-object v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->PROBES:[Ljava/lang/String;
+
+    array-length v2, v1
+
+    const/4 v0, 0x0
+
+    :goto_9
+    if-ge v0, v2, :cond_1a
+
+    aget-object v3, v1, v0
+
+    .line 410
+    new-instance v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
+
+    const/16 v5, 0xc
+
+    invoke-direct {v4, v5, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;-><init>(ILjava/lang/String;)V
+
+    invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->add(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
+
+    .line 409
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_9
+
+    .line 412
+    :cond_1a
+    return-void
+.end method
+
 .method retrySwap(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
     .registers 9
 
     .prologue
     const/4 v6, 0x0
 
-    .line 505
+    .line 522
     const/4 v1, 0x0
 
-    .line 506
+    .line 523
     iget v2, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->value:I
 
-    .line 507
+    .line 524
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -3633,7 +3776,7 @@
     :goto_d
     if-ltz v3, :cond_2e
 
-    .line 508
+    .line 525
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v0, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -3642,7 +3785,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
-    .line 509
+    .line 526
     iget v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
 
     const/4 v5, 0x5
@@ -3657,7 +3800,7 @@
 
     move-object v1, v0
 
-    .line 512
+    .line 529
     :cond_23
     iget v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
 
@@ -3665,10 +3808,10 @@
 
     if-ne v4, v5, :cond_5a
 
-    .line 513
+    .line 530
     iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->value:I
 
-    .line 507
+    .line 524
     :goto_2a
     add-int/lit8 v3, v3, -0x1
 
@@ -3676,14 +3819,14 @@
 
     goto :goto_d
 
-    .line 516
+    .line 533
     :cond_2e
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->dropStart()V
 
-    .line 517
+    .line 534
     if-eqz v1, :cond_58
 
-    .line 520
+    .line 537
     :goto_33
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
@@ -3697,7 +3840,7 @@
 
     invoke-interface {v0, v6, v3}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
-    .line 521
+    .line 538
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     new-instance v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
@@ -3710,7 +3853,7 @@
 
     invoke-interface {v0, v6, v3}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
-    .line 522
+    .line 539
     iget-object v0, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->file:Ljava/lang/String;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->content:[B
@@ -3719,7 +3862,7 @@
 
     invoke-virtual {p0, v0, v1, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->addSwap(Ljava/lang/String;[BIZ)V
 
-    .line 523
+    .line 540
     return-void
 
     :cond_58
@@ -3737,7 +3880,7 @@
     .registers 5
 
     .prologue
-    .line 442
+    .line 459
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -3758,7 +3901,7 @@
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->note(Ljava/lang/String;)V
 
-    .line 443
+    .line 460
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->io:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Io;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -3785,7 +3928,7 @@
 
     invoke-interface {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Io;->send([B)V
 
-    .line 444
+    .line 461
     return-void
 .end method
 
@@ -3799,7 +3942,7 @@
 
     const/4 v1, 0x1
 
-    .line 84
+    .line 89
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     if-eqz v0, :cond_27
@@ -3837,11 +3980,11 @@
     :cond_25
     move v0, v1
 
-    .line 92
+    .line 97
     :goto_26
     return v0
 
-    .line 87
+    .line 92
     :cond_27
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
@@ -3862,7 +4005,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
-    .line 88
+    .line 93
     iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->file:Ljava/lang/String;
 
     invoke-virtual {p1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -3882,10 +4025,10 @@
     :cond_49
     move v0, v1
 
-    .line 89
+    .line 94
     goto :goto_26
 
-    .line 92
+    .line 97
     :cond_4b
     const/4 v0, 0x0
 
@@ -3898,32 +4041,32 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 781
+    .line 800
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->keepAliveToken:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->keepAliveToken:I
 
-    .line 782
+    .line 801
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->running:Z
 
     if-eqz v0, :cond_16
 
-    .line 783
+    .line 802
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->running:Z
 
-    .line 784
+    .line 803
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->swapping:Z
 
     if-nez v0, :cond_16
 
-    .line 785
+    .line 804
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     invoke-interface {v0, p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;->onRunning(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;Z)V
 
-    .line 788
+    .line 807
     :cond_16
     return-void
 .end method
@@ -3932,7 +4075,7 @@
     .registers 7
 
     .prologue
-    .line 187
+    .line 192
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     const/4 v1, 0x4
@@ -3957,23 +4100,23 @@
 
     invoke-direct {v0, v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;-><init>(ILjava/lang/String;)V
 
-    .line 188
+    .line 193
     iput-object p1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->file:Ljava/lang/String;
 
-    .line 189
+    .line 194
     iput-object p2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->content:[B
 
-    .line 190
+    .line 195
     invoke-static {p2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->md5([B)Ljava/lang/String;
 
     move-result-object v1
 
     iput-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->md5:Ljava/lang/String;
 
-    .line 191
+    .line 196
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->add(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
-    .line 192
+    .line 197
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     const/4 v1, 0x6
@@ -3998,13 +4141,13 @@
 
     invoke-direct {v0, v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;-><init>(ILjava/lang/String;)V
 
-    .line 193
+    .line 198
     iput-object p1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->file:Ljava/lang/String;
 
-    .line 194
+    .line 199
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->add(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
-    .line 195
+    .line 200
     return-void
 .end method
 
@@ -4012,7 +4155,7 @@
     .registers 5
 
     .prologue
-    .line 810
+    .line 829
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->io:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Io;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$KeepAlive;
@@ -4029,7 +4172,7 @@
 
     invoke-interface {v0, v1, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Io;->later(Ljava/lang/Runnable;J)V
 
-    .line 811
+    .line 830
     return-void
 .end method
 
@@ -4039,7 +4182,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 791
+    .line 810
     const-string v0, ","
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -4055,28 +4198,28 @@
 
     aget-object v4, v2, v0
 
-    .line 792
+    .line 811
     const-string v5, "="
 
     invoke-virtual {v4, v5}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v4
 
-    .line 793
+    .line 812
     array-length v5, v4
 
     const/4 v6, 0x2
 
     if-ge v5, v6, :cond_1a
 
-    .line 791
+    .line 810
     :cond_17
     :goto_17
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_9
 
-    .line 796
+    .line 815
     :cond_1a
     aget-object v5, v4, v1
 
@@ -4084,7 +4227,7 @@
 
     move-result-object v5
 
-    .line 798
+    .line 817
     :try_start_20
     const-string v6, "tick"
 
@@ -4094,7 +4237,7 @@
 
     if-eqz v6, :cond_38
 
-    .line 799
+    .line 818
     const/4 v5, 0x1
 
     aget-object v4, v4, v5
@@ -4111,13 +4254,13 @@
 
     goto :goto_17
 
-    .line 803
+    .line 822
     :catch_36
     move-exception v4
 
     goto :goto_17
 
-    .line 800
+    .line 819
     :cond_38
     const-string v6, "str"
 
@@ -4127,7 +4270,7 @@
 
     if-eqz v5, :cond_17
 
-    .line 801
+    .line 820
     const/4 v5, 0x1
 
     aget-object v4, v4, v5
@@ -4146,13 +4289,13 @@
 
     goto :goto_17
 
-    .line 806
+    .line 825
     :cond_4e
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     invoke-interface {v0, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;->onInfo(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;)V
 
-    .line 807
+    .line 826
     return-void
 .end method
 
@@ -4160,7 +4303,7 @@
     .registers 4
 
     .prologue
-    .line 283
+    .line 288
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -4174,7 +4317,7 @@
     :goto_9
     if-ltz v1, :cond_2a
 
-    .line 284
+    .line 289
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -4185,7 +4328,7 @@
 
     iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
 
-    .line 285
+    .line 290
     const/4 v2, 0x7
 
     if-eq v0, v2, :cond_21
@@ -4202,13 +4345,13 @@
 
     if-ne v0, v2, :cond_26
 
-    .line 286
+    .line 291
     :cond_21
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    .line 283
+    .line 288
     :cond_26
     add-int/lit8 v0, v1, -0x1
 
@@ -4216,13 +4359,13 @@
 
     goto :goto_9
 
-    .line 289
+    .line 294
     :cond_2a
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->swapping:Z
 
-    .line 290
+    .line 295
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     const/16 v1, 0x8
@@ -4233,7 +4376,7 @@
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->add(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
-    .line 291
+    .line 296
     return-void
 .end method
 
@@ -4243,7 +4386,7 @@
     .prologue
     const/4 v4, 0x7
 
-    .line 270
+    .line 275
     const/4 v0, 0x1
 
     const/16 v1, 0x3c
@@ -4256,7 +4399,7 @@
 
     move-result v1
 
-    .line 271
+    .line 276
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -4276,19 +4419,19 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
-    .line 272
+    .line 277
     iget v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
 
     if-ne v3, v4, :cond_12
 
-    .line 273
+    .line 278
     iput v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->value:I
 
-    .line 280
+    .line 285
     :goto_24
     return-void
 
-    .line 277
+    .line 282
     :cond_25
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
@@ -4296,10 +4439,10 @@
 
     invoke-direct {v0, v4, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;-><init>(ILjava/lang/String;)V
 
-    .line 278
+    .line 283
     iput v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->value:I
 
-    .line 279
+    .line 284
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->add(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
     goto :goto_24
@@ -4313,10 +4456,10 @@
 
     const/4 v5, 0x1
 
-    .line 203
+    .line 208
     iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->strength:I
 
-    .line 204
+    .line 209
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -4330,7 +4473,7 @@
     :goto_d
     if-ltz v2, :cond_39
 
-    .line 205
+    .line 210
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -4339,15 +4482,15 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
-    .line 206
+    .line 211
     iget v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
 
     if-ne v3, v6, :cond_1d
 
-    .line 207
+    .line 212
     iget v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->value:I
 
-    .line 209
+    .line 214
     :cond_1d
     iget v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
 
@@ -4371,13 +4514,13 @@
 
     if-ne v0, v3, :cond_35
 
-    .line 210
+    .line 215
     :cond_30
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v0, v2}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    .line 204
+    .line 209
     :cond_35
     add-int/lit8 v0, v2, -0x1
 
@@ -4385,11 +4528,11 @@
 
     goto :goto_d
 
-    .line 213
+    .line 218
     :cond_39
     iput-boolean v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->swapping:Z
 
-    .line 214
+    .line 219
     invoke-static {v5, v1}, Ljava/lang/Math;->max(II)I
 
     move-result v0
@@ -4398,7 +4541,7 @@
 
     invoke-virtual {p0, p1, p2, v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->addSwap(Ljava/lang/String;[BIZ)V
 
-    .line 215
+    .line 220
     return-void
 .end method
 
@@ -4414,7 +4557,7 @@
 
     const/4 v3, 0x0
 
-    .line 458
+    .line 475
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->token:I
 
     if-ne p1, v0, :cond_c
@@ -4423,55 +4566,62 @@
 
     if-nez v0, :cond_d
 
-    .line 502
+    .line 519
     :cond_c
     :goto_c
     return-void
 
-    .line 461
+    .line 478
     :cond_d
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
-    .line 462
+    .line 479
     iget v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
 
     const/16 v2, 0xa
 
     if-ne v1, v2, :cond_24
 
-    .line 463
+    .line 480
     iput-object v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
-    .line 464
+    .line 481
     iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->token:I
 
     add-int/lit8 v1, v1, 0x1
 
     iput v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->token:I
 
-    .line 465
+    .line 482
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->lsDone(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
-    .line 466
+    .line 483
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->next()V
 
     goto :goto_c
 
-    .line 469
+    .line 486
     :cond_24
     iget v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
 
     const/16 v2, 0xb
 
-    if-ne v1, v2, :cond_2e
+    if-eq v1, v2, :cond_30
 
-    .line 470
+    iget v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
+
+    const/16 v2, 0xc
+
+    if-ne v1, v2, :cond_34
+
+    .line 487
+    :cond_30
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->done()V
 
     goto :goto_c
 
-    .line 473
-    :cond_2e
+    .line 490
+    :cond_34
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -4494,85 +4644,85 @@
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->note(Ljava/lang/String;)V
 
-    .line 474
+    .line 491
     iget v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
 
     const/16 v2, 0x9
 
-    if-ne v1, v2, :cond_50
+    if-ne v1, v2, :cond_56
 
-    .line 475
+    .line 492
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->done()V
 
     goto :goto_c
 
-    .line 478
-    :cond_50
+    .line 495
+    :cond_56
     iget v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
 
     const/4 v2, 0x7
 
-    if-ne v1, v2, :cond_60
+    if-ne v1, v2, :cond_66
 
-    .line 479
+    .line 496
     iget v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->value:I
 
     iput v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->strength:I
 
-    .line 480
+    .line 497
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     iget v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->strength:I
 
     invoke-interface {v1, p0, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;->onStrength(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;IZ)V
 
-    .line 482
-    :cond_60
+    .line 499
+    :cond_66
     iget v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
 
-    if-ne v1, v4, :cond_7e
+    if-ne v1, v4, :cond_84
 
     iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->unstuck:Z
 
-    if-nez v1, :cond_7e
+    if-nez v1, :cond_84
 
-    .line 483
+    .line 500
     iput-boolean v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->unstuck:Z
 
-    .line 484
+    .line 501
     iput-object v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->cur:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
-    .line 485
+    .line 502
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->token:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->token:I
 
-    .line 486
+    .line 503
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 487
+    .line 504
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->unstick()V
 
-    .line 488
+    .line 505
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->hello()V
 
     goto :goto_c
 
-    .line 491
-    :cond_7e
+    .line 508
+    :cond_84
     iget v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
 
-    if-ne v1, v5, :cond_97
+    if-ne v1, v5, :cond_9d
 
     iget-boolean v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->sent:Z
 
-    if-eqz v1, :cond_97
+    if-eqz v1, :cond_9d
 
-    .line 493
+    .line 510
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->content:[B
@@ -4585,38 +4735,38 @@
 
     invoke-interface {v1, v3, v2}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
-    .line 494
+    .line 511
     const-string v1, "\u26a0 \u043a\u0430\u0447\u0432\u0430\u043d\u0435\u0442\u043e \u043d\u0435 \u0437\u0430\u0432\u044a\u0440\u0448\u0438 \u2014 \u0434\u043e\u0432\u044a\u0440\u0448\u0432\u0430\u043c \u0433\u043e \u0441 \u043f\u0440\u0430\u0437\u043d\u0438 \u0440\u0435\u0434\u043e\u0432\u0435"
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->note(Ljava/lang/String;)V
 
-    .line 496
-    :cond_97
+    .line 513
+    :cond_9d
     iget v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
 
     const/4 v2, 0x6
 
-    if-eq v1, v2, :cond_a5
+    if-eq v1, v2, :cond_ab
 
     iget v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
 
-    if-eq v1, v5, :cond_a5
+    if-eq v1, v5, :cond_ab
 
     iget v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->kind:I
 
     const/4 v2, 0x4
 
-    if-ne v1, v2, :cond_ab
+    if-ne v1, v2, :cond_b1
 
-    .line 497
-    :cond_a5
+    .line 514
+    :cond_ab
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->dropStart()V
 
-    .line 498
+    .line 515
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->endSwap()V
 
-    .line 500
-    :cond_ab
+    .line 517
+    :cond_b1
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ev:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->cmd:Ljava/lang/String;
@@ -4635,7 +4785,7 @@
 
     invoke-interface {v1, p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Events;->onFailed(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;Ljava/lang/String;)V
 
-    .line 501
+    .line 518
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->done()V
 
     goto/16 :goto_c
@@ -4645,12 +4795,12 @@
     .registers 4
 
     .prologue
-    .line 164
+    .line 169
     const-string v0, "\u26a0 \u043f\u0430\u0434\u044a\u0442 \u043d\u0435 \u043e\u0442\u0433\u043e\u0432\u0430\u0440\u044f \u2014 \u043c\u043e\u0436\u0435 \u0434\u0430 \u0435 \u043e\u0441\u0442\u0430\u043d\u0430\u043b \u0432 \u043a\u0430\u0447\u0432\u0430\u043d\u0435; \u0434\u043e\u0432\u044a\u0440\u0448\u0432\u0430\u043c \u0433\u043e"
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->note(Ljava/lang/String;)V
 
-    .line 165
+    .line 170
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
 
     const/4 v1, 0x0
@@ -4663,7 +4813,7 @@
 
     invoke-interface {v0, v1, v2}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
-    .line 166
+    .line 171
     return-void
 .end method
 
@@ -4671,7 +4821,7 @@
     .registers 7
 
     .prologue
-    .line 239
+    .line 244
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;
 
     const/4 v1, 0x4
@@ -4696,27 +4846,27 @@
 
     invoke-direct {v0, v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;-><init>(ILjava/lang/String;)V
 
-    .line 240
+    .line 245
     iput-object p1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->file:Ljava/lang/String;
 
-    .line 241
+    .line 246
     iput-object p2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->content:[B
 
-    .line 242
+    .line 247
     invoke-static {p2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->md5([B)Ljava/lang/String;
 
     move-result-object v1
 
     iput-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->md5:Ljava/lang/String;
 
-    .line 243
+    .line 248
     const/4 v1, -0x1
 
     iput v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;->value:I
 
-    .line 244
+    .line 249
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->add(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$Req;)V
 
-    .line 245
+    .line 250
     return-void
 .end method

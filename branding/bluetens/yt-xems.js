@@ -345,7 +345,15 @@
       (err ? ' · грешка: ' + (err.innerText || '').replace(/\s+/g, ' ').slice(0, 120) : '') +
       ' · ' + (document.title || '').slice(0, 60);
     try { b.info(s); } catch (e) { /* */ }
+    // the device's sound delay, measured by the browser (a Bluetooth speaker included) — the pads move by it
+    try {
+      if (!latCtx) latCtx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (latCtx.state === 'suspended' && V && !V.paused) latCtx.resume();
+      const l = ((latCtx.baseLatency || 0) + (latCtx.outputLatency || 0)) * 1000;
+      if (b.lat && latCtx.outputLatency > 0) b.lat(l);       // only a real measurement (a running context)
+    } catch (e) { /* */ }
   }
+  let latCtx = null;
   function tick() {
     style();
     const b = B();

@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 2265
+    .line 2329
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2266
+    .line 2330
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$MoreItem;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    .line 2267
+    .line 2331
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$MoreItem;->id:Ljava/lang/String;
 
-    .line 2268
+    .line 2332
     return-void
 .end method
 
@@ -47,7 +47,7 @@
     .registers 5
 
     .prologue
-    .line 2272
+    .line 2336
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$MoreItem;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$MoreItem;->id:Ljava/lang/String;
@@ -58,7 +58,7 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->moreItem(Ljava/lang/String;I)V
 
-    .line 2273
+    .line 2337
     const/4 v0, 0x1
 
     return v0

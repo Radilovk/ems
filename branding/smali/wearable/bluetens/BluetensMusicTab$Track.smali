@@ -15,7 +15,7 @@
 
 
 # instance fields
-.field drive:[B
+.field drive:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLive$Drive;
 
 .field failed:Z
 

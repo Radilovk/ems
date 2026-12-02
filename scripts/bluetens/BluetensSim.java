@@ -401,39 +401,56 @@ public final class BluetensSim {
         System.out.println("stream: " + parts.size() + " parts of ≤ " + max + " B through 2 slots");
     }
 
-    /** "Ритъм" live: one base program, the music as the strength per 100 ms. */
+    /** "Ритъм" live: four sensations on the pad, the right one switched in before each hit, the strength per 20 ms. */
     static void liveDrive() {
-        BluetensLok base = BluetensLive.base();
-        String bt = base.build();
-        check(bt.length() < 60 && Math.abs(BluetensLok.parse(bt).ms() - 3600000) < 1, "base: tiny, an hour: " + bt);
+        for (int k = 0; k < 4; k++) {
+            String bt = BluetensLive.program(k).build();
+            check(bt.length() < 60 && Math.abs(BluetensLok.parse(bt).ms() - 3600000) < 40000,
+                    "sensation " + k + ": tiny, about an hour: " + bt + " " + BluetensLok.parse(bt).ms());
+        }
         float[][] s = live(120, 140, new Random(5));
         BluetensMusic.Song song = BluetensMusic.analyse(db(s[0]), s[1], s[2], s[0].length);
         BluetensMusic.Result r = BluetensMusic.part(song, 0, song.ms(), 1, new BluetensMusic.Frame(0, 0, 0));
-        byte[] d = BluetensLive.drive(r, 1);
-        check(d.length == (song.ms() + 99) / 100, "a level per 100 ms: " + d.length);
-        int strong = 0, onBeat = 0;
-        for (int w = 0; w < d.length; w++) {
-            if (d[w] >= 60) {
-                strong++;
-                double beats = w * 100 / (60000.0 / 140);
-                onBeat += Math.abs(beats - Math.round(beats)) * (60000.0 / 140) < 110 ? 1 : 0;
+        BluetensLive.Drive d = BluetensLive.drive(r, 1);
+        check(d.n == (song.ms() + 19) / 20, "a level per 20 ms: " + d.n);
+        int[] kinds = new int[4];
+        int onsets = 0, onBeat = 0;
+        for (int w = 1; w < d.n; w++) {
+            if (d.level[w] >= 60 && d.level[w - 1] < 60) {
+                onsets++;
+                kinds[d.kind[w]]++;
+                double eighths = w * 20 / (30000.0 / 140);
+                onBeat += Math.abs(eighths - Math.round(eighths)) * (30000.0 / 140) < 45 ? 1 : 0;
             }
         }
-        check(strong > 120 * 140 / 60 / 3, "the beats are strong windows: " + strong);
-        check(onBeat > strong * 0.6, "strong windows sit on the beat: " + onBeat + "/" + strong);
-        for (int w = 10; w < d.length; w++) {
-            int n = 0;
-            for (int k = w - 9; k <= w; k++) {
-                n += d[k] >= 60 ? 1 : 0;
+        check(kinds[BluetensLive.K_BASS] > 50 && kinds[BluetensLive.K_MID] > 50, "bass and punch both: "
+                + java.util.Arrays.toString(kinds));
+        check(onBeat > onsets * 0.7, "hits start on the beat grid (eighths, ±45 ms): " + onBeat + "/" + onsets);
+        int strong = 0;
+        for (int w = 0; w < d.n; w++) {
+            if (w >= 50 && d.level[w - 50] >= 60) {
+                strong--;
             }
-            check(n <= 5, "fatigue: ≤ 5 strong windows a second at " + w + ": " + n);
-            if (n > 5) {
+            strong += d.level[w] >= 60 ? 1 : 0;
+            check(strong <= 20, "fatigue: ≤ 400 ms strong a second, at " + w);
+            if (strong > 20) {
                 break;
             }
         }
+        // the switch before a hit: the next hit and its sensation are found in the quiet before it
+        int switches = 0, kindNow = -1;
+        for (int ms = 0; ms < song.ms(); ms += 20) {
+            int[] nx = BluetensLive.nextHit(d, ms, 700);
+            if (BluetensLive.level(d, ms) < BluetensLive.STRONG && nx != null && nx[1] != kindNow && nx[0] - ms >= 260) {
+                kindNow = nx[1];
+                switches++;
+            }
+        }
+        check(switches > 40, "the sensation follows the music: " + switches + " switches in 2 min");
         check(BluetensLive.strength(0, 30) == 1 && BluetensLive.strength(100, 30) == 30
                 && BluetensLive.strength(50, 30) == 15 && BluetensLive.strength(100, 80) == 60, "strength under the maximum");
-        System.out.println("live: " + d.length + " levels, " + strong + " strong, " + onBeat + " on the beat, base " + bt);
+        System.out.println("live: " + onsets + " hits (" + onBeat + " on the beat), sensations " + java.util.Arrays.toString(kinds)
+                + ", " + switches + " switches");
     }
 
     static void shellFlow() {

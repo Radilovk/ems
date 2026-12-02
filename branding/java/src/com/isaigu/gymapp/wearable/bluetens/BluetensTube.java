@@ -62,6 +62,8 @@ final class BluetensTube {
     boolean consent;
     String url = "";
     String info = "";
+    /** The page's audio output latency (WebAudio baseLatency + outputLatency), ms; 0 = not known yet. */
+    int outLatencyMs;
     long lastReport;
     /** Wall time of the last play(): YouTube's own start-up buffering is not a stall. */
     long playAsked;
@@ -379,6 +381,13 @@ final class BluetensTube {
         @JavascriptInterface
         public void learn(String rows, double heard) {
             t.main.post(new Rows(t, rows, (long) heard));
+        }
+
+        @JavascriptInterface
+        public void lat(double ms) {
+            if (ms > 5 && ms < 1000) {
+                t.outLatencyMs = (int) Math.round(ms);
+            }
         }
 
         @JavascriptInterface

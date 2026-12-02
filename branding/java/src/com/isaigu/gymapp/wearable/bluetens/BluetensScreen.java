@@ -1505,6 +1505,10 @@ public final class BluetensScreen {
             cl.leftMargin = dp(12);
             row.addView(close, cl);
             c.addView(row, XemsUi.matchWrap(a, 14));
+            TextView ask = XemsUi.button(a, tr("🔎  Попитай устройството какви команди има", "🔎  Ask the pad for its commands"),
+                    XemsUi.GHOST);
+            ask.setOnClickListener(new Probe(this, d));
+            c.addView(ask, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48)));
             d.setContentView(c);
             Window w = d.getWindow();
             if (w != null) {
@@ -1875,6 +1879,32 @@ public final class BluetensScreen {
                 v.render();
             } catch (Throwable ignored) {
             }
+        }
+    }
+
+    static final class Probe implements View.OnClickListener {
+        final Page v;
+        final android.app.Dialog d;
+
+        Probe(Page v, android.app.Dialog d) {
+            this.v = v;
+            this.d = d;
+        }
+
+        @Override
+        public void onClick(View view) {
+            d.dismiss();
+            int n = 0;
+            for (Pad p : v.pads) {
+                if (p.link.state == BluetensLink.READY && !p.link.shell.running) {
+                    p.link.shell.probe();
+                    n++;
+                }
+            }
+            v.hintText = n == 0 ? tr("Спри устройството и свържи — питам само спряно.", "Stop the pad first.")
+                    : tr("🔎 Питам устройството (~15 s) — после докосни тук и копирай дневника.",
+                    "🔎 Asking (~15 s) — then tap here and copy the log.");
+            v.render();
         }
     }
 

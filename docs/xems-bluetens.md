@@ -116,6 +116,17 @@ of it mixes into the training screen. The owner has a classic pad and a Duo.
   - **Only on an unlocked (admin) tablet** (`SuitStandard.unlocked()`): a locked tablet has no dock tile, no menu row,
     and `BluetensScreen.open` does nothing.
 - Not done yet: no device test (protocol from the vendor app only); `>mode` (async, Eurocept) is not sent.
+- **1.1.613 (owner: "no manual sync — it must correct itself, precisely, in real time"; "not one frequency for the
+  whole rhythm"):** four sensation programs on the pad (uploaded once, ~25 B each, an hour): `XKB` deep thump 50 Hz ·
+  250 µs, `XKM` punch 100 Hz · 200 µs, `XKH` tingle 5 ms of 1 kHz × 25/s · 150 µs, `XKL` melody taps 8/s · 180 µs.
+  `BluetensLive.drive` per **20 ms**: level + sensation (bass / punch hold 80 ms, highs 40 ms lighter, melody faint;
+  ≤ 400 ms strong a second). Every 20 ms: `position − audio latency + RTT/2 + 40 ms` → level; **before each main hit**
+  (bass ↔ punch) the pads are switched to its program (`>ssta` + `>str 1`, ≈ 2 RTT) once the hit before has ended —
+  highs ride on the current program (an eighth-note hat is closer than a switch takes); only-highs passages get the
+  tingle. Sync is **measured, never set**: the pads' `>str` round trip (EMA), YouTube's audio output latency from the
+  page (WebAudio `baseLatency + outputLatency` of a running context — Bluetooth speakers included), a file's from
+  Android (`AudioManager.getOutputLatency`, 120 ms if unknown). The manual "Звук спрямо тялото" is gone. Test:
+  `liveDrive()` — 140 BPM live clip: every hit on the eighth grid, bass + punch + tingle, ~2 switches a second.
 - **Third test (owner, 1.1.611): "terrible sync — the file is reloaded every time; neither the start nor the stop is
   on time; YouTube must be started again by hand".** Rendering the music into files was the wrong model for this pad:
   every start / pause / seek / next part = an upload (~700 B/s) + `>ssta` (restarts). **1.1.612 — live** (`BluetensLive`),

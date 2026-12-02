@@ -599,7 +599,43 @@ public final class ScaleSim {
             ok("athletic owner: healthy weight above the BMI-22 one", c.target > 77.7);
             eq("muscle control 0 for an athletic man", c.muscle, 0, 0.001);
             java.util.List<ScaleDetail.Metric> ms = ScaleDetail.metrics(e, true, 40, 175, true);
-            ok("analysis: 14 tiles in 4 groups (+ limb muscle index)", ms.size() == 14);
+            StringBuilder nk = new StringBuilder("  vendor extras:");
+            java.util.Set<String> keys = new java.util.HashSet<String>();
+            for (ScaleDetail.Metric x : ms) {
+                keys.add(x.key);
+                if (java.util.Arrays.asList("ecw", "bal", "dci", "obes", "score").contains(x.key)) {
+                    nk.append(" ").append(x.key).append(" ").append(x.text()).append(x.unit).append(" (")
+                            .append(x.subBg).append(") [").append(ScaleDetail.statusBg(x.status)).append("];");
+                }
+            }
+            System.out.println(nk);
+            ok("analysis: 19 tiles in 4 groups (+ ECW, balance, daily kcal, obesity, score)", ms.size() == 19
+                    && keys.containsAll(java.util.Arrays.asList("ecw", "bal", "dci", "obes", "score")));
+            double ecw = ScaleDetail.ecwPct(e);
+            ok("ECW/TBW of a healthy reading inside 34–41 %", ecw > 34 && ecw < 41);
+            org.json.JSONObject sw = new org.json.JSONObject(e.toString());
+            org.json.JSONArray z1 = sw.getJSONArray("z100");
+            for (int i = 1; i < 5; i++) {
+                z1.put(i, z1.getDouble(i) * 1.04);   // swelling: ρ up 4 %
+            }
+            ok("ECW rises with ρ (swelling)", ScaleDetail.ecwPct(sw) > ecw + 0.8);
+            sw.put("f1", 1);
+            ok("ECW only from two real frequencies", Double.isNaN(ScaleDetail.ecwPct(sw)));
+            for (ScaleDetail.Metric x : ms) {
+                if (x.key.equals("obes")) {
+                    ok("athletic owner: obesity degree > 110 % is not an alarm (fat normal)", x.value > 110
+                            && x.status == ScaleDetail.S_STD);
+                }
+            }
+            try {   // Unique Health's sheet of the owner's PS577 weigh-in, 02.12.2026 20:05 (male 40, 175 cm, 81.85 kg)
+                org.json.JSONObject uh = new org.json.JSONObject().put("w", 81.85);
+                eq("obesity degree = Unique Health 121 %", ScaleDetail.obesity(uh, true, 175), 121, 0.6);
+                eq("standard weight = their ideal 67.4 kg", ScaleBody.stdWeight(175, true), 67.4, 0.05);
+                eq("their BMR 1992 = Katch–McArdle on their FFM 75.1", 370 + 21.6 * 75.1, 1992, 1);
+            } catch (org.json.JSONException x) {
+                ok("UH " + x, false);
+            }
+            ok("body score 0–100", ScaleDetail.score(e, true, 40, 175) >= 0 && ScaleDetail.score(e, true, 40, 175) <= 100);
             boolean match = true;
             for (ScaleDetail.Metric x : ms) {
                 if (x.norm != null && x.status == ScaleDetail.S_NONE && !Double.isNaN(x.value)) {

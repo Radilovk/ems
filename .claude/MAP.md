@@ -175,7 +175,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/remove-ramp.py` (458L, build:L90) — Remove ramp UI and always send zero ramp bytes to the device.
 - `scripts/reorder-muscles.py` (84L, build:L49) — Reorder muscle group columns in train UI layouts (visual only, IDs unchanged).
 - `scripts/repo-map.py` (329L) — Token-cheap navigation for agents: generated repo map + per-file outline.
-- `scripts/scale-sim/ScaleSim.java` (1312L) — Offline test of the scale protocol and body composition against real captures published by the two MIT projects (sacoma…
+- `scripts/scale-sim/ScaleSim.java` (1348L) — Offline test of the scale protocol and body composition against real captures published by the two MIT projects (sacoma…
 - `scripts/scale-sim/run.sh` (14L) — Offline test of the body-composition scale (wearable/scale: protocol A + B, WLA25 body composition) on the JVM,
 - `scripts/serve-branding.sh` (15L) — Local web server for branding YAML maps and DEVELOPMENT.md reference.
 - `scripts/setup-android-toolchain.sh` (57L) — Java → smali toolchain without the Google Android SDK (cloud sessions: dl.google.com is blocked).
@@ -498,7 +498,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `RestHrStore.java` (84L, compile:music-sync*,wearable) — The client's resting heart rate as it was measured on this tablet (prefs "xems_heart", key r&lt;userId&gt; = JSON array…
 - `ScaleAnalysis.java` (621L, compile:music-sync*,wearable) — "Анализ" — every value of a weigh-in, explorable (Fitdays' list of values is the checklist, not the design): <ul> <li><…
 - `ScaleBody.java` (234L, compile:music-sync*,wearable) — Body composition from one scale measurement — iCOMON's WLA25, the algorithm Fitdays uses for these scales, so the numbe…
-- `ScaleDetail.java` (622L, compile:music-sync*,wearable) — The full report of one weigh-in, as the fitness apps list it — every value with its status word — plus the five zones a…
+- `ScaleDetail.java` (841L, compile:music-sync*,wearable) — The full report of one weigh-in, as the fitness apps list it — every value with its status word — plus the five zones a…
 - `ScaleInsight.java` (928L, compile:music-sync*,wearable) — What the scale's measurements mean for EMS — pure Java (docs/xems-scale.md "EMS use", docs/xems-ems-physiology.md §6): …
 - `ScaleLefu.java` (523L, compile:music-sync*,wearable) — The Lefu 8-electrode scales ("Torre" protocol of Lefu's PPBluetoothKit; Unique Health app, package {@code com.lefu.xin}…
 - `ScaleLink.java` (1475L, compile:music-sync*,wearable) — The body-composition scale, straight over BLE (no Fitdays, no cloud), for as long as the page is open: find the scale w…
@@ -509,7 +509,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `ScaleSenssun.java` (672L, compile:music-sync*,wearable) — The Senssun / MovingLife scale family (Senssun "Fat", IF_xx; Klausberg KB-7853 and the other scales sold for the Moving…
 - `ScaleSession.java` (207L, compile:music-sync*,wearable) — One measuring session = one time on the scale.
 - `ScaleShare.java` (479L, compile:music-sync*,wearable) — Sharing the scale's result from the summary: as an image (the sheet as it is on the screen, PNG) or as one HTML file th…
-- `ScaleSources.java` (510L, compile:music-sync*,wearable) — "Научна основа" — where every number of the scale module comes from, said plainly: each source with what we take from i…
+- `ScaleSources.java` (533L, compile:music-sync*,wearable) — "Научна основа" — where every number of the scale module comes from, said plainly: each source with what we take from i…
 - `ScaleStage.java` (768L, compile:music-sync*,wearable) — The measuring stage — what the client sees from "step on" to "done", one standing, no step-off: <ul> <li><b>Left</b> — …
 - `ScaleStore.java` (279L, compile:music-sync*,wearable) — The client's scale measurements on this tablet (prefs "xems_scale", key m&lt;userId&gt; = JSON array, oldest first, at …
 - `ScaleUploader.java` (238L, compile:music-sync*,wearable) — The client's scale measurements → the server, filed under the client's dossier id (XemsDossier.cidFor) like the trainin…
@@ -1523,37 +1523,37 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L44 ## 3. UI / UX
   - L57 ## 4. Какво да се провери на първото истинско мерене
 
-`docs/xems-scale.md` (640L)
+`docs/xems-scale.md` (674L)
   - L1 # Body-composition scale (Lepulse Lescale P1) — direct BLE, no Fitdays
   - L47 ## Code (`branding/java/src/com/isaigu/gymapp/wearable/scale/`, compile:wearable)
   - L66 ## Senssun / MovingLife scales — Klausberg KB-7853 (1.1.306–307-ai, `ScaleSenssun`)
   - L120 ## Lefu / Unique Health — Webber PS577 "Liora" (1.1.618-ai, `ScaleLefu`)
   - L165 ### BH270 read statically — what was taken, what was left (1.1.619-ai)
   - L186 ### Lefu without disturbing the other scales (1.1.620-ai)
-  - L224 ## EMS use (1.1.286-ai)
-  - L235 ## Where the scale's data goes — every algorithm that uses the body (1.1.292-ai)
-  - L259 ### Readiness and focus, second pass (1.1.311-ai)
-  - L273 ### Client card — "Тяло" (1.1.310-ai)
-  - L287 ### Weight: the newest entry wins — typed or weighed (1.1.458-ai, owner)
-  - L294 ### Strength is never derived from the body (1.1.458-ai, owner)
-  - L300 ### Weight: the scale wins over the card (1.1.315-ai, owner; superseded by "newest entry wins" above)
-  - L307 ### Trend: tap a dot (1.1.315-ai)
-  - L311 ## Body type, physical age — what the fitness apps get wrong (1.1.287-ai)
-  - L330 ## XEMS model — sex-aware, steady (1.1.295-ai, `ScaleModel`)
-  - L356 ## Physiological limit between weigh-ins (1.1.342-ai, owner: "fat can't change that much in minutes")
-  - L366 ## State vs trait — why physical age jumped (1.1.300-ai)
-  - L380 ## One session must be enough — per-value stability (1.1.301-ai)
-  - L425 ## Owner's Fitdays report = test vector (1.1.288-ai)
-  - L432 ## Figures (1.1.288-ai)
-  - L437 ## Measuring — the stage and the session (1.1.301-ai, owner: "why does it make me step off?")
-  - L469 ## Scientific basis — "Научна основа" (1.1.298-ai, `ScaleSources`)
-  - L482 ## Result page (`ScaleScreen`) — two views
-  - L579 ## What the hardware is
-  - L590 ## Two verified open-source decoders (both MIT — portable to Java)
-  - L611 ## Measuring protocol (owner: no suit, thin clothes)
-  - L619 ## Validation path
-  - L624 ## Gemini / LLM
-  - L629 ## Licences of the ported code
+  - L258 ## EMS use (1.1.286-ai)
+  - L269 ## Where the scale's data goes — every algorithm that uses the body (1.1.292-ai)
+  - L293 ### Readiness and focus, second pass (1.1.311-ai)
+  - L307 ### Client card — "Тяло" (1.1.310-ai)
+  - L321 ### Weight: the newest entry wins — typed or weighed (1.1.458-ai, owner)
+  - L328 ### Strength is never derived from the body (1.1.458-ai, owner)
+  - L334 ### Weight: the scale wins over the card (1.1.315-ai, owner; superseded by "newest entry wins" above)
+  - L341 ### Trend: tap a dot (1.1.315-ai)
+  - L345 ## Body type, physical age — what the fitness apps get wrong (1.1.287-ai)
+  - L364 ## XEMS model — sex-aware, steady (1.1.295-ai, `ScaleModel`)
+  - L390 ## Physiological limit between weigh-ins (1.1.342-ai, owner: "fat can't change that much in minutes")
+  - L400 ## State vs trait — why physical age jumped (1.1.300-ai)
+  - L414 ## One session must be enough — per-value stability (1.1.301-ai)
+  - L459 ## Owner's Fitdays report = test vector (1.1.288-ai)
+  - L466 ## Figures (1.1.288-ai)
+  - L471 ## Measuring — the stage and the session (1.1.301-ai, owner: "why does it make me step off?")
+  - L503 ## Scientific basis — "Научна основа" (1.1.298-ai, `ScaleSources`)
+  - L516 ## Result page (`ScaleScreen`) — two views
+  - L613 ## What the hardware is
+  - L624 ## Two verified open-source decoders (both MIT — portable to Java)
+  - L645 ## Measuring protocol (owner: no suit, thin clothes)
+  - L653 ## Validation path
+  - L658 ## Gemini / LLM
+  - L663 ## Licences of the ported code
 
 `docs/xems-server-spec.md` (287L)
   - L1 # XEMS сървър — задание за доразработка (лицензи, функции, обновяване)

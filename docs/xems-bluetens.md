@@ -116,6 +116,15 @@ of it mixes into the training screen. The owner has a classic pad and a Duo.
   - **Only on an unlocked (admin) tablet** (`SuitStandard.unlocked()`): a locked tablet has no dock tile, no menu row,
     and `BluetensScreen.open` does nothing.
 - Not done yet: no device test (protocol from the vendor app only); `>mode` (async, Eurocept) is not sent.
+- **First device test (owner's Duo, 1.1.607–608, 2026-12-02): uploads of the "Ритъм" parts (~10 KB) never finished, and
+  after that the plain Bluetens page did not work either.** Cause (1.1.609): `BluetensLink.pump` dropped a 20-byte write
+  when Android refused it (GATT busy) and sent the next one — rare with small programs, near certain over 500 writes. A
+  pad that misses bytes of a `>cat` keeps counting: every later command is file data to it, it answers nothing — deaf
+  until power-off. Fix: a piece leaves the queue only once delivered (refused → the same bytes again after 40 ms, up to
+  100×; a write that returns an error → again, up to 3×). Recovery: an upload with no "end of cat" is finished with
+  spaces + one line end of its own length (`BluetensShell.fill`); a pad that does not answer the first `>ver` after
+  linking gets 13 000 of them (stuck from an earlier session), then the hello again. The pads' conversation is in
+  `BluetensShell.log` (the "Ритъм" readiness chips open it). Offline test: `stuck()` in `BluetensSim`.
 
 ## Music in the muscles (1.1.603–607-ai) — tab "Музика"
 Owner, 2026-12-01: "the same engine as Music EMS on Bluetens — the most real feel of the music in the muscles,

@@ -107,6 +107,31 @@ public final class BluetensShell {
 
     // ------------------------------------------------------------------ what the screen asks
 
+    /** A pad that did not answer the first {@code >ver}: maybe still inside an unfinished upload — finish it once. */
+    boolean unstuck;
+    /** The largest program we ever send; finishing a stuck upload sends this many line ends. */
+    static final int STUCK_FILL = 13000;
+
+    /**
+     * Fill whatever upload the pad may be waiting for with line ends: a pad left inside {@code >cat} (bytes lost on
+     * the way) takes every command as file data and answers nothing until it has its bytes. The extra line ends are
+     * empty commands afterwards. Then the conversation starts again.
+     */
+    void unstick() {
+        note("⚠ падът не отговаря — може да е останал в качване; довършвам го");
+        queue.add(0, fill(STUCK_FILL));
+    }
+
+    /** {@code n} bytes that finish any upload still open: spaces, then one line end — the rest is one blank line. */
+    static Req fill(int n) {
+        Req f = new Req(FLUSH, "");
+        f.content = new byte[Math.max(2, n)];
+        java.util.Arrays.fill(f.content, (byte) ' ');
+        f.content[f.content.length - 2] = '\r';
+        f.content[f.content.length - 1] = '\n';
+        return f;
+    }
+
     /** Right after the link is up: firmware, battery, what runs. */
     public void hello() {
         add(new Req(VER, ">ver"));
@@ -275,8 +300,8 @@ public final class BluetensShell {
             note("→ [" + cur.content.length + " B програма]");
             io.send(cur.content);
         } else if (cur.kind == FLUSH) {
-            io.send(ascii("\r\n"));
-            io.later(new Timeout(this, t), FLUSH_MS);
+            io.send(cur.content != null ? cur.content : ascii("\r\n"));
+            io.later(new Timeout(this, t), FLUSH_MS + (cur.content != null ? cur.content.length * 2L : 0));
             return;
         } else {
             send(cur.cmd);
@@ -314,6 +339,20 @@ public final class BluetensShell {
         if (r.kind == STR) {
             strength = r.value;                              // as the vendor app: assume it took
             ev.onStrength(this, strength, false);
+        }
+        if (r.kind == VER && !unstuck) {
+            unstuck = true;                                  // no answer to the very first question: unstick, ask again
+            cur = null;
+            token++;
+            queue.clear();
+            unstick();
+            hello();
+            return;
+        }
+        if (r.kind == CAT) {
+            // an upload that never ended: the pad may still be counting bytes — finish it, or it stays deaf
+            queue.add(0, fill(r.content.length));
+            note("⚠ качването не завърши — довършвам го с празни редове");
         }
         if (r.kind == SSTA || r.kind == CAT || r.kind == MD5) {
             dropStart();
@@ -504,7 +543,9 @@ public final class BluetensShell {
                 break;
             }
             case FLUSH:
-                done();
+                if (cur.content == null) {
+                    done();                                  // a filling waits its time: the pad's reply to it is not the next one's
+                }
                 break;
             case OSTO:
                 if (status(l) != Integer.MIN_VALUE) {

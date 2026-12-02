@@ -1529,6 +1529,8 @@ final class BluetensMusicTab {
                     t.failed = true;
                 }
             }
+        } catch (java.io.IOException e) {
+            t.failed = !yt;                                   // a file Android cannot read: "не се чете" on its row
         } catch (Throwable e) {
             XemsGuard.report("BluetensMusic.analyse", e);
             t.failed = !yt;

@@ -30,19 +30,19 @@
     .registers 4
 
     .prologue
-    .line 2385
+    .line 2387
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2386
+    .line 2388
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Thumb;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    .line 2387
+    .line 2389
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Thumb;->id:Ljava/lang/String;
 
-    .line 2388
+    .line 2390
     iput-object p3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Thumb;->iv:Landroid/widget/ImageView;
 
-    .line 2389
+    .line 2391
     return-void
 .end method
 
@@ -52,7 +52,7 @@
     .registers 4
 
     .prologue
-    .line 2393
+    .line 2395
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Thumb;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Thumb;->id:Ljava/lang/String;
@@ -61,6 +61,6 @@
 
     invoke-static {v0, v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->loadThumb(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;Ljava/lang/String;Landroid/widget/ImageView;)V
 
-    .line 2394
+    .line 2396
     return-void
 .end method

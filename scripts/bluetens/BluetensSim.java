@@ -76,6 +76,8 @@ public final class BluetensSim {
         boolean mute;
         /** Firmware variants we cannot rule out: no upload while running; a stop line when a new program starts. */
         boolean busyCat;
+        /** Lose this many bytes of the next upload (a dropped BLE write): the pad then waits for them for ever. */
+        int lose;
         boolean stopOnSwitch;
         int stopsSent;
         final Random rnd = new Random(7);
@@ -84,6 +86,10 @@ public final class BluetensSim {
         public void send(byte[] data) {
             for (byte b : data) {
                 if (catLeft > 0) {
+                    if (lose > 0) {
+                        lose--;                           // never arrives
+                        continue;
+                    }
                     catBuf.write(b);
                     if (--catLeft == 0) {
                         files.put(catName, catBuf.toByteArray());
@@ -107,6 +113,9 @@ public final class BluetensSim {
         }
 
         void command(String c) {
+            if (c.trim().length() == 0) {
+                return;                                   // an empty line: nothing (what the FLUSH relies on)
+            }
             log.add(c);
             if (mute) {
                 return;
@@ -232,6 +241,53 @@ public final class BluetensSim {
     }
 
     // ------------------------------------------------------------------ tests
+
+    /** A write lost in the middle of an upload leaves the pad deaf; the shell finishes it and the pad talks again. */
+    static void stuck() {
+        Pad pad = new Pad();
+        Ev ev = new Ev();
+        BluetensShell sh = new BluetensShell(pad, ev, false);
+        pad.shell = sh;
+        sh.hello();
+        advance(1000);
+        byte[] big = new byte[9000];
+        java.util.Arrays.fill(big, (byte) '|');
+        pad.lose = 20;
+        sh.filesDone = 0;
+        sh.upload("XM00", big);
+        advance(120000);
+        check(pad.catLeft == 0, "stuck upload finished by the shell (pad still waits for " + pad.catLeft + ")");
+        check(sh.filesDone == 0, "a broken upload is not counted");
+        sh.version = "";
+        sh.hello();
+        advance(3000);
+        check("1.3.12".equals(sh.version), "the pad answers again after the unstick: " + sh.version);
+        if (!"1.3.12".equals(sh.version)) {
+            for (String l : sh.log) {
+                System.out.println("LOG " + l);
+            }
+            System.out.println("PADLOG " + pad.log + " catLeft " + pad.catLeft + " in=" + pad.in.length());
+        }
+        sh.upload("XM00", big);
+        advance(60000);
+        check(sh.filesDone == 1 && java.util.Arrays.equals(pad.files.get("XM00"), big), "second upload whole");
+        // a pad already stuck when we link (left so by an earlier session): the first >ver unsticks it
+        Pad p2 = new Pad();
+        Ev e2 = new Ev();
+        BluetensShell s2 = new BluetensShell(p2, e2, false);
+        p2.shell = s2;
+        p2.catName = "OLD";
+        p2.catLeft = 4000;
+        p2.catBuf = new java.io.ByteArrayOutputStream();
+        s2.hello();
+        advance(90000);
+        check("1.3.12".equals(s2.version) && p2.catLeft == 0, "stuck at link → unstuck, version " + s2.version);
+        boolean noted = false;
+        for (String l : s2.log) {
+            noted |= l.contains("заклещ") || l.contains("довършвам");
+        }
+        check(noted, "the log says what happened");
+    }
 
     static void shellFlow() {
         Pad pad = new Pad();
@@ -925,6 +981,7 @@ public final class BluetensSim {
         parsing();
         adverts();
         shellFlow();
+        stuck();
         liveSwap();
         faceWidth();
         File out = new File(a.length > 0 ? a[0] : ".");

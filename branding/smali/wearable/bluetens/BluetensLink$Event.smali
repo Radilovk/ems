@@ -46,28 +46,28 @@
     .registers 7
 
     .prologue
-    .line 286
+    .line 318
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 287
+    .line 319
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Event;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
-    .line 288
+    .line 320
     iput p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Event;->kind:I
 
-    .line 289
+    .line 321
     iput-object p3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Event;->g:Landroid/bluetooth/BluetoothGatt;
 
-    .line 290
+    .line 322
     iput p4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Event;->a:I
 
-    .line 291
+    .line 323
     iput p5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Event;->b:I
 
-    .line 292
+    .line 324
     iput-object p6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Event;->data:[B
 
-    .line 293
+    .line 325
     return-void
 .end method
 
@@ -77,7 +77,7 @@
     .registers 5
 
     .prologue
-    .line 298
+    .line 330
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Event;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
@@ -85,12 +85,12 @@
 
     if-eqz v0, :cond_7
 
-    .line 315
+    .line 347
     :cond_6
     :goto_6
     return-void
 
-    .line 301
+    .line 333
     :cond_7
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Event;->kind:I
 
@@ -98,7 +98,7 @@
 
     if-ne v0, v1, :cond_1f
 
-    .line 302
+    .line 334
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Event;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Event;->g:Landroid/bluetooth/BluetoothGatt;
@@ -113,18 +113,18 @@
 
     goto :goto_6
 
-    .line 312
+    .line 344
     :catch_18
     move-exception v0
 
-    .line 313
+    .line 345
     const-string v1, "BluetensLink.event"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto :goto_6
 
-    .line 303
+    .line 335
     :cond_1f
     :try_start_1f
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Event;->g:Landroid/bluetooth/BluetoothGatt;
@@ -135,14 +135,14 @@
 
     if-ne v0, v1, :cond_6
 
-    .line 305
+    .line 337
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Event;->kind:I
 
     const/4 v1, 0x2
 
     if-ne v0, v1, :cond_34
 
-    .line 306
+    .line 338
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Event;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Event;->g:Landroid/bluetooth/BluetoothGatt;
@@ -151,7 +151,7 @@
 
     goto :goto_6
 
-    .line 307
+    .line 339
     :cond_34
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Event;->kind:I
 
@@ -159,7 +159,7 @@
 
     if-ne v0, v1, :cond_43
 
-    .line 308
+    .line 340
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Event;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
@@ -170,13 +170,15 @@
 
     goto :goto_6
 
-    .line 310
+    .line 342
     :cond_43
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Event;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
-    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->onWriteDone()V
-    :try_end_48
-    .catch Ljava/lang/Throwable; {:try_start_1f .. :try_end_48} :catch_18
+    iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$Event;->a:I
+
+    invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->onWriteDone(I)V
+    :try_end_4a
+    .catch Ljava/lang/Throwable; {:try_start_1f .. :try_end_4a} :catch_18
 
     goto :goto_6
 .end method

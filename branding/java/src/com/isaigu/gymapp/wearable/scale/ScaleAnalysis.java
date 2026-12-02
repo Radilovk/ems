@@ -403,9 +403,27 @@ final class ScaleAnalysis implements ScaleViews.OnSegment {
         }
         fBar2Title.setVisibility(View.GONE);
         fBar2.setVisibility(View.GONE);
-        fWhat.setText(bg ? x.whatBg : x.whatEn);
+        fWhat.setText(explain(x));
         trend(x.key, -1, x.dir, x.unit, ScaleDetail.statusColor(x.status));
         XemsUi.enter(focus);
+    }
+
+    /** The general line, then what this very value means for this client (ScaleExplain), headings in bold. */
+    CharSequence explain(ScaleDetail.Metric x) {
+        android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(bg ? x.whatBg : x.whatEn);
+        try {
+            for (ScaleExplain.Block k : ScaleExplain.of(x.key, hist, at, male, age, heightCm, bg)) {
+                sb.append("\n\n");
+                int from = sb.length();
+                sb.append(k.head);
+                sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), from, sb.length(),
+                        android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                sb.append("\n").append(k.body);
+            }
+        } catch (Throwable t) {
+            com.isaigu.gymapp.widget.XemsGuard.report("ScaleAnalysis.explain", t);
+        }
+        return sb;
     }
 
     /** A zone: muscle and fat against their standard, left against right, its muscle through time. */

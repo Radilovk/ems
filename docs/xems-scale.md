@@ -274,6 +274,22 @@ The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, n
     muscle"); "Степен на затлъстяване" renamed **"Тегло спрямо стандарта"** (normal when fat is); the BMI bar's
     upper sectors "висок / много висок ИТМ" instead of "наднормено / затлъстяване".
   - **Intracellular water** tile (% of TBW, InBody 61–64 %, more is better; kg in the sub-line) and row.
+- **Explanations per value (1.1.628-ai, `ScaleExplain`)** — owner: the ⓘ texts were general and poor; each value
+  should say what ITS number means, why it may be so and what moves with it, for a wide audience. Tapping a tile
+  (`ScaleAnalysis.focusMetric`) and the shared page (`ScaleShare`) now add blocks under the general line:
+  **Вашата стойност** (the number in words, against the client's own norm), **Защо може да е така** (likely causes
+  from the other values), **Свързано с** (what moves with it), **Какво помага**, **Промяна** (since the previous
+  weigh-in; < 7 days and ≥ 0.5 kg of fat / muscle → "this is water").
+  **Water** (total / ECW / ICW): the ECW share (≤ 36 hydrated muscular cells, 36–39 normal, 39–40 mild, > 40
+  retention) + where it sits against the client's baseline (`ScaleInsight.readiness`: Δρ ≥ 1.2 % per segment, legs'
+  Z20, weight): **legs only** → gravity (standing, sitting, heat; normal after 15:00), daily with visible ankle
+  swelling → doctor; **one zone** → local load (soreness 1–3 days), knock, sprain, local inflammation; **≥ 3 zones**
+  → salt / carbs, alcohol, little sleep, heat, cycle (women), a hard session 1–3 days ago, a starting infection;
+  **dried** (Z20 up / weight −2 %) → drink, sweat, alcohol, coffee. Inflammation is named as a cause of a raised
+  share but never diagnosed ("the scale only sees the water moved"); > 40 % on several morning weigh-ins without a
+  reason, visible swelling or breathlessness → doctor. Fat: the zone that carries most against its norm (trunk
+  over its share with normal total fat said as such). scale-sim: legs / whole body / one arm patterns, every value
+  has a text in bg and en.
 - No conflict with the suits (they advertise FFF0, but the scale takes a device only by name, FFB0, XS advert or the
   saved MAC) nor with MASTOGO (needs FFF4 / FFF5). The link lives only while the scale page is open.
 

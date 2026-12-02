@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 596
+    .line 614
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 597
+    .line 615
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis$Part;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;
 
-    .line 598
+    .line 616
     return-void
 .end method
 
@@ -46,7 +46,7 @@
 
     const/4 v4, 0x0
 
-    .line 602
+    .line 620
     const/4 v0, 0x4
 
     new-array v0, v0, [Ljava/lang/String;
@@ -71,7 +71,7 @@
 
     aput-object v1, v0, v3
 
-    .line 603
+    .line 621
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis$Part;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis$Part;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;
@@ -92,6 +92,6 @@
 
     invoke-virtual {v1, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->focusMetric(I)V
 
-    .line 604
+    .line 622
     return-void
 .end method

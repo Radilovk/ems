@@ -1182,6 +1182,7 @@ public final class ScaleSim {
                 "0406" + "7834b16a" + "83" + "01");
         lefuAuth();
         lefuReal();
+        explain();
         ok("L generic names are not Lefu", !ScaleLefu.looksLike("SmartScale") && !ScaleLefu.looksLike("Body Pro")
                 && !ScaleLefu.looksLike("Balance Pro") && !ScaleLefu.looksLike("OnPoint") && !ScaleLefu.looksLike("IF_B7")
                 && !ScaleLefu.looksLike("Body Fat Scale") && !ScaleLefu.looksLike("FG2001ULB"));
@@ -1309,6 +1310,48 @@ public final class ScaleSim {
             ok("L real: normal fat → no overweight / obesity anywhere (BMI 26.7 by muscle)", !alarm);
         } catch (org.json.JSONException x) {
             ok("L real entry " + x, false);
+        }
+    }
+
+    /** Explanations per value: water retention found where it sits, against the client's own baseline. */
+    static void explain() {
+        double[] z20 = {12.6, 269.0, 250.1, 222.3, 229.2}, z100 = {6.2, 235.4, 217.2, 197.2, 204.2};
+        try {
+            long t0 = 1764662400000L;   // mornings, same hour
+            org.json.JSONArray h = new org.json.JSONArray();
+            ScaleModel.State st = new ScaleModel.State();
+            for (int d = 0; d < 3; d++) {
+                h.put(ScaleModel.entry(reading(81.8, Double.NaN, z20, z100), true, 40, 175, t0 + d * 86400000L, st));
+            }
+            double[] legs = z100.clone();
+            legs[ScaleProtocol.LEFT_LEG] *= 1.035;
+            legs[ScaleProtocol.RIGHT_LEG] *= 1.035;
+            h.put(ScaleModel.entry(reading(81.9, Double.NaN, z20, legs), true, 40, 175, t0 + 3 * 86400000L, st));
+            String e = ScaleExplain.plain(ScaleExplain.of("ecw", h, 3, true, 40, 175, true));
+            ok("explain: legs only → gravity / standing", e.contains("само в краката"));
+            double[] all = z100.clone();
+            for (int i = 0; i < 5; i++) {
+                all[i] *= 1.035;
+            }
+            h.put(ScaleModel.entry(reading(82.6, Double.NaN, z20, all), true, 40, 175, t0 + 4 * 86400000L, st));
+            e = ScaleExplain.plain(ScaleExplain.of("ecw", h, 4, true, 40, 175, true));
+            ok("explain: whole body → salt, sleep, illness; inflammation not diagnosed",
+                    e.contains("цялото тяло") && e.contains("не може да каже"));
+            double[] arm = z100.clone();
+            arm[ScaleProtocol.RIGHT_ARM] *= 1.04;
+            h.put(ScaleModel.entry(reading(81.8, Double.NaN, z20, arm), true, 40, 175, t0 + 5 * 86400000L, st));
+            e = ScaleExplain.plain(ScaleExplain.of("icw", h, 5, true, 40, 175, true));
+            ok("explain: one arm → local (load, knock, inflammation)", e.contains("локално") && e.contains("дясната ръка"));
+            String[] keys = {"fat", "subc", "visc", "muscle", "skel", "lean", "almi", "bal", "water", "prot", "bone",
+                "w", "bmi", "obes", "bmr", "dci", "page", "score", "hr"};
+            boolean all9 = true;
+            for (String k : keys) {
+                all9 &= !ScaleExplain.of(k, h, 5, true, 40, 175, true).isEmpty()
+                        && !ScaleExplain.of(k, h, 5, true, 40, 175, false).isEmpty();
+            }
+            ok("explain: every value has a personal text (bg + en)", all9);
+        } catch (Exception x) {
+            ok("explain " + x, false);
         }
     }
 

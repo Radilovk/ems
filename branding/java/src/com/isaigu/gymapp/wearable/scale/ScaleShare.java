@@ -271,7 +271,11 @@ public final class ScaleShare {
                     if (x.status >= 0 && sub.length() > 0) {
                         h.append("<b>").append(esc(sub)).append("</b> · ");
                     }
-                    h.append(esc(bg ? x.whatBg : x.whatEn)).append("</p></details>");
+                    h.append(esc(bg ? x.whatBg : x.whatEn)).append("</p>");
+                    for (ScaleExplain.Block k : ScaleExplain.of(x.key, hist, at, male, age, heightCm, bg)) {
+                        h.append("<p><b>").append(esc(k.head)).append("</b><br>").append(esc(k.body)).append("</p>");
+                    }
+                    h.append("</details>");
                 }
                 h.append("</div></div>");
             }

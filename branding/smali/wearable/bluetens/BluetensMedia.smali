@@ -16,16 +16,23 @@
 # instance fields
 .field final m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
+.field speedSet:F
+
 .field final track:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
 
 # direct methods
 .method constructor <init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)V
-    .registers 3
+    .registers 4
 
     .prologue
     .line 17
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 60
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->speedSet:F
 
     .line 18
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
@@ -41,7 +48,7 @@
     .registers 5
 
     .prologue
-    .line 64
+    .line 72
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->yt:Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -50,12 +57,12 @@
 
     if-lez v0, :cond_17
 
-    .line 65
+    .line 73
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;
 
     invoke-direct {v0, p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)V
 
-    .line 66
+    .line 74
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     move-result-object v1
@@ -64,18 +71,18 @@
 
     invoke-virtual {v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->load(Ljava/lang/String;)V
 
-    .line 70
+    .line 78
     :cond_16
     :goto_16
     return-object v0
 
-    .line 69
+    .line 77
     :cond_17
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;
 
     invoke-direct {v0, p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)V
 
-    .line 70
+    .line 78
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->mp:Landroid/media/MediaPlayer;
 
     if-nez v1, :cond_16
@@ -125,6 +132,17 @@
 .method abstract seekTo(I)V
 .end method
 
+.method speed(F)V
+    .registers 2
+
+    .prologue
+    .line 64
+    iput p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->speedSet:F
+
+    .line 65
+    return-void
+.end method
+
 .method stalled()Z
     .registers 2
 
@@ -160,7 +178,7 @@
     .registers 2
 
     .prologue
-    .line 60
+    .line 68
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->track:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->video:Z

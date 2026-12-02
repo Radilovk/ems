@@ -19,6 +19,8 @@
 
 .field failed:Z
 
+.field grid:[F
+
 .field learnFail:Z
 
 .field name:Ljava/lang/String;

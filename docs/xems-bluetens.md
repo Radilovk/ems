@@ -271,6 +271,33 @@ through a headless fragment; songs join the player's playlist, `MusicPlaylistSto
   space" shows), the real `>ssta` delay, ssta-while-running on every firmware. App-sim `SimBluetensMusic` needs
   dl.google.com.
 
+## "Ритъм" as a metronome (1.1.615-ai) — the pad keeps the beat, the music follows it
+Owner, 2026-12-02, testing 1.1.612–614 (live `>str` every 20 ms + four sensations switched by `>ssta`): "no sync with
+the music — the approach is wrong"; "a fixed beat, 140 or 150 BPM, corrected in real time; a low background rhythm
+(6–10 Hz) and on the beat stronger, higher hits (50 Hz); full sync first, even if only the strength moves"; no XIAO.
+- **Why live strength cannot carry a beat:** `>str` answers in 70–100 ms, one request at a time — a new value leaves
+  only after the last answer (±50 ms jitter, ~10 a second), an 80 ms hit is as long as one round trip, and `>ssta`
+  restarts the output. The ear hears 20–30 ms.
+- **Now (`BluetensMetro`, pure Java):** one file `XKT` — per beat a hit (4 × 50 Hz, 280 µs = 80 ms) and, with "Удари +
+  фон", single 110 µs taps on the other three 16ths (≈ 9 Hz at 140); a whole number of ms a beat, ~9 000 beats. Started
+  once with ▶, played by the pad's crystal. Strength moves only slowly (loud / quiet parts, ≥ 400 ms apart, 55–100 % of
+  the person's maximum; pause = 1).
+- **Tempo (⚙ "Темпо"):** "На песента" (the first song's BPM, folded into 100–180) or 130 / 140 / 150 / 160. Every song
+  of the playlist is held on it (a 70 BPM song on its half beats, a fast one on every other).
+- **The pad's clock (`Clock`):** beat 0 = middle of the `>ssta` round trip. While playing, `>stat` is asked whenever the
+  line is free (not logged): `tick=k` between send and answer bounds the start to `(sent − (k+1)·1 s, got − k·1 s]`;
+  40 s of bounds intersected; used only when tighter than the round trip. A tick that does not count from the start
+  (from boot) is found (it never fits the round trip) and ignored.
+- **The music on the beat (`Lock`):** every 20 ms the beat heard (media position − sound delay) is compared with the beat
+  felt (pad beat + 40 ms twitch); the song plays at its own-tempo ratio (song beat over 8 beats ÷ pad beat) × (1 + error
+  / 1.5 s, ≤ ±5 %), 0.88–1.12×, pitch kept (`MediaPlayer.setPlaybackParams`, YouTube `playbackRate`). A file more than
+  90 ms off (start, a move, the next song) jumps onto the beat once (≤ every 3 s). The music's start waits for the next
+  pad beat. A second pad started apart from the first by > 25 ms is started again on the first one's beat (≤ 5 times).
+- **Log, once a second:** song time, pad BPM, song BPM, speed, phase (✓ < 25 ms), clock source ±doubt, rtt,
+  tick−ssta, level. Offline: `bash scripts/bluetens/run.sh` (`MetroSim`: exact beat in the file for 120–175 BPM; clock
+  within the round trip; music 138.5 / 140 / 70.2 / 146 BPM from ±190 ms → mean ≈ 1 ms, worst ≤ 5 ms after 15 s).
+- **To check on the pad:** what `tick` counts (from `>ssta`?), how steady the `>ssta` delay is, whether `>str` ramps.
+
 ## Notes
 - Legal: talking to the device for interoperability is normally allowed; copying the vendor's programs or app
   code is not. The owner decided (2026-10-14) to ship the Bluetens app's program files and catalog in XEMS

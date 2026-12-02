@@ -76,6 +76,8 @@ public final class ScaleLink {
     boolean closed;
     /** Results delivered on this connection. */
     int results;
+    /** This page: a connection was tried, a result came, a Lefu link was made (→ the log to the server on close). */
+    boolean tried, gotResult, everLefu;
     /** Live frames on FFB2 that were not the 12-byte weight (logged once: an unknown scale variant). */
     boolean oddLive;
     int state;
@@ -339,6 +341,10 @@ public final class ScaleLink {
         if (lv > 0) {
             lefuVariant.put(mac.toUpperCase(Locale.ROOT), lv);
         }
+        int la = ScaleLefu.needsAuth(adv);
+        if (la >= 0) {
+            lefuAuthFlag.put(mac.toUpperCase(Locale.ROOT), la);
+        }
         String saved = ScaleStore.mac(app);
         if (mac.equalsIgnoreCase(saved)) {
             // the saved scale connects at once — still read a Senssun XS advert, so an unnamed Senssun stays Senssun
@@ -442,6 +448,7 @@ public final class ScaleLink {
             return;
         }
         stopScan();
+        tried = true;
         xs = xsSeen.get(String.valueOf(d.getAddress()).toUpperCase(Locale.ROOT));
         log("found " + d.getAddress() + (xs == null ? "" : String.format(Locale.US,
                 " XS v%02X model %04X%s", xs[0], xs[1], ScaleSenssun.pro(xs[1]) ? " (8 electrodes)" : "")));
@@ -474,6 +481,9 @@ public final class ScaleLink {
         results = 0;
         senssun.reset();
         lefu.reset();
+        lefuAuth = null;
+        lefuF2 = null;
+        authToken++;
         lefu.kg = 0;
         rawLogged = 0;
         xsSn = 0;
@@ -557,9 +567,15 @@ public final class ScaleLink {
         // a generic "scale" name, and a Senssun name always stays Senssun. The xs advert does not decide here:
         // Lefu's advert carries the MAC at the same place as Senssun's XS one.
         BluetoothGattService lf = g.getService(ScaleLefu.SERVICE);
-        if (lf != null && lf.getCharacteristic(ScaleLefu.F1) != null && lf.getCharacteristic(ScaleLefu.F2) != null
-                && lf.getCharacteristic(ScaleLefu.F3) != null && !ScaleSenssun.looksLike(name)
-                && (ScaleLefu.looksLike(name) || savedHere && ScaleStore.kind(app) == 'L')) {
+        boolean lefuGatt = lf != null && lf.getCharacteristic(ScaleLefu.F1) != null
+                && lf.getCharacteristic(ScaleLefu.F2) != null && lf.getCharacteristic(ScaleLefu.F3) != null;
+        // Lefu's own property layout: FFF1 and FFF2 both write + notify, FFF3 notify. Senssun's layout A has a
+        // notify-only FFF1, so this tells them apart without a name (a scale picked by hand from the list).
+        boolean lefuProps = lefuGatt && writable(lf.getCharacteristic(ScaleLefu.F1))
+                && notifies(lf.getCharacteristic(ScaleLefu.F1)) && writable(lf.getCharacteristic(ScaleLefu.F2))
+                && notifies(lf.getCharacteristic(ScaleLefu.F2)) && notifies(lf.getCharacteristic(ScaleLefu.F3));
+        if (lefuGatt && !ScaleSenssun.looksLike(name) && (ScaleLefu.looksLike(name)
+                || savedHere && ScaleStore.kind(app) == 'L' || lefuProps && named)) {
             Integer v = lefuVariant.get(mac.toUpperCase(Locale.ROOT));
             lefu.product = v != null ? v.intValue() : savedHere ? ScaleStore.lefuProduct(app) : 1;
             xs = null;
@@ -567,13 +583,19 @@ public final class ScaleLink {
             ScaleStore.setKind(app, 'L', lefu.product);
             write = lf.getCharacteristic(ScaleLefu.F1);
             gen = 'L';
+            everLefu = true;
             log("gen L (Lefu Torre FFF1-3, calibration " + lefu.product + ") " + name);
             logServices(g);
+            lefuF2 = lf.getCharacteristic(ScaleLefu.F2);
             subscribe(g, lf.getCharacteristic(ScaleLefu.F1));
-            subscribe(g, lf.getCharacteristic(ScaleLefu.F2));
+            subscribe(g, lefuF2);
             subscribe(g, lf.getCharacteristic(ScaleLefu.F3));
-            ops.add(new Op(Op.MTU, null, null));        // the vendor SDK asks MTU before its first command
-            ops.add(new Op(Op.READY, null, null));
+            // MTU first (the handshake's packets are 21 bytes), then the handshake when the advert asks for it or
+            // says nothing (a unit that does not want it ignores C0: the wait ends and the session goes on)
+            ops.add(new Op(Op.MTU, null, null));
+            Integer au = lefuAuthFlag.get(mac.toUpperCase(Locale.ROOT));
+            log("L advert: auth " + (au == null ? "unknown" : au.intValue() == 1 ? "required" : "not required"));
+            ops.add(new Op(au != null && au.intValue() == 0 ? Op.READY : Op.AUTH, null, null));
             pump();
             return;
         }
@@ -860,6 +882,23 @@ public final class ScaleLink {
             rawLogged++;      // every frame of the first weigh-ins: the capture to confirm the decode on the PS577
             log("rx L " + uuid.toString().substring(4, 8) + " " + hexAll(data));
         }
+        if (ScaleLefu.F2.equals(uuid) && lefuAuth != null && data.length > 0
+                && ((data[0] & 0xFF) == 0xC1 || (data[0] & 0xFF) == 0xC3)) {
+            int r = lefuAuth.add(data);
+            if (r == ScaleLefu.Auth.SEND) {
+                log("L auth: the unit answered (C1) → C2");
+                for (byte[] p : lefuAuth.out) {
+                    sendTo(lefuF2, p);
+                }
+            } else if (r == ScaleLefu.Auth.OK) {
+                log("L auth: accepted (C3)");
+                lefuAuthDone(true);
+            } else if (r == ScaleLefu.Auth.REFUSED) {
+                log("L auth: refused " + hexAll(data));
+                lefuAuthDone(false);
+            }
+            return;
+        }
         if (!ScaleLefu.F3.equals(uuid)) {
             return;           // FFF1 answers / FFF2 bulk: logged only
         }
@@ -878,6 +917,84 @@ public final class ScaleLink {
             live(lefu.kg, true);
             finish(lefu.reading());
             lefu.reset();     // the scale repeats "complete": only new frames make the next result
+        }
+    }
+
+    /** FFF2 for the handshake; the handshake in progress (null = none). */
+    BluetoothGattCharacteristic lefuF2;
+    ScaleLefu.Auth lefuAuth;
+    int authToken;
+    final java.util.Map<String, Integer> lefuAuthFlag = java.util.Collections.synchronizedMap(
+            new java.util.HashMap<String, Integer>());
+    /** The unit's answer to the handshake: after this the session goes on without it (logged). */
+    static final long AUTH_WAIT_MS = 6000;
+
+    static boolean writable(BluetoothGattCharacteristic c) {
+        return c != null && (c.getProperties() & (BluetoothGattCharacteristic.PROPERTY_WRITE
+                | BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE)) != 0;
+    }
+
+    static boolean notifies(BluetoothGattCharacteristic c) {
+        return c != null && (c.getProperties() & (BluetoothGattCharacteristic.PROPERTY_NOTIFY
+                | BluetoothGattCharacteristic.PROPERTY_INDICATE)) != 0;
+    }
+
+    void sendTo(BluetoothGattCharacteristic ch, byte[] frame) {
+        if (ch == null) {
+            return;
+        }
+        Op op = new Op(Op.WRITE_ACKED, null, frame);
+        op.ch = ch;
+        ops.add(op);
+        pump();
+    }
+
+    void lefuAuthStart() {
+        if (gatt == null || lefuF2 == null) {
+            return;
+        }
+        lefuAuth = new ScaleLefu.Auth(gatt.getDevice().getAddress(), ScaleLefu.token());
+        java.util.List<byte[]> c0 = lefuAuth.start();
+        log("L auth: C0 (" + c0.size() + " packets)");
+        for (byte[] p : c0) {
+            sendTo(lefuF2, p);
+        }
+        main.postDelayed(new AuthWait(this, ++authToken), AUTH_WAIT_MS);
+    }
+
+    void lefuAuthDone(boolean ok) {
+        if (lefuAuth == null) {
+            return;
+        }
+        lefuAuth = null;
+        authToken++;
+        if (!ok) {
+            log("L auth failed — going on, the unit may still send");
+        }
+        ops.add(new Op(Op.READY, null, null));
+        pump();
+    }
+
+    void authWait(int token) {
+        if (token != authToken || lefuAuth == null) {
+            return;
+        }
+        log("L auth: no answer in " + AUTH_WAIT_MS / 1000 + " s — going on without it");
+        lefuAuthDone(true);
+    }
+
+    static final class AuthWait implements Runnable {
+        final ScaleLink link;
+        final int token;
+
+        AuthWait(ScaleLink link, int token) {
+            this.link = link;
+            this.token = token;
+        }
+
+        @Override
+        public void run() {
+            link.authWait(token);
         }
     }
 
@@ -955,6 +1072,7 @@ public final class ScaleLink {
     /** A result: delivered every time (the page drops a repeat); the link stays while the client stands. */
     void finish(ScaleProtocol.Reading r) {
         results++;
+        gotResult = true;
         log("result " + results + ": " + r.weightKg + " kg, z20 " + java.util.Arrays.toString(r.z20));
         setState(DONE);
         listener.onResult(r);
@@ -985,6 +1103,9 @@ public final class ScaleLink {
 
     /** Stop everything (the screen closed). */
     public void close() {
+        if (!closed && tried && (!gotResult || everLefu)) {
+            ScaleLogSend.send(app);       // a link without a result (or a Lefu one): its log to our server
+        }
         closed = true;
         stopScan();
         closeGatt();
@@ -1030,18 +1151,22 @@ public final class ScaleLink {
                 if (op.kind == Op.READY) {
                     onReady();
                     continue;
+                } else if (op.kind == Op.AUTH) {
+                    lefuAuthStart();
+                    continue;
                 } else if (op.kind == Op.MTU) {
                     started = Build.VERSION.SDK_INT >= 21 && gatt.requestMtu(247);
                 } else if (op.kind == Op.DESC) {
                     op.desc.setValue(op.data);
                     started = gatt.writeDescriptor(op.desc);
                 } else {
-                    write.setWriteType(op.kind == Op.WRITE_ACKED
-                            && (write.getProperties() & BluetoothGattCharacteristic.PROPERTY_WRITE) != 0
+                    BluetoothGattCharacteristic w = op.ch != null ? op.ch : write;
+                    w.setWriteType(op.kind == Op.WRITE_ACKED
+                            && (w.getProperties() & BluetoothGattCharacteristic.PROPERTY_WRITE) != 0
                             ? BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
                             : BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE);
-                    write.setValue(op.data);
-                    started = gatt.writeCharacteristic(write);
+                    w.setValue(op.data);
+                    started = gatt.writeCharacteristic(w);
                 }
             } catch (Throwable t) {
                 log("op: " + t);
@@ -1061,10 +1186,12 @@ public final class ScaleLink {
     }
 
     static final class Op {
-        static final int DESC = 1, WRITE_ACKED = 2, WRITE_FAST = 3, READY = 4, MTU = 5;
+        static final int DESC = 1, WRITE_ACKED = 2, WRITE_FAST = 3, READY = 4, MTU = 5, AUTH = 6;
         final int kind;
         final BluetoothGattDescriptor desc;
         final byte[] data;
+        /** The characteristic a write goes to; null = the link's write characteristic. */
+        BluetoothGattCharacteristic ch;
 
         Op(int kind, BluetoothGattDescriptor desc, byte[] data) {
             this.kind = kind;

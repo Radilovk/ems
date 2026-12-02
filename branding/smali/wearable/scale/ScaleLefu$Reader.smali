@@ -53,20 +53,20 @@
     .prologue
     const/4 v1, 0x5
 
-    .line 230
+    .line 419
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 238
+    .line 427
     new-array v0, v1, [I
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->z20:[I
 
-    .line 239
+    .line 428
     new-array v0, v1, [I
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->z100:[I
 
-    .line 243
+    .line 432
     const/4 v0, 0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->product:I
@@ -90,25 +90,25 @@
 
     const/4 v0, 0x4
 
-    .line 268
+    .line 457
     if-eqz p1, :cond_a
 
     array-length v5, p1
 
     if-ge v5, v3, :cond_b
 
-    .line 305
+    .line 494
     :cond_a
     :goto_a
     return v2
 
-    .line 271
+    .line 460
     :cond_b
     aget-byte v5, p1, v2
 
     and-int/lit16 v5, v5, 0xff
 
-    .line 272
+    .line 461
     const/16 v6, 0x11
 
     if-eq v5, v6, :cond_17
@@ -124,7 +124,7 @@
 
     if-lt v6, v7, :cond_5d
 
-    .line 273
+    .line 462
     aget-byte v5, p1, v3
 
     and-int/lit16 v5, v5, 0xff
@@ -133,7 +133,7 @@
 
     and-int/lit16 v4, v4, 0xff
 
-    .line 274
+    .line 463
     aget-byte v6, p1, v0
 
     and-int/lit16 v6, v6, 0xff
@@ -156,10 +156,10 @@
 
     iput-wide v6, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->kg:D
 
-    .line 275
+    .line 464
     and-int/lit8 v6, v5, 0xc
 
-    .line 276
+    .line 465
     if-ne v6, v0, :cond_55
 
     move v0, v1
@@ -167,7 +167,7 @@
     :goto_3a
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->stable:Z
 
-    .line 277
+    .line 466
     and-int/lit16 v0, v5, 0xc0
 
     const/16 v5, 0x80
@@ -180,7 +180,7 @@
 
     if-le v0, v5, :cond_4d
 
-    .line 278
+    .line 467
     const/4 v0, 0x7
 
     aget-byte v0, p1, v0
@@ -189,27 +189,27 @@
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->bpm:I
 
-    .line 280
+    .line 469
     :cond_4d
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->anyNew:Z
 
-    .line 281
+    .line 470
     and-int/lit16 v0, v4, 0x80
 
     if-eqz v0, :cond_57
 
     move v2, v3
 
-    .line 282
+    .line 471
     goto :goto_a
 
     :cond_55
     move v0, v2
 
-    .line 276
+    .line 465
     goto :goto_3a
 
-    .line 284
+    .line 473
     :cond_57
     const/16 v0, 0xc
 
@@ -219,7 +219,7 @@
 
     goto :goto_a
 
-    .line 286
+    .line 475
     :cond_5d
     if-ne v5, v3, :cond_9e
 
@@ -227,39 +227,39 @@
 
     if-lt v6, v0, :cond_9e
 
-    .line 287
+    .line 476
     aget-byte v5, p1, v4
 
     and-int/lit16 v5, v5, 0xff
 
-    .line 288
+    .line 477
     if-eq v5, v1, :cond_6a
 
     if-ne v5, v3, :cond_6e
 
-    .line 289
+    .line 478
     :cond_6a
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->fourElectrodes:Z
 
     move v2, v0
 
-    .line 290
+    .line 479
     goto :goto_a
 
-    .line 292
+    .line 481
     :cond_6e
     aget-byte v5, p1, v3
 
     and-int/lit16 v5, v5, 0xff
 
-    .line 293
+    .line 482
     and-int/lit8 v6, v5, 0x1
 
     if-eqz v6, :cond_79
 
     invoke-virtual {p0, v3, p1, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->put(I[BI)V
 
-    .line 294
+    .line 483
     :cond_79
     and-int/lit8 v3, v5, 0x2
 
@@ -269,7 +269,7 @@
 
     invoke-virtual {p0, v1, p1, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->put(I[BI)V
 
-    .line 295
+    .line 484
     :cond_82
     and-int/lit8 v3, v5, 0x4
 
@@ -277,7 +277,7 @@
 
     invoke-virtual {p0, v2, p1, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->put(I[BI)V
 
-    .line 296
+    .line 485
     :cond_89
     and-int/lit8 v2, v5, 0x8
 
@@ -287,7 +287,7 @@
 
     invoke-virtual {p0, v0, p1, v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->put(I[BI)V
 
-    .line 297
+    .line 486
     :cond_92
     and-int/lit8 v2, v5, 0x10
 
@@ -295,16 +295,16 @@
 
     invoke-virtual {p0, v4, p1, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->put(I[BI)V
 
-    .line 298
+    .line 487
     :cond_99
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->anyNew:Z
 
     move v2, v0
 
-    .line 299
+    .line 488
     goto/16 :goto_a
 
-    .line 301
+    .line 490
     :cond_9e
     const/16 v1, 0x16
 
@@ -316,7 +316,7 @@
 
     if-lt v1, v3, :cond_a
 
-    .line 302
+    .line 491
     iget v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->failMask:I
 
     aget-byte v0, p1, v0
@@ -329,7 +329,7 @@
 
     move v2, v4
 
-    .line 303
+    .line 492
     goto/16 :goto_a
 .end method
 
@@ -339,7 +339,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 258
+    .line 447
     move v1, v0
 
     :goto_2
@@ -347,7 +347,7 @@
 
     if-ge v1, v2, :cond_15
 
-    .line 259
+    .line 448
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->z20:[I
 
     aget v2, v2, v1
@@ -360,18 +360,18 @@
 
     if-gtz v2, :cond_12
 
-    .line 263
+    .line 452
     :cond_11
     :goto_11
     return v0
 
-    .line 258
+    .line 447
     :cond_12
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_2
 
-    .line 263
+    .line 452
     :cond_15
     const/4 v0, 0x1
 
@@ -382,18 +382,18 @@
     .registers 8
 
     .prologue
-    .line 309
+    .line 498
     array-length v0, p2
 
     add-int/lit8 v1, p3, 0x8
 
     if-ge v0, v1, :cond_6
 
-    .line 314
+    .line 503
     :goto_5
     return-void
 
-    .line 312
+    .line 501
     :cond_6
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->z20:[I
 
@@ -407,7 +407,7 @@
 
     aput v1, v0, p1
 
-    .line 313
+    .line 502
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->z100:[I
 
     add-int/lit8 v1, p3, 0x4
@@ -435,23 +435,23 @@
 
     const/4 v0, 0x1
 
-    .line 318
+    .line 507
     new-instance v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;
 
     invoke-direct {v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;-><init>()V
 
-    .line 319
+    .line 508
     iget-wide v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->kg:D
 
     iput-wide v4, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->weightKg:D
 
-    .line 320
+    .line 509
     iput-boolean v0, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->stable:Z
 
-    .line 321
+    .line 510
     iput-boolean v0, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->result:Z
 
-    .line 322
+    .line 511
     iget v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->product:I
 
     if-ne v3, v1, :cond_16
@@ -461,12 +461,12 @@
     :cond_16
     iput v0, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->lefu:I
 
-    .line 323
+    .line 512
     iget v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->bpm:I
 
     iput v0, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->bpm:I
 
-    .line 324
+    .line 513
     iget v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->failMask:I
 
     if-nez v0, :cond_40
@@ -477,13 +477,13 @@
 
     if-eqz v0, :cond_40
 
-    .line 325
+    .line 514
     const/4 v0, 0x0
 
     :goto_27
     if-ge v0, v1, :cond_40
 
-    .line 326
+    .line 515
     iget-object v3, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->z20:[D
 
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->z20:[I
@@ -496,7 +496,7 @@
 
     aput-wide v4, v3, v0
 
-    .line 327
+    .line 516
     iget-object v3, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->z100:[D
 
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->z100:[I
@@ -509,12 +509,12 @@
 
     aput-wide v4, v3, v0
 
-    .line 325
+    .line 514
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_27
 
-    .line 330
+    .line 519
     :cond_40
     return-object v2
 .end method
@@ -525,7 +525,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 248
+    .line 437
     move v0, v1
 
     :goto_2
@@ -533,31 +533,31 @@
 
     if-ge v0, v2, :cond_10
 
-    .line 249
+    .line 438
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->z20:[I
 
     aput v1, v2, v0
 
-    .line 250
+    .line 439
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->z100:[I
 
     aput v1, v2, v0
 
-    .line 248
+    .line 437
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_2
 
-    .line 252
+    .line 441
     :cond_10
     iput v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->failMask:I
 
-    .line 253
+    .line 442
     iput v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->bpm:I
 
-    .line 254
+    .line 443
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->anyNew:Z
 
-    .line 255
+    .line 444
     return-void
 .end method

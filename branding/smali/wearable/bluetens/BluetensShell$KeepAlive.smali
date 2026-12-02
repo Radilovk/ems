@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 929
+    .line 944
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 930
+    .line 945
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$KeepAlive;->s:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
-    .line 931
+    .line 946
     iput p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$KeepAlive;->t:I
 
-    .line 932
+    .line 947
     return-void
 .end method
 
@@ -47,13 +47,13 @@
     .registers 3
 
     .prologue
-    .line 936
+    .line 951
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$KeepAlive;->s:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
     iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell$KeepAlive;->t:I
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->keepAlive(I)V
 
-    .line 937
+    .line 952
     return-void
 .end method

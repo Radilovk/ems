@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 2075
+    .line 2084
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2076
+    .line 2085
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$BackKey;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
-    .line 2077
+    .line 2086
     return-void
 .end method
 
@@ -44,7 +44,7 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 2081
+    .line 2090
     const/4 v1, 0x4
 
     if-ne p2, v1, :cond_14
@@ -65,16 +65,16 @@
 
     if-eqz v1, :cond_16
 
-    .line 2082
+    .line 2091
     :cond_14
     const/4 v0, 0x0
 
-    .line 2087
+    .line 2096
     :cond_15
     :goto_15
     return v0
 
-    .line 2084
+    .line 2093
     :cond_16
     invoke-virtual {p3}, Landroid/view/KeyEvent;->getAction()I
 
@@ -82,7 +82,7 @@
 
     if-ne v1, v0, :cond_15
 
-    .line 2085
+    .line 2094
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$BackKey;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->minimize()V

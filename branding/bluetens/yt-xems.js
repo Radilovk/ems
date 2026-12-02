@@ -267,7 +267,7 @@
     'ytm-mobile-topbar-renderer,#header-bar,header,ytm-pivot-bar-renderer,.watch-below-the-player,' +
     'ytm-single-column-watch-next-results-renderer,ytm-item-section-renderer,ytm-engagement-panel,' +
     'ytm-slim-video-metadata-section-renderer,.related-chips-slot-wrapper,ytm-companion-ad-renderer,' +
-    '#player-control-container,.player-controls-content,.ytp-unmute,.ytm-autonav-bar,ytm-paid-content-overlay-renderer' +
+    '.ytp-unmute,.ytm-autonav-bar,ytm-paid-content-overlay-renderer' +
     '{display:none!important}' +
     '#player-container-id,.player-container{position:fixed!important;left:0!important;top:0!important;' +
     'width:100vw!important;height:100vh!important;max-height:none!important;z-index:2147483000!important;background:#000!important}' +
@@ -401,8 +401,8 @@
   }
 
   window.XEMSYT = {
-    play() { hold = false; priming = false; const v = vid(); if (v) { if (ctx) ctx.resume(); if (out) out.gain.value = 1; v.muted = false; v.play(); } },
-    pause() { hold = true; const v = vid(); if (v) v.pause(); },
+    play() { hold = false; primed = true; priming = false; const v = vid(); if (v) { if (ctx) ctx.resume(); if (out) out.gain.value = 1; v.muted = false; v.play(); } },
+    pause() { const v = vid(); if (v) v.pause(); },   // the trainer may play it again in YouTube itself: the pads follow
     seek(ms) { const v = vid(); if (v) v.currentTime = Math.max(0, ms / 1000); },
     rate(r) { const v = vid(); if (v) v.playbackRate = r; },
     learn(rate, silent) {

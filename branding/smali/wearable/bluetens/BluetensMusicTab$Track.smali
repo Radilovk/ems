@@ -15,6 +15,8 @@
 
 
 # instance fields
+.field drive:[B
+
 .field failed:Z
 
 .field learnFail:Z

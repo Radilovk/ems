@@ -1241,7 +1241,8 @@ public final class BluetensScreen {
                 p.pName.setText(p.name.getText());
                 p.pStatus.setText(st + (pct >= 0 ? "  ·  ▮ " + pct + " %" : ""));
                 p.pStatus.setTextColor(col);
-                p.pValue.setText(String.valueOf(sh.running ? sh.strength : 0));
+                p.pValue.setText(String.valueOf(musicPage && running && music != null ? music.maxFor(p)
+                        : sh.running ? sh.strength : 0));
                 p.pLock.setText("🔒 " + p.ceiling);
                 p.pLock.setVisibility(p.ceiling > 0 ? View.VISIBLE : View.GONE);
                 p.pControl.setAlpha(live ? 1f : 0.4f);
@@ -1401,6 +1402,10 @@ public final class BluetensScreen {
             if (!sh.running) {
                 return;
             }
+            if (musicPage && music != null) {
+                music.stepMax(p, dir);                         // the music moves the strength: − / + is the person's maximum
+                return;
+            }
             if (dir > 0 && p.ceiling > 0 && sh.strength >= p.ceiling) {
                 hintText = tr("Таванът на " + p.name.getText() + " е " + p.ceiling + " — докосни 🔒, за да го махнеш.",
                         p.name.getText() + "'s limit is " + p.ceiling + " — tap 🔒 to lift it.");
@@ -1425,6 +1430,10 @@ public final class BluetensScreen {
 
         /** "Всички": one step on every running pad — up only to each one's own limit, down for everybody. */
         void stepAll(int dir) {
+            if (musicPage && running && music != null) {
+                music.stepAllMax(dir);
+                return;
+            }
             boolean capped = false;
             for (Pad p : pads) {
                 BluetensShell sh = p.link.shell;
@@ -1574,7 +1583,7 @@ public final class BluetensScreen {
             Pad p = find(sh);
             if (p != null) {
                 p.value.setText(String.valueOf(sh.running ? value : 0));
-                if (p.pValue != null) {
+                if (p.pValue != null && !(musicPage && running && music != null)) {
                     p.pValue.setText(String.valueOf(sh.running ? value : 0));
                 }
             }

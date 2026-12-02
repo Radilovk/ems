@@ -1,6 +1,7 @@
 import com.isaigu.gymapp.wearable.bluetens.BluetensAdvert;
 import com.isaigu.gymapp.wearable.bluetens.BluetensBeat;
 import com.isaigu.gymapp.wearable.bluetens.BluetensLibrary;
+import com.isaigu.gymapp.wearable.bluetens.BluetensLive;
 import com.isaigu.gymapp.wearable.bluetens.BluetensLok;
 import com.isaigu.gymapp.wearable.bluetens.BluetensMaps;
 import com.isaigu.gymapp.wearable.bluetens.BluetensMusic;
@@ -398,6 +399,41 @@ public final class BluetensSim {
         }
         check(pad.used() <= pad.capacity, "never more than the memory holds: " + pad.used());
         System.out.println("stream: " + parts.size() + " parts of ≤ " + max + " B through 2 slots");
+    }
+
+    /** "Ритъм" live: one base program, the music as the strength per 100 ms. */
+    static void liveDrive() {
+        BluetensLok base = BluetensLive.base();
+        String bt = base.build();
+        check(bt.length() < 60 && Math.abs(BluetensLok.parse(bt).ms() - 3600000) < 1, "base: tiny, an hour: " + bt);
+        float[][] s = live(120, 140, new Random(5));
+        BluetensMusic.Song song = BluetensMusic.analyse(db(s[0]), s[1], s[2], s[0].length);
+        BluetensMusic.Result r = BluetensMusic.part(song, 0, song.ms(), 1, new BluetensMusic.Frame(0, 0, 0));
+        byte[] d = BluetensLive.drive(r, 1);
+        check(d.length == (song.ms() + 99) / 100, "a level per 100 ms: " + d.length);
+        int strong = 0, onBeat = 0;
+        for (int w = 0; w < d.length; w++) {
+            if (d[w] >= 60) {
+                strong++;
+                double beats = w * 100 / (60000.0 / 140);
+                onBeat += Math.abs(beats - Math.round(beats)) * (60000.0 / 140) < 110 ? 1 : 0;
+            }
+        }
+        check(strong > 120 * 140 / 60 / 3, "the beats are strong windows: " + strong);
+        check(onBeat > strong * 0.6, "strong windows sit on the beat: " + onBeat + "/" + strong);
+        for (int w = 10; w < d.length; w++) {
+            int n = 0;
+            for (int k = w - 9; k <= w; k++) {
+                n += d[k] >= 60 ? 1 : 0;
+            }
+            check(n <= 5, "fatigue: ≤ 5 strong windows a second at " + w + ": " + n);
+            if (n > 5) {
+                break;
+            }
+        }
+        check(BluetensLive.strength(0, 30) == 1 && BluetensLive.strength(100, 30) == 30
+                && BluetensLive.strength(50, 30) == 15 && BluetensLive.strength(100, 80) == 60, "strength under the maximum");
+        System.out.println("live: " + d.length + " levels, " + strong + " strong, " + onBeat + " on the beat, base " + bt);
     }
 
     static void shellFlow() {
@@ -1095,6 +1131,7 @@ public final class BluetensSim {
         stuck();
         full();
         stream();
+        liveDrive();
         liveSwap();
         faceWidth();
         File out = new File(a.length > 0 ? a[0] : ".");

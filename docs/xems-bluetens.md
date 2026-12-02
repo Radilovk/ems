@@ -116,6 +116,17 @@ of it mixes into the training screen. The owner has a classic pad and a Duo.
   - **Only on an unlocked (admin) tablet** (`SuitStandard.unlocked()`): a locked tablet has no dock tile, no menu row,
     and `BluetensScreen.open` does nothing.
 - Not done yet: no device test (protocol from the vendor app only); `>mode` (async, Eurocept) is not sent.
+- **Third test (owner, 1.1.611): "terrible sync — the file is reloaded every time; neither the start nor the stop is
+  on time; YouTube must be started again by hand".** Rendering the music into files was the wrong model for this pad:
+  every start / pause / seek / next part = an upload (~700 B/s) + `>ssta` (restarts). **1.1.612 — live** (`BluetensLive`),
+  as Music EMS drives the suit: one base program (`XBASE`, 50 Hz · 200 µs, an hour, 22 B — uploaded once, md5 after),
+  and the music **as the strength**: every 40 ms the media's own clock (file or YouTube — whatever the trainer does in
+  YouTube's own controls, now visible) → the map's level per 100 ms (`BluetensLive.drive`: bass / mid hit = its felt
+  level, highs lighter, melody faint, 0 between; ≤ 4 strong windows a second) read at `position − 120 ms (sound) + RTT/2
+  (the pad's measured `>str` round trip, ~70–100 ms) + 40 ms (muscle) − sync` → each person's strength = level × their
+  maximum (sent only on a change; 1 = nothing). − / + and "Всички" set the maximum (🔒 as before). Start = `>ssta XBASE`
+  + play; pause / seek / resume / next song = the media only. Lost: the per-hit frequency and width (the pad has no live
+  command for them) — the beat, the dynamics and the timing are what the strength carries. Test: `liveDrive()`.
 - **Second device test (owner's log, Duo 3.0.12, 1.1.610):** `>md5 XACT10` → `1002: failure` (no file); `>cat XACT10
   -l=84` → `1028: failure` at once — **a new file is refused when the memory is full** (filled by the earlier "Ритъм"
   parts); rewriting an existing file (`XLIVA`) works, so "На живо" and the face (files already there) ran, "Готови"

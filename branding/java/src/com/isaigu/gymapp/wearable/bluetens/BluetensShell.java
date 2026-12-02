@@ -63,6 +63,12 @@ public final class BluetensShell {
     public boolean running;
     /** Files this link put on the pad or found there (md5): never cleared to make room. */
     final java.util.Set<String> keep = new java.util.HashSet<String>();
+    /** Round trip of a {@code >str} (sent → answered), ms, smoothed — "Ритъм" sends each strength half of it early. */
+    public int rttMs = 120;
+    long strSentAt;
+    /** "Ритъм" live: every strength change is a note in the log otherwise — 10 a second would bury the rest. */
+    public boolean quietStr;
+
     /** The file the pad plays now (never removed to make room). */
     String runningFile;
     /** What is on the pad, as far as this link knows: file → md5 of its content (an upload or a matching md5). */
@@ -329,7 +335,12 @@ public final class BluetensShell {
         cur = queue.remove(0);
         int t = ++token;
         if (cur.kind == STR) {
-            send(">str " + cur.value);
+            strSentAt = System.currentTimeMillis();
+            if (quietStr) {
+                io.send(ascii(">str " + cur.value + "\r\n"));
+            } else {
+                send(">str " + cur.value);
+            }
         } else if (cur.kind == CAT) {
             uploading = true;
             ev.onUpload(this, true);
@@ -566,7 +577,9 @@ public final class BluetensShell {
         if (l.length() == 0) {
             return;
         }
-        note("← " + (l.length() > 90 ? l.substring(0, 90) + "…" : l));
+        if (!(quietStr && cur != null && cur.kind == STR)) {
+            note("← " + (l.length() > 90 ? l.substring(0, 90) + "…" : l));
+        }
         if (l.startsWith("NOTIFY ")) {
             notify(l.substring(7).trim());
             return;
@@ -706,6 +719,8 @@ public final class BluetensShell {
             case STR: {
                 int v = strengthOf(l);
                 if (v >= 0) {
+                    int rtt = (int) Math.max(10, Math.min(1000, System.currentTimeMillis() - strSentAt));
+                    rttMs = (rttMs * 7 + rtt) / 8;
                     strength = v;
                     ev.onStrength(this, v, false);
                     done();

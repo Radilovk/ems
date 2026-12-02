@@ -109,7 +109,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/ble-sim/snoop_decode.py` (306L) — Decode a Xiaomi Band 9/10 session (Bluetooth Classic / SPP) from an Android btsnoop_hci.log.
 - `scripts/ble-sim/spp_band.py` (391L) — Xiaomi Band 9/10 simulator over Bluetooth Classic (SPP) — written for the XEMS test, independent of the Java client. By…
 - `scripts/ble-sim/test_snoop_decode.py` (77L) — Offline test for snoop_decode.py: builds a btsnoop log (v2 auth + encrypted workout-like command, ACL split in two frag…
-- `scripts/bluetens/BluetensSim.java` (1170L) — Offline test of the Bluetens module (no Android, no pad): the real BluetensShell talks to a simulated pad that answers …
+- `scripts/bluetens/BluetensSim.java` (1217L) — Offline test of the Bluetens module (no Android, no pad): the real BluetensShell talks to a simulated pad that answers …
 - `scripts/bluetens/import-vendor.py` (137L) — Bluetens programs → branding/bluetens/programs.json (shipped as assets/xems/bluetens.json by apply-exercise-assets.py).
 - `scripts/bluetens/lok.py` (243L) — Bluetens .lok program format — parse, build, time estimate (reference for a future Java port).
 - `scripts/bluetens/run.sh` (17L) — Offline test of the Bluetens module: the real BluetensShell / BluetensLok / BluetensPrograms / BluetensProgram
@@ -123,7 +123,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/compile-interval-timer-java.sh` (103L, build:L113[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile interval timer + block program classes from Java to smali.
 - `scripts/compile-music-sync-java.sh` (220L, build:L103[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile BETA music-sync classes from Java to smali (avoids hand-written branch bugs).
 - `scripts/compile-softramp-java.sh` (44L, build:L83[SKIP_JAVA_RECOMPILE]) — Compile train/model/SoftRamp.java (the tablet-side ramp + the safety guard hook) to branding/smali/softramp/
-- `scripts/compile-wearable-java.sh` (330L, build:L118[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile the wearable bridge + band UI, the Smart Session and the automatic mode (ai package) from Java to smali.
+- `scripts/compile-wearable-java.sh` (331L, build:L118[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile the wearable bridge + band UI, the Smart Session and the automatic mode (ai package) from Java to smali.
 - `scripts/compile-xems-license-java.sh` (61L, build:L80[SKIP_JAVA_RECOMPILE]) — Compile XemsLicense*.java to branding/smali/widget/
 - `scripts/compile-xems-local-java.sh` (86L, build:L128[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile XemsLocal*.java to branding/smali/widget/
 - `scripts/design-apply.sh` (96L) — Sync studio → validate → apply train design → optional APK build
@@ -462,14 +462,15 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `BluetensMusic.java` (527L, compile:music-sync*,wearable) — Music → a Bluetens program (owner, 2026-12-01: "the most real feel of the music in the muscles — hearing the music with…
 - `BluetensMusicPick.java` (143L, compile:music-sync*,wearable) — "＋ Песни" on the Bluetens music tab: the system file picker (audio, several at once), with no hook in the activity — a …
 - `BluetensMusicStrip.java` (175L, compile:music-sync*,wearable) — The song as the muscles will get it: one bar per hit across the whole track (bass / mid / high / melody, height = how s…
-- `BluetensMusicTab.java` (3013L, compile:music-sync*,wearable) — The "Музика" tab of the Bluetens page — YouTube clips, songs and workout clips felt in the muscles (owner, 2026-12-01; …
+- `BluetensMusicTab.java` (3167L, compile:music-sync*,wearable) — The "Музика" tab of the Bluetens page — YouTube clips, songs and workout clips felt in the muscles (owner, 2026-12-01; …
 - `BluetensProgram.java` (272L, compile:music-sync*,wearable) — A Bluetens program the trainer makes (owner, 2026-10-13: "I want control over the parameters, with programs I create — …
 - `BluetensPrograms.java` (385L, compile:music-sync*,wearable) — XEMS's own programs for the Bluetens pads — built here, never copied from the vendor (docs/xems-bluetens.md).
 - `BluetensScan.java` (99L, compile:music-sync*,wearable) — Finds Bluetens pads while the screen is open ({@link BluetensAdvert} tells a pad); results on the main thread.
 - `BluetensScreen.java` (2293L, compile:music-sync*,wearable) — The Bluetens page (dock → "Bluetens"): a tool of its own, apart from the suit and its training — owner, 2026-10-13.
-- `BluetensShell.java` (981L, compile:music-sync*,wearable) — The conversation with one Bluetens pad — pure Java, no Android (the BLE link only moves bytes; the offline test drives …
+- `BluetensShell.java` (1009L, compile:music-sync*,wearable) — The conversation with one Bluetens pad — pure Java, no Android (the BLE link only moves bytes; the offline test drives …
 - `BluetensStore.java` (78L, compile:music-sync*,wearable) — The trainer's own Bluetens programs on this tablet (prefs "xems_bluetens", key "progs": one line each).
-- `BluetensTube.java` (547L, compile:music-sync*,wearable) — YouTube in the Bluetens music tab (owner, 2026-12-01: "a YouTube link — synchronised, nothing of the video kept on the …
+- `BluetensSyncCheck.java` (200L, compile:music-sync*,wearable) — The automatic check of "Ритъм" while it plays (owner, 2026-12-02: "an automatic check, now or in real time") — two inde…
+- `BluetensTube.java` (578L, compile:music-sync*,wearable) — YouTube in the Bluetens music tab (owner, 2026-12-01: "a YouTube link — synchronised, nothing of the video kept on the …
 - `BluetensVideo.java` (271L, compile:music-sync*,wearable) — The picture of a workout clip on the Bluetens music tab (owner, 2026-12-01: "a clip with a workout and its music — seen…
 
 **wearable/face/** (`branding/java/src/com/isaigu/gymapp/wearable/face/`)
@@ -1156,7 +1157,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L94 ### In VR the ramp is out (owner, 2026-11-26, 1.1.582-ai)
   - L99 ## 1.1.583-ai — "Удар във VR": the hit's own settings (owner, 2026-11-26)
 
-`docs/xems-bluetens.md` (301L)
+`docs/xems-bluetens.md` (319L)
   - L1 # Bluetens — protocol and the XEMS module plan
   - L7 ## Device
   - L13 ## Transport
@@ -1165,7 +1166,8 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L49 ## Unsolicited lines
   - L53 ## In XEMS (1.1.431-ai) — a page of its own, apart from the suit (owner, 2026-10-13)
   - L184 ## Music in the muscles (1.1.603–607-ai) — tab "Музика"
-  - L297 ## Notes
+  - L297 ### The automatic sync check (1.1.617-ai, owner: "an automatic check, now or in real time")
+  - L315 ## Notes
 
 `docs/xems-bodytech.md` (387L)
   - L1 # Bodytech suit in XEMS — plain training (1.1.351-ai)

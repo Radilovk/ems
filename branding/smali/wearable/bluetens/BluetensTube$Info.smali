@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 467
+    .line 498
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 468
+    .line 499
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Info;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
-    .line 469
+    .line 500
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Info;->s:Ljava/lang/String;
 
-    .line 470
+    .line 501
     return-void
 .end method
 
@@ -47,7 +47,7 @@
     .registers 3
 
     .prologue
-    .line 474
+    .line 505
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Info;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Info;->s:Ljava/lang/String;
@@ -59,10 +59,10 @@
     :goto_8
     iput-object v0, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->info:Ljava/lang/String;
 
-    .line 475
+    .line 506
     return-void
 
-    .line 474
+    .line 505
     :cond_b
     const-string v0, ""
 

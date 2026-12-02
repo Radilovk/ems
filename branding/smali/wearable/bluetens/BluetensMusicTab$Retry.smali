@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 2443
+    .line 2597
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2444
+    .line 2598
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Retry;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    .line 2445
+    .line 2599
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Retry;->d:Landroid/app/Dialog;
 
-    .line 2446
+    .line 2600
     return-void
 .end method
 
@@ -47,16 +47,16 @@
     .registers 3
 
     .prologue
-    .line 2450
+    .line 2604
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Retry;->d:Landroid/app/Dialog;
 
     invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
 
-    .line 2451
+    .line 2605
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Retry;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->retry()V
 
-    .line 2452
+    .line 2606
     return-void
 .end method

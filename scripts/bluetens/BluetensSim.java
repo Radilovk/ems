@@ -8,6 +8,7 @@ import com.isaigu.gymapp.wearable.bluetens.BluetensMusic;
 import com.isaigu.gymapp.wearable.bluetens.BluetensProgram;
 import com.isaigu.gymapp.wearable.bluetens.BluetensPrograms;
 import com.isaigu.gymapp.wearable.bluetens.BluetensShell;
+import com.isaigu.gymapp.wearable.bluetens.BluetensSyncCheck;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -992,6 +993,51 @@ public final class BluetensSim {
     }
 
     /** A workout clip at 140 BPM played live (±20 ms): tempo found, the hits on its grid, a long clip in parts. */
+    /** The automatic check: the pad's clock from >stat answers, and the map's offset from the live sound. */
+    static void syncCheck() {
+        Random rnd = new Random(617);
+        // the pad started 137 ms after the tablet assumed; answers take 40..140 ms each way, asked every ~250 ms
+        long assumed = 5_000_000_000L;
+        long truth = assumed + 137_000_000L;
+        BluetensSyncCheck.Clock c = new BluetensSyncCheck.Clock();
+        long now = truth + 200_000_000L;
+        for (int i = 0; i < 80; i++) {                       // 20 s
+            long up = 20_000_000L + (long) (rnd.nextDouble() * 60_000_000L);
+            long down = 20_000_000L + (long) (rnd.nextDouble() * 60_000_000L);
+            long at = now + up;
+            int tick = (int) ((at - truth) / 1_000_000_000L);
+            c.sample(now, at + down, tick);
+            now += 230_000_000L + (i * 7 % 41) * 1_000_000L;
+        }
+        int err = (int) ((c.centreNs() - truth) / 1_000_000L);
+        check(c.conflicts == 0 && c.widthMs() <= 120 && Math.abs(err) <= 45,
+                "pad clock: start found to " + err + " ms (window " + c.widthMs() + " ms, " + c.samples + " answers)");
+        // the live sound of a 140 BPM clip against its map: off by +60 ms, then −100 ms, then right
+        float[][] lv = live(120, 140, new Random(140));
+        int n = lv[0].length;
+        BluetensMusic.Song s = BluetensMusic.analyse(db(lv[0]), lv[1], lv[2], n);
+        int[] shifts = {3, -5, 0};
+        for (int sh : shifts) {
+            BluetensSyncCheck h = new BluetensSyncCheck();
+            for (int k = 1500; k < 2600; k++) {
+                int m = k + sh;
+                if (m < 0 || m >= n || rnd.nextInt(40) == 0) {
+                    continue;                                 // a dropped block now and then
+                }
+                h.add(k, (0.3f + lv[1][m]) * lv[0][m] * 12000f * (0.9f + 0.2f * rnd.nextFloat()));  // a hit is louder
+            }
+            float lag = h.offset(s.felt, s.rhythm, s.n);
+            check(!Float.isNaN(lag) && Math.abs(lag - sh * 20) <= 10,
+                    "map vs sound: " + (sh * 20) + " ms read as " + lag + " (match " + h.quality + ")");
+        }
+        // silence: no verdict
+        BluetensSyncCheck q = new BluetensSyncCheck();
+        for (int k = 0; k < 900; k++) {
+            q.add(k, 1f);
+        }
+        check(Float.isNaN(q.offset(s.felt, s.rhythm, s.n)), "silence gives no verdict");
+    }
+
     static void tempo() throws Exception {
         float[][] lv = live(600, 140, new Random(140));
         int n = lv[0].length;
@@ -1159,6 +1205,7 @@ public final class BluetensSim {
         normalising(out);
         tempo();
         maps(out);
+        syncCheck();
         library(new File(System.getProperty("repo", ".")));
         if (fails > 0) {
             System.out.println(fails + " FAILED");

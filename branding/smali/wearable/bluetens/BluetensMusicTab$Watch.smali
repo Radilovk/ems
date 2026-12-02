@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 2999
+    .line 3153
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 3000
+    .line 3154
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    .line 3001
+    .line 3155
     iput p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;->tok:I
 
-    .line 3002
+    .line 3156
     return-void
 .end method
 
@@ -47,7 +47,7 @@
     .registers 3
 
     .prologue
-    .line 3006
+    .line 3160
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;->tok:I
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
@@ -56,12 +56,12 @@
 
     if-ne v0, v1, :cond_d
 
-    .line 3007
+    .line 3161
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->watch()V
 
-    .line 3009
+    .line 3163
     :cond_d
     return-void
 .end method

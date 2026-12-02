@@ -294,6 +294,24 @@ through a headless fragment; songs join the player's playlist, `MusicPlaylistSto
   space" shows), the real `>ssta` delay, ssta-while-running on every firmware. App-sim `SimBluetensMusic` needs
   dl.google.com.
 
+### The automatic sync check (1.1.617-ai, owner: "an automatic check, now or in real time")
+`BluetensSyncCheck` — two independent witnesses while "Ритъм" plays, both visible in the log and as a badge by the
+clock ("Проверявам синхрона…" → "Синхрон ✓ ±n мс" / "Изравнявам +n мс"; a tap opens the log):
+- **The pad's own clock.** A quiet `>stat` ~4×/s (not while a segment uploads, not 1.5 s before the next one starts).
+  Each answer bounds the program's true start: between *sent − (tick+1) s* and *answered − tick s*; the bounds of many
+  answers at shifting phases close to ~one round trip. When the window is narrow (≤ max(70, rtt+30) ms, ≥ 6 answers)
+  the assumed start (`padNs`, from the `ok` − rtt/2) moves to its centre (|diff| 15…400 ms; beyond that only a log
+  line — the tick's meaning would then be different). Log: "⏱ часовникът на пада …", the ♪ line shows "часовник на
+  пада ±n ms (k отг.)".
+- **The map against the real sound.** `XEMSYT.listen(true)` taps the clip's audio while it plays (the learning
+  processor, 1×, a fresh clock fit every ~10 s) → `XemsTube.hear(rows)` → onsets of the live loudness vs the map's
+  (felt + rhythm) onsets, cross-correlation ±400 ms every 4 s; three agreeing answers (spread ≤ 60 ms) set `mapDelta`,
+  and the error becomes *e = heard + mapDelta − pad*. Log: "👂 звукът срещу картата …".
+- Not measured: the speaker's acoustic delay (the browser's `outputLatency` stands in) — that would need the mic.
+- Tests: `bash scripts/bluetens/run.sh` (`syncCheck`: start found to ±45 ms from 40–140 ms answers; +60 / −100 / 0 ms
+  map offsets read to ±10 ms; silence → no verdict); `sh scripts/bluetens/yt-learn/run.sh` (real Chromium: learned at
+  3×, then heard live at 1× and 1.03× — map − sound 20 ms, within one bucket).
+
 ## Notes
 - Legal: talking to the device for interoperability is normally allowed; copying the vendor's programs or app
   code is not. The owner decided (2026-10-14) to ship the Bluetens app's program files and catalog in XEMS

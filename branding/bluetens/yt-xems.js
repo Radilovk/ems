@@ -306,7 +306,7 @@
       primed = false;
       v.addEventListener('play', () => { if (hold && !priming && !adShowing()) { try { v.pause(); } catch (e) { /* */ } } });
       v.addEventListener('loadstart', () => { primed = false; });
-      v.addEventListener('ended', () => { if (L) learnEnd(); });
+      v.addEventListener('ended', () => { if (L && !L.live) learnEnd(); });
     }
     return V;
   };
@@ -368,7 +368,7 @@
     const now = Date.now();
     if (L && L.rows.length && now - lastRows > 700) {
       lastRows = now;
-      b.learn(L.rows.join(';'), L.heard);
+      if (L.live) { if (b.hear) b.hear(L.rows.join(';')); } else b.learn(L.rows.join(';'), L.heard);
       L.rows = [];
     }
   }
@@ -403,11 +403,71 @@
     stopLearn();
   }
   function stopLearn() {
+    const live = L && L.live;
     try { if (proc) { src.disconnect(proc); proc.disconnect(); } } catch (e) { /* */ }
     proc = null;
     L = null;
+    if (live) return;                                         // listening only: the video plays on
     if (out) out.gain.value = 1;
     if (V) { V.playbackRate = 1; hold = true; try { V.pause(); } catch (e) { /* */ } }
+  }
+
+  /** The sound of the video by the clip's own time, as rows of 20 ms buckets (learning, or listening live). */
+  function attach(live) {
+    const sr = ctx.sampleRate;
+    // pos: the clip's ms at the next block, counted from the samples themselves (exact at any speed); off: the
+    // video's own clock averaged over many blocks (coarse on a tablet, right on average) — the two together
+    L = { live, a1: 1 - Math.exp(-2 * Math.PI * 150 / sr), a2: 1 - Math.exp(-2 * Math.PI * 2500 / sr), sr,
+      lp1: 0, lp2: 0, lpT: 0, b: -1, sq: 0, sb: 0, sm: 0, st: 0, f: 0, rows: [], heard: 0, wait: true,
+      s: 0, k: 0, S: 0, C: 0, SS: 0, SC: 0 };
+    proc = ctx.createScriptProcessor(2048, 1, 1);
+    proc.onaudioprocess = (e) => {
+      const o = e.outputBuffer.getChannelData(0);
+      o.fill(0);
+      if (!L || !V || V.paused || V.readyState < 3 || adShowing()) { if (L) L.wait = true; return; }
+      const x = e.inputBuffer.getChannelData(0);
+      const n = x.length;
+      const step = V.playbackRate * 1000 / L.sr;
+      const ct = V.currentTime * 1000;                       // ~ the end of this block
+      // the clip's ms of sample s: a straight line fitted through every (samples so far, video clock) — the samples
+      // give the fine steps, the video's clock (coarse on a tablet, and the true speed differs from the nominal at
+      // 4×) gives the slope and the start on average
+      const fit = (s) => {
+        if (L.k < 8) return L.C / L.k + (s - L.S / L.k) * step;
+        const d = L.k * L.SS - L.S * L.S;
+        const a = d !== 0 ? (L.k * L.SC - L.S * L.C) / d : step;
+        return (L.C - a * L.S) / L.k + a * s;
+      };
+      if (!L.wait && L.k > 0 && Math.abs(fit(L.s + n) - ct) > 600) L.wait = true;   // a seek / a stall
+      if (L.live && L.k > 240) L.wait = true;               // live: a fresh line every ~10 s (XEMS nudges the speed)
+      if (L.wait) { L.s = 0; L.k = 0; L.S = 0; L.C = 0; L.SS = 0; L.SC = 0; L.wait = false; }
+      const s0 = L.s;
+      L.s += n;
+      L.k++; L.S += L.s; L.C += ct; L.SS += L.s * L.s; L.SC += L.s * ct;
+      const t0 = fit(s0), t1 = fit(L.s);
+      const base = t0, stepNow = (t1 - t0) / n;
+      L.nominal = step;
+      L.slope = stepNow;
+      for (let i = 0; i < n; i++) {
+        const t = base + i * stepNow;
+        const k = t <= 0 ? 0 : Math.floor(t / 20);
+        if (k !== L.b) { flush(); L.b = k; }
+        const s = x[i] * 32768;
+        L.lp1 += L.a1 * (s - L.lp1);
+        L.lp2 += L.a1 * (L.lp1 - L.lp2);
+        L.sq += s * s;
+        L.sb += L.lp2 * L.lp2;
+        L.lpT += L.a2 * (s - L.lpT);
+        const h = s - L.lpT;
+        L.st += h * h;
+        const m = L.lpT - L.lp2;
+        L.sm += m * m;
+        L.f++;
+        if (x[i] > 1e-4 || x[i] < -1e-4) L.heard++;
+      }
+    };
+    src.connect(proc);
+    proc.connect(ctx.destination);
   }
 
   window.XEMSYT = {
@@ -420,59 +480,7 @@
       if (!v) return false;
       graph(v);
       out.gain.value = silent ? 0 : 1;
-      const sr = ctx.sampleRate;
-      // pos: the clip's ms at the next block, counted from the samples themselves (exact at any speed); off: the
-      // video's own clock averaged over many blocks (coarse on a tablet, right on average) — the two together
-      L = { a1: 1 - Math.exp(-2 * Math.PI * 150 / sr), a2: 1 - Math.exp(-2 * Math.PI * 2500 / sr), sr,
-        lp1: 0, lp2: 0, lpT: 0, b: -1, sq: 0, sb: 0, sm: 0, st: 0, f: 0, rows: [], heard: 0, wait: true,
-        s: 0, k: 0, S: 0, C: 0, SS: 0, SC: 0 };
-      proc = ctx.createScriptProcessor(2048, 1, 1);
-      proc.onaudioprocess = (e) => {
-        const o = e.outputBuffer.getChannelData(0);
-        o.fill(0);
-        if (!L || !V || V.paused || V.readyState < 3 || adShowing()) { if (L) L.wait = true; return; }
-        const x = e.inputBuffer.getChannelData(0);
-        const n = x.length;
-        const step = V.playbackRate * 1000 / L.sr;
-        const ct = V.currentTime * 1000;                       // ~ the end of this block
-        // the clip's ms of sample s: a straight line fitted through every (samples so far, video clock) — the samples
-        // give the fine steps, the video's clock (coarse on a tablet, and the true speed differs from the nominal at
-        // 4×) gives the slope and the start on average
-        const fit = (s) => {
-          if (L.k < 8) return L.C / L.k + (s - L.S / L.k) * step;
-          const d = L.k * L.SS - L.S * L.S;
-          const a = d !== 0 ? (L.k * L.SC - L.S * L.C) / d : step;
-          return (L.C - a * L.S) / L.k + a * s;
-        };
-        if (!L.wait && L.k > 0 && Math.abs(fit(L.s + n) - ct) > 600) L.wait = true;   // a seek / a stall
-        if (L.wait) { L.s = 0; L.k = 0; L.S = 0; L.C = 0; L.SS = 0; L.SC = 0; L.wait = false; }
-        const s0 = L.s;
-        L.s += n;
-        L.k++; L.S += L.s; L.C += ct; L.SS += L.s * L.s; L.SC += L.s * ct;
-        const t0 = fit(s0), t1 = fit(L.s);
-        const base = t0, stepNow = (t1 - t0) / n;
-        L.nominal = step;
-        L.slope = stepNow;
-        for (let i = 0; i < n; i++) {
-          const t = base + i * stepNow;
-          const k = t <= 0 ? 0 : Math.floor(t / 20);
-          if (k !== L.b) { flush(); L.b = k; }
-          const s = x[i] * 32768;
-          L.lp1 += L.a1 * (s - L.lp1);
-          L.lp2 += L.a1 * (L.lp1 - L.lp2);
-          L.sq += s * s;
-          L.sb += L.lp2 * L.lp2;
-          L.lpT += L.a2 * (s - L.lpT);
-          const h = s - L.lpT;
-          L.st += h * h;
-          const m = L.lpT - L.lp2;
-          L.sm += m * m;
-          L.f++;
-          if (x[i] > 1e-4 || x[i] < -1e-4) L.heard++;
-        }
-      };
-      src.connect(proc);
-      proc.connect(ctx.destination);
+      attach(false);
       hold = false;
       priming = false;
       v.muted = false;
@@ -483,6 +491,18 @@
       return true;
     },
     unlearn() { if (L) stopLearn(); },
+    // the real sound while it plays, for the check of the impulse map against it (XEMS compares, nothing changes here)
+    listen(on) {
+      const v = vid();
+      if (!on) { if (L && L.live) stopLearn(); return true; }
+      if (!v || L) return false;
+      try {
+        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const go = () => { if (ctx.state !== 'running' || L) return; graph(v); attach(true); };
+        if (ctx.state === 'running') go(); else ctx.resume().then(go, () => {});
+      } catch (e) { return false; }
+      return true;
+    },
     gain(g) { if (out) out.gain.value = g; },
   };
 })();

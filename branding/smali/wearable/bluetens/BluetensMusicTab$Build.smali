@@ -52,22 +52,22 @@
     .end annotation
 
     .prologue
-    .line 2963
+    .line 3117
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2964
+    .line 3118
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Build;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    .line 2965
+    .line 3119
     iput p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Build;->tok:I
 
-    .line 2966
+    .line 3120
     iput-object p3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Build;->ts:Ljava/util/List;
 
-    .line 2967
+    .line 3121
     iput p4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Build;->feel:I
 
-    .line 2968
+    .line 3122
     return-void
 .end method
 
@@ -77,7 +77,7 @@
     .registers 5
 
     .prologue
-    .line 2972
+    .line 3126
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Build;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Build;->tok:I
@@ -88,6 +88,6 @@
 
     invoke-static {v0, v1, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->build(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;ILjava/util/List;I)V
 
-    .line 2973
+    .line 3127
     return-void
 .end method

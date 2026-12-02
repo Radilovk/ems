@@ -12,6 +12,7 @@
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Chrome;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$End;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Info;,
+        Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Heard;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Rows;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Report;
     }
@@ -48,6 +49,8 @@
 .field docStart:Z
 
 .field durMs:D
+
+.field hear:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck;
 
 .field heard:J
 
@@ -289,15 +292,15 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 365
+    .line 374
     iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->learning:Z
 
-    .line 366
+    .line 375
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->web:Landroid/webkit/WebView;
 
     if-eqz v0, :cond_2a
 
-    .line 368
+    .line 377
     :try_start_7
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->web:Landroid/webkit/WebView;
 
@@ -309,7 +312,7 @@
 
     if-eqz v0, :cond_1e
 
-    .line 369
+    .line 378
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->web:Landroid/webkit/WebView;
 
     invoke-virtual {v0}, Landroid/webkit/WebView;->getParent()Landroid/view/ViewParent;
@@ -322,7 +325,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    .line 371
+    .line 380
     :cond_1e
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->web:Landroid/webkit/WebView;
 
@@ -330,32 +333,32 @@
 
     invoke-virtual {v0, v1}, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V
 
-    .line 372
+    .line 381
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->web:Landroid/webkit/WebView;
 
     invoke-virtual {v0}, Landroid/webkit/WebView;->destroy()V
     :try_end_2a
     .catch Ljava/lang/Throwable; {:try_start_7 .. :try_end_2a} :catch_34
 
-    .line 376
+    .line 385
     :cond_2a
     :goto_2a
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->web:Landroid/webkit/WebView;
 
-    .line 377
+    .line 386
     const-string v0, ""
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->loaded:Ljava/lang/String;
 
-    .line 378
+    .line 387
     iput v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->state:I
 
-    .line 379
+    .line 388
     return-void
 
-    .line 373
+    .line 382
     :catch_34
     move-exception v0
 
@@ -368,7 +371,7 @@
     .prologue
     const-wide/high16 v8, 0x4024000000000000L    # 10.0
 
-    .line 316
+    .line 325
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lastReport:J
 
     const-wide/16 v2, 0x0
@@ -379,7 +382,7 @@
 
     const-wide/16 v0, -0x1
 
-    .line 317
+    .line 326
     :goto_c
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -444,7 +447,7 @@
 
     move-result-object v2
 
-    .line 318
+    .line 327
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->position()I
 
     move-result v3
@@ -511,7 +514,7 @@
 
     move-result-object v1
 
-    .line 319
+    .line 328
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->consent:Z
 
     if-eqz v0, :cond_c7
@@ -523,7 +526,7 @@
 
     move-result-object v1
 
-    .line 320
+    .line 329
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->info:Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -561,10 +564,10 @@
 
     move-result-object v0
 
-    .line 317
+    .line 326
     return-object v0
 
-    .line 316
+    .line 325
     :cond_b7
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
@@ -580,19 +583,19 @@
 
     goto/16 :goto_c
 
-    .line 317
+    .line 326
     :cond_c3
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->url:Ljava/lang/String;
 
     goto/16 :goto_1d
 
-    .line 319
+    .line 328
     :cond_c7
     const-string v0, ""
 
     goto :goto_8d
 
-    .line 320
+    .line 329
     :cond_ca
     const-string v0, ""
 
@@ -615,18 +618,18 @@
     .registers 4
 
     .prologue
-    .line 264
+    .line 273
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lLoud:[F
 
     array-length v0, v0
 
     if-gt p1, v0, :cond_6
 
-    .line 273
+    .line 282
     :goto_5
     return-void
 
-    .line 267
+    .line 276
     :cond_6
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lLoud:[F
 
@@ -638,7 +641,7 @@
 
     move-result v0
 
-    .line 268
+    .line 277
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lLoud:[F
 
     invoke-static {v1, v0}, Ljava/util/Arrays;->copyOf([FI)[F
@@ -647,7 +650,7 @@
 
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lLoud:[F
 
-    .line 269
+    .line 278
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lBass:[F
 
     invoke-static {v1, v0}, Ljava/util/Arrays;->copyOf([FI)[F
@@ -656,7 +659,7 @@
 
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lBass:[F
 
-    .line 270
+    .line 279
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lMid:[F
 
     invoke-static {v1, v0}, Ljava/util/Arrays;->copyOf([FI)[F
@@ -665,7 +668,7 @@
 
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lMid:[F
 
-    .line 271
+    .line 280
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lTreble:[F
 
     invoke-static {v1, v0}, Ljava/util/Arrays;->copyOf([FI)[F
@@ -674,7 +677,7 @@
 
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lTreble:[F
 
-    .line 272
+    .line 281
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lSet:[Z
 
     invoke-static {v1, v0}, Ljava/util/Arrays;->copyOf([ZI)[Z
@@ -846,23 +849,23 @@
 
     const/4 v1, 0x0
 
-    .line 276
+    .line 285
     iget-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->learning:Z
 
     if-nez v2, :cond_9
 
-    .line 305
+    .line 314
     :goto_8
     return-void
 
-    .line 279
+    .line 288
     :cond_9
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->learning:Z
 
-    .line 280
+    .line 289
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->learnId:Ljava/lang/String;
 
-    .line 281
+    .line 290
     iget-wide v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->heard:J
 
     cmp-long v3, v4, v6
@@ -875,7 +878,7 @@
 
     if-ge v3, v4, :cond_2a
 
-    .line 282
+    .line 291
     :cond_19
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->l:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Listener;
 
@@ -897,7 +900,7 @@
 
     goto :goto_23
 
-    .line 285
+    .line 294
     :cond_2a
     iget-wide v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->quality:D
 
@@ -921,7 +924,7 @@
 
     if-le v3, v4, :cond_49
 
-    .line 286
+    .line 295
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->l:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Listener;
 
     const-string v3, "redo"
@@ -930,14 +933,14 @@
 
     goto :goto_8
 
-    .line 290
+    .line 299
     :cond_49
     :goto_49
     iget v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lCount:I
 
     if-ge v0, v3, :cond_80
 
-    .line 291
+    .line 300
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lSet:[Z
 
     aget-boolean v3, v3, v0
@@ -946,7 +949,7 @@
 
     if-lez v0, :cond_7d
 
-    .line 292
+    .line 301
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lLoud:[F
 
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lLoud:[F
@@ -957,7 +960,7 @@
 
     aput v4, v3, v0
 
-    .line 293
+    .line 302
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lBass:[F
 
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lBass:[F
@@ -968,7 +971,7 @@
 
     aput v4, v3, v0
 
-    .line 294
+    .line 303
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lMid:[F
 
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lMid:[F
@@ -979,7 +982,7 @@
 
     aput v4, v3, v0
 
-    .line 295
+    .line 304
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lTreble:[F
 
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lTreble:[F
@@ -990,13 +993,13 @@
 
     aput v4, v3, v0
 
-    .line 290
+    .line 299
     :cond_7d
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_49
 
-    .line 300
+    .line 309
     :cond_80
     :try_start_80
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lLoud:[F
@@ -1015,7 +1018,7 @@
 
     move-result-object v0
 
-    .line 304
+    .line 313
     :goto_8e
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->l:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Listener;
 
@@ -1028,11 +1031,11 @@
 
     goto/16 :goto_8
 
-    .line 301
+    .line 310
     :catch_99
     move-exception v0
 
-    .line 302
+    .line 311
     const-string v3, "BluetensTube.learnEnd"
 
     invoke-static {v3, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -1041,7 +1044,7 @@
 
     goto :goto_8e
 
-    .line 304
+    .line 313
     :cond_a1
     const-string v1, ""
 
@@ -1052,7 +1055,7 @@
     .registers 7
 
     .prologue
-    .line 309
+    .line 318
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->durMs:D
 
     const-wide/16 v2, 0x0
@@ -1088,6 +1091,55 @@
     const/4 v0, 0x0
 
     goto :goto_18
+.end method
+
+.method listen(Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck;)V
+    .registers 4
+
+    .prologue
+    .line 230
+    iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->hear:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck;
+
+    .line 231
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "XEMSYT.listen("
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    if-eqz p1, :cond_22
+
+    const/4 v0, 0x1
+
+    :goto_10
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, ")"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->js(Ljava/lang/String;)V
+
+    .line 232
+    return-void
+
+    .line 231
+    :cond_22
+    const/4 v0, 0x0
+
+    goto :goto_10
 .end method
 
 .method load(Ljava/lang/String;)V
@@ -1296,53 +1348,53 @@
     .registers 24
 
     .prologue
-    .line 324
+    .line 333
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v2
 
-    .line 325
+    .line 334
     iput-wide v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lastReport:J
 
-    .line 326
+    .line 335
     iget v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->state:I
 
-    .line 327
+    .line 336
     const-wide/16 v6, 0x0
 
     cmpg-double v5, p1, v6
 
     if-gez v5, :cond_17
 
-    .line 328
+    .line 337
     const/4 v2, 0x1
 
     iput v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->state:I
 
-    .line 329
+    .line 338
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->l:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Listener;
 
     invoke-interface {v2, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Listener;->onTube(Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;)V
 
-    .line 362
+    .line 371
     :cond_16
     :goto_16
     return-void
 
-    .line 332
+    .line 341
     :cond_17
     move/from16 v0, p5
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->state:I
 
-    .line 333
+    .line 342
     const-wide v6, 0x408f400000000000L    # 1000.0
 
     mul-double v6, v6, p3
 
     iput-wide v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->durMs:D
 
-    .line 334
+    .line 343
     const-wide/16 v6, 0x0
 
     cmpl-double v5, p6, v6
@@ -1354,7 +1406,7 @@
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->rate:D
 
-    .line 335
+    .line 344
     if-eqz p8, :cond_cf
 
     :goto_30
@@ -1362,7 +1414,7 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->videoId:Ljava/lang/String;
 
-    .line 336
+    .line 345
     if-eqz p9, :cond_4c
 
     invoke-virtual/range {p9 .. p9}, Ljava/lang/String;->length()I
@@ -1371,7 +1423,7 @@
 
     if-lez v5, :cond_4c
 
-    .line 337
+    .line 346
     const-string v5, "\\s*[-\u2013]\\s*YouTube\\s*$"
 
     const-string v6, ""
@@ -1388,20 +1440,20 @@
 
     iput-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->title:Ljava/lang/String;
 
-    .line 339
+    .line 348
     :cond_4c
     const-wide v6, 0x408f400000000000L    # 1000.0
 
     mul-double/2addr v6, p1
 
-    .line 340
+    .line 349
     const/4 v5, 0x3
 
     move/from16 v0, p5
 
     if-ne v0, v5, :cond_de
 
-    .line 341
+    .line 350
     iget-wide v8, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->anchorMs:D
 
     iget-wide v10, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->anchorWall:J
@@ -1416,7 +1468,7 @@
 
     add-double/2addr v8, v10
 
-    .line 342
+    .line 351
     const/4 v5, 0x3
 
     if-ne v4, v5, :cond_71
@@ -1433,7 +1485,7 @@
 
     if-lez v5, :cond_d3
 
-    .line 343
+    .line 352
     :cond_71
     const/4 v5, 0x3
 
@@ -1447,7 +1499,7 @@
 
     if-lez v4, :cond_b4
 
-    .line 344
+    .line 353
     iget-wide v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->startFrom:D
 
     sub-double v4, v6, v4
@@ -1460,7 +1512,7 @@
 
     sub-long v4, v2, v4
 
-    .line 345
+    .line 354
     const-wide/16 v8, 0x0
 
     const-wide/16 v10, 0x5dc
@@ -1479,7 +1531,7 @@
 
     long-to-int v4, v4
 
-    .line 346
+    .line 355
     iget v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->latencyMs:I
 
     mul-int/lit8 v5, v5, 0x3
@@ -1490,7 +1542,7 @@
 
     iput v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->latencyMs:I
 
-    .line 347
+    .line 356
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {v4}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -1507,25 +1559,25 @@
 
     invoke-interface {v4}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 348
+    .line 357
     const-wide/16 v4, 0x0
 
     iput-wide v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->startAsked:J
 
-    .line 350
+    .line 359
     :cond_b4
     iput-wide v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->anchorMs:D
 
-    .line 357
+    .line 366
     :goto_b6
     iput-wide v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->anchorWall:J
 
-    .line 358
+    .line 367
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->l:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Listener;
 
     invoke-interface {v2, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Listener;->onTube(Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;)V
 
-    .line 359
+    .line 368
     const/4 v2, 0x6
 
     move/from16 v0, p5
@@ -1536,24 +1588,24 @@
 
     if-eqz v2, :cond_16
 
-    .line 360
+    .line 369
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->learnEnd()V
 
     goto/16 :goto_16
 
-    .line 334
+    .line 343
     :cond_cb
     const-wide/high16 p6, 0x3ff0000000000000L    # 1.0
 
     goto/16 :goto_2a
 
-    .line 335
+    .line 344
     :cond_cf
     const-string p8, ""
 
     goto/16 :goto_30
 
-    .line 352
+    .line 361
     :cond_d3
     const-wide v4, 0x3fc3333333333333L    # 0.15
 
@@ -1567,7 +1619,7 @@
 
     goto :goto_b6
 
-    .line 355
+    .line 364
     :cond_de
     iput-wide v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->anchorMs:D
 
@@ -1580,16 +1632,16 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 233
+    .line 242
     iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->learning:Z
 
     if-nez v1, :cond_6
 
-    .line 261
+    .line 270
     :cond_5
     return-void
 
-    .line 236
+    .line 245
     :cond_6
     iget-wide v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->heard:J
 
@@ -1599,7 +1651,7 @@
 
     iput-wide v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->heard:J
 
-    .line 237
+    .line 246
     const-string v1, ";"
 
     invoke-virtual {p1, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -1613,28 +1665,28 @@
 
     aget-object v3, v1, v0
 
-    .line 238
+    .line 247
     const-string v4, ","
 
     invoke-virtual {v3, v4}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v3
 
-    .line 239
+    .line 248
     array-length v4, v3
 
     const/4 v5, 0x5
 
     if-ge v4, v5, :cond_26
 
-    .line 237
+    .line 246
     :cond_23
     :goto_23
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_15
 
-    .line 243
+    .line 252
     :cond_26
     const/4 v4, 0x0
 
@@ -1645,19 +1697,19 @@
 
     move-result v4
 
-    .line 244
+    .line 253
     if-ltz v4, :cond_23
 
     const v5, 0x1e8480
 
     if-gt v4, v5, :cond_23
 
-    .line 247
+    .line 256
     add-int/lit8 v5, v4, 0x1
 
     invoke-virtual {p0, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->grow(I)V
 
-    .line 248
+    .line 257
     const/4 v5, 0x1
 
     aget-object v5, v3, v5
@@ -1666,7 +1718,7 @@
 
     move-result v5
 
-    .line 249
+    .line 258
     iget-object v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lSet:[Z
 
     aget-boolean v6, v6, v4
@@ -1681,13 +1733,13 @@
 
     if-lez v6, :cond_23
 
-    .line 252
+    .line 261
     :cond_4e
     iget-object v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lLoud:[F
 
     aput v5, v6, v4
 
-    .line 253
+    .line 262
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lBass:[F
 
     const/4 v6, 0x2
@@ -1700,7 +1752,7 @@
 
     aput v6, v5, v4
 
-    .line 254
+    .line 263
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lMid:[F
 
     const/4 v6, 0x3
@@ -1713,7 +1765,7 @@
 
     aput v6, v5, v4
 
-    .line 255
+    .line 264
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lTreble:[F
 
     const/4 v6, 0x4
@@ -1726,14 +1778,14 @@
 
     aput v3, v5, v4
 
-    .line 256
+    .line 265
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lSet:[Z
 
     const/4 v5, 0x1
 
     aput-boolean v5, v3, v4
 
-    .line 257
+    .line 266
     iget v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->lCount:I
 
     add-int/lit8 v4, v4, 0x1
@@ -1748,7 +1800,7 @@
 
     goto :goto_23
 
-    .line 258
+    .line 267
     :catch_83
     move-exception v3
 
@@ -1809,7 +1861,7 @@
     .line 178
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
-    const-string v1, "XEMSYT.rate(%.2f)"
+    const-string v1, "XEMSYT.rate(%.4f)"
 
     const/4 v2, 0x1
 
@@ -1837,22 +1889,22 @@
     .registers 2
 
     .prologue
-    .line 226
+    .line 235
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->learning:Z
 
     if-eqz v0, :cond_c
 
-    .line 227
+    .line 236
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->learning:Z
 
-    .line 228
+    .line 237
     const-string v0, "XEMSYT.unlearn()"
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->js(Ljava/lang/String;)V
 
-    .line 230
+    .line 239
     :cond_c
     return-void
 .end method

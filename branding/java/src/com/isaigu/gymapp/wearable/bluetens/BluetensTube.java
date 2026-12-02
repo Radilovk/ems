@@ -175,7 +175,7 @@ final class BluetensTube {
     }
 
     void speed(double r) {
-        js(String.format(Locale.ROOT, "XEMSYT.rate(%.2f)", r));
+        js(String.format(Locale.ROOT, "XEMSYT.rate(%.4f)", r));
     }
 
     /** The clip's time now, ms — smoothed between the page's 40 ms reports. */
@@ -220,6 +220,15 @@ final class BluetensTube {
         lTreble = new float[4096];
         lSet = new boolean[4096];
         js("XEMSYT.learn(" + rate + "," + silent + ")");                 // 1×: the tablet's clock of a 2× video was too coarse (owner, 1.1.614: 140 BPM read as 93)
+    }
+
+    /** Where the page's live sound goes while a clip plays (null: not listening). */
+    BluetensSyncCheck hear;
+
+    /** Listen to the clip as it plays, for the automatic check of the map against the real sound. */
+    void listen(BluetensSyncCheck to) {
+        hear = to;
+        js("XEMSYT.listen(" + (to != null) + ")");
     }
 
     void stopLearning() {
@@ -394,6 +403,11 @@ final class BluetensTube {
         }
 
         @JavascriptInterface
+        public void hear(String rows) {
+            t.main.post(new Heard(t, rows));
+        }
+
+        @JavascriptInterface
         public void learn(String rows, double heard) {
             t.main.post(new Rows(t, rows, (long) heard));
         }
@@ -457,6 +471,23 @@ final class BluetensTube {
         @Override
         public void run() {
             t.rows(rows, heard);
+        }
+    }
+
+    static final class Heard implements Runnable {
+        final BluetensTube t;
+        final String rows;
+
+        Heard(BluetensTube t, String rows) {
+            this.t = t;
+            this.rows = rows;
+        }
+
+        @Override
+        public void run() {
+            if (t.hear != null && rows != null) {
+                t.hear.rows(rows);
+            }
         }
     }
 

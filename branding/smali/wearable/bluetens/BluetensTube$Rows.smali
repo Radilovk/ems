@@ -30,19 +30,19 @@
     .registers 6
 
     .prologue
-    .line 451
+    .line 465
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 452
+    .line 466
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Rows;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
-    .line 453
+    .line 467
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Rows;->rows:Ljava/lang/String;
 
-    .line 454
+    .line 468
     iput-wide p3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Rows;->heard:J
 
-    .line 455
+    .line 469
     return-void
 .end method
 
@@ -52,7 +52,7 @@
     .registers 5
 
     .prologue
-    .line 459
+    .line 473
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Rows;->t:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube$Rows;->rows:Ljava/lang/String;
@@ -61,6 +61,6 @@
 
     invoke-virtual {v0, v1, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->rows(Ljava/lang/String;J)V
 
-    .line 460
+    .line 474
     return-void
 .end method

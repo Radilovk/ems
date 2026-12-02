@@ -8,8 +8,10 @@ const srv = http.createServer((q, r) => { const f = path.join(process.env.OUT, q
   const p = await b.newPage();
   const rows = []; let ended = false;
   await p.exposeFunction('_learn', (s, h) => { if (s) rows.push(...s.split(';')); });
+  const heard = [];
   await p.exposeFunction('_end', () => { ended = true; });
-  await p.addInitScript(() => { window.XemsTube = { t(){}, learn(s,h){ window._learn(s,h); }, learnEnd(){ window._end(); } }; });
+  await p.exposeFunction('_hear', (s) => { if (s) heard.push(...s.split(';')); });
+  await p.addInitScript(() => { window.XemsTube = { t(){}, learn(s,h){ window._learn(s,h); }, learnEnd(){ window._end(); }, hear(s){ window._hear(s); } }; });
   await p.addInitScript({ path: path.join(__dirname, '../../../branding/bluetens/yt-xems.js') });
   await p.goto('http://127.0.0.1:8765/');
   await p.waitForFunction(() => document.querySelector('video').readyState >= 3);
@@ -26,8 +28,33 @@ const srv = http.createServer((q, r) => { const f = path.join(process.env.OUT, q
   const beatB = 60000 / 140 / 20;
   const errs = on.map(k => { const x = k / beatB; return Math.abs(x - Math.round(x)) * beatB * 20; });
   console.log('onsets', on.length, 'first', on.slice(0, 6).map(k => k * 20), 'mean err ms', (errs.reduce((a, b) => a + b, 0) / errs.length).toFixed(1));
-  const fail = !ended || ks.length < 990 || on.length < 44 || on.length > 49 || errs.reduce((a, b) => a + b, 0) / errs.length > 12;
+  let fail = !ended || ks.length < 990 || on.length < 44 || on.length > 49 || errs.reduce((a, b) => a + b, 0) / errs.length > 12;
   console.log(fail ? 'yt learn FAILED' : 'yt learn OK');
+  // the live check (XEMS's automatic sync check): the clip plays at 1× — then at 1.03×, as XEMS nudges it — while the
+  // page listens; the sound it hears, by the clip's time, must sit on the learned map (the lag of the best match ≈ 0)
+  const bassOf = (list) => { const mm = new Map(); for (const r of list) { const f = r.split(',').map(Number); if (!mm.has(f[0]) || f[1] > mm.get(f[0])[0]) mm.set(f[0], [f[1], f[2]]); } return mm; };
+  const onsetCurve = (mm) => { const o = new Map(); for (const [k, v] of mm) { const pv = mm.get(k - 1); if (pv) o.set(k, Math.max(0, Math.log10(v[1] + 1) - Math.log10(pv[1] + 1))); } return o; };
+  const L = onsetCurve(m);
+  for (const rate of [1, 1.03]) {
+    heard.length = 0;
+    await p.evaluate((r) => { XEMSYT.seek(2000); XEMSYT.play(); XEMSYT.rate(r); }, rate);
+    await p.waitForTimeout(300);
+    await p.evaluate(() => XEMSYT.listen(true));
+    await p.waitForTimeout(10000);
+    await p.evaluate(() => { XEMSYT.listen(false); XEMSYT.pause(); });
+    await p.waitForTimeout(800);
+    const H = onsetCurve(bassOf(heard));
+    let best = -1, lag = 0;
+    for (let l = -20; l <= 20; l++) {
+      let s = 0, a = 0, c = 0;
+      for (const [k, v] of H) { const w = L.get(k + l); if (w === undefined) continue; s += v * w; a += v * v; c += w * w; }
+      const r = a && c ? s / Math.sqrt(a * c) : 0;
+      if (r > best) { best = r; lag = l; }
+    }
+    const ok = H.size > 300 && Math.abs(lag) <= 1 && best > 0.5;
+    console.log('live at', rate + '×:', 'buckets', H.size, 'map − sound', lag * 20, 'ms, match', best.toFixed(2), ok ? 'OK' : 'FAILED');
+    if (!ok) fail = true;
+  }
   await b.close(); srv.close();
   process.exit(fail ? 1 : 0);
 })();

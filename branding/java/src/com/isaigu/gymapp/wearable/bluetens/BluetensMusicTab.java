@@ -368,6 +368,7 @@ final class BluetensMusicTab {
         sync = null;
         learnText = null;
         clockText = null;
+        syncBadge = null;
         strip = null;
         now = null;
         library = MusicPlaylistStorage.load(v.a);
@@ -652,6 +653,11 @@ final class BluetensMusicTab {
         title.setSingleLine(true);
         title.setEllipsize(android.text.TextUtils.TruncateAt.END);
         head.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        syncBadge = XemsUi.text(v.a, "", 13, XemsUi.MUTED, true);
+        syncBadge.setOnClickListener(new BluetensScreen.ShowLog(v));
+        LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        bl.rightMargin = dp(12);
+        head.addView(syncBadge, bl);
         clockText = XemsUi.text(v.a, "", 26, XemsUi.TEXT, true);
         head.addView(clockText);
         stage.addView(head);
@@ -1808,6 +1814,21 @@ final class BluetensMusicTab {
     long lastNote;
     static int localLatency = -1;
 
+    // ---- the automatic check (BluetensSyncCheck): the pad's own clock, and the map against the real sound
+    final BluetensSyncCheck heardCheck = new BluetensSyncCheck();
+    final BluetensSyncCheck.Clock padClock = new BluetensSyncCheck.Clock();
+    int clockSeq = -1;
+    long nextStatAt, nextHearAt;
+    boolean clockWarned;
+    int clockFixMs;                                           // the last correction from the pad's clock
+    /** Map time − clip time, ms (from the live sound; 0 until measured), and its recent estimates. */
+    int mapDelta;
+    final ArrayList<Float> lags = new ArrayList<Float>();
+    /** The verdict on the stage: 0 checking · 1 in sync · 2 correcting; and how close, ms. */
+    int syncState;
+    int syncErr;
+    TextView syncBadge;
+
     void note(String s) {
         for (BluetensScreen.Pad p : v.pads) {
             if (p.link.shell.running) {
@@ -1925,6 +1946,9 @@ final class BluetensMusicTab {
             padNs = sh.startedNs - rtt() / 2 * 1000000L;
             segFrom = alignFrom;
             segSongStart = alignSongStart;
+            padClock.reset();
+            clockSeq = sh.statSeq;
+            clockWarned = false;
             note(String.format(Locale.ROOT, "⏱ програмата тръгна: %.2f s от записа при %d ms в нея (rtt %d)",
                     segFrom / 1000.0, segSongStart, rtt()));
         }
@@ -1948,7 +1972,11 @@ final class BluetensMusicTab {
         if (on) {
             int pad = padSongMs();
             int heard = heardMs();
-            int e = heard - pad;                              // > 0: the music is ahead of the pad
+            checkClock(sh, pad);
+            checkSound(heard);
+            int e = heard + mapDelta - pad;                   // > 0: the music is ahead of the pad
+            syncErr = e;
+            syncState = Math.abs(e) <= 40 && padClock.samples >= 6 ? 1 : Math.abs(e) > 40 ? 2 : 0;
             if (Math.abs(e) > RESYNC_MS) {
                 note(String.format(Locale.ROOT, "↻ разлика %d ms (превъртане / засичане) — програмата отново от %.2f s", e,
                         heard / 1000.0));
@@ -1969,8 +1997,10 @@ final class BluetensMusicTab {
             long nowW = SystemClock.elapsedRealtime();
             if (nowW - lastNote >= 2000) {
                 lastNote = nowW;
-                note(String.format(Locale.ROOT, "♪ звук %.2f s · програма %.2f s · разлика %+d ms · скорост %.3f · rtt %d · звук %d",
-                        heard / 1000.0, pad / 1000.0, e, rateNow, rtt(), audioLatency()));
+                note(String.format(Locale.ROOT, "♪ звук %.2f s · програма %.2f s · разлика %+d ms · скорост %.3f · rtt %d · звук %d"
+                        + " · часовник на пада ±%d ms (%d отг.) · карта %+d ms",
+                        heard / 1000.0, pad / 1000.0, e, rateNow, rtt(), audioLatency(),
+                        padClock.samples > 0 ? padClock.widthMs() / 2 : -1, padClock.samples, mapDelta));
             }
             // the next segment: on every pad while this one plays, started where its music begins
             Part cur = seg < parts.size() ? parts.get(seg) : null;
@@ -2004,8 +2034,123 @@ final class BluetensMusicTab {
         }
         headNow();
         renderClock();
+        renderSync();
         video.renderFull();
         main.postDelayed(new Watch(this, tok), WATCH_MS);
+    }
+
+    /**
+     * The pad's own clock: a quiet {@code >stat} ~4 times a second (never while a segment goes up, never just before
+     * the next one starts); the window of its answers closes on the program's true start, and the assumed start
+     * ({@link #padNs}) moves to it.
+     */
+    void checkClock(BluetensShell sh, int pad) {
+        if (sh == null) {
+            return;
+        }
+        if (sh.statSeq != clockSeq) {
+            clockSeq = sh.statSeq;
+            if (sh.statSentNs > sh.startedNs && sh.statGotNs > sh.statSentNs) {
+                padClock.sample(sh.statSentNs, sh.statGotNs, sh.tickS);
+            }
+        }
+        long now = SystemClock.elapsedRealtime();
+        Part cur = seg < parts.size() ? parts.get(seg) : null;
+        boolean nearSwitch = cur != null && seg + 1 < parts.size()
+                && pad >= cur.toMs - parts.get(seg + 1).r.songStartMs - rtt() / 2 - 1500;
+        if (now >= nextStatAt && !nearSwitch && !sh.uploading && sh.queue.isEmpty()) {
+            sh.quietStat = true;
+            sh.statQuery();
+            nextStatAt = now + 230 + (now % 41);              // shifting phases: the bounds close from both sides
+        }
+        int width = padClock.widthMs();
+        if (padClock.samples >= 6 && width <= Math.max(70, rtt() + 30)) {
+            int diff = (int) ((padClock.centreNs() - padNs) / 1000000L);
+            if (Math.abs(diff) > 400) {
+                if (!clockWarned) {
+                    clockWarned = true;
+                    note(String.format(Locale.ROOT, "⏱ часовникът на пада казва старт с %+d ms — твърде далеч, не пипам", diff));
+                }
+            } else if (Math.abs(diff) > 15) {
+                padNs += diff * 1000000L;
+                clockFixMs = diff;
+                note(String.format(Locale.ROOT, "⏱ часовникът на пада: програмата е тръгнала с %+d ms спрямо „ok“ → поправено"
+                        + " (прозорец %d ms, %d отговора)", diff, width, padClock.samples));
+            }
+        }
+    }
+
+    /**
+     * The map against the real sound: the page listens to the YouTube clip while it plays; every 4 s its onsets are
+     * matched with the map's (±400 ms). Three agreeing answers move {@link #mapDelta}.
+     */
+    void checkSound(int heard) {
+        Track t = current();
+        if (t == null || t.song == null || t.yt.length() == 0 || tube == null) {
+            return;
+        }
+        if (tube.hear != heardCheck) {
+            heardCheck.clear();
+            lags.clear();
+            tube.listen(heardCheck);
+            nextHearAt = SystemClock.elapsedRealtime() + 4000;
+            return;
+        }
+        long now = SystemClock.elapsedRealtime();
+        if (now < nextHearAt) {
+            return;
+        }
+        nextHearAt = now + 4000;
+        float lag = heardCheck.offset(t.song.felt, t.song.rhythm, t.song.n);
+        if (Float.isNaN(lag)) {
+            note(String.format(Locale.ROOT, "👂 звукът срещу картата: още няма ясен отговор (съвпадение %.2f, %d отчета)",
+                    heardCheck.quality, heardCheck.count));
+            return;
+        }
+        lags.add(lag);
+        while (lags.size() > 5) {
+            lags.remove(0);
+        }
+        if (lags.size() >= 3) {
+            ArrayList<Float> s = new ArrayList<Float>(lags);
+            java.util.Collections.sort(s);
+            float med = s.get(s.size() / 2);
+            float spread = s.get(s.size() - 1) - s.get(0);
+            int d = Math.round(med);
+            if (spread <= 60 && Math.abs(d - mapDelta) > 15) {
+                note(String.format(Locale.ROOT, "👂 звукът срещу картата: картата е с %+d ms → поправено", d));
+                mapDelta = d;
+            }
+        }
+        note(String.format(Locale.ROOT, "👂 звукът срещу картата: %+.0f ms (съвпадение %.2f) · в сила %+d ms", lag,
+                heardCheck.quality, mapDelta));
+    }
+
+    /** The badge by the clock: checking · in sync ±n ms · correcting. */
+    void renderSync() {
+        if (syncBadge == null) {
+            return;
+        }
+        String s;
+        int c;
+        if (paused || resyncing || !playing) {
+            s = "";
+            c = XemsUi.MUTED;
+        } else if (syncState == 1) {
+            s = tr("Синхрон ✓ ", "In sync ✓ ") + "±" + Math.max(Math.abs(syncErr), padClock.widthMs() / 2) + tr(" мс", " ms");
+            c = XemsUi.ACCENT;
+        } else if (syncState == 2) {
+            s = tr("Изравнявам ", "Aligning ") + (syncErr > 0 ? "+" : "") + syncErr + tr(" мс", " ms");
+            c = 0xFFE0A030;
+        } else {
+            s = tr("Проверявам синхрона…", "Checking sync…");
+            c = XemsUi.MUTED;
+        }
+        if (!s.contentEquals(syncBadge.getText())) {
+            syncBadge.setText(s);
+            syncBadge.setTextColor(c);
+            syncBadge.setVisibility(s.length() > 0 ? View.VISIBLE : View.GONE);
+        }
     }
 
     boolean nextReady(int i) {
@@ -2303,6 +2448,15 @@ final class BluetensMusicTab {
         padNs = 0;
         aligning = false;
         mediaDue = false;
+        mapDelta = 0;
+        lags.clear();
+        syncState = 0;
+        if (tube != null && tube.hear != null) {
+            tube.listen(null);
+        }
+        for (BluetensScreen.Pad p : v.pads) {
+            p.link.shell.quietStat = false;
+        }
         resyncing = false;
         paused = false;
         playing = false;

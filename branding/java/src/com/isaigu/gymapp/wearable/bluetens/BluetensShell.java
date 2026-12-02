@@ -78,6 +78,24 @@ public final class BluetensShell {
      *  music on the pad's own clock from it. */
     public int starts;
     public long startedNs;
+    /** The last {@code >stat}: sent / answered (System.nanoTime) and a counter — "Ритъм" reads the pad's own clock
+     *  from the moments its seconds counter ({@link #tickS}) steps on. Quiet: not in the log, no page refresh. */
+    public long statSentNs, statGotNs;
+    public int statSeq;
+    public boolean quietStat;
+
+    /** One {@code >stat} unless one is on its way already. */
+    public void statQuery() {
+        if (cur != null && cur.kind == STAT) {
+            return;
+        }
+        for (Req r : queue) {
+            if (r.kind == STAT) {
+                return;
+            }
+        }
+        add(new Req(STAT, ">stat"));
+    }
 
     /** The file the pad plays now (never removed to make room). */
     String runningFile;
@@ -368,7 +386,13 @@ public final class BluetensShell {
             io.send(cur.content != null ? cur.content : ascii("\r\n"));
             io.later(new Timeout(this, t), FLUSH_MS + (cur.content != null ? cur.content.length * 2L : 0));
             return;
+        } else if (cur.kind == STAT && quietStat) {
+            statSentNs = System.nanoTime();
+            io.send(ascii(cur.cmd + "\r\n"));
         } else {
+            if (cur.kind == STAT) {
+                statSentNs = System.nanoTime();
+            }
             send(cur.cmd);
         }
         long wait = TIMEOUT_MS + (cur.kind == CAT ? CAT_WAIT_MS + cur.content.length * 4L : 0);
@@ -599,7 +623,7 @@ public final class BluetensShell {
         if (l.length() == 0) {
             return;
         }
-        if (!(quietStr && cur != null && cur.kind == STR)) {
+        if (!(quietStr && cur != null && cur.kind == STR) && !(quietStat && cur != null && cur.kind == STAT)) {
             note("← " + (l.length() > 90 ? l.substring(0, 90) + "…" : l));
         }
         if (l.startsWith("NOTIFY ")) {
@@ -628,7 +652,9 @@ public final class BluetensShell {
             }
             case STAT:
                 if (l.contains("tick") || l.contains("md5")) {
+                    statGotNs = System.nanoTime();
                     stat(l);
+                    statSeq++;
                     done();
                 }
                 break;
@@ -829,7 +855,9 @@ public final class BluetensShell {
             } catch (NumberFormatException ignored) {
             }
         }
-        ev.onInfo(this);
+        if (!quietStat) {
+            ev.onInfo(this);
+        }
     }
 
     void startKeepAlive() {

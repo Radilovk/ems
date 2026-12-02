@@ -21,6 +21,12 @@
 
 .field fromLibrary:Z
 
+.field gBytes:[[B
+
+.field gView:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
+
+.field groove:Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;
+
 .field learnFail:Z
 
 .field name:Ljava/lang/String;

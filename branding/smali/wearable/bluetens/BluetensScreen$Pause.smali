@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 1831
+    .line 1849
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1832
+    .line 1850
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pause;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
-    .line 1833
+    .line 1851
     return-void
 .end method
 
@@ -42,21 +42,21 @@
     .registers 3
 
     .prologue
-    .line 1837
+    .line 1855
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pause;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->music:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     if-eqz v0, :cond_d
 
-    .line 1838
+    .line 1856
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pause;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->music:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pauseOrResume()V
 
-    .line 1840
+    .line 1858
     :cond_d
     return-void
 .end method

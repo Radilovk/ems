@@ -1,5 +1,6 @@
 import com.isaigu.gymapp.wearable.bluetens.BluetensAdvert;
 import com.isaigu.gymapp.wearable.bluetens.BluetensBeat;
+import com.isaigu.gymapp.wearable.bluetens.BluetensGroove;
 import com.isaigu.gymapp.wearable.bluetens.BluetensLibrary;
 import com.isaigu.gymapp.wearable.bluetens.BluetensLive;
 import com.isaigu.gymapp.wearable.bluetens.BluetensLok;
@@ -993,6 +994,81 @@ public final class BluetensSim {
     }
 
     /** A workout clip at 140 BPM played live (±20 ms): tempo found, the hits on its grid, a long clip in parts. */
+    /**
+     * The groove: a 140 BPM song folds onto one bar; its loop files are tiny, start on any beat, and their impulses —
+     * replayed by the pad's clock alone — stay on the song's beats for 3 minutes (sound = firing + the muscle's lead).
+     */
+    static void groove() throws Exception {
+        float[][] lv = live(240, 140, new Random(1400));
+        int n = lv[0].length;
+        BluetensMusic.Song s = BluetensMusic.analyse(db(lv[0]), lv[1], lv[2], n);
+        BluetensGroove g = BluetensGroove.of(s, BluetensMusic.FEEL_FULL);
+        check(g != null, "a groove from a 140 BPM song");
+        if (g == null) {
+            return;
+        }
+        System.out.println("groove: " + g.describe());
+        check(Math.abs(60000f / g.beatMs - 140f) < 1.5f, "groove tempo " + 60000f / g.beatMs);
+        int steps = 0;
+        for (int st = 0; st < BluetensGroove.STEPS; st++) {
+            steps += g.kind[st] >= 0 ? 1 : 0;
+        }
+        check(steps >= 4 && g.kind[0] >= 0, "the bar has its hits (" + steps + " of 16, the first beat among them)");
+        int b0 = 40;
+        for (int v = 0; v < 2; v++) {
+            for (int rot = 0; rot < 4; rot++) {
+                BluetensLok l = g.lok(v, rot);
+                String text = l.build();
+                check(text.length() <= 600, "loop file " + BluetensGroove.file(0, v, rot) + " small: " + text.length() + " B");
+                BluetensLok back = BluetensLok.parse(text);
+                check(back != null && Math.abs(back.ms() - l.ms()) < 1, "loop file parses back");
+                check(l.ms() >= 3500000, "it runs an hour: " + (int) (l.ms() / 60000) + " min");
+            }
+        }
+        // the pad plays XAF<b0 % 4> started at its time; every impulse + its lead vs the nearest 16th of the song
+        BluetensLok l = g.lok(BluetensGroove.FULL, b0 % 4);
+        double start = g.beats[b0] - BluetensGroove.LEAD_MS - BluetensGroove.EARLY_MS;
+        double t = start;
+        double worst = 0, drift = 0;
+        int seen = 0;
+        outer:
+        for (int si = 0; si < l.sections.size(); si++) {
+            BluetensLok.Section sec = l.sections.get(si);
+            for (int r = 0; r < sec.repeat; r++) {
+                for (BluetensLok.Block b : sec.blocks) {
+                    for (int k = 0; k < b.repeat; k++) {
+                        int hz = b.freq10 / 10;
+                        if (si > 0) {
+                            double sound = t + (hz == 50 ? 40 : hz == 100 ? 30 : 0);
+                            if (sound > g.beats[g.count - 2]) {
+                                break outer;
+                            }
+                            double near = 1e9;
+                            for (int bi = 0; bi + 1 < g.count; bi++) {
+                                for (int q = 0; q < 4; q++) {
+                                    double gt = g.beats[bi] + q * (g.beats[bi + 1] - g.beats[bi]) / 4.0;
+                                    near = Math.min(near, Math.abs(sound - gt));
+                                }
+                            }
+                            if (sound - start <= 30000) {
+                                worst = Math.max(worst, near);
+                                seen++;
+                            }
+                            drift = Math.max(drift, near);
+                        }
+                        t += b.ms() / b.repeat;
+                    }
+                }
+            }
+        }
+        check(seen > 100 && worst <= 25, "the pad's impulses stay on the song's 16ths for 30 s: " + seen + " hits, worst "
+                + Math.round(worst) + " ms");
+        System.out.println("groove: " + seen + " impulses in 30 s by the pad's clock, worst " + Math.round(worst)
+                + " ms off the grid; over 3 min " + Math.round(drift) + " ms (the watch starts it again on the beat past 35)");
+        BluetensMusic.Result vw = g.view(s.ms());
+        check(vw.hits.size() > 300, "the picture has the impulses: " + vw.hits.size());
+    }
+
     /** The automatic check: the pad's clock from >stat answers, and the map's offset from the live sound. */
     static void syncCheck() {
         Random rnd = new Random(617);
@@ -1206,6 +1282,7 @@ public final class BluetensSim {
         tempo();
         maps(out);
         syncCheck();
+        groove();
         library(new File(System.getProperty("repo", ".")));
         if (fails > 0) {
             System.out.println(fails + " FAILED");

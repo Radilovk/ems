@@ -1366,6 +1366,13 @@ public final class BluetensScreen {
                 music.finishPaused();                          // ■ in a pause: the pads are stopped already
                 return;
             }
+            if (running && musicTab && music != null && music.grooveMode()) {
+                for (Pad p : pads) {
+                    p.link.shell.stop();
+                }
+                music.finishPaused();                          // the groove: the session is the music, not the pads
+                return;
+            }
             if (running) {
                 for (Pad p : pads) {
                     p.link.shell.stop();
@@ -1393,6 +1400,17 @@ public final class BluetensScreen {
                     p.link.shell.start(file, content);
                 }
             }
+            render();
+        }
+
+        /** "Ритъм" by the groove: the session starts with the music (the pads join on its beat). */
+        void beginMusic() {
+            running = true;
+            startedAt = System.currentTimeMillis();
+            fillPrograms();
+            fillMinutes();
+            main.postDelayed(new Tick(this), 1000);
+            music().started();
             render();
         }
 

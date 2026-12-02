@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 2149
+    .line 2167
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2150
+    .line 2168
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$LibraryLoaded;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
-    .line 2151
+    .line 2169
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$LibraryLoaded;->l:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLibrary$Lib;
 
-    .line 2152
+    .line 2170
     return-void
 .end method
 
@@ -47,7 +47,7 @@
     .registers 3
 
     .prologue
-    .line 2157
+    .line 2175
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$LibraryLoaded;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -57,15 +57,15 @@
     :try_end_7
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_7} :catch_8
 
-    .line 2161
+    .line 2179
     :goto_7
     return-void
 
-    .line 2158
+    .line 2176
     :catch_8
     move-exception v0
 
-    .line 2159
+    .line 2177
     const-string v1, "BluetensScreen.library"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V

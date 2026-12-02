@@ -7,8 +7,8 @@
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;,
-        Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$TubeEvents;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;,
+        Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$TubeEvents;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Source;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$YtAdd;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Add;,
@@ -46,6 +46,7 @@
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Added;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Ramp;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;,
+        Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$GrooveGo;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Render;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Rendered;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Sync;,
@@ -134,7 +135,33 @@
 
 .field feel:I
 
+.field grooveBeat:I
+
+.field grooveGen:I
+
+.field grooveOn:Z
+
+.field groovePending:Z
+
+.field grooveStartAt:J
+
+.field grooveStartNs:J
+
+.field grooveVar:I
+
 .field final heardCheck:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck;
+
+.field final keepStr:Ljava/util/HashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/HashMap",
+            "<",
+            "Ljava/lang/String;",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+.end field
 
 .field final lags:Ljava/util/ArrayList;
     .annotation system Ldalvik/annotation/Signature;
@@ -410,7 +437,7 @@
     .registers 1
 
     .prologue
-    .line 1871
+    .line 1962
     const/4 v0, -0x1
 
     sput v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->localLatency:I
@@ -430,10 +457,10 @@
 
     const/4 v2, 0x0
 
-    .line 186
+    .line 197
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 116
+    .line 120
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -444,136 +471,143 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->main:Landroid/os/Handler;
 
-    .line 120
+    .line 124
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->library:Ljava/util/List;
 
-    .line 122
+    .line 126
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytItems:Ljava/util/List;
 
-    .line 123
+    .line 127
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
-    .line 124
+    .line 128
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tracks:Ljava/util/Map;
 
-    .line 125
+    .line 129
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
-    .line 130
+    .line 134
     const-string v0, ""
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->signature:Ljava/lang/String;
 
-    .line 131
+    .line 135
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padHas:Ljava/util/Map;
 
-    .line 133
+    .line 137
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padFail:Ljava/util/Map;
 
-    .line 134
+    .line 138
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tries:Ljava/util/Map;
 
-    .line 147
+    .line 151
     iput v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pendingPart:I
 
-    .line 148
+    .line 152
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strongest:Ljava/util/Map;
 
-    .line 156
+    .line 160
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pauseStr:Ljava/util/Map;
 
-    .line 160
+    .line 164
     iput-boolean v8, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnSilent:Z
 
-    .line 174
+    .line 178
     iput v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastHeard:I
 
-    .line 183
+    .line 189
+    new-instance v0, Ljava/util/HashMap;
+
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+
+    iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->keepStr:Ljava/util/HashMap;
+
+    .line 194
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->thumbs:Ljava/util/Map;
 
-    .line 1861
+    .line 1952
     iput v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->seenStarts:I
 
-    .line 1868
+    .line 1959
     iput v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->switchedTo:I
 
-    .line 1869
+    .line 1960
     const/high16 v0, 0x3f800000    # 1.0f
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->rateNow:F
 
-    .line 1874
+    .line 1965
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck;
 
     invoke-direct {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->heardCheck:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck;
 
-    .line 1875
+    .line 1966
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;
 
     invoke-direct {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padClock:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;
 
-    .line 1876
+    .line 1967
     iput v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->clockSeq:I
 
-    .line 1882
+    .line 1973
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lags:Ljava/util/ArrayList;
 
-    .line 187
+    .line 198
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
-    .line 188
+    .line 199
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
@@ -582,12 +616,12 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->app:Landroid/content/Context;
 
-    .line 189
+    .line 200
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->prefs:Landroid/content/SharedPreferences;
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->prefs:Landroid/content/SharedPreferences;
 
-    .line 190
+    .line 201
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->prefs:Landroid/content/SharedPreferences;
 
     const-string v1, "bt_speaker_ms"
@@ -598,7 +632,7 @@
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->speakerMs:I
 
-    .line 191
+    .line 202
     new-instance v0, Ljava/io/File;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->app:Landroid/content/Context;
@@ -613,14 +647,14 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->maps:Ljava/io/File;
 
-    .line 192
+    .line 203
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;
 
     invoke-direct {v0, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->video:Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;
 
-    .line 193
+    .line 204
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->prefs:Landroid/content/SharedPreferences;
 
     const-string v1, "music_feel"
@@ -631,10 +665,10 @@
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->feel:I
 
-    .line 194
+    .line 205
     iput v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncMs:I
 
-    .line 195
+    .line 206
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->prefs:Landroid/content/SharedPreferences;
 
     const-string v1, "music_list"
@@ -655,17 +689,17 @@
 
     move v0, v2
 
-    :goto_d4
-    if-ge v0, v3, :cond_f4
+    :goto_db
+    if-ge v0, v3, :cond_fb
 
     aget-object v4, v1, v0
 
-    .line 196
+    .line 207
     invoke-virtual {v4}, Ljava/lang/String;->length()I
 
     move-result v5
 
-    if-lez v5, :cond_f1
+    if-lez v5, :cond_f8
 
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
@@ -675,9 +709,9 @@
 
     const/16 v6, 0xa
 
-    if-ge v5, v6, :cond_f1
+    if-ge v5, v6, :cond_f8
 
-    .line 197
+    .line 208
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-static {v4}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
@@ -686,14 +720,14 @@
 
     invoke-interface {v5, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 195
-    :cond_f1
+    .line 206
+    :cond_f8
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_d4
+    goto :goto_db
 
-    .line 200
-    :cond_f4
+    .line 211
+    :cond_fb
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->prefs:Landroid/content/SharedPreferences;
 
     const-string v1, "yt_items"
@@ -714,19 +748,19 @@
 
     move v1, v2
 
-    :goto_106
-    if-ge v1, v4, :cond_133
+    :goto_10d
+    if-ge v1, v4, :cond_13a
 
     aget-object v0, v3, v1
 
-    .line 201
+    .line 212
     const-string v5, "\t"
 
     invoke-virtual {v0, v5, v9}, Ljava/lang/String;->split(Ljava/lang/String;I)[Ljava/lang/String;
 
     move-result-object v0
 
-    .line 202
+    .line 213
     aget-object v5, v0, v2
 
     invoke-virtual {v5}, Ljava/lang/String;->length()I
@@ -735,9 +769,9 @@
 
     const/16 v6, 0xb
 
-    if-ne v5, v6, :cond_12c
+    if-ne v5, v6, :cond_133
 
-    .line 203
+    .line 214
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytItems:Ljava/util/List;
 
     new-array v6, v9, [Ljava/lang/String;
@@ -748,31 +782,31 @@
 
     array-length v7, v0
 
-    if-le v7, v8, :cond_130
+    if-le v7, v8, :cond_137
 
     aget-object v0, v0, v8
 
-    :goto_127
+    :goto_12e
     aput-object v0, v6, v8
 
     invoke-interface {v5, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 200
-    :cond_12c
+    .line 211
+    :cond_133
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0
 
-    goto :goto_106
+    goto :goto_10d
 
-    .line 203
-    :cond_130
+    .line 214
+    :cond_137
     const-string v0, ""
 
-    goto :goto_127
+    goto :goto_12e
 
-    .line 206
-    :cond_133
+    .line 217
+    :cond_13a
     return-void
 .end method
 
@@ -791,15 +825,15 @@
     .end annotation
 
     .prologue
-    .line 1732
+    .line 1800
     new-instance v6, Ljava/util/ArrayList;
 
     invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1733
+    .line 1801
     const/4 v1, 0x0
 
-    .line 1735
+    .line 1803
     const/4 v0, 0x0
 
     move v5, v0
@@ -814,7 +848,7 @@
 
     if-nez v1, :cond_88
 
-    .line 1736
+    .line 1804
     invoke-interface {p2, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
@@ -823,20 +857,20 @@
 
     iget-object v7, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->song:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
 
-    .line 1737
+    .line 1805
     invoke-virtual {v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;->ms()I
 
     move-result v3
 
-    .line 1738
+    .line 1806
     const/4 v2, 0x0
 
     move v4, v2
 
     :goto_1e
-    if-ge v4, v3, :cond_93
+    if-ge v4, v3, :cond_eb
 
-    .line 1739
+    .line 1807
     invoke-interface {v6}, Ljava/util/List;->size()I
 
     move-result v0
@@ -845,10 +879,10 @@
 
     if-lt v0, v2, :cond_2e
 
-    .line 1740
+    .line 1808
     const/4 v0, 0x1
 
-    .line 1735
+    .line 1803
     :goto_29
     add-int/lit8 v2, v5, 0x1
 
@@ -858,7 +892,7 @@
 
     goto :goto_8
 
-    .line 1743
+    .line 1811
     :cond_2e
     const v0, 0x1d4c0
 
@@ -870,7 +904,7 @@
 
     move v2, v3
 
-    .line 1744
+    .line 1812
     :goto_37
     invoke-interface {v6}, Ljava/util/List;->isEmpty()Z
 
@@ -888,29 +922,29 @@
 
     invoke-direct {v0, v8, v9, v10}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Frame;-><init>(III)V
 
-    .line 1746
+    .line 1814
     :goto_47
     new-instance v8, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;
 
     invoke-direct {v8}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;-><init>()V
 
-    .line 1747
+    .line 1815
     iput v5, v8, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->track:I
 
-    .line 1748
+    .line 1816
     iput v4, v8, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->fromMs:I
 
-    .line 1749
+    .line 1817
     iput v2, v8, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->toMs:I
 
-    .line 1750
+    .line 1818
     invoke-static {v7, v4, v2, p3, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic;->part(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;IIILcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Frame;)Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
 
     move-result-object v0
 
     iput-object v0, v8, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->r:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
 
-    .line 1751
+    .line 1819
     iget-object v0, v8, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->r:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->text:Ljava/lang/String;
@@ -921,7 +955,7 @@
 
     iput-object v0, v8, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->bytes:[B
 
-    .line 1752
+    .line 1820
     invoke-interface {v6}, Ljava/util/List;->size()I
 
     move-result v0
@@ -932,15 +966,15 @@
 
     iput-object v0, v8, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->file:Ljava/lang/String;
 
-    .line 1753
+    .line 1821
     invoke-interface {v6, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     move v4, v2
 
-    .line 1755
+    .line 1823
     goto :goto_1e
 
-    .line 1743
+    .line 1811
     :cond_71
     const v0, 0x1d4c0
 
@@ -950,7 +984,7 @@
 
     goto :goto_37
 
-    .line 1745
+    .line 1813
     :cond_77
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Frame;
 
@@ -966,17 +1000,143 @@
 
     goto :goto_47
 
-    .line 1757
+    .line 1825
     :catch_82
     move-exception v0
 
-    .line 1758
+    .line 1826
     const-string v2, "BluetensMusic.build"
 
     invoke-static {v2, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 1760
+    .line 1828
     :cond_88
+    invoke-interface {p2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v4
+
+    :goto_8c
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_e0
+
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
+
+    .line 1830
+    :try_start_98
+    iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->song:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
+
+    invoke-static {v2, p3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;->of(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;
+
+    move-result-object v5
+
+    .line 1831
+    if-eqz v5, :cond_d3
+
+    .line 1832
+    const/16 v2, 0x8
+
+    new-array v7, v2, [[B
+
+    .line 1833
+    const/4 v2, 0x0
+
+    move v3, v2
+
+    :goto_a6
+    const/4 v2, 0x2
+
+    if-ge v3, v2, :cond_c5
+
+    .line 1834
+    const/4 v2, 0x0
+
+    :goto_aa
+    const/4 v8, 0x4
+
+    if-ge v2, v8, :cond_c1
+
+    .line 1835
+    mul-int/lit8 v8, v3, 0x4
+
+    add-int/2addr v8, v2
+
+    invoke-virtual {v5, v3, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;->lok(II)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;
+
+    move-result-object v9
+
+    invoke-virtual {v9}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->build()Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-static {v9}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ascii(Ljava/lang/String;)[B
+
+    move-result-object v9
+
+    aput-object v9, v7, v8
+
+    .line 1834
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_aa
+
+    .line 1833
+    :cond_c1
+    add-int/lit8 v2, v3, 0x1
+
+    move v3, v2
+
+    goto :goto_a6
+
+    .line 1838
+    :cond_c5
+    iput-object v7, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->gBytes:[[B
+
+    .line 1839
+    iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->song:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
+
+    invoke-virtual {v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;->ms()I
+
+    move-result v2
+
+    invoke-virtual {v5, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;->view(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
+
+    move-result-object v2
+
+    iput-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->gView:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
+
+    .line 1841
+    :cond_d3
+    iput-object v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->groove:Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;
+    :try_end_d5
+    .catch Ljava/lang/Throwable; {:try_start_98 .. :try_end_d5} :catch_d6
+
+    goto :goto_8c
+
+    .line 1842
+    :catch_d6
+    move-exception v2
+
+    .line 1843
+    const/4 v3, 0x0
+
+    iput-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->groove:Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;
+
+    .line 1844
+    const-string v0, "BluetensGroove"
+
+    invoke-static {v0, v2}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    goto :goto_8c
+
+    .line 1847
+    :cond_e0
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->main:Landroid/os/Handler;
 
     new-instance v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Built;
@@ -985,20 +1145,20 @@
 
     invoke-virtual {v0, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1761
+    .line 1848
     return-void
 
-    :cond_93
+    :cond_eb
     move v0, v1
 
-    goto :goto_29
+    goto/16 :goto_29
 .end method
 
 .method static file(I)Ljava/lang/String;
     .registers 2
 
     .prologue
-    .line 218
+    .line 229
     rem-int/lit8 v0, p0, 0x2
 
     if-nez v0, :cond_7
@@ -1014,18 +1174,42 @@
     goto :goto_6
 .end method
 
+.method static g(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;
+    .registers 2
+
+    .prologue
+    .line 2529
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->groove:Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;
+
+    return-object v0
+.end method
+
+.method static gFile(III)Ljava/lang/String;
+    .registers 4
+
+    .prologue
+    .line 274
+    rem-int/lit8 v0, p0, 0x2
+
+    invoke-static {v0, p1, p2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;->file(III)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
 .method static hasVideo(Landroid/content/Context;Landroid/net/Uri;)Z
     .registers 7
 
     .prologue
     const/4 v0, 0x0
 
-    .line 1663
+    .line 1731
     new-instance v2, Landroid/media/MediaExtractor;
 
     invoke-direct {v2}, Landroid/media/MediaExtractor;-><init>()V
 
-    .line 1665
+    .line 1733
     const/4 v1, 0x0
 
     :try_start_7
@@ -1033,7 +1217,7 @@
 
     move v1, v0
 
-    .line 1666
+    .line 1734
     :goto_b
     invoke-virtual {v2}, Landroid/media/MediaExtractor;->getTrackCount()I
 
@@ -1041,7 +1225,7 @@
 
     if-ge v1, v3, :cond_2d
 
-    .line 1667
+    .line 1735
     invoke-virtual {v2, v1}, Landroid/media/MediaExtractor;->getTrackFormat(I)Landroid/media/MediaFormat;
 
     move-result-object v3
@@ -1052,7 +1236,7 @@
 
     move-result-object v3
 
-    .line 1668
+    .line 1736
     if-eqz v3, :cond_2a
 
     const-string v4, "video/"
@@ -1066,33 +1250,33 @@
 
     if-eqz v3, :cond_2a
 
-    .line 1669
+    .line 1737
     const/4 v0, 0x1
 
-    .line 1674
+    .line 1742
     invoke-virtual {v2}, Landroid/media/MediaExtractor;->release()V
 
-    .line 1676
+    .line 1744
     :goto_29
     return v0
 
-    .line 1666
+    .line 1734
     :cond_2a
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_b
 
-    .line 1674
+    .line 1742
     :cond_2d
     invoke-virtual {v2}, Landroid/media/MediaExtractor;->release()V
 
     goto :goto_29
 
-    .line 1672
+    .line 1740
     :catch_31
     move-exception v1
 
-    .line 1674
+    .line 1742
     invoke-virtual {v2}, Landroid/media/MediaExtractor;->release()V
 
     goto :goto_29
@@ -1102,7 +1286,7 @@
 
     invoke-virtual {v2}, Landroid/media/MediaExtractor;->release()V
 
-    .line 1675
+    .line 1743
     throw v0
 .end method
 
@@ -1110,10 +1294,10 @@
     .registers 10
 
     .prologue
-    .line 903
+    .line 968
     const/4 v1, 0x0
 
-    .line 904
+    .line 969
     new-instance v2, Ljava/io/File;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->maps:Ljava/io/File;
@@ -1144,7 +1328,7 @@
 
     invoke-direct {v2, v0, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 906
+    .line 971
     :try_start_21
     invoke-virtual {v2}, Ljava/io/File;->isFile()Z
 
@@ -1152,7 +1336,7 @@
 
     if-nez v0, :cond_85
 
-    .line 907
+    .line 972
     new-instance v0, Ljava/net/URL;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1187,37 +1371,37 @@
 
     check-cast v0, Ljava/net/HttpURLConnection;
 
-    .line 908
+    .line 973
     const/16 v3, 0x1770
 
     invoke-virtual {v0, v3}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    .line 909
+    .line 974
     const/16 v3, 0x1770
 
     invoke-virtual {v0, v3}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    .line 910
+    .line 975
     invoke-virtual {v0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v0
 
-    .line 911
+    .line 976
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->maps:Ljava/io/File;
 
     invoke-virtual {v3}, Ljava/io/File;->mkdirs()Z
 
-    .line 912
+    .line 977
     new-instance v3, Ljava/io/FileOutputStream;
 
     invoke-direct {v3, v2}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
-    .line 913
+    .line 978
     const/16 v4, 0x2000
 
     new-array v4, v4, [B
 
-    .line 915
+    .line 980
     :goto_67
     invoke-virtual {v0, v4}, Ljava/io/InputStream;->read([B)I
 
@@ -1225,7 +1409,7 @@
 
     if-lez v5, :cond_7f
 
-    .line 916
+    .line 981
     const/4 v6, 0x0
 
     invoke-virtual {v3, v4, v6, v5}, Ljava/io/FileOutputStream;->write([BII)V
@@ -1234,13 +1418,13 @@
 
     goto :goto_67
 
-    .line 922
+    .line 987
     :catch_72
     move-exception v0
 
     move-object v0, v1
 
-    .line 924
+    .line 989
     :goto_74
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->main:Landroid/os/Handler;
 
@@ -1250,18 +1434,18 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 925
+    .line 990
     return-void
 
-    .line 918
+    .line 983
     :cond_7f
     :try_start_7f
     invoke-virtual {v3}, Ljava/io/FileOutputStream;->close()V
 
-    .line 919
+    .line 984
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
 
-    .line 921
+    .line 986
     :cond_85
     invoke-virtual {v2}, Ljava/io/File;->getPath()Ljava/lang/String;
 
@@ -1280,10 +1464,10 @@
     .registers 6
 
     .prologue
-    .line 1518
+    .line 1586
     const/4 v0, 0x0
 
-    .line 1520
+    .line 1588
     :try_start_1
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->app:Landroid/content/Context;
 
@@ -1293,7 +1477,7 @@
 
     move-result-object v0
 
-    .line 1524
+    .line 1592
     :goto_7
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->main:Landroid/os/Handler;
 
@@ -1303,14 +1487,14 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1525
+    .line 1593
     return-void
 
-    .line 1521
+    .line 1589
     :catch_12
     move-exception v1
 
-    .line 1522
+    .line 1590
     const-string v2, "BluetensMusic.readFile"
 
     invoke-static {v2, v1}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -1322,10 +1506,10 @@
     .registers 13
 
     .prologue
-    .line 2298
+    .line 2681
     const/4 v0, 0x0
 
-    .line 2300
+    .line 2683
     :try_start_1
     iget-object v1, p2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->song:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
 
@@ -1359,7 +1543,7 @@
 
     move-result-object v0
 
-    .line 2305
+    .line 2688
     :goto_1f
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->main:Landroid/os/Handler;
 
@@ -1369,14 +1553,14 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 2306
+    .line 2689
     return-void
 
-    .line 2302
+    .line 2685
     :catch_2a
     move-exception v1
 
-    .line 2303
+    .line 2686
     const-string v2, "BluetensMusic.resync"
 
     invoke-static {v2, v1}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -1388,10 +1572,10 @@
     .registers 8
 
     .prologue
-    .line 1314
+    .line 1382
     const-string v1, ""
 
-    .line 1316
+    .line 1384
     :try_start_2
     new-instance v0, Ljava/net/URL;
 
@@ -1415,39 +1599,39 @@
 
     invoke-direct {v0, v2}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
 
-    .line 1317
+    .line 1385
     invoke-virtual {v0}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
 
     move-result-object v0
 
     check-cast v0, Ljava/net/HttpURLConnection;
 
-    .line 1318
+    .line 1386
     const/16 v2, 0x1770
 
     invoke-virtual {v0, v2}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    .line 1319
+    .line 1387
     const/16 v2, 0x1770
 
     invoke-virtual {v0, v2}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    .line 1320
+    .line 1388
     invoke-virtual {v0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v0
 
-    .line 1321
+    .line 1389
     new-instance v2, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v2}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 1322
+    .line 1390
     const/16 v3, 0x1000
 
     new-array v3, v3, [B
 
-    .line 1324
+    .line 1392
     :goto_37
     invoke-virtual {v0, v3}, Ljava/io/InputStream;->read([B)I
 
@@ -1455,7 +1639,7 @@
 
     if-lez v4, :cond_4f
 
-    .line 1325
+    .line 1393
     const/4 v5, 0x0
 
     invoke-virtual {v2, v3, v5, v4}, Ljava/io/ByteArrayOutputStream;->write([BII)V
@@ -1464,13 +1648,13 @@
 
     goto :goto_37
 
-    .line 1329
+    .line 1397
     :catch_42
     move-exception v0
 
     move-object v0, v1
 
-    .line 1331
+    .line 1399
     :goto_44
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->main:Landroid/os/Handler;
 
@@ -1480,15 +1664,15 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1332
+    .line 1400
     return-void
 
-    .line 1327
+    .line 1395
     :cond_4f
     :try_start_4f
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
 
-    .line 1328
+    .line 1396
     new-instance v0, Lorg/json/JSONObject;
 
     const-string v3, "UTF-8"
@@ -1516,7 +1700,7 @@
     .registers 3
 
     .prologue
-    .line 209
+    .line 220
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -1528,22 +1712,22 @@
     .registers 19
 
     .prologue
-    .line 1615
+    .line 1683
     new-instance v9, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
     invoke-direct {v9}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;-><init>()V
 
-    .line 1616
+    .line 1684
     move-object/from16 v0, p1
 
     iput-object v0, v9, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->uri:Landroid/net/Uri;
 
-    .line 1617
+    .line 1685
     move-object/from16 v0, p2
 
     iput-object v0, v9, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->name:Ljava/lang/String;
 
-    .line 1618
+    .line 1686
     const-string v2, "yt"
 
     invoke-virtual/range {p1 .. p1}, Landroid/net/Uri;->getScheme()Ljava/lang/String;
@@ -1554,17 +1738,17 @@
 
     move-result v10
 
-    .line 1619
+    .line 1687
     if-eqz v10, :cond_1f
 
-    .line 1620
+    .line 1688
     invoke-virtual/range {p1 .. p1}, Landroid/net/Uri;->getSchemeSpecificPart()Ljava/lang/String;
 
     move-result-object v2
 
     iput-object v2, v9, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->yt:Ljava/lang/String;
 
-    .line 1623
+    .line 1691
     :cond_1f
     :try_start_1f
     invoke-virtual/range {p1 .. p1}, Landroid/net/Uri;->toString()Ljava/lang/String;
@@ -1575,7 +1759,7 @@
 
     move-result-object v3
 
-    .line 1624
+    .line 1692
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->maps:Ljava/io/File;
@@ -1584,7 +1768,7 @@
 
     move-result-object v2
 
-    .line 1625
+    .line 1693
     if-nez v2, :cond_4a
 
     if-eqz v10, :cond_4a
@@ -1601,7 +1785,7 @@
 
     if-eqz v4, :cond_4a
 
-    .line 1626
+    .line 1694
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->maps:Ljava/io/File;
@@ -1610,16 +1794,16 @@
 
     move-result-object v2
 
-    .line 1627
+    .line 1695
     const/4 v4, 0x1
 
     iput-boolean v4, v9, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->fromLibrary:Z
 
-    .line 1629
+    .line 1697
     :cond_4a
     if-nez v10, :cond_58
 
-    .line 1630
+    .line 1698
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->app:Landroid/content/Context;
@@ -1632,11 +1816,11 @@
 
     iput-boolean v4, v9, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->video:Z
 
-    .line 1632
+    .line 1700
     :cond_58
     if-eqz v2, :cond_77
 
-    .line 1633
+    .line 1701
     iget-object v3, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps$Map;->db:[F
 
     iget-object v4, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps$Map;->rhythm:[F
@@ -1654,7 +1838,7 @@
     .catch Ljava/io/IOException; {:try_start_1f .. :try_end_68} :catch_d5
     .catch Ljava/lang/Throwable; {:try_start_1f .. :try_end_68} :catch_e0
 
-    .line 1659
+    .line 1727
     :cond_68
     :goto_68
     move-object/from16 v0, p0
@@ -1669,14 +1853,14 @@
 
     invoke-virtual {v2, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1660
+    .line 1728
     return-void
 
-    .line 1634
+    .line 1702
     :cond_77
     if-nez v10, :cond_68
 
-    .line 1635
+    .line 1703
     :try_start_79
     move-object/from16 v0, p0
 
@@ -1688,7 +1872,7 @@
 
     move-result-object v11
 
-    .line 1636
+    .line 1704
     if-eqz v11, :cond_dc
 
     iget v2, v11, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;->length:I
@@ -1697,19 +1881,19 @@
 
     if-le v2, v4, :cond_dc
 
-    .line 1637
+    .line 1705
     iget v8, v11, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;->length:I
 
-    .line 1638
+    .line 1706
     new-array v5, v8, [F
 
-    .line 1639
+    .line 1707
     new-array v6, v8, [F
 
-    .line 1640
+    .line 1708
     new-array v7, v8, [F
 
-    .line 1641
+    .line 1709
     const/4 v2, 0x0
 
     move v4, v2
@@ -1717,14 +1901,14 @@
     :goto_94
     if-ge v4, v8, :cond_c5
 
-    .line 1642
+    .line 1710
     iget-object v2, v11, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;->loudRms:[F
 
     aget v2, v2, v4
 
     float-to-double v12, v2
 
-    .line 1643
+    .line 1711
     const-wide/16 v14, 0x0
 
     cmpl-double v2, v12, v14
@@ -1744,14 +1928,14 @@
     :goto_a9
     aput v2, v5, v4
 
-    .line 1644
+    .line 1712
     iget-object v2, v11, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;->rhythm:[F
 
     aget v2, v2, v4
 
     aput v2, v6, v4
 
-    .line 1645
+    .line 1713
     iget-object v2, v11, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;->tone:[F
 
     if-eqz v2, :cond_c2
@@ -1763,26 +1947,26 @@
     :goto_b9
     aput v2, v7, v4
 
-    .line 1641
+    .line 1709
     add-int/lit8 v2, v4, 0x1
 
     move v4, v2
 
     goto :goto_94
 
-    .line 1643
+    .line 1711
     :cond_bf
     const/high16 v2, -0x3d380000    # -100.0f
 
     goto :goto_a9
 
-    .line 1645
+    .line 1713
     :cond_c2
     const/high16 v2, 0x3f000000    # 0.5f
 
     goto :goto_b9
 
-    .line 1647
+    .line 1715
     :cond_c5
     move-object/from16 v0, p0
 
@@ -1792,7 +1976,7 @@
 
     invoke-static/range {v2 .. v8}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps;->save(Ljava/io/File;Ljava/lang/String;Ljava/lang/String;[F[F[FI)V
 
-    .line 1648
+    .line 1716
     invoke-static {v5, v6, v7, v8}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic;->analyse([F[F[FI)Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
 
     move-result-object v2
@@ -1804,11 +1988,11 @@
 
     goto :goto_68
 
-    .line 1653
+    .line 1721
     :catch_d5
     move-exception v2
 
-    .line 1654
+    .line 1722
     if-nez v10, :cond_ed
 
     const/4 v2, 0x1
@@ -1818,7 +2002,7 @@
 
     goto :goto_68
 
-    .line 1650
+    .line 1718
     :cond_dc
     const/4 v2, 0x1
 
@@ -1830,16 +2014,16 @@
 
     goto :goto_68
 
-    .line 1655
+    .line 1723
     :catch_e0
     move-exception v2
 
-    .line 1656
+    .line 1724
     const-string v3, "BluetensMusic.analyse"
 
     invoke-static {v3, v2}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 1657
+    .line 1725
     if-nez v10, :cond_ef
 
     const/4 v2, 0x1
@@ -1849,13 +2033,13 @@
 
     goto/16 :goto_68
 
-    .line 1654
+    .line 1722
     :cond_ed
     const/4 v2, 0x0
 
     goto :goto_d9
 
-    .line 1657
+    .line 1725
     :cond_ef
     const/4 v2, 0x0
 
@@ -1866,7 +2050,7 @@
     .registers 3
 
     .prologue
-    .line 248
+    .line 306
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1898,18 +2082,18 @@
     .registers 3
 
     .prologue
-    .line 1820
+    .line 1911
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
 
     if-eqz v0, :cond_7
 
-    .line 1824
+    .line 1915
     :goto_6
     return-void
 
-    .line 1823
+    .line 1914
     :cond_7
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -1928,18 +2112,18 @@
     .registers 4
 
     .prologue
-    .line 1827
+    .line 1918
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->closed:Z
 
     if-eqz v0, :cond_7
 
-    .line 1838
+    .line 1929
     :goto_6
     return-void
 
-    .line 1830
+    .line 1921
     :cond_7
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -1951,7 +2135,7 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->library:Ljava/util/List;
 
-    .line 1831
+    .line 1922
     if-eqz p1, :cond_2e
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
@@ -1972,23 +2156,23 @@
 
     if-ge v0, v1, :cond_2e
 
-    .line 1832
+    .line 1923
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1833
+    .line 1924
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->changed()V
 
     goto :goto_6
 
-    .line 1836
+    .line 1927
     :cond_2e
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 1837
+    .line 1928
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
@@ -2000,24 +2184,24 @@
     .registers 4
 
     .prologue
-    .line 1680
+    .line 1748
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->closed:Z
 
     if-eqz v0, :cond_7
 
-    .line 1697
+    .line 1765
     :goto_6
     return-void
 
-    .line 1683
+    .line 1751
     :cond_7
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->reading:Landroid/net/Uri;
 
-    .line 1684
+    .line 1752
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->name:Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -2026,7 +2210,7 @@
 
     if-nez v0, :cond_22
 
-    .line 1685
+    .line 1753
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->yt:Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -2044,7 +2228,7 @@
     :goto_20
     iput-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->name:Ljava/lang/String;
 
-    .line 1687
+    .line 1755
     :cond_22
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tracks:Ljava/util/Map;
 
@@ -2056,21 +2240,21 @@
 
     invoke-interface {v0, v1, p1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1688
+    .line 1756
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->rebuild()V
 
-    .line 1689
+    .line 1757
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->readNext()V
 
-    .line 1690
+    .line 1758
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->reading:Landroid/net/Uri;
 
     if-nez v0, :cond_3a
 
-    .line 1691
+    .line 1759
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->autoLearn()V
 
-    .line 1693
+    .line 1761
     :cond_3a
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -2078,12 +2262,12 @@
 
     if-nez v0, :cond_45
 
-    .line 1694
+    .line 1762
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 1696
+    .line 1764
     :cond_45
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -2091,7 +2275,7 @@
 
     goto :goto_6
 
-    .line 1685
+    .line 1753
     :cond_4b
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->uri:Landroid/net/Uri;
 
@@ -2106,7 +2290,7 @@
     .registers 3
 
     .prologue
-    .line 2397
+    .line 2784
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->measuredLatency()I
 
     move-result v0
@@ -2122,7 +2306,7 @@
     .registers 4
 
     .prologue
-    .line 1135
+    .line 1200
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
@@ -2149,12 +2333,12 @@
 
     if-eqz v0, :cond_1b
 
-    .line 1145
+    .line 1210
     :cond_1a
     :goto_1a
     return-void
 
-    .line 1138
+    .line 1203
     :cond_1b
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
@@ -2175,7 +2359,7 @@
 
     check-cast v0, Landroid/net/Uri;
 
-    .line 1139
+    .line 1204
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tracks:Ljava/util/Map;
 
     invoke-virtual {v0}, Landroid/net/Uri;->toString()Ljava/lang/String;
@@ -2188,7 +2372,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 1140
+    .line 1205
     if-eqz v0, :cond_21
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->yt:Ljava/lang/String;
@@ -2211,7 +2395,7 @@
 
     if-nez v2, :cond_21
 
-    .line 1141
+    .line 1206
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->yt:Ljava/lang/String;
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learn(Ljava/lang/String;)V
@@ -2232,7 +2416,7 @@
     .end annotation
 
     .prologue
-    .line 1764
+    .line 1851
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->buildToken:I
 
     if-ne p1, v0, :cond_a
@@ -2243,33 +2427,33 @@
 
     if-eqz v0, :cond_b
 
-    .line 1784
+    .line 1871
     :cond_a
     :goto_a
     return-void
 
-    .line 1767
+    .line 1854
     :cond_b
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->building:Z
 
-    .line 1768
+    .line 1855
     iput-boolean p3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->cut:Z
 
-    .line 1769
+    .line 1856
     invoke-interface {p2}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
 
     if-nez v0, :cond_a
 
-    .line 1772
+    .line 1859
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1773
+    .line 1860
     invoke-interface {p2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
@@ -2287,7 +2471,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;
 
-    .line 1774
+    .line 1861
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->r:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->text:Ljava/lang/String;
@@ -2306,40 +2490,40 @@
 
     goto :goto_1f
 
-    .line 1776
+    .line 1863
     :cond_3d
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padFail:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->clear()V
 
-    .line 1777
+    .line 1864
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tries:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->clear()V
 
-    .line 1778
+    .line 1865
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
-    .line 1779
+    .line 1866
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->signature:Ljava/lang/String;
 
-    .line 1780
+    .line 1867
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
 
     if-nez v0, :cond_5a
 
-    .line 1781
+    .line 1868
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 1783
+    .line 1870
     :cond_5a
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -2352,7 +2536,7 @@
     .registers 2
 
     .prologue
-    .line 2467
+    .line 2854
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
@@ -2391,7 +2575,7 @@
     .registers 5
 
     .prologue
-    .line 504
+    .line 569
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v1, 0x43380000    # 184.0f
@@ -2404,10 +2588,10 @@
 
     invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 505
+    .line 570
     if-lez p1, :cond_16
 
-    .line 506
+    .line 571
     const/high16 v1, 0x41400000    # 12.0f
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -2416,7 +2600,7 @@
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 508
+    .line 573
     :cond_16
     return-object v0
 .end method
@@ -2425,12 +2609,12 @@
     .registers 5
 
     .prologue
-    .line 1571
+    .line 1639
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1572
+    .line 1640
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -2450,7 +2634,7 @@
 
     check-cast v0, Landroid/net/Uri;
 
-    .line 1573
+    .line 1641
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -2461,7 +2645,7 @@
 
     goto :goto_b
 
-    .line 1575
+    .line 1643
     :cond_21
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->prefs:Landroid/content/SharedPreferences;
 
@@ -2481,30 +2665,30 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 1576
+    .line 1644
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->rebuild()V
 
-    .line 1577
+    .line 1645
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->readNext()V
 
-    .line 1578
+    .line 1646
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     const/4 v1, 0x0
 
     iput-boolean v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->finished:Z
 
-    .line 1579
+    .line 1647
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 1580
+    .line 1648
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
 
-    .line 1581
+    .line 1649
     return-void
 .end method
 
@@ -2518,15 +2702,15 @@
 
     const/4 v7, 0x1
 
-    .line 2147
+    .line 2265
     if-nez p1, :cond_8
 
-    .line 2180
+    .line 2298
     :cond_7
     :goto_7
     return-void
 
-    .line 2150
+    .line 2268
     :cond_8
     iget v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->statSeq:I
 
@@ -2534,12 +2718,12 @@
 
     if-eq v0, v1, :cond_2d
 
-    .line 2151
+    .line 2269
     iget v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->statSeq:I
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->clockSeq:I
 
-    .line 2152
+    .line 2270
     iget-wide v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->statSentNs:J
 
     iget-wide v2, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->startedNs:J
@@ -2556,7 +2740,7 @@
 
     if-lez v0, :cond_2d
 
-    .line 2153
+    .line 2271
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padClock:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;
 
     iget-wide v2, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->statSentNs:J
@@ -2567,13 +2751,13 @@
 
     invoke-virtual/range {v1 .. v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;->sample(JJI)V
 
-    .line 2156
+    .line 2274
     :cond_2d
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v2
 
-    .line 2157
+    .line 2275
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->seg:I
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
@@ -2594,7 +2778,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;
 
-    .line 2158
+    .line 2276
     :goto_45
     if-eqz v0, :cond_e1
 
@@ -2618,7 +2802,7 @@
 
     add-int/lit8 v4, v4, 0x1
 
-    .line 2159
+    .line 2277
     invoke-interface {v0, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
@@ -2645,7 +2829,7 @@
 
     move v0, v7
 
-    .line 2160
+    .line 2278
     :goto_73
     iget-wide v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->nextStatAt:J
 
@@ -2667,13 +2851,13 @@
 
     if-eqz v0, :cond_95
 
-    .line 2161
+    .line 2279
     iput-boolean v7, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->quietStat:Z
 
-    .line 2162
+    .line 2280
     invoke-virtual {p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->statQuery()V
 
-    .line 2163
+    .line 2281
     const-wide/16 v0, 0xe6
 
     add-long/2addr v0, v2
@@ -2686,7 +2870,7 @@
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->nextStatAt:J
 
-    .line 2165
+    .line 2283
     :cond_95
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padClock:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;
 
@@ -2694,7 +2878,7 @@
 
     move-result v0
 
-    .line 2166
+    .line 2284
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padClock:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;
 
     iget v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;->samples:I
@@ -2717,7 +2901,7 @@
 
     if-gt v0, v1, :cond_7
 
-    .line 2167
+    .line 2285
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padClock:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;
 
     invoke-virtual {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;->centreNs()J
@@ -2732,7 +2916,7 @@
 
     long-to-int v1, v2
 
-    .line 2168
+    .line 2286
     invoke-static {v1}, Ljava/lang/Math;->abs(I)I
 
     move-result v2
@@ -2741,15 +2925,15 @@
 
     if-le v2, v3, :cond_e3
 
-    .line 2169
+    .line 2287
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->clockWarned:Z
 
     if-nez v0, :cond_7
 
-    .line 2170
+    .line 2288
     iput-boolean v7, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->clockWarned:Z
 
-    .line 2171
+    .line 2289
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     const-string v2, "\u23f1 \u0447\u0430\u0441\u043e\u0432\u043d\u0438\u043a\u044a\u0442 \u043d\u0430 \u043f\u0430\u0434\u0430 \u043a\u0430\u0437\u0432\u0430 \u0441\u0442\u0430\u0440\u0442 \u0441 %+d ms \u2014 \u0442\u0432\u044a\u0440\u0434\u0435 \u0434\u0430\u043b\u0435\u0447, \u043d\u0435 \u043f\u0438\u043f\u0430\u043c"
@@ -2770,7 +2954,7 @@
 
     goto/16 :goto_7
 
-    .line 2157
+    .line 2275
     :cond_de
     const/4 v0, 0x0
 
@@ -2779,10 +2963,10 @@
     :cond_e1
     move v0, v8
 
-    .line 2159
+    .line 2277
     goto :goto_73
 
-    .line 2173
+    .line 2291
     :cond_e3
     invoke-static {v1}, Ljava/lang/Math;->abs(I)I
 
@@ -2792,7 +2976,7 @@
 
     if-le v2, v3, :cond_7
 
-    .line 2174
+    .line 2292
     iget-wide v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padNs:J
 
     int-to-long v4, v1
@@ -2803,10 +2987,10 @@
 
     iput-wide v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padNs:J
 
-    .line 2175
+    .line 2293
     iput v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->clockFixMs:I
 
-    .line 2176
+    .line 2294
     sget-object v2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     const-string v3, "\u23f1 \u0447\u0430\u0441\u043e\u0432\u043d\u0438\u043a\u044a\u0442 \u043d\u0430 \u043f\u0430\u0434\u0430: \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0430\u0442\u0430 \u0435 \u0442\u0440\u044a\u0433\u043d\u0430\u043b\u0430 \u0441 %+d ms \u0441\u043f\u0440\u044f\u043c\u043e \u201eok\u201c \u2192 \u043f\u043e\u043f\u0440\u0430\u0432\u0435\u043d\u043e (\u043f\u0440\u043e\u0437\u043e\u0440\u0435\u0446 %d ms, %d \u043e\u0442\u0433\u043e\u0432\u043e\u0440\u0430)"
@@ -2815,7 +2999,7 @@
 
     new-array v4, v4, [Ljava/lang/Object;
 
-    .line 2177
+    .line 2295
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v1
@@ -2840,7 +3024,7 @@
 
     aput-object v1, v4, v0
 
-    .line 2176
+    .line 2294
     invoke-static {v2, v3, v4}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
@@ -2864,12 +3048,12 @@
 
     const/4 v6, 0x0
 
-    .line 2187
+    .line 2305
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->current()Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
     move-result-object v0
 
-    .line 2188
+    .line 2306
     if-eqz v0, :cond_1c
 
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->song:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
@@ -2888,12 +3072,12 @@
 
     if-nez v1, :cond_1d
 
-    .line 2226
+    .line 2344
     :cond_1c
     :goto_1c
     return-void
 
-    .line 2191
+    .line 2309
     :cond_1d
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
@@ -2903,24 +3087,24 @@
 
     if-eq v1, v2, :cond_3e
 
-    .line 2192
+    .line 2310
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->heardCheck:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck;->clear()V
 
-    .line 2193
+    .line 2311
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lags:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 2194
+    .line 2312
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->heardCheck:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck;
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->listen(Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck;)V
 
-    .line 2195
+    .line 2313
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v0
@@ -2931,25 +3115,25 @@
 
     goto :goto_1c
 
-    .line 2198
+    .line 2316
     :cond_3e
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v2
 
-    .line 2199
+    .line 2317
     iget-wide v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->nextHearAt:J
 
     cmp-long v1, v2, v4
 
     if-ltz v1, :cond_1c
 
-    .line 2202
+    .line 2320
     add-long/2addr v2, v10
 
     iput-wide v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->nextHearAt:J
 
-    .line 2203
+    .line 2321
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->heardCheck:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck;
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->song:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
@@ -2968,14 +3152,14 @@
 
     move-result v1
 
-    .line 2204
+    .line 2322
     invoke-static {v1}, Ljava/lang/Float;->isNaN(F)Z
 
     move-result v0
 
     if-eqz v0, :cond_85
 
-    .line 2205
+    .line 2323
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     const-string v1, "\ud83d\udc42 \u0437\u0432\u0443\u043a\u044a\u0442 \u0441\u0440\u0435\u0449\u0443 \u043a\u0430\u0440\u0442\u0430\u0442\u0430: \u043e\u0449\u0435 \u043d\u044f\u043c\u0430 \u044f\u0441\u0435\u043d \u043e\u0442\u0433\u043e\u0432\u043e\u0440 (\u0441\u044a\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435 %.2f, %d \u043e\u0442\u0447\u0435\u0442\u0430)"
@@ -2986,7 +3170,7 @@
 
     iget v3, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck;->quality:F
 
-    .line 2206
+    .line 2324
     invoke-static {v3}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
 
     move-result-object v3
@@ -3003,7 +3187,7 @@
 
     aput-object v3, v2, v7
 
-    .line 2205
+    .line 2323
     invoke-static {v0, v1, v2}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
@@ -3012,7 +3196,7 @@
 
     goto :goto_1c
 
-    .line 2209
+    .line 2327
     :cond_85
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lags:Ljava/util/ArrayList;
 
@@ -3022,7 +3206,7 @@
 
     invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 2210
+    .line 2328
     :goto_8e
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lags:Ljava/util/ArrayList;
 
@@ -3034,14 +3218,14 @@
 
     if-le v0, v2, :cond_9d
 
-    .line 2211
+    .line 2329
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lags:Ljava/util/ArrayList;
 
     invoke-virtual {v0, v6}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
 
     goto :goto_8e
 
-    .line 2213
+    .line 2331
     :cond_9d
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lags:Ljava/util/ArrayList;
 
@@ -3051,17 +3235,17 @@
 
     if-lt v0, v9, :cond_106
 
-    .line 2214
+    .line 2332
     new-instance v2, Ljava/util/ArrayList;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lags:Ljava/util/ArrayList;
 
     invoke-direct {v2, v0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    .line 2215
+    .line 2333
     invoke-static {v2}, Ljava/util/Collections;->sort(Ljava/util/List;)V
 
-    .line 2216
+    .line 2334
     invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
 
     move-result v0
@@ -3078,7 +3262,7 @@
 
     move-result v3
 
-    .line 2217
+    .line 2335
     invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
 
     move-result v0
@@ -3107,12 +3291,12 @@
 
     sub-float v0, v4, v0
 
-    .line 2218
+    .line 2336
     invoke-static {v3}, Ljava/lang/Math;->round(F)I
 
     move-result v2
 
-    .line 2219
+    .line 2337
     const/high16 v3, 0x42700000    # 60.0f
 
     cmpg-float v0, v0, v3
@@ -3131,7 +3315,7 @@
 
     if-le v0, v3, :cond_106
 
-    .line 2220
+    .line 2338
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     const-string v3, "\ud83d\udc42 \u0437\u0432\u0443\u043a\u044a\u0442 \u0441\u0440\u0435\u0449\u0443 \u043a\u0430\u0440\u0442\u0430\u0442\u0430: \u043a\u0430\u0440\u0442\u0430\u0442\u0430 \u0435 \u0441 %+d ms \u2192 \u043f\u043e\u043f\u0440\u0430\u0432\u0435\u043d\u043e"
@@ -3150,10 +3334,10 @@
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
 
-    .line 2221
+    .line 2339
     iput v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mapDelta:I
 
-    .line 2224
+    .line 2342
     :cond_106
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
@@ -3171,7 +3355,7 @@
 
     iget v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck;->quality:F
 
-    .line 2225
+    .line 2343
     invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
 
     move-result-object v1
@@ -3186,7 +3370,7 @@
 
     aput-object v1, v3, v8
 
-    .line 2224
+    .line 2342
     invoke-static {v0, v2, v3}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
@@ -3200,24 +3384,24 @@
     .registers 2
 
     .prologue
-    .line 1563
+    .line 1631
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
 
     if-eqz v0, :cond_7
 
-    .line 1568
+    .line 1636
     :goto_6
     return-void
 
-    .line 1566
+    .line 1634
     :cond_7
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 1567
+    .line 1635
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->changed()V
 
     goto :goto_6
@@ -3227,25 +3411,25 @@
     .registers 2
 
     .prologue
-    .line 2607
+    .line 3038
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->stopped()V
 
-    .line 2608
+    .line 3039
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     if-eqz v0, :cond_f
 
-    .line 2609
+    .line 3040
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->destroy()V
 
-    .line 2610
+    .line 3041
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
-    .line 2612
+    .line 3043
     :cond_f
     return-void
 .end method
@@ -3254,39 +3438,52 @@
     .registers 8
 
     .prologue
-    .line 2339
+    .line 2722
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     if-eq p1, v0, :cond_5
 
-    .line 2378
+    .line 2765
     :cond_4
     :goto_4
     return-void
 
-    .line 2342
+    .line 2725
     :cond_5
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveMode()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_f
+
+    .line 2726
+    invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveNext(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;)V
+
+    goto :goto_4
+
+    .line 2729
+    :cond_f
     instance-of v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;
 
-    if-nez v0, :cond_c
+    if-nez v0, :cond_16
 
-    .line 2343
+    .line 2730
     invoke-virtual {p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->release()V
 
-    .line 2345
-    :cond_c
+    .line 2732
+    :cond_16
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->song:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->song:I
 
-    .line 2346
+    .line 2733
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->playing:Z
 
-    .line 2347
+    .line 2734
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->song:I
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
@@ -3295,14 +3492,14 @@
 
     move-result v1
 
-    if-lt v0, v1, :cond_46
+    if-lt v0, v1, :cond_50
 
-    .line 2348
+    .line 2735
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
-    .line 2349
+    .line 2736
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -3311,8 +3508,8 @@
 
     move-result-object v1
 
-    :cond_2a
-    :goto_2a
+    :cond_34
+    :goto_34
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
@@ -3325,26 +3522,26 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 2350
+    .line 2737
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
     iget-boolean v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->running:Z
 
-    if-eqz v2, :cond_2a
+    if-eqz v2, :cond_34
 
-    .line 2351
+    .line 2738
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->stop()V
 
-    goto :goto_2a
+    goto :goto_34
 
-    .line 2356
-    :cond_46
+    .line 2743
+    :cond_50
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
     iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->song:I
@@ -3361,26 +3558,26 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
-    .line 2357
+    .line 2744
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->surfaceChanged()V
 
-    .line 2358
+    .line 2745
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->song:I
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->firstPart(I)I
 
     move-result v2
 
-    .line 2359
+    .line 2746
     if-ltz v2, :cond_4
 
-    .line 2362
+    .line 2749
     iput v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->seg:I
 
-    .line 2363
+    .line 2750
     iput v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->switchedTo:I
 
-    .line 2364
+    .line 2751
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
     invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -3389,7 +3586,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;
 
-    .line 2365
+    .line 2752
     iget v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->fromMs:I
 
     iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->r:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
@@ -3398,7 +3595,7 @@
 
     invoke-virtual {p0, v1, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->expect(II)V
 
-    .line 2366
+    .line 2753
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -3407,13 +3604,13 @@
 
     move-result-object v3
 
-    :cond_7e
-    :goto_7e
+    :cond_88
+    :goto_88
     invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_c6
+    if-eqz v1, :cond_d0
 
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -3421,14 +3618,14 @@
 
     check-cast v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 2367
+    .line 2754
     iget-object v4, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v4, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
     iget-boolean v4, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->running:Z
 
-    if-eqz v4, :cond_7e
+    if-eqz v4, :cond_88
 
     iget-object v4, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
@@ -3436,9 +3633,9 @@
 
     const/4 v5, 0x2
 
-    if-ne v4, v5, :cond_7e
+    if-ne v4, v5, :cond_88
 
-    .line 2368
+    .line 2755
     iget-object v4, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v4, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
@@ -3447,9 +3644,9 @@
 
     move-result v4
 
-    if-eqz v4, :cond_b3
+    if-eqz v4, :cond_bd
 
-    .line 2369
+    .line 2756
     iget-object v4, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v4, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
@@ -3464,13 +3661,13 @@
 
     invoke-virtual {v4, v5, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->play(Ljava/lang/String;I)V
 
-    goto :goto_7e
+    goto :goto_88
 
-    .line 2371
-    :cond_b3
+    .line 2758
+    :cond_bd
     invoke-virtual {p0, v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->sendPart(Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;I)V
 
-    .line 2372
+    .line 2759
     iget-object v4, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v4, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
@@ -3485,15 +3682,15 @@
 
     invoke-virtual {v4, v5, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->play(Ljava/lang/String;I)V
 
-    goto :goto_7e
+    goto :goto_88
 
-    .line 2376
-    :cond_c6
+    .line 2763
+    :cond_d0
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 2377
+    .line 2764
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
@@ -3505,7 +3702,7 @@
     .registers 5
 
     .prologue
-    .line 1009
+    .line 1074
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -3519,7 +3716,7 @@
 
     check-cast v0, Landroid/content/ClipboardManager;
 
-    .line 1010
+    .line 1075
     const-string v1, "XEMS Bluetens"
 
     invoke-static {v1, p1}, Landroid/content/ClipData;->newPlainText(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Landroid/content/ClipData;
@@ -3528,7 +3725,7 @@
 
     invoke-virtual {v0, v1}, Landroid/content/ClipboardManager;->setPrimaryClip(Landroid/content/ClipData;)V
 
-    .line 1011
+    .line 1076
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     const-string v1, "\u2713 \u041a\u043e\u043f\u0438\u0440\u0430\u043d\u043e \u2014 \u0438\u0437\u043f\u0440\u0430\u0442\u0438 \u0433\u043e."
@@ -3541,18 +3738,18 @@
 
     iput-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->hintText:Ljava/lang/String;
 
-    .line 1012
+    .line 1077
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
     :try_end_26
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_26} :catch_27
 
-    .line 1015
+    .line 1080
     :goto_26
     return-void
 
-    .line 1013
+    .line 1078
     :catch_27
     move-exception v0
 
@@ -3565,7 +3762,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 288
+    .line 346
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
@@ -3625,7 +3822,7 @@
     .registers 3
 
     .prologue
-    .line 213
+    .line 224
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -3643,24 +3840,24 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 1937
+    .line 2032
     iput p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->alignFrom:I
 
-    .line 1938
+    .line 2033
     iput p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->alignSongStart:I
 
-    .line 1939
+    .line 2034
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->aligning:Z
 
-    .line 1940
+    .line 2035
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaDue:Z
 
-    .line 1941
+    .line 2036
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->primary()Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
     move-result-object v0
 
-    .line 1942
+    .line 2037
     if-eqz v0, :cond_14
 
     iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->starts:I
@@ -3668,10 +3865,10 @@
     :goto_11
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->seenStarts:I
 
-    .line 1943
+    .line 2038
     return-void
 
-    .line 1942
+    .line 2037
     :cond_14
     const/4 v0, -0x1
 
@@ -3682,7 +3879,7 @@
     .registers 4
 
     .prologue
-    .line 1809
+    .line 1900
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
@@ -3693,16 +3890,16 @@
 
     if-ne p1, v0, :cond_b
 
-    .line 1817
+    .line 1908
     :cond_a
     :goto_a
     return-void
 
-    .line 1812
+    .line 1903
     :cond_b
     iput p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->feel:I
 
-    .line 1813
+    .line 1904
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -3717,15 +3914,15 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 1814
+    .line 1905
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->rebuild()V
 
-    .line 1815
+    .line 1906
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 1816
+    .line 1907
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
@@ -3737,7 +3934,7 @@
     .registers 7
 
     .prologue
-    .line 1502
+    .line 1570
     if-eqz p2, :cond_8
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -3746,12 +3943,12 @@
 
     if-eqz v0, :cond_9
 
-    .line 1515
+    .line 1583
     :cond_8
     :goto_8
     return-void
 
-    .line 1505
+    .line 1573
     :cond_9
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tracks:Ljava/util/Map;
 
@@ -3769,15 +3966,15 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 1506
+    .line 1574
     if-eqz v0, :cond_8
 
-    .line 1509
+    .line 1577
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->uri:Landroid/net/Uri;
 
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->reading:Landroid/net/Uri;
 
-    .line 1510
+    .line 1578
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     const-string v2, "\u0427\u0435\u0442\u0430 \u0444\u0430\u0439\u043b\u0430 \u043d\u0430 \u043a\u043b\u0438\u043f\u0430\u2026"
@@ -3790,12 +3987,12 @@
 
     iput-object v2, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->hintText:Ljava/lang/String;
 
-    .line 1511
+    .line 1579
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 1512
+    .line 1580
     new-instance v1, Ljava/lang/Thread;
 
     new-instance v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$ReadFile;
@@ -3806,12 +4003,12 @@
 
     invoke-direct {v1, v2, v0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 1513
+    .line 1581
     const/4 v0, 0x1
 
     invoke-virtual {v1, v0}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 1514
+    .line 1582
     invoke-virtual {v1}, Ljava/lang/Thread;->start()V
 
     goto :goto_8
@@ -3821,12 +4018,12 @@
     .registers 6
 
     .prologue
-    .line 1528
+    .line 1596
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->reading:Landroid/net/Uri;
 
-    .line 1529
+    .line 1597
     if-eqz p2, :cond_b
 
     iget v0, p2, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;->length:I
@@ -3835,7 +4032,7 @@
 
     if-ge v0, v1, :cond_25
 
-    .line 1530
+    .line 1598
     :cond_b
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -3849,24 +4046,24 @@
 
     iput-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->hintText:Ljava/lang/String;
 
-    .line 1536
+    .line 1604
     :goto_17
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->readNext()V
 
-    .line 1537
+    .line 1605
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 1538
+    .line 1606
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
 
-    .line 1539
+    .line 1607
     return-void
 
-    .line 1532
+    .line 1600
     :cond_25
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->yt:Ljava/lang/String;
 
@@ -3876,7 +4073,7 @@
 
     invoke-virtual {p0, p1, p2, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->store(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;Ljava/lang/String;)V
 
-    .line 1533
+    .line 1601
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     const-string v1, "\u2713 \u041a\u0430\u0440\u0442\u0430\u0442\u0430 \u0435 \u0433\u043e\u0442\u043e\u0432\u0430 \u2014 \u043a\u043b\u0438\u043f\u044a\u0442 \u0449\u0435 \u0432\u044a\u0440\u0432\u0438 \u043e\u0442 YouTube."
@@ -3889,7 +4086,7 @@
 
     iput-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->hintText:Ljava/lang/String;
 
-    .line 1534
+    .line 1602
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->rebuild()V
 
     goto :goto_17
@@ -3901,48 +4098,48 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 374
+    .line 439
     if-nez p1, :cond_4
 
-    .line 396
+    .line 461
     :goto_3
     return-void
 
-    .line 377
+    .line 442
     :cond_4
     invoke-virtual {p1}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 378
+    .line 443
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->status:Landroid/widget/TextView;
 
-    .line 379
+    .line 444
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->prep:Landroid/widget/TextView;
 
-    .line 380
+    .line 445
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->sync:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
-    .line 381
+    .line 446
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnText:Landroid/widget/TextView;
 
-    .line 382
+    .line 447
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->clockText:Landroid/widget/TextView;
 
-    .line 383
+    .line 448
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncBadge:Landroid/widget/TextView;
 
-    .line 384
+    .line 449
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strip:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;
 
-    .line 385
+    .line 450
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->now:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;
 
-    .line 386
+    .line 451
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pulse:Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;
 
-    .line 387
+    .line 452
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->speakerText:Landroid/widget/TextView;
 
-    .line 388
+    .line 453
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -3953,26 +4150,26 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->library:Ljava/util/List;
 
-    .line 389
+    .line 454
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
 
     if-eqz v0, :cond_35
 
-    .line 390
+    .line 455
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->runLayout(Landroid/widget/LinearLayout;)V
 
-    .line 394
+    .line 459
     :goto_2e
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->renderInfo()V
 
-    .line 395
+    .line 460
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->headNow()V
 
     goto :goto_3
 
-    .line 392
+    .line 457
     :cond_35
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->prepLayout(Landroid/widget/LinearLayout;)V
 
@@ -3985,38 +4182,38 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 2550
+    .line 2977
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
 
-    .line 2551
+    .line 2978
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iput-boolean v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
 
-    .line 2552
+    .line 2979
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iput-boolean v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->finished:Z
 
-    .line 2553
+    .line 2980
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->stopped()V
 
-    .line 2554
+    .line 2981
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 2555
+    .line 2982
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillMinutes()V
 
-    .line 2556
+    .line 2983
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
 
-    .line 2557
+    .line 2984
     return-void
 .end method
 
@@ -4024,7 +4221,7 @@
     .registers 4
 
     .prologue
-    .line 2381
+    .line 2768
     const/4 v0, 0x0
 
     move v1, v0
@@ -4042,7 +4239,7 @@
 
     if-ge v1, v0, :cond_1f
 
-    .line 2382
+    .line 2769
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -4055,11 +4252,11 @@
 
     if-ne v0, p1, :cond_1b
 
-    .line 2386
+    .line 2773
     :goto_1a
     return v1
 
-    .line 2381
+    .line 2768
     :cond_1b
     add-int/lit8 v0, v1, 0x1
 
@@ -4067,7 +4264,7 @@
 
     goto :goto_2
 
-    .line 2386
+    .line 2773
     :cond_1f
     const/4 v1, -0x1
 
@@ -4078,7 +4275,7 @@
     .registers 4
 
     .prologue
-    .line 1495
+    .line 1563
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
@@ -4089,12 +4286,12 @@
 
     if-eqz v0, :cond_b
 
-    .line 1499
+    .line 1567
     :cond_a
     :goto_a
     return-void
 
-    .line 1498
+    .line 1566
     :cond_b
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -4115,18 +4312,18 @@
     .prologue
     const/4 v4, 0x0
 
-    .line 1918
+    .line 2009
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ready()Z
 
     move-result v0
 
     if-nez v0, :cond_8
 
-    .line 1933
+    .line 2028
     :goto_7
     return-void
 
-    .line 1921
+    .line 2012
     :cond_8
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -4134,7 +4331,7 @@
 
     iput-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->hintText:Ljava/lang/String;
 
-    .line 1922
+    .line 2013
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->totalMs()J
@@ -4143,15 +4340,30 @@
 
     iput-wide v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->lengthMs:J
 
-    .line 1923
+    .line 2014
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iput-boolean v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->finished:Z
 
-    .line 1924
+    .line 2015
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveMode()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_25
+
+    .line 2016
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->beginMusic()V
+
+    goto :goto_7
+
+    .line 2019
+    :cond_25
     iput v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->seg:I
 
-    .line 1925
+    .line 2020
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
     invoke-interface {v0, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -4166,7 +4378,7 @@
 
     invoke-virtual {p0, v4, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->expect(II)V
 
-    .line 1926
+    .line 2021
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -4175,13 +4387,13 @@
 
     move-result-object v1
 
-    :cond_32
-    :goto_32
+    :cond_3e
+    :goto_3e
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_67
+    if-eqz v0, :cond_73
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -4189,23 +4401,23 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 1927
+    .line 2022
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->state:I
 
     const/4 v3, 0x2
 
-    if-ne v2, v3, :cond_32
+    if-ne v2, v3, :cond_3e
 
-    .line 1928
+    .line 2023
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
     iput-boolean v4, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->quietStr:Z
 
-    .line 1929
+    .line 2024
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
@@ -4232,15 +4444,2358 @@
 
     invoke-virtual {v2, v3, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->start(Ljava/lang/String;[B)V
 
-    goto :goto_32
+    goto :goto_3e
 
-    .line 1932
-    :cond_67
+    .line 2027
+    :cond_73
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
 
     goto :goto_7
+.end method
+
+.method grooveClock(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;)V
+    .registers 12
+
+    .prologue
+    const-wide/32 v8, 0xf4240
+
+    const/4 v7, 0x1
+
+    .line 2534
+    if-nez p1, :cond_7
+
+    .line 2557
+    :cond_6
+    :goto_6
+    return-void
+
+    .line 2537
+    :cond_7
+    iget v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->statSeq:I
+
+    iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->clockSeq:I
+
+    if-eq v0, v1, :cond_2c
+
+    .line 2538
+    iget v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->statSeq:I
+
+    iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->clockSeq:I
+
+    .line 2539
+    iget-wide v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->statSentNs:J
+
+    iget-wide v2, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->startedNs:J
+
+    cmp-long v0, v0, v2
+
+    if-lez v0, :cond_2c
+
+    iget-wide v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->statGotNs:J
+
+    iget-wide v2, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->statSentNs:J
+
+    cmp-long v0, v0, v2
+
+    if-lez v0, :cond_2c
+
+    .line 2540
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padClock:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;
+
+    iget-wide v2, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->statSentNs:J
+
+    iget-wide v4, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->statGotNs:J
+
+    iget v6, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->tickS:I
+
+    invoke-virtual/range {v1 .. v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;->sample(JJI)V
+
+    .line 2543
+    :cond_2c
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v0
+
+    .line 2544
+    iget-wide v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->nextStatAt:J
+
+    cmp-long v2, v0, v2
+
+    if-ltz v2, :cond_54
+
+    iget-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->groovePending:Z
+
+    if-nez v2, :cond_54
+
+    iget-boolean v2, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->uploading:Z
+
+    if-nez v2, :cond_54
+
+    iget-object v2, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->queue:Ljava/util/List;
+
+    invoke-interface {v2}, Ljava/util/List;->isEmpty()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_54
+
+    .line 2545
+    iput-boolean v7, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->quietStat:Z
+
+    .line 2546
+    invoke-virtual {p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->statQuery()V
+
+    .line 2547
+    const-wide/16 v2, 0xe6
+
+    add-long/2addr v2, v0
+
+    const-wide/16 v4, 0x29
+
+    rem-long/2addr v0, v4
+
+    add-long/2addr v0, v2
+
+    iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->nextStatAt:J
+
+    .line 2549
+    :cond_54
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padClock:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;->widthMs()I
+
+    move-result v0
+
+    .line 2550
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padClock:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;
+
+    iget v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;->samples:I
+
+    const/4 v2, 0x6
+
+    if-lt v1, v2, :cond_6
+
+    const/16 v1, 0x46
+
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->rtt()I
+
+    move-result v2
+
+    add-int/lit8 v2, v2, 0x1e
+
+    invoke-static {v1, v2}, Ljava/lang/Math;->max(II)I
+
+    move-result v1
+
+    if-gt v0, v1, :cond_6
+
+    .line 2551
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padClock:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;
+
+    invoke-virtual {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;->centreNs()J
+
+    move-result-wide v2
+
+    iget-wide v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveStartNs:J
+
+    sub-long/2addr v2, v4
+
+    div-long/2addr v2, v8
+
+    long-to-int v1, v2
+
+    .line 2552
+    invoke-static {v1}, Ljava/lang/Math;->abs(I)I
+
+    move-result v2
+
+    const/16 v3, 0xf
+
+    if-le v2, v3, :cond_6
+
+    invoke-static {v1}, Ljava/lang/Math;->abs(I)I
+
+    move-result v2
+
+    const/16 v3, 0x190
+
+    if-gt v2, v3, :cond_6
+
+    .line 2553
+    iget-wide v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveStartNs:J
+
+    int-to-long v4, v1
+
+    mul-long/2addr v4, v8
+
+    add-long/2addr v2, v4
+
+    iput-wide v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveStartNs:J
+
+    .line 2554
+    sget-object v2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    const-string v3, "\u23f1 \u0447\u0430\u0441\u043e\u0432\u043d\u0438\u043a\u044a\u0442 \u043d\u0430 \u043f\u0430\u0434\u0430: \u0442\u0440\u044a\u0433\u043d\u0430\u043b \u0441 %+d ms \u2192 \u043f\u043e\u043f\u0440\u0430\u0432\u0435\u043d\u043e (\u043f\u0440\u043e\u0437\u043e\u0440\u0435\u0446 %d ms)"
+
+    const/4 v4, 0x2
+
+    new-array v4, v4, [Ljava/lang/Object;
+
+    const/4 v5, 0x0
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    aput-object v1, v4, v5
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    aput-object v0, v4, v7
+
+    invoke-static {v2, v3, v4}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
+
+    goto/16 :goto_6
+.end method
+
+.method grooveGo(IIIF)V
+    .registers 16
+
+    .prologue
+    const/4 v10, 0x2
+
+    const/4 v9, 0x1
+
+    const/4 v8, 0x0
+
+    .line 2481
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveGen:I
+
+    if-ne p1, v0, :cond_1d
+
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+
+    iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
+
+    if-eqz v0, :cond_1d
+
+    iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
+
+    if-nez v0, :cond_1d
+
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
+
+    if-eqz v0, :cond_1d
+
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->playing()Z
+
+    move-result v0
+
+    if-nez v0, :cond_24
+
+    .line 2482
+    :cond_1d
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveGen:I
+
+    if-ne p1, v0, :cond_23
+
+    .line 2483
+    iput-boolean v8, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->groovePending:Z
+
+    .line 2526
+    :cond_23
+    :goto_23
+    return-void
+
+    .line 2487
+    :cond_24
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->heardMs()I
+
+    move-result v0
+
+    iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mapDelta:I
+
+    add-int/2addr v0, v1
+
+    int-to-float v0, v0
+
+    .line 2488
+    sub-float v6, p4, v0
+
+    .line 2489
+    const/high16 v0, 0x40c00000    # 6.0f
+
+    cmpl-float v0, v6, v0
+
+    if-lez v0, :cond_45
+
+    .line 2490
+    iget-object v7, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->main:Landroid/os/Handler;
+
+    new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$GrooveGo;
+
+    move-object v1, p0
+
+    move v2, p1
+
+    move v3, p2
+
+    move v4, p3
+
+    move v5, p4
+
+    invoke-direct/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$GrooveGo;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;IIIF)V
+
+    float-to-long v2, v6
+
+    invoke-virtual {v7, v0, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    goto :goto_23
+
+    .line 2493
+    :cond_45
+    const/high16 v0, -0x3de00000    # -40.0f
+
+    cmpg-float v0, v6, v0
+
+    if-gez v0, :cond_4e
+
+    .line 2494
+    iput-boolean v8, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->groovePending:Z
+
+    goto :goto_23
+
+    .line 2497
+    :cond_4e
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->current()Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
+
+    move-result-object v2
+
+    .line 2498
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    add-int/lit8 v0, v0, -0x1
+
+    iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->song:I
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    invoke-static {v8, v0}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    .line 2499
+    rem-int/lit8 v1, p2, 0x4
+
+    invoke-static {v0, p3, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->gFile(III)Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 2500
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+
+    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v4
+
+    :cond_72
+    :goto_72
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_c2
+
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
+
+    .line 2501
+    iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
+
+    iget-object v5, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
+
+    .line 2502
+    iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
+
+    iget v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->state:I
+
+    if-ne v1, v10, :cond_72
+
+    if-eqz v2, :cond_72
+
+    iget-object v1, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->gBytes:[[B
+
+    mul-int/lit8 v6, p3, 0x4
+
+    rem-int/lit8 v7, p2, 0x4
+
+    add-int/2addr v6, v7
+
+    aget-object v1, v1, v6
+
+    invoke-virtual {v5, v3, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->has(Ljava/lang/String;[B)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_72
+
+    .line 2505
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->keepStr:Ljava/util/HashMap;
+
+    iget-object v6, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
+
+    iget-object v6, v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->mac:Ljava/lang/String;
+
+    invoke-virtual {v1, v6}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/Integer;
+
+    .line 2506
+    if-eqz v1, :cond_bb
+
+    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
+
+    move-result v1
+
+    .line 2507
+    :goto_ab
+    iget v6, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->ceiling:I
+
+    if-lez v6, :cond_b5
+
+    .line 2508
+    iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->ceiling:I
+
+    invoke-static {v1, v0}, Ljava/lang/Math;->min(II)I
+
+    move-result v1
+
+    .line 2510
+    :cond_b5
+    iput-boolean v9, v5, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->quietStr:Z
+
+    .line 2511
+    invoke-virtual {v5, v3, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->play(Ljava/lang/String;I)V
+
+    goto :goto_72
+
+    .line 2506
+    :cond_bb
+    iget v1, v5, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->strength:I
+
+    invoke-static {v9, v1}, Ljava/lang/Math;->max(II)I
+
+    move-result v1
+
+    goto :goto_ab
+
+    .line 2513
+    :cond_c2
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->keepStr:Ljava/util/HashMap;
+
+    invoke-virtual {v0}, Ljava/util/HashMap;->clear()V
+
+    .line 2514
+    invoke-static {}, Ljava/lang/System;->nanoTime()J
+
+    move-result-wide v0
+
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->rtt()I
+
+    move-result v4
+
+    div-int/lit8 v4, v4, 0x2
+
+    int-to-long v4, v4
+
+    const-wide/32 v6, 0xf4240
+
+    mul-long/2addr v4, v6
+
+    add-long/2addr v0, v4
+
+    iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveStartNs:J
+
+    .line 2515
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v0
+
+    iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveStartAt:J
+
+    .line 2516
+    iput p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveBeat:I
+
+    .line 2517
+    iput p3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveVar:I
+
+    .line 2518
+    iput-boolean v9, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveOn:Z
+
+    .line 2519
+    iput-boolean v8, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->groovePending:Z
+
+    .line 2520
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padClock:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;->reset()V
+
+    .line 2521
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->primary()Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
+
+    move-result-object v0
+
+    .line 2522
+    if-eqz v0, :cond_13c
+
+    iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->statSeq:I
+
+    :goto_f4
+    iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->clockSeq:I
+
+    .line 2523
+    iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveStartAt:J
+
+    const-wide/16 v4, 0x4b0
+
+    add-long/2addr v0, v4
+
+    iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->nextStatAt:J
+
+    .line 2524
+    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    const-string v4, "\u25b6 %s \u043e\u0442 \u0443\u0434\u0430\u0440 %d (%.2f s) \u00b7 %s \u00b7 rtt %d"
+
+    const/4 v0, 0x5
+
+    new-array v5, v0, [Ljava/lang/Object;
+
+    aput-object v3, v5, v8
+
+    invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    aput-object v0, v5, v9
+
+    invoke-static {v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->g(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;
+
+    move-result-object v0
+
+    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;->beats:[F
+
+    aget v0, v0, p2
+
+    float-to-double v2, v0
+
+    const-wide v6, 0x408f400000000000L    # 1000.0
+
+    div-double/2addr v2, v6
+
+    invoke-static {v2, v3}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+
+    move-result-object v0
+
+    aput-object v0, v5, v10
+
+    const/4 v2, 0x3
+
+    .line 2525
+    if-nez p3, :cond_13e
+
+    const-string v0, "\u0446\u044f\u043b \u0442\u0430\u043a\u0442"
+
+    :goto_126
+    aput-object v0, v5, v2
+
+    const/4 v0, 0x4
+
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->rtt()I
+
+    move-result v2
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    aput-object v2, v5, v0
+
+    .line 2524
+    invoke-static {v1, v4, v5}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
+
+    goto/16 :goto_23
+
+    .line 2522
+    :cond_13c
+    const/4 v0, -0x1
+
+    goto :goto_f4
+
+    .line 2525
+    :cond_13e
+    const-string v0, "\u0442\u0438\u0445 \u0442\u0430\u043a\u0442"
+
+    goto :goto_126
+.end method
+
+.method grooveMode()Z
+    .registers 5
+
+    .prologue
+    const/4 v1, 0x0
+
+    .line 262
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
+
+    if-eqz v0, :cond_11
+
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_11
+
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
+
+    if-nez v0, :cond_13
+
+    :cond_11
+    move v0, v1
+
+    .line 270
+    :goto_12
+    return v0
+
+    .line 265
+    :cond_13
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :cond_19
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2f
+
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
+
+    .line 266
+    iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->groove:Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;
+
+    if-eqz v3, :cond_2d
+
+    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->gBytes:[[B
+
+    if-nez v0, :cond_19
+
+    :cond_2d
+    move v0, v1
+
+    .line 267
+    goto :goto_12
+
+    .line 270
+    :cond_2f
+    const/4 v0, 0x1
+
+    goto :goto_12
+.end method
+
+.method grooveNext(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;)V
+    .registers 6
+
+    .prologue
+    const/4 v3, 0x1
+
+    const/4 v2, 0x0
+
+    .line 2575
+    instance-of v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;
+
+    if-nez v0, :cond_9
+
+    .line 2576
+    invoke-virtual {p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->release()V
+
+    .line 2578
+    :cond_9
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padsOff()V
+
+    .line 2579
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->song:I
+
+    add-int/lit8 v0, v0, 0x1
+
+    iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->song:I
+
+    .line 2580
+    iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->playing:Z
+
+    .line 2581
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->song:I
+
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
+
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    if-lt v0, v1, :cond_3c
+
+    .line 2582
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
+
+    .line 2583
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+
+    iput-boolean v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
+
+    .line 2584
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+
+    iput-boolean v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->finished:Z
+
+    .line 2585
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->stopped()V
+
+    .line 2586
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
+
+    .line 2587
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillMinutes()V
+
+    .line 2588
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
+
+    .line 2609
+    :goto_3b
+    return-void
+
+    .line 2591
+    :cond_3c
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
+
+    iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->song:I
+
+    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
+
+    invoke-static {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->open(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
+
+    .line 2592
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->surfaceChanged()V
+
+    .line 2593
+    iput-boolean v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaDue:Z
+
+    .line 2594
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+
+    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :cond_59
+    :goto_59
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7e
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
+
+    .line 2595
+    iget v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->song:I
+
+    invoke-virtual {p0, v0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->sendGroove(Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;I)V
+
+    .line 2596
+    iget v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->song:I
+
+    add-int/lit8 v2, v2, 0x1
+
+    iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
+
+    invoke-interface {v3}, Ljava/util/List;->size()I
+
+    move-result v3
+
+    if-ge v2, v3, :cond_59
+
+    .line 2597
+    iget v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->song:I
+
+    add-int/lit8 v2, v2, 0x1
+
+    invoke-virtual {p0, v0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->sendGroove(Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;I)V
+
+    goto :goto_59
+
+    .line 2600
+    :cond_7e
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pulse:Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;
+
+    if-eqz v0, :cond_8f
+
+    .line 2601
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pulse:Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;
+
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->current()Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->view(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;->set(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;)V
+
+    .line 2603
+    :cond_8f
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strip:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;
+
+    if-eqz v0, :cond_a0
+
+    .line 2604
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strip:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;
+
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->current()Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->view(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->set(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;)V
+
+    .line 2606
+    :cond_a0
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "\ud83e\udd41 \u0442\u0430\u043a\u0442: "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
+
+    iget v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->song:I
+
+    invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
+
+    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->groove:Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;->describe()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
+
+    .line 2607
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
+
+    .line 2608
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
+
+    goto/16 :goto_3b
+.end method
+
+.method grooveOnPad(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;I)Z
+    .registers 8
+
+    .prologue
+    const/4 v1, 0x0
+
+    .line 278
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    if-ge p2, v0, :cond_1a
+
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
+
+    invoke-interface {v0, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
+
+    move-object v2, v0
+
+    .line 279
+    :goto_12
+    if-eqz v2, :cond_18
+
+    iget-object v0, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->gBytes:[[B
+
+    if-nez v0, :cond_1d
+
+    :cond_18
+    move v0, v1
+
+    .line 287
+    :goto_19
+    return v0
+
+    .line 278
+    :cond_1a
+    const/4 v0, 0x0
+
+    move-object v2, v0
+
+    goto :goto_12
+
+    :cond_1d
+    move v0, v1
+
+    .line 282
+    :goto_1e
+    const/16 v3, 0x8
+
+    if-ge v0, v3, :cond_39
+
+    .line 283
+    div-int/lit8 v3, v0, 0x4
+
+    rem-int/lit8 v4, v0, 0x4
+
+    invoke-static {p2, v3, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->gFile(III)Ljava/lang/String;
+
+    move-result-object v3
+
+    iget-object v4, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->gBytes:[[B
+
+    aget-object v4, v4, v0
+
+    invoke-virtual {p1, v3, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->has(Ljava/lang/String;[B)Z
+
+    move-result v3
+
+    if-nez v3, :cond_36
+
+    move v0, v1
+
+    .line 284
+    goto :goto_19
+
+    .line 282
+    :cond_36
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_1e
+
+    .line 287
+    :cond_39
+    const/4 v0, 0x1
+
+    goto :goto_19
+.end method
+
+.method grooveSchedule(Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;FII)V
+    .registers 13
+
+    .prologue
+    const/high16 v5, 0x43820000    # 260.0f
+
+    const/high16 v7, 0x42200000    # 40.0f
+
+    .line 2466
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->rtt()I
+
+    move-result v0
+
+    div-int/lit8 v0, v0, 0x2
+
+    .line 2467
+    int-to-float v1, v0
+
+    add-float/2addr v1, p2
+
+    const/high16 v2, 0x42b40000    # 90.0f
+
+    add-float/2addr v1, v2
+
+    .line 2468
+    if-ltz p4, :cond_2f
+
+    iget v2, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;->count:I
+
+    if-ge p4, v2, :cond_2f
+
+    iget-object v2, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;->beats:[F
+
+    aget v2, v2, p4
+
+    sub-float/2addr v2, v5
+
+    sub-float/2addr v2, v7
+
+    cmpl-float v2, v2, v1
+
+    if-ltz v2, :cond_2f
+
+    move v3, p4
+
+    .line 2470
+    :goto_20
+    if-ltz v3, :cond_2e
+
+    if-ltz p4, :cond_34
+
+    if-eq v3, p4, :cond_34
+
+    iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveVar:I
+
+    if-eq p3, v1, :cond_34
+
+    iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveOn:Z
+
+    if-eqz v1, :cond_34
+
+    .line 2478
+    :cond_2e
+    :goto_2e
+    return-void
+
+    .line 2469
+    :cond_2f
+    invoke-virtual {p1, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;->beatAfter(F)I
+
+    move-result v3
+
+    goto :goto_20
+
+    .line 2473
+    :cond_34
+    if-ltz p3, :cond_5f
+
+    move v4, p3
+
+    .line 2474
+    :goto_37
+    iget-object v1, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;->beats:[F
+
+    aget v1, v1, v3
+
+    sub-float/2addr v1, v5
+
+    sub-float/2addr v1, v7
+
+    int-to-float v0, v0
+
+    sub-float v5, v1, v0
+
+    .line 2475
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->groovePending:Z
+
+    .line 2476
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveGen:I
+
+    add-int/lit8 v2, v0, 0x1
+
+    iput v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveGen:I
+
+    .line 2477
+    iget-object v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->main:Landroid/os/Handler;
+
+    new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$GrooveGo;
+
+    move-object v1, p0
+
+    invoke-direct/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$GrooveGo;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;IIIF)V
+
+    const-wide/16 v2, 0x0
+
+    sub-float v1, v5, p2
+
+    sub-float/2addr v1, v7
+
+    float-to-long v4, v1
+
+    invoke-static {v2, v3, v4, v5}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v2
+
+    invoke-virtual {v6, v0, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    goto :goto_2e
+
+    .line 2473
+    :cond_5f
+    div-int/lit8 v1, v3, 0x4
+
+    invoke-virtual {p1, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;->variant(I)I
+
+    move-result v4
+
+    goto :goto_37
+.end method
+
+.method grooveWatch()V
+    .registers 19
+
+    .prologue
+    .line 2348
+    move-object/from16 v0, p0
+
+    iget v8, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->token:I
+
+    .line 2349
+    invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->current()Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
+
+    move-result-object v2
+
+    .line 2350
+    if-eqz v2, :cond_29
+
+    iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->groove:Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;
+
+    .line 2351
+    :goto_c
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v10
+
+    .line 2352
+    if-eqz v2, :cond_18
+
+    move-object/from16 v0, p0
+
+    iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
+
+    if-nez v3, :cond_2b
+
+    .line 2353
+    :cond_18
+    move-object/from16 v0, p0
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->main:Landroid/os/Handler;
+
+    new-instance v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;
+
+    move-object/from16 v0, p0
+
+    invoke-direct {v3, v0, v8}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;I)V
+
+    const-wide/16 v4, 0x32
+
+    invoke-virtual {v2, v3, v4, v5}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    .line 2459
+    :goto_28
+    return-void
+
+    .line 2350
+    :cond_29
+    const/4 v2, 0x0
+
+    goto :goto_c
+
+    .line 2357
+    :cond_2b
+    move-object/from16 v0, p0
+
+    iget-boolean v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaDue:Z
+
+    if-eqz v3, :cond_5b
+
+    move-object/from16 v0, p0
+
+    iget-boolean v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
+
+    if-nez v3, :cond_5b
+
+    move-object/from16 v0, p0
+
+    iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
+
+    invoke-virtual {v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->ready()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_5b
+
+    .line 2359
+    :try_start_41
+    move-object/from16 v0, p0
+
+    iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
+
+    invoke-virtual {v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->start()V
+
+    .line 2360
+    const/4 v3, 0x1
+
+    move-object/from16 v0, p0
+
+    iput-boolean v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->playing:Z
+
+    .line 2361
+    const/4 v3, 0x0
+
+    move-object/from16 v0, p0
+
+    iput-boolean v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaDue:Z
+
+    .line 2362
+    move-object/from16 v0, p0
+
+    iput-wide v10, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaStartedAt:J
+
+    .line 2363
+    const/4 v3, -0x1
+
+    move-object/from16 v0, p0
+
+    iput v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastHeard:I
+    :try_end_5b
+    .catch Ljava/lang/Throwable; {:try_start_41 .. :try_end_5b} :catch_2f7
+
+    .line 2369
+    :cond_5b
+    :goto_5b
+    move-object/from16 v0, p0
+
+    iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
+
+    instance-of v3, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;
+
+    if-eqz v3, :cond_9f
+
+    move-object/from16 v0, p0
+
+    iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
+
+    if-eqz v3, :cond_9f
+
+    .line 2370
+    move-object/from16 v0, p0
+
+    iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
+
+    iget-wide v4, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->playAsked:J
+
+    sub-long v4, v10, v4
+
+    const-wide/16 v6, 0x5dc
+
+    cmp-long v3, v4, v6
+
+    if-gez v3, :cond_2ff
+
+    const/4 v3, 0x1
+
+    .line 2371
+    :goto_78
+    move-object/from16 v0, p0
+
+    iget-boolean v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
+
+    if-eqz v4, :cond_302
+
+    move-object/from16 v0, p0
+
+    iget-object v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
+
+    iget v4, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->state:I
+
+    const/4 v5, 0x3
+
+    if-ne v4, v5, :cond_302
+
+    if-nez v3, :cond_302
+
+    .line 2372
+    const-string v3, "\u25b6 \u043f\u0443\u0441\u043d\u0430\u0442\u043e \u0432 YouTube \u2014 \u043f\u0430\u0434\u043e\u0432\u0435\u0442\u0435 \u0432\u043b\u0438\u0437\u0430\u0442 \u043d\u0430 \u0443\u0434\u0430\u0440\u0430"
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
+
+    .line 2373
+    move-object/from16 v0, p0
+
+    iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
+
+    invoke-virtual {v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->position()I
+
+    move-result v3
+
+    move-object/from16 v0, p0
+
+    iput v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pausedPos:I
+
+    .line 2374
+    invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resume()V
+
+    .line 2385
+    :cond_9f
+    :goto_9f
+    move-object/from16 v0, p0
+
+    iget-boolean v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->playing:Z
+
+    if-eqz v3, :cond_344
+
+    move-object/from16 v0, p0
+
+    iget-boolean v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
+
+    if-nez v3, :cond_344
+
+    move-object/from16 v0, p0
+
+    iget-boolean v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaDue:Z
+
+    if-nez v3, :cond_344
+
+    move-object/from16 v0, p0
+
+    iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
+
+    invoke-virtual {v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->playing()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_344
+
+    const/4 v3, 0x1
+
+    move v7, v3
+
+    .line 2386
+    :goto_bd
+    if-nez v7, :cond_ea
+
+    .line 2387
+    const/4 v3, -0x1
+
+    move-object/from16 v0, p0
+
+    iput v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastHeard:I
+
+    .line 2388
+    move-object/from16 v0, p0
+
+    iget-boolean v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveOn:Z
+
+    if-eqz v3, :cond_ea
+
+    move-object/from16 v0, p0
+
+    iget-boolean v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
+
+    if-nez v3, :cond_ea
+
+    move-object/from16 v0, p0
+
+    iget-boolean v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->playing:Z
+
+    if-eqz v3, :cond_ea
+
+    move-object/from16 v0, p0
+
+    iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
+
+    invoke-virtual {v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->stalled()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_ea
+
+    .line 2389
+    const-string v3, "\u231b \u043a\u043b\u0438\u043f\u044a\u0442 \u0441\u043f\u0440\u044f \u0434\u0430 \u0437\u0430\u0440\u0435\u0436\u0434\u0430 \u2014 \u043f\u0430\u0434\u043e\u0432\u0435\u0442\u0435 \u0447\u0430\u043a\u0430\u0442"
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
+
+    .line 2390
+    invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padsOff()V
+
+    .line 2393
+    :cond_ea
+    const/high16 v4, 0x7fc00000    # Float.NaN
+
+    .line 2394
+    const/4 v3, 0x0
+
+    .line 2395
+    if-eqz v7, :cond_36b
+
+    .line 2396
+    invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->heardMs()I
+
+    move-result v6
+
+    .line 2397
+    move-object/from16 v0, p0
+
+    iget v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastHeard:I
+
+    if-ltz v5, :cond_14a
+
+    move-object/from16 v0, p0
+
+    iget-wide v12, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaStartedAt:J
+
+    sub-long v12, v10, v12
+
+    const-wide/16 v14, 0x5dc
+
+    cmp-long v5, v12, v14
+
+    if-lez v5, :cond_14a
+
+    .line 2398
+    move-object/from16 v0, p0
+
+    iget v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastHeard:I
+
+    int-to-float v5, v5
+
+    move-object/from16 v0, p0
+
+    iget-wide v12, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastHeardAt:J
+
+    sub-long v12, v10, v12
+
+    long-to-float v9, v12
+
+    move-object/from16 v0, p0
+
+    iget v12, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->rateNow:F
+
+    mul-float/2addr v9, v12
+
+    add-float/2addr v5, v9
+
+    .line 2399
+    int-to-float v9, v6
+
+    sub-float v5, v9, v5
+
+    invoke-static {v5}, Ljava/lang/Math;->abs(F)F
+
+    move-result v5
+
+    const/high16 v9, 0x43e10000    # 450.0f
+
+    cmpl-float v5, v5, v9
+
+    if-lez v5, :cond_14a
+
+    .line 2400
+    sget-object v5, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    const-string v9, "\u21c6 \u043f\u0440\u0435\u043c\u0435\u0441\u0442\u0435\u043d\u043e \u043d\u0430 %.2f s \u2014 \u043f\u0430\u0434\u043e\u0432\u0435\u0442\u0435 \u0432\u043b\u0438\u0437\u0430\u0442 \u043d\u0430 \u0443\u0434\u0430\u0440\u0430"
+
+    const/4 v12, 0x1
+
+    new-array v12, v12, [Ljava/lang/Object;
+
+    const/4 v13, 0x0
+
+    int-to-double v14, v6
+
+    const-wide v16, 0x408f400000000000L    # 1000.0
+
+    div-double v14, v14, v16
+
+    invoke-static {v14, v15}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+
+    move-result-object v14
+
+    aput-object v14, v12, v13
+
+    invoke-static {v5, v9, v12}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v5
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
+
+    .line 2401
+    invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padsOff()V
+
+    .line 2402
+    move-object/from16 v0, p0
+
+    iput-wide v10, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaStartedAt:J
+
+    .line 2405
+    :cond_14a
+    move-object/from16 v0, p0
+
+    iput v6, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastHeard:I
+
+    .line 2406
+    move-object/from16 v0, p0
+
+    iput-wide v10, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastHeardAt:J
+
+    .line 2407
+    move-object/from16 v0, p0
+
+    iget v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mapDelta:I
+
+    add-int/2addr v5, v6
+
+    int-to-float v9, v5
+
+    .line 2408
+    move-object/from16 v0, p0
+
+    iget-boolean v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveOn:Z
+
+    if-nez v5, :cond_177
+
+    move-object/from16 v0, p0
+
+    iget-boolean v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->groovePending:Z
+
+    if-nez v5, :cond_177
+
+    move-object/from16 v0, p0
+
+    iget-wide v12, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaStartedAt:J
+
+    sub-long v12, v10, v12
+
+    const-wide/16 v14, 0xfa
+
+    cmp-long v5, v12, v14
+
+    if-lez v5, :cond_177
+
+    .line 2409
+    const/4 v5, -0x1
+
+    const/4 v12, -0x1
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v2, v9, v5, v12}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveSchedule(Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;FII)V
+
+    .line 2411
+    :cond_177
+    move-object/from16 v0, p0
+
+    iget-boolean v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveOn:Z
+
+    if-eqz v5, :cond_3e6
+
+    .line 2412
+    invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->primary()Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
+
+    move-result-object v3
+
+    .line 2413
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveClock(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;)V
+
+    .line 2414
+    move-object/from16 v0, p0
+
+    iget v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveBeat:I
+
+    invoke-static {}, Ljava/lang/System;->nanoTime()J
+
+    move-result-wide v4
+
+    move-object/from16 v0, p0
+
+    iget-wide v12, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveStartNs:J
+
+    sub-long/2addr v4, v12
+
+    long-to-float v4, v4
+
+    const v5, 0x49742400    # 1000000.0f
+
+    div-float/2addr v4, v5
+
+    invoke-virtual {v2, v3, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;->soundAt(IF)F
+
+    move-result v5
+
+    .line 2415
+    sub-float v3, v9, v5
+
+    invoke-static {v3}, Ljava/lang/Math;->round(F)I
+
+    move-result v4
+
+    .line 2416
+    move-object/from16 v0, p0
+
+    iput v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncErr:I
+
+    .line 2417
+    invoke-static {v4}, Ljava/lang/Math;->abs(I)I
+
+    move-result v3
+
+    const/16 v12, 0x28
+
+    if-gt v3, v12, :cond_348
+
+    const/4 v3, 0x1
+
+    :goto_1af
+    move-object/from16 v0, p0
+
+    iput v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncState:I
+
+    .line 2418
+    invoke-static {}, Ljava/lang/System;->nanoTime()J
+
+    move-result-wide v12
+
+    move-object/from16 v0, p0
+
+    iget-wide v14, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveStartNs:J
+
+    sub-long/2addr v12, v14
+
+    long-to-float v3, v12
+
+    const v12, 0x49742400    # 1000000.0f
+
+    div-float/2addr v3, v12
+
+    const/high16 v12, 0x43820000    # 260.0f
+
+    sub-float/2addr v3, v12
+
+    const/high16 v12, 0x42200000    # 40.0f
+
+    sub-float/2addr v3, v12
+
+    iget v12, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;->beatMs:F
+
+    div-float/2addr v3, v12
+
+    .line 2420
+    move-object/from16 v0, p0
+
+    iget v12, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveBeat:I
+
+    float-to-double v14, v3
+
+    invoke-static {v14, v15}, Ljava/lang/Math;->floor(D)D
+
+    move-result-wide v14
+
+    double-to-int v3, v14
+
+    add-int/2addr v3, v12
+
+    .line 2421
+    const/4 v12, 0x0
+
+    invoke-static {v12, v3}, Ljava/lang/Math;->max(II)I
+
+    move-result v3
+
+    div-int/lit8 v3, v3, 0x4
+
+    add-int/lit8 v3, v3, 0x1
+
+    .line 2422
+    move-object/from16 v0, p0
+
+    iget-boolean v12, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->groovePending:Z
+
+    if-nez v12, :cond_34b
+
+    invoke-static {v4}, Ljava/lang/Math;->abs(I)I
+
+    move-result v12
+
+    const/16 v13, 0x23
+
+    if-le v12, v13, :cond_34b
+
+    move-object/from16 v0, p0
+
+    iget-wide v12, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveStartAt:J
+
+    sub-long v12, v10, v12
+
+    const-wide/16 v14, 0x1770
+
+    cmp-long v12, v12, v14
+
+    if-lez v12, :cond_34b
+
+    .line 2423
+    sget-object v3, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    const-string v12, "\u21bb \u0440\u0430\u0437\u043b\u0438\u043a\u0430 %+d ms \u2014 \u043f\u0430\u0434\u044a\u0442 \u0432\u043b\u0438\u0437\u0430 \u043e\u0442\u043d\u043e\u0432\u043e \u043d\u0430 \u0441\u043b\u0435\u0434\u0432\u0430\u0449\u0438\u044f \u0443\u0434\u0430\u0440"
+
+    const/4 v13, 0x1
+
+    new-array v13, v13, [Ljava/lang/Object;
+
+    const/4 v14, 0x0
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v15
+
+    aput-object v15, v13, v14
+
+    invoke-static {v3, v12, v13}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v3
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
+
+    .line 2424
+    move-object/from16 v0, p0
+
+    iget v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveVar:I
+
+    const/4 v12, -0x1
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v2, v9, v3, v12}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveSchedule(Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;FII)V
+
+    .line 2428
+    :cond_219
+    :goto_219
+    move-object/from16 v0, p0
+
+    iget-wide v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastNote:J
+
+    sub-long v2, v10, v2
+
+    const-wide/16 v12, 0x7d0
+
+    cmp-long v2, v2, v12
+
+    if-ltz v2, :cond_2a4
+
+    .line 2429
+    move-object/from16 v0, p0
+
+    iput-wide v10, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastNote:J
+
+    .line 2430
+    sget-object v3, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    const-string v10, "\u266a \u0437\u0432\u0443\u043a %.2f s \u00b7 \u043f\u0430\u0434\u044a\u0442 %.2f s \u00b7 \u0440\u0430\u0437\u043b\u0438\u043a\u0430 %+d ms \u00b7 rtt %d \u00b7 \u0437\u0432\u0443\u043a %d \u00b7 \u0447\u0430\u0441\u043e\u0432\u043d\u0438\u043a \u00b1%d ms (%d) \u00b7 \u043a\u0430\u0440\u0442\u0430 %+d ms"
+
+    const/16 v2, 0x8
+
+    new-array v11, v2, [Ljava/lang/Object;
+
+    const/4 v2, 0x0
+
+    float-to-double v12, v9
+
+    const-wide v14, 0x408f400000000000L    # 1000.0
+
+    div-double/2addr v12, v14
+
+    .line 2431
+    invoke-static {v12, v13}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+
+    move-result-object v9
+
+    aput-object v9, v11, v2
+
+    const/4 v2, 0x1
+
+    float-to-double v12, v5
+
+    const-wide v14, 0x408f400000000000L    # 1000.0
+
+    div-double/2addr v12, v14
+
+    invoke-static {v12, v13}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+
+    move-result-object v9
+
+    aput-object v9, v11, v2
+
+    const/4 v2, 0x2
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v9
+
+    aput-object v9, v11, v2
+
+    const/4 v2, 0x3
+
+    invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->rtt()I
+
+    move-result v9
+
+    invoke-static {v9}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v9
+
+    aput-object v9, v11, v2
+
+    const/4 v2, 0x4
+
+    .line 2432
+    invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->audioLatency()I
+
+    move-result v9
+
+    invoke-static {v9}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v9
+
+    aput-object v9, v11, v2
+
+    const/4 v9, 0x5
+
+    move-object/from16 v0, p0
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padClock:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;
+
+    iget v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;->samples:I
+
+    if-lez v2, :cond_368
+
+    move-object/from16 v0, p0
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padClock:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;
+
+    invoke-virtual {v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;->widthMs()I
+
+    move-result v2
+
+    div-int/lit8 v2, v2, 0x2
+
+    :goto_27d
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    aput-object v2, v11, v9
+
+    const/4 v2, 0x6
+
+    move-object/from16 v0, p0
+
+    iget-object v9, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padClock:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;
+
+    iget v9, v9, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;->samples:I
+
+    invoke-static {v9}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v9
+
+    aput-object v9, v11, v2
+
+    const/4 v2, 0x7
+
+    move-object/from16 v0, p0
+
+    iget v9, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mapDelta:I
+
+    invoke-static {v9}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v9
+
+    aput-object v9, v11, v2
+
+    .line 2430
+    invoke-static {v3, v10, v11}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v2
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
+
+    :cond_2a4
+    move v2, v4
+
+    .line 2435
+    :goto_2a5
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->checkSound(I)V
+
+    move v6, v2
+
+    .line 2439
+    :goto_2ab
+    move-object/from16 v0, p0
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+
+    iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
+
+    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v4
+
+    :cond_2b5
+    :goto_2b5
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_377
+
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
+
+    .line 2440
+    iget-object v3, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
+
+    iget-object v3, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
+
+    iget-boolean v3, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->running:Z
+
+    if-eqz v3, :cond_2b5
+
+    .line 2441
+    move-object/from16 v0, p0
+
+    iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strongest:Ljava/util/Map;
+
+    iget-object v9, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
+
+    iget-object v9, v9, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->mac:Ljava/lang/String;
+
+    invoke-interface {v3, v9}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/lang/Integer;
+
+    .line 2442
+    move-object/from16 v0, p0
+
+    iget-object v9, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strongest:Ljava/util/Map;
+
+    iget-object v10, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
+
+    iget-object v10, v10, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->mac:Ljava/lang/String;
+
+    if-eqz v3, :cond_374
+
+    invoke-virtual {v3}, Ljava/lang/Integer;->intValue()I
+
+    move-result v3
+
+    :goto_2e5
+    iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
+
+    iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
+
+    iget v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->strength:I
+
+    invoke-static {v3, v2}, Ljava/lang/Math;->max(II)I
+
+    move-result v2
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-interface {v9, v10, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto :goto_2b5
+
+    .line 2364
+    :catch_2f7
+    move-exception v3
+
+    .line 2365
+    const-string v4, "BluetensGroove.start"
+
+    invoke-static {v4, v3}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    goto/16 :goto_5b
+
+    .line 2370
+    :cond_2ff
+    const/4 v3, 0x0
+
+    goto/16 :goto_78
+
+    .line 2375
+    :cond_302
+    move-object/from16 v0, p0
+
+    iget-boolean v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->playing:Z
+
+    if-eqz v4, :cond_33d
+
+    move-object/from16 v0, p0
+
+    iget-boolean v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
+
+    if-nez v4, :cond_33d
+
+    move-object/from16 v0, p0
+
+    iget-boolean v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaDue:Z
+
+    if-nez v4, :cond_33d
+
+    if-nez v3, :cond_33d
+
+    move-object/from16 v0, p0
+
+    iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
+
+    iget v3, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->state:I
+
+    const/4 v4, 0x2
+
+    if-ne v3, v4, :cond_33d
+
+    .line 2376
+    move-object/from16 v0, p0
+
+    iget v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tubeStopTicks:I
+
+    add-int/lit8 v3, v3, 0x1
+
+    move-object/from16 v0, p0
+
+    iput v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tubeStopTicks:I
+
+    const/4 v4, 0x3
+
+    if-lt v3, v4, :cond_9f
+
+    .line 2377
+    const/4 v3, 0x0
+
+    move-object/from16 v0, p0
+
+    iput v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tubeStopTicks:I
+
+    .line 2378
+    const-string v3, "\u23f8 \u043f\u0430\u0443\u0437\u0430 \u0432 YouTube \u2014 \u043f\u0430\u0434\u043e\u0432\u0435\u0442\u0435 \u0441\u043f\u0438\u0440\u0430\u0442"
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
+
+    .line 2379
+    invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pause()V
+
+    goto/16 :goto_9f
+
+    .line 2382
+    :cond_33d
+    const/4 v3, 0x0
+
+    move-object/from16 v0, p0
+
+    iput v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tubeStopTicks:I
+
+    goto/16 :goto_9f
+
+    .line 2385
+    :cond_344
+    const/4 v3, 0x0
+
+    move v7, v3
+
+    goto/16 :goto_bd
+
+    .line 2417
+    :cond_348
+    const/4 v3, 0x2
+
+    goto/16 :goto_1af
+
+    .line 2425
+    :cond_34b
+    move-object/from16 v0, p0
+
+    iget-boolean v12, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->groovePending:Z
+
+    if-nez v12, :cond_219
+
+    invoke-virtual {v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;->variant(I)I
+
+    move-result v12
+
+    move-object/from16 v0, p0
+
+    iget v13, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveVar:I
+
+    if-eq v12, v13, :cond_219
+
+    .line 2426
+    invoke-virtual {v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;->variant(I)I
+
+    move-result v12
+
+    mul-int/lit8 v3, v3, 0x4
+
+    move-object/from16 v0, p0
+
+    invoke-virtual {v0, v2, v9, v12, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveSchedule(Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;FII)V
+
+    goto/16 :goto_219
+
+    .line 2432
+    :cond_368
+    const/4 v2, -0x1
+
+    goto/16 :goto_27d
+
+    .line 2437
+    :cond_36b
+    const/4 v2, 0x0
+
+    move-object/from16 v0, p0
+
+    iput v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncState:I
+
+    move v6, v3
+
+    move v5, v4
+
+    goto/16 :goto_2ab
+
+    .line 2442
+    :cond_374
+    const/4 v3, 0x0
+
+    goto/16 :goto_2e5
+
+    .line 2445
+    :cond_377
+    move-object/from16 v0, p0
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pulse:Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;
+
+    if-eqz v2, :cond_395
+
+    .line 2446
+    move-object/from16 v0, p0
+
+    iget-boolean v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveOn:Z
+
+    if-eqz v2, :cond_3b7
+
+    invoke-static {v5}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v2
+
+    if-nez v2, :cond_3b7
+
+    .line 2447
+    move-object/from16 v0, p0
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pulse:Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;
+
+    invoke-static {v5}, Ljava/lang/Math;->round(F)I
+
+    move-result v3
+
+    const/4 v4, 0x1
+
+    invoke-virtual {v2, v3, v4, v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;->frame(IZI)V
+
+    .line 2454
+    :cond_395
+    :goto_395
+    invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->headNow()V
+
+    .line 2455
+    invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->renderClock()V
+
+    .line 2456
+    invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->renderSync()V
+
+    .line 2457
+    move-object/from16 v0, p0
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->video:Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;
+
+    invoke-virtual {v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->renderFull()V
+
+    .line 2458
+    move-object/from16 v0, p0
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->main:Landroid/os/Handler;
+
+    new-instance v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;
+
+    move-object/from16 v0, p0
+
+    invoke-direct {v3, v0, v8}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;I)V
+
+    const-wide/16 v4, 0x32
+
+    invoke-virtual {v2, v3, v4, v5}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    goto/16 :goto_28
+
+    .line 2448
+    :cond_3b7
+    move-object/from16 v0, p0
+
+    iget-boolean v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
+
+    if-eqz v2, :cond_3cc
+
+    .line 2449
+    move-object/from16 v0, p0
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pulse:Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;
+
+    move-object/from16 v0, p0
+
+    iget v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pausedPos:I
+
+    const/4 v4, 0x0
+
+    const/high16 v5, -0x80000000
+
+    invoke-virtual {v2, v3, v4, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;->frame(IZI)V
+
+    goto :goto_395
+
+    .line 2451
+    :cond_3cc
+    move-object/from16 v0, p0
+
+    iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pulse:Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;
+
+    if-eqz v7, :cond_3dd
+
+    invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->heardMs()I
+
+    move-result v2
+
+    :goto_3d6
+    const/4 v4, 0x0
+
+    const/high16 v5, -0x80000000
+
+    invoke-virtual {v3, v2, v4, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;->frame(IZI)V
+
+    goto :goto_395
+
+    :cond_3dd
+    move-object/from16 v0, p0
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pulse:Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;
+
+    invoke-virtual {v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;->now()I
+
+    move-result v2
+
+    goto :goto_3d6
+
+    :cond_3e6
+    move v2, v3
+
+    move v5, v4
+
+    goto/16 :goto_2a5
 .end method
 
 .method hasYt(Ljava/lang/String;)Z
@@ -4249,7 +6804,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 1261
+    .line 1329
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytItems:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -4269,7 +6824,7 @@
 
     check-cast v0, [Ljava/lang/String;
 
-    .line 1262
+    .line 1330
     aget-object v0, v0, v1
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -4278,10 +6833,10 @@
 
     if-eqz v0, :cond_7
 
-    .line 1263
+    .line 1331
     const/4 v0, 0x1
 
-    .line 1266
+    .line 1334
     :goto_1c
     return v0
 
@@ -4297,21 +6852,21 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 2420
+    .line 2807
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strip:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;
 
     if-nez v0, :cond_6
 
-    .line 2437
+    .line 2824
     :cond_5
     :goto_5
     return-void
 
-    .line 2423
+    .line 2810
     :cond_6
     const/high16 v0, -0x40800000    # -1.0f
 
-    .line 2425
+    .line 2812
     :try_start_8
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
@@ -4323,7 +6878,7 @@
 
     move-result v2
 
-    .line 2426
+    .line 2813
     :goto_12
     if-lez v2, :cond_3a
 
@@ -4335,7 +6890,7 @@
 
     if-eqz v3, :cond_3a
 
-    .line 2427
+    .line 2814
     :cond_1c
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
@@ -4351,19 +6906,19 @@
 
     div-float/2addr v0, v2
 
-    .line 2433
+    .line 2820
     :cond_25
     :goto_25
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strip:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;
 
     invoke-virtual {v2, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->head(F)V
 
-    .line 2434
+    .line 2821
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->now:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;
 
     if-eqz v2, :cond_5
 
-    .line 2435
+    .line 2822
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->now:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;
 
     invoke-static {v1, v0}, Ljava/lang/Math;->max(FF)F
@@ -4374,13 +6929,13 @@
 
     goto :goto_5
 
-    .line 2425
+    .line 2812
     :cond_38
     const/4 v2, 0x0
 
     goto :goto_12
 
-    .line 2428
+    .line 2815
     :cond_3a
     :try_start_3a
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -4393,10 +6948,10 @@
 
     move v0, v1
 
-    .line 2429
+    .line 2816
     goto :goto_25
 
-    .line 2431
+    .line 2818
     :catch_42
     move-exception v2
 
@@ -4407,7 +6962,7 @@
     .registers 3
 
     .prologue
-    .line 1989
+    .line 2103
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->position()I
@@ -4427,12 +6982,12 @@
     .registers 5
 
     .prologue
-    .line 313
+    .line 371
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnTrack:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
     if-eqz v0, :cond_d
 
-    .line 314
+    .line 372
     const-string v0, "\u0423\u0447\u0430 \u043a\u043b\u0438\u043f\u0430 \u043d\u0430 \u0442\u0438\u0445\u043e \u2014 \u043c\u0435\u0436\u0434\u0443\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e \u0441\u043b\u043e\u0436\u0438 \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u0434\u0438\u0442\u0435 \u043d\u0430 \u0445\u043e\u0440\u0430\u0442\u0430."
 
     const-string v1, "Learning the clip, silently \u2014 place the electrodes meanwhile."
@@ -4441,11 +6996,11 @@
 
     move-result-object v0
 
-    .line 361
+    .line 419
     :goto_c
     return-object v0
 
-    .line 317
+    .line 375
     :cond_d
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
@@ -4457,7 +7012,7 @@
 
     if-eqz v0, :cond_20
 
-    .line 318
+    .line 376
     const-string v0, "YouTube \u0438\u0441\u043a\u0430 \u0441\u044a\u0433\u043b\u0430\u0441\u0438\u0435 \u0432\u0435\u0434\u043d\u044a\u0436 \u2014 \u043f\u0440\u0438\u0435\u043c\u0438 \u0433\u043e \u0432 \u043a\u0430\u0440\u0442\u0438\u043d\u0430\u0442\u0430."
 
     const-string v1, "YouTube asks for consent once \u2014 accept it in the picture."
@@ -4468,13 +7023,13 @@
 
     goto :goto_c
 
-    .line 320
+    .line 378
     :cond_20
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resuming:Z
 
     if-eqz v0, :cond_2d
 
-    .line 321
+    .line 379
     const-string v0, "\u041f\u043e\u0434\u0433\u043e\u0442\u0432\u044f\u043c \u043f\u0440\u043e\u0434\u044a\u043b\u0436\u0435\u043d\u0438\u0435\u0442\u043e\u2026"
 
     const-string v1, "Preparing to go on\u2026"
@@ -4485,13 +7040,13 @@
 
     goto :goto_c
 
-    .line 323
+    .line 381
     :cond_2d
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
 
     if-eqz v0, :cond_3a
 
-    .line 324
+    .line 382
     const-string v0, "\u041f\u0430\u0443\u0437\u0430. \u0414\u043e\u043a\u043e\u0441\u043d\u0438 \u043b\u0435\u043d\u0442\u0430\u0442\u0430, \u0437\u0430 \u0434\u0430 \u043f\u0440\u0435\u0432\u044a\u0440\u0442\u0438\u0448; \u25b6 \u041f\u0440\u043e\u0434\u044a\u043b\u0436\u0438 \u2014 \u0432\u0435\u0434\u043d\u0430\u0433\u0430 \u043e\u0442\u0442\u0430\u043c."
 
     const-string v1, "Paused. Touch the strip to move; \u25b6 Resume goes on from there at once."
@@ -4502,11 +7057,11 @@
 
     goto :goto_c
 
-    .line 327
+    .line 385
     :cond_3a
     if-eqz p1, :cond_56
 
-    .line 328
+    .line 386
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->aligning:Z
 
     if-nez v0, :cond_44
@@ -4515,7 +7070,7 @@
 
     if-eqz v0, :cond_4d
 
-    .line 329
+    .line 387
     :cond_44
     const-string v0, "\u041f\u0443\u0441\u043a\u0430\u043c \u2014 \u043c\u0443\u0437\u0438\u043a\u0430\u0442\u0430 \u0442\u0440\u044a\u0433\u0432\u0430 \u0437\u0430\u0435\u0434\u043d\u043e \u0441 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0430\u0442\u0430 \u043d\u0430 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e\u0442\u043e\u2026"
 
@@ -4527,7 +7082,7 @@
 
     goto :goto_c
 
-    .line 332
+    .line 390
     :cond_4d
     const-string v0, "\u0421\u0438\u043d\u0445\u0440\u043e\u043d\u044a\u0442 \u0441\u0435 \u043f\u0430\u0437\u0438 \u0441\u0430\u043c. \u0421\u0432\u0430\u043b\u0438\u0448 \u043b\u0438 \u043d\u044f\u043a\u043e\u0433\u043e \u0441 \u2212, \u0442\u043e\u0432\u0430 \u0441\u0442\u0430\u0432\u0430 \u043d\u0435\u0433\u043e\u0432\u0438\u044f\u0442 \u0442\u0430\u0432\u0430\u043d."
 
@@ -4539,7 +7094,7 @@
 
     goto :goto_c
 
-    .line 335
+    .line 393
     :cond_56
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
@@ -4549,7 +7104,7 @@
 
     if-eqz v0, :cond_67
 
-    .line 336
+    .line 394
     const-string v0, "\u0414\u043e\u0431\u0430\u0432\u0438 YouTube \u043b\u0438\u043d\u043a \u0438\u043b\u0438 \u0438\u0437\u0431\u0435\u0440\u0438 \u0437\u0430\u043f\u0438\u0441\u0438 \u043e\u0442\u043b\u044f\u0432\u043e \u2014 \u0432 \u0440\u0435\u0434\u0430, \u0432 \u043a\u043e\u0439\u0442\u043e \u0434\u0430 \u0432\u044a\u0440\u0432\u044f\u0442."
 
     const-string v1, "Add a YouTube link or pick items on the left \u2014 in the order to play."
@@ -4560,7 +7115,7 @@
 
     goto :goto_c
 
-    .line 339
+    .line 397
     :cond_67
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->reading:Landroid/net/Uri;
 
@@ -4570,7 +7125,7 @@
 
     if-eqz v0, :cond_78
 
-    .line 340
+    .line 398
     :cond_6f
     const-string v0, "\u041f\u043e\u0434\u0433\u043e\u0442\u0432\u044f\u043c \u0437\u0430\u043f\u0438\u0441\u0438\u0442\u0435\u2026"
 
@@ -4582,7 +7137,7 @@
 
     goto :goto_c
 
-    .line 342
+    .line 400
     :cond_78
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
@@ -4603,7 +7158,7 @@
 
     check-cast v0, Landroid/net/Uri;
 
-    .line 343
+    .line 401
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tracks:Ljava/util/Map;
 
     invoke-virtual {v0}, Landroid/net/Uri;->toString()Ljava/lang/String;
@@ -4616,7 +7171,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 344
+    .line 402
     if-eqz v0, :cond_7e
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->yt:Ljava/lang/String;
@@ -4631,7 +7186,7 @@
 
     if-nez v0, :cond_7e
 
-    .line 345
+    .line 403
     const-string v0, "\u041d\u0430\u0443\u0447\u0438 \u043a\u043b\u0438\u043f\u0430 (\ud83c\udfa7) \u0438\u043b\u0438 \u0434\u0430\u0439 \u0444\u0430\u0439\u043b\u0430 \u043c\u0443 (\ud83d\udcc1), \u0437\u0430 \u0434\u0430 \u0432\u043b\u0435\u0437\u0435 \u0432 \u043f\u043b\u0435\u0439\u043b\u0438\u0441\u0442\u0430."
 
     const-string v1, "Learn the clip (\ud83c\udfa7) or give its file (\ud83d\udcc1) to put it in the playlist."
@@ -4642,13 +7197,13 @@
 
     goto/16 :goto_c
 
-    .line 349
+    .line 407
     :cond_ae
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->cut:Z
 
     if-eqz v0, :cond_bc
 
-    .line 350
+    .line 408
     const-string v0, "\u041f\u043b\u0435\u0439\u043b\u0438\u0441\u0442\u044a\u0442 \u0435 \u043f\u043e-\u0434\u044a\u043b\u044a\u0433, \u043e\u0442\u043a\u043e\u043b\u043a\u043e\u0442\u043e \u0441\u044a\u0431\u0438\u0440\u0430\u0442 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430\u0442\u0430 \u2014 \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0442\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u0441\u0430 \u0438\u0437\u0432\u044a\u043d \u043d\u0435\u0433\u043e."
 
     const-string v1, "The playlist is longer than the pads hold \u2014 the last items are left out."
@@ -4659,7 +7214,7 @@
 
     goto/16 :goto_c
 
-    .line 353
+    .line 411
     :cond_bc
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
@@ -4681,7 +7236,7 @@
 
     if-nez v0, :cond_123
 
-    .line 354
+    .line 412
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
     const/4 v1, 0x0
@@ -4692,7 +7247,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 355
+    .line 413
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->yt:Ljava/lang/String;
 
     invoke-virtual {v1}, Ljava/lang/String;->length()I
@@ -4713,7 +7268,7 @@
 
     if-nez v0, :cond_f7
 
-    .line 356
+    .line 414
     const-string v0, "\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043c \u043a\u043b\u0438\u043f\u0430 \u043e\u0442 YouTube\u2026"
 
     const-string v1, "Loading the clip from YouTube\u2026"
@@ -4724,7 +7279,7 @@
 
     goto/16 :goto_c
 
-    .line 358
+    .line 416
     :cond_f7
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -4744,7 +7299,7 @@
 
     const/4 v1, 0x1
 
-    .line 359
+    .line 417
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->uploadLeft()I
 
     move-result v2
@@ -4771,7 +7326,7 @@
 
     goto/16 :goto_c
 
-    .line 361
+    .line 419
     :cond_123
     const/4 v0, 0x0
 
@@ -4782,7 +7337,7 @@
     .registers 4
 
     .prologue
-    .line 1365
+    .line 1433
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
@@ -4793,12 +7348,12 @@
 
     if-eqz v0, :cond_b
 
-    .line 1377
+    .line 1445
     :cond_a
     :goto_a
     return-void
 
-    .line 1368
+    .line 1436
     :cond_b
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tracks:Ljava/util/Map;
 
@@ -4816,30 +7371,30 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 1369
+    .line 1437
     if-eqz v0, :cond_a
 
-    .line 1372
+    .line 1440
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnTrack:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 1373
+    .line 1441
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnWaiting:Z
 
-    .line 1374
+    .line 1442
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     move-result-object v0
 
     invoke-virtual {v0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->load(Ljava/lang/String;)V
 
-    .line 1375
+    .line 1443
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 1376
+    .line 1444
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
@@ -4861,7 +7416,7 @@
 
     const/high16 v6, 0x42400000    # 48.0f
 
-    .line 629
+    .line 694
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -4870,7 +7425,7 @@
 
     move-result-object v1
 
-    .line 630
+    .line 695
     invoke-virtual {p0, v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tubeHost(Z)Landroid/view/View;
 
     move-result-object v0
@@ -4889,12 +7444,12 @@
 
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 631
+    .line 696
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnTrack:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
     if-nez v0, :cond_48
 
-    .line 632
+    .line 697
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -4919,21 +7474,21 @@
 
     iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
 
-    .line 634
+    .line 699
     invoke-static {v2, v9}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v2
 
-    .line 632
+    .line 697
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     move-object v0, v1
 
-    .line 651
+    .line 716
     :goto_47
     return-object v0
 
-    .line 637
+    .line 702
     :cond_48
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -4943,12 +7498,12 @@
 
     move-result-object v2
 
-    .line 638
+    .line 703
     const/16 v0, 0x10
 
     invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 639
+    .line 704
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -4965,7 +7520,7 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnText:Landroid/widget/TextView;
 
-    .line 640
+    .line 705
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnText:Landroid/widget/TextView;
 
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
@@ -4978,7 +7533,7 @@
 
     invoke-virtual {v2, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 641
+    .line 706
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -4998,17 +7553,17 @@
 
     move-result-object v0
 
-    .line 642
+    .line 707
     new-instance v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$LearnSound;
 
     invoke-direct {v3, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$LearnSound;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;)V
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 643
+    .line 708
     invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 644
+    .line 709
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -5023,14 +7578,14 @@
 
     move-result-object v0
 
-    .line 645
+    .line 710
     new-instance v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$LearnStop;
 
     invoke-direct {v3, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$LearnStop;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;)V
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 646
+    .line 711
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {p0, v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -5043,7 +7598,7 @@
 
     invoke-direct {v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 647
+    .line 712
     const/high16 v4, 0x41000000    # 8.0f
 
     invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -5052,10 +7607,10 @@
 
     iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 648
+    .line 713
     invoke-virtual {v2, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 649
+    .line 714
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -5066,15 +7621,15 @@
 
     invoke-virtual {v1, v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 650
+    .line 715
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->renderLearn()V
 
     move-object v0, v1
 
-    .line 651
+    .line 716
     goto/16 :goto_47
 
-    .line 641
+    .line 706
     :cond_ce
     const-string v0, "\ud83d\udd08"
 
@@ -5089,7 +7644,7 @@
 
     const/4 v2, 0x0
 
-    .line 1381
+    .line 1449
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnSilent:Z
 
     if-nez v0, :cond_3b
@@ -5099,7 +7654,7 @@
     :goto_7
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnSilent:Z
 
-    .line 1382
+    .line 1450
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     if-eqz v0, :cond_35
@@ -5110,7 +7665,7 @@
 
     if-eqz v0, :cond_35
 
-    .line 1383
+    .line 1451
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -5144,25 +7699,25 @@
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->js(Ljava/lang/String;)V
 
-    .line 1385
+    .line 1453
     :cond_35
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 1386
+    .line 1454
     return-void
 
     :cond_3b
     move v0, v2
 
-    .line 1381
+    .line 1449
     goto :goto_7
 
     :cond_3d
     move v2, v1
 
-    .line 1383
+    .line 1451
     goto :goto_24
 .end method
 
@@ -5170,38 +7725,38 @@
     .registers 2
 
     .prologue
-    .line 1389
+    .line 1457
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     if-eqz v0, :cond_9
 
-    .line 1390
+    .line 1458
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->stopLearning()V
 
-    .line 1392
+    .line 1460
     :cond_9
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnTrack:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 1393
+    .line 1461
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnWaiting:Z
 
-    .line 1394
+    .line 1462
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 1395
+    .line 1463
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
 
-    .line 1396
+    .line 1464
     return-void
 .end method
 
@@ -5211,7 +7766,7 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 1437
+    .line 1505
     const-string v0, "redo"
 
     invoke-virtual {v0, p3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -5228,20 +7783,20 @@
 
     if-eqz v0, :cond_2b
 
-    .line 1438
+    .line 1506
     iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnWaiting:Z
 
-    .line 1439
+    .line 1507
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     invoke-virtual {v0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->load(Ljava/lang/String;)V
 
-    .line 1440
+    .line 1508
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     invoke-virtual {v0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->seek(I)V
 
-    .line 1441
+    .line 1509
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnSilent:Z
@@ -5250,42 +7805,42 @@
 
     invoke-virtual {v0, p1, v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->learn(Ljava/lang/String;ZI)V
 
-    .line 1442
+    .line 1510
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 1465
+    .line 1533
     :goto_2a
     return-void
 
-    .line 1445
+    .line 1513
     :cond_2b
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnTrack:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 1446
+    .line 1514
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnTrack:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 1447
+    .line 1515
     iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnWaiting:Z
 
-    .line 1448
+    .line 1516
     if-eqz p2, :cond_36
 
     if-nez v0, :cond_63
 
-    .line 1449
+    .line 1517
     :cond_36
     if-eqz v0, :cond_3b
 
-    .line 1450
+    .line 1518
     const/4 v1, 0x1
 
     iput-boolean v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->learnFail:Z
 
-    .line 1452
+    .line 1520
     :cond_3b
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -5297,7 +7852,7 @@
 
     if-eqz v0, :cond_5a
 
-    .line 1453
+    .line 1521
     const-string v0, "\u041d\u0435 \u0447\u0443\u0432\u0430\u043c \u0437\u0432\u0443\u043a\u0430 \u043d\u0430 \u043a\u043b\u0438\u043f\u0430 \u2014 \u0434\u0430\u0439 \u0444\u0430\u0439\u043b\u0430 \u043c\u0443 \u0441 \ud83d\udcc1."
 
     const-string v2, "The clip\'s sound cannot be heard \u2014 give its file with \ud83d\udcc1."
@@ -5306,23 +7861,23 @@
 
     move-result-object v0
 
-    .line 1454
+    .line 1522
     :goto_4d
     iput-object v0, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->hintText:Ljava/lang/String;
 
-    .line 1455
+    .line 1523
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 1456
+    .line 1524
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
 
     goto :goto_2a
 
-    .line 1454
+    .line 1522
     :cond_5a
     const-string v0, "\u0423\u0447\u0435\u043d\u0435\u0442\u043e \u043d\u0435 \u0441\u0442\u0438\u0433\u043d\u0430 \u0434\u043e \u043a\u0440\u0430\u044f \u2014 \u043e\u043f\u0438\u0442\u0430\u0439 \u043f\u0430\u043a."
 
@@ -5334,7 +7889,7 @@
 
     goto :goto_4d
 
-    .line 1459
+    .line 1527
     :cond_63
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytName(Ljava/lang/String;)Ljava/lang/String;
 
@@ -5342,7 +7897,7 @@
 
     invoke-virtual {p0, v0, p2, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->store(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;Ljava/lang/String;)V
 
-    .line 1460
+    .line 1528
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     const-string v1, "\u2713 \u041a\u043b\u0438\u043f\u044a\u0442 \u0435 \u043d\u0430\u0443\u0447\u0435\u043d \u2014 \u043a\u0430\u0440\u0442\u0430\u0442\u0430 \u0435 \u043d\u0430 \u0442\u0430\u0431\u043b\u0435\u0442\u0430."
@@ -5355,18 +7910,18 @@
 
     iput-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->hintText:Ljava/lang/String;
 
-    .line 1461
+    .line 1529
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->rebuild()V
 
-    .line 1462
+    .line 1530
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->autoLearn()V
 
-    .line 1463
+    .line 1531
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 1464
+    .line 1532
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
@@ -5382,7 +7937,7 @@
 
     const/4 v1, 0x0
 
-    .line 1172
+    .line 1237
     new-instance v2, Landroid/text/SpannableStringBuilder;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -5405,7 +7960,7 @@
 
     invoke-direct {v2, v0}, Landroid/text/SpannableStringBuilder;-><init>(Ljava/lang/CharSequence;)V
 
-    .line 1173
+    .line 1238
     new-array v3, v8, [Ljava/lang/String;
 
     const-string v0, "\u25cf \u0431\u0430\u0441 50 Hz (\u0434\u044a\u043b\u0431\u043e\u043a\u043e)"
@@ -5436,30 +7991,30 @@
 
     const-string v5, "\u25cf highs 1 kHz (light)"
 
-    .line 1174
+    .line 1239
     invoke-static {v4, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
     aput-object v4, v3, v0
 
-    .line 1175
+    .line 1240
     new-array v4, v8, [I
 
     fill-array-data v4, :array_64
 
     move v0, v1
 
-    .line 1176
+    .line 1241
     :goto_42
     if-ge v0, v8, :cond_62
 
-    .line 1177
+    .line 1242
     invoke-virtual {v2}, Landroid/text/SpannableStringBuilder;->length()I
 
     move-result v5
 
-    .line 1178
+    .line 1243
     aget-object v6, v3, v0
 
     invoke-virtual {v2, v6}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
@@ -5470,7 +8025,7 @@
 
     invoke-virtual {v6, v7}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
-    .line 1179
+    .line 1244
     new-instance v6, Landroid/text/style/ForegroundColorSpan;
 
     aget v7, v4, v0
@@ -5481,16 +8036,16 @@
 
     invoke-virtual {v2, v6, v5, v7, v1}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
 
-    .line 1176
+    .line 1241
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_42
 
-    .line 1181
+    .line 1246
     :cond_62
     return-object v2
 
-    .line 1175
+    .line 1240
     nop
 
     :array_64
@@ -5515,7 +8070,7 @@
 
     const/4 v2, 0x0
 
-    .line 941
+    .line 1006
     new-instance v3, Landroid/app/Dialog;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -5524,10 +8079,10 @@
 
     invoke-direct {v3, v0}, Landroid/app/Dialog;-><init>(Landroid/content/Context;)V
 
-    .line 942
+    .line 1007
     invoke-virtual {v3, v10}, Landroid/app/Dialog;->requestWindowFeature(I)Z
 
-    .line 943
+    .line 1008
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -5536,7 +8091,7 @@
 
     move-result-object v4
 
-    .line 944
+    .line 1009
     const/high16 v0, 0x41a00000    # 20.0f
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -5559,7 +8114,7 @@
 
     invoke-virtual {v4, v0, v1, v5, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 945
+    .line 1010
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -5580,14 +8135,14 @@
 
     invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 946
+    .line 1011
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
     move v1, v2
 
-    .line 947
+    .line 1012
     :goto_4e
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -5599,7 +8154,7 @@
 
     if-ge v1, v0, :cond_f0
 
-    .line 948
+    .line 1013
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -5610,12 +8165,12 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 949
+    .line 1014
     iget-object v6, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v6, v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
-    .line 950
+    .line 1015
     const-string v7, "== "
 
     invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -5660,7 +8215,7 @@
 
     const-string v7, " \u00b7 v"
 
-    .line 951
+    .line 1016
     invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -5690,7 +8245,7 @@
 
     iget v7, v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->filesDone:I
 
-    .line 952
+    .line 1017
     invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -5718,7 +8273,7 @@
 
     invoke-virtual {v0, v9}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 953
+    .line 1018
     iget-object v0, v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->log:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -5738,7 +8293,7 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 954
+    .line 1019
     invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -5747,7 +8302,7 @@
 
     goto :goto_cf
 
-    .line 951
+    .line 1016
     :cond_e3
     const-string v0, ""
 
@@ -5756,32 +8311,32 @@
     :cond_e6
     move v0, v2
 
-    .line 952
+    .line 1017
     goto :goto_c2
 
-    .line 956
+    .line 1021
     :cond_e8
     invoke-virtual {v5, v9}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 947
+    .line 1012
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0
 
     goto/16 :goto_4e
 
-    .line 958
+    .line 1023
     :cond_f0
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
     if-eqz v0, :cond_127
 
-    .line 959
+    .line 1024
     const-string v0, "== \u0447\u0430\u0441\u0442\u0438: "
 
     invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 960
+    .line 1025
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -5801,7 +8356,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;
 
-    .line 961
+    .line 1026
     iget-object v6, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->file:Ljava/lang/String;
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -5828,17 +8383,17 @@
 
     goto :goto_ff
 
-    .line 963
+    .line 1028
     :cond_124
     invoke-virtual {v5, v9}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 965
+    .line 1030
     :cond_127
     invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 966
+    .line 1031
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -5851,15 +8406,15 @@
 
     move-result-object v1
 
-    .line 967
+    .line 1032
     sget-object v5, Landroid/graphics/Typeface;->MONOSPACE:Landroid/graphics/Typeface;
 
     invoke-virtual {v1, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 968
+    .line 1033
     invoke-virtual {v1, v10}, Landroid/widget/TextView;->setTextIsSelectable(Z)V
 
-    .line 969
+    .line 1034
     new-instance v5, Landroid/widget/ScrollView;
 
     iget-object v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -5868,10 +8423,10 @@
 
     invoke-direct {v5, v6}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 970
+    .line 1035
     invoke-virtual {v5, v1}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
 
-    .line 971
+    .line 1036
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v6, -0x1
@@ -5880,7 +8435,7 @@
 
     iget-object v7, v7, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
 
-    .line 972
+    .line 1037
     invoke-virtual {v7}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v7
@@ -5901,10 +8456,10 @@
 
     invoke-direct {v1, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 971
+    .line 1036
     invoke-virtual {v4, v5, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 973
+    .line 1038
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -5913,7 +8468,7 @@
 
     move-result-object v1
 
-    .line 974
+    .line 1039
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v5, v5, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -5932,14 +8487,14 @@
 
     move-result-object v5
 
-    .line 975
+    .line 1040
     new-instance v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$CopyLog;
 
     invoke-direct {v6, p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$CopyLog;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;Ljava/lang/String;)V
 
     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 976
+    .line 1041
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -5956,14 +8511,14 @@
 
     move-result-object v0
 
-    .line 977
+    .line 1042
     new-instance v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Retry;
 
     invoke-direct {v6, p0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Retry;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;Landroid/app/Dialog;)V
 
     invoke-virtual {v0, v6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 978
+    .line 1043
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v7, 0x42500000    # 52.0f
@@ -5976,7 +8531,7 @@
 
     invoke-virtual {v1, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 979
+    .line 1044
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v6, 0x42500000    # 52.0f
@@ -5987,7 +8542,7 @@
 
     invoke-direct {v5, v2, v6, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 980
+    .line 1045
     const/high16 v6, 0x41400000    # 12.0f
 
     invoke-virtual {p0, v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -5996,10 +8551,10 @@
 
     iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 981
+    .line 1046
     invoke-virtual {v1, v0, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 982
+    .line 1047
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -6012,25 +8567,25 @@
 
     invoke-virtual {v4, v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 983
+    .line 1048
     invoke-virtual {v3, v4}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
 
-    .line 984
+    .line 1049
     invoke-virtual {v3}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
     move-result-object v0
 
-    .line 985
+    .line 1050
     if-eqz v0, :cond_1fb
 
-    .line 986
+    .line 1051
     new-instance v1, Landroid/graphics/drawable/ColorDrawable;
 
     invoke-direct {v1, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 987
+    .line 1052
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -6057,11 +8612,11 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/view/Window;->setLayout(II)V
 
-    .line 989
+    .line 1054
     :cond_1fb
     invoke-virtual {v3}, Landroid/app/Dialog;->show()V
 
-    .line 990
+    .line 1055
     return-void
 .end method
 
@@ -6069,10 +8624,10 @@
     .registers 3
 
     .prologue
-    .line 261
+    .line 319
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->readNext()V
 
-    .line 262
+    .line 320
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
     if-eqz v0, :cond_1d
@@ -6112,7 +8667,7 @@
     .registers 8
 
     .prologue
-    .line 2401
+    .line 2788
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     instance-of v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;
@@ -6129,27 +8684,27 @@
 
     if-lez v1, :cond_15
 
-    .line 2402
+    .line 2789
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     iget v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->outLatencyMs:I
 
-    .line 2416
+    .line 2803
     :goto_14
     return v1
 
-    .line 2404
+    .line 2791
     :cond_15
     sget v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->localLatency:I
 
     if-gez v1, :cond_68
 
-    .line 2405
+    .line 2792
     const/16 v1, 0x78
 
     sput v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->localLatency:I
 
-    .line 2407
+    .line 2794
     :try_start_1d
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->app:Landroid/content/Context;
 
@@ -6161,7 +8716,7 @@
 
     check-cast v1, Landroid/media/AudioManager;
 
-    .line 2408
+    .line 2795
     const-class v2, Landroid/media/AudioManager;
 
     const-string v3, "getOutputLatency"
@@ -6188,7 +8743,7 @@
 
     const/4 v5, 0x3
 
-    .line 2409
+    .line 2796
     invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v5
@@ -6199,7 +8754,7 @@
 
     move-result-object v2
 
-    .line 2410
+    .line 2797
     instance-of v1, v2, Ljava/lang/Integer;
 
     if-eqz v1, :cond_68
@@ -6230,7 +8785,7 @@
 
     if-ge v1, v3, :cond_68
 
-    .line 2411
+    .line 2798
     check-cast v2, Ljava/lang/Integer;
 
     invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I
@@ -6241,14 +8796,14 @@
     :try_end_68
     .catch Ljava/lang/Throwable; {:try_start_1d .. :try_end_68} :catch_6b
 
-    .line 2416
+    .line 2803
     :cond_68
     :goto_68
     sget v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->localLatency:I
 
     goto :goto_14
 
-    .line 2413
+    .line 2800
     :catch_6b
     move-exception v1
 
@@ -6265,7 +8820,7 @@
 
     const/4 v5, 0x0
 
-    .line 1078
+    .line 1143
     new-instance v0, Landroid/widget/PopupMenu;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -6274,7 +8829,7 @@
 
     invoke-direct {v0, v1, p2}, Landroid/widget/PopupMenu;-><init>(Landroid/content/Context;Landroid/view/View;)V
 
-    .line 1079
+    .line 1144
     invoke-virtual {v0}, Landroid/widget/PopupMenu;->getMenu()Landroid/view/Menu;
 
     move-result-object v1
@@ -6289,7 +8844,7 @@
 
     invoke-interface {v1, v5, v4, v5, v2}, Landroid/view/Menu;->add(IIILjava/lang/CharSequence;)Landroid/view/MenuItem;
 
-    .line 1080
+    .line 1145
     invoke-virtual {v0}, Landroid/widget/PopupMenu;->getMenu()Landroid/view/Menu;
 
     move-result-object v1
@@ -6304,7 +8859,7 @@
 
     invoke-interface {v1, v5, v6, v4, v2}, Landroid/view/Menu;->add(IIILjava/lang/CharSequence;)Landroid/view/MenuItem;
 
-    .line 1081
+    .line 1146
     invoke-virtual {v0}, Landroid/widget/PopupMenu;->getMenu()Landroid/view/Menu;
 
     move-result-object v1
@@ -6321,17 +8876,17 @@
 
     invoke-interface {v1, v5, v2, v6, v3}, Landroid/view/Menu;->add(IIILjava/lang/CharSequence;)Landroid/view/MenuItem;
 
-    .line 1082
+    .line 1147
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$MoreItem;
 
     invoke-direct {v1, p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$MoreItem;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;Ljava/lang/String;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/PopupMenu;->setOnMenuItemClickListener(Landroid/widget/PopupMenu$OnMenuItemClickListener;)V
 
-    .line 1083
+    .line 1148
     invoke-virtual {v0}, Landroid/widget/PopupMenu;->show()V
 
-    .line 1084
+    .line 1149
     return-void
 .end method
 
@@ -6339,12 +8894,12 @@
     .registers 5
 
     .prologue
-    .line 1087
+    .line 1152
     const/4 v0, 0x1
 
     if-ne p2, v0, :cond_1c
 
-    .line 1088
+    .line 1153
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tracks:Ljava/util/Map;
 
     invoke-static {p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytUri(Ljava/lang/String;)Landroid/net/Uri;
@@ -6361,41 +8916,41 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 1089
+    .line 1154
     if-eqz v0, :cond_18
 
-    .line 1090
+    .line 1155
     const/4 v1, 0x0
 
     iput-boolean v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->learnFail:Z
 
-    .line 1092
+    .line 1157
     :cond_18
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learn(Ljava/lang/String;)V
 
-    .line 1098
+    .line 1163
     :cond_1b
     :goto_1b
     return-void
 
-    .line 1093
+    .line 1158
     :cond_1c
     const/4 v0, 0x2
 
     if-ne p2, v0, :cond_23
 
-    .line 1094
+    .line 1159
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->fromFile(Ljava/lang/String;)V
 
     goto :goto_1b
 
-    .line 1095
+    .line 1160
     :cond_23
     const/4 v0, 0x3
 
     if-ne p2, v0, :cond_1b
 
-    .line 1096
+    .line 1161
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytForget(Ljava/lang/String;)V
 
     goto :goto_1b
@@ -6405,7 +8960,7 @@
     .registers 6
 
     .prologue
-    .line 1101
+    .line 1166
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
@@ -6422,31 +8977,31 @@
 
     if-lt p1, v0, :cond_11
 
-    .line 1115
+    .line 1180
     :cond_10
     :goto_10
     return-void
 
-    .line 1104
+    .line 1169
     :cond_11
     if-nez p2, :cond_1c
 
-    .line 1105
+    .line 1170
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    .line 1114
+    .line 1179
     :goto_18
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->changed()V
 
     goto :goto_10
 
-    .line 1107
+    .line 1172
     :cond_1c
     add-int v1, p1, p2
 
-    .line 1108
+    .line 1173
     if-ltz v1, :cond_10
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
@@ -6457,7 +9012,7 @@
 
     if-ge v1, v0, :cond_10
 
-    .line 1111
+    .line 1176
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
@@ -6466,7 +9021,7 @@
 
     check-cast v0, Landroid/net/Uri;
 
-    .line 1112
+    .line 1177
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-interface {v2, v1, v0}, Ljava/util/List;->add(ILjava/lang/Object;)V
@@ -6478,15 +9033,15 @@
     .registers 5
 
     .prologue
-    .line 292
+    .line 350
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->current()Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
     move-result-object v0
 
-    .line 293
+    .line 351
     if-nez v0, :cond_f
 
-    .line 294
+    .line 352
     const-string v0, "\u041c\u0443\u0437\u0438\u043a\u0430"
 
     const-string v1, "Music"
@@ -6495,12 +9050,12 @@
 
     move-result-object v0
 
-    .line 297
+    .line 355
     :cond_e
     :goto_e
     return-object v0
 
-    .line 296
+    .line 354
     :cond_f
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->name:Ljava/lang/String;
 
@@ -6512,7 +9067,7 @@
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->name:Ljava/lang/String;
 
-    .line 297
+    .line 355
     :goto_19
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
@@ -6580,7 +9135,7 @@
 
     goto :goto_e
 
-    .line 296
+    .line 354
     :cond_5a
     const-string v0, "\u041c\u0443\u0437\u0438\u043a\u0430"
 
@@ -6597,7 +9152,7 @@
     .registers 5
 
     .prologue
-    .line 1605
+    .line 1673
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->library:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -6617,7 +9172,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/dialog/MusicPlaylistEntry;
 
-    .line 1606
+    .line 1674
     iget-object v2, v0, Lcom/isaigu/gymapp/dialog/MusicPlaylistEntry;->uri:Landroid/net/Uri;
 
     invoke-virtual {v2, p1}, Landroid/net/Uri;->equals(Ljava/lang/Object;)Z
@@ -6626,10 +9181,10 @@
 
     if-eqz v2, :cond_6
 
-    .line 1607
+    .line 1675
     iget-object v0, v0, Lcom/isaigu/gymapp/dialog/MusicPlaylistEntry;->name:Ljava/lang/String;
 
-    .line 1610
+    .line 1678
     :goto_1c
     return-object v0
 
@@ -6643,7 +9198,7 @@
     .registers 6
 
     .prologue
-    .line 2256
+    .line 2639
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -6665,7 +9220,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 2257
+    .line 2640
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
@@ -6692,10 +9247,10 @@
 
     if-nez v0, :cond_8
 
-    .line 2258
+    .line 2641
     const/4 v0, 0x0
 
-    .line 2261
+    .line 2644
     :goto_2e
     return v0
 
@@ -6709,7 +9264,7 @@
     .registers 5
 
     .prologue
-    .line 1889
+    .line 1980
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -6732,7 +9287,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 1890
+    .line 1981
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
@@ -6741,7 +9296,7 @@
 
     if-eqz v2, :cond_8
 
-    .line 1891
+    .line 1982
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
@@ -6750,7 +9305,7 @@
 
     goto :goto_8
 
-    .line 1894
+    .line 1985
     :cond_24
     return-void
 .end method
@@ -6759,7 +9314,7 @@
     .registers 5
 
     .prologue
-    .line 223
+    .line 234
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
     invoke-interface {v0, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -6768,7 +9323,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;
 
-    .line 224
+    .line 235
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->file:Ljava/lang/String;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->bytes:[B
@@ -6786,7 +9341,7 @@
     .prologue
     const/4 v4, 0x0
 
-    .line 1413
+    .line 1481
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnTrack:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
     if-eqz v0, :cond_1e
@@ -6805,10 +9360,10 @@
 
     if-eqz v0, :cond_1e
 
-    .line 1414
+    .line 1482
     iput-boolean v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnWaiting:Z
 
-    .line 1415
+    .line 1483
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnTrack:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->yt:Ljava/lang/String;
@@ -6817,21 +9372,21 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->learn(Ljava/lang/String;Z)V
 
-    .line 1417
+    .line 1485
     :cond_1e
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnTrack:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
     if-eqz v0, :cond_26
 
-    .line 1418
+    .line 1486
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->renderLearn()V
 
-    .line 1434
+    .line 1502
     :cond_25
     :goto_25
     return-void
 
-    .line 1421
+    .line 1489
     :cond_26
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->title:Ljava/lang/String;
 
@@ -6851,7 +9406,7 @@
 
     if-ne v0, v1, :cond_65
 
-    .line 1422
+    .line 1490
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytItems:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -6872,7 +9427,7 @@
 
     check-cast v0, [Ljava/lang/String;
 
-    .line 1423
+    .line 1491
     aget-object v2, v0, v4
 
     iget-object v3, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->videoId:Ljava/lang/String;
@@ -6893,7 +9448,7 @@
 
     if-nez v0, :cond_3e
 
-    .line 1424
+    .line 1492
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->videoId:Ljava/lang/String;
 
     iget-object v2, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->title:Ljava/lang/String;
@@ -6902,7 +9457,7 @@
 
     goto :goto_3e
 
-    .line 1428
+    .line 1496
     :cond_65
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
@@ -6920,12 +9475,12 @@
 
     if-eqz v0, :cond_79
 
-    .line 1429
+    .line 1497
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->completed(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;)V
 
-    .line 1431
+    .line 1499
     :cond_79
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -6933,7 +9488,7 @@
 
     if-nez v0, :cond_25
 
-    .line 1432
+    .line 1500
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
@@ -6945,51 +9500,65 @@
     .registers 3
 
     .prologue
-    .line 1805
+    .line 1896
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padHas:Ljava/util/Map;
 
     invoke-interface {v0, p1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1806
+    .line 1897
     return-void
 .end method
 
 .method padRunning(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;Z)Z
-    .registers 4
+    .registers 5
 
     .prologue
-    .line 2546
-    iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
-
-    if-nez v0, :cond_e
-
-    iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resyncing:Z
-
-    if-nez v0, :cond_e
-
-    iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->aligning:Z
-
-    if-eqz v0, :cond_10
-
-    if-nez p2, :cond_10
-
-    :cond_e
     const/4 v0, 0x1
 
-    :goto_f
+    .line 2970
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveMode()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_e
+
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+
+    iget-boolean v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
+
+    if-eqz v1, :cond_e
+
+    .line 2973
+    :cond_d
+    :goto_d
     return v0
 
-    :cond_10
+    :cond_e
+    iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
+
+    if-nez v1, :cond_d
+
+    iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resyncing:Z
+
+    if-nez v1, :cond_d
+
+    iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->aligning:Z
+
+    if-eqz v1, :cond_1c
+
+    if-eqz p2, :cond_d
+
+    :cond_1c
     const/4 v0, 0x0
 
-    goto :goto_f
+    goto :goto_d
 .end method
 
 .method padSongMs()I
     .registers 7
 
     .prologue
-    .line 1981
+    .line 2095
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padNs:J
 
     const-wide/16 v2, 0x0
@@ -6998,10 +9567,10 @@
 
     if-nez v0, :cond_a
 
-    .line 1982
+    .line 2096
     const/4 v0, -0x1
 
-    .line 1984
+    .line 2098
     :goto_9
     return v0
 
@@ -7031,11 +9600,88 @@
     goto :goto_9
 .end method
 
+.method padsOff()V
+    .registers 6
+
+    .prologue
+    const/4 v1, 0x0
+
+    .line 2561
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveGen:I
+
+    add-int/lit8 v0, v0, 0x1
+
+    iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveGen:I
+
+    .line 2562
+    iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->groovePending:Z
+
+    .line 2563
+    iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveOn:Z
+
+    .line 2564
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+
+    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :cond_13
+    :goto_13
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3a
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
+
+    .line 2565
+    iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
+
+    iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
+
+    .line 2566
+    iget-boolean v3, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->running:Z
+
+    if-eqz v3, :cond_13
+
+    .line 2567
+    iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->keepStr:Ljava/util/HashMap;
+
+    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
+
+    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->mac:Ljava/lang/String;
+
+    iget v4, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->strength:I
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    invoke-virtual {v3, v0, v4}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 2568
+    invoke-virtual {v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->stop()V
+
+    goto :goto_13
+
+    .line 2571
+    :cond_3a
+    return-void
+.end method
+
 .method pane(Landroid/widget/LinearLayout;FZ)Landroid/widget/LinearLayout;
     .registers 8
 
     .prologue
-    .line 400
+    .line 465
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -7044,7 +9690,7 @@
 
     move-result-object v0
 
-    .line 401
+    .line 466
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, 0x0
@@ -7053,10 +9699,10 @@
 
     invoke-direct {v1, v2, v3, p2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 402
+    .line 467
     if-nez p3, :cond_19
 
-    .line 403
+    .line 468
     const/high16 v2, 0x41800000    # 16.0f
 
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -7065,11 +9711,11 @@
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 405
+    .line 470
     :cond_19
     invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 406
+    .line 471
     return-object v0
 .end method
 
@@ -7079,22 +9725,22 @@
     .prologue
     const/16 v5, 0xa
 
-    .line 993
+    .line 1058
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 994
+    .line 1059
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
     if-eqz v0, :cond_3e
 
-    .line 995
+    .line 1060
     const-string v0, "== \u0447\u0430\u0441\u0442\u0438: "
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 996
+    .line 1061
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -7114,7 +9760,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;
 
-    .line 997
+    .line 1062
     iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->file:Ljava/lang/String;
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -7141,17 +9787,17 @@
 
     goto :goto_16
 
-    .line 999
+    .line 1064
     :cond_3b
     invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 1001
+    .line 1066
     :cond_3e
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     if-eqz v0, :cond_4f
 
-    .line 1002
+    .line 1067
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->diag()Ljava/lang/String;
@@ -7164,7 +9810,7 @@
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 1004
+    .line 1069
     :cond_4f
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -7177,37 +9823,60 @@
     .registers 6
 
     .prologue
-    .line 2479
+    const/4 v2, 0x0
+
+    .line 2866
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->canPause()Z
 
     move-result v0
 
-    if-eqz v0, :cond_a
+    if-eqz v0, :cond_b
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
 
-    if-eqz v0, :cond_b
+    if-eqz v0, :cond_c
 
-    .line 2501
-    :cond_a
-    :goto_a
+    .line 2893
+    :cond_b
+    :goto_b
     return-void
 
-    .line 2482
-    :cond_b
+    .line 2869
+    :cond_c
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
 
-    .line 2483
+    .line 2870
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pausedAt:J
 
-    .line 2485
-    :try_start_14
+    .line 2871
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveMode()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_25
+
+    .line 2872
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveGen:I
+
+    add-int/lit8 v0, v0, 0x1
+
+    iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveGen:I
+
+    .line 2873
+    iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->groovePending:Z
+
+    .line 2874
+    iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveOn:Z
+
+    .line 2877
+    :cond_25
+    :try_start_25
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->position()I
@@ -7216,25 +9885,23 @@
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pausedPos:I
 
-    .line 2486
+    .line 2878
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->pause()V
-    :try_end_21
-    .catch Ljava/lang/Throwable; {:try_start_14 .. :try_end_21} :catch_68
+    :try_end_32
+    .catch Ljava/lang/Throwable; {:try_start_25 .. :try_end_32} :catch_78
 
-    .line 2489
-    :goto_21
-    const/4 v0, 0x0
+    .line 2881
+    :goto_32
+    iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->playing:Z
 
-    iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->playing:Z
-
-    .line 2490
+    .line 2882
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pauseStr:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->clear()V
 
-    .line 2491
+    .line 2883
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -7243,13 +9910,13 @@
 
     move-result-object v1
 
-    :cond_31
-    :goto_31
+    :cond_41
+    :goto_41
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_58
+    if-eqz v0, :cond_68
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -7257,17 +9924,17 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 2492
+    .line 2884
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
-    .line 2493
+    .line 2885
     iget-boolean v3, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->running:Z
 
-    if-eqz v3, :cond_31
+    if-eqz v3, :cond_41
 
-    .line 2494
+    .line 2886
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pauseStr:Ljava/util/Map;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
@@ -7282,53 +9949,53 @@
 
     invoke-interface {v3, v0, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 2495
+    .line 2887
     invoke-virtual {v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->stop()V
 
-    goto :goto_31
+    goto :goto_41
 
-    .line 2498
-    :cond_58
+    .line 2890
+    :cond_68
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 2499
+    .line 2891
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
 
-    .line 2500
+    .line 2892
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->video:Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->renderFull()V
 
-    goto :goto_a
+    goto :goto_b
 
-    .line 2487
-    :catch_68
+    .line 2879
+    :catch_78
     move-exception v0
 
-    goto :goto_21
+    goto :goto_32
 .end method
 
 .method pauseOrResume()V
     .registers 2
 
     .prologue
-    .line 2471
+    .line 2858
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
 
     if-eqz v0, :cond_8
 
-    .line 2472
+    .line 2859
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resume()V
 
-    .line 2476
+    .line 2863
     :goto_7
     return-void
 
-    .line 2474
+    .line 2861
     :cond_8
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pause()V
 
@@ -7347,7 +10014,7 @@
 
     const/high16 v6, 0x41000000    # 8.0f
 
-    .line 861
+    .line 926
     new-instance v0, Landroid/widget/FrameLayout;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -7356,7 +10023,7 @@
 
     invoke-direct {v0, v1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 862
+    .line 927
     const/high16 v1, -0x1000000
 
     const/high16 v2, 0x41600000    # 14.0f
@@ -7373,7 +10040,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 863
+    .line 928
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->video:Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;
 
     invoke-virtual {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->view()Landroid/view/TextureView;
@@ -7386,7 +10053,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 865
+    .line 930
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -7403,14 +10070,14 @@
 
     move-result-object v1
 
-    .line 866
+    .line 931
     new-instance v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Full;
 
     invoke-direct {v2, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Full;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;)V
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 867
+    .line 932
     new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-virtual {p0, v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -7425,24 +10092,24 @@
 
     invoke-direct {v2, v3, v4, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    .line 868
+    .line 933
     invoke-virtual {p0, v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
 
     move-result v3
 
     iput v3, v2, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
 
-    .line 869
+    .line 934
     invoke-virtual {p0, v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
 
     move-result v3
 
     iput v3, v2, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
-    .line 870
+    .line 935
     invoke-virtual {v0, v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 871
+    .line 936
     return-object v0
 .end method
 
@@ -7450,7 +10117,7 @@
     .registers 13
 
     .prologue
-    .line 576
+    .line 641
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -7459,7 +10126,7 @@
 
     check-cast v0, Landroid/net/Uri;
 
-    .line 577
+    .line 642
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tracks:Ljava/util/Map;
 
     invoke-virtual {v0}, Landroid/net/Uri;->toString()Ljava/lang/String;
@@ -7472,7 +10139,7 @@
 
     check-cast v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 578
+    .line 643
     const-string v2, "yt"
 
     invoke-virtual {v0}, Landroid/net/Uri;->getScheme()Ljava/lang/String;
@@ -7483,7 +10150,7 @@
 
     move-result v5
 
-    .line 579
+    .line 644
     if-eqz v1, :cond_206
 
     iget-object v2, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->name:Ljava/lang/String;
@@ -7498,7 +10165,7 @@
 
     move-object v4, v2
 
-    .line 580
+    .line 645
     :goto_2b
     if-eqz v1, :cond_21a
 
@@ -7514,7 +10181,7 @@
 
     const/4 v2, 0x1
 
-    .line 581
+    .line 646
     :goto_38
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -7524,7 +10191,7 @@
 
     move-result-object v6
 
-    .line 582
+    .line 647
     const/high16 v3, 0x41000000    # 8.0f
 
     invoke-virtual {p0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -7551,7 +10218,7 @@
 
     invoke-virtual {v6, v3, v7, v8, v9}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 583
+    .line 648
     const/high16 v3, 0x41800000    # 16.0f
 
     invoke-virtual {p0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -7560,14 +10227,14 @@
 
     int-to-float v7, v3
 
-    .line 584
+    .line 649
     sget v8, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
 
     if-eqz v2, :cond_21d
 
     sget v3, Lcom/isaigu/gymapp/widget/XemsUi;->ACCENT:I
 
-    .line 585
+    .line 650
     :goto_68
     if-eqz v2, :cond_221
 
@@ -7578,7 +10245,7 @@
 
     move-result v2
 
-    .line 584
+    .line 649
     invoke-static {v8, v7, v3, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->rounded(IFII)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v2
@@ -7591,22 +10258,22 @@
 
     invoke-virtual {v6, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 586
+    .line 651
     const/4 v2, 0x1
 
     invoke-virtual {v6, v2}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    .line 587
+    .line 652
     new-instance v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Select;
 
     invoke-direct {v2, p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Select;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)V
 
     invoke-virtual {v6, v2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 588
+    .line 653
     invoke-static {v6}, Lcom/isaigu/gymapp/widget/XemsUi;->pressable(Landroid/view/View;)V
 
-    .line 589
+    .line 654
     new-instance v3, Landroid/widget/FrameLayout;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -7615,7 +10282,7 @@
 
     invoke-direct {v3, v2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 590
+    .line 655
     if-eqz v5, :cond_225
 
     invoke-virtual {v0}, Landroid/net/Uri;->getSchemeSpecificPart()Ljava/lang/String;
@@ -7657,7 +10324,7 @@
 
     invoke-virtual {v3, v2, v7}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 591
+    .line 656
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -7678,12 +10345,12 @@
 
     move-result-object v2
 
-    .line 592
+    .line 657
     const/16 v7, 0x11
 
     invoke-virtual {v2, v7}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 593
+    .line 658
     const v7, -0x1fb430
 
     const/high16 v8, 0x41500000    # 13.0f
@@ -7704,7 +10371,7 @@
 
     invoke-virtual {v2, v7}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 594
+    .line 659
     new-instance v7, Landroid/widget/FrameLayout$LayoutParams;
 
     const/high16 v8, 0x41d00000    # 26.0f
@@ -7723,7 +10390,7 @@
 
     invoke-direct {v7, v8, v9, v10}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    .line 595
+    .line 660
     const/high16 v8, 0x40c00000    # 6.0f
 
     invoke-virtual {p0, v8}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -7732,7 +10399,7 @@
 
     iput v8, v7, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
 
-    .line 596
+    .line 661
     const/high16 v8, 0x40c00000    # 6.0f
 
     invoke-virtual {p0, v8}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -7741,13 +10408,13 @@
 
     iput v8, v7, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    .line 597
+    .line 662
     invoke-virtual {v3, v2, v7}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 598
+    .line 663
     invoke-virtual {v6, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 599
+    .line 664
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -7762,17 +10429,17 @@
 
     move-result-object v2
 
-    .line 600
+    .line 665
     const/4 v3, 0x2
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 601
+    .line 666
     sget-object v3, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 602
+    .line 667
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v3, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -7785,12 +10452,12 @@
 
     invoke-virtual {v6, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 603
+    .line 668
     invoke-virtual {p0, v0, v1, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->stateOf(Landroid/net/Uri;Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;Z)[Ljava/lang/String;
 
     move-result-object v0
 
-    .line 604
+    .line 669
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -7815,12 +10482,12 @@
 
     move-result-object v0
 
-    .line 605
+    .line 670
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 606
+    .line 671
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -7833,7 +10500,7 @@
 
     invoke-virtual {v6, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 607
+    .line 672
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -7842,12 +10509,12 @@
 
     move-result-object v1
 
-    .line 608
+    .line 673
     const/16 v0, 0x11
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 609
+    .line 674
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -7864,7 +10531,7 @@
 
     move-result-object v2
 
-    .line 610
+    .line 675
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -7881,7 +10548,7 @@
 
     move-result-object v3
 
-    .line 611
+    .line 676
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -7898,7 +10565,7 @@
 
     move-result-object v4
 
-    .line 612
+    .line 677
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Move;
 
     const/4 v5, -0x1
@@ -7907,7 +10574,7 @@
 
     invoke-virtual {v2, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 613
+    .line 678
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Move;
 
     const/4 v5, 0x1
@@ -7916,7 +10583,7 @@
 
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 614
+    .line 679
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Move;
 
     const/4 v5, 0x0
@@ -7925,7 +10592,7 @@
 
     invoke-virtual {v3, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 615
+    .line 680
     if-lez p1, :cond_229
 
     const/high16 v0, 0x3f800000    # 1.0f
@@ -7933,7 +10600,7 @@
     :goto_1bc
     invoke-virtual {v2, v0}, Landroid/widget/TextView;->setAlpha(F)V
 
-    .line 616
+    .line 681
     add-int/lit8 v0, p1, 0x1
 
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
@@ -7949,10 +10616,10 @@
     :goto_1cb
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setAlpha(F)V
 
-    .line 617
+    .line 682
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 618
+    .line 683
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v2, 0x42400000    # 48.0f
@@ -7969,7 +10636,7 @@
 
     invoke-direct {v0, v2, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 619
+    .line 684
     const/high16 v2, 0x41000000    # 8.0f
 
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -7978,7 +10645,7 @@
 
     iput v2, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 620
+    .line 685
     const/high16 v2, 0x41000000    # 8.0f
 
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -7987,13 +10654,13 @@
 
     iput v2, v0, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 621
+    .line 686
     invoke-virtual {v1, v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 622
+    .line 687
     invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 623
+    .line 688
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -8006,10 +10673,10 @@
 
     invoke-virtual {v6, v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 624
+    .line 689
     return-object v6
 
-    .line 579
+    .line 644
     :cond_206
     if-eqz v5, :cond_213
 
@@ -8034,37 +10701,37 @@
 
     goto/16 :goto_2b
 
-    .line 580
+    .line 645
     :cond_21a
     const/4 v2, 0x0
 
     goto/16 :goto_38
 
-    .line 584
+    .line 649
     :cond_21d
     sget v3, Lcom/isaigu/gymapp/widget/XemsUi;->STROKE:I
 
     goto/16 :goto_68
 
-    .line 585
+    .line 650
     :cond_221
     const/high16 v2, 0x3f800000    # 1.0f
 
     goto/16 :goto_6c
 
-    .line 590
+    .line 655
     :cond_225
     const-string v2, ""
 
     goto/16 :goto_9b
 
-    .line 615
+    .line 680
     :cond_229
     const v0, 0x3e99999a    # 0.3f
 
     goto :goto_1bc
 
-    .line 616
+    .line 681
     :cond_22d
     const v0, 0x3e99999a    # 0.3f
 
@@ -8075,7 +10742,7 @@
     .registers 16
 
     .prologue
-    .line 412
+    .line 477
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -8084,12 +10751,12 @@
 
     move-result-object v0
 
-    .line 413
+    .line 478
     const/16 v1, 0x30
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 414
+    .line 479
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -8102,7 +10769,7 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 415
+    .line 480
     const/high16 v1, 0x3f800000    # 1.0f
 
     const/4 v2, 0x1
@@ -8111,7 +10778,7 @@
 
     move-result-object v2
 
-    .line 416
+    .line 481
     const v1, 0x3fa66666    # 1.3f
 
     const/4 v3, 0x0
@@ -8120,7 +10787,7 @@
 
     move-result-object v4
 
-    .line 419
+    .line 484
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->prefs:Landroid/content/SharedPreferences;
 
     const-string v1, "music_src"
@@ -8131,7 +10798,7 @@
 
     move-result v0
 
-    .line 420
+    .line 485
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -8168,7 +10835,7 @@
 
     invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 422
+    .line 487
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnTrack:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
     if-nez v1, :cond_62
@@ -8183,7 +10850,7 @@
 
     if-eqz v1, :cond_73
 
-    .line 423
+    .line 488
     :cond_62
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnPanel()Landroid/view/View;
 
@@ -8201,11 +10868,11 @@
 
     invoke-virtual {v2, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 425
+    .line 490
     :cond_73
     if-nez v0, :cond_125
 
-    .line 426
+    .line 491
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -8224,14 +10891,14 @@
 
     move-result-object v0
 
-    .line 427
+    .line 492
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$YtAdd;
 
     invoke-direct {v1, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$YtAdd;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 428
+    .line 493
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v3, -0x1
@@ -8246,7 +10913,7 @@
 
     invoke-virtual {v2, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 429
+    .line 494
     invoke-virtual {v0}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v0
@@ -8261,7 +10928,7 @@
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 430
+    .line 495
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytItems:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
@@ -8270,7 +10937,7 @@
 
     if-eqz v0, :cond_d5
 
-    .line 431
+    .line 496
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -8299,15 +10966,15 @@
 
     const/16 v3, 0xa
 
-    .line 433
+    .line 498
     invoke-static {v1, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v1
 
-    .line 431
+    .line 496
     invoke-virtual {v2, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 435
+    .line 500
     :cond_d5
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytItems:Ljava/util/List;
 
@@ -8328,7 +10995,7 @@
 
     check-cast v0, [Ljava/lang/String;
 
-    .line 436
+    .line 501
     const/4 v1, 0x0
 
     aget-object v1, v0, v1
@@ -8366,12 +11033,12 @@
 
     const/4 v5, 0x6
 
-    .line 437
+    .line 502
     invoke-static {v1, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v1
 
-    .line 436
+    .line 501
     invoke-virtual {v2, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     goto :goto_db
@@ -8401,7 +11068,7 @@
 
     goto :goto_fa
 
-    .line 440
+    .line 505
     :cond_125
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -8421,14 +11088,14 @@
 
     move-result-object v0
 
-    .line 442
+    .line 507
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Add;
 
     invoke-direct {v1, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Add;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 443
+    .line 508
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v3, -0x1
@@ -8443,7 +11110,7 @@
 
     invoke-virtual {v2, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 444
+    .line 509
     invoke-virtual {v0}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v0
@@ -8458,7 +11125,7 @@
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 445
+    .line 510
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->library:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -8478,7 +11145,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/dialog/MusicPlaylistEntry;
 
-    .line 446
+    .line 511
     iget-object v3, v0, Lcom/isaigu/gymapp/dialog/MusicPlaylistEntry;->uri:Landroid/net/Uri;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/dialog/MusicPlaylistEntry;->name:Ljava/lang/String;
@@ -8503,7 +11170,7 @@
 
     goto :goto_161
 
-    .line 449
+    .line 514
     :cond_184
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
@@ -8519,7 +11186,7 @@
 
     if-nez v0, :cond_1a1
 
-    .line 450
+    .line 515
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tubeHost(Z)Landroid/view/View;
@@ -8536,7 +11203,7 @@
 
     invoke-virtual {v2, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 454
+    .line 519
     :cond_1a1
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -8546,12 +11213,12 @@
 
     move-result-object v5
 
-    .line 455
+    .line 520
     const/16 v0, 0x10
 
     invoke-virtual {v5, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 456
+    .line 521
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -8560,7 +11227,7 @@
 
     move-result-object v6
 
-    .line 457
+    .line 522
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -8585,10 +11252,10 @@
 
     invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 458
+    .line 523
     const-wide/16 v0, 0x0
 
-    .line 459
+    .line 524
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -8610,7 +11277,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 460
+    .line 525
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->song:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
 
     if-eqz v1, :cond_1f1
@@ -8628,16 +11295,16 @@
 
     move-wide v2, v0
 
-    .line 461
+    .line 526
     goto :goto_1d7
 
-    .line 460
+    .line 525
     :cond_1f1
     const-wide/16 v0, 0x0
 
     goto :goto_1ee
 
-    .line 462
+    .line 527
     :cond_1f4
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -8659,7 +11326,7 @@
 
     move-result-object v0
 
-    .line 464
+    .line 529
     :goto_208
     const/high16 v2, 0x41500000    # 13.0f
 
@@ -8667,14 +11334,14 @@
 
     const/4 v7, 0x0
 
-    .line 462
+    .line 527
     invoke-static {v1, v0, v2, v3, v7}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v0
 
     invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 465
+    .line 530
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, 0x0
@@ -8687,7 +11354,7 @@
 
     invoke-virtual {v5, v6, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 466
+    .line 531
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -8704,20 +11371,20 @@
 
     move-result-object v0
 
-    .line 467
+    .line 532
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Settings;
 
     invoke-direct {v1, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Settings;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 468
+    .line 533
     invoke-virtual {v5, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 469
+    .line 534
     invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 470
+    .line 535
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -8728,7 +11395,7 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->readyRow:Landroid/widget/LinearLayout;
 
-    .line 471
+    .line 536
     new-instance v0, Landroid/widget/HorizontalScrollView;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -8737,17 +11404,17 @@
 
     invoke-direct {v0, v1}, Landroid/widget/HorizontalScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 472
+    .line 537
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/HorizontalScrollView;->setHorizontalScrollBarEnabled(Z)V
 
-    .line 473
+    .line 538
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->readyRow:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v1}, Landroid/widget/HorizontalScrollView;->addView(Landroid/view/View;)V
 
-    .line 474
+    .line 539
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -8760,7 +11427,7 @@
 
     invoke-virtual {v4, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 476
+    .line 541
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -8769,7 +11436,7 @@
 
     move-result-object v1
 
-    .line 477
+    .line 542
     new-instance v0, Landroid/widget/HorizontalScrollView;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -8778,15 +11445,15 @@
 
     invoke-direct {v0, v2}, Landroid/widget/HorizontalScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 478
+    .line 543
     const/4 v2, 0x0
 
     invoke-virtual {v0, v2}, Landroid/widget/HorizontalScrollView;->setHorizontalScrollBarEnabled(Z)V
 
-    .line 479
+    .line 544
     invoke-virtual {v0, v1}, Landroid/widget/HorizontalScrollView;->addView(Landroid/view/View;)V
 
-    .line 480
+    .line 545
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -8799,7 +11466,7 @@
 
     invoke-virtual {v4, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 481
+    .line 546
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
@@ -8808,7 +11475,7 @@
 
     if-eqz v0, :cond_2f5
 
-    .line 482
+    .line 547
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -8831,12 +11498,12 @@
 
     move-result-object v0
 
-    .line 484
+    .line 549
     const/16 v2, 0x11
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 485
+    .line 550
     const/high16 v2, 0x41800000    # 16.0f
 
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -8863,7 +11530,7 @@
 
     invoke-virtual {v0, v2, v3, v5, v6}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 486
+    .line 551
     sget v2, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
 
     const/high16 v3, 0x41800000    # 16.0f
@@ -8888,7 +11555,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 487
+    .line 552
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v3, 0x43d20000    # 420.0f
@@ -8907,7 +11574,7 @@
 
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 489
+    .line 554
     :cond_2f5
     const/4 v0, 0x0
 
@@ -8920,7 +11587,7 @@
 
     if-ge v0, v2, :cond_35e
 
-    .line 490
+    .line 555
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->playCard(I)Landroid/view/View;
 
     move-result-object v2
@@ -8931,12 +11598,12 @@
 
     invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 489
+    .line 554
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_2f6
 
-    .line 463
+    .line 528
     :cond_30c
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -9000,19 +11667,19 @@
 
     rem-long/2addr v2, v12
 
-    .line 464
+    .line 529
     invoke-static {v2, v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v2
 
     aput-object v2, v9, v10
 
-    .line 463
+    .line 528
     invoke-static {v0, v8, v9}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 464
+    .line 529
     :goto_351
     invoke-virtual {v7, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -9029,7 +11696,7 @@
 
     goto :goto_351
 
-    .line 492
+    .line 557
     :cond_35e
     const/4 v0, 0x0
 
@@ -9053,7 +11720,7 @@
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->selected:I
 
-    .line 493
+    .line 558
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
@@ -9064,7 +11731,7 @@
 
     const/4 v0, 0x0
 
-    .line 494
+    .line 559
     :goto_37c
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;
 
@@ -9076,7 +11743,7 @@
 
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strip:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;
 
-    .line 495
+    .line 560
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strip:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->view(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
@@ -9085,7 +11752,7 @@
 
     invoke-virtual {v1, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->set(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;)V
 
-    .line 496
+    .line 561
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x1
@@ -9098,7 +11765,7 @@
 
     invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 497
+    .line 562
     const/high16 v1, 0x41600000    # 14.0f
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -9107,12 +11774,12 @@
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 498
+    .line 563
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strip:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;
 
     invoke-virtual {v4, v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 499
+    .line 564
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -9131,7 +11798,7 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->status:Landroid/widget/TextView;
 
-    .line 500
+    .line 565
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->status:Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -9146,10 +11813,10 @@
 
     invoke-virtual {v4, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 501
+    .line 566
     return-void
 
-    .line 493
+    .line 558
     :cond_3c9
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
@@ -9165,12 +11832,12 @@
 .end method
 
 .method prepare()V
-    .registers 4
+    .registers 5
 
     .prologue
-    const/4 v2, 0x0
+    const/4 v3, 0x0
 
-    .line 1788
+    .line 1875
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
@@ -9185,22 +11852,22 @@
 
     if-eqz v0, :cond_10
 
-    .line 1802
+    .line 1893
     :cond_f
     :goto_f
     return-void
 
-    .line 1791
+    .line 1878
     :cond_10
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
-    invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    invoke-interface {v0, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 1792
+    .line 1879
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->yt:Ljava/lang/String;
 
     invoke-virtual {v1}, Ljava/lang/String;->length()I
@@ -9209,7 +11876,7 @@
 
     if-lez v1, :cond_3a
 
-    .line 1793
+    .line 1880
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     move-result-object v1
@@ -9218,7 +11885,7 @@
 
     invoke-virtual {v1, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->load(Ljava/lang/String;)V
 
-    .line 1794
+    .line 1881
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->web:Landroid/webkit/WebView;
@@ -9231,12 +11898,12 @@
 
     if-nez v0, :cond_3a
 
-    .line 1795
+    .line 1882
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 1798
+    .line 1885
     :cond_3a
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -9251,7 +11918,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_52
+    if-eqz v0, :cond_5c
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -9259,13 +11926,26 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 1799
-    invoke-virtual {p0, v0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->sendPart(Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;I)V
+    .line 1886
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveMode()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_58
+
+    .line 1887
+    invoke-virtual {p0, v0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->sendGroove(Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;I)V
 
     goto :goto_42
 
-    .line 1801
-    :cond_52
+    .line 1889
+    :cond_58
+    invoke-virtual {p0, v0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->sendPart(Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;I)V
+
+    goto :goto_42
+
+    .line 1892
+    :cond_5c
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->renderInfo()V
 
     goto :goto_f
@@ -9275,7 +11955,7 @@
     .registers 5
 
     .prologue
-    .line 1897
+    .line 1988
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -9297,7 +11977,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 1898
+    .line 1989
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->state:I
@@ -9314,12 +11994,12 @@
 
     if-eqz v2, :cond_8
 
-    .line 1899
+    .line 1990
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
-    .line 1902
+    .line 1993
     :goto_27
     return-object v0
 
@@ -9333,7 +12013,7 @@
     .registers 1
 
     .prologue
-    .line 2390
+    .line 2777
     return-void
 .end method
 
@@ -9343,19 +12023,19 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 2440
+    .line 2827
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
 
     if-nez v0, :cond_8
 
-    .line 2462
+    .line 2849
     :cond_7
     :goto_7
     return-void
 
-    .line 2444
+    .line 2831
     :cond_8
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -9381,12 +12061,12 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 2445
+    .line 2832
     iget-object v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v4, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
-    .line 2446
+    .line 2833
     iget-boolean v5, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->running:Z
 
     if-eqz v5, :cond_11
@@ -9401,7 +12081,7 @@
 
     if-ge v5, v6, :cond_11
 
-    .line 2449
+    .line 2836
     iget v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->rampTo:I
 
     iget v6, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->strength:I
@@ -9412,13 +12092,13 @@
 
     move-result v5
 
-    .line 2450
+    .line 2837
     iput v5, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->strength:I
 
-    .line 2451
+    .line 2838
     invoke-virtual {v4, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->strength(I)V
 
-    .line 2452
+    .line 2839
     iget-object v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->value:Landroid/widget/TextView;
 
     invoke-static {v5}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
@@ -9427,7 +12107,7 @@
 
     invoke-virtual {v4, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2453
+    .line 2840
     iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->rampTo:I
 
     if-ge v5, v0, :cond_4f
@@ -9439,16 +12119,16 @@
 
     move v1, v0
 
-    .line 2454
+    .line 2841
     goto :goto_11
 
     :cond_4f
     move v0, v2
 
-    .line 2453
+    .line 2840
     goto :goto_4c
 
-    .line 2455
+    .line 2842
     :cond_51
     if-eqz v1, :cond_6f
 
@@ -9466,7 +12146,7 @@
 
     if-gez v0, :cond_6f
 
-    .line 2456
+    .line 2843
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->main:Landroid/os/Handler;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Ramp;
@@ -9481,7 +12161,7 @@
 
     goto :goto_7
 
-    .line 2458
+    .line 2845
     :cond_6f
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -9504,7 +12184,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 2459
+    .line 2846
     iput v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->rampTo:I
 
     goto :goto_77
@@ -9514,17 +12194,17 @@
     .registers 5
 
     .prologue
-    .line 1585
+    .line 1653
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->reading:Landroid/net/Uri;
 
     if-eqz v0, :cond_5
 
-    .line 1602
+    .line 1670
     :cond_4
     :goto_4
     return-void
 
-    .line 1588
+    .line 1656
     :cond_5
     new-instance v1, Ljava/util/ArrayList;
 
@@ -9532,7 +12212,7 @@
 
     invoke-direct {v1, v0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    .line 1589
+    .line 1657
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytItems:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -9552,7 +12232,7 @@
 
     check-cast v0, [Ljava/lang/String;
 
-    .line 1590
+    .line 1658
     const/4 v3, 0x0
 
     aget-object v0, v0, v3
@@ -9565,7 +12245,7 @@
 
     goto :goto_12
 
-    .line 1592
+    .line 1660
     :cond_29
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -9584,7 +12264,7 @@
 
     check-cast v0, Landroid/net/Uri;
 
-    .line 1593
+    .line 1661
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tracks:Ljava/util/Map;
 
     invoke-virtual {v0}, Landroid/net/Uri;->toString()Ljava/lang/String;
@@ -9597,10 +12277,10 @@
 
     if-nez v2, :cond_2d
 
-    .line 1594
+    .line 1662
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->reading:Landroid/net/Uri;
 
-    .line 1595
+    .line 1663
     const-string v1, "yt"
 
     invoke-virtual {v0}, Landroid/net/Uri;->getScheme()Ljava/lang/String;
@@ -9621,7 +12301,7 @@
 
     move-result-object v1
 
-    .line 1596
+    .line 1664
     :goto_5b
     new-instance v2, Ljava/lang/Thread;
 
@@ -9633,17 +12313,17 @@
 
     invoke-direct {v2, v3, v0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 1597
+    .line 1665
     const/4 v0, 0x1
 
     invoke-virtual {v2, v0}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 1598
+    .line 1666
     invoke-virtual {v2}, Ljava/lang/Thread;->start()V
 
     goto :goto_4
 
-    .line 1595
+    .line 1663
     :cond_6f
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->nameOf(Landroid/net/Uri;)Ljava/lang/String;
 
@@ -9658,7 +12338,7 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 267
+    .line 325
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
     if-eqz v0, :cond_d
@@ -9671,12 +12351,12 @@
 
     if-eqz v0, :cond_e
 
-    .line 284
+    .line 342
     :cond_d
     :goto_d
     return v2
 
-    .line 270
+    .line 328
     :cond_e
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
@@ -9686,7 +12366,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 271
+    .line 329
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->yt:Ljava/lang/String;
 
     invoke-virtual {v1}, Ljava/lang/String;->length()I
@@ -9707,7 +12387,7 @@
 
     if-eqz v0, :cond_d
 
-    .line 275
+    .line 333
     :cond_2a
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -9724,7 +12404,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_53
+    if-eqz v0, :cond_64
 
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -9732,7 +12412,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 276
+    .line 334
     iget-object v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget v4, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->state:I
@@ -9741,10 +12421,29 @@
 
     if-ne v4, v5, :cond_33
 
-    .line 279
+    .line 337
     add-int/lit8 v1, v1, 0x1
 
-    .line 280
+    .line 338
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveMode()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_59
+
+    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
+
+    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
+
+    invoke-virtual {p0, v0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveOnPad(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;I)Z
+
+    move-result v0
+
+    if-nez v0, :cond_33
+
+    goto :goto_d
+
+    :cond_59
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
@@ -9757,8 +12456,8 @@
 
     goto :goto_d
 
-    .line 284
-    :cond_53
+    .line 342
+    :cond_64
     if-lez v1, :cond_d
 
     const/4 v2, 0x1
@@ -9776,7 +12475,7 @@
 
     const/high16 v4, 0x40c00000    # 6.0f
 
-    .line 828
+    .line 893
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -9789,16 +12488,16 @@
 
     move-result-object v0
 
-    .line 829
+    .line 894
     if-eqz p3, :cond_18
 
-    .line 830
+    .line 895
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 831
+    .line 896
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->pressable(Landroid/view/View;)V
 
-    .line 833
+    .line 898
     :cond_18
     invoke-virtual {p0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
 
@@ -9818,7 +12517,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 834
+    .line 899
     const/16 v1, 0x1f
 
     invoke-static {p2, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->alpha(II)I
@@ -9851,12 +12550,12 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 835
+    .line 900
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v1, v5, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 837
+    .line 902
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->readyRow:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2}, Landroid/widget/LinearLayout;->getChildCount()I
@@ -9865,7 +12564,7 @@
 
     if-lez v2, :cond_60
 
-    .line 838
+    .line 903
     const/high16 v2, 0x41000000    # 8.0f
 
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -9874,13 +12573,13 @@
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 840
+    .line 905
     :cond_60
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->readyRow:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 841
+    .line 906
     return-void
 .end method
 
@@ -9892,25 +12591,25 @@
 
     const/4 v2, 0x0
 
-    .line 1701
+    .line 1769
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
-    .line 1702
+    .line 1770
     const-string v0, ""
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->signature:Ljava/lang/String;
 
-    .line 1703
+    .line 1771
     iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->cut:Z
 
-    .line 1704
+    .line 1772
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1705
+    .line 1773
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -9931,7 +12630,7 @@
 
     check-cast v0, Landroid/net/Uri;
 
-    .line 1706
+    .line 1774
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tracks:Ljava/util/Map;
 
     invoke-virtual {v0}, Landroid/net/Uri;->toString()Ljava/lang/String;
@@ -9944,25 +12643,25 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 1707
+    .line 1775
     if-nez v0, :cond_39
 
-    .line 1708
+    .line 1776
     iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->building:Z
 
-    .line 1709
+    .line 1777
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->buildToken:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->buildToken:I
 
-    .line 1724
+    .line 1792
     :cond_38
     :goto_38
     return-void
 
-    .line 1712
+    .line 1780
     :cond_39
     iget-boolean v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->failed:Z
 
@@ -9972,16 +12671,16 @@
 
     if-eqz v5, :cond_16
 
-    .line 1713
+    .line 1781
     invoke-interface {v3, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_16
 
-    .line 1716
+    .line 1784
     :cond_45
     iput-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
-    .line 1717
+    .line 1785
     invoke-interface {v3}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
@@ -9993,19 +12692,19 @@
     :goto_4e
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->building:Z
 
-    .line 1718
+    .line 1786
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->buildToken:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->buildToken:I
 
-    .line 1719
+    .line 1787
     iget-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->building:Z
 
     if-eqz v2, :cond_38
 
-    .line 1720
+    .line 1788
     new-instance v2, Ljava/lang/Thread;
 
     new-instance v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Build;
@@ -10018,10 +12717,10 @@
 
     invoke-direct {v2, v4, v0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 1721
+    .line 1789
     invoke-virtual {v2, v1}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 1722
+    .line 1790
     invoke-virtual {v2}, Ljava/lang/Thread;->start()V
 
     goto :goto_38
@@ -10029,7 +12728,7 @@
     :cond_6f
     move v0, v2
 
-    .line 1717
+    .line 1785
     goto :goto_4e
 .end method
 
@@ -10041,41 +12740,41 @@
 
     const/4 v1, 0x0
 
-    .line 2594
+    .line 3025
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     if-eqz v0, :cond_b
 
-    .line 2595
+    .line 3026
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->release()V
 
-    .line 2597
+    .line 3028
     :cond_b
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->nextPlayer:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     if-eqz v0, :cond_14
 
-    .line 2598
+    .line 3029
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->nextPlayer:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->release()V
 
-    .line 2600
+    .line 3031
     :cond_14
     iput-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
-    .line 2601
+    .line 3032
     iput-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->nextPlayer:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
-    .line 2602
+    .line 3033
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->playing:Z
 
-    .line 2603
+    .line 3034
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->chained:Z
 
-    .line 2604
+    .line 3035
     return-void
 .end method
 
@@ -10085,23 +12784,23 @@
     .prologue
     const-wide/16 v10, 0x3c
 
-    .line 1186
+    .line 1251
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->clockText:Landroid/widget/TextView;
 
     if-nez v0, :cond_7
 
-    .line 1198
+    .line 1263
     :cond_6
     :goto_6
     return-void
 
-    .line 1189
+    .line 1254
     :cond_7
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
 
     if-nez v0, :cond_6
 
-    .line 1192
+    .line 1257
     const-wide/16 v0, 0x0
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -10132,7 +12831,7 @@
 
     move-result-wide v0
 
-    .line 1193
+    .line 1258
     const-wide/16 v2, 0x3e7
 
     add-long/2addr v0, v2
@@ -10141,7 +12840,7 @@
 
     div-long/2addr v0, v2
 
-    .line 1194
+    .line 1259
     sget-object v2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     const-string v3, "%d:%02d"
@@ -10174,7 +12873,7 @@
 
     move-result-object v0
 
-    .line 1195
+    .line 1260
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->clockText:Landroid/widget/TextView;
 
     invoke-virtual {v1}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
@@ -10187,7 +12886,7 @@
 
     if-nez v1, :cond_6
 
-    .line 1196
+    .line 1261
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->clockText:Landroid/widget/TextView;
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -10201,15 +12900,15 @@
     .prologue
     const/4 v6, 0x0
 
-    .line 1148
+    .line 1213
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->renderReady()V
 
-    .line 1149
+    .line 1214
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->sync:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
     if-eqz v0, :cond_3e
 
-    .line 1150
+    .line 1215
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->sync:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -10264,23 +12963,23 @@
     :goto_3b
     invoke-virtual {v1, v2, v0}, Lcom/isaigu/gymapp/widget/XemsUi$Stepper;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1153
+    .line 1218
     :cond_3e
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->status:Landroid/widget/TextView;
 
     if-nez v0, :cond_5c
 
-    .line 1168
+    .line 1233
     :goto_42
     return-void
 
-    .line 1150
+    .line 1215
     :cond_43
     const-string v0, ""
 
     goto :goto_15
 
-    .line 1151
+    .line 1216
     :cond_46
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncMs:I
 
@@ -10307,7 +13006,7 @@
 
     goto :goto_3b
 
-    .line 1156
+    .line 1221
     :cond_5c
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -10319,13 +13018,13 @@
 
     move-result-object v0
 
-    .line 1157
+    .line 1222
     :goto_66
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->view(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
 
     move-result-object v1
 
-    .line 1159
+    .line 1224
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->reading:Landroid/net/Uri;
 
     if-nez v2, :cond_72
@@ -10339,7 +13038,7 @@
 
     if-nez v2, :cond_af
 
-    .line 1160
+    .line 1225
     const-string v0, "\u041f\u0440\u0435\u0432\u0440\u044a\u0449\u0430\u043c \u0437\u0430\u043f\u0438\u0441\u0438\u0442\u0435 \u0432 \u0438\u043c\u043f\u0443\u043b\u0441\u0438\u2026"
 
     const-string v1, "Turning the items into impulses\u2026"
@@ -10348,7 +13047,7 @@
 
     move-result-object v0
 
-    .line 1167
+    .line 1232
     :goto_7e
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->status:Landroid/widget/TextView;
 
@@ -10363,7 +13062,7 @@
 
     goto :goto_42
 
-    .line 1156
+    .line 1221
     :cond_8a
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
@@ -10406,16 +13105,16 @@
 
     goto :goto_66
 
-    .line 1161
+    .line 1226
     :cond_af
     if-nez v1, :cond_b4
 
-    .line 1162
+    .line 1227
     const-string v0, ""
 
     goto :goto_7e
 
-    .line 1164
+    .line 1229
     :cond_b4
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -10457,7 +13156,7 @@
 
     iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensBeat;->bpm:F
 
-    .line 1165
+    .line 1230
     invoke-static {v0}, Ljava/lang/Math;->round(F)I
 
     move-result v0
@@ -10468,12 +13167,12 @@
 
     aput-object v0, v5, v6
 
-    .line 1164
+    .line 1229
     invoke-static {v3, v4, v5}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 1165
+    .line 1230
     :goto_ea
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -10508,7 +13207,7 @@
 
     goto :goto_ea
 
-    .line 1167
+    .line 1232
     :cond_109
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->legend(Ljava/lang/String;)Ljava/lang/CharSequence;
 
@@ -10521,7 +13220,7 @@
     .registers 5
 
     .prologue
-    .line 1399
+    .line 1467
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnText:Landroid/widget/TextView;
 
     if-eqz v0, :cond_8
@@ -10530,18 +13229,18 @@
 
     if-nez v0, :cond_9
 
-    .line 1410
+    .line 1478
     :cond_8
     :goto_8
     return-void
 
-    .line 1403
+    .line 1471
     :cond_9
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnWaiting:Z
 
     if-eqz v0, :cond_1b
 
-    .line 1404
+    .line 1472
     const-string v0, "\u0417\u0430\u0440\u0435\u0436\u0434\u0430\u043c \u043a\u043b\u0438\u043f\u0430\u2026"
 
     const-string v1, "Loading the clip\u2026"
@@ -10550,7 +13249,7 @@
 
     move-result-object v0
 
-    .line 1409
+    .line 1477
     :goto_15
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnText:Landroid/widget/TextView;
 
@@ -10558,7 +13257,7 @@
 
     goto :goto_8
 
-    .line 1406
+    .line 1474
     :cond_1b
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
@@ -10576,7 +13275,7 @@
 
     move-result v0
 
-    .line 1407
+    .line 1475
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -10660,7 +13359,7 @@
 
     const/4 v3, 0x0
 
-    .line 782
+    .line 847
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->readyRow:Landroid/widget/LinearLayout;
 
     if-eqz v0, :cond_e
@@ -10671,18 +13370,18 @@
 
     if-eqz v0, :cond_f
 
-    .line 825
+    .line 890
     :cond_e
     :goto_e
     return-void
 
-    .line 785
+    .line 850
     :cond_f
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->readyRow:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 786
+    .line 851
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -10693,7 +13392,7 @@
 
     if-eqz v0, :cond_2b
 
-    .line 787
+    .line 852
     const-string v0, "\u0422\u044a\u0440\u0441\u044f Bluetens\u2026"
 
     const-string v1, "Looking for Bluetens\u2026"
@@ -10715,7 +13414,7 @@
 
     move v6, v3
 
-    .line 791
+    .line 856
     :goto_2f
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -10725,9 +13424,9 @@
 
     move-result v0
 
-    if-ge v2, v0, :cond_d0
+    if-ge v2, v0, :cond_e0
 
-    .line 792
+    .line 857
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -10738,16 +13437,16 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 793
+    .line 858
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->state:I
 
-    if-ne v1, v13, :cond_b4
+    if-ne v1, v13, :cond_ba
 
     move v7, v8
 
-    .line 794
+    .line 859
     :goto_4a
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padFail:Ljava/util/Map;
 
@@ -10761,22 +13460,22 @@
 
     check-cast v1, Ljava/lang/Integer;
 
-    .line 795
-    if-eqz v1, :cond_b6
+    .line 860
+    if-eqz v1, :cond_bc
 
     invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
 
     move-result v1
 
-    if-lt v1, v13, :cond_b6
+    if-lt v1, v13, :cond_bc
 
     move v1, v8
 
-    .line 796
+    .line 861
     :goto_5f
     or-int/2addr v6, v1
 
-    .line 797
+    .line 862
     new-instance v9, Ljava/lang/StringBuilder;
 
     invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
@@ -10803,7 +13502,7 @@
 
     move-result-object v11
 
-    if-eqz v1, :cond_b8
+    if-eqz v1, :cond_be
 
     const-string v9, " \u2717 \u00b7 \u0434\u043d\u0435\u0432\u043d\u0438\u043a"
 
@@ -10813,7 +13512,7 @@
 
     move-result-object v9
 
-    .line 798
+    .line 863
     :goto_85
     invoke-virtual {v11, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -10823,7 +13522,7 @@
 
     move-result-object v9
 
-    if-eqz v1, :cond_c6
+    if-eqz v1, :cond_cc
 
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->DANGER:I
 
@@ -10832,39 +13531,46 @@
 
     invoke-direct {v11, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Log;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;)V
 
-    .line 797
+    .line 862
     invoke-virtual {p0, v9, v1, v11}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->readyChip(Ljava/lang/String;ILandroid/view/View$OnClickListener;)V
 
-    .line 800
-    if-eqz v7, :cond_1ea
+    .line 865
+    if-eqz v7, :cond_1fa
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
-    if-eqz v1, :cond_1ea
+    if-eqz v1, :cond_1fa
 
-    .line 801
+    .line 866
     add-int/lit8 v4, v4, 0x1
 
-    .line 802
+    .line 867
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveMode()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_d4
+
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
-    invoke-virtual {p0, v0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->onPad(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;I)Z
+    invoke-virtual {p0, v0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveOnPad(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;I)Z
 
     move-result v0
 
-    if-eqz v0, :cond_ce
+    if-eqz v0, :cond_de
 
+    :cond_b1
     move v0, v8
 
-    :goto_ac
+    :goto_b2
     add-int/2addr v5, v0
 
     move v1, v4
 
-    .line 791
-    :goto_ae
+    .line 856
+    :goto_b4
     add-int/lit8 v0, v2, 0x1
 
     move v2, v0
@@ -10873,28 +13579,28 @@
 
     goto/16 :goto_2f
 
-    :cond_b4
+    :cond_ba
     move v7, v3
 
-    .line 793
+    .line 858
     goto :goto_4a
 
-    :cond_b6
+    :cond_bc
     move v1, v3
 
-    .line 795
+    .line 860
     goto :goto_5f
 
-    .line 797
-    :cond_b8
-    if-eqz v7, :cond_bd
+    .line 862
+    :cond_be
+    if-eqz v7, :cond_c3
 
     const-string v9, " \u2713"
 
     goto :goto_85
 
-    .line 798
-    :cond_bd
+    .line 863
+    :cond_c3
     const-string v9, " \u00b7 \u0441\u0432\u044a\u0440\u0437\u0432\u0430\u043c"
 
     const-string v12, " \u00b7 linking"
@@ -10905,26 +13611,37 @@
 
     goto :goto_85
 
-    :cond_c6
-    if-eqz v7, :cond_cb
+    :cond_cc
+    if-eqz v7, :cond_d1
 
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->GO_TEXT:I
 
     goto :goto_91
 
-    :cond_cb
+    :cond_d1
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->AMBER:I
 
     goto :goto_91
 
-    :cond_ce
+    .line 867
+    :cond_d4
+    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
+
+    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
+
+    invoke-virtual {p0, v0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->onPad(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;I)Z
+
+    move-result v0
+
+    if-nez v0, :cond_b1
+
+    :cond_de
     move v0, v3
 
-    .line 802
-    goto :goto_ac
+    goto :goto_b2
 
-    .line 806
-    :cond_d0
+    .line 871
+    :cond_e0
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -10933,12 +13650,12 @@
 
     move v1, v3
 
-    :goto_d7
+    :goto_e7
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_fb
+    if-eqz v0, :cond_10b
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -10946,7 +13663,7 @@
 
     check-cast v0, Landroid/net/Uri;
 
-    .line 807
+    .line 872
     iget-object v7, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tracks:Ljava/util/Map;
 
     invoke-virtual {v0}, Landroid/net/Uri;->toString()Ljava/lang/String;
@@ -10959,40 +13676,40 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 808
-    if-eqz v0, :cond_f9
+    .line 873
+    if-eqz v0, :cond_109
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->song:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
 
-    if-eqz v0, :cond_f9
+    if-eqz v0, :cond_109
 
     move v0, v8
 
-    :goto_f6
+    :goto_106
     add-int/2addr v0, v1
 
     move v1, v0
 
-    .line 809
-    goto :goto_d7
+    .line 874
+    goto :goto_e7
 
-    :cond_f9
+    :cond_109
     move v0, v3
 
-    .line 808
-    goto :goto_f6
+    .line 873
+    goto :goto_106
 
-    .line 810
-    :cond_fb
+    .line 875
+    :cond_10b
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
 
-    if-nez v0, :cond_147
+    if-nez v0, :cond_157
 
-    .line 811
+    .line 876
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -11035,11 +13752,11 @@
 
     move-result v0
 
-    if-ne v1, v0, :cond_196
+    if-ne v1, v0, :cond_1a6
 
     const-string v0, " \u2713"
 
-    :goto_132
+    :goto_142
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -11048,27 +13765,27 @@
 
     move-result-object v2
 
-    .line 812
+    .line 877
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v0
 
-    if-ne v1, v0, :cond_199
+    if-ne v1, v0, :cond_1a9
 
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->GO_TEXT:I
 
-    .line 811
-    :goto_144
+    .line 876
+    :goto_154
     invoke-virtual {p0, v2, v0, v10}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->readyChip(Ljava/lang/String;ILandroid/view/View$OnClickListener;)V
 
-    .line 814
-    :cond_147
-    if-lez v4, :cond_160
+    .line 879
+    :cond_157
+    if-lez v4, :cond_170
 
-    .line 815
-    if-lt v5, v4, :cond_19c
+    .line 880
+    if-lt v5, v4, :cond_1ac
 
     const-string v0, "\u0412 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430\u0442\u0430 \u2713"
 
@@ -11080,35 +13797,35 @@
 
     move-object v1, v0
 
-    .line 816
-    :goto_154
-    if-lt v5, v4, :cond_1cc
+    .line 881
+    :goto_164
+    if-lt v5, v4, :cond_1dc
 
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->GO_TEXT:I
 
-    .line 817
-    :goto_158
+    .line 882
+    :goto_168
     new-instance v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Log;
 
     invoke-direct {v2, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Log;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;)V
 
-    .line 815
+    .line 880
     invoke-virtual {p0, v1, v0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->readyChip(Ljava/lang/String;ILandroid/view/View$OnClickListener;)V
 
-    .line 819
-    :cond_160
+    .line 884
+    :cond_170
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1d4
+    if-eqz v0, :cond_1e4
 
     move-object v0, v10
 
-    .line 820
-    :goto_169
+    .line 885
+    :goto_179
     if-eqz v0, :cond_e
 
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->yt:Ljava/lang/String;
@@ -11119,7 +13836,7 @@
 
     if-lez v1, :cond_e
 
-    .line 821
+    .line 886
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     move-result-object v1
@@ -11130,8 +13847,8 @@
 
     move-result v2
 
-    .line 822
-    if-eqz v2, :cond_1dd
+    .line 887
+    if-eqz v2, :cond_1ed
 
     const-string v0, "YouTube \u2713"
 
@@ -11143,42 +13860,42 @@
 
     move-object v1, v0
 
-    .line 823
-    :goto_188
-    if-eqz v2, :cond_1e7
+    .line 888
+    :goto_198
+    if-eqz v2, :cond_1f7
 
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->GO_TEXT:I
 
-    :goto_18c
+    :goto_19c
     new-instance v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$ShowTube;
 
     invoke-direct {v2, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$ShowTube;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;)V
 
-    .line 822
+    .line 887
     invoke-virtual {p0, v1, v0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->readyChip(Ljava/lang/String;ILandroid/view/View$OnClickListener;)V
 
     goto/16 :goto_e
 
-    .line 811
-    :cond_196
+    .line 876
+    :cond_1a6
     const-string v0, ""
 
-    goto :goto_132
+    goto :goto_142
 
-    .line 812
-    :cond_199
+    .line 877
+    :cond_1a9
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->AMBER:I
 
-    goto :goto_144
+    goto :goto_154
 
-    .line 816
-    :cond_19c
+    .line 881
+    :cond_1ac
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 815
-    if-eqz v6, :cond_1c3
+    .line 880
+    if-eqz v6, :cond_1d3
 
     const-string v0, "\u0412 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430\u0442\u0430 \u2717 "
 
@@ -11188,8 +13905,8 @@
 
     move-result-object v0
 
-    .line 816
-    :goto_1ab
+    .line 881
+    :goto_1bb
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -11214,9 +13931,9 @@
 
     move-object v1, v0
 
-    goto :goto_154
+    goto :goto_164
 
-    :cond_1c3
+    :cond_1d3
     const-string v0, "\u0412 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0430\u0442\u0430 "
 
     const-string v2, "On the pads "
@@ -11225,23 +13942,23 @@
 
     move-result-object v0
 
-    goto :goto_1ab
+    goto :goto_1bb
 
-    .line 817
-    :cond_1cc
-    if-eqz v6, :cond_1d1
+    .line 882
+    :cond_1dc
+    if-eqz v6, :cond_1e1
 
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->DANGER:I
 
-    goto :goto_158
+    goto :goto_168
 
-    :cond_1d1
+    :cond_1e1
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->AMBER:I
 
-    goto :goto_158
+    goto :goto_168
 
-    .line 819
-    :cond_1d4
+    .line 884
+    :cond_1e4
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
     invoke-interface {v0, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -11250,10 +13967,10 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    goto :goto_169
+    goto :goto_179
 
-    .line 822
-    :cond_1dd
+    .line 887
+    :cond_1ed
     const-string v0, "YouTube \u0437\u0430\u0440\u0435\u0436\u0434\u0430 \u00b7 \u0432\u0438\u0436"
 
     const-string v1, "YouTube loading \u00b7 look"
@@ -11264,34 +13981,34 @@
 
     move-object v1, v0
 
-    goto :goto_188
+    goto :goto_198
 
-    .line 823
-    :cond_1e7
+    .line 888
+    :cond_1f7
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->AMBER:I
 
-    goto :goto_18c
+    goto :goto_19c
 
-    :cond_1ea
+    :cond_1fa
     move v1, v4
 
-    goto/16 :goto_ae
+    goto/16 :goto_b4
 .end method
 
 .method renderSpeaker()V
     .registers 7
 
     .prologue
-    .line 764
+    .line 829
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->speakerText:Landroid/widget/TextView;
 
     if-nez v0, :cond_5
 
-    .line 770
+    .line 835
     :goto_4
     return-void
 
-    .line 767
+    .line 832
     :cond_5
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->speakerText:Landroid/widget/TextView;
 
@@ -11299,7 +14016,7 @@
 
     if-nez v0, :cond_17
 
-    .line 768
+    .line 833
     const-string v0, "0 \u043c\u0441 \u00b7 \u043f\u043e \u0441\u043b\u0443\u0445\u0430, \u0431\u0435\u0437 \u0441\u043f\u0438\u0440\u0430\u043d\u0435"
 
     const-string v2, "0 ms \u00b7 by ear, no stopping"
@@ -11308,13 +14025,13 @@
 
     move-result-object v0
 
-    .line 767
+    .line 832
     :goto_13
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     goto :goto_4
 
-    .line 769
+    .line 834
     :cond_17
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
@@ -11363,17 +14080,17 @@
     .registers 4
 
     .prologue
-    .line 2230
+    .line 2613
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncBadge:Landroid/widget/TextView;
 
     if-nez v0, :cond_5
 
-    .line 2253
+    .line 2636
     :cond_4
     :goto_4
     return-void
 
-    .line 2235
+    .line 2618
     :cond_5
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
 
@@ -11387,14 +14104,14 @@
 
     if-nez v0, :cond_38
 
-    .line 2236
+    .line 2619
     :cond_11
     const-string v1, ""
 
-    .line 2237
+    .line 2620
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
-    .line 2248
+    .line 2631
     :goto_15
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncBadge:Landroid/widget/TextView;
 
@@ -11408,17 +14125,17 @@
 
     if-nez v2, :cond_4
 
-    .line 2249
+    .line 2632
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncBadge:Landroid/widget/TextView;
 
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2250
+    .line 2633
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncBadge:Landroid/widget/TextView;
 
     invoke-virtual {v2, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 2251
+    .line 2634
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncBadge:Landroid/widget/TextView;
 
     invoke-virtual {v1}, Ljava/lang/String;->length()I
@@ -11434,7 +14151,7 @@
 
     goto :goto_4
 
-    .line 2238
+    .line 2621
     :cond_38
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncState:I
 
@@ -11442,7 +14159,7 @@
 
     if-ne v0, v1, :cond_7d
 
-    .line 2239
+    .line 2622
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -11503,12 +14220,12 @@
 
     move-result-object v1
 
-    .line 2240
+    .line 2623
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->ACCENT:I
 
     goto :goto_15
 
-    .line 2241
+    .line 2624
     :cond_7d
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncState:I
 
@@ -11516,7 +14233,7 @@
 
     if-ne v0, v1, :cond_bb
 
-    .line 2242
+    .line 2625
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -11566,18 +14283,18 @@
 
     move-result-object v1
 
-    .line 2243
+    .line 2626
     const v0, -0x1f5fd0
 
     goto/16 :goto_15
 
-    .line 2242
+    .line 2625
     :cond_b8
     const-string v0, ""
 
     goto :goto_99
 
-    .line 2245
+    .line 2628
     :cond_bb
     const-string v0, "\u041f\u0440\u043e\u0432\u0435\u0440\u044f\u0432\u0430\u043c \u0441\u0438\u043d\u0445\u0440\u043e\u043d\u0430\u2026"
 
@@ -11587,12 +14304,12 @@
 
     move-result-object v1
 
-    .line 2246
+    .line 2629
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
     goto/16 :goto_15
 
-    .line 2251
+    .line 2634
     :cond_c7
     const/16 v0, 0x8
 
@@ -11605,7 +14322,7 @@
     .prologue
     const/4 v5, 0x0
 
-    .line 2309
+    .line 2692
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->token:I
 
     if-ne p1, v0, :cond_d
@@ -11618,21 +14335,21 @@
 
     if-nez p3, :cond_10
 
-    .line 2310
+    .line 2693
     :cond_d
     iput-boolean v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resyncing:Z
 
-    .line 2335
+    .line 2718
     :goto_f
     return-void
 
-    .line 2313
+    .line 2696
     :cond_10
     const/16 v0, 0x12c
 
     invoke-virtual {p0, p2, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->expect(II)V
 
-    .line 2314
+    .line 2697
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -11655,12 +14372,12 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 2315
+    .line 2698
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
-    .line 2316
+    .line 2699
     iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget v3, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->state:I
@@ -11669,7 +14386,7 @@
 
     if-ne v3, v4, :cond_1d
 
-    .line 2319
+    .line 2702
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pauseStr:Ljava/util/Map;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
@@ -11682,32 +14399,32 @@
 
     check-cast v0, Ljava/lang/Integer;
 
-    .line 2320
+    .line 2703
     if-eqz v0, :cond_55
 
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
 
     move-result v0
 
-    .line 2321
+    .line 2704
     :goto_46
     const-string v3, "XSR"
 
     invoke-virtual {v2, v3, p3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->upload(Ljava/lang/String;[B)V
 
-    .line 2322
+    .line 2705
     iget-boolean v3, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->running:Z
 
     if-eqz v3, :cond_5d
 
-    .line 2323
+    .line 2706
     const-string v3, "XSR"
 
     invoke-virtual {v2, v3, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->play(Ljava/lang/String;I)V
 
     goto :goto_1d
 
-    .line 2320
+    .line 2703
     :cond_55
     const/4 v0, 0x1
 
@@ -11719,25 +14436,25 @@
 
     goto :goto_46
 
-    .line 2325
+    .line 2708
     :cond_5d
     const-string v3, "XSR"
 
     invoke-virtual {v2, v3, p3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->start(Ljava/lang/String;[B)V
 
-    .line 2326
+    .line 2709
     invoke-virtual {v2, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->strength(I)V
 
     goto :goto_1d
 
-    .line 2329
+    .line 2712
     :cond_66
     iput-boolean v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resyncing:Z
 
-    .line 2330
+    .line 2713
     iput-boolean v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
 
-    .line 2331
+    .line 2714
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->main:Landroid/os/Handler;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;
@@ -11750,19 +14467,19 @@
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 2332
+    .line 2715
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     const/4 v1, 0x0
 
     iput-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->hintText:Ljava/lang/String;
 
-    .line 2333
+    .line 2716
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 2334
+    .line 2717
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
@@ -11771,33 +14488,37 @@
 .end method
 
 .method resume()V
-    .registers 9
+    .registers 10
 
     .prologue
-    .line 2531
+    const/4 v8, 0x1
+
+    const/4 v1, 0x0
+
+    .line 2935
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
 
-    if-eqz v0, :cond_8
+    if-eqz v0, :cond_a
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
-    if-nez v0, :cond_9
+    if-nez v0, :cond_b
 
-    .line 2542
-    :cond_8
-    :goto_8
+    .line 2966
+    :cond_a
+    :goto_a
     return-void
 
-    .line 2534
-    :cond_9
+    .line 2938
+    :cond_b
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     instance-of v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;
 
-    if-eqz v0, :cond_17
+    if-eqz v0, :cond_19
 
-    .line 2536
-    :try_start_f
+    .line 2940
+    :try_start_11
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->position()I
@@ -11805,12 +14526,12 @@
     move-result v0
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pausedPos:I
-    :try_end_17
-    .catch Ljava/lang/Throwable; {:try_start_f .. :try_end_17} :catch_30
+    :try_end_19
+    .catch Ljava/lang/Throwable; {:try_start_11 .. :try_end_19} :catch_80
 
-    .line 2540
-    :cond_17
-    :goto_17
+    .line 2944
+    :cond_19
+    :goto_19
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-wide v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->startedAt:J
@@ -11827,24 +14548,125 @@
 
     iput-wide v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->startedAt:J
 
-    .line 2541
-    const/4 v0, 0x0
+    .line 2945
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveMode()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_76
+
+    .line 2947
+    iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
+
+    .line 2948
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->keepStr:Ljava/util/HashMap;
+
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pauseStr:Ljava/util/Map;
+
+    invoke-virtual {v0, v1}, Ljava/util/HashMap;->putAll(Ljava/util/Map;)V
+
+    .line 2950
+    :try_start_36
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->position()I
+
+    move-result v0
 
     iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pausedPos:I
 
-    invoke-static {v0, v1}, Ljava/lang/Math;->max(II)I
+    sub-int/2addr v0, v1
+
+    invoke-static {v0}, Ljava/lang/Math;->abs(I)I
+
+    move-result v0
+
+    const/16 v1, 0x50
+
+    if-le v0, v1, :cond_53
+
+    .line 2951
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
+
+    const/4 v1, 0x0
+
+    iget v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pausedPos:I
+
+    invoke-static {v1, v2}, Ljava/lang/Math;->max(II)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->seekTo(I)V
+
+    .line 2953
+    :cond_53
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->start()V
+
+    .line 2954
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->playing:Z
+
+    .line 2955
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaDue:Z
+    :try_end_5e
+    .catch Ljava/lang/Throwable; {:try_start_36 .. :try_end_5e} :catch_72
+
+    .line 2959
+    :goto_5e
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v0
+
+    iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaStartedAt:J
+
+    .line 2960
+    const/4 v0, -0x1
+
+    iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastHeard:I
+
+    .line 2961
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
+
+    .line 2962
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
+
+    goto :goto_a
+
+    .line 2956
+    :catch_72
+    move-exception v0
+
+    .line 2957
+    iput-boolean v8, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaDue:Z
+
+    goto :goto_5e
+
+    .line 2965
+    :cond_76
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pausedPos:I
+
+    invoke-static {v1, v0}, Ljava/lang/Math;->max(II)I
 
     move-result v0
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resync(I)V
 
-    goto :goto_8
+    goto :goto_a
 
-    .line 2537
-    :catch_30
+    .line 2941
+    :catch_80
     move-exception v0
 
-    goto :goto_17
+    goto :goto_19
 .end method
 
 .method resync(I)V
@@ -11857,7 +14679,7 @@
 
     const/4 v0, 0x0
 
-    .line 2269
+    .line 2652
     iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resyncing:Z
 
     if-nez v1, :cond_c
@@ -11866,39 +14688,39 @@
 
     if-nez v1, :cond_d
 
-    .line 2295
+    .line 2678
     :cond_c
     :goto_c
     return-void
 
-    .line 2272
+    .line 2655
     :cond_d
     iput-boolean v7, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resyncing:Z
 
-    .line 2273
+    .line 2656
     iput v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->rateNow:F
 
-    .line 2275
+    .line 2658
     :try_start_11
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     invoke-virtual {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->pause()V
 
-    .line 2276
+    .line 2659
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     const/high16 v2, 0x3f800000    # 1.0f
 
     invoke-virtual {v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->rate(F)V
 
-    .line 2277
+    .line 2660
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     invoke-virtual {v1, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->seekTo(I)V
     :try_end_22
     .catch Ljava/lang/Throwable; {:try_start_11 .. :try_end_22} :catch_8c
 
-    .line 2280
+    .line 2663
     :goto_22
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->playing:Z
 
@@ -11906,7 +14728,7 @@
 
     move v4, v0
 
-    .line 2282
+    .line 2665
     :goto_26
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
@@ -11916,7 +14738,7 @@
 
     if-ge v1, v0, :cond_4e
 
-    .line 2283
+    .line 2666
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -11945,7 +14767,7 @@
 
     move v2, v1
 
-    .line 2282
+    .line 2665
     :goto_49
     add-int/lit8 v0, v1, 0x1
 
@@ -11955,19 +14777,19 @@
 
     goto :goto_26
 
-    .line 2287
+    .line 2670
     :cond_4e
     iput v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->seg:I
 
-    .line 2288
+    .line 2671
     iput v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->switchedTo:I
 
-    .line 2289
+    .line 2672
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->current()Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
     move-result-object v3
 
-    .line 2290
+    .line 2673
     new-instance v6, Ljava/lang/Thread;
 
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Render;
@@ -11998,13 +14820,13 @@
 
     invoke-direct {v6, v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 2291
+    .line 2674
     invoke-virtual {v6, v7}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 2292
+    .line 2675
     invoke-virtual {v6}, Ljava/lang/Thread;->start()V
 
-    .line 2293
+    .line 2676
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     const-string v1, "\u041f\u043e\u0434\u0433\u043e\u0442\u0432\u044f\u043c \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0430\u0442\u0430 \u043e\u0442\u0442\u0443\u043a\u2026"
@@ -12017,14 +14839,14 @@
 
     iput-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->hintText:Ljava/lang/String;
 
-    .line 2294
+    .line 2677
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
 
     goto :goto_c
 
-    .line 2278
+    .line 2661
     :catch_8c
     move-exception v1
 
@@ -12040,34 +14862,34 @@
     .registers 3
 
     .prologue
-    .line 1018
+    .line 1083
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padFail:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->clear()V
 
-    .line 1019
+    .line 1084
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tries:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->clear()V
 
-    .line 1020
+    .line 1085
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padHas:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->clear()V
 
-    .line 1021
+    .line 1086
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     const/4 v1, 0x0
 
     iput-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->hintText:Ljava/lang/String;
 
-    .line 1022
+    .line 1087
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
 
-    .line 1023
+    .line 1088
     return-void
 .end method
 
@@ -12077,8 +14899,8 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 1906
-    .line 1907
+    .line 1997
+    .line 1998
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -12104,7 +14926,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 1908
+    .line 1999
     iget-object v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v4, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
@@ -12113,7 +14935,7 @@
 
     if-eqz v4, :cond_32
 
-    .line 1909
+    .line 2000
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
@@ -12122,16 +14944,16 @@
 
     add-int/2addr v2, v0
 
-    .line 1910
+    .line 2001
     add-int/lit8 v0, v1, 0x1
 
     :goto_28
     move v1, v0
 
-    .line 1912
+    .line 2003
     goto :goto_b
 
-    .line 1913
+    .line 2004
     :cond_2a
     if-lez v1, :cond_2f
 
@@ -12165,7 +14987,7 @@
 
     const/4 v2, 0x1
 
-    .line 657
+    .line 722
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -12174,12 +14996,12 @@
 
     move-result-object v0
 
-    .line 658
+    .line 723
     const/16 v3, 0x30
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 659
+    .line 724
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v3, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -12192,24 +15014,24 @@
 
     invoke-virtual {p1, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 660
+    .line 725
     const v3, 0x3fd33333    # 1.65f
 
     invoke-virtual {p0, v0, v3, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pane(Landroid/widget/LinearLayout;FZ)Landroid/widget/LinearLayout;
 
     move-result-object v3
 
-    .line 661
+    .line 726
     invoke-virtual {p0, v0, v12, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pane(Landroid/widget/LinearLayout;FZ)Landroid/widget/LinearLayout;
 
     move-result-object v4
 
-    .line 662
+    .line 727
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->current()Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
     move-result-object v5
 
-    .line 664
+    .line 729
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -12218,12 +15040,12 @@
 
     move-result-object v0
 
-    .line 665
+    .line 730
     const/16 v6, 0x10
 
     invoke-virtual {v0, v6}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 666
+    .line 731
     iget-object v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v6, v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -12240,15 +15062,15 @@
 
     move-result-object v6
 
-    .line 667
+    .line 732
     invoke-virtual {v6, v2}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 668
+    .line 733
     sget-object v7, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 669
+    .line 734
     new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v8, -0x2
@@ -12257,7 +15079,7 @@
 
     invoke-virtual {v0, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 670
+    .line 735
     iget-object v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v6, v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -12274,7 +15096,7 @@
 
     iput-object v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncBadge:Landroid/widget/TextView;
 
-    .line 671
+    .line 736
     iget-object v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncBadge:Landroid/widget/TextView;
 
     new-instance v7, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$ShowLog;
@@ -12285,7 +15107,7 @@
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 672
+    .line 737
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v7, -0x2
@@ -12294,19 +15116,19 @@
 
     invoke-direct {v6, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 673
+    .line 738
     invoke-virtual {p0, v10}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
 
     move-result v7
 
     iput v7, v6, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 674
+    .line 739
     iget-object v7, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncBadge:Landroid/widget/TextView;
 
     invoke-virtual {v0, v7, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 675
+    .line 740
     iget-object v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v6, v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -12323,29 +15145,29 @@
 
     iput-object v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->clockText:Landroid/widget/TextView;
 
-    .line 676
+    .line 741
     iget-object v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->clockText:Landroid/widget/TextView;
 
     invoke-virtual {v0, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 677
+    .line 742
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 678
+    .line 743
     const/high16 v0, 0x43c30000    # 390.0f
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
 
     move-result v6
 
-    .line 679
+    .line 744
     const/high16 v0, 0x438d0000    # 282.0f
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
 
     move-result v7
 
-    .line 680
+    .line 745
     if-eqz v5, :cond_291
 
     iget-object v0, v5, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->yt:Ljava/lang/String;
@@ -12356,7 +15178,7 @@
 
     if-lez v0, :cond_291
 
-    .line 681
+    .line 746
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tubeHost(Z)Landroid/view/View;
 
     move-result-object v0
@@ -12367,7 +15189,7 @@
 
     invoke-virtual {v3, v0, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 685
+    .line 750
     :cond_c5
     :goto_c5
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
@@ -12384,7 +15206,7 @@
 
     if-nez v0, :cond_df
 
-    .line 686
+    .line 751
     :cond_d3
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tubeHost(Z)Landroid/view/View;
 
@@ -12396,7 +15218,7 @@
 
     invoke-virtual {v3, v0, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 688
+    .line 753
     :cond_df
     if-eqz v5, :cond_ed
 
@@ -12415,7 +15237,7 @@
     :cond_ed
     move v0, v2
 
-    .line 690
+    .line 755
     :goto_ee
     new-instance v8, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;
 
@@ -12427,7 +15249,7 @@
 
     iput-object v8, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pulse:Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;
 
-    .line 691
+    .line 756
     iget-object v8, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pulse:Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;
 
     invoke-virtual {p0, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->view(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
@@ -12436,10 +15258,10 @@
 
     invoke-virtual {v8, v9}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;->set(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;)V
 
-    .line 692
+    .line 757
     new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 693
+    .line 758
     if-eqz v0, :cond_2a8
 
     const/high16 v0, 0x428c0000    # 70.0f
@@ -12453,19 +15275,19 @@
     :goto_10e
     invoke-direct {v8, v11, v0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 694
+    .line 759
     invoke-virtual {p0, v10}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
 
     move-result v0
 
     iput v0, v8, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 695
+    .line 760
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pulse:Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;
 
     invoke-virtual {v3, v0, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 696
+    .line 761
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;
 
     iget-object v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -12476,7 +15298,7 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strip:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;
 
-    .line 697
+    .line 762
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strip:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;
 
     invoke-virtual {p0, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->view(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
@@ -12485,7 +15307,7 @@
 
     invoke-virtual {v0, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->set(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;)V
 
-    .line 698
+    .line 763
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strip:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;
 
     new-instance v5, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Seek;
@@ -12494,7 +15316,7 @@
 
     invoke-virtual {v0, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->seekable(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip$Seek;)V
 
-    .line 699
+    .line 764
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v5, 0x42680000    # 58.0f
@@ -12505,19 +15327,19 @@
 
     invoke-direct {v0, v11, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 700
+    .line 765
     invoke-virtual {p0, v10}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
 
     move-result v5
 
     iput v5, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 701
+    .line 766
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strip:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;
 
     invoke-virtual {v3, v5, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 702
+    .line 767
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -12534,7 +15356,7 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->status:Landroid/widget/TextView;
 
-    .line 703
+    .line 768
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->status:Landroid/widget/TextView;
 
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -12549,7 +15371,7 @@
 
     invoke-virtual {v3, v0, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 705
+    .line 770
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -12558,12 +15380,12 @@
 
     move-result-object v0
 
-    .line 706
+    .line 771
     const/16 v3, 0x10
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 707
+    .line 772
     invoke-virtual {p0, v10}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
 
     move-result v3
@@ -12588,7 +15410,7 @@
 
     invoke-virtual {v0, v3, v5, v6, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 708
+    .line 773
     sget v3, Lcom/isaigu/gymapp/widget/XemsUi;->ACCENT:I
 
     const/16 v5, 0x1a
@@ -12623,7 +15445,7 @@
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 709
+    .line 774
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v3, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -12632,7 +15454,7 @@
 
     move-result-object v3
 
-    .line 710
+    .line 775
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v5, v5, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -12655,7 +15477,7 @@
 
     invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 711
+    .line 776
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v5, v5, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -12676,7 +15498,7 @@
 
     invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 712
+    .line 777
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v6, -0x2
@@ -12685,7 +15507,7 @@
 
     invoke-virtual {v0, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 713
+    .line 778
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v3, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -12702,7 +15524,7 @@
 
     move-result-object v3
 
-    .line 714
+    .line 779
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v5, v5, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -12719,7 +15541,7 @@
 
     move-result-object v5
 
-    .line 715
+    .line 780
     new-instance v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$StepAll;
 
     iget-object v7, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -12728,7 +15550,7 @@
 
     invoke-static {v3, v6, v11}, Lcom/isaigu/gymapp/widget/XemsUi;->repeatOnHold(Landroid/view/View;Lcom/isaigu/gymapp/widget/XemsUi$OnStep;I)V
 
-    .line 716
+    .line 781
     new-instance v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$StepAll;
 
     iget-object v7, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -12737,10 +15559,10 @@
 
     invoke-static {v5, v6, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->repeatOnHold(Landroid/view/View;Lcom/isaigu/gymapp/widget/XemsUi$OnStep;I)V
 
-    .line 717
+    .line 782
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 718
+    .line 783
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v3, 0x42600000    # 56.0f
@@ -12757,7 +15579,7 @@
 
     invoke-direct {v2, v3, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 719
+    .line 784
     const/high16 v3, 0x41200000    # 10.0f
 
     invoke-virtual {p0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -12766,13 +15588,13 @@
 
     iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 720
+    .line 785
     invoke-virtual {v0, v5, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 721
+    .line 786
     invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 722
+    .line 787
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -12783,7 +15605,7 @@
 
     if-eqz v0, :cond_274
 
-    .line 723
+    .line 788
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -12810,18 +15632,18 @@
 
     const/16 v3, 0xc
 
-    .line 724
+    .line 789
     invoke-static {v2, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v2
 
-    .line 723
+    .line 788
     invoke-virtual {v4, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     :cond_274
     move v2, v1
 
-    .line 726
+    .line 791
     :goto_275
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -12833,7 +15655,7 @@
 
     if-ge v2, v0, :cond_2dd
 
-    .line 727
+    .line 792
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -12844,12 +15666,12 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 728
+    .line 793
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->prow:Landroid/widget/LinearLayout;
 
     if-nez v1, :cond_2b1
 
-    .line 726
+    .line 791
     :goto_28d
     add-int/lit8 v1, v2, 0x1
 
@@ -12857,7 +15679,7 @@
 
     goto :goto_275
 
-    .line 682
+    .line 747
     :cond_291
     if-eqz v5, :cond_c5
 
@@ -12865,7 +15687,7 @@
 
     if-eqz v0, :cond_c5
 
-    .line 683
+    .line 748
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->picture()Landroid/view/View;
 
     move-result-object v0
@@ -12881,10 +15703,10 @@
     :cond_2a5
     move v0, v1
 
-    .line 688
+    .line 753
     goto/16 :goto_ee
 
-    .line 693
+    .line 758
     :cond_2a8
     sub-int v0, v6, v7
 
@@ -12896,7 +15718,7 @@
 
     goto/16 :goto_10e
 
-    .line 731
+    .line 796
     :cond_2b1
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->prow:Landroid/widget/LinearLayout;
 
@@ -12908,7 +15730,7 @@
 
     if-eqz v1, :cond_2c8
 
-    .line 732
+    .line 797
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->prow:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1}, Landroid/widget/LinearLayout;->getParent()Landroid/view/ViewParent;
@@ -12921,7 +15743,7 @@
 
     invoke-virtual {v1, v3}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    .line 734
+    .line 799
     :cond_2c8
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->prow:Landroid/widget/LinearLayout;
 
@@ -12937,14 +15759,14 @@
 
     invoke-virtual {v4, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 735
+    .line 800
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v1, v0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->renderPad(Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;I)V
 
     goto :goto_28d
 
-    .line 737
+    .line 802
     :cond_2dd
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->speakerRow()Landroid/view/View;
 
@@ -12962,7 +15784,7 @@
 
     invoke-virtual {v4, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 738
+    .line 803
     return-void
 .end method
 
@@ -12976,12 +15798,12 @@
 
     const/16 v5, 0x9
 
-    .line 1291
+    .line 1359
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1292
+    .line 1360
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytItems:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -13001,7 +15823,7 @@
 
     check-cast v0, [Ljava/lang/String;
 
-    .line 1293
+    .line 1361
     const/4 v3, 0x0
 
     aget-object v3, v0, v3
@@ -13034,7 +15856,7 @@
 
     goto :goto_11
 
-    .line 1295
+    .line 1363
     :cond_3b
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->prefs:Landroid/content/SharedPreferences;
 
@@ -13054,7 +15876,7 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 1296
+    .line 1364
     return-void
 .end method
 
@@ -13062,7 +15884,7 @@
     .registers 4
 
     .prologue
-    .line 2519
+    .line 2923
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
 
     if-eqz v0, :cond_8
@@ -13071,12 +15893,12 @@
 
     if-nez v0, :cond_9
 
-    .line 2528
+    .line 2932
     :cond_8
     :goto_8
     return-void
 
-    .line 2523
+    .line 2927
     :cond_9
     :try_start_9
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
@@ -13093,7 +15915,7 @@
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pausedPos:I
 
-    .line 2524
+    .line 2928
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pausedPos:I
@@ -13102,13 +15924,13 @@
     :try_end_1b
     .catch Ljava/lang/Throwable; {:try_start_9 .. :try_end_1b} :catch_1f
 
-    .line 2527
+    .line 2931
     :goto_1b
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->headNow()V
 
     goto :goto_8
 
-    .line 2525
+    .line 2929
     :catch_1f
     move-exception v0
 
@@ -13119,34 +15941,43 @@
     .registers 12
 
     .prologue
-    .line 2505
+    const-wide v8, 0x408f400000000000L    # 1000.0
+
+    .line 2897
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
 
-    if-nez v0, :cond_10
+    if-nez v0, :cond_15
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
-    if-eqz v0, :cond_10
+    if-eqz v0, :cond_15
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resyncing:Z
 
-    if-nez v0, :cond_10
+    if-nez v0, :cond_15
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->playing:Z
 
-    if-nez v0, :cond_14
+    if-nez v0, :cond_19
 
-    .line 2506
-    :cond_10
+    .line 2898
+    :cond_15
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->seek(F)V
 
-    .line 2516
-    :goto_13
+    .line 2920
+    :goto_18
     return-void
 
-    .line 2510
-    :cond_14
-    :try_start_14
+    .line 2901
+    :cond_19
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveMode()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_53
+
+    .line 2903
+    :try_start_1f
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->duration()I
@@ -13159,10 +15990,10 @@
 
     float-to-int v0, v0
 
-    .line 2511
+    .line 2904
     sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
-    const-string v2, "\u21c6 \u043b\u0435\u043d\u0442\u0430\u0442\u0430: %.2f s \u2014 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0430\u0442\u0430 \u043e\u0442\u0442\u0430\u043c"
+    const-string v2, "\u21c6 \u043b\u0435\u043d\u0442\u0430\u0442\u0430: %.2f s \u2014 \u043f\u0430\u0434\u043e\u0432\u0435\u0442\u0435 \u0432\u043b\u0438\u0437\u0430\u0442 \u043d\u0430 \u0441\u043b\u0435\u0434\u0432\u0430\u0449\u0438\u044f \u0443\u0434\u0430\u0440"
 
     const/4 v3, 0x1
 
@@ -13171,8 +16002,6 @@
     const/4 v4, 0x0
 
     int-to-double v6, v0
-
-    const-wide v8, 0x408f400000000000L    # 1000.0
 
     div-double/2addr v6, v8
 
@@ -13188,12 +16017,84 @@
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
 
-    .line 2512
+    .line 2905
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padsOff()V
+
+    .line 2906
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
+
+    invoke-virtual {v1, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->seekTo(I)V
+
+    .line 2907
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v0
+
+    iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaStartedAt:J
+
+    .line 2908
+    const/4 v0, -0x1
+
+    iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastHeard:I
+    :try_end_50
+    .catch Ljava/lang/Throwable; {:try_start_1f .. :try_end_50} :catch_51
+
+    goto :goto_18
+
+    .line 2909
+    :catch_51
+    move-exception v0
+
+    goto :goto_18
+
+    .line 2914
+    :cond_53
+    :try_start_53
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->duration()I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    mul-float/2addr v0, p1
+
+    float-to-int v0, v0
+
+    .line 2915
+    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    const-string v2, "\u21c6 \u043b\u0435\u043d\u0442\u0430\u0442\u0430: %.2f s \u2014 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0430\u0442\u0430 \u043e\u0442\u0442\u0430\u043c"
+
+    const/4 v3, 0x1
+
+    new-array v3, v3, [Ljava/lang/Object;
+
+    const/4 v4, 0x0
+
+    int-to-double v6, v0
+
+    div-double/2addr v6, v8
+
+    invoke-static {v6, v7}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+
+    move-result-object v5
+
+    aput-object v5, v3, v4
+
+    invoke-static {v1, v2, v3}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
+
+    .line 2916
     const/4 v1, -0x1
 
     iput v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastHeard:I
 
-    .line 2513
+    .line 2917
     const/4 v1, 0x0
 
     invoke-static {v1, v0}, Ljava/lang/Math;->max(II)I
@@ -13201,31 +16102,31 @@
     move-result v0
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resync(I)V
-    :try_end_44
-    .catch Ljava/lang/Throwable; {:try_start_14 .. :try_end_44} :catch_45
+    :try_end_7e
+    .catch Ljava/lang/Throwable; {:try_start_53 .. :try_end_7e} :catch_7f
 
-    goto :goto_13
+    goto :goto_18
 
-    .line 2514
-    :catch_45
+    .line 2918
+    :catch_7f
     move-exception v0
 
-    goto :goto_13
+    goto :goto_18
 .end method
 
 .method select(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)V
     .registers 3
 
     .prologue
-    .line 1118
+    .line 1183
     if-nez p1, :cond_3
 
-    .line 1126
+    .line 1191
     :cond_2
     :goto_2
     return-void
 
-    .line 1121
+    .line 1186
     :cond_3
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
@@ -13233,18 +16134,123 @@
 
     move-result v0
 
-    .line 1122
+    .line 1187
     if-ltz v0, :cond_2
 
-    .line 1123
+    .line 1188
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->selected:I
 
-    .line 1124
+    .line 1189
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
     goto :goto_2
+.end method
+
+.method sendGroove(Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;I)V
+    .registers 8
+
+    .prologue
+    .line 292
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    if-ge p2, v0, :cond_1f
+
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
+
+    invoke-interface {v0, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
+
+    move-object v1, v0
+
+    .line 293
+    :goto_11
+    if-eqz v1, :cond_1e
+
+    iget-object v0, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->gBytes:[[B
+
+    if-eqz v0, :cond_1e
+
+    iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
+
+    iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->state:I
+
+    const/4 v2, 0x2
+
+    if-eq v0, v2, :cond_22
+
+    .line 303
+    :cond_1e
+    return-void
+
+    .line 292
+    :cond_1f
+    const/4 v0, 0x0
+
+    move-object v1, v0
+
+    goto :goto_11
+
+    .line 296
+    :cond_22
+    iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
+
+    .line 297
+    const/4 v0, 0x0
+
+    :goto_27
+    const/16 v3, 0x8
+
+    if-ge v0, v3, :cond_1e
+
+    .line 298
+    div-int/lit8 v3, v0, 0x4
+
+    rem-int/lit8 v4, v0, 0x4
+
+    invoke-static {p2, v3, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->gFile(III)Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 299
+    iget-object v4, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->gBytes:[[B
+
+    aget-object v4, v4, v0
+
+    invoke-virtual {v2, v3, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->has(Ljava/lang/String;[B)Z
+
+    move-result v4
+
+    if-nez v4, :cond_4a
+
+    invoke-virtual {v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->sending(Ljava/lang/String;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_4a
+
+    .line 300
+    iget-object v4, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->gBytes:[[B
+
+    aget-object v4, v4, v0
+
+    invoke-virtual {v2, v3, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->upload(Ljava/lang/String;[B)V
+
+    .line 297
+    :cond_4a
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_27
 .end method
 
 .method sendPart(Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;I)V
@@ -13253,12 +16259,12 @@
     .prologue
     const/4 v5, 0x2
 
-    .line 229
+    .line 240
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
-    .line 230
+    .line 241
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -13295,12 +16301,12 @@
 
     if-eqz v0, :cond_2a
 
-    .line 245
+    .line 256
     :cond_29
     :goto_29
     return-void
 
-    .line 233
+    .line 244
     :cond_2a
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padFail:Ljava/util/Map;
 
@@ -13314,7 +16320,7 @@
 
     check-cast v0, Ljava/lang/Integer;
 
-    .line 234
+    .line 245
     if-eqz v0, :cond_3e
 
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
@@ -13323,7 +16329,7 @@
 
     if-ge v0, v5, :cond_29
 
-    .line 237
+    .line 248
     :cond_3e
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -13375,7 +16381,7 @@
 
     move-result-object v2
 
-    .line 238
+    .line 249
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tries:Ljava/util/Map;
 
     invoke-interface {v0, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -13384,7 +16390,7 @@
 
     check-cast v0, Ljava/lang/Integer;
 
-    .line 239
+    .line 250
     if-eqz v0, :cond_90
 
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
@@ -13395,7 +16401,7 @@
 
     if-lt v3, v4, :cond_90
 
-    .line 240
+    .line 251
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padFail:Ljava/util/Map;
 
     iget-object v1, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
@@ -13410,7 +16416,7 @@
 
     goto :goto_29
 
-    .line 243
+    .line 254
     :cond_90
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tries:Ljava/util/Map;
 
@@ -13429,7 +16435,7 @@
 
     invoke-interface {v3, v2, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 244
+    .line 255
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
     invoke-interface {v0, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -13454,7 +16460,7 @@
 
     goto/16 :goto_29
 
-    .line 243
+    .line 254
     :cond_ba
     const/4 v0, 0x1
 
@@ -13475,7 +16481,7 @@
 
     const/4 v6, 0x0
 
-    .line 1047
+    .line 1112
     new-instance v1, Landroid/app/Dialog;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -13484,13 +16490,13 @@
 
     invoke-direct {v1, v0}, Landroid/app/Dialog;-><init>(Landroid/content/Context;)V
 
-    .line 1048
+    .line 1113
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->settingsDialog:Landroid/app/Dialog;
 
-    .line 1049
+    .line 1114
     invoke-virtual {v1, v7}, Landroid/app/Dialog;->requestWindowFeature(I)Z
 
-    .line 1050
+    .line 1115
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -13499,7 +16505,7 @@
 
     move-result-object v2
 
-    .line 1051
+    .line 1116
     const/high16 v0, 0x41b00000    # 22.0f
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -13522,7 +16528,7 @@
 
     invoke-virtual {v2, v0, v3, v4, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 1052
+    .line 1117
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -13543,7 +16549,7 @@
 
     invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1053
+    .line 1118
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -13588,15 +16594,15 @@
 
     const/16 v4, 0xa
 
-    .line 1054
+    .line 1119
     invoke-static {v3, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v3
 
-    .line 1053
+    .line 1118
     invoke-virtual {v2, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1055
+    .line 1120
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -13621,15 +16627,15 @@
 
     const/4 v4, 0x6
 
-    .line 1057
+    .line 1122
     invoke-static {v3, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v3
 
-    .line 1055
+    .line 1120
     invoke-virtual {v2, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1058
+    .line 1123
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -13654,15 +16660,15 @@
 
     const/16 v4, 0x10
 
-    .line 1061
+    .line 1126
     invoke-static {v3, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v3
 
-    .line 1058
+    .line 1123
     invoke-virtual {v2, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1062
+    .line 1127
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -13679,14 +16685,14 @@
 
     move-result-object v0
 
-    .line 1063
+    .line 1128
     new-instance v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Close;
 
     invoke-direct {v3, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Close;-><init>(Landroid/app/Dialog;)V
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1064
+    .line 1129
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v4, -0x1
@@ -13701,7 +16707,7 @@
 
     invoke-virtual {v2, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1065
+    .line 1130
     invoke-virtual {v0}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v0
@@ -13714,25 +16720,25 @@
 
     iput v3, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 1066
+    .line 1131
     invoke-virtual {v1, v2}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
 
-    .line 1067
+    .line 1132
     invoke-virtual {v1}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
     move-result-object v0
 
-    .line 1068
+    .line 1133
     if-eqz v0, :cond_120
 
-    .line 1069
+    .line 1134
     new-instance v2, Landroid/graphics/drawable/ColorDrawable;
 
     invoke-direct {v2, v6}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
     invoke-virtual {v0, v2}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1070
+    .line 1135
     const/high16 v2, 0x440c0000    # 560.0f
 
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -13769,14 +16775,14 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/view/Window;->setLayout(II)V
 
-    .line 1073
+    .line 1138
     :cond_120
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->renderInfo()V
 
-    .line 1074
+    .line 1139
     invoke-virtual {v1}, Landroid/app/Dialog;->show()V
 
-    .line 1075
+    .line 1140
     return-void
 .end method
 
@@ -13790,16 +16796,16 @@
 
     const/high16 v7, 0x41400000    # 12.0f
 
-    .line 1027
+    .line 1092
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     if-nez v0, :cond_a
 
-    .line 1042
+    .line 1107
     :goto_9
     return-void
 
-    .line 1030
+    .line 1095
     :cond_a
     new-instance v0, Landroid/app/Dialog;
 
@@ -13811,7 +16817,7 @@
 
     invoke-direct {v0, v1, v2}, Landroid/app/Dialog;-><init>(Landroid/content/Context;I)V
 
-    .line 1031
+    .line 1096
     new-instance v1, Landroid/widget/FrameLayout;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -13820,7 +16826,7 @@
 
     invoke-direct {v1, v2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1032
+    .line 1097
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
@@ -13829,7 +16835,7 @@
 
     invoke-virtual {v2, v1, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->attach(Landroid/view/ViewGroup;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1033
+    .line 1098
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -13846,14 +16852,14 @@
 
     move-result-object v2
 
-    .line 1034
+    .line 1099
     new-instance v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Close;
 
     invoke-direct {v3, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Close;-><init>(Landroid/app/Dialog;)V
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1035
+    .line 1100
     new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-virtual {p0, v8}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -13868,34 +16874,34 @@
 
     invoke-direct {v3, v4, v5, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    .line 1036
+    .line 1101
     invoke-virtual {p0, v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
 
     move-result v4
 
     iput v4, v3, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
 
-    .line 1037
+    .line 1102
     invoke-virtual {p0, v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
 
     move-result v4
 
     iput v4, v3, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
-    .line 1038
+    .line 1103
     invoke-virtual {v1, v2, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1039
+    .line 1104
     invoke-virtual {v0, v1}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
 
-    .line 1040
+    .line 1105
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$TubeBack;
 
     invoke-direct {v1, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$TubeBack;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;)V
 
     invoke-virtual {v0, v1}, Landroid/app/Dialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 1041
+    .line 1106
     invoke-virtual {v0}, Landroid/app/Dialog;->show()V
 
     goto :goto_9
@@ -13905,7 +16911,7 @@
     .registers 4
 
     .prologue
-    .line 1129
+    .line 1194
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -13920,12 +16926,12 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 1130
+    .line 1195
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    .line 1131
+    .line 1196
     return-void
 .end method
 
@@ -13933,14 +16939,14 @@
     .registers 12
 
     .prologue
-    .line 513
+    .line 578
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
 
     move-result v3
 
-    .line 514
+    .line 579
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tracks:Ljava/util/Map;
 
     invoke-virtual {p1}, Landroid/net/Uri;->toString()Ljava/lang/String;
@@ -13953,7 +16959,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 515
+    .line 580
     invoke-virtual {p3}, Ljava/lang/String;->length()I
 
     move-result v1
@@ -13962,7 +16968,7 @@
 
     const v1, -0x10bbbc
 
-    .line 516
+    .line 581
     :goto_1b
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -13972,12 +16978,12 @@
 
     move-result-object v4
 
-    .line 517
+    .line 582
     const/16 v2, 0x10
 
     invoke-virtual {v4, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 518
+    .line 583
     const/high16 v2, 0x41000000    # 8.0f
 
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -14004,7 +17010,7 @@
 
     invoke-virtual {v4, v2, v5, v6, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 519
+    .line 584
     const/high16 v2, 0x41600000    # 14.0f
 
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -14013,7 +17019,7 @@
 
     int-to-float v5, v2
 
-    .line 520
+    .line 585
     if-eqz v3, :cond_163
 
     const/16 v2, 0x1c
@@ -14045,22 +17051,22 @@
 
     invoke-virtual {v4, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 522
+    .line 587
     const/4 v1, 0x1
 
     invoke-virtual {v4, v1}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    .line 523
+    .line 588
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Toggle;
 
     invoke-direct {v1, p0, p1, p2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Toggle;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;Landroid/net/Uri;Ljava/lang/String;)V
 
     invoke-virtual {v4, v1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 524
+    .line 589
     invoke-static {v4}, Lcom/isaigu/gymapp/widget/XemsUi;->pressable(Landroid/view/View;)V
 
-    .line 525
+    .line 590
     const/high16 v1, 0x42e00000    # 112.0f
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -14095,7 +17101,7 @@
 
     invoke-virtual {v4, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 526
+    .line 591
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -14104,7 +17110,7 @@
 
     move-result-object v2
 
-    .line 527
+    .line 592
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -14119,20 +17125,20 @@
 
     move-result-object v1
 
-    .line 528
+    .line 593
     const/4 v5, 0x2
 
     invoke-virtual {v1, v5}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 529
+    .line 594
     sget-object v5, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v1, v5}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 530
+    .line 595
     invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 531
+    .line 596
     invoke-virtual {p3}, Ljava/lang/String;->length()I
 
     move-result v1
@@ -14146,7 +17152,7 @@
 
     move-result-object v0
 
-    .line 532
+    .line 597
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -14171,15 +17177,15 @@
 
     move-result-object v0
 
-    .line 533
+    .line 598
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 534
+    .line 599
     invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 535
+    .line 600
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, 0x0
@@ -14190,7 +17196,7 @@
 
     invoke-direct {v0, v1, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 536
+    .line 601
     const/high16 v1, 0x41400000    # 12.0f
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -14199,7 +17205,7 @@
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 537
+    .line 602
     const/high16 v1, 0x41000000    # 8.0f
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -14208,10 +17214,10 @@
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 538
+    .line 603
     invoke-virtual {v4, v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 539
+    .line 604
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -14241,24 +17247,24 @@
 
     move-result-object v0
 
-    .line 540
+    .line 605
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Toggle;
 
     invoke-direct {v1, p0, p1, p2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Toggle;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;Landroid/net/Uri;Ljava/lang/String;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 541
+    .line 606
     invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 542
+    .line 607
     invoke-virtual {p3}, Ljava/lang/String;->length()I
 
     move-result v0
 
     if-lez v0, :cond_15d
 
-    .line 543
+    .line 608
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -14275,14 +17281,14 @@
 
     move-result-object v0
 
-    .line 544
+    .line 609
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$More;
 
     invoke-direct {v1, p0, p3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$More;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;Ljava/lang/String;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 545
+    .line 610
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v2, 0x42400000    # 48.0f
@@ -14299,7 +17305,7 @@
 
     invoke-direct {v1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 546
+    .line 611
     const/high16 v2, 0x41000000    # 8.0f
 
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -14308,20 +17314,20 @@
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 547
+    .line 612
     invoke-virtual {v4, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 549
+    .line 614
     :cond_15d
     return-object v4
 
-    .line 515
+    .line 580
     :cond_15e
     const v1, -0x1fb430
 
     goto/16 :goto_1b
 
-    .line 521
+    .line 586
     :cond_163
     sget v2, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
 
@@ -14335,13 +17341,13 @@
 
     goto/16 :goto_62
 
-    .line 531
+    .line 596
     :cond_16d
     const/4 v1, 0x0
 
     goto/16 :goto_c4
 
-    .line 539
+    .line 604
     :cond_170
     const-string v0, "\uff0b"
 
@@ -14376,7 +17382,7 @@
 
     const/high16 v7, 0x42400000    # 48.0f
 
-    .line 742
+    .line 807
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -14385,12 +17391,12 @@
 
     move-result-object v0
 
-    .line 743
+    .line 808
     const/16 v1, 0x10
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 744
+    .line 809
     invoke-virtual {p0, v10}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
 
     move-result v1
@@ -14411,7 +17417,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 745
+    .line 810
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
 
     const/high16 v2, 0x41800000    # 16.0f
@@ -14434,7 +17440,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 746
+    .line 811
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -14443,7 +17449,7 @@
 
     move-result-object v1
 
-    .line 747
+    .line 812
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -14468,7 +17474,7 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 748
+    .line 813
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -14483,12 +17489,12 @@
 
     iput-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->speakerText:Landroid/widget/TextView;
 
-    .line 749
+    .line 814
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->speakerText:Landroid/widget/TextView;
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 750
+    .line 815
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v3, -0x2
@@ -14497,7 +17503,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 751
+    .line 816
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -14514,7 +17520,7 @@
 
     move-result-object v1
 
-    .line 752
+    .line 817
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -14531,7 +17537,7 @@
 
     move-result-object v2
 
-    .line 753
+    .line 818
     new-instance v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Speaker;
 
     invoke-direct {v3, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Speaker;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;)V
@@ -14540,7 +17546,7 @@
 
     invoke-static {v1, v3, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->repeatOnHold(Landroid/view/View;Lcom/isaigu/gymapp/widget/XemsUi$OnStep;I)V
 
-    .line 754
+    .line 819
     new-instance v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Speaker;
 
     invoke-direct {v3, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Speaker;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;)V
@@ -14549,7 +17555,7 @@
 
     invoke-static {v2, v3, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->repeatOnHold(Landroid/view/View;Lcom/isaigu/gymapp/widget/XemsUi$OnStep;I)V
 
-    .line 755
+    .line 820
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {p0, v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -14564,7 +17570,7 @@
 
     invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 756
+    .line 821
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {p0, v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -14577,20 +17583,20 @@
 
     invoke-direct {v1, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 757
+    .line 822
     invoke-virtual {p0, v8}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
 
     move-result v3
 
     iput v3, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 758
+    .line 823
     invoke-virtual {v0, v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 759
+    .line 824
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->renderSpeaker()V
 
-    .line 760
+    .line 825
     return-object v0
 .end method
 
@@ -14598,7 +17604,7 @@
     .registers 7
 
     .prologue
-    .line 774
+    .line 839
     const/16 v0, -0x12c
 
     const/16 v1, 0x258
@@ -14619,7 +17625,7 @@
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->speakerMs:I
 
-    .line 775
+    .line 840
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -14636,10 +17642,10 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 776
+    .line 841
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->renderSpeaker()V
 
-    .line 777
+    .line 842
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     const-string v1, "\ud83d\udd08 \u043a\u043e\u043b\u043e\u043d\u043a\u0430 %+d ms (\u043e\u0431\u0449\u043e %d ms)"
@@ -14676,7 +17682,7 @@
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
 
-    .line 778
+    .line 843
     return-void
 .end method
 
@@ -14688,38 +17694,38 @@
 
     const/4 v2, 0x0
 
-    .line 1946
+    .line 2041
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padStartAt:J
 
-    .line 1947
+    .line 2042
     iput v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->song:I
 
-    .line 1948
+    .line 2043
     iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->playing:Z
 
-    .line 1949
+    .line 2044
     iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
 
-    .line 1950
+    .line 2045
     iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resyncing:Z
 
-    .line 1951
+    .line 2046
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strongest:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->clear()V
 
-    .line 1952
+    .line 2047
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->token:I
 
     add-int/lit8 v3, v0, 0x1
 
     iput v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->token:I
 
-    .line 1953
+    .line 2048
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -14741,7 +17747,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 1954
+    .line 2049
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->prefs:Landroid/content/SharedPreferences;
 
     new-instance v5, Ljava/lang/StringBuilder;
@@ -14770,7 +17776,7 @@
 
     move-result v1
 
-    .line 1955
+    .line 2050
     if-le v1, v7, :cond_68
 
     int-to-float v1, v1
@@ -14787,20 +17793,20 @@
 
     move-result v1
 
-    .line 1956
+    .line 2051
     :goto_5b
     iget v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->ceiling:I
 
     if-lez v5, :cond_65
 
-    .line 1957
+    .line 2052
     iget v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->ceiling:I
 
     invoke-static {v1, v5}, Ljava/lang/Math;->min(II)I
 
     move-result v1
 
-    .line 1959
+    .line 2054
     :cond_65
     iput v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->rampTo:I
 
@@ -14809,10 +17815,10 @@
     :cond_68
     move v1, v2
 
-    .line 1955
+    .line 2050
     goto :goto_5b
 
-    .line 1961
+    .line 2056
     :cond_6a
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->main:Landroid/os/Handler;
 
@@ -14824,7 +17830,7 @@
 
     invoke-virtual {v0, v1, v4, v5}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 1962
+    .line 2057
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
@@ -14833,11 +17839,11 @@
 
     if-eqz v0, :cond_7f
 
-    .line 1970
+    .line 2084
     :goto_7e
     return-void
 
-    .line 1965
+    .line 2060
     :cond_7f
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
@@ -14853,15 +17859,163 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
-    .line 1966
+    .line 2061
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->surfaceChanged()V
 
-    .line 1967
+    .line 2062
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveMode()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_113
+
+    .line 2063
+    iput-boolean v7, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaDue:Z
+
+    .line 2064
+    iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveOn:Z
+
+    .line 2065
+    iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->groovePending:Z
+
+    .line 2066
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveGen:I
+
+    add-int/lit8 v0, v0, 0x1
+
+    iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveGen:I
+
+    .line 2067
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->keepStr:Ljava/util/HashMap;
+
+    invoke-virtual {v0}, Ljava/util/HashMap;->clear()V
+
+    .line 2068
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+
+    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :cond_af
+    :goto_af
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_cf
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
+
+    .line 2069
+    iget v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->rampTo:I
+
+    if-le v4, v7, :cond_af
+
+    .line 2070
+    iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->keepStr:Ljava/util/HashMap;
+
+    iget-object v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
+
+    iget-object v5, v5, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->mac:Ljava/lang/String;
+
+    iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->rampTo:I
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    invoke-virtual {v4, v5, v0}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto :goto_af
+
+    .line 2073
+    :cond_cf
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
+
+    invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
+
+    .line 2074
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "\ud83e\udd41 \u0442\u0430\u043a\u0442: "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->groove:Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove;->describe()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
+
+    .line 2075
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+
+    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :cond_fb
+    :goto_fb
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_113
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
+
+    .line 2076
+    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
+
+    invoke-interface {v2}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    if-le v2, v7, :cond_fb
+
+    .line 2077
+    invoke-virtual {p0, v0, v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->sendGroove(Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;I)V
+
+    goto :goto_fb
+
+    .line 2081
+    :cond_113
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->seenStarts:I
 
-    .line 1968
+    .line 2082
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->main:Landroid/os/Handler;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;
@@ -14872,12 +18026,12 @@
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 1969
+    .line 2083
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
 
-    goto :goto_7e
+    goto/16 :goto_7e
 .end method
 
 .method stateOf(Landroid/net/Uri;Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;Z)[Ljava/lang/String;
@@ -14890,7 +18044,7 @@
 
     const/4 v7, 0x0
 
-    .line 554
+    .line 619
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->reading:Landroid/net/Uri;
 
     invoke-virtual {p1, v0}, Landroid/net/Uri;->equals(Ljava/lang/Object;)Z
@@ -14901,7 +18055,7 @@
 
     if-nez p2, :cond_22
 
-    .line 555
+    .line 620
     :cond_d
     new-array v0, v5, [Ljava/lang/String;
 
@@ -14923,17 +18077,17 @@
 
     aput-object v1, v0, v8
 
-    .line 570
+    .line 635
     :goto_21
     return-object v0
 
-    .line 557
+    .line 622
     :cond_22
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnTrack:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
     if-ne v0, p2, :cond_6f
 
-    .line 558
+    .line 623
     new-array v1, v5, [Ljava/lang/String;
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->learnWaiting:Z
@@ -14948,7 +18102,7 @@
 
     move-result-object v0
 
-    .line 559
+    .line 624
     :goto_34
     aput-object v0, v1, v7
 
@@ -14962,10 +18116,10 @@
 
     move-object v0, v1
 
-    .line 558
+    .line 623
     goto :goto_21
 
-    .line 559
+    .line 624
     :cond_40
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -15015,13 +18169,13 @@
 
     goto :goto_34
 
-    .line 561
+    .line 626
     :cond_6f
     iget-boolean v0, p2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->failed:Z
 
     if-eqz v0, :cond_88
 
-    .line 562
+    .line 627
     new-array v0, v5, [Ljava/lang/String;
 
     const-string v1, "\u043d\u0435 \u0441\u0435 \u0447\u0435\u0442\u0435"
@@ -15044,13 +18198,13 @@
 
     goto :goto_21
 
-    .line 564
+    .line 629
     :cond_88
     iget-object v0, p2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->song:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
 
     if-nez v0, :cond_b0
 
-    .line 565
+    .line 630
     new-array v1, v5, [Ljava/lang/String;
 
     iget-boolean v0, p2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->learnFail:Z
@@ -15065,7 +18219,7 @@
 
     move-result-object v0
 
-    .line 566
+    .line 631
     :goto_9a
     aput-object v0, v1, v7
 
@@ -15079,10 +18233,10 @@
 
     move-object v0, v1
 
-    .line 565
+    .line 630
     goto/16 :goto_21
 
-    .line 566
+    .line 631
     :cond_a7
     const-string v0, "\u0449\u0435 \u0433\u043e \u043d\u0430\u0443\u0447\u0430"
 
@@ -15094,7 +18248,7 @@
 
     goto :goto_9a
 
-    .line 568
+    .line 633
     :cond_b0
     iget-object v0, p2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->song:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
 
@@ -15104,7 +18258,7 @@
 
     div-int/lit16 v2, v0, 0x3e8
 
-    .line 569
+    .line 634
     iget-object v0, p2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->song:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;->beat:Lcom/isaigu/gymapp/wearable/bluetens/BluetensBeat;
@@ -15149,7 +18303,7 @@
 
     move-result-object v0
 
-    .line 570
+    .line 635
     :goto_e5
     new-array v1, v5, [Ljava/lang/String;
 
@@ -15197,7 +18351,7 @@
 
     move-result-object v2
 
-    .line 571
+    .line 636
     iget-boolean v0, p2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->fromLibrary:Z
 
     if-eqz v0, :cond_138
@@ -15231,16 +18385,16 @@
 
     move-object v0, v1
 
-    .line 570
+    .line 635
     goto/16 :goto_21
 
-    .line 569
+    .line 634
     :cond_135
     const-string v0, ""
 
     goto :goto_e5
 
-    .line 571
+    .line 636
     :cond_138
     const-string v0, ""
 
@@ -15253,14 +18407,14 @@
     .prologue
     const/4 v5, 0x0
 
-    .line 2560
+    .line 2987
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->token:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->token:I
 
-    .line 2561
+    .line 2988
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strongest:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
@@ -15285,7 +18439,7 @@
 
     check-cast v0, Ljava/util/Map$Entry;
 
-    .line 2562
+    .line 2989
     invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
     move-result-object v1
@@ -15300,7 +18454,7 @@
 
     if-le v1, v3, :cond_11
 
-    .line 2563
+    .line 2990
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -15349,73 +18503,91 @@
 
     goto :goto_11
 
-    .line 2566
+    .line 2993
     :cond_5b
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strongest:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->clear()V
 
-    .line 2567
+    .line 2994
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->releasePlayers()V
 
-    .line 2568
+    .line 2995
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->video:Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->closeFull()V
 
-    .line 2569
+    .line 2996
     iput v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->song:I
 
-    .line 2570
+    .line 2997
     iput v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->seg:I
 
-    .line 2571
+    .line 2998
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->switchedTo:I
 
-    .line 2572
+    .line 2999
     const-wide/16 v0, 0x0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padNs:J
 
-    .line 2573
+    .line 3000
     iput-boolean v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->aligning:Z
 
-    .line 2574
+    .line 3001
     iput-boolean v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaDue:Z
 
-    .line 2575
+    .line 3002
     iput v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mapDelta:I
 
-    .line 2576
+    .line 3003
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lags:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 2577
+    .line 3004
     iput v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncState:I
 
-    .line 2578
+    .line 3005
+    iput-boolean v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveOn:Z
+
+    .line 3006
+    iput-boolean v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->groovePending:Z
+
+    .line 3007
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveGen:I
+
+    add-int/lit8 v0, v0, 0x1
+
+    iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveGen:I
+
+    .line 3008
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->keepStr:Ljava/util/HashMap;
+
+    invoke-virtual {v0}, Ljava/util/HashMap;->clear()V
+
+    .line 3009
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
-    if-eqz v0, :cond_90
+    if-eqz v0, :cond_9f
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->hear:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck;
 
-    if-eqz v0, :cond_90
+    if-eqz v0, :cond_9f
 
-    .line 2579
+    .line 3010
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->listen(Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck;)V
 
-    .line 2581
-    :cond_90
+    .line 3012
+    :cond_9f
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -15424,12 +18596,12 @@
 
     move-result-object v1
 
-    :goto_98
+    :goto_a7
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_ab
+    if-eqz v0, :cond_ba
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -15437,31 +18609,31 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 2582
+    .line 3013
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
     iput-boolean v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->quietStat:Z
 
-    goto :goto_98
+    goto :goto_a7
 
-    .line 2584
-    :cond_ab
+    .line 3015
+    :cond_ba
     iput-boolean v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resyncing:Z
 
-    .line 2585
+    .line 3016
     iput-boolean v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
 
-    .line 2586
+    .line 3017
     iput-boolean v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->playing:Z
 
-    .line 2587
+    .line 3018
     const/high16 v0, 0x3f800000    # 1.0f
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->rateNow:F
 
-    .line 2588
+    .line 3019
     return-void
 .end method
 
@@ -15471,32 +18643,32 @@
     .prologue
     const/4 v7, 0x0
 
-    .line 1469
+    .line 1537
     iget v6, p2, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;->length:I
 
-    .line 1470
+    .line 1538
     new-array v3, v6, [F
 
-    .line 1471
+    .line 1539
     new-array v4, v6, [F
 
-    .line 1472
+    .line 1540
     new-array v5, v6, [F
 
     move v1, v7
 
-    .line 1473
+    .line 1541
     :goto_a
     if-ge v1, v6, :cond_3b
 
-    .line 1474
+    .line 1542
     iget-object v0, p2, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;->loudRms:[F
 
     aget v0, v0, v1
 
     float-to-double v8, v0
 
-    .line 1475
+    .line 1543
     const-wide/16 v10, 0x0
 
     cmpl-double v0, v8, v10
@@ -15516,14 +18688,14 @@
     :goto_1f
     aput v0, v3, v1
 
-    .line 1476
+    .line 1544
     iget-object v0, p2, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;->rhythm:[F
 
     aget v0, v0, v1
 
     aput v0, v4, v1
 
-    .line 1477
+    .line 1545
     iget-object v0, p2, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;->tone:[F
 
     if-eqz v0, :cond_38
@@ -15535,26 +18707,26 @@
     :goto_2f
     aput v0, v5, v1
 
-    .line 1473
+    .line 1541
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0
 
     goto :goto_a
 
-    .line 1475
+    .line 1543
     :cond_35
     const/high16 v0, -0x3d380000    # -100.0f
 
     goto :goto_1f
 
-    .line 1477
+    .line 1545
     :cond_38
     const/high16 v0, 0x3f000000    # 0.5f
 
     goto :goto_2f
 
-    .line 1480
+    .line 1548
     :cond_3b
     :try_start_3b
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->maps:Ljava/io/File;
@@ -15573,7 +18745,7 @@
 
     invoke-static/range {v0 .. v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMaps;->save(Ljava/io/File;Ljava/lang/String;Ljava/lang/String;[F[F[FI)V
 
-    .line 1481
+    .line 1549
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->yt:Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -15582,7 +18754,7 @@
 
     if-lez v0, :cond_74
 
-    .line 1482
+    .line 1550
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$ShareMap;
@@ -15607,17 +18779,17 @@
 
     invoke-direct {v0, v1, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 1483
+    .line 1551
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 1484
+    .line 1552
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
     :try_end_74
     .catch Ljava/lang/Throwable; {:try_start_3b .. :try_end_74} :catch_7d
 
-    .line 1489
+    .line 1557
     :cond_74
     :goto_74
     invoke-static {v3, v4, v5, v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic;->analyse([F[F[FI)Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
@@ -15626,17 +18798,17 @@
 
     iput-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->song:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
 
-    .line 1490
+    .line 1558
     iput-boolean v7, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->failed:Z
 
-    .line 1491
+    .line 1559
     return-void
 
-    .line 1486
+    .line 1554
     :catch_7d
     move-exception v0
 
-    .line 1487
+    .line 1555
     const-string v1, "BluetensMusic.store"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -15648,12 +18820,12 @@
     .registers 3
 
     .prologue
-    .line 1973
+    .line 2087
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     if-eqz v0, :cond_14
 
-    .line 1974
+    .line 2088
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->video:Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;
@@ -15664,12 +18836,12 @@
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->surface(Landroid/view/Surface;)V
 
-    .line 1975
+    .line 2089
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->video:Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->fitAll()V
 
-    .line 1977
+    .line 2091
     :cond_14
     return-void
 .end method
@@ -15678,7 +18850,7 @@
     .registers 2
 
     .prologue
-    .line 2591
+    .line 3022
     return-void
 .end method
 
@@ -15696,7 +18868,7 @@
 
     const/4 v3, 0x0
 
-    .line 876
+    .line 941
     new-instance v1, Landroid/widget/ImageView;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -15705,12 +18877,12 @@
 
     invoke-direct {v1, v0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 877
+    .line 942
     sget-object v0, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v1, v0}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 878
+    .line 943
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -15732,17 +18904,17 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/ImageView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 879
+    .line 944
     invoke-virtual {v1, v7}, Landroid/widget/ImageView;->setClipToOutline(Z)V
 
-    .line 880
+    .line 945
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result v0
 
     if-lez v0, :cond_60
 
-    .line 881
+    .line 946
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->thumbs:Ljava/util/Map;
 
     invoke-interface {v0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -15751,20 +18923,20 @@
 
     check-cast v0, Landroid/graphics/Bitmap;
 
-    .line 882
+    .line 947
     if-eqz v0, :cond_4a
 
-    .line 883
+    .line 948
     invoke-virtual {v1, v0}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
     :goto_41
     move-object v0, v1
 
-    .line 898
+    .line 963
     :goto_42
     return-object v0
 
-    .line 878
+    .line 943
     :cond_43
     const/16 v0, 0x33
 
@@ -15774,11 +18946,11 @@
 
     goto :goto_1f
 
-    .line 885
+    .line 950
     :cond_4a
     invoke-virtual {v1, p1}, Landroid/widget/ImageView;->setTag(Ljava/lang/Object;)V
 
-    .line 886
+    .line 951
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Thumb;
@@ -15789,15 +18961,15 @@
 
     invoke-direct {v0, v2, v3}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 887
+    .line 952
     invoke-virtual {v0, v7}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 888
+    .line 953
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
     goto :goto_41
 
-    .line 892
+    .line 957
     :cond_60
     new-instance v1, Landroid/widget/FrameLayout;
 
@@ -15807,7 +18979,7 @@
 
     invoke-direct {v1, v0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 893
+    .line 958
     const/16 v0, 0x33
 
     invoke-static {v6, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->alpha(II)I
@@ -15826,7 +18998,7 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 894
+    .line 959
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -15872,12 +19044,12 @@
 
     move-result-object v0
 
-    .line 896
+    .line 961
     const/16 v2, 0x11
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 897
+    .line 962
     new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v2, v8, v8}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
@@ -15886,10 +19058,10 @@
 
     move-object v0, v1
 
-    .line 898
+    .line 963
     goto :goto_42
 
-    .line 894
+    .line 959
     :cond_b3
     const-string v0, "\u266a"
 
@@ -15900,21 +19072,21 @@
     .registers 5
 
     .prologue
-    .line 928
+    .line 993
     if-nez p3, :cond_3
 
-    .line 935
+    .line 1000
     :cond_2
     :goto_2
     return-void
 
-    .line 931
+    .line 996
     :cond_3
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->thumbs:Ljava/util/Map;
 
     invoke-interface {v0, p1, p3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 932
+    .line 997
     invoke-virtual {p2}, Landroid/widget/ImageView;->getTag()Ljava/lang/Object;
 
     move-result-object v0
@@ -15925,7 +19097,7 @@
 
     if-eqz v0, :cond_2
 
-    .line 933
+    .line 998
     invoke-virtual {p2, p3}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
     goto :goto_2
@@ -15935,19 +19107,19 @@
     .registers 6
 
     .prologue
-    .line 1335
+    .line 1403
     invoke-virtual {p2}, Ljava/lang/String;->length()I
 
     move-result v0
 
     if-nez v0, :cond_7
 
-    .line 1351
+    .line 1419
     :cond_6
     :goto_6
     return-void
 
-    .line 1338
+    .line 1406
     :cond_7
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytItems:Ljava/util/List;
 
@@ -15969,7 +19141,7 @@
 
     check-cast v0, [Ljava/lang/String;
 
-    .line 1339
+    .line 1407
     const/4 v2, 0x0
 
     aget-object v2, v0, v2
@@ -15980,14 +19152,14 @@
 
     if-eqz v2, :cond_d
 
-    .line 1340
+    .line 1408
     const/4 v2, 0x1
 
     aput-object p2, v0, v2
 
     goto :goto_d
 
-    .line 1343
+    .line 1411
     :cond_26
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tracks:Ljava/util/Map;
 
@@ -16005,17 +19177,17 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 1344
+    .line 1412
     if-eqz v0, :cond_3a
 
-    .line 1345
+    .line 1413
     iput-object p2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->name:Ljava/lang/String;
 
-    .line 1347
+    .line 1415
     :cond_3a
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->saveYt()V
 
-    .line 1348
+    .line 1416
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
@@ -16032,7 +19204,7 @@
 
     if-nez v0, :cond_6
 
-    .line 1349
+    .line 1417
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->fillPrograms()V
@@ -16044,7 +19216,7 @@
     .registers 6
 
     .prologue
-    .line 1544
+    .line 1612
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
@@ -16055,12 +19227,12 @@
 
     if-eqz v0, :cond_b
 
-    .line 1560
+    .line 1628
     :cond_a
     :goto_a
     return-void
 
-    .line 1547
+    .line 1615
     :cond_b
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
@@ -16070,7 +19242,7 @@
 
     if-nez v0, :cond_34
 
-    .line 1548
+    .line 1616
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -16081,7 +19253,7 @@
 
     if-lt v0, v1, :cond_2f
 
-    .line 1549
+    .line 1617
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     const-string v1, "\u0414\u043e 10 \u0437\u0430\u043f\u0438\u0441\u0430 \u0432 \u043f\u043b\u0435\u0439\u043b\u0438\u0441\u0442\u0430."
@@ -16094,20 +19266,20 @@
 
     iput-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->hintText:Ljava/lang/String;
 
-    .line 1550
+    .line 1618
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
 
     goto :goto_a
 
-    .line 1553
+    .line 1621
     :cond_2f
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1555
+    .line 1623
     :cond_34
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tracks:Ljava/util/Map;
 
@@ -16121,13 +19293,13 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    .line 1556
+    .line 1624
     if-eqz v0, :cond_44
 
-    .line 1557
+    .line 1625
     iput-object p2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->name:Ljava/lang/String;
 
-    .line 1559
+    .line 1627
     :cond_44
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->changed()V
 
@@ -16138,15 +19310,15 @@
     .registers 6
 
     .prologue
-    .line 301
+    .line 359
     const-wide/16 v0, 0x0
 
-    .line 302
+    .line 360
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
     if-eqz v2, :cond_24
 
-    .line 303
+    .line 361
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -16168,7 +19340,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;
 
-    .line 304
+    .line 362
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->r:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
 
     iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->musicMs:I
@@ -16179,16 +19351,16 @@
 
     move-wide v2, v0
 
-    .line 305
+    .line 363
     goto :goto_d
 
-    .line 306
+    .line 364
     :cond_21
     const-wide/16 v0, 0xbb8
 
     add-long/2addr v0, v2
 
-    .line 308
+    .line 366
     :cond_24
     return-wide v0
 .end method
@@ -16197,12 +19369,12 @@
     .registers 5
 
     .prologue
-    .line 252
+    .line 310
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     if-nez v0, :cond_16
 
-    .line 253
+    .line 311
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -16219,7 +19391,7 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
-    .line 255
+    .line 313
     :cond_16
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
@@ -16238,7 +19410,7 @@
 
     const/high16 v6, 0x41000000    # 8.0f
 
-    .line 845
+    .line 910
     new-instance v0, Landroid/widget/FrameLayout;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -16247,7 +19419,7 @@
 
     invoke-direct {v0, v1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 846
+    .line 911
     const/high16 v1, -0x1000000
 
     const/high16 v2, 0x41600000    # 14.0f
@@ -16264,7 +19436,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 847
+    .line 912
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     move-result-object v1
@@ -16275,10 +19447,10 @@
 
     invoke-virtual {v1, v0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->attach(Landroid/view/ViewGroup;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 849
+    .line 914
     if-eqz p1, :cond_64
 
-    .line 850
+    .line 915
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
@@ -16295,14 +19467,14 @@
 
     move-result-object v1
 
-    .line 851
+    .line 916
     new-instance v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Full;
 
     invoke-direct {v2, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Full;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;)V
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 852
+    .line 917
     new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-virtual {p0, v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
@@ -16317,50 +19489,92 @@
 
     invoke-direct {v2, v3, v4, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    .line 853
+    .line 918
     invoke-virtual {p0, v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
 
     move-result v3
 
     iput v3, v2, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
 
-    .line 854
+    .line 919
     invoke-virtual {p0, v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->dp(F)I
 
     move-result v3
 
     iput v3, v2, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
-    .line 855
+    .line 920
     invoke-virtual {v0, v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 857
+    .line 922
     :cond_64
     return-object v0
 .end method
 
 .method uploadLeft()I
-    .registers 3
+    .registers 6
 
     .prologue
-    const/4 v0, 0x0
+    const/4 v1, 0x0
 
-    .line 365
-    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
+    .line 423
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveMode()Z
 
-    if-eqz v1, :cond_18
+    move-result v0
 
-    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
+    if-eqz v0, :cond_1e
 
-    invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
+    .line 425
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
-    move-result v1
+    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    if-nez v1, :cond_18
+    move-result-object v0
 
-    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
+    check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
-    invoke-interface {v1, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->gBytes:[[B
+
+    array-length v4, v3
+
+    move v2, v1
+
+    move v0, v1
+
+    :goto_14
+    if-ge v2, v4, :cond_35
+
+    aget-object v1, v3, v2
+
+    .line 426
+    array-length v1, v1
+
+    add-int/2addr v0, v1
+
+    .line 425
+    add-int/lit8 v1, v2, 0x1
+
+    move v2, v1
+
+    goto :goto_14
+
+    .line 430
+    :cond_1e
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
+
+    if-eqz v0, :cond_36
+
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_36
+
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
+
+    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
@@ -16370,15 +19584,21 @@
 
     array-length v0, v0
 
-    :cond_18
+    :cond_35
+    :goto_35
     return v0
+
+    :cond_36
+    move v0, v1
+
+    goto :goto_35
 .end method
 
 .method view(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
     .registers 11
 
     .prologue
-    .line 1201
+    .line 1266
     if-eqz p1, :cond_a
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
@@ -16389,28 +19609,45 @@
 
     if-nez v0, :cond_c
 
-    .line 1202
+    .line 1267
     :cond_a
     const/4 v0, 0x0
 
-    .line 1229
+    .line 1297
     :goto_b
     return-object v0
 
-    .line 1204
+    .line 1269
     :cond_c
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveMode()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_19
+
+    iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->gView:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
+
+    if-eqz v0, :cond_19
+
+    .line 1270
+    iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->gView:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
+
+    goto :goto_b
+
+    .line 1272
+    :cond_19
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->order:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->indexOf(Ljava/lang/Object;)I
 
     move-result v3
 
-    .line 1205
+    .line 1273
     new-instance v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
 
     invoke-direct {v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;-><init>()V
 
-    .line 1206
+    .line 1274
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->song:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;->ms()I
@@ -16419,20 +19656,20 @@
 
     iput v0, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->musicMs:I
 
-    .line 1207
+    .line 1275
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v4
 
-    :cond_25
-    :goto_25
+    :cond_32
+    :goto_32
     invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_9d
+    if-eqz v0, :cond_aa
 
     invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -16440,12 +19677,12 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;
 
-    .line 1208
+    .line 1276
     iget v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->track:I
 
-    if-ne v1, v3, :cond_25
+    if-ne v1, v3, :cond_32
 
-    .line 1211
+    .line 1279
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->r:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->hits:Ljava/util/List;
@@ -16454,13 +19691,13 @@
 
     move-result-object v5
 
-    :cond_3d
-    :goto_3d
+    :cond_4a
+    :goto_4a
     invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_75
+    if-eqz v1, :cond_82
 
     invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -16468,19 +19705,19 @@
 
     check-cast v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;
 
-    .line 1212
+    .line 1280
     iget v6, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->kind:I
 
     const/4 v7, 0x4
 
-    if-eq v6, v7, :cond_3d
+    if-eq v6, v7, :cond_4a
 
-    .line 1215
+    .line 1283
     new-instance v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;
 
     invoke-direct {v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;-><init>()V
 
-    .line 1216
+    .line 1284
     iget v7, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->fromMs:I
 
     iget v8, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->startMs:I
@@ -16495,35 +19732,35 @@
 
     iput v7, v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->startMs:I
 
-    .line 1217
+    .line 1285
     iget v7, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->kind:I
 
     iput v7, v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->kind:I
 
-    .line 1218
+    .line 1286
     iget v7, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->level:F
 
     iput v7, v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->level:F
 
-    .line 1219
+    .line 1287
     iget v7, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->hz:I
 
     iput v7, v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->hz:I
 
-    .line 1220
+    .line 1288
     iget v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->pulses:I
 
     iput v1, v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->pulses:I
 
-    .line 1221
+    .line 1289
     iget-object v1, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->hits:Ljava/util/List;
 
     invoke-interface {v1, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    goto :goto_3d
+    goto :goto_4a
 
-    .line 1223
-    :cond_75
+    .line 1291
+    :cond_82
     iget v1, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->bass:I
 
     iget-object v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->r:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
@@ -16534,7 +19771,7 @@
 
     iput v1, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->bass:I
 
-    .line 1224
+    .line 1292
     iget v1, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->mid:I
 
     iget-object v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->r:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
@@ -16545,7 +19782,7 @@
 
     iput v1, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->mid:I
 
-    .line 1225
+    .line 1293
     iget v1, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->high:I
 
     iget-object v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->r:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
@@ -16556,7 +19793,7 @@
 
     iput v1, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->high:I
 
-    .line 1226
+    .line 1294
     iget v1, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->coarse:I
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->r:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
@@ -16569,13 +19806,13 @@
 
     iput v0, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->coarse:I
 
-    goto :goto_25
+    goto :goto_32
 
-    .line 1228
-    :cond_9d
+    .line 1296
+    :cond_aa
     iget v0, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->musicMs:I
 
-    if-lez v0, :cond_b8
+    if-lez v0, :cond_c5
 
     iget v0, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->bass:I
 
@@ -16601,57 +19838,70 @@
 
     long-to-int v0, v0
 
-    :goto_b3
+    :goto_c0
     iput v0, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->perMinute:I
 
     move-object v0, v2
 
-    .line 1229
+    .line 1297
     goto/16 :goto_b
 
-    .line 1228
-    :cond_b8
+    .line 1296
+    :cond_c5
     const/4 v0, 0x0
 
-    goto :goto_b3
+    goto :goto_c0
 .end method
 
 .method watch()V
     .registers 15
 
     .prologue
-    .line 1993
+    .line 2107
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
 
     if-nez v0, :cond_7
 
-    .line 2139
+    .line 2257
     :goto_6
     return-void
 
-    .line 1996
+    .line 2110
     :cond_7
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveMode()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_11
+
+    .line 2111
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->grooveWatch()V
+
+    goto :goto_6
+
+    .line 2114
+    :cond_11
     iget v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->token:I
 
-    .line 1997
+    .line 2115
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->primary()Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
     move-result-object v1
 
-    .line 1999
-    if-eqz v1, :cond_7e
+    .line 2117
+    if-eqz v1, :cond_88
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->aligning:Z
 
-    if-eqz v0, :cond_7e
+    if-eqz v0, :cond_88
 
     iget v0, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->starts:I
 
     iget v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->seenStarts:I
 
-    if-eq v0, v2, :cond_7e
+    if-eq v0, v2, :cond_88
 
     iget-wide v4, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->startedNs:J
 
@@ -16659,19 +19909,19 @@
 
     cmp-long v0, v4, v6
 
-    if-eqz v0, :cond_7e
+    if-eqz v0, :cond_88
 
-    .line 2000
+    .line 2118
     iget v0, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->starts:I
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->seenStarts:I
 
-    .line 2001
+    .line 2119
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->aligning:Z
 
-    .line 2002
+    .line 2120
     iget-wide v4, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->startedNs:J
 
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->rtt()I
@@ -16690,32 +19940,32 @@
 
     iput-wide v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padNs:J
 
-    .line 2003
+    .line 2121
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->alignFrom:I
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->segFrom:I
 
-    .line 2004
+    .line 2122
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->alignSongStart:I
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->segSongStart:I
 
-    .line 2005
+    .line 2123
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padClock:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;->reset()V
 
-    .line 2006
+    .line 2124
     iget v0, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->statSeq:I
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->clockSeq:I
 
-    .line 2007
+    .line 2125
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->clockWarned:Z
 
-    .line 2008
+    .line 2126
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     const-string v2, "\u23f1 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0430\u0442\u0430 \u0442\u0440\u044a\u0433\u043d\u0430: %.2f s \u043e\u0442 \u0437\u0430\u043f\u0438\u0441\u0430 \u043f\u0440\u0438 %d ms \u0432 \u043d\u0435\u044f (rtt %d)"
@@ -16734,7 +19984,7 @@
 
     div-double/2addr v6, v8
 
-    .line 2009
+    .line 2127
     invoke-static {v6, v7}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 
     move-result-object v6
@@ -16763,32 +20013,32 @@
 
     aput-object v6, v4, v5
 
-    .line 2008
+    .line 2126
     invoke-static {v0, v2, v4}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
 
-    .line 2011
-    :cond_7e
+    .line 2129
+    :cond_88
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
-    if-eqz v0, :cond_de
+    if-eqz v0, :cond_e8
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->aligning:Z
 
-    if-nez v0, :cond_de
+    if-nez v0, :cond_e8
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaDue:Z
 
-    if-eqz v0, :cond_de
+    if-eqz v0, :cond_e8
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resyncing:Z
 
-    if-nez v0, :cond_de
+    if-nez v0, :cond_e8
 
-    .line 2013
+    .line 2131
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->segSongStart:I
 
     invoke-static {}, Ljava/lang/System;->nanoTime()J
@@ -16821,10 +20071,10 @@
 
     sub-int/2addr v0, v2
 
-    .line 2014
+    .line 2132
     const/16 v2, 0x19
 
-    if-gt v0, v2, :cond_de
+    if-gt v0, v2, :cond_e8
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
@@ -16832,15 +20082,15 @@
 
     move-result v0
 
-    if-eqz v0, :cond_de
+    if-eqz v0, :cond_e8
 
-    .line 2015
+    .line 2133
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaDue:Z
 
-    .line 2017
-    :try_start_b8
+    .line 2135
+    :try_start_c2
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->position()I
@@ -16857,53 +20107,53 @@
 
     const/16 v2, 0x3c
 
-    if-le v0, v2, :cond_d0
+    if-le v0, v2, :cond_da
 
-    .line 2018
+    .line 2136
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     iget v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->segFrom:I
 
     invoke-virtual {v0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->seekTo(I)V
 
-    .line 2020
-    :cond_d0
+    .line 2138
+    :cond_da
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->start()V
 
-    .line 2021
+    .line 2139
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v4
 
     iput-wide v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaStartedAt:J
 
-    .line 2022
+    .line 2140
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->playing:Z
-    :try_end_de
-    .catch Ljava/lang/Throwable; {:try_start_b8 .. :try_end_de} :catch_19c
+    :try_end_e8
+    .catch Ljava/lang/Throwable; {:try_start_c2 .. :try_end_e8} :catch_1a6
 
-    .line 2029
-    :cond_de
-    :goto_de
+    .line 2147
+    :cond_e8
+    :goto_e8
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     instance-of v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;
 
-    if-eqz v0, :cond_111
+    if-eqz v0, :cond_11b
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
-    if-eqz v0, :cond_111
+    if-eqz v0, :cond_11b
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resyncing:Z
 
-    if-nez v0, :cond_111
+    if-nez v0, :cond_11b
 
-    .line 2030
+    .line 2148
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v4
@@ -16918,15 +20168,15 @@
 
     cmp-long v0, v4, v6
 
-    if-gez v0, :cond_1a4
+    if-gez v0, :cond_1ae
 
     const/4 v0, 0x1
 
-    .line 2031
-    :goto_fc
+    .line 2149
+    :goto_106
     iget-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
 
-    if-eqz v2, :cond_1a7
+    if-eqz v2, :cond_1b1
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
@@ -16934,40 +20184,40 @@
 
     const/4 v4, 0x3
 
-    if-ne v2, v4, :cond_1a7
+    if-ne v2, v4, :cond_1b1
 
-    if-nez v0, :cond_1a7
+    if-nez v0, :cond_1b1
 
-    .line 2032
+    .line 2150
     const-string v0, "\u25b6 \u043f\u0443\u0441\u043d\u0430\u0442\u043e \u0432 YouTube \u2014 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0430\u0442\u0430 \u043f\u0440\u043e\u0434\u044a\u043b\u0436\u0430\u0432\u0430 \u043e\u0442\u0442\u0430\u043c"
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
 
-    .line 2033
+    .line 2151
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resume()V
 
-    .line 2044
-    :cond_111
-    :goto_111
+    .line 2162
+    :cond_11b
+    :goto_11b
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
-    if-eqz v0, :cond_1d7
+    if-eqz v0, :cond_1e1
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->playing:Z
 
-    if-eqz v0, :cond_1d7
+    if-eqz v0, :cond_1e1
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
 
-    if-nez v0, :cond_1d7
+    if-nez v0, :cond_1e1
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resyncing:Z
 
-    if-nez v0, :cond_1d7
+    if-nez v0, :cond_1e1
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaDue:Z
 
-    if-nez v0, :cond_1d7
+    if-nez v0, :cond_1e1
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
@@ -16975,44 +20225,44 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1d7
+    if-eqz v0, :cond_1e1
 
     const/4 v0, 0x1
 
     move v2, v0
 
-    .line 2045
-    :goto_12f
-    if-nez v2, :cond_134
+    .line 2163
+    :goto_139
+    if-nez v2, :cond_13e
 
-    .line 2046
+    .line 2164
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastHeard:I
 
-    .line 2048
-    :cond_134
-    if-eqz v2, :cond_401
+    .line 2166
+    :cond_13e
+    if-eqz v2, :cond_40b
 
-    .line 2049
+    .line 2167
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padSongMs()I
 
     move-result v4
 
-    .line 2050
+    .line 2168
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->heardMs()I
 
     move-result v5
 
-    .line 2051
+    .line 2169
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v6
 
-    .line 2052
+    .line 2170
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastHeard:I
 
-    if-ltz v0, :cond_1db
+    if-ltz v0, :cond_1e5
 
     iget-wide v8, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ourSeekAt:J
 
@@ -17022,7 +20272,7 @@
 
     cmp-long v0, v8, v10
 
-    if-lez v0, :cond_1db
+    if-lez v0, :cond_1e5
 
     iget-wide v8, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaStartedAt:J
 
@@ -17032,9 +20282,9 @@
 
     cmp-long v0, v8, v10
 
-    if-lez v0, :cond_1db
+    if-lez v0, :cond_1e5
 
-    .line 2053
+    .line 2171
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastHeard:I
 
     int-to-float v0, v0
@@ -17051,7 +20301,7 @@
 
     add-float/2addr v0, v8
 
-    .line 2054
+    .line 2172
     int-to-float v8, v5
 
     sub-float v0, v8, v0
@@ -17064,9 +20314,9 @@
 
     cmpl-float v0, v0, v8
 
-    if-lez v0, :cond_1db
+    if-lez v0, :cond_1e5
 
-    .line 2055
+    .line 2173
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     const-string v1, "\u21c6 \u043f\u0440\u0435\u043c\u0435\u0441\u0442\u0435\u043d\u043e \u043d\u0430 %.2f s \u2014 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0430\u0442\u0430 \u043e\u0442\u0442\u0430\u043c"
@@ -17095,12 +20345,12 @@
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
 
-    .line 2056
+    .line 2174
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastHeard:I
 
-    .line 2057
+    .line 2175
     const/4 v0, 0x0
 
     invoke-static {v0, v5}, Ljava/lang/Math;->max(II)I
@@ -17111,38 +20361,38 @@
 
     goto/16 :goto_6
 
-    .line 2023
-    :catch_19c
+    .line 2141
+    :catch_1a6
     move-exception v0
 
-    .line 2024
+    .line 2142
     const-string v2, "BluetensMusic.start"
 
     invoke-static {v2, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    goto/16 :goto_de
+    goto/16 :goto_e8
 
-    .line 2030
-    :cond_1a4
+    .line 2148
+    :cond_1ae
     const/4 v0, 0x0
 
-    goto/16 :goto_fc
+    goto/16 :goto_106
 
-    .line 2034
-    :cond_1a7
+    .line 2152
+    :cond_1b1
     iget-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->playing:Z
 
-    if-eqz v2, :cond_1d2
+    if-eqz v2, :cond_1dc
 
     iget-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
 
-    if-nez v2, :cond_1d2
+    if-nez v2, :cond_1dc
 
     iget-boolean v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaDue:Z
 
-    if-nez v2, :cond_1d2
+    if-nez v2, :cond_1dc
 
-    if-nez v0, :cond_1d2
+    if-nez v0, :cond_1dc
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube:Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
@@ -17150,9 +20400,9 @@
 
     const/4 v2, 0x2
 
-    if-ne v0, v2, :cond_1d2
+    if-ne v0, v2, :cond_1dc
 
-    .line 2035
+    .line 2153
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tubeStopTicks:I
 
     add-int/lit8 v0, v0, 0x1
@@ -17161,70 +20411,70 @@
 
     const/4 v2, 0x3
 
-    if-lt v0, v2, :cond_111
+    if-lt v0, v2, :cond_11b
 
-    .line 2036
+    .line 2154
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tubeStopTicks:I
 
-    .line 2037
+    .line 2155
     const-string v0, "\u23f8 \u043f\u0430\u0443\u0437\u0430 \u0432 YouTube \u2014 \u043f\u0430\u0434\u043e\u0432\u0435\u0442\u0435 \u0441\u043f\u0438\u0440\u0430\u0442"
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
 
-    .line 2038
+    .line 2156
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pause()V
 
-    goto/16 :goto_111
+    goto/16 :goto_11b
 
-    .line 2041
-    :cond_1d2
+    .line 2159
+    :cond_1dc
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tubeStopTicks:I
 
-    goto/16 :goto_111
+    goto/16 :goto_11b
 
-    .line 2044
-    :cond_1d7
+    .line 2162
+    :cond_1e1
     const/4 v0, 0x0
 
     move v2, v0
 
-    goto/16 :goto_12f
+    goto/16 :goto_139
 
-    .line 2061
-    :cond_1db
+    .line 2179
+    :cond_1e5
     iput v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastHeard:I
 
-    .line 2062
+    .line 2180
     iput-wide v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastHeardAt:J
 
-    .line 2063
+    .line 2181
     invoke-virtual {p0, v1, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->checkClock(Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;I)V
 
-    .line 2064
+    .line 2182
     invoke-virtual {p0, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->checkSound(I)V
 
-    .line 2065
+    .line 2183
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mapDelta:I
 
     add-int/2addr v0, v5
 
     sub-int v1, v0, v4
 
-    .line 2066
+    .line 2184
     iput v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncErr:I
 
-    .line 2067
+    .line 2185
     invoke-static {v1}, Ljava/lang/Math;->abs(I)I
 
     move-result v0
 
     const/16 v6, 0x28
 
-    if-gt v0, v6, :cond_2ff
+    if-gt v0, v6, :cond_309
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padClock:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;
 
@@ -17232,23 +20482,23 @@
 
     const/4 v6, 0x6
 
-    if-lt v0, v6, :cond_2ff
+    if-lt v0, v6, :cond_309
 
     const/4 v0, 0x1
 
-    :goto_1fc
+    :goto_206
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->syncState:I
 
-    .line 2068
+    .line 2186
     invoke-static {v1}, Ljava/lang/Math;->abs(I)I
 
     move-result v0
 
     const/16 v6, 0x5dc
 
-    if-le v0, v6, :cond_30d
+    if-le v0, v6, :cond_317
 
-    .line 2069
+    .line 2187
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     const-string v6, "\u21bb \u0440\u0430\u0437\u043b\u0438\u043a\u0430 %d ms (\u043f\u0440\u0435\u0432\u044a\u0440\u0442\u0430\u043d\u0435 / \u0437\u0430\u0441\u0438\u0447\u0430\u043d\u0435) \u2014 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0430\u0442\u0430 \u043e\u0442\u043d\u043e\u0432\u043e \u043e\u0442 %.2f s"
@@ -17273,21 +20523,21 @@
 
     div-double/2addr v10, v12
 
-    .line 2070
+    .line 2188
     invoke-static {v10, v11}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 
     move-result-object v9
 
     aput-object v9, v7, v8
 
-    .line 2069
+    .line 2187
     invoke-static {v0, v6, v7}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
 
-    .line 2071
+    .line 2189
     const/4 v0, 0x0
 
     invoke-static {v0, v5}, Ljava/lang/Math;->max(II)I
@@ -17296,14 +20546,14 @@
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resync(I)V
 
-    .line 2087
-    :cond_231
-    :goto_231
+    .line 2205
+    :cond_23b
+    :goto_23b
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v6
 
-    .line 2088
+    .line 2206
     iget-wide v8, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastNote:J
 
     sub-long v8, v6, v8
@@ -17312,12 +20562,12 @@
 
     cmp-long v0, v8, v10
 
-    if-ltz v0, :cond_2bc
+    if-ltz v0, :cond_2c6
 
-    .line 2089
+    .line 2207
     iput-wide v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->lastNote:J
 
-    .line 2090
+    .line 2208
     sget-object v6, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     const-string v7, "\u266a \u0437\u0432\u0443\u043a %.2f s \u00b7 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0430 %.2f s \u00b7 \u0440\u0430\u0437\u043b\u0438\u043a\u0430 %+d ms \u00b7 \u0441\u043a\u043e\u0440\u043e\u0441\u0442 %.3f \u00b7 rtt %d \u00b7 \u0437\u0432\u0443\u043a %d \u00b7 \u0447\u0430\u0441\u043e\u0432\u043d\u0438\u043a \u043d\u0430 \u043f\u0430\u0434\u0430 \u00b1%d ms (%d \u043e\u0442\u0433.) \u00b7 \u043a\u0430\u0440\u0442\u0430 %+d ms"
@@ -17334,7 +20584,7 @@
 
     div-double/2addr v10, v12
 
-    .line 2092
+    .line 2210
     invoke-static {v10, v11}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 
     move-result-object v5
@@ -17399,12 +20649,12 @@
 
     const/4 v1, 0x6
 
-    .line 2093
+    .line 2211
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padClock:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;
 
     iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;->samples:I
 
-    if-lez v0, :cond_38f
+    if-lez v0, :cond_399
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padClock:Lcom/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck$Clock;
 
@@ -17414,7 +20664,7 @@
 
     div-int/lit8 v0, v0, 0x2
 
-    :goto_29a
+    :goto_2a4
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v0
@@ -17443,15 +20693,15 @@
 
     aput-object v1, v8, v0
 
-    .line 2090
+    .line 2208
     invoke-static {v6, v7, v8}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
 
-    .line 2096
-    :cond_2bc
+    .line 2214
+    :cond_2c6
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->seg:I
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
@@ -17460,7 +20710,7 @@
 
     move-result v1
 
-    if-ge v0, v1, :cond_392
+    if-ge v0, v1, :cond_39c
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
@@ -17474,14 +20724,14 @@
 
     move-object v1, v0
 
-    .line 2097
-    :goto_2d1
+    .line 2215
+    :goto_2db
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->seg:I
 
     add-int/lit8 v5, v0, 0x1
 
-    .line 2098
-    if-eqz v1, :cond_401
+    .line 2216
+    if-eqz v1, :cond_40b
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
@@ -17489,9 +20739,9 @@
 
     move-result v0
 
-    if-ge v5, v0, :cond_401
+    if-ge v5, v0, :cond_40b
 
-    .line 2099
+    .line 2217
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -17500,13 +20750,13 @@
 
     move-result-object v6
 
-    :cond_2e7
-    :goto_2e7
+    :cond_2f1
+    :goto_2f1
     invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_396
+    if-eqz v0, :cond_3a0
 
     invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -17514,58 +20764,58 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 2100
+    .line 2218
     iget-object v7, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v7, v7, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
     iget-boolean v7, v7, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->running:Z
 
-    if-eqz v7, :cond_2e7
+    if-eqz v7, :cond_2f1
 
-    .line 2101
+    .line 2219
     invoke-virtual {p0, v0, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->sendPart(Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;I)V
 
-    goto :goto_2e7
+    goto :goto_2f1
 
-    .line 2067
-    :cond_2ff
+    .line 2185
+    :cond_309
     invoke-static {v1}, Ljava/lang/Math;->abs(I)I
 
     move-result v0
 
     const/16 v6, 0x28
 
-    if-le v0, v6, :cond_30a
+    if-le v0, v6, :cond_314
 
     const/4 v0, 0x2
 
-    goto/16 :goto_1fc
+    goto/16 :goto_206
 
-    :cond_30a
+    :cond_314
     const/4 v0, 0x0
 
-    goto/16 :goto_1fc
+    goto/16 :goto_206
 
-    .line 2072
-    :cond_30d
+    .line 2190
+    :cond_317
     invoke-static {v1}, Ljava/lang/Math;->abs(I)I
 
     move-result v0
 
     const/16 v6, 0x12c
 
-    if-le v0, v6, :cond_33e
+    if-le v0, v6, :cond_348
 
-    .line 2074
-    :try_start_315
+    .line 2192
+    :try_start_31f
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v6
 
     iput-wide v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ourSeekAt:J
 
-    .line 2075
+    .line 2193
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     iget-object v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
@@ -17577,11 +20827,11 @@
     sub-int/2addr v6, v1
 
     invoke-virtual {v0, v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->seekTo(I)V
-    :try_end_327
-    .catch Ljava/lang/Throwable; {:try_start_315 .. :try_end_327} :catch_4b2
+    :try_end_331
+    .catch Ljava/lang/Throwable; {:try_start_31f .. :try_end_331} :catch_4bc
 
-    .line 2078
-    :goto_327
+    .line 2196
+    :goto_331
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     const-string v6, "\u21e5 \u0440\u0430\u0437\u043b\u0438\u043a\u0430 %d ms \u2014 \u043c\u0443\u0437\u0438\u043a\u0430\u0442\u0430 \u0441\u043a\u0430\u0447\u0430 \u043f\u0440\u0438 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0430\u0442\u0430"
@@ -17604,13 +20854,13 @@
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->note(Ljava/lang/String;)V
 
-    goto/16 :goto_231
+    goto/16 :goto_23b
 
-    .line 2080
-    :cond_33e
+    .line 2198
+    :cond_348
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->correcting:Z
 
-    if-eqz v0, :cond_36c
+    if-eqz v0, :cond_376
 
     invoke-static {v1}, Ljava/lang/Math;->abs(I)I
 
@@ -17618,22 +20868,22 @@
 
     const/4 v6, 0x6
 
-    if-le v0, v6, :cond_36a
+    if-le v0, v6, :cond_374
 
     const/4 v0, 0x1
 
-    :goto_34a
+    :goto_354
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->correcting:Z
 
-    .line 2081
+    .line 2199
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->correcting:Z
 
-    if-nez v0, :cond_378
+    if-nez v0, :cond_382
 
     const/high16 v0, 0x3f800000    # 1.0f
 
-    .line 2082
-    :goto_352
+    .line 2200
+    :goto_35c
     iget v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->rateNow:F
 
     sub-float v6, v0, v6
@@ -17646,44 +20896,44 @@
 
     cmpl-float v6, v6, v7
 
-    if-lez v6, :cond_231
+    if-lez v6, :cond_23b
 
-    .line 2083
+    .line 2201
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->rateNow:F
 
-    .line 2084
+    .line 2202
     iget-object v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->player:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;
 
     invoke-virtual {v6, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;->rate(F)V
 
-    goto/16 :goto_231
+    goto/16 :goto_23b
 
-    .line 2080
-    :cond_36a
+    .line 2198
+    :cond_374
     const/4 v0, 0x0
 
-    goto :goto_34a
+    goto :goto_354
 
-    :cond_36c
+    :cond_376
     invoke-static {v1}, Ljava/lang/Math;->abs(I)I
 
     move-result v0
 
     const/16 v6, 0xf
 
-    if-le v0, v6, :cond_376
+    if-le v0, v6, :cond_380
 
     const/4 v0, 0x1
 
-    goto :goto_34a
+    goto :goto_354
 
-    :cond_376
+    :cond_380
     const/4 v0, 0x0
 
-    goto :goto_34a
+    goto :goto_354
 
-    .line 2081
-    :cond_378
+    .line 2199
+    :cond_382
     const/high16 v0, 0x3f800000    # 1.0f
 
     const v6, -0x42dc28f6    # -0.04f
@@ -17706,24 +20956,24 @@
 
     sub-float/2addr v0, v6
 
-    goto :goto_352
+    goto :goto_35c
 
-    .line 2093
-    :cond_38f
+    .line 2211
+    :cond_399
     const/4 v0, -0x1
 
-    goto/16 :goto_29a
+    goto/16 :goto_2a4
 
-    .line 2096
-    :cond_392
+    .line 2214
+    :cond_39c
     const/4 v0, 0x0
 
     move-object v1, v0
 
-    goto/16 :goto_2d1
+    goto/16 :goto_2db
 
-    .line 2104
-    :cond_396
+    .line 2222
+    :cond_3a0
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->parts:Ljava/util/List;
 
     invoke-interface {v0, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -17732,22 +20982,22 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;
 
-    .line 2105
+    .line 2223
     iget v6, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->track:I
 
     iget v7, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->track:I
 
-    if-ne v6, v7, :cond_401
+    if-ne v6, v7, :cond_40b
 
     iget v6, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->switchedTo:I
 
-    if-eq v6, v5, :cond_401
+    if-eq v6, v5, :cond_40b
 
     invoke-virtual {p0, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->nextReady(I)Z
 
     move-result v6
 
-    if-eqz v6, :cond_401
+    if-eqz v6, :cond_40b
 
     iget v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->toMs:I
 
@@ -17757,7 +21007,7 @@
 
     sub-int/2addr v1, v6
 
-    .line 2106
+    .line 2224
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->rtt()I
 
     move-result v6
@@ -17766,15 +21016,15 @@
 
     sub-int/2addr v1, v6
 
-    if-lt v4, v1, :cond_401
+    if-lt v4, v1, :cond_40b
 
-    .line 2107
+    .line 2225
     iput v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->switchedTo:I
 
-    .line 2108
+    .line 2226
     iput v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->seg:I
 
-    .line 2109
+    .line 2227
     iget v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->fromMs:I
 
     iget-object v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Part;->r:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
@@ -17783,12 +21033,12 @@
 
     invoke-virtual {p0, v1, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->expect(II)V
 
-    .line 2110
+    .line 2228
     const/4 v1, 0x0
 
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->mediaDue:Z
 
-    .line 2111
+    .line 2229
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -17797,13 +21047,13 @@
 
     move-result-object v4
 
-    :cond_3d6
-    :goto_3d6
+    :cond_3e0
+    :goto_3e0
     invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_401
+    if-eqz v1, :cond_40b
 
     invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -17811,14 +21061,14 @@
 
     check-cast v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 2112
+    .line 2230
     iget-object v5, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v5, v5, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
     iget-boolean v5, v5, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->running:Z
 
-    if-eqz v5, :cond_3d6
+    if-eqz v5, :cond_3e0
 
     iget-object v5, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
@@ -17826,9 +21076,9 @@
 
     const/4 v6, 0x2
 
-    if-ne v5, v6, :cond_3d6
+    if-ne v5, v6, :cond_3e0
 
-    .line 2113
+    .line 2231
     iget-object v5, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v5, v5, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
@@ -17843,10 +21093,10 @@
 
     invoke-virtual {v5, v6, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->play(Ljava/lang/String;I)V
 
-    goto :goto_3d6
+    goto :goto_3e0
 
-    .line 2119
-    :cond_401
+    .line 2237
+    :cond_40b
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -17855,13 +21105,13 @@
 
     move-result-object v4
 
-    :cond_409
-    :goto_409
+    :cond_413
+    :goto_413
     invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_449
+    if-eqz v0, :cond_453
 
     invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -17869,16 +21119,16 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 2120
+    .line 2238
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
     iget-boolean v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->running:Z
 
-    if-eqz v1, :cond_409
+    if-eqz v1, :cond_413
 
-    .line 2121
+    .line 2239
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strongest:Ljava/util/Map;
 
     iget-object v5, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
@@ -17891,20 +21141,20 @@
 
     check-cast v1, Ljava/lang/Integer;
 
-    .line 2122
+    .line 2240
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->strongest:Ljava/util/Map;
 
     iget-object v6, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v6, v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->mac:Ljava/lang/String;
 
-    if-eqz v1, :cond_447
+    if-eqz v1, :cond_451
 
     invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
 
     move-result v1
 
-    :goto_435
+    :goto_43f
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
@@ -17921,25 +21171,25 @@
 
     invoke-interface {v5, v6, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    goto :goto_409
+    goto :goto_413
 
-    :cond_447
+    :cond_451
     const/4 v1, 0x0
 
-    goto :goto_435
+    goto :goto_43f
 
-    .line 2125
-    :cond_449
+    .line 2243
+    :cond_453
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pulse:Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;
 
-    if-eqz v0, :cond_45b
+    if-eqz v0, :cond_465
 
-    .line 2126
+    .line 2244
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->paused:Z
 
-    if-eqz v0, :cond_477
+    if-eqz v0, :cond_481
 
-    .line 2127
+    .line 2245
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pulse:Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;
 
     iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pausedPos:I
@@ -17950,23 +21200,23 @@
 
     invoke-virtual {v0, v1, v2, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;->frame(IZI)V
 
-    .line 2134
-    :cond_45b
-    :goto_45b
+    .line 2252
+    :cond_465
+    :goto_465
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->headNow()V
 
-    .line 2135
+    .line 2253
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->renderClock()V
 
-    .line 2136
+    .line 2254
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->renderSync()V
 
-    .line 2137
+    .line 2255
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->video:Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensVideo;->renderFull()V
 
-    .line 2138
+    .line 2256
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->main:Landroid/os/Handler;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Watch;
@@ -17979,15 +21229,15 @@
 
     goto/16 :goto_6
 
-    .line 2128
-    :cond_477
+    .line 2246
+    :cond_481
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->resyncing:Z
 
-    if-nez v0, :cond_487
+    if-nez v0, :cond_491
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->aligning:Z
 
-    if-nez v0, :cond_487
+    if-nez v0, :cond_491
 
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padNs:J
 
@@ -17995,10 +21245,10 @@
 
     cmp-long v0, v0, v4
 
-    if-nez v0, :cond_496
+    if-nez v0, :cond_4a0
 
-    .line 2129
-    :cond_487
+    .line 2247
+    :cond_491
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pulse:Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pulse:Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;
@@ -18013,10 +21263,10 @@
 
     invoke-virtual {v0, v1, v2, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;->frame(IZI)V
 
-    goto :goto_45b
+    goto :goto_465
 
-    .line 2131
-    :cond_496
+    .line 2249
+    :cond_4a0
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->pulse:Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;
 
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->padSongMs()I
@@ -18025,7 +21275,7 @@
 
     const/4 v5, 0x1
 
-    if-eqz v2, :cond_4af
+    if-eqz v2, :cond_4b9
 
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->heardMs()I
 
@@ -18041,21 +21291,21 @@
 
     sub-int/2addr v0, v2
 
-    :goto_4ab
+    :goto_4b5
     invoke-virtual {v1, v4, v5, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPulseView;->frame(IZI)V
 
-    goto :goto_45b
+    goto :goto_465
 
-    :cond_4af
+    :cond_4b9
     const/high16 v0, -0x80000000
 
-    goto :goto_4ab
+    goto :goto_4b5
 
-    .line 2076
-    :catch_4b2
+    .line 2194
+    :catch_4bc
     move-exception v0
 
-    goto/16 :goto_327
+    goto/16 :goto_331
 .end method
 
 .method ytAdd()V
@@ -18064,7 +21314,7 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 1235
+    .line 1303
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
@@ -18075,16 +21325,16 @@
 
     if-eqz v0, :cond_c
 
-    .line 1258
+    .line 1326
     :cond_b
     :goto_b
     return-void
 
-    .line 1238
+    .line 1306
     :cond_c
     const-string v1, ""
 
-    .line 1240
+    .line 1308
     :try_start_e
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -18098,14 +21348,14 @@
 
     check-cast v0, Landroid/content/ClipboardManager;
 
-    .line 1241
+    .line 1309
     if-eqz v0, :cond_5c
 
     invoke-virtual {v0}, Landroid/content/ClipboardManager;->getPrimaryClip()Landroid/content/ClipData;
 
     move-result-object v0
 
-    .line 1242
+    .line 1310
     :goto_20
     if-eqz v0, :cond_ae
 
@@ -18131,7 +21381,7 @@
 
     if-eqz v3, :cond_ae
 
-    .line 1243
+    .line 1311
     const/4 v3, 0x0
 
     invoke-virtual {v0, v3}, Landroid/content/ClipData;->getItemAt(I)Landroid/content/ClipData$Item;
@@ -18152,13 +21402,13 @@
 
     move-result-object v0
 
-    .line 1247
+    .line 1315
     :goto_48
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->idOf(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 1248
+    .line 1316
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v1
@@ -18171,7 +21421,7 @@
 
     if-nez v1, :cond_61
 
-    .line 1249
+    .line 1317
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytAdded(Ljava/lang/String;)V
 
     goto :goto_b
@@ -18179,10 +21429,10 @@
     :cond_5c
     move-object v0, v2
 
-    .line 1241
+    .line 1309
     goto :goto_20
 
-    .line 1245
+    .line 1313
     :catch_5e
     move-exception v0
 
@@ -18190,7 +21440,7 @@
 
     goto :goto_48
 
-    .line 1252
+    .line 1320
     :cond_61
     new-instance v0, Landroid/widget/EditText;
 
@@ -18200,17 +21450,17 @@
 
     invoke-direct {v0, v1}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 
-    .line 1253
+    .line 1321
     const-string v1, "https://youtu.be/\u2026"
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 1254
+    .line 1322
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setSingleLine(Z)V
 
-    .line 1255
+    .line 1323
     new-instance v1, Landroid/app/AlertDialog$Builder;
 
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
@@ -18239,7 +21489,7 @@
 
     const-string v4, "Add"
 
-    .line 1256
+    .line 1324
     invoke-static {v3, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
@@ -18256,7 +21506,7 @@
 
     const-string v3, "Cancel"
 
-    .line 1257
+    .line 1325
     invoke-static {v1, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -18283,7 +21533,7 @@
 
     const/4 v3, 0x0
 
-    .line 1270
+    .line 1338
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -18292,7 +21542,7 @@
 
     if-eq v0, v1, :cond_1c
 
-    .line 1271
+    .line 1339
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     const-string v1, "\u0422\u043e\u0432\u0430 \u043d\u0435 \u0435 \u043b\u0438\u043d\u043a \u043a\u044a\u043c \u043a\u043b\u0438\u043f \u0432 YouTube."
@@ -18305,16 +21555,16 @@
 
     iput-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->hintText:Ljava/lang/String;
 
-    .line 1272
+    .line 1340
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
 
-    .line 1288
+    .line 1356
     :goto_1b
     return-void
 
-    .line 1275
+    .line 1343
     :cond_1c
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->hasYt(Ljava/lang/String;)Z
 
@@ -18322,7 +21572,7 @@
 
     if-nez v0, :cond_45
 
-    .line 1276
+    .line 1344
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytItems:Ljava/util/List;
 
     const/4 v1, 0x2
@@ -18337,10 +21587,10 @@
 
     invoke-interface {v0, v3, v1}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
-    .line 1277
+    .line 1345
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->saveYt()V
 
-    .line 1278
+    .line 1346
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Title;
@@ -18351,19 +21601,19 @@
 
     invoke-direct {v0, v1, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 1279
+    .line 1347
     invoke-virtual {v0, v4}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 1280
+    .line 1348
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 1282
+    .line 1350
     :cond_45
     invoke-static {p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytUri(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object v0
 
-    .line 1283
+    .line 1351
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-interface {v1, v0}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
@@ -18382,12 +21632,12 @@
 
     if-ge v1, v2, :cond_60
 
-    .line 1284
+    .line 1352
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-interface {v1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1286
+    .line 1354
     :cond_60
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -18395,7 +21645,7 @@
 
     iput-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->hintText:Ljava/lang/String;
 
-    .line 1287
+    .line 1355
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->changed()V
 
     goto :goto_1b
@@ -18405,7 +21655,7 @@
     .registers 5
 
     .prologue
-    .line 1299
+    .line 1367
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
@@ -18416,12 +21666,12 @@
 
     if-eqz v0, :cond_b
 
-    .line 1310
+    .line 1378
     :cond_a
     :goto_a
     return-void
 
-    .line 1302
+    .line 1370
     :cond_b
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytItems:Ljava/util/List;
 
@@ -18436,7 +21686,7 @@
     :goto_14
     if-ltz v1, :cond_30
 
-    .line 1303
+    .line 1371
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytItems:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -18455,12 +21705,12 @@
 
     if-eqz v0, :cond_2c
 
-    .line 1304
+    .line 1372
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytItems:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    .line 1302
+    .line 1370
     :cond_2c
     add-int/lit8 v0, v1, -0x1
 
@@ -18468,11 +21718,11 @@
 
     goto :goto_14
 
-    .line 1307
+    .line 1375
     :cond_30
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->saveYt()V
 
-    .line 1308
+    .line 1376
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->list:Ljava/util/List;
 
     invoke-static {p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytUri(Ljava/lang/String;)Landroid/net/Uri;
@@ -18481,7 +21731,7 @@
 
     invoke-interface {v0, v1}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
 
-    .line 1309
+    .line 1377
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->changed()V
 
     goto :goto_a
@@ -18493,7 +21743,7 @@
     .prologue
     const/4 v3, 0x1
 
-    .line 1354
+    .line 1422
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->ytItems:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -18513,7 +21763,7 @@
 
     check-cast v0, [Ljava/lang/String;
 
-    .line 1355
+    .line 1423
     const/4 v2, 0x0
 
     aget-object v2, v0, v2
@@ -18532,10 +21782,10 @@
 
     if-lez v2, :cond_7
 
-    .line 1356
+    .line 1424
     aget-object v0, v0, v3
 
-    .line 1359
+    .line 1427
     :goto_26
     return-object v0
 

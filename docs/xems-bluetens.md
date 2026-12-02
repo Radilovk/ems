@@ -327,6 +327,28 @@ clock ("Проверявам синхрона…" → "Синхрон ✓ ±n м
   while it plays; the music moves to it by speed. The speed correction now starts at 15 ms and stops at 6 ms
   (was a 25 ms dead band), so a 10 ms step is followed.
 
+### The groove: the pad loops the song's bar (1.1.619-ai — owner: "another approach: no sync, no feel, pause / start far too slow")
+Three earlier ways all sent the pad new programs while it played (live strength 1.1.612, sensations switched per hit
+1.1.613, 2-minute pre-rendered segments 1.1.615) — Bluetooth is too slow for that, and every pause / move meant a new
+file (seconds). Now **the pad plays the groove by itself** (`BluetensGroove`):
+- The song's hits (the music engine) fold onto its beat grid: per 16th of the bar, the kind that sounds there in
+  ≥ 30 % of the bars → 50 Hz bass / 100 Hz punch / 1 kHz highs, its pulses and width. Quiet bars (< 45 % of the
+  usual bar's hits) are LIGHT (the beats only, 60 % width), runs < 4 bars merged.
+- 8 tiny loop files per item (FULL / LIGHT × starting beat 0–3, ~100–300 B, an hour each): `XAF0`…`XBL3` (slot A / B
+  for this / next item). 260 ms of near nothing first (`>ssta` restarts at strength 1; the `>str` after it lands
+  before the first hit), then the loop — 1–8 bars, as many as make its length closest to whole ms (drift ≲ 0.1 ms/bar).
+- **The music is the clock.** ▶ starts the music; the pads join on its next beat: `>ssta` is sent one-way trip
+  (rtt/2) before that beat's file time 0 is heard (a handler timed to the ms, checked again when it fires). Pause =
+  `>osto` + music pause (instant); play = music at once, the pads on the next beat (≈ 0.4 s); a move (the strip,
+  YouTube's bar, YouTube's own pause / play) = the pads off, on again on the beat. Nothing is uploaded during a session
+  except the next item's 8 files while this one plays.
+- Checked all the time: the pad's position by its own clock (`soundAt`) against what is heard (+ the map check);
+  > 35 ms off (≥ 6 s after the last start) → it starts again on the next beat. A LIGHT / FULL change starts the
+  other file on that bar. `>stat` ticks refine the pad's start (as in 1.1.617).
+- Fallback: an item without a beat grid (< 16 beats) keeps the 2-minute segments (the whole playlist does).
+- Test: `bash scripts/bluetens/run.sh` (`groove`: 140 BPM folded, 8 files ≤ 600 B, an hour each, parse back; the
+  pad's impulses by its own clock within 22 ms of the song's 16ths for 30 s).
+
 ## Notes
 - Legal: talking to the device for interoperability is normally allowed; copying the vendor's programs or app
   code is not. The owner decided (2026-10-14) to ship the Bluetens app's program files and catalog in XEMS

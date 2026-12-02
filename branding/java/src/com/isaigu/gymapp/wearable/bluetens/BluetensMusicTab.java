@@ -99,6 +99,10 @@ final class BluetensMusicTab {
         boolean fromLibrary;
         /** Level and sensation per 20 ms ({@link BluetensLive#drive}) — what the pads get while it plays. */
         BluetensLive.Drive drive;
+        /** Its groove (one bar looped by the pad) and the 8 loop files: variant × 4 + starting beat. */
+        BluetensGroove groove;
+        byte[][] gBytes;
+        BluetensMusic.Result gView;
     }
 
     static final class Part {
@@ -176,6 +180,13 @@ final class BluetensMusicTab {
     int tubeStopTicks;
     boolean correcting;
     long mediaStartedAt;
+
+    // ---- the groove run: the pads loop the bar; XEMS only starts it on the music's beat
+    boolean grooveOn, groovePending;
+    int grooveGen, grooveBeat, grooveVar;
+    long grooveStartNs, grooveStartAt;
+    /** Each pad's strength over a stop of ours (pause, a move): it comes back with the next start. */
+    final HashMap<String, Integer> keepStr = new HashMap<String, Integer>();
     LinearLayout readyRow;
     /** The playlist card the strip shows (preparing). */
     int selected;
@@ -244,6 +255,53 @@ final class BluetensMusicTab {
         sh.upload(parts.get(i).file, parts.get(i).bytes);
     }
 
+    // ------------------------------------------------------------------ the groove: one bar, looped by the pad itself
+
+    /** Every item has a groove: the pads loop its bar; only a start goes to them while it plays. */
+    boolean grooveMode() {
+        if (order == null || order.isEmpty() || parts == null) {
+            return false;
+        }
+        for (Track t : order) {
+            if (t.groove == null || t.gBytes == null) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    static String gFile(int track, int variant, int rot) {
+        return BluetensGroove.file(track % 2, variant, rot);
+    }
+
+    boolean grooveOnPad(BluetensShell sh, int track) {
+        Track t = track < order.size() ? order.get(track) : null;
+        if (t == null || t.gBytes == null) {
+            return false;
+        }
+        for (int i = 0; i < 8; i++) {
+            if (!sh.has(gFile(track, i / 4, i % 4), t.gBytes[i])) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** An item's 8 loop files (≈ 2 KB together) to a pad — before the session, or while the one before plays. */
+    void sendGroove(BluetensScreen.Pad pad, int track) {
+        Track t = track < order.size() ? order.get(track) : null;
+        if (t == null || t.gBytes == null || pad.link.state != BluetensLink.READY) {
+            return;
+        }
+        BluetensShell sh = pad.link.shell;
+        for (int i = 0; i < 8; i++) {
+            String f = gFile(track, i / 4, i % 4);
+            if (!sh.has(f, t.gBytes[i]) && !sh.sending(f)) {
+                sh.upload(f, t.gBytes[i]);
+            }
+        }
+    }
+
     static Uri ytUri(String id) {
         return Uri.parse("yt:" + id);
     }
@@ -277,7 +335,7 @@ final class BluetensMusicTab {
                 continue;
             }
             linked++;
-            if (!onPad(p.link.shell, 0)) {
+            if (grooveMode() ? !grooveOnPad(p.link.shell, 0) : !onPad(p.link.shell, 0)) {
                 return false;
             }
         }
@@ -362,6 +420,13 @@ final class BluetensMusicTab {
     }
 
     int uploadLeft() {
+        if (grooveMode()) {
+            int n = 0;
+            for (byte[] b : order.get(0).gBytes) {
+                n += b.length;
+            }
+            return n;
+        }
         return parts != null && !parts.isEmpty() ? parts.get(0).bytes.length : 0;
     }
 
@@ -799,7 +864,7 @@ final class BluetensMusicTab {
                     new Log(this));
             if (ok && parts != null) {
                 upAll++;
-                up += onPad(p.link.shell, 0) ? 1 : 0;
+                up += (grooveMode() ? grooveOnPad(p.link.shell, 0) : onPad(p.link.shell, 0)) ? 1 : 0;
             }
         }
         int maps = 0;
@@ -1200,6 +1265,9 @@ final class BluetensMusicTab {
     BluetensMusic.Result view(Track t) {
         if (t == null || parts == null || t.song == null) {
             return null;
+        }
+        if (grooveMode() && t.gView != null) {
+            return t.gView;                                   // the impulses as the pads' loop gives them
         }
         int ti = order.indexOf(t);
         BluetensMusic.Result all = new BluetensMusic.Result();
@@ -1757,6 +1825,25 @@ final class BluetensMusicTab {
         } catch (Throwable t) {
             XemsGuard.report("BluetensMusic.build", t);
         }
+        for (Track t : ts) {
+            try {
+                BluetensGroove g = BluetensGroove.of(t.song, feel);
+                if (g != null) {
+                    byte[][] b = new byte[8][];
+                    for (int v = 0; v < 2; v++) {
+                        for (int rot = 0; rot < 4; rot++) {
+                            b[v * 4 + rot] = BluetensShell.ascii(g.lok(v, rot).build());
+                        }
+                    }
+                    t.gBytes = b;
+                    t.gView = g.view(t.song.ms());
+                }
+                t.groove = g;
+            } catch (Throwable e) {
+                t.groove = null;
+                XemsGuard.report("BluetensGroove", e);
+            }
+        }
         m.main.post(new Built(m, tok, out, cut));
     }
 
@@ -1796,7 +1883,11 @@ final class BluetensMusicTab {
             }
         }
         for (BluetensScreen.Pad p : v.pads) {
-            sendPart(p, 0);
+            if (grooveMode()) {
+                sendGroove(p, 0);
+            } else {
+                sendPart(p, 0);
+            }
         }
         renderInfo();
     }
@@ -1921,6 +2012,10 @@ final class BluetensMusicTab {
         v.hintText = null;
         v.lengthMs = totalMs();
         v.finished = false;
+        if (grooveMode()) {
+            v.beginMusic();                                    // the music starts now; the pads join on its beat
+            return;
+        }
         seg = 0;
         expect(0, parts.get(0).r.songStartMs);
         for (BluetensScreen.Pad p : v.pads) {
@@ -1964,6 +2059,25 @@ final class BluetensMusicTab {
         }
         player = BluetensMedia.open(this, order.get(0));
         surfaceChanged();
+        if (grooveMode()) {
+            mediaDue = true;
+            grooveOn = false;
+            groovePending = false;
+            grooveGen++;
+            keepStr.clear();
+            for (BluetensScreen.Pad p : v.pads) {
+                if (p.rampTo > 1) {
+                    keepStr.put(p.link.mac, p.rampTo);         // the first start brings them to their usual share
+                }
+            }
+            Track t0 = order.get(0);
+            note("🥁 такт: " + t0.groove.describe());
+            for (BluetensScreen.Pad p : v.pads) {
+                if (order.size() > 1) {
+                    sendGroove(p, 1);
+                }
+            }
+        }
         seenStarts = -1;                                     // this very start counts
         main.postDelayed(new Watch(this, tok), 20);
         v.fillPrograms();
@@ -1991,6 +2105,10 @@ final class BluetensMusicTab {
 
     void watch() {
         if (!v.running) {
+            return;
+        }
+        if (grooveMode()) {
+            grooveWatch();
             return;
         }
         int tok = token;
@@ -2225,6 +2343,271 @@ final class BluetensMusicTab {
                 heardCheck.quality, mapDelta));
     }
 
+    /** The groove's watch: the music plays on its own clock; the pads join on a beat and are checked against it. */
+    void grooveWatch() {
+        int tok = token;
+        Track t = current();
+        BluetensGroove g = t != null ? t.groove : null;
+        long nowR = SystemClock.elapsedRealtime();
+        if (g == null || player == null) {
+            main.postDelayed(new Watch(this, tok), WATCH_MS);
+            return;
+        }
+        // the music first: as soon as it can
+        if (mediaDue && !paused && player.ready()) {
+            try {
+                player.start();
+                playing = true;
+                mediaDue = false;
+                mediaStartedAt = nowR;
+                lastHeard = -1;
+            } catch (Throwable e) {
+                XemsGuard.report("BluetensGroove.start", e);
+            }
+        }
+        // the trainer in YouTube itself
+        if (player instanceof BluetensMedia.Tube && tube != null) {
+            boolean ownStart = nowR - tube.playAsked < 1500;
+            if (paused && tube.state == BluetensTube.S_PLAYING && !ownStart) {
+                note("▶ пуснато в YouTube — падовете влизат на удара");
+                pausedPos = player.position();
+                resume();
+            } else if (playing && !paused && !mediaDue && !ownStart && tube.state == BluetensTube.S_READY) {
+                if (++tubeStopTicks >= 3) {
+                    tubeStopTicks = 0;
+                    note("⏸ пауза в YouTube — падовете спират");
+                    pause();
+                }
+            } else {
+                tubeStopTicks = 0;
+            }
+        }
+        boolean on = playing && !paused && !mediaDue && player.playing();
+        if (!on) {
+            lastHeard = -1;
+            if (grooveOn && !paused && playing && player.stalled()) {
+                note("⌛ клипът спря да зарежда — падовете чакат");
+                padsOff();
+            }
+        }
+        float padSound = Float.NaN;
+        int e = 0;
+        if (on) {
+            int heard = heardMs();
+            if (lastHeard >= 0 && nowR - mediaStartedAt > 1500) {
+                float expect = lastHeard + (nowR - lastHeardAt) * rateNow;
+                if (Math.abs(heard - expect) > 450) {           // moved by hand: the pads off, on again on the beat
+                    note(String.format(Locale.ROOT, "⇆ преместено на %.2f s — падовете влизат на удара", heard / 1000.0));
+                    padsOff();
+                    mediaStartedAt = nowR;
+                }
+            }
+            lastHeard = heard;
+            lastHeardAt = nowR;
+            float sound = heard + mapDelta;                   // the map's time of what is heard now
+            if (!grooveOn && !groovePending && nowR - mediaStartedAt > 250) {
+                grooveSchedule(g, sound, -1, -1);
+            }
+            if (grooveOn) {
+                BluetensShell sh = primary();
+                grooveClock(sh);
+                padSound = g.soundAt(grooveBeat, (System.nanoTime() - grooveStartNs) / 1e6f);
+                e = Math.round(sound - padSound);
+                syncErr = e;
+                syncState = Math.abs(e) <= 40 ? 1 : 2;
+                float k = ((System.nanoTime() - grooveStartNs) / 1e6f - BluetensGroove.LEAD_MS - BluetensGroove.EARLY_MS)
+                        / g.beatMs;
+                int padBeat = grooveBeat + (int) Math.floor(k);
+                int nextBar = Math.max(0, padBeat) / 4 + 1;
+                if (!groovePending && Math.abs(e) > 35 && nowR - grooveStartAt > 6000) {
+                    note(String.format(Locale.ROOT, "↻ разлика %+d ms — падът влиза отново на следващия удар", e));
+                    grooveSchedule(g, sound, grooveVar, -1);
+                } else if (!groovePending && g.variant(nextBar) != grooveVar) {
+                    grooveSchedule(g, sound, g.variant(nextBar), nextBar * 4);   // a break / the drop: on the bar
+                }
+                if (nowR - lastNote >= 2000) {
+                    lastNote = nowR;
+                    note(String.format(Locale.ROOT, "♪ звук %.2f s · падът %.2f s · разлика %+d ms · rtt %d · звук %d"
+                            + " · часовник ±%d ms (%d) · карта %+d ms", sound / 1000.0, padSound / 1000.0, e, rtt(),
+                            audioLatency(), padClock.samples > 0 ? padClock.widthMs() / 2 : -1, padClock.samples, mapDelta));
+                }
+            }
+            checkSound(heard);
+        } else {
+            syncState = 0;
+        }
+        for (BluetensScreen.Pad p : v.pads) {
+            if (p.link.shell.running) {
+                Integer was = strongest.get(p.link.mac);
+                strongest.put(p.link.mac, Math.max(was != null ? was : 0, p.link.shell.strength));
+            }
+        }
+        if (pulse != null) {
+            if (grooveOn && !Float.isNaN(padSound)) {
+                pulse.frame(Math.round(padSound), true, e);
+            } else if (paused) {
+                pulse.frame(pausedPos, false, Integer.MIN_VALUE);
+            } else {
+                pulse.frame(on ? heardMs() : pulse.now(), false, Integer.MIN_VALUE);
+            }
+        }
+        headNow();
+        renderClock();
+        renderSync();
+        video.renderFull();
+        main.postDelayed(new Watch(this, tok), WATCH_MS);
+    }
+
+    /**
+     * The pads join the music on beat {@code at} (or the first one they can still make): the start goes out one-way
+     * trip before that beat's file time 0 is heard — timed by the handler to the ms, checked again when it fires.
+     */
+    void grooveSchedule(BluetensGroove g, float sound, int variant, int at) {
+        int oneWay = rtt() / 2;
+        float earliest = sound + oneWay + 90;                 // room for the handler and the queue
+        int b = at >= 0 && at < g.count && g.beats[at] - BluetensGroove.LEAD_MS - BluetensGroove.EARLY_MS >= earliest
+                ? at : g.beatAfter(earliest);
+        if (b < 0 || (at >= 0 && b != at && variant != grooveVar && grooveOn)) {
+            return;                                           // too late for that bar: the next tick tries the next one
+        }
+        int var = variant >= 0 ? variant : g.variant(b / 4);
+        float sendAt = g.beats[b] - BluetensGroove.LEAD_MS - BluetensGroove.EARLY_MS - oneWay;
+        groovePending = true;
+        int gen = ++grooveGen;
+        main.postDelayed(new GrooveGo(this, gen, b, var, sendAt), Math.max(0, (long) (sendAt - sound - 40)));
+    }
+
+    void grooveGo(int gen, int b, int var, float sendAt) {
+        if (gen != grooveGen || !v.running || paused || player == null || !player.playing()) {
+            if (gen == grooveGen) {
+                groovePending = false;
+            }
+            return;
+        }
+        float sound = heardMs() + mapDelta;
+        float left = sendAt - sound;
+        if (left > 6) {
+            main.postDelayed(new GrooveGo(this, gen, b, var, sendAt), (long) left);   // to the ms
+            return;
+        }
+        if (left < -40) {
+            groovePending = false;                            // missed: the watch picks the next beat
+            return;
+        }
+        Track t = current();
+        int ti = Math.max(0, Math.min(order.size() - 1, song));
+        String file = gFile(ti, var, b % 4);
+        for (BluetensScreen.Pad p : v.pads) {
+            BluetensShell sh = p.link.shell;
+            if (p.link.state != BluetensLink.READY || t == null || !sh.has(file, t.gBytes[var * 4 + b % 4])) {
+                continue;
+            }
+            Integer k = keepStr.get(p.link.mac);
+            int keep = k != null ? k : Math.max(1, sh.strength);
+            if (p.ceiling > 0) {
+                keep = Math.min(keep, p.ceiling);
+            }
+            sh.quietStr = true;
+            sh.play(file, keep);
+        }
+        keepStr.clear();
+        grooveStartNs = System.nanoTime() + rtt() / 2 * 1000000L;
+        grooveStartAt = SystemClock.elapsedRealtime();
+        grooveBeat = b;
+        grooveVar = var;
+        grooveOn = true;
+        groovePending = false;
+        padClock.reset();
+        BluetensShell sh = primary();
+        clockSeq = sh != null ? sh.statSeq : -1;
+        nextStatAt = grooveStartAt + 1200;
+        note(String.format(Locale.ROOT, "▶ %s от удар %d (%.2f s) · %s · rtt %d", file, b, g(t).beats[b] / 1000.0,
+                var == BluetensGroove.FULL ? "цял такт" : "тих такт", rtt()));
+    }
+
+    static BluetensGroove g(Track t) {
+        return t.groove;
+    }
+
+    /** The pad's own clock from {@code >stat}: its start, as {@link #checkClock} — for the groove's start. */
+    void grooveClock(BluetensShell sh) {
+        if (sh == null) {
+            return;
+        }
+        if (sh.statSeq != clockSeq) {
+            clockSeq = sh.statSeq;
+            if (sh.statSentNs > sh.startedNs && sh.statGotNs > sh.statSentNs) {
+                padClock.sample(sh.statSentNs, sh.statGotNs, sh.tickS);
+            }
+        }
+        long now = SystemClock.elapsedRealtime();
+        if (now >= nextStatAt && !groovePending && !sh.uploading && sh.queue.isEmpty()) {
+            sh.quietStat = true;
+            sh.statQuery();
+            nextStatAt = now + 230 + (now % 41);
+        }
+        int width = padClock.widthMs();
+        if (padClock.samples >= 6 && width <= Math.max(70, rtt() + 30)) {
+            int diff = (int) ((padClock.centreNs() - grooveStartNs) / 1000000L);
+            if (Math.abs(diff) > 15 && Math.abs(diff) <= 400) {
+                grooveStartNs += diff * 1000000L;
+                note(String.format(Locale.ROOT, "⏱ часовникът на пада: тръгнал с %+d ms → поправено (прозорец %d ms)", diff, width));
+            }
+        }
+    }
+
+    /** The pads stop at once (a move, a stall); they come back on a beat with the same strength. */
+    void padsOff() {
+        grooveGen++;
+        groovePending = false;
+        grooveOn = false;
+        for (BluetensScreen.Pad p : v.pads) {
+            BluetensShell sh = p.link.shell;
+            if (sh.running) {
+                keepStr.put(p.link.mac, sh.strength);
+                sh.stop();
+            }
+        }
+    }
+
+    /** An item ended: the next one's music starts; its loop files are on the pads already (sent while this one played). */
+    void grooveNext(BluetensMedia media) {
+        if (!(media instanceof BluetensMedia.Tube)) {
+            media.release();
+        }
+        padsOff();
+        song++;
+        playing = false;
+        if (song >= order.size()) {
+            player = null;
+            v.running = false;
+            v.finished = true;
+            stopped();
+            v.fillPrograms();
+            v.fillMinutes();
+            v.render();
+            return;
+        }
+        player = BluetensMedia.open(this, order.get(song));
+        surfaceChanged();
+        mediaDue = true;
+        for (BluetensScreen.Pad p : v.pads) {
+            sendGroove(p, song);                              // in case it did not make it
+            if (song + 1 < order.size()) {
+                sendGroove(p, song + 1);
+            }
+        }
+        if (pulse != null) {
+            pulse.set(view(current()));
+        }
+        if (strip != null) {
+            strip.set(view(current()));
+        }
+        note("🥁 такт: " + order.get(song).groove.describe());
+        v.fillPrograms();
+        v.render();
+    }
+
     /** The badge by the clock: checking · in sync ±n ms · correcting. */
     void renderSync() {
         if (syncBadge == null) {
@@ -2337,6 +2720,10 @@ final class BluetensMusicTab {
     /** An item ended: the next one's first segment (on the pads already) starts; its music follows the start. */
     void completed(BluetensMedia media) {
         if (media != player) {
+            return;
+        }
+        if (grooveMode()) {
+            grooveNext(media);
             return;
         }
         if (!(media instanceof BluetensMedia.Tube)) {
@@ -2481,6 +2868,11 @@ final class BluetensMusicTab {
         }
         paused = true;
         pausedAt = SystemClock.elapsedRealtime();
+        if (grooveMode()) {
+            grooveGen++;
+            groovePending = false;
+            grooveOn = false;
+        }
         try {
             pausedPos = player.position();
             player.pause();
@@ -2504,6 +2896,18 @@ final class BluetensMusicTab {
     void seekEnd(float f) {
         if (paused || player == null || resyncing || !playing) {
             seek(f);
+            return;
+        }
+        if (grooveMode()) {
+            try {
+                int to = (int) (f * player.duration());
+                note(String.format(Locale.ROOT, "⇆ лентата: %.2f s — падовете влизат на следващия удар", to / 1000.0));
+                padsOff();
+                player.seekTo(to);
+                mediaStartedAt = SystemClock.elapsedRealtime();
+                lastHeard = -1;
+            } catch (Throwable ignored) {
+            }
             return;
         }
         try {
@@ -2538,11 +2942,34 @@ final class BluetensMusicTab {
             }
         }
         v.startedAt += SystemClock.elapsedRealtime() - pausedAt;
+        if (grooveMode()) {
+            // the music on at once; the pads join on its next beat (no file goes to them)
+            paused = false;
+            keepStr.putAll(pauseStr);
+            try {
+                if (Math.abs(player.position() - pausedPos) > 80) {
+                    player.seekTo(Math.max(0, pausedPos));
+                }
+                player.start();
+                playing = true;
+                mediaDue = false;
+            } catch (Throwable e) {
+                mediaDue = true;
+            }
+            mediaStartedAt = SystemClock.elapsedRealtime();
+            lastHeard = -1;
+            v.fillPrograms();
+            v.render();
+            return;
+        }
         resync(Math.max(0, pausedPos));
     }
 
     /** While paused or starting the program again, a pad's stop / start is ours — not the session's end. */
     boolean padRunning(BluetensShell sh, boolean on) {
+        if (grooveMode() && v.running) {
+            return true;                                      // the pads go on / off on the music's beat: ours
+        }
         return paused || resyncing || (aligning && !on);
     }
 
@@ -2575,6 +3002,10 @@ final class BluetensMusicTab {
         mapDelta = 0;
         lags.clear();
         syncState = 0;
+        grooveOn = false;
+        groovePending = false;
+        grooveGen++;
+        keepStr.clear();
         if (tube != null && tube.hear != null) {
             tube.listen(null);
         }
@@ -3171,6 +3602,25 @@ final class BluetensMusicTab {
         @Override
         public void onIndex(int index) {
             m.feel(index);
+        }
+    }
+
+    static final class GrooveGo implements Runnable {
+        final BluetensMusicTab m;
+        final int gen, b, var;
+        final float sendAt;
+
+        GrooveGo(BluetensMusicTab m, int gen, int b, int var, float sendAt) {
+            this.m = m;
+            this.gen = gen;
+            this.b = b;
+            this.var = var;
+            this.sendAt = sendAt;
+        }
+
+        @Override
+        public void run() {
+            m.grooveGo(gen, b, var, sendAt);
         }
     }
 

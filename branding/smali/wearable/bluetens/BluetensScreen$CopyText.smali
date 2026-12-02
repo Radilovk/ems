@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 1860
+    .line 1878
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1861
+    .line 1879
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$CopyText;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
-    .line 1862
+    .line 1880
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$CopyText;->text:Ljava/lang/String;
 
-    .line 1863
+    .line 1881
     return-void
 .end method
 
@@ -47,7 +47,7 @@
     .registers 5
 
     .prologue
-    .line 1868
+    .line 1886
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$CopyText;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -61,7 +61,7 @@
 
     check-cast v0, Landroid/content/ClipboardManager;
 
-    .line 1870
+    .line 1888
     const-string v1, "XEMS Bluetens"
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$CopyText;->text:Ljava/lang/String;
@@ -72,7 +72,7 @@
 
     invoke-virtual {v0, v1}, Landroid/content/ClipboardManager;->setPrimaryClip(Landroid/content/ClipData;)V
 
-    .line 1871
+    .line 1889
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$CopyText;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     const-string v1, "\u2713 \u041a\u043e\u043f\u0438\u0440\u0430\u043d\u043e \u2014 \u0438\u0437\u043f\u0440\u0430\u0442\u0438 \u0433\u043e."
@@ -85,18 +85,18 @@
 
     iput-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->hintText:Ljava/lang/String;
 
-    .line 1872
+    .line 1890
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$CopyText;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
     :try_end_28
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_28} :catch_29
 
-    .line 1875
+    .line 1893
     :goto_28
     return-void
 
-    .line 1873
+    .line 1891
     :catch_29
     move-exception v0
 

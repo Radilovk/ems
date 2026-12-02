@@ -64,12 +64,12 @@
     .end annotation
 
     .prologue
-    .line 102
+    .line 105
     new-instance v5, Ljava/util/HashSet;
 
     invoke-direct {v5}, Ljava/util/HashSet;-><init>()V
 
-    .line 103
+    .line 106
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -111,23 +111,23 @@
 
     aget-object v8, v6, v4
 
-    .line 104
+    .line 107
     invoke-virtual {v8}, Ljava/lang/String;->length()I
 
     move-result v9
 
     if-lez v9, :cond_35
 
-    .line 105
+    .line 108
     invoke-interface {v5, v8}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 103
+    .line 106
     :cond_35
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_28
 
-    .line 108
+    .line 111
     :cond_38
     move-wide/from16 v0, p3
 
@@ -135,17 +135,17 @@
 
     move-result-object v6
 
-    .line 109
+    .line 112
     new-instance v7, Lorg/json/JSONArray;
 
     invoke-direct {v7}, Lorg/json/JSONArray;-><init>()V
 
-    .line 110
+    .line 113
     new-instance v8, Ljava/util/HashSet;
 
     invoke-direct {v8}, Ljava/util/HashSet;-><init>()V
 
-    .line 111
+    .line 114
     invoke-virtual {v6}, Lorg/json/JSONArray;->length()I
 
     move-result v4
@@ -163,12 +163,12 @@
 
     if-ge v9, v10, :cond_94
 
-    .line 112
+    .line 115
     invoke-virtual {v6, v4}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v9
 
-    .line 113
+    .line 116
     if-eqz v9, :cond_76
 
     const-string v10, "fat"
@@ -195,14 +195,14 @@
 
     if-eqz v10, :cond_79
 
-    .line 111
+    .line 114
     :cond_76
     :goto_76
     add-int/lit8 v4, v4, -0x1
 
     goto :goto_4e
 
-    .line 116
+    .line 119
     :cond_79
     move/from16 v0, p5
 
@@ -216,7 +216,7 @@
 
     invoke-virtual {v7, v10}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 117
+    .line 120
     const-string v10, "t"
 
     invoke-virtual {v9, v10}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;)J
@@ -231,7 +231,7 @@
 
     goto :goto_76
 
-    .line 119
+    .line 122
     :cond_94
     invoke-virtual {v7}, Lorg/json/JSONArray;->length()I
 
@@ -239,14 +239,14 @@
 
     if-nez v4, :cond_9c
 
-    .line 120
+    .line 123
     const/4 v4, 0x0
 
-    .line 130
+    .line 133
     :goto_9b
     return v4
 
-    .line 122
+    .line 125
     :cond_9c
     invoke-virtual {v7}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
 
@@ -254,15 +254,15 @@
 
     invoke-static {p0, p2, v4}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->postMeasures(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 123
+    .line 126
     invoke-interface {v5, v8}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
 
-    .line 124
+    .line 127
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 125
+    .line 128
     invoke-interface {v5}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
 
     move-result-object v8
@@ -280,7 +280,7 @@
 
     check-cast v4, Ljava/lang/String;
 
-    .line 126
+    .line 129
     invoke-virtual {v6}, Ljava/lang/StringBuilder;->length()I
 
     move-result v5
@@ -303,7 +303,7 @@
 
     goto :goto_c3
 
-    .line 128
+    .line 131
     :cond_ce
     invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
@@ -339,7 +339,7 @@
 
     invoke-interface {v4}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 129
+    .line 132
     const-string v4, "scale"
 
     new-instance v5, Ljava/lang/StringBuilder;
@@ -378,7 +378,7 @@
 
     invoke-static {v4, v5}, Lcom/isaigu/gymapp/wearable/WearableBleDiagLog;->log(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 130
+    .line 133
     const/4 v4, 0x1
 
     goto :goto_9b
@@ -388,7 +388,7 @@
     .registers 8
 
     .prologue
-    .line 235
+    .line 238
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     const-string v1, "%.1f"
@@ -416,23 +416,23 @@
     .registers 14
 
     .prologue
-    .line 209
+    .line 212
     new-instance v1, Lorg/json/JSONArray;
 
     invoke-direct {v1}, Lorg/json/JSONArray;-><init>()V
 
-    .line 211
+    .line 214
     :try_start_5
     invoke-static/range {p0 .. p5}, Lcom/isaigu/gymapp/wearable/scale/ScaleStore;->upgrade(Landroid/content/Context;JZII)Lorg/json/JSONArray;
 
     move-result-object v2
 
-    .line 212
+    .line 215
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
 
-    .line 213
+    .line 216
     invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
 
     move-result v0
@@ -448,12 +448,12 @@
 
     if-ge v4, p6, :cond_35
 
-    .line 214
+    .line 217
     invoke-virtual {v2, v0}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v4
 
-    .line 215
+    .line 218
     if-eqz v4, :cond_32
 
     const-string v5, "fat"
@@ -464,7 +464,7 @@
 
     if-eqz v4, :cond_32
 
-    .line 216
+    .line 219
     const/4 v4, 0x0
 
     invoke-static {v2, v0, p3, p4, p5}, Lcom/isaigu/gymapp/wearable/scale/ScaleUploader;->item(Lorg/json/JSONArray;IZII)Lorg/json/JSONObject;
@@ -473,13 +473,13 @@
 
     invoke-interface {v3, v4, v5}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
-    .line 213
+    .line 216
     :cond_32
     add-int/lit8 v0, v0, -0x1
 
     goto :goto_14
 
-    .line 219
+    .line 222
     :cond_35
     invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -498,18 +498,18 @@
 
     check-cast v0, Lorg/json/JSONObject;
 
-    .line 220
+    .line 223
     invoke-virtual {v1, v0}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
     :try_end_48
     .catch Ljava/lang/Throwable; {:try_start_5 .. :try_end_48} :catch_49
 
     goto :goto_39
 
-    .line 222
+    .line 225
     :catch_49
     move-exception v0
 
-    .line 223
+    .line 226
     const-string v2, "scale"
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -532,7 +532,7 @@
 
     invoke-static {v2, v0}, Lcom/isaigu/gymapp/wearable/WearableBleDiagLog;->log(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 225
+    .line 228
     :cond_62
     invoke-virtual {v1}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
 
@@ -550,12 +550,12 @@
     .end annotation
 
     .prologue
-    .line 138
+    .line 141
     new-instance v1, Lorg/json/JSONArray;
 
     invoke-direct {v1}, Lorg/json/JSONArray;-><init>()V
 
-    .line 139
+    .line 142
     const/4 v0, 0x1
 
     :goto_6
@@ -563,7 +563,7 @@
 
     if-gt v0, v2, :cond_17
 
-    .line 140
+    .line 143
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;->edges:[D
 
     aget-wide v2, v2, v0
@@ -574,12 +574,12 @@
 
     invoke-virtual {v1, v2, v3}, Lorg/json/JSONArray;->put(D)Lorg/json/JSONArray;
 
-    .line 139
+    .line 142
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_6
 
-    .line 142
+    .line 145
     :cond_17
     return-object v1
 .end method
@@ -593,12 +593,12 @@
     .end annotation
 
     .prologue
-    .line 155
+    .line 158
     invoke-virtual {p0, p1}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v0
 
-    .line 156
+    .line 159
     const/4 v1, 0x5
 
     new-array v1, v1, [Ljava/lang/String;
@@ -633,17 +633,17 @@
 
     aput-object v3, v1, v2
 
-    .line 157
+    .line 160
     invoke-static {v0, p2, p4}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->body(Lorg/json/JSONObject;ZI)Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;
 
     move-result-object v2
 
-    .line 158
+    .line 161
     new-instance v3, Lorg/json/JSONObject;
 
     invoke-direct {v3}, Lorg/json/JSONObject;-><init>()V
 
-    .line 159
+    .line 162
     const-string v4, "t"
 
     const-string v5, "t"
@@ -654,7 +654,7 @@
 
     invoke-virtual {v3, v4, v6, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
 
-    .line 160
+    .line 163
     const-string v4, "w"
 
     const-string v5, "w"
@@ -669,7 +669,7 @@
 
     invoke-virtual {v3, v4, v6, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;D)Lorg/json/JSONObject;
 
-    .line 161
+    .line 164
     const-string v4, "fat"
 
     const-string v5, "fat"
@@ -684,7 +684,7 @@
 
     invoke-virtual {v3, v4, v6, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;D)Lorg/json/JSONObject;
 
-    .line 162
+    .line 165
     const-string v4, "fatKg"
 
     const-string v5, "fatKg"
@@ -697,7 +697,7 @@
 
     invoke-static {v3, v4, v6, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleUploader;->put(Lorg/json/JSONObject;Ljava/lang/String;D)V
 
-    .line 163
+    .line 166
     const-string v4, "muscle"
 
     const-string v5, "muscle"
@@ -710,7 +710,7 @@
 
     invoke-static {v3, v4, v6, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleUploader;->put(Lorg/json/JSONObject;Ljava/lang/String;D)V
 
-    .line 164
+    .line 167
     const-string v4, "water"
 
     const-string v5, "water"
@@ -723,7 +723,7 @@
 
     invoke-static {v3, v4, v6, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleUploader;->put(Lorg/json/JSONObject;Ljava/lang/String;D)V
 
-    .line 165
+    .line 168
     const-string v4, "visc"
 
     invoke-virtual {v0, v4}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
@@ -732,7 +732,7 @@
 
     if-eqz v4, :cond_8c
 
-    .line 166
+    .line 169
     const-string v4, "visc"
 
     const-string v5, "visc"
@@ -743,7 +743,7 @@
 
     invoke-virtual {v3, v4, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 168
+    .line 171
     :cond_8c
     const-string v4, "bmi"
 
@@ -757,54 +757,54 @@
 
     invoke-static {v3, v4, v6, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleUploader;->put(Lorg/json/JSONObject;Ljava/lang/String;D)V
 
-    .line 169
+    .line 172
     const-string v4, "ffmi"
 
     iget-wide v6, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->ffmi:D
 
     invoke-static {v3, v4, v6, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleUploader;->put(Lorg/json/JSONObject;Ljava/lang/String;D)V
 
-    .line 170
+    .line 173
     const-string v4, "fmi"
 
     iget-wide v6, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->fmi:D
 
     invoke-static {v3, v4, v6, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleUploader;->put(Lorg/json/JSONObject;Ljava/lang/String;D)V
 
-    .line 171
+    .line 174
     const-string v4, "page"
 
     iget-wide v6, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->physicalAge:D
 
     invoke-static {v3, v4, v6, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleUploader;->put(Lorg/json/JSONObject;Ljava/lang/String;D)V
 
-    .line 172
+    .line 175
     const-string v4, "type"
 
     iget v2, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->type:I
 
     invoke-virtual {v3, v4, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 173
+    .line 176
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->readiness(Lorg/json/JSONArray;I)Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;
 
     move-result-object v2
 
-    .line 174
+    .line 177
     invoke-virtual {v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->known()Z
 
     move-result v4
 
     if-eqz v4, :cond_c6
 
-    .line 175
+    .line 178
     const-string v4, "ready"
 
     iget v2, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->score:I
 
     invoke-virtual {v3, v4, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 177
+    .line 180
     :cond_c6
     const-string v2, "nf"
 
@@ -820,7 +820,7 @@
 
     invoke-virtual {v3, v2, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 178
+    .line 181
     const-string v2, "nm"
 
     const-wide/high16 v4, 0x7ff8000000000000L    # Double.NaN
@@ -835,7 +835,7 @@
 
     invoke-virtual {v3, v2, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 179
+    .line 182
     const-string v2, "nw"
 
     const-wide/high16 v4, 0x7ff8000000000000L    # Double.NaN
@@ -850,7 +850,7 @@
 
     invoke-virtual {v3, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 180
+    .line 183
     const-string v1, "segMus"
 
     invoke-virtual {v0, v1}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
@@ -859,7 +859,7 @@
 
     if-eqz v1, :cond_10a
 
-    .line 181
+    .line 184
     const-string v1, "segMus"
 
     const-string v2, "segMus"
@@ -874,7 +874,7 @@
 
     invoke-virtual {v3, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 183
+    .line 186
     :cond_10a
     const-string v1, "segFat"
 
@@ -884,7 +884,7 @@
 
     if-eqz v1, :cond_121
 
-    .line 184
+    .line 187
     const-string v1, "segFat"
 
     const-string v2, "segFat"
@@ -899,13 +899,13 @@
 
     invoke-virtual {v3, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 187
+    .line 190
     :cond_121
     invoke-static {v0, p2, p4}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->ofNormal(Lorg/json/JSONObject;ZI)[[D
 
     move-result-object v0
 
-    .line 188
+    .line 191
     const/4 v1, 0x0
 
     aget-object v1, v0, v1
@@ -920,7 +920,7 @@
 
     if-nez v1, :cond_149
 
-    .line 189
+    .line 192
     const-string v1, "zm"
 
     const/4 v2, 0x0
@@ -933,7 +933,7 @@
 
     invoke-virtual {v3, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 190
+    .line 193
     const-string v1, "zf"
 
     const/4 v2, 0x1
@@ -946,7 +946,7 @@
 
     invoke-virtual {v3, v1, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 192
+    .line 195
     :cond_149
     return-object v3
 .end method
@@ -960,12 +960,12 @@
     .end annotation
 
     .prologue
-    .line 196
+    .line 199
     new-instance v2, Lorg/json/JSONArray;
 
     invoke-direct {v2}, Lorg/json/JSONArray;-><init>()V
 
-    .line 197
+    .line 200
     const/4 v0, 0x0
 
     move v1, v0
@@ -975,7 +975,7 @@
 
     if-ge v1, v0, :cond_33
 
-    .line 198
+    .line 201
     aget-wide v4, p0, v1
 
     invoke-static {v4, v5}, Ljava/lang/Double;->isNaN(D)Z
@@ -989,14 +989,14 @@
     :goto_14
     invoke-virtual {v2, v0}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 197
+    .line 200
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0
 
     goto :goto_7
 
-    .line 198
+    .line 201
     :cond_1b
     const-wide/16 v4, 0x0
 
@@ -1004,12 +1004,12 @@
 
     aget-wide v8, p0, v1
 
-    .line 199
+    .line 202
     invoke-static {v6, v7, v8, v9}, Ljava/lang/Math;->min(DD)D
 
     move-result-wide v6
 
-    .line 198
+    .line 201
     invoke-static {v4, v5, v6, v7}, Ljava/lang/Math;->max(DD)D
 
     move-result-wide v4
@@ -1026,7 +1026,7 @@
 
     goto :goto_14
 
-    .line 201
+    .line 204
     :cond_33
     return-object v2
 .end method
@@ -1040,7 +1040,7 @@
     .end annotation
 
     .prologue
-    .line 229
+    .line 232
     invoke-static {p2, p3}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v0
@@ -1053,14 +1053,14 @@
 
     if-nez v0, :cond_13
 
-    .line 230
+    .line 233
     invoke-static {p2, p3}, Lcom/isaigu/gymapp/wearable/scale/ScaleUploader;->r1(D)D
 
     move-result-wide v0
 
     invoke-virtual {p0, p1, v0, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;D)Lorg/json/JSONObject;
 
-    .line 232
+    .line 235
     :cond_13
     return-void
 .end method
@@ -1071,7 +1071,7 @@
     .prologue
     const-wide/high16 v2, 0x4024000000000000L    # 10.0
 
-    .line 134
+    .line 137
     mul-double v0, p0, v2
 
     invoke-static {v0, v1}, Ljava/lang/Math;->round(D)J
@@ -1090,12 +1090,24 @@
 
     .prologue
     .line 33
+    const-wide/16 v0, 0x0
+
+    cmp-long v0, p1, v0
+
+    if-gtz v0, :cond_7
+
+    .line 42
+    :goto_6
+    return-void
+
+    .line 36
+    :cond_7
     sget-object v1, Lcom/isaigu/gymapp/wearable/scale/ScaleUploader;->RUNNING:Ljava/util/Set;
 
     monitor-enter v1
 
-    .line 34
-    :try_start_3
+    .line 37
+    :try_start_a
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleUploader;->RUNNING:Ljava/util/Set;
 
     invoke-static {p1, p2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -1106,22 +1118,30 @@
 
     move-result v0
 
-    if-nez v0, :cond_11
-
-    .line 35
-    monitor-exit v1
-
-    .line 39
-    :goto_10
-    return-void
-
-    .line 37
-    :cond_11
-    monitor-exit v1
-    :try_end_12
-    .catchall {:try_start_3 .. :try_end_12} :catchall_2a
+    if-nez v0, :cond_1b
 
     .line 38
+    monitor-exit v1
+
+    goto :goto_6
+
+    .line 40
+    :catchall_18
+    move-exception v0
+
+    monitor-exit v1
+    :try_end_1a
+    .catchall {:try_start_a .. :try_end_1a} :catchall_18
+
+    throw v0
+
+    :cond_1b
+    :try_start_1b
+    monitor-exit v1
+    :try_end_1c
+    .catchall {:try_start_1b .. :try_end_1c} :catchall_18
+
+    .line 41
     new-instance v7, Ljava/lang/Thread;
 
     new-instance v0, Lcom/isaigu/gymapp/wearable/scale/ScaleUploader$Work;
@@ -1146,18 +1166,7 @@
 
     invoke-virtual {v7}, Ljava/lang/Thread;->start()V
 
-    goto :goto_10
-
-    .line 37
-    :catchall_2a
-    move-exception v0
-
-    :try_start_2b
-    monitor-exit v1
-    :try_end_2c
-    .catchall {:try_start_2b .. :try_end_2c} :catchall_2a
-
-    throw v0
+    goto :goto_6
 .end method
 
 .method static seg(Lorg/json/JSONArray;)Lorg/json/JSONArray;
@@ -1169,12 +1178,12 @@
     .end annotation
 
     .prologue
-    .line 146
+    .line 149
     new-instance v2, Lorg/json/JSONArray;
 
     invoke-direct {v2}, Lorg/json/JSONArray;-><init>()V
 
-    .line 147
+    .line 150
     const/4 v0, 0x0
 
     move v1, v0
@@ -1184,7 +1193,7 @@
 
     if-ge v1, v0, :cond_28
 
-    .line 148
+    .line 151
     if-eqz p0, :cond_12
 
     invoke-virtual {p0, v1}, Lorg/json/JSONArray;->isNull(I)Z
@@ -1199,14 +1208,14 @@
     :goto_14
     invoke-virtual {v2, v0}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 147
+    .line 150
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0
 
     goto :goto_7
 
-    .line 148
+    .line 151
     :cond_1b
     invoke-virtual {p0, v1}, Lorg/json/JSONArray;->optDouble(I)D
 
@@ -1222,7 +1231,7 @@
 
     goto :goto_14
 
-    .line 150
+    .line 153
     :cond_28
     return-object v2
 .end method
@@ -1236,22 +1245,22 @@
     .end annotation
 
     .prologue
-    .line 71
+    .line 74
     invoke-static/range {p0 .. p5}, Lcom/isaigu/gymapp/wearable/scale/ScaleStore;->upgrade(Landroid/content/Context;JZII)Lorg/json/JSONArray;
 
-    .line 72
+    .line 75
     invoke-static {p1, p2}, Lcom/isaigu/gymapp/widget/XemsDossier;->cidFor(J)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 73
+    .line 76
     invoke-virtual {v3}, Ljava/lang/String;->length()I
 
     move-result v0
 
     if-nez v0, :cond_2f
 
-    .line 74
+    .line 77
     const-string v0, "scale"
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1280,20 +1289,20 @@
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/wearable/WearableBleDiagLog;->log(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 75
+    .line 78
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsDossier;->changed()V
 
-    .line 97
+    .line 100
     :cond_2e
     return-void
 
-    .line 78
+    .line 81
     :cond_2f
     invoke-static {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v2
 
-    .line 79
+    .line 82
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1318,19 +1327,19 @@
 
     move-result-object v0
 
-    .line 80
+    .line 83
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v1
 
     if-lez v1, :cond_b8
 
-    .line 81
+    .line 84
     new-instance v1, Lorg/json/JSONArray;
 
     invoke-direct {v1}, Lorg/json/JSONArray;-><init>()V
 
-    .line 82
+    .line 85
     const-string v4, ","
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -1346,7 +1355,7 @@
 
     aget-object v6, v4, v0
 
-    .line 83
+    .line 86
     invoke-virtual {v6}, Ljava/lang/String;->length()I
 
     move-result v7
@@ -1361,7 +1370,7 @@
 
     if-ge v7, v8, :cond_8a
 
-    .line 84
+    .line 87
     new-instance v7, Lorg/json/JSONObject;
 
     invoke-direct {v7}, Lorg/json/JSONObject;-><init>()V
@@ -1386,13 +1395,13 @@
 
     invoke-virtual {v1, v6}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 82
+    .line 85
     :cond_8a
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_5f
 
-    .line 87
+    .line 90
     :cond_8d
     invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
 
@@ -1400,14 +1409,14 @@
 
     if-lez v0, :cond_9a
 
-    .line 88
+    .line 91
     invoke-virtual {v1}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
 
     move-result-object v0
 
     invoke-static {p0, v3, v0}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->postMeasures(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 90
+    .line 93
     :cond_9a
     invoke-interface {v2}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
@@ -1437,7 +1446,7 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 92
+    .line 95
     :cond_b8
     const/4 v0, 0x0
 
@@ -1456,14 +1465,14 @@
 
     move/from16 v8, p5
 
-    .line 93
+    .line 96
     invoke-static/range {v1 .. v8}, Lcom/isaigu/gymapp/wearable/scale/ScaleUploader;->batch(Landroid/content/Context;Landroid/content/SharedPreferences;Ljava/lang/String;JZII)Z
 
     move-result v1
 
     if-eqz v1, :cond_2e
 
-    .line 92
+    .line 95
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_b9

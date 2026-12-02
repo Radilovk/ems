@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 1366
+    .line 1340
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1367
+    .line 1341
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$OpTimeout;->link:Lcom/isaigu/gymapp/wearable/scale/ScaleLink;
 
-    .line 1368
+    .line 1342
     iput p2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$OpTimeout;->token:I
 
-    .line 1369
+    .line 1343
     return-void
 .end method
 
@@ -47,7 +47,7 @@
     .registers 3
 
     .prologue
-    .line 1373
+    .line 1347
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$OpTimeout;->link:Lcom/isaigu/gymapp/wearable/scale/ScaleLink;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->busy:Z
@@ -62,17 +62,17 @@
 
     if-ne v0, v1, :cond_18
 
-    .line 1374
+    .line 1348
     const-string v0, "op timeout"
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->log(Ljava/lang/String;)V
 
-    .line 1375
+    .line 1349
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$OpTimeout;->link:Lcom/isaigu/gymapp/wearable/scale/ScaleLink;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->opDone()V
 
-    .line 1377
+    .line 1351
     :cond_18
     return-void
 .end method

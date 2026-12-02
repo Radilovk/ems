@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 963
+    .line 972
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 964
+    .line 973
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/AiWizard$Draft;->btn:Lcom/isaigu/gymapp/ai/TalkButton;
 
-    .line 965
+    .line 974
     return-void
 .end method
 
@@ -42,7 +42,7 @@
     .registers 4
 
     .prologue
-    .line 977
+    .line 986
     if-eqz p1, :cond_1b
 
     invoke-interface {p1}, Landroid/text/Editable;->toString()Ljava/lang/String;
@@ -52,7 +52,7 @@
     :goto_6
     sput-object v0, Lcom/isaigu/gymapp/ai/AiTrain;->draft:Ljava/lang/String;
 
-    .line 978
+    .line 987
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AiWizard$Draft;->btn:Lcom/isaigu/gymapp/ai/TalkButton;
 
     sget-object v0, Lcom/isaigu/gymapp/ai/AiTrain;->draft:Ljava/lang/String;
@@ -72,16 +72,16 @@
     :goto_17
     invoke-virtual {v1, v0}, Lcom/isaigu/gymapp/ai/TalkButton;->setSend(Z)V
 
-    .line 979
+    .line 988
     return-void
 
-    .line 977
+    .line 986
     :cond_1b
     const-string v0, ""
 
     goto :goto_6
 
-    .line 978
+    .line 987
     :cond_1e
     const/4 v0, 0x0
 
@@ -92,7 +92,7 @@
     .registers 5
 
     .prologue
-    .line 969
+    .line 978
     return-void
 .end method
 
@@ -100,6 +100,6 @@
     .registers 5
 
     .prologue
-    .line 973
+    .line 982
     return-void
 .end method

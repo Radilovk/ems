@@ -60,8 +60,15 @@ public final class ScaleScreen {
     static final int T_MUSCLE = 0, T_FAT = 1;
 
     public static void open(Activity a, TrainUser u) {
+        open(a, u, null);
+    }
+
+    /** {@code after} runs when the page is closed (the guest's AI intake takes the weigh-in then). */
+    public static void open(Activity a, TrainUser u, Runnable after) {
         try {
-            new Page(a, u).show();
+            Page p = new Page(a, u);
+            p.after = after;
+            p.show();
         } catch (Throwable t) {
             XemsGuard.report("ScaleScreen.open", t);
         }
@@ -150,6 +157,8 @@ public final class ScaleScreen {
         int range = 0;
         JSONArray hist = new JSONArray();
         int at = -1;
+
+        Runnable after;
 
         Page(Activity a, TrainUser u) {
             this.a = a;
@@ -1962,8 +1971,8 @@ public final class ScaleScreen {
          * wins (XemsClientSync no longer takes the profile's weight over a newer weigh-in).
          */
         void cardWeight(double kg) {
-            if (!(kg >= 20 && kg <= 250) || u == null) {
-                return;
+            if (!(kg >= 20 && kg <= 250) || u == null || u.id <= 0) {
+                return;           // a guest has no card
             }
             float w = Math.round(kg * 10) / 10f;
             if (Math.abs(u.weight - w) < 0.05f) {
@@ -2664,6 +2673,13 @@ public final class ScaleScreen {
                 }
             }
             Dens.end(v.a);
+            if (v.after != null) {
+                try {
+                    v.after.run();
+                } catch (Throwable t) {
+                    XemsGuard.report("ScaleScreen.after", t);
+                }
+            }
         }
     }
 

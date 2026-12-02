@@ -609,7 +609,7 @@ public final class ScaleSim {
                 }
             }
             System.out.println(nk);
-            ok("analysis: 19 tiles in 4 groups (+ ECW, balance, daily kcal, obesity, score)", ms.size() == 19
+            ok("analysis: 20 tiles in 4 groups (+ ECW, ICW, balance, daily kcal, weight vs standard, score)", ms.size() == 20
                     && keys.containsAll(java.util.Arrays.asList("ecw", "bal", "dci", "obes", "score")));
             double ecw = ScaleDetail.ecwPct(e);
             ok("ECW/TBW of a healthy reading inside 34–41 %", ecw > 34 && ecw < 41);
@@ -1283,6 +1283,33 @@ public final class ScaleSim {
         eq("L real: complete frame → done", r.add(hex("01 0d a5 80 f9 1f 00 55 00 14 06 03 64 00 00")),
                 ScaleLefu.Reader.DONE, 0);
         ok("L real: last state " + last, last == ScaleLefu.Reader.LIVE || last == ScaleLefu.Reader.NONE);
+        // the same body on Unique Health's sheet (owner, male 40, 175 cm, 81.85 kg): TBW 55.0 kg, fat 9.9–11.1 %
+        ScaleProtocol.Reading m = r.reading();
+        eq("L real: BH270 water = Unique Health 55.0 kg", ScaleLefu.tbw(m, 175), 55.0, 0.15);
+        java.util.List<Double> lr = new java.util.ArrayList<Double>();
+        for (int i : new int[] {ScaleProtocol.LEFT_ARM, ScaleProtocol.RIGHT_ARM, ScaleProtocol.LEFT_LEG,
+                ScaleProtocol.RIGHT_LEG}) {
+            lr.add(m.z100[i] / m.z20[i]);
+        }
+        ok("L real: limbs' ρ 0.85–0.90 (decode right) " + lr, java.util.Collections.min(lr) > 0.85
+                && java.util.Collections.max(lr) < 0.90);
+        try {
+            org.json.JSONObject e = ScaleModel.entry(m, true, 40, 175, 1764700000000L, new ScaleModel.State());
+            ScaleDetail.Zone[] z = ScaleDetail.zones(e, true, 175);
+            ok("L real: fat sits in the trunk, not the arms (figure)", z[ScaleProtocol.TRUNK].fatStatus == ScaleDetail.S_HIGH
+                    && z[ScaleProtocol.LEFT_ARM].fatStatus == ScaleDetail.S_GOOD
+                    && z[ScaleProtocol.RIGHT_ARM].fatStatus == ScaleDetail.S_GOOD
+                    && z[ScaleProtocol.TRUNK].fatPct > z[ScaleProtocol.LEFT_LEG].fatPct);
+            boolean alarm = false;
+            for (ScaleDetail.Row x : ScaleDetail.rows(e, true, 40, 175)) {
+                alarm |= (x.key.equals("bmi") || x.key.equals("obes") || x.key.equals("w"))
+                        && x.status != ScaleDetail.S_STD;
+                alarm |= x.bg.contains("затлъст");
+            }
+            ok("L real: normal fat → no overweight / obesity anywhere (BMI 26.7 by muscle)", !alarm);
+        } catch (org.json.JSONException x) {
+            ok("L real entry " + x, false);
+        }
     }
 
     static void lefuAuth() {

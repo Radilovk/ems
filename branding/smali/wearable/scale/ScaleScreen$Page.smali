@@ -3556,13 +3556,13 @@
 
     const/4 v7, 0x3
 
-    const-string v8, "\u043d\u0430\u0434\u043d\u043e\u0440\u043c\u0435\u043d\u043e \u0442\u0435\u0433\u043b\u043e"
+    const-string v8, "\u0432\u0438\u0441\u043e\u043a \u0418\u0422\u041c"
 
     aput-object v8, v6, v7
 
     const/4 v7, 0x4
 
-    const-string v8, "\u0437\u0430\u0442\u043b\u044a\u0441\u0442\u044f\u0432\u0430\u043d\u0435"
+    const-string v8, "\u043c\u043d\u043e\u0433\u043e \u0432\u0438\u0441\u043e\u043a \u0418\u0422\u041c"
 
     aput-object v8, v6, v7
 
@@ -3590,13 +3590,13 @@
 
     const/4 v8, 0x3
 
-    const-string v11, "above"
+    const-string v11, "high BMI"
 
     aput-object v11, v7, v8
 
     const/4 v8, 0x4
 
-    const-string v11, "obese"
+    const-string v11, "very high BMI"
 
     aput-object v11, v7, v8
 

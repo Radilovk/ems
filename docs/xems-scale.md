@@ -262,6 +262,18 @@ The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, n
     (34.9 / 14.9 vs 33.4 / 13.8): product 5's coefficients differ; only TBW is ported, so nothing of ours depends on them.
   - **Open:** the raw impedances of that standing from our `scale` log (`L result … z20 … z100`) → `ScaleLefu.tbw`
     must give 55.0 kg; that proves the BH270 port and the CF577_2 trim.
+- **Owner's review of the page (1.1.627-ai)** on the real PS577 capture (81.85 kg, `ScaleSim.lefuReal`):
+  - **Reading checked:** BH270 TBW from our decode = 55.1 kg vs Unique Health 55.0; limbs' ρ 0.87–0.89 (normal).
+    The trunk reads ρ 0.49 (6.2 / 12.6 Ω) — the PS577's trunk path at 100 kHz is low, which is why BH270 rebuilds the
+    trunk from the limbs; our ECW uses the limbs only, readiness compares the trunk to the client's own baseline.
+  - **"Fat on the arms" was the colours, not the formula:** zone fat (WLA25) = trunk 6.4 kg 150 %, arms 0.4 kg
+    65–68 %, legs 1.9 kg 113 % — the trunk carries the excess. But the status band was 80–160 % = standard and
+    < 80 % = "low" (amber), so the fat figure painted the lean arms amber and the trunk teal. Now < 80 % = good
+    (green), 80–120 standard, 120–160 elevated (orange), > 160 high (red); the zone bar edges the same.
+  - **No "overweight / obesity" with normal fat:** BMI ≥ 25 with fat in or under its band = standard ("over 25 by
+    muscle"); "Степен на затлъстяване" renamed **"Тегло спрямо стандарта"** (normal when fat is); the BMI bar's
+    upper sectors "висок / много висок ИТМ" instead of "наднормено / затлъстяване".
+  - **Intracellular water** tile (% of TBW, InBody 61–64 %, more is better; kg in the sub-line) and row.
 - No conflict with the suits (they advertise FFF0, but the scale takes a device only by name, FFB0, XS advert or the
   saved MAC) nor with MASTOGO (needs FFF4 / FFF5). The link lives only while the scale page is open.
 

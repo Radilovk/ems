@@ -27,20 +27,20 @@
     .registers 4
 
     .prologue
-    .line 705
+    .line 714
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 703
+    .line 712
     const-string v0, ""
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AiWizard$PadState;->typed:Ljava/lang/String;
 
-    .line 706
+    .line 715
     iput p1, p0, Lcom/isaigu/gymapp/ai/AiWizard$PadState;->which:I
 
-    .line 707
+    .line 716
     iput-object p2, p0, Lcom/isaigu/gymapp/ai/AiWizard$PadState;->view:Landroid/widget/TextView;
 
-    .line 708
+    .line 717
     return-void
 .end method

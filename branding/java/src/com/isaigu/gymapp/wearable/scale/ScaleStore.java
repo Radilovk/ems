@@ -23,6 +23,14 @@ public final class ScaleStore {
         return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
+    /** Everything kept for one id (the guest's temporary weigh-in, ai/AiGuestScale): measurements, typed weight, height. */
+    public static void forget(Context c, long userId) {
+        if (c != null) {
+            prefs(c).edit().remove("m" + userId).remove("wm" + userId).remove("h" + userId)
+                    .remove(ScaleUploader.SENT + userId).remove(ScaleUploader.DELETED + userId).apply();
+        }
+    }
+
     public static JSONArray list(Context c, long userId) {
         try {
             return new JSONArray(prefs(c).getString("m" + userId, "[]"));

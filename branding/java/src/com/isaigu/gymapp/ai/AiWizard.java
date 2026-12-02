@@ -225,6 +225,15 @@ public final class AiWizard {
         bc.setGravity(Gravity.CENTER);
         b.addView(bc, XemsUi.matchWrap(c, 0));
         r.addView(b, new LinearLayout.LayoutParams(XemsUi.dp(c, 58), XemsUi.dp(c, ROW_DP)));
+        if (AutoSession.isGuest()) {
+            // the scale for a person with no card: the weigh-in feeds this session only (AiGuestScale)
+            TextView sc = XemsUi.chip(c, "⚖  " + AiText.t("Кантар", "Scale"), false, XemsUi.ACCENT);
+            sc.setOnClickListener(new AiGuestScale.Open());
+            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                    XemsUi.dp(c, ROW_DP));
+            sp.leftMargin = XemsUi.dp(c, 8);
+            r.addView(sc, sp);
+        }
     }
 
     private static LinearLayout.LayoutParams numP(Context c) {

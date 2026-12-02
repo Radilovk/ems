@@ -246,6 +246,7 @@ WEARABLE_JAVA=(
   "${JAVA_SRC}/com/isaigu/gymapp/ai/WakeSetup.java"
   "${JAVA_SRC}/com/isaigu/gymapp/ai/AiWizard.java"
   "${JAVA_SRC}/com/isaigu/gymapp/ai/AiSetupSheet.java"
+  "${JAVA_SRC}/com/isaigu/gymapp/ai/AiGuestScale.java"
   "${JAVA_SRC}/com/isaigu/gymapp/ai/AiCoachBar.java"
   "${JAVA_SRC}/com/isaigu/gymapp/ai/AiChatDrawer.java"
   "${JAVA_SRC}/com/isaigu/gymapp/ai/TalkButton.java"

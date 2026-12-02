@@ -110,6 +110,7 @@ public final class AiTrain {
         }
         if (AutoSession.isGuest()) {
             in.sessions = 0;
+            AiGuestScale.wipe(a);                        // the previous guest's weigh-in is gone
         }
         AutoSession.syncLeaderInput();
         AiCoach.resetAuto(in);
@@ -299,6 +300,12 @@ public final class AiTrain {
         MAIN.removeCallbacks(RETUNE);
         AiSetupSheet.close();
         AiChatDrawer.close();
+        if (AutoSession.isGuest()) {
+            View pr = AutoSession.getPanelRoot();
+            if (pr != null) {
+                AiGuestScale.wipe(pr.getContext());      // a guest keeps nothing
+            }
+        }
         AutoSession.close();
     }
 

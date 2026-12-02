@@ -225,6 +225,15 @@ The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, n
 - No conflict with the suits (they advertise FFF0, but the scale takes a device only by name, FFB0, XS advert or the
   saved MAC) nor with MASTOGO (needs FFF4 / FFF5). The link lives only while the scale page is open.
 
+## Guest with the scale (1.1.624-ai)
+A guest (AI intake, no row: `AutoSession.isGuest()`) has a **⚖ Кантар** chip at the end of the sex / age / height /
+weight line (`AiWizard.client`). It opens the scale page for a temporary client (`ai/AiGuestScale`: id −7, sex / age /
+height from the intake). The weigh-in lives under that id **for this session only**: `ScaleUploader.schedule` skips ids
+≤ 0 (nothing to the server), `ScaleScreen.cardWeight` writes no card, `ScaleStore.forget` wipes it when the intake
+opens and when it closes. When the page closes (`ScaleScreen.open(a, u, after)`) the measurement goes into the intake's
+input as for a client (`AutoSession.beginSetup`: weight, fat, channel fat, muscle, readiness) and the plan follows
+(`AiTrain.changed`). Not tested on the tablet; app-sim could not run in the cloud session.
+
 ## EMS use (1.1.286-ai)
 1. **Readiness → today's strength.** `ScaleInsight.readiness`: per segment Δρ = ρ / median(ρ of up to 8 earlier
    measurements ≥ 6 h before) − 1; arms weigh 0.7 (they get a fraction of the current). Worst ≥ 1.2 % → ×0.85,

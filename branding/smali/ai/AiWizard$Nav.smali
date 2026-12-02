@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 872
+    .line 881
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 873
+    .line 882
     iput p1, p0, Lcom/isaigu/gymapp/ai/AiWizard$Nav;->what:I
 
-    .line 874
+    .line 883
     return-void
 .end method
 
@@ -46,22 +46,22 @@
 
     const/4 v2, 0x0
 
-    .line 878
+    .line 887
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 879
+    .line 888
     iget v0, p0, Lcom/isaigu/gymapp/ai/AiWizard$Nav;->what:I
 
     if-ne v0, v3, :cond_d
 
-    .line 880
+    .line 889
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiTrain;->close()V
 
-    .line 896
+    .line 905
     :goto_c
     return-void
 
-    .line 883
+    .line 892
     :cond_d
     iget v0, p0, Lcom/isaigu/gymapp/ai/AiWizard$Nav;->what:I
 
@@ -69,7 +69,7 @@
 
     if-ne v0, v1, :cond_20
 
-    .line 884
+    .line 893
     sget v0, Lcom/isaigu/gymapp/ai/AiWizard;->page:I
 
     add-int/lit8 v0, v0, -0x1
@@ -80,13 +80,13 @@
 
     sput v0, Lcom/isaigu/gymapp/ai/AiWizard;->page:I
 
-    .line 895
+    .line 904
     :goto_1c
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiTrain;->rebuild()V
 
     goto :goto_c
 
-    .line 885
+    .line 894
     :cond_20
     iget v0, p0, Lcom/isaigu/gymapp/ai/AiWizard$Nav;->what:I
 
@@ -94,7 +94,7 @@
 
     if-ne v0, v1, :cond_30
 
-    .line 886
+    .line 895
     sget v0, Lcom/isaigu/gymapp/ai/AiWizard;->page:I
 
     add-int/lit8 v0, v0, 0x1
@@ -107,7 +107,7 @@
 
     goto :goto_1c
 
-    .line 887
+    .line 896
     :cond_30
     iget v0, p0, Lcom/isaigu/gymapp/ai/AiWizard$Nav;->what:I
 
@@ -115,7 +115,7 @@
 
     if-ne v0, v1, :cond_3d
 
-    .line 888
+    .line 897
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -124,7 +124,7 @@
 
     goto :goto_c
 
-    .line 890
+    .line 899
     :cond_3d
     iget v0, p0, Lcom/isaigu/gymapp/ai/AiWizard$Nav;->what:I
 
@@ -132,12 +132,12 @@
 
     if-ne v0, v1, :cond_45
 
-    .line 891
+    .line 900
     sput v2, Lcom/isaigu/gymapp/ai/AiWizard;->page:I
 
     goto :goto_1c
 
-    .line 893
+    .line 902
     :cond_45
     const/4 v0, 0x1
 

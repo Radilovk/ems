@@ -1483,32 +1483,32 @@ public final class BluetensScreen {
             }
             s.append(extra);
             String text = s.toString();
+            LinearLayout row = XemsUi.horizontal(a);
+            TextView copy = XemsUi.button(a, tr("Копирай", "Copy"), XemsUi.PRIMARY);
+            copy.setOnClickListener(new CopyText(this, text));
+            TextView ask = XemsUi.button(a, tr("🔎  Попитай устройството", "🔎  Ask the pad"), XemsUi.SECONDARY);
+            ask.setOnClickListener(new Probe(this, d));
+            TextView clear = XemsUi.button(a, tr("🧹  Изчисти паметта", "🧹  Clear the memory"), XemsUi.SECONDARY);
+            clear.setOnClickListener(new ClearMemory(this, d));
+            TextView close = XemsUi.button(a, tr("Затвори", "Close"), XemsUi.GHOST);
+            close.setOnClickListener(new Dismiss(d));
+            row.addView(copy, new LinearLayout.LayoutParams(0, dp(52), 1f));
+            TextView[] more = {ask, clear, close};
+            for (TextView b : more) {
+                LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(0, dp(52), 1.2f);
+                bl.leftMargin = dp(10);
+                row.addView(b, bl);
+            }
+            c.addView(row, XemsUi.matchWrap(a, 12));                 // the buttons first: always on screen
             TextView log = XemsUi.text(a, text, 11.5f, XemsUi.MUTED, false);
             log.setTypeface(android.graphics.Typeface.MONOSPACE);
             log.setTextIsSelectable(true);
             android.widget.ScrollView sv = new android.widget.ScrollView(a);
             sv.addView(log);
-            c.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                    (int) (a.getResources().getDisplayMetrics().heightPixels * 0.55f)));
-            LinearLayout row = XemsUi.horizontal(a);
-            TextView copy = XemsUi.button(a, tr("Копирай", "Copy"), XemsUi.SECONDARY);
-            copy.setOnClickListener(new CopyText(this, text));
-            TextView clear = XemsUi.button(a, tr("🧹  Изчисти паметта", "🧹  Clear the memory"), XemsUi.SECONDARY);
-            clear.setOnClickListener(new ClearMemory(this, d));
-            TextView close = XemsUi.button(a, tr("Затвори", "Close"), XemsUi.PRIMARY);
-            close.setOnClickListener(new Dismiss(d));
-            row.addView(copy, new LinearLayout.LayoutParams(0, dp(52), 1f));
-            LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(0, dp(52), 1.3f);
-            ml.leftMargin = dp(12);
-            row.addView(clear, ml);
-            LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(0, dp(52), 1f);
-            cl.leftMargin = dp(12);
-            row.addView(close, cl);
-            c.addView(row, XemsUi.matchWrap(a, 14));
-            TextView ask = XemsUi.button(a, tr("🔎  Попитай устройството какви команди има", "🔎  Ask the pad for its commands"),
-                    XemsUi.GHOST);
-            ask.setOnClickListener(new Probe(this, d));
-            c.addView(ask, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48)));
+            LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                    (int) (a.getResources().getDisplayMetrics().heightPixels * 0.5f));
+            sl.topMargin = dp(12);
+            c.addView(sv, sl);
             d.setContentView(c);
             Window w = d.getWindow();
             if (w != null) {

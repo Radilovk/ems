@@ -1765,6 +1765,16 @@ final class BluetensMusicTab {
     int padKind;
     long switchedAt;
     static int localLatency = -1;
+    long lastNote;
+
+    /** A line in every running pad's log (the live session: switches, and once a second where it stands). */
+    void note(String s) {
+        for (BluetensScreen.Pad p : v.pads) {
+            if (p.link.shell.running) {
+                p.link.shell.note(s);
+            }
+        }
+    }
 
     static byte[][] kindBytes;
 
@@ -1965,6 +1975,8 @@ final class BluetensMusicTab {
                     && nowMs - switchedAt > 150) {
                 padKind = next[1];
                 switchedAt = nowMs;
+                note(String.format(Locale.ROOT, "♪ %.2f s → %s за удар в %.2f s (rtt %d, звук %d)", ms / 1000.0,
+                        BluetensLive.KINDS[padKind], next[0] / 1000.0, rtt, audioLatency()));
                 for (BluetensScreen.Pad p : v.pads) {
                     BluetensShell sh = p.link.shell;
                     if (sh.running && p.link.state == BluetensLink.READY) {
@@ -1975,6 +1987,12 @@ final class BluetensMusicTab {
             }
         }
         liveLevel = level;
+        long nowW = SystemClock.elapsedRealtime();
+        if (on && nowW - lastNote >= 1000) {
+            lastNote = nowW;
+            note(String.format(Locale.ROOT, "♪ клип %.2f s · ниво %d · rtt %d · звук %d · %s", player.position() / 1000.0,
+                    level, rtt, audioLatency(), BluetensLive.KINDS[padKind]));
+        }
         for (BluetensScreen.Pad p : v.pads) {
             BluetensShell sh = p.link.shell;
             if (!sh.running || p.link.state != BluetensLink.READY) {

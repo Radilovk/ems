@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 1269
+    .line 1396
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1270
+    .line 1397
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$LocCheck;->link:Lcom/isaigu/gymapp/wearable/scale/ScaleLink;
 
-    .line 1271
+    .line 1398
     return-void
 .end method
 
@@ -42,11 +42,11 @@
     .registers 2
 
     .prologue
-    .line 1275
+    .line 1402
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$LocCheck;->link:Lcom/isaigu/gymapp/wearable/scale/ScaleLink;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->locCheck()V
 
-    .line 1276
+    .line 1403
     return-void
 .end method

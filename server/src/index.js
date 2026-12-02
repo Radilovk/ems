@@ -16,6 +16,7 @@ import { handleVrlogPut, handleVrlogGet } from './vrlog.js';
 import { handleCertIssue } from './cert.js';
 import { brief, BRIEF_MAX_BYTES } from './aibrief.js';
 import { coach, workout, command, liveTurn } from './aicoach.js';
+import { devlogRow, logDevice } from './devlog.js';
 import { decodeAudio, secondsOf, takeSeconds, azureHear, STT_MAX_BYTES, STT_RATE, peakOf, logStt } from './stt.js';
 import { cleanText, pickVoice, pickRate, cacheKey, takeChars, usedChars, azureSpeak, FREE_CHARS, STOP_SHARE, isChirp, azureTwin,
   googleSpeak, googleKey } from './tts.js';
@@ -102,6 +103,9 @@ export default {
       }
       if (path === '/v1/stt' && request.method === 'POST') {
         return handleStt(request, env);
+      }
+      if (path === '/v1/devlog' && request.method === 'POST') {
+        return handleDevlog(request, env);
       }
       if (path === '/v1/stt/selftest' && request.method === 'GET') {
         return handleSttSelftest(request, env);
@@ -481,6 +485,28 @@ async function handleTts(request, env, ctx) {
   })).catch(() => {}));
   return new Response(toTablet, { headers: { 'Content-Type': 'audio/L16; rate=24000', 'X-Tts': 'azure', 'X-Voice': voice,
     'X-Tts-Used': String(quota.used), 'X-Tts-Limit': String(quota.limit) } });
+}
+
+/**
+ * A device's diagnostic log (src/devlog.js): POST {token, device_id, kind: "scale", text} → {ok}. Licensed tablets
+ * only, a few a minute.
+ */
+async function handleDevlog(request, env) {
+  const body = await readJsonBody(request, 80000);
+  if (!body) return err('unknown', 'Invalid JSON body');
+  const deviceId = normDevice(body.device_id);
+  const tokenBody = parseTokenBody(body.token);
+  if (!tokenBody?.lic || !deviceId || normDevice(tokenBody.dev) !== deviceId) return err('unknown', 'Invalid token');
+  if (!(await verifyToken(env.LICENSE_PRIVATE_KEY, body.token))) return err('unknown', 'Invalid token');
+  const row = devlogRow(body);
+  if (!row) return err('bad_request', 'kind / text');
+  if (!allowHit(`devlog:${deviceId}`, 6, 60, now())) return json({ ok: false, error: 'rate_limit' }, 429);
+  try {
+    await logDevice(env, deviceId, row);
+  } catch (e) {
+    return json({ ok: false, error: 'unavailable' }, 503);
+  }
+  return json({ ok: true });
 }
 
 /**

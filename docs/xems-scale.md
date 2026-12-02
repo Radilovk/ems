@@ -197,6 +197,19 @@ The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, n
   NJ001, OA Grip): they pulled foreign devices into a connect attempt (the scan stops while it runs).
 - **Saved Senssun without a name:** the saved MAC returned before the XS advert was read, so `xs` was empty — now
   read first; with `kind` saved the next connect takes the same branch.
+- **Handshake (1.1.621-ai)** — owner: "it sees it, connects maybe, but does not get through"; the unit is a
+  Webber med PS577, series 052026 (May 2026). Lefu's newer units ask for a BLE handshake: advert manufacturer data,
+  last byte bit 5 (`DeviceFilterHelper.deviceAuthState`); a unit left without it ignores the app. Read from the SDK
+  (obfuscated `g`, `G`, `a`, `f0`): key = MD5(MAC upper, no colons) hex → AES-128-CBC, PKCS7, IV sixteen ASCII "2",
+  cipher text as hex of its Base64. On FFF2: app `C0` (random 15-char token) → unit `C1` (its token) → app `C2`
+  ("mine_its") → unit `C3 01 00 01 00` = accepted. Packets: head, count, index, total bytes, ≤ 15 bytes, XOR.
+  Order here: notifications → MTU 247 (the packets are 21 bytes) → handshake (when the advert asks or says nothing;
+  6 s without an answer → go on) → time + start. `ScaleLefu.Auth`, tested against a simulated unit in scale-sim.
+  Also a hand-picked unit without a model name is Lefu by its GATT properties (FFF1 and FFF2 write + notify, FFF3
+  notify; Senssun's FFF1 is notify-only).
+- **The log on the server (1.1.621-ai):** a scale page that closes after a link without a result (or any Lefu link)
+  sends the scale's log to `POST /v1/devlog` (`ScaleLogSend`, kind `scale`) → D1 `device_log`, 14 days. Live after
+  the server deploys (merge to main).
 - No conflict with the suits (they advertise FFF0, but the scale takes a device only by name, FFB0, XS advert or the
   saved MAC) nor with MASTOGO (needs FFF4 / FFF5). The link lives only while the scale page is open.
 

@@ -1144,6 +1144,7 @@ public final class ScaleSim {
         eq("L time", hex(ScaleLefu.time(1790000000123L, 2 * 3600000)), "0406" + "803bb16a" + "02" + "01");
         eq("L time west, half hour", hex(ScaleLefu.time(1790000000000L, -(3 * 3600000 + 1800000))),
                 "0406" + "7834b16a" + "83" + "01");
+        lefuAuth();
         ok("L generic names are not Lefu", !ScaleLefu.looksLike("SmartScale") && !ScaleLefu.looksLike("Body Pro")
                 && !ScaleLefu.looksLike("Balance Pro") && !ScaleLefu.looksLike("OnPoint") && !ScaleLefu.looksLike("IF_B7")
                 && !ScaleLefu.looksLike("Body Fat Scale") && !ScaleLefu.looksLike("FG2001ULB"));
@@ -1218,6 +1219,55 @@ public final class ScaleSim {
         ok("L failed segment", f.add(hex("16 00 00 00 08")) == ScaleLefu.Reader.FAILED);
         f.add(hex("11 00 35 80 b2 1f 00 00 00 00 00 00 00 00 00 00"));
         ok("L failed → weight only", f.reading().result && !f.reading().hasTrunk());
+    }
+
+    /** The handshake against a simulated unit that does what the SDK expects of it. */
+    static void lefuAuth() {
+        String mac = "88:4A:18:80:31:49";
+        byte[] raw = new byte[40];
+        new java.util.Random(7).nextBytes(raw);
+        eq("L base64 = java.util.Base64", ScaleLefu.b64(raw), java.util.Base64.getEncoder().encodeToString(raw));
+        ok("L base64 back", java.util.Arrays.equals(ScaleLefu.unb64(ScaleLefu.b64(raw)), raw));
+        String key = ScaleLefu.key(mac);
+        ok("L key = MD5(MAC) hex", key.length() == 32 && key.equals(key.toLowerCase()));
+        eq("L needs auth bit 5", ScaleLefu.needsAuth(hex("02 01 06 0a ff c0 ff 11 22 33 44 55 66 21")), 1, 0);
+        eq("L no auth", ScaleLefu.needsAuth(hex("02 01 06 0a ff c0 ff 11 22 33 44 55 66 01")), 0, 0);
+        eq("L auth unknown", ScaleLefu.needsAuth(hex("02 01 06")), -1, 0);
+        ScaleLefu.Auth a = new ScaleLefu.Auth(mac, "0123456789abcde");
+        // the unit: reassemble C0, decrypt, answer C1 with its token
+        String c0 = join(a.start(), 0xC0);
+        String got = ScaleLefu.decrypt(c0, key);
+        eq("L unit reads C0", got, "0123456789abcde");
+        java.util.List<byte[]> c1 = ScaleLefu.packets(ScaleLefu.encrypt("unit-token-42xx", key), 0xC1);
+        ok("L C1 is several packets ≤ 20 B", c1.size() >= 2 && c1.get(0).length <= 20);
+        int r = ScaleLefu.Auth.WAIT;
+        for (byte[] p : c1) {
+            r = a.add(p);
+        }
+        ok("L C1 → send C2", r == ScaleLefu.Auth.SEND && a.out != null);
+        eq("L unit reads C2", ScaleLefu.decrypt(join(a.out, 0xC2), key), "0123456789abcde_unit-token-42xx");
+        boolean xor = true;
+        for (byte[] p : a.out) {
+            byte x = 0;
+            for (int i = 0; i < p.length - 1; i++) {
+                x ^= p[i];
+            }
+            xor &= x == p[p.length - 1] && (p[0] & 0xFF) == 0xC2 && (p[3] & 0xFF) == ScaleLefu.bytesOf(ScaleLefu.encrypt(
+                    "0123456789abcde_unit-token-42xx", key)).length;
+        }
+        ok("L packet head / total / XOR", xor);
+        eq("L C3 accepted", a.add(hex("c3 01 00 01 00 c3")), ScaleLefu.Auth.OK, 0);
+        eq("L C3 refused", a.add(hex("c3 01 00 01 01 c2")), ScaleLefu.Auth.REFUSED, 0);
+    }
+
+    static String join(java.util.List<byte[]> ps, int head) {
+        StringBuilder b = new StringBuilder();
+        for (byte[] p : ps) {
+            if ((p[0] & 0xFF) == head) {
+                b.append(ScaleLefu.hexOf(p, 4, p.length - 1));
+            }
+        }
+        return b.toString();
     }
 
     static byte[] lefuZ(int mask, double a20, double a100, double b20, double b100) {

@@ -65,17 +65,7 @@ public final class ScaleLefu {
      * same equation). 0 = no manufacturer data / another value: the caller keeps what it had.
      */
     public static int variant(byte[] adv) {
-        int last = -1;
-        for (int i = 0; adv != null && i + 1 < adv.length; ) {
-            int len = adv[i] & 0xFF;
-            if (len == 0 || i + len >= adv.length + 1) {
-                break;
-            }
-            if ((adv[i + 1] & 0xFF) == 0xFF && len >= 2) {
-                last = adv[i + len] & 0xFF;
-            }
-            i += len + 1;
-        }
+        int last = lastMfr(adv);
         if (last < 0) {
             return 0;
         }
@@ -122,6 +112,205 @@ public final class ScaleLefu {
 
     static long u32(byte[] f, int i) {
         return (f[i] & 0xFFL) | (f[i + 1] & 0xFFL) << 8 | (f[i + 2] & 0xFFL) << 16 | (f[i + 3] & 0xFFL) << 24;
+    }
+
+    /**
+     * The advert says this unit wants the BLE handshake below: Lefu's {@code DeviceFilterHelper.deviceAuthState}
+     * (Torre) — the manufacturer data's last byte, bit 5. -1 = no manufacturer data (unknown).
+     */
+    public static int needsAuth(byte[] adv) {
+        int last = lastMfr(adv);
+        return last < 0 ? -1 : (last & 0x20) != 0 ? 1 : 0;
+    }
+
+    static int lastMfr(byte[] adv) {
+        int last = -1;
+        for (int i = 0; adv != null && i + 1 < adv.length; ) {
+            int len = adv[i] & 0xFF;
+            if (len == 0 || i + len >= adv.length + 1) {
+                break;
+            }
+            if ((adv[i + 1] & 0xFF) == 0xFF && len >= 2) {
+                last = adv[i + len] & 0xFF;
+            }
+            i += len + 1;
+        }
+        return last;
+    }
+
+    // ------------------------------------------------------------------ the BLE handshake (FFF2, C0…C3)
+
+    /**
+     * Lefu's handshake for the units whose advert asks for it (the SDK's obfuscated {@code g}, {@code G},
+     * {@code a}, {@code f0}; it runs right after FFF2's notifications are on, before the MTU and any command — a
+     * unit left without it ignores the app). Everything on FFF2:
+     * <ol>
+     * <li>key = MD5 of the MAC (upper case, no colons) as hex — AES-128, CBC, PKCS7, IV = sixteen ASCII "2";
+     * a cipher text travels as the hex of its Base64 text;</li>
+     * <li>app → {@code C0}: a random 15-character token, encrypted;</li>
+     * <li>unit → {@code C1}: its own token, encrypted;</li>
+     * <li>app → {@code C2}: "mine_its", encrypted;</li>
+     * <li>unit → {@code C3}: {@code C3 01 00 01 00 …} = accepted, anything else = refused.</li>
+     * </ol>
+     * Packets: head, count, index, total bytes, ≤ 15 bytes of the hex, XOR of all before it.
+     */
+    public static final class Auth {
+        public static final int WAIT = 0, SEND = 1, OK = 2, REFUSED = 3;
+        final String key;
+        final String mine;
+        String theirs = "";
+        /** What {@link #add} wants sent next (C2), when it returns SEND. */
+        public java.util.List<byte[]> out;
+
+        public Auth(String mac, String randomToken) {
+            key = key(mac);
+            mine = randomToken;
+        }
+
+        /** The first packets (C0). */
+        public java.util.List<byte[]> start() {
+            return packets(encrypt(mine, key), 0xC0);
+        }
+
+        /** One FFF2 notification: C1 parts (WAIT until the last, then SEND = C2 in {@link #out}), C3 the verdict. */
+        public int add(byte[] f) {
+            if (f == null || f.length < 3) {
+                return WAIT;
+            }
+            int head = f[0] & 0xFF;
+            if (head == 0xC1 && f.length >= 5) {
+                int count = f[1] & 0xFF, index = f[2] & 0xFF;
+                String part = hexOf(f, 4, f.length - 1);
+                theirs = index == 0 ? part : theirs + part;
+                if (index == count - 1) {
+                    String dev = decrypt(theirs, key);
+                    if (dev == null) {
+                        return REFUSED;
+                    }
+                    out = packets(encrypt(mine + "_" + dev, key), 0xC2);
+                    return SEND;
+                }
+                return WAIT;
+            }
+            if (head == 0xC3) {
+                return hexOf(f, 0, f.length).toUpperCase(Locale.ROOT).contains("C301000100") ? OK : REFUSED;
+            }
+            return WAIT;
+        }
+    }
+
+    /** A random 15-character token, as the SDK's (the head of a random UUID). */
+    public static String token() {
+        return java.util.UUID.randomUUID().toString().toLowerCase(Locale.ROOT).substring(0, 15);
+    }
+
+    static String key(String mac) {
+        try {
+            byte[] d = java.security.MessageDigest.getInstance("MD5")
+                    .digest(mac.replace(":", "").toUpperCase(Locale.ROOT).getBytes("UTF-8"));
+            return hexOf(d, 0, d.length);
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    static String encrypt(String plain, String keyHex) {
+        try {
+            javax.crypto.Cipher c = javax.crypto.Cipher.getInstance("AES/CBC/PKCS5Padding");
+            c.init(javax.crypto.Cipher.ENCRYPT_MODE, new javax.crypto.spec.SecretKeySpec(bytesOf(keyHex), "AES"),
+                    new javax.crypto.spec.IvParameterSpec("2222222222222222".getBytes("US-ASCII")));
+            byte[] b64 = b64(c.doFinal(plain.getBytes("UTF-8"))).getBytes("US-ASCII");
+            return hexOf(b64, 0, b64.length);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    static String decrypt(String hex, String keyHex) {
+        try {
+            byte[] raw = unb64(new String(bytesOf(hex), "US-ASCII"));
+            javax.crypto.Cipher c = javax.crypto.Cipher.getInstance("AES/CBC/PKCS5Padding");
+            c.init(javax.crypto.Cipher.DECRYPT_MODE, new javax.crypto.spec.SecretKeySpec(bytesOf(keyHex), "AES"),
+                    new javax.crypto.spec.IvParameterSpec("2222222222222222".getBytes("US-ASCII")));
+            return new String(c.doFinal(raw), "UTF-8");
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** The SDK's packet split ({@code g.a}): 30 hex characters (15 bytes) a packet. */
+    static java.util.List<byte[]> packets(String hex, int head) {
+        java.util.List<byte[]> out = new java.util.ArrayList<byte[]>();
+        if (hex == null || hex.length() == 0) {
+            return out;
+        }
+        byte[] all = bytesOf(hex);
+        int n = (all.length + 14) / 15;
+        for (int k = 0; k < n; k++) {
+            int from = k * 15, len = Math.min(15, all.length - from);
+            byte[] p = new byte[4 + len + 1];
+            p[0] = (byte) head;
+            p[1] = (byte) n;
+            p[2] = (byte) k;
+            p[3] = (byte) all.length;
+            System.arraycopy(all, from, p, 4, len);
+            byte x = 0;
+            for (int i = 0; i < p.length - 1; i++) {
+                x ^= p[i];
+            }
+            p[p.length - 1] = x;
+            out.add(p);
+        }
+        return out;
+    }
+
+    static String hexOf(byte[] b, int from, int to) {
+        StringBuilder s = new StringBuilder();
+        for (int i = from; i < to; i++) {
+            s.append(Character.forDigit((b[i] >> 4) & 0xF, 16)).append(Character.forDigit(b[i] & 0xF, 16));
+        }
+        return s.toString();
+    }
+
+    static byte[] bytesOf(String hex) {
+        byte[] b = new byte[hex.length() / 2];
+        for (int i = 0; i < b.length; i++) {
+            b[i] = (byte) Integer.parseInt(hex.substring(2 * i, 2 * i + 2), 16);
+        }
+        return b;
+    }
+
+    static final String B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+    /** Base64 without line breaks (android.util.Base64 NO_WRAP), own: the offline test has no Android runtime. */
+    static String b64(byte[] d) {
+        StringBuilder s = new StringBuilder();
+        for (int i = 0; i < d.length; i += 3) {
+            int v = (d[i] & 0xFF) << 16 | (i + 1 < d.length ? (d[i + 1] & 0xFF) << 8 : 0)
+                    | (i + 2 < d.length ? d[i + 2] & 0xFF : 0);
+            s.append(B64.charAt(v >> 18 & 63)).append(B64.charAt(v >> 12 & 63));
+            s.append(i + 1 < d.length ? B64.charAt(v >> 6 & 63) : '=');
+            s.append(i + 2 < d.length ? B64.charAt(v & 63) : '=');
+        }
+        return s.toString();
+    }
+
+    static byte[] unb64(String s) {
+        java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+        int v = 0, bits = 0;
+        for (int i = 0; i < s.length(); i++) {
+            int c = B64.indexOf(s.charAt(i));
+            if (c < 0) {
+                continue;
+            }
+            v = v << 6 | c;
+            bits += 6;
+            if (bits >= 8) {
+                bits -= 8;
+                o.write(v >> bits & 0xFF);
+            }
+        }
+        return o.toByteArray();
     }
 
     // ------------------------------------------------------------------ the vendor's body model (BH270)

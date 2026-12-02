@@ -165,6 +165,17 @@ final class BluetensMusicTab {
     TextView learnText;
     TextView clockText;
     BluetensMusicStrip now;
+    /** The impulses as the pads fire them, by the pad's clock (not the sound). */
+    BluetensPulseView pulse;
+    /** The trainer's own correction for the speaker (Bluetooth adds its delay), ms — on top of the measured one. */
+    int speakerMs;
+    TextView speakerText;
+    /** The music's position a tick ago (a jump the watch did not make = the trainer moved it in YouTube). */
+    int lastHeard = -1;
+    long lastHeardAt, ourSeekAt;
+    int tubeStopTicks;
+    boolean correcting;
+    long mediaStartedAt;
     LinearLayout readyRow;
     /** The playlist card the strip shows (preparing). */
     int selected;
@@ -176,6 +187,7 @@ final class BluetensMusicTab {
         this.v = v;
         app = v.a.getApplicationContext();
         prefs = v.prefs;
+        speakerMs = prefs.getInt("bt_speaker_ms", 0);
         maps = new File(app.getFilesDir(), "xems_bluetens_maps");
         video = new BluetensVideo(this);
         feel = prefs.getInt("music_feel", BluetensMusic.FEEL_FULL);
@@ -371,6 +383,8 @@ final class BluetensMusicTab {
         syncBadge = null;
         strip = null;
         now = null;
+        pulse = null;
+        speakerText = null;
         library = MusicPlaylistStorage.load(v.a);
         if (v.running) {
             runLayout(body);
@@ -662,23 +676,23 @@ final class BluetensMusicTab {
         head.addView(clockText);
         stage.addView(head);
         int h = dp(390);
+        int pic = dp(282);                                    // a picture leaves room for the impulses under it
         if (cur != null && cur.yt.length() > 0) {
-            stage.addView(tubeHost(true), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h));
+            stage.addView(tubeHost(true), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, pic));
         } else if (cur != null && cur.video) {
-            stage.addView(picture(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h));
+            stage.addView(picture(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, pic));
         }
         if (tube != null && (cur == null || cur.yt.length() == 0)) {
             stage.addView(tubeHost(false), new LinearLayout.LayoutParams(1, 1));
         }
         boolean sound = cur == null || (!cur.video && cur.yt.length() == 0);
-        if (sound) {                                          // a song: its hits around "now" are the picture
-            now = new BluetensMusicStrip(v.a);
-            now.set(view(cur));
-            now.window(10000);
-            LinearLayout.LayoutParams nl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h - dp(70));
-            nl.topMargin = dp(12);
-            stage.addView(now, nl);
-        }
+        // the impulses, by the pad's clock: a song gets them big (they are its picture), a clip under its picture
+        pulse = new BluetensPulseView(v.a);
+        pulse.set(view(cur));
+        LinearLayout.LayoutParams nl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                sound ? h - dp(70) : h - pic - dp(12));
+        nl.topMargin = dp(12);
+        stage.addView(pulse, nl);
         strip = new BluetensMusicStrip(v.a);
         strip.set(view(cur));
         strip.seekable(new Seek(this));
@@ -720,6 +734,47 @@ final class BluetensMusicTab {
             people.addView(p.prow, XemsUi.matchWrap(v.a, 10));
             v.renderPad(p, i);
         }
+        people.addView(speakerRow(), XemsUi.matchWrap(v.a, 14));
+    }
+
+    /** The speaker's delay, by ear while it plays: − the sound comes earlier, + later; the pads never stop for it. */
+    View speakerRow() {
+        LinearLayout row = XemsUi.horizontal(v.a);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(12), dp(8), dp(10), dp(8));
+        row.setBackground(XemsUi.rounded(XemsUi.SURFACE, dp(16), XemsUi.STROKE, dp(1)));
+        LinearLayout col = XemsUi.vertical(v.a);
+        col.addView(XemsUi.text(v.a, tr("🔈 Колонка", "🔈 Speaker"), 15, XemsUi.TEXT, true));
+        speakerText = XemsUi.text(v.a, "", 12, XemsUi.MUTED, false);
+        col.addView(speakerText);
+        row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView minus = XemsUi.iconButton(v.a, "−", XemsUi.CARD, XemsUi.TEXT, 48);
+        TextView plus = XemsUi.iconButton(v.a, "+", XemsUi.CARD, XemsUi.TEXT, 48);
+        XemsUi.repeatOnHold(minus, new Speaker(this), -1);
+        XemsUi.repeatOnHold(plus, new Speaker(this), +1);
+        row.addView(minus, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(dp(48), dp(48));
+        pl.leftMargin = dp(8);
+        row.addView(plus, pl);
+        renderSpeaker();
+        return row;
+    }
+
+    void renderSpeaker() {
+        if (speakerText == null) {
+            return;
+        }
+        speakerText.setText(speakerMs == 0
+                ? tr("0 мс · по слуха, без спиране", "0 ms · by ear, no stopping")
+                : String.format(Locale.ROOT, tr("закъснение %+d мс · общо %d мс", "delay %+d ms · total %d ms"), speakerMs, audioLatency()));
+    }
+
+    /** ± 10 ms: the sound's delay; the watch moves the music to it smoothly (a little faster / slower). */
+    void speakerStep(int dir) {
+        speakerMs = Math.max(-300, Math.min(600, speakerMs + dir * 10));
+        prefs.edit().putInt("bt_speaker_ms", speakerMs).apply();
+        renderSpeaker();
+        note(String.format(Locale.ROOT, "🔈 колонка %+d ms (общо %d ms)", speakerMs, audioLatency()));
     }
 
     /** The readiness line: every pad, the maps, the uploads — each a chip that says ✓ or what it waits for. */
@@ -1115,7 +1170,8 @@ final class BluetensMusicTab {
     /** The strip's colours as a key (bass / punch / tingle) after the line. */
     CharSequence legend(String s) {
         android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(s + "     ");
-        String[] w = {tr("● бас (дълбоко)", "● bass (deep)"), tr("● удари", "● punch"), tr("● високи (леко)", "● highs (light)")};
+        String[] w = {tr("● бас 50 Hz (дълбоко)", "● bass 50 Hz (deep)"), tr("● удари 100 Hz", "● punch 100 Hz"),
+                tr("● високи 1 kHz (леко)", "● highs 1 kHz (light)")};
         int[] c = {BluetensMusicStrip.C_BASS, BluetensMusicStrip.C_MID, BluetensMusicStrip.C_HIGH};
         for (int i = 0; i < 3; i++) {
             int at = b.length();
@@ -1962,16 +2018,48 @@ final class BluetensMusicTab {
                         player.seekTo(segFrom);
                     }
                     player.start();
+                    mediaStartedAt = SystemClock.elapsedRealtime();
                     playing = true;
                 } catch (Throwable e) {
                     XemsGuard.report("BluetensMusic.start", e);
                 }
             }
         }
+        // the trainer in YouTube itself: paused there → the pads pause; played there while paused → on from there
+        if (player instanceof BluetensMedia.Tube && tube != null && !resyncing) {
+            boolean ownStart = SystemClock.elapsedRealtime() - tube.playAsked < 1500;
+            if (paused && tube.state == BluetensTube.S_PLAYING && !ownStart) {
+                note("▶ пуснато в YouTube — програмата продължава оттам");
+                resume();
+            } else if (playing && !paused && !mediaDue && !ownStart && tube.state == BluetensTube.S_READY) {
+                if (++tubeStopTicks >= 3) {
+                    tubeStopTicks = 0;
+                    note("⏸ пауза в YouTube — падовете спират");
+                    pause();
+                }
+            } else {
+                tubeStopTicks = 0;
+            }
+        }
         boolean on = player != null && playing && !paused && !resyncing && !mediaDue && player.playing();
+        if (!on) {
+            lastHeard = -1;
+        }
         if (on) {
             int pad = padSongMs();
             int heard = heardMs();
+            long nowJ = SystemClock.elapsedRealtime();
+            if (lastHeard >= 0 && nowJ - ourSeekAt > 800 && nowJ - mediaStartedAt > 1500) {
+                float expect = lastHeard + (nowJ - lastHeardAt) * rateNow;
+                if (Math.abs(heard - expect) > 450) {           // moved by hand (YouTube's bar, a double tap)
+                    note(String.format(Locale.ROOT, "⇆ преместено на %.2f s — програмата оттам", heard / 1000.0));
+                    lastHeard = -1;
+                    resync(Math.max(0, heard));                // its own watch starts when the program is on the pads
+                    return;
+                }
+            }
+            lastHeard = heard;
+            lastHeardAt = nowJ;
             checkClock(sh, pad);
             checkSound(heard);
             int e = heard + mapDelta - pad;                   // > 0: the music is ahead of the pad
@@ -1983,12 +2071,14 @@ final class BluetensMusicTab {
                 resync(Math.max(0, heard));
             } else if (Math.abs(e) > NUDGE_MS) {
                 try {
+                    ourSeekAt = SystemClock.elapsedRealtime();
                     player.seekTo(player.position() - e);     // a stutter: the music jumps to the pad
                 } catch (Throwable ignored) {
                 }
                 note(String.format(Locale.ROOT, "⇥ разлика %d ms — музиката скача при програмата", e));
             } else {
-                float r = Math.abs(e) < 25 ? 1f : 1f - Math.max(-0.04f, Math.min(0.04f, e / 2500f));
+                correcting = correcting ? Math.abs(e) > 6 : Math.abs(e) > 15;
+                float r = !correcting ? 1f : 1f - Math.max(-0.04f, Math.min(0.04f, e / 2500f));
                 if (Math.abs(r - rateNow) > 0.004f) {
                     rateNow = r;
                     player.rate(r);
@@ -2030,6 +2120,15 @@ final class BluetensMusicTab {
             if (p.link.shell.running) {
                 Integer was = strongest.get(p.link.mac);
                 strongest.put(p.link.mac, Math.max(was != null ? was : 0, p.link.shell.strength));
+            }
+        }
+        if (pulse != null) {
+            if (paused) {
+                pulse.frame(pausedPos, false, Integer.MIN_VALUE);
+            } else if (resyncing || aligning || padNs == 0) {
+                pulse.frame(pulse.now(), false, Integer.MIN_VALUE);   // the program is on its way: the picture waits
+            } else {
+                pulse.frame(padSongMs(), true, on ? heardMs() + mapDelta - padSongMs() : Integer.MIN_VALUE);
             }
         }
         headNow();
@@ -2295,6 +2394,10 @@ final class BluetensMusicTab {
      * latency, a file uses Android's figure for the music stream; 120 ms if neither is known.
      */
     int audioLatency() {
+        return measuredLatency() + speakerMs;
+    }
+
+    int measuredLatency() {
         if (player instanceof BluetensMedia.Tube && tube != null && tube.outLatencyMs > 0) {
             return tube.outLatencyMs;
         }
@@ -2397,6 +2500,21 @@ final class BluetensMusicTab {
         video.renderFull();
     }
 
+    /** A finger on the strip: while paused it moves the head; let go while playing → the program and music go there. */
+    void seekEnd(float f) {
+        if (paused || player == null || resyncing || !playing) {
+            seek(f);
+            return;
+        }
+        try {
+            int to = (int) (f * player.duration());
+            note(String.format(Locale.ROOT, "⇆ лентата: %.2f s — програмата оттам", to / 1000.0));
+            lastHeard = -1;
+            resync(Math.max(0, to));
+        } catch (Throwable ignored) {
+        }
+    }
+
     void seek(float f) {
         if (!paused || player == null) {
             return;
@@ -2412,6 +2530,12 @@ final class BluetensMusicTab {
     void resume() {
         if (!paused || player == null) {
             return;
+        }
+        if (player instanceof BluetensMedia.Tube) {
+            try {
+                pausedPos = player.position();               // moved in YouTube while paused: from there
+            } catch (Throwable ignored) {
+            }
         }
         v.startedAt += SystemClock.elapsedRealtime() - pausedAt;
         resync(Math.max(0, pausedPos));
@@ -3050,6 +3174,19 @@ final class BluetensMusicTab {
         }
     }
 
+    static final class Speaker implements XemsUi.OnStep {
+        final BluetensMusicTab m;
+
+        Speaker(BluetensMusicTab m) {
+            this.m = m;
+        }
+
+        @Override
+        public void onStep(int direction) {
+            m.speakerStep(direction);
+        }
+    }
+
     static final class Sync implements XemsUi.OnStep {
         final BluetensMusicTab m;
 
@@ -3073,6 +3210,11 @@ final class BluetensMusicTab {
         @Override
         public void onSeek(float fraction) {
             m.seek(fraction);
+        }
+
+        @Override
+        public void onSeekEnd(float fraction) {
+            m.seekEnd(fraction);
         }
     }
 

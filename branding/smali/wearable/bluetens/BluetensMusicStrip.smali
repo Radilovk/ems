@@ -36,10 +36,10 @@
     .registers 4
 
     .prologue
-    .line 57
+    .line 65
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 51
+    .line 59
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -48,12 +48,12 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->paint:Landroid/graphics/Paint;
 
-    .line 54
+    .line 62
     const/high16 v0, -0x40800000    # -1.0f
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->head:F
 
-    .line 58
+    .line 66
     return-void
 .end method
 
@@ -61,7 +61,7 @@
     .registers 2
 
     .prologue
-    .line 107
+    .line 115
     if-nez p0, :cond_6
 
     const v0, -0x1fb430
@@ -78,7 +78,7 @@
 
     goto :goto_5
 
-    .line 108
+    .line 116
     :cond_d
     const/4 v0, 0x2
 
@@ -98,7 +98,7 @@
     .registers 21
 
     .prologue
-    .line 79
+    .line 87
     const/4 v1, 0x0
 
     iget v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->head:F
@@ -115,7 +115,7 @@
 
     mul-float v10, v1, v2
 
-    .line 80
+    .line 88
     iget v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->windowMs:I
 
     int-to-float v1, v1
@@ -126,7 +126,7 @@
 
     sub-float v11, v10, v1
 
-    .line 81
+    .line 89
     move/from16 v0, p3
 
     int-to-float v1, v0
@@ -137,7 +137,7 @@
 
     div-float v12, v1, v2
 
-    .line 82
+    .line 90
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -148,7 +148,7 @@
 
     iget v13, v1, Landroid/util/DisplayMetrics;->density:F
 
-    .line 83
+    .line 91
     const/4 v1, 0x0
 
     move v9, v1
@@ -158,7 +158,7 @@
 
     if-ge v9, v1, :cond_d9
 
-    .line 84
+    .line 92
     move-object/from16 v0, p2
 
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->hits:Ljava/util/List;
@@ -181,7 +181,7 @@
 
     check-cast v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;
 
-    .line 85
+    .line 93
     iget v2, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->kind:I
 
     const/4 v3, 0x4
@@ -206,7 +206,7 @@
     :goto_50
     if-ne v3, v2, :cond_35
 
-    .line 88
+    .line 96
     iget v2, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->startMs:I
 
     move-object/from16 v0, p2
@@ -217,7 +217,7 @@
 
     int-to-float v4, v2
 
-    .line 89
+    .line 97
     const/high16 v2, 0x43480000    # 200.0f
 
     sub-float v2, v11, v2
@@ -236,12 +236,12 @@
 
     if-gtz v2, :cond_35
 
-    .line 92
+    .line 100
     sub-float v2, v4, v11
 
     mul-float/2addr v2, v12
 
-    .line 93
+    .line 101
     const/high16 v3, 0x40400000    # 3.0f
 
     mul-float/2addr v3, v13
@@ -266,7 +266,7 @@
 
     move-result v5
 
-    .line 94
+    .line 102
     const v3, 0x3da3d70a    # 0.08f
 
     const/high16 v6, 0x3f800000    # 1.0f
@@ -285,14 +285,14 @@
 
     sub-float v3, p4, v3
 
-    .line 95
+    .line 103
     cmpg-float v4, v4, v10
 
     if-gez v4, :cond_c6
 
     const/4 v4, 0x1
 
-    .line 96
+    .line 104
     :goto_97
     iget v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->kind:I
 
@@ -300,7 +300,7 @@
 
     move-result v6
 
-    .line 97
+    .line 105
     iget-object v7, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->paint:Landroid/graphics/Paint;
 
     if-nez v9, :cond_c8
@@ -316,7 +316,7 @@
     :goto_a9
     invoke-virtual {v7, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 98
+    .line 106
     add-float v4, v2, v5
 
     const/high16 v1, 0x40000000    # 2.0f
@@ -337,7 +337,7 @@
 
     goto/16 :goto_35
 
-    .line 85
+    .line 93
     :cond_c1
     const/4 v2, 0x0
 
@@ -350,13 +350,13 @@
 
     goto :goto_50
 
-    .line 95
+    .line 103
     :cond_c6
     const/4 v4, 0x0
 
     goto :goto_97
 
-    .line 97
+    .line 105
     :cond_c8
     if-eqz v4, :cond_d1
 
@@ -374,7 +374,7 @@
 
     goto :goto_cc
 
-    .line 83
+    .line 91
     :cond_d4
     add-int/lit8 v1, v9, 0x1
 
@@ -382,7 +382,7 @@
 
     goto/16 :goto_2a
 
-    .line 101
+    .line 109
     :cond_d9
     move/from16 v0, p3
 
@@ -392,14 +392,14 @@
 
     div-float/2addr v1, v2
 
-    .line 102
+    .line 110
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->paint:Landroid/graphics/Paint;
 
     sget v3, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 103
+    .line 111
     const/high16 v2, 0x3fc00000    # 1.5f
 
     mul-float/2addr v2, v13
@@ -426,7 +426,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 104
+    .line 112
     return-void
 .end method
 
@@ -434,14 +434,14 @@
     .registers 4
 
     .prologue
-    .line 73
+    .line 81
     const/4 v0, 0x6
 
     new-array v0, v0, [I
 
     fill-array-data v0, :array_10
 
-    .line 74
+    .line 82
     invoke-static {p0}, Ljava/lang/Math;->abs(I)I
 
     move-result v1
@@ -454,7 +454,7 @@
 
     return v0
 
-    .line 73
+    .line 81
     nop
 
     :array_10
@@ -474,13 +474,13 @@
     .registers 2
 
     .prologue
-    .line 67
+    .line 75
     iput p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->head:F
 
-    .line 68
+    .line 76
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->invalidate()V
 
-    .line 69
+    .line 77
     return-void
 .end method
 
@@ -488,17 +488,17 @@
     .registers 21
 
     .prologue
-    .line 113
+    .line 121
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->getWidth()I
 
     move-result v13
 
-    .line 114
+    .line 122
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->getHeight()I
 
     move-result v14
 
-    .line 115
+    .line 123
     move-object/from16 v0, p0
 
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->paint:Landroid/graphics/Paint;
@@ -507,7 +507,7 @@
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 116
+    .line 124
     move-object/from16 v0, p0
 
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->paint:Landroid/graphics/Paint;
@@ -516,7 +516,7 @@
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 117
+    .line 125
     int-to-float v1, v14
 
     const v2, 0x3df5c28f    # 0.12f
@@ -541,7 +541,7 @@
 
     move-result v6
 
-    .line 118
+    .line 126
     const/4 v2, 0x0
 
     const/4 v3, 0x0
@@ -560,24 +560,24 @@
 
     invoke-virtual/range {v1 .. v8}, Landroid/graphics/Canvas;->drawRoundRect(FFFFFFLandroid/graphics/Paint;)V
 
-    .line 119
+    .line 127
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->result:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
 
-    .line 120
+    .line 128
     if-eqz v3, :cond_48
 
     iget v1, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->musicMs:I
 
     if-gtz v1, :cond_49
 
-    .line 173
+    .line 181
     :cond_48
     :goto_48
     return-void
 
-    .line 123
+    .line 131
     :cond_49
     int-to-float v1, v14
 
@@ -585,12 +585,12 @@
 
     mul-float/2addr v1, v2
 
-    .line 124
+    .line 132
     int-to-float v2, v14
 
     sub-float v5, v2, v1
 
-    .line 125
+    .line 133
     int-to-float v2, v14
 
     const/high16 v4, 0x40000000    # 2.0f
@@ -599,7 +599,7 @@
 
     sub-float v6, v2, v1
 
-    .line 126
+    .line 134
     const/high16 v1, 0x3fc00000    # 1.5f
 
     int-to-float v2, v13
@@ -612,10 +612,10 @@
 
     move-result v2
 
-    .line 127
+    .line 135
     iget-object v4, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->hits:Ljava/util/List;
 
-    .line 128
+    .line 136
     move-object/from16 v0, p0
 
     iget v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->windowMs:I
@@ -628,12 +628,12 @@
 
     move v4, v13
 
-    .line 129
+    .line 137
     invoke-direct/range {v1 .. v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->drawWindow(Landroid/graphics/Canvas;Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;IFF)V
 
     goto :goto_48
 
-    .line 134
+    .line 142
     :cond_72
     const/4 v1, 0x1
 
@@ -641,22 +641,22 @@
 
     move-result v15
 
-    .line 135
+    .line 143
     new-array v0, v15, [F
 
     move-object/from16 v16, v0
 
-    .line 136
+    .line 144
     new-array v0, v15, [I
 
     move-object/from16 v17, v0
 
-    .line 137
+    .line 145
     new-array v0, v15, [F
 
     move-object/from16 v18, v0
 
-    .line 138
+    .line 146
     invoke-interface {v4}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v7
@@ -675,14 +675,14 @@
 
     check-cast v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;
 
-    .line 139
+    .line 147
     iget v8, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->kind:I
 
     const/4 v9, 0x4
 
     if-eq v8, v9, :cond_87
 
-    .line 142
+    .line 150
     iget v8, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->startMs:I
 
     iget v9, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;->songStartMs:I
@@ -703,12 +703,12 @@
 
     float-to-int v8, v8
 
-    .line 143
+    .line 151
     if-ltz v8, :cond_87
 
     if-ge v8, v15, :cond_87
 
-    .line 146
+    .line 154
     const v9, 0x3da3d70a    # 0.08f
 
     const/high16 v10, 0x3f800000    # 1.0f
@@ -723,14 +723,14 @@
 
     move-result v9
 
-    .line 147
+    .line 155
     iget v10, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->kind:I
 
     const/4 v11, 0x3
 
     if-ne v10, v11, :cond_c6
 
-    .line 148
+    .line 156
     aget v1, v18, v8
 
     invoke-static {v1, v9}, Ljava/lang/Math;->max(FF)F
@@ -741,7 +741,7 @@
 
     goto :goto_87
 
-    .line 149
+    .line 157
     :cond_c6
     aget v10, v16, v8
 
@@ -765,18 +765,18 @@
 
     if-ge v10, v11, :cond_87
 
-    .line 150
+    .line 158
     :cond_dc
     aput v9, v16, v8
 
-    .line 151
+    .line 159
     iget v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Hit;->kind:I
 
     aput v1, v17, v8
 
     goto :goto_87
 
-    .line 154
+    .line 162
     :cond_e3
     const/high16 v1, 0x3f800000    # 1.0f
 
@@ -784,7 +784,7 @@
 
     move-result v3
 
-    .line 155
+    .line 163
     const/4 v1, 0x0
 
     move v2, v1
@@ -792,17 +792,17 @@
     :goto_eb
     if-ge v2, v15, :cond_15a
 
-    .line 156
+    .line 164
     aget v1, v18, v2
 
-    .line 157
+    .line 165
     const/4 v7, 0x0
 
     cmpl-float v7, v1, v7
 
     if-lez v7, :cond_114
 
-    .line 158
+    .line 166
     move-object/from16 v0, p0
 
     iget-object v7, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->paint:Landroid/graphics/Paint;
@@ -817,7 +817,7 @@
 
     invoke-virtual {v7, v8}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 159
+    .line 167
     int-to-float v8, v2
 
     mul-float/2addr v1, v6
@@ -838,7 +838,7 @@
 
     invoke-virtual/range {v7 .. v12}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 161
+    .line 169
     :cond_114
     aget v1, v16, v2
 
@@ -848,7 +848,7 @@
 
     if-lez v1, :cond_152
 
-    .line 162
+    .line 170
     move-object/from16 v0, p0
 
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->paint:Landroid/graphics/Paint;
@@ -867,7 +867,7 @@
 
     invoke-virtual {v1, v7}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 163
+    .line 171
     int-to-float v8, v2
 
     aget v1, v16, v2
@@ -909,7 +909,7 @@
 
     invoke-virtual/range {v7 .. v12}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 155
+    .line 163
     :cond_152
     float-to-int v1, v3
 
@@ -919,13 +919,13 @@
 
     goto :goto_eb
 
-    .line 163
+    .line 171
     :cond_156
     const v1, 0x3ecccccd    # 0.4f
 
     goto :goto_140
 
-    .line 166
+    .line 174
     :cond_15a
     move-object/from16 v0, p0
 
@@ -943,7 +943,7 @@
 
     if-gtz v1, :cond_48
 
-    .line 167
+    .line 175
     const/high16 v1, 0x3f800000    # 1.0f
 
     move-object/from16 v0, p0
@@ -958,7 +958,7 @@
 
     mul-float v4, v1, v2
 
-    .line 168
+    .line 176
     move-object/from16 v0, p0
 
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->paint:Landroid/graphics/Paint;
@@ -973,7 +973,7 @@
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 169
+    .line 177
     const/4 v2, 0x0
 
     const/4 v3, 0x0
@@ -988,7 +988,7 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 170
+    .line 178
     move-object/from16 v0, p0
 
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->paint:Landroid/graphics/Paint;
@@ -997,7 +997,7 @@
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 171
+    .line 179
     const/high16 v1, 0x3fc00000    # 1.5f
 
     sub-float v2, v4, v1
@@ -1029,7 +1029,7 @@
 
     const/4 v0, 0x1
 
-    .line 37
+    .line 40
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->seek:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip$Seek;
 
     if-eqz v2, :cond_c
@@ -1043,31 +1043,29 @@
     :cond_c
     move v0, v1
 
-    .line 46
+    .line 54
     :cond_d
     :goto_d
     return v0
 
-    .line 40
+    .line 43
     :cond_e
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v2
 
-    .line 41
+    .line 44
     if-eqz v2, :cond_19
 
     const/4 v3, 0x2
 
     if-eq v2, v3, :cond_19
 
-    if-ne v2, v0, :cond_34
+    if-ne v2, v0, :cond_3c
 
-    .line 43
+    .line 46
     :cond_19
-    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->seek:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip$Seek;
-
-    const/4 v2, 0x0
+    const/4 v1, 0x0
 
     const/high16 v3, 0x3f800000    # 1.0f
 
@@ -1087,16 +1085,30 @@
 
     move-result v3
 
-    invoke-static {v2, v3}, Ljava/lang/Math;->max(FF)F
+    invoke-static {v1, v3}, Ljava/lang/Math;->max(FF)F
 
-    move-result v2
+    move-result v1
 
-    invoke-interface {v1, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip$Seek;->onSeek(F)V
+    .line 47
+    if-ne v2, v0, :cond_36
+
+    .line 48
+    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->seek:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip$Seek;
+
+    invoke-interface {v2, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip$Seek;->onSeekEnd(F)V
 
     goto :goto_d
 
-    .line 46
-    :cond_34
+    .line 50
+    :cond_36
+    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->seek:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip$Seek;
+
+    invoke-interface {v2, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip$Seek;->onSeek(F)V
+
+    goto :goto_d
+
+    .line 54
+    :cond_3c
     if-eqz v2, :cond_d
 
     move v0, v1
@@ -1108,10 +1120,10 @@
     .registers 2
 
     .prologue
-    .line 32
+    .line 35
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->seek:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip$Seek;
 
-    .line 33
+    .line 36
     return-void
 .end method
 
@@ -1119,18 +1131,18 @@
     .registers 3
 
     .prologue
-    .line 61
+    .line 69
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->result:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Result;
 
-    .line 62
+    .line 70
     const/high16 v0, -0x40800000    # -1.0f
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->head:F
 
-    .line 63
+    .line 71
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->invalidate()V
 
-    .line 64
+    .line 72
     return-void
 .end method
 
@@ -1138,12 +1150,12 @@
     .registers 2
 
     .prologue
-    .line 27
+    .line 30
     iput p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->windowMs:I
 
-    .line 28
+    .line 31
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip;->invalidate()V
 
-    .line 29
+    .line 32
     return-void
 .end method

@@ -149,8 +149,7 @@ public class SimBluetensMusic {
         call(page, "fillPrograms");
         call(page, "render");
         call(music, "renderClock");
-        Object nowStrip = get(music, "now");
-        nowStrip.getClass().getMethod("head", float.class).invoke(nowStrip, 0.35f);
+        pulseAt(music, 0, 35);
         Object all = get(music, "strip");
         all.getClass().getMethod("head", float.class).invoke(all, 0.35f);
         Ui.real(500);
@@ -160,8 +159,27 @@ public class SimBluetensMusic {
         call(page, "fillPrograms");
         call(page, "render");
         call(music, "renderClock");
+        pulseAt(music, 2, -60);
         Ui.real(500);
         Ui.shot(Ui.root(a), "rhythm-run-yt");
+        Ui.dump(Ui.root(a), "rhythm-run-yt");
+    }
+
+    /** The impulse picture frozen on a hit of {@code kind}, ~20 s in; the sound {@code sound} ms off. */
+    static void pulseAt(Object music, int kind, int sound) throws Exception {
+        Object pulse = get(music, "pulse");
+        Object r = get(pulse, "result");
+        int at = 20000;
+        if (r != null) {
+            for (Object h : (List<?>) get(r, "hits")) {
+                int s = (Integer) get(h, "startMs");
+                if (s >= 20000 && (Integer) get(h, "kind") == kind) {
+                    at = s + 15;
+                    break;
+                }
+            }
+        }
+        pulse.getClass().getMethod("frame", int.class, boolean.class, int.class).invoke(pulse, at, false, sound);
     }
 
     /** A song the way BluetensMusic.analyse makes it: live-played beat, a quiet intro, chorus every 30 s. */

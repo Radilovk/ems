@@ -157,6 +157,7 @@ WEARABLE_JAVA=(
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/bluetens/BluetensSyncCheck.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/bluetens/BluetensMedia.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/bluetens/BluetensMusicStrip.java"
+  "${JAVA_SRC}/com/isaigu/gymapp/wearable/bluetens/BluetensPulseView.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/bluetens/BluetensMusicPick.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/bluetens/BluetensMusicTab.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/bluetens/BluetensScreen.java"

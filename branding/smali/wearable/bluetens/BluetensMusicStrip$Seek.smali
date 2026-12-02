@@ -17,3 +17,6 @@
 # virtual methods
 .method public abstract onSeek(F)V
 .end method
+
+.method public abstract onSeekEnd(F)V
+.end method

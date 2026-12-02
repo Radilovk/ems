@@ -17,6 +17,9 @@ import java.util.List;
 public final class BluetensMusicStrip extends View {
     public interface Seek {
         void onSeek(float fraction);
+
+        /** The finger lifted there. */
+        void onSeekEnd(float fraction);
     }
 
     private Seek seek;
@@ -40,7 +43,12 @@ public final class BluetensMusicStrip extends View {
         int a = e.getActionMasked();
         if (a == android.view.MotionEvent.ACTION_DOWN || a == android.view.MotionEvent.ACTION_MOVE
                 || a == android.view.MotionEvent.ACTION_UP) {
-            seek.onSeek(Math.max(0f, Math.min(1f, e.getX() / getWidth())));
+            float f = Math.max(0f, Math.min(1f, e.getX() / getWidth()));
+            if (a == android.view.MotionEvent.ACTION_UP) {
+                seek.onSeekEnd(f);
+            } else {
+                seek.onSeek(f);
+            }
             return true;
         }
         return a == android.view.MotionEvent.ACTION_DOWN;

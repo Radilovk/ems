@@ -312,6 +312,21 @@ clock ("Проверявам синхрона…" → "Синхрон ✓ ±n м
   map offsets read to ±10 ms; silence → no verdict); `sh scripts/bluetens/yt-learn/run.sh` (real Chromium: learned at
   3×, then heard live at 1× and 1.03× — map − sound 20 ms, within one bucket).
 
+### Seeing the impulses, moving, pausing, the speaker (1.1.618-ai)
+- **The impulse picture** (`BluetensPulseView`, owner: "see, not only feel, whether there is a delay") — by the pad's
+  program clock (`padSongMs`), never by the sound: an orb that flashes with each impulse (kind colour, size = strength,
+  a ring per pulse, "50 Hz · бас" inside) and a lane of the coming impulses toward a "now" line (Hz over the bars);
+  ♪ marks where the music is against them (green ≤ 40 ms, amber beyond, with ms). A song: it is the picture
+  (in place of the old "now" strip); a clip: under the video (video 282 dp). The legend names the frequencies
+  (bass 50 Hz, punch 100 Hz, highs 1 kHz).
+- **YouTube's own controls**: paused there (state READY for 3 ticks, not within 1.5 s of our own start) → the pads
+  pause; played there while paused → resume from the clip's position (resync). A jump of the clip the watch did not
+  make (> 450 ms off the expected progress, not within 0.8 s of our nudge or 1.5 s of the start) → the program from
+  there. The strip: lifting the finger while playing → the program and the music from there (`seekEnd`).
+- **🔈 Колонка −/+** (people pane, 10 ms steps, −300…+600, pref `bt_speaker_ms`): added to the measured audio latency
+  while it plays; the music moves to it by speed. The speed correction now starts at 15 ms and stops at 6 ms
+  (was a 25 ms dead band), so a 10 ms step is followed.
+
 ## Notes
 - Legal: talking to the device for interoperability is normally allowed; copying the vendor's programs or app
   code is not. The owner decided (2026-10-14) to ship the Bluetens app's program files and catalog in XEMS

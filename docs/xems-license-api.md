@@ -223,3 +223,10 @@ signature = ECDSA P-256, SHA-256, DER; подписва се ASCII низът ba
 (лиценза). **Не вижда:** костюма Bodytech (`BtSettingsSection` / `SuitStandard.unlocked()`), гривната Xiaomi Band и
 гласовото управление (само с модул от лиценза — `needsBand()` / `AI`), **експорта и импорта на данни** и профила / костюмите
 (само в админ настройка, `XemsLocalStore.isAdminSession()`). Отключен (админ настройка) вижда всичко.
+
+## YouTube impulse maps (Bluetens "Ритъм", 1.1.616 — deployed 2026-12-02)
+`server/src/maps.js`, D1 `yt_maps` (migration 0021). A map = what the tablet's music engine heard in a clip (BluetensMaps
+"XBM1": per 20 ms level / rhythm / tone, 4 B a step), never sound.
+- `GET /v1/maps/yt/<11-char id>` → the map (`application/octet-stream`) or 404 — public; counts `uses`.
+- `PUT /v1/maps/yt/<id>` body = the map; headers `X-Xems-Token` (the tablet's licence token, verified) and
+  `X-Xems-Device`; ≤ 1.9 MB, shape checked (`mapOk`), 60 a day per device; a newer learning replaces the older.

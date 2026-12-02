@@ -1311,7 +1311,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L157 ## 1.1.445 — ring ± with muscles marked: same as the chip slide
   - L164 ## 1.1.449 — every muscle marked from a 0 start, the suit's link on the board
 
-`docs/xems-license-api.md` (226L)
+`docs/xems-license-api.md` (233L)
   - L1 # XEMS — лиценз, отключване на модули и обновяване (клиент v1.1.85)
   - L5 ## Модули
   - L24 ## Настройка на таблет (админ) и потребителски режим
@@ -1328,6 +1328,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L204 ## Проверки (без Android)
   - L210 ## Обновяване на таблета (1.1.588-ai, owner 2026-11-26)
   - L220 ### Какво вижда заключен таблет в Настройки (owner, 2026-11-26, 1.1.589-ai)
+  - L227 ## YouTube impulse maps (Bluetens "Ритъм", 1.1.616 — deployed 2026-12-02)
 
 `docs/xems-mastogo.md` (233L)
   - L1 # MASTOGO H-024B (DOMAS / PNrelief) — BLE protocol

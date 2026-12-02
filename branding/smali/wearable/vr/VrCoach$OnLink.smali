@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 238
+    .line 298
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,21 +34,21 @@
     .registers 3
 
     .prologue
-    .line 242
+    .line 302
     :try_start_0
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->onLink()V
     :try_end_3
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_3} :catch_4
 
-    .line 246
+    .line 306
     :goto_3
     return-void
 
-    .line 243
+    .line 303
     :catch_4
     move-exception v0
 
-    .line 244
+    .line 304
     const-string v1, "VrCoach.link"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V

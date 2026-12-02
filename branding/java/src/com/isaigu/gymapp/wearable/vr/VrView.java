@@ -42,6 +42,8 @@ public final class VrView {
     public final int[] kind = new int[MAX_ELEMS];
     public final int[] eflags = new int[MAX_ELEMS];
     public final int[][] elem = new int[MAX_ELEMS][3];
+    /** Built from the layer's pose (a game without our VIEW, e.g. boxing): no game commands, no things flying. */
+    public boolean layer;
     /** System.nanoTime() / 1e6 when it arrived. */
     public long atMs;
 

@@ -48,6 +48,11 @@ public final class VrCoachOverlay {
     private static TextView emsStart;
     private static TextView gPause;
     private static TextView gResume;
+    private static TextView cueBoth;
+    private static TextView cueL;
+    private static TextView cueR;
+    private static TextView middle;
+    private static TextView sayPraise;
     private static Context app;
     private static Refresh refresh;
 
@@ -143,14 +148,21 @@ public final class VrCoachOverlay {
         gResume = btn(c, tr("▶ Игра", "▶ Game"), XemsUi.PRIMARY, Click.RESUME);
         game.addView(gPause);
         game.addView(gResume);
+        game.addView(cueBoth = btn(c, tr("📳 Двете", "📳 Both"), XemsUi.SECONDARY, Click.CUE));
         r1.addView(game, XemsUi.weight(1f, 6, c));
         card.addView(r1, XemsUi.matchWrap(c, 8));
         LinearLayout r2 = XemsUi.horizontal(c);
         r2.addView(btn(c, tr("⌖ Центрирай", "⌖ Centre"), XemsUi.SECONDARY, Click.RECENTER), XemsUi.weight(1f, 0, c));
-        r2.addView(btn(c, tr("◎ Средата", "◎ Middle"), XemsUi.SECONDARY, Click.MIDDLE), XemsUi.weight(1f, 6, c));
+        FrameLayout mid = new FrameLayout(c);
+        mid.addView(middle = btn(c, tr("◎ Средата", "◎ Middle"), XemsUi.SECONDARY, Click.MIDDLE));
+        mid.addView(cueL = btn(c, tr("📳 Лява", "📳 Left"), XemsUi.SECONDARY, Click.CUE_L));
+        r2.addView(mid, XemsUi.weight(1f, 6, c));
         card.addView(r2, XemsUi.matchWrap(c, 6));
         LinearLayout r3 = XemsUi.horizontal(c);
-        r3.addView(btn(c, tr("👍 Браво!", "👍 Great!"), XemsUi.SECONDARY, Click.PRAISE), XemsUi.weight(1f, 0, c));
+        FrameLayout praise = new FrameLayout(c);
+        praise.addView(sayPraise = btn(c, tr("👍 Браво!", "👍 Great!"), XemsUi.SECONDARY, Click.PRAISE));
+        praise.addView(cueR = btn(c, tr("📳 Дясна", "📳 Right"), XemsUi.SECONDARY, Click.CUE_R));
+        r3.addView(praise, XemsUi.weight(1f, 0, c));
         r3.addView(btn(c, tr("↩ XEMS", "↩ XEMS"), XemsUi.GHOST, Click.BACK), XemsUi.weight(1f, 6, c));
         card.addView(r3, XemsUi.matchWrap(c, 6));
         root.addView(card);
@@ -195,8 +207,14 @@ public final class VrCoachOverlay {
         emsStart.setVisibility(running ? View.INVISIBLE : View.VISIBLE);
         VrView v = VrCoach.view();
         boolean paused = v != null && v.paused();
-        gPause.setVisibility(paused ? View.INVISIBLE : View.VISIBLE);
-        gResume.setVisibility(paused ? View.VISIBLE : View.INVISIBLE);
+        boolean box = v != null && v.layer;
+        gPause.setVisibility(!box && !paused ? View.VISIBLE : View.INVISIBLE);
+        gResume.setVisibility(!box && paused ? View.VISIBLE : View.INVISIBLE);
+        cueBoth.setVisibility(box ? View.VISIBLE : View.INVISIBLE);
+        middle.setVisibility(box ? View.INVISIBLE : View.VISIBLE);
+        cueL.setVisibility(box ? View.VISIBLE : View.INVISIBLE);
+        sayPraise.setVisibility(box ? View.INVISIBLE : View.VISIBLE);
+        cueR.setVisibility(box ? View.VISIBLE : View.INVISIBLE);
         String a = VrTwinView.alert(v, true);
         bubble.setBackgroundDrawable(XemsUi.rounded(a != null ? XemsUi.AMBER : v != null ? XemsUi.GO : VrPanel.TINT,
                 XemsUi.dp(app, 28), 0, 0));
@@ -234,7 +252,7 @@ public final class VrCoachOverlay {
 
     static final class Click implements View.OnClickListener {
         static final int FOLD = 0, UNFOLD = 1, CLOSE = 2, EMS = 3, PAUSE = 4, RESUME = 5, RECENTER = 6, MIDDLE = 7,
-                PRAISE = 8, BACK = 9;
+                PRAISE = 8, BACK = 9, CUE = 10, CUE_L = 11, CUE_R = 12;
         private final int what;
 
         Click(int what) {
@@ -270,7 +288,16 @@ public final class VrCoachOverlay {
                         ok = VrCoach.send(VrWire.CMD_PAUSE, 0, 0, null);
                         break;
                     case RECENTER:
-                        ok = VrCoach.send(VrWire.CMD_RECENTER, 0, 0, null);
+                        ok = VrCoach.centreTwin() || VrCoach.send(VrWire.CMD_RECENTER, 0, 0, null);
+                        break;
+                    case CUE:
+                        ok = VrCoach.buzz(VrWire.HAND_BOTH, 2);
+                        break;
+                    case CUE_L:
+                        ok = VrCoach.buzz(VrWire.HAND_LEFT, 1);
+                        break;
+                    case CUE_R:
+                        ok = VrCoach.buzz(VrWire.HAND_RIGHT, 1);
                         break;
                     case MIDDLE:
                         ok = VrCoach.send(VrWire.CMD_MARK, 1, 0, null);

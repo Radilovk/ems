@@ -27,6 +27,16 @@
 
 .field private static activity:Landroid/app/Activity;
 
+.field private static boxBig:Landroid/widget/TextView;
+
+.field private static boxCue:Landroid/widget/TextView;
+
+.field private static boxPace:Landroid/widget/TextView;
+
+.field private static boxSec:Landroid/widget/LinearLayout;
+
+.field private static boxTaken:Landroid/widget/TextView;
+
 .field private static ceiling:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
 .field private static ceilingHint:Landroid/widget/TextView;
@@ -41,9 +51,17 @@
 
 .field private static gStart:Landroid/widget/TextView;
 
+.field private static gameSec:Landroid/widget/LinearLayout;
+
+.field private static middleBtn:Landroid/view/View;
+
 .field private static numbers:Landroid/widget/TextView;
 
+.field private static placeHint:Landroid/widget/TextView;
+
 .field private static refresh:Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Refresh;
+
+.field private static saySec:Landroid/widget/LinearLayout;
 
 .field private static sent:Landroid/widget/TextView;
 
@@ -189,7 +207,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->SAY:[[Ljava/lang/String;
 
-    .line 304
+    .line 398
     new-instance v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$ClearSent;
 
     invoke-direct {v0}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$ClearSent;-><init>()V
@@ -203,7 +221,7 @@
     .registers 1
 
     .prologue
-    .line 63
+    .line 73
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -219,7 +237,37 @@
     return-object v0
 .end method
 
-.method static synthetic access$100()Landroid/app/Activity;
+.method static synthetic access$100()Landroid/widget/TextView;
+    .registers 1
+
+    .prologue
+    .line 33
+    sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxCue:Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method static synthetic access$1000()Landroid/os/Handler;
+    .registers 1
+
+    .prologue
+    .line 33
+    sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->MAIN:Landroid/os/Handler;
+
+    return-object v0
+.end method
+
+.method static synthetic access$1102(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
+    .registers 1
+
+    .prologue
+    .line 33
+    sput-object p0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxSec:Landroid/widget/LinearLayout;
+
+    return-object p0
+.end method
+
+.method static synthetic access$200()Landroid/app/Activity;
     .registers 1
 
     .prologue
@@ -229,7 +277,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$200(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+.method static synthetic access$300(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
     .prologue
@@ -241,7 +289,17 @@
     return-object v0
 .end method
 
-.method static synthetic access$300(Ljava/lang/String;)V
+.method static synthetic access$400(Ljava/lang/String;)V
+    .registers 1
+
+    .prologue
+    .line 33
+    invoke-static {p0}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->flashCue(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$500(Ljava/lang/String;)V
     .registers 1
 
     .prologue
@@ -251,7 +309,7 @@
     return-void
 .end method
 
-.method static synthetic access$400()Lcom/isaigu/gymapp/wearable/vr/VrTwinView;
+.method static synthetic access$600()Lcom/isaigu/gymapp/wearable/vr/VrTwinView;
     .registers 1
 
     .prologue
@@ -261,7 +319,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$402(Lcom/isaigu/gymapp/wearable/vr/VrTwinView;)Lcom/isaigu/gymapp/wearable/vr/VrTwinView;
+.method static synthetic access$602(Lcom/isaigu/gymapp/wearable/vr/VrTwinView;)Lcom/isaigu/gymapp/wearable/vr/VrTwinView;
     .registers 1
 
     .prologue
@@ -271,7 +329,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$500()Lcom/isaigu/gymapp/widget/XemsUi$Shell;
+.method static synthetic access$700()Lcom/isaigu/gymapp/widget/XemsUi$Shell;
     .registers 1
 
     .prologue
@@ -281,7 +339,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$502(Lcom/isaigu/gymapp/widget/XemsUi$Shell;)Lcom/isaigu/gymapp/widget/XemsUi$Shell;
+.method static synthetic access$702(Lcom/isaigu/gymapp/widget/XemsUi$Shell;)Lcom/isaigu/gymapp/widget/XemsUi$Shell;
     .registers 1
 
     .prologue
@@ -291,7 +349,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$600()V
+.method static synthetic access$800()V
     .registers 0
 
     .prologue
@@ -301,7 +359,7 @@
     return-void
 .end method
 
-.method static synthetic access$700()Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Refresh;
+.method static synthetic access$900()Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Refresh;
     .registers 1
 
     .prologue
@@ -311,7 +369,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$702(Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Refresh;)Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Refresh;
+.method static synthetic access$902(Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Refresh;)Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Refresh;
     .registers 1
 
     .prologue
@@ -321,13 +379,358 @@
     return-object p0
 .end method
 
-.method static synthetic access$800()Landroid/os/Handler;
-    .registers 1
+.method private static boxSection(Landroid/app/Activity;)Landroid/widget/LinearLayout;
+    .registers 11
 
     .prologue
-    .line 33
-    sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->MAIN:Landroid/os/Handler;
+    const/4 v9, 0x4
 
+    const/4 v8, 0x1
+
+    const/4 v7, -0x2
+
+    const/high16 v6, 0x3f800000    # 1.0f
+
+    const/4 v5, 0x0
+
+    .line 237
+    invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
+
+    move-result-object v0
+
+    .line 238
+    invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
+
+    move-result-object v1
+
+    .line 239
+    const/16 v2, 0x10
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 240
+    const-string v2, "\u0420\u0443\u043d\u0434\u044a\u0442"
+
+    const-string v3, "The round"
+
+    invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->label(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v2
+
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v3, v5, v7, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 242
+    const-string v2, "\u21ba \u041d\u043e\u0432 \u0440\u0443\u043d\u0434"
+
+    const-string v3, "\u21ba New round"
+
+    invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const v3, -0xa39440
+
+    invoke-static {p0, v2, v5, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->chip(Landroid/content/Context;Ljava/lang/String;ZI)Landroid/widget/TextView;
+
+    move-result-object v2
+
+    .line 243
+    new-instance v3, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;
+
+    const/16 v4, 0x11
+
+    invoke-direct {v3, v4}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;-><init>(I)V
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 244
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 245
+    const/16 v2, 0xe
+
+    invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 246
+    invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
+
+    move-result-object v1
+
+    .line 247
+    const/16 v2, 0x50
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 248
+    const-string v2, ""
+
+    const/high16 v3, 0x41d00000    # 26.0f
+
+    sget v4, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
+
+    invoke-static {p0, v2, v3, v4, v8}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
+
+    move-result-object v2
+
+    sput-object v2, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxBig:Landroid/widget/TextView;
+
+    .line 249
+    sget-object v2, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxBig:Landroid/widget/TextView;
+
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v3, v5, v7, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 250
+    const-string v2, ""
+
+    const/high16 v3, 0x41700000    # 15.0f
+
+    sget v4, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
+
+    invoke-static {p0, v2, v3, v4, v8}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
+
+    move-result-object v2
+
+    sput-object v2, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxPace:Landroid/widget/TextView;
+
+    .line 251
+    sget-object v2, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxPace:Landroid/widget/TextView;
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 252
+    invoke-static {p0, v9}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 253
+    const-string v1, ""
+
+    const/high16 v2, 0x41600000    # 14.0f
+
+    sget v3, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
+
+    invoke-static {p0, v1, v2, v3, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    sput-object v1, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxTaken:Landroid/widget/TextView;
+
+    .line 254
+    sget-object v1, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxTaken:Landroid/widget/TextView;
+
+    const/4 v2, 0x2
+
+    invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 256
+    invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
+
+    move-result-object v1
+
+    .line 257
+    const/16 v2, 0x10
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 258
+    const-string v2, "\u0421\u0438\u0433\u043d\u0430\u043b \u0432 \u0440\u044a\u043a\u0430\u0442\u0430 (\u0432\u0438\u0431\u0440\u0438\u0440\u0430)"
+
+    const-string v3, "Cue in the hand (vibrates)"
+
+    invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->label(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v2
+
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v3, v5, v7, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 260
+    const-string v2, ""
+
+    const/high16 v3, 0x41480000    # 12.5f
+
+    sget v4, Lcom/isaigu/gymapp/widget/XemsUi;->GO_TEXT:I
+
+    invoke-static {p0, v2, v3, v4, v8}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
+
+    move-result-object v2
+
+    sput-object v2, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxCue:Landroid/widget/TextView;
+
+    .line 261
+    sget-object v2, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxCue:Landroid/widget/TextView;
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 262
+    const/16 v2, 0xe
+
+    invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 263
+    invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
+
+    move-result-object v1
+
+    .line 264
+    const-string v2, "\ud83d\udcf3 \u041b\u044f\u0432\u0430"
+
+    const-string v3, "\ud83d\udcf3 Left"
+
+    invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const/16 v3, 0x12
+
+    invoke-static {p0, v2, v3}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->small(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/TextView;
+
+    move-result-object v2
+
+    invoke-static {v6, v5, p0}, Lcom/isaigu/gymapp/widget/XemsUi;->weight(FILandroid/content/Context;)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 265
+    const-string v2, "\ud83d\udcf3\ud83d\udcf3 \u0414\u0432\u0435\u0442\u0435"
+
+    const-string v3, "\ud83d\udcf3\ud83d\udcf3 Both"
+
+    invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const/16 v3, 0x14
+
+    invoke-static {p0, v2, v3}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->small(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/TextView;
+
+    move-result-object v2
+
+    const/16 v3, 0x8
+
+    invoke-static {v6, v3, p0}, Lcom/isaigu/gymapp/widget/XemsUi;->weight(FILandroid/content/Context;)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 266
+    const-string v2, "\ud83d\udcf3 \u0414\u044f\u0441\u043d\u0430"
+
+    const-string v3, "\ud83d\udcf3 Right"
+
+    invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const/16 v3, 0x13
+
+    invoke-static {p0, v2, v3}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->small(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/TextView;
+
+    move-result-object v2
+
+    const/16 v3, 0x8
+
+    invoke-static {v6, v3, p0}, Lcom/isaigu/gymapp/widget/XemsUi;->weight(FILandroid/content/Context;)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 267
+    const/4 v2, 0x6
+
+    invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 268
+    const-string v1, "\u0423\u0433\u043e\u0432\u043e\u0440\u0435\u0442\u0435 \u0437\u043d\u0430\u043a\u0430 \u043f\u0440\u0435\u0434\u0438 \u0440\u0443\u043d\u0434\u0430: \u043b\u044f\u0432\u0430 / \u0434\u044f\u0441\u043d\u0430 = \u0443\u0434\u0430\u0440\u0438 \u0441 \u043d\u0435\u044f, \u0434\u0432\u0435\u0442\u0435 = \u0433\u0430\u0440\u0434 \u0438 \u043d\u0430\u0437\u0430\u0434"
+
+    const-string v2, "Agree on it before the round: left / right = punch with it, both = guard up and step back"
+
+    invoke-static {v1, v2}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const/high16 v2, 0x41400000    # 12.0f
+
+    sget v3, Lcom/isaigu/gymapp/widget/XemsUi;->HINT:I
+
+    invoke-static {p0, v1, v2, v3, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    .line 270
+    invoke-static {p0, v9}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v2
+
+    .line 268
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 271
+    const-string v1, "\ud83d\udc4a \u0423\u0434\u0430\u0440 \u0432\u044a\u0432 VR \u2014 \u0441\u0438\u043b\u0430 \u0438 \u0443\u0441\u0435\u0449\u0430\u043d\u0435"
+
+    const-string v2, "\ud83d\udc4a VR hit \u2014 strength and feel"
+
+    invoke-static {v1, v2}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const/16 v2, 0x15
+
+    invoke-static {p0, v1, v2}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->small(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    .line 272
+    const/16 v2, 0xa
+
+    invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 273
     return-object v0
 .end method
 
@@ -345,25 +748,25 @@
 
     const/4 v1, 0x0
 
-    .line 82
+    .line 92
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->isShown()Z
 
     move-result v0
 
     if-eqz v0, :cond_e
 
-    .line 212
+    .line 230
     :goto_d
     return-void
 
-    .line 85
+    .line 95
     :cond_e
     sput-object p0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->activity:Landroid/app/Activity;
 
-    .line 86
+    .line 96
     invoke-static {p0}, Lcom/isaigu/gymapp/wearable/vr/VrSettings;->load(Landroid/content/Context;)V
 
-    .line 87
+    .line 97
     const-string v0, "\u041f\u0443\u043b\u0442 VR"
 
     const-string v3, "VR coach"
@@ -380,18 +783,18 @@
 
     move-result-object v5
 
-    .line 88
+    .line 98
     sput-object v5, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->shell:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
-    .line 89
+    .line 99
     invoke-static {v5}, Lcom/isaigu/gymapp/widget/XemsUi;->fullScreen(Lcom/isaigu/gymapp/widget/XemsUi$Shell;)V
 
-    .line 90
+    .line 100
     iget-object v0, v5, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->info:Landroid/widget/TextView;
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 91
+    .line 101
     iget-object v0, v5, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->info:Landroid/widget/TextView;
 
     new-instance v3, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;
@@ -400,7 +803,7 @@
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 92
+    .line 102
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -411,7 +814,7 @@
 
     iget v0, v0, Landroid/util/DisplayMetrics;->heightPixels:I
 
-    .line 93
+    .line 103
     int-to-float v0, v0
 
     const v3, 0x3f3d70a4    # 0.74f
@@ -420,30 +823,30 @@
 
     float-to-int v0, v0
 
-    .line 95
+    .line 105
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v6
 
-    .line 96
+    .line 106
     invoke-virtual {v6, v1}, Landroid/widget/LinearLayout;->setBaselineAligned(Z)V
 
-    .line 99
+    .line 109
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v3
 
-    .line 100
+    .line 110
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v4
 
-    .line 101
+    .line 111
     const/16 v7, 0x10
 
     invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 102
+    .line 112
     const-string v7, ""
 
     const/high16 v8, 0x41b00000    # 22.0f
@@ -456,7 +859,7 @@
 
     sput-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->state:Landroid/widget/TextView;
 
-    .line 103
+    .line 113
     sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->state:Landroid/widget/TextView;
 
     new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
@@ -465,7 +868,7 @@
 
     invoke-virtual {v4, v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 104
+    .line 114
     const-string v7, ""
 
     const/high16 v8, 0x41600000    # 14.0f
@@ -478,29 +881,29 @@
 
     sput-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->numbers:Landroid/widget/TextView;
 
-    .line 105
+    .line 115
     sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->numbers:Landroid/widget/TextView;
 
     invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 106
+    .line 116
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 107
+    .line 117
     new-instance v4, Lcom/isaigu/gymapp/wearable/vr/VrTwinView;
 
     invoke-direct {v4, p0, v1}, Lcom/isaigu/gymapp/wearable/vr/VrTwinView;-><init>(Landroid/content/Context;Z)V
 
     sput-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->twin:Lcom/isaigu/gymapp/wearable/vr/VrTwinView;
 
-    .line 108
+    .line 118
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v7, -0x1
 
     invoke-direct {v4, v7, v1, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 109
+    .line 119
     const/high16 v7, 0x41000000    # 8.0f
 
     invoke-static {p0, v7}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -509,12 +912,12 @@
 
     iput v7, v4, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 110
+    .line 120
     sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->twin:Lcom/isaigu/gymapp/wearable/vr/VrTwinView;
 
     invoke-virtual {v3, v7, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 111
+    .line 121
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const v7, 0x3faccccd    # 1.35f
@@ -523,40 +926,40 @@
 
     invoke-virtual {v6, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 114
+    .line 124
     new-instance v3, Landroid/widget/ScrollView;
 
     invoke-direct {v3, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 115
+    .line 125
     invoke-virtual {v3, v1}, Landroid/widget/ScrollView;->setVerticalScrollBarEnabled(Z)V
 
-    .line 116
+    .line 126
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
-    move-result-object v7
+    move-result-object v4
 
-    .line 117
-    invoke-virtual {v3, v7}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+    .line 127
+    invoke-virtual {v3, v4}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
 
-    .line 118
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+    .line 128
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v4, v1, v0, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v7, v1, v0, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 119
+    .line 129
     const/high16 v0, 0x41a00000    # 20.0f
 
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v0
 
-    iput v0, v4, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    iput v0, v7, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 120
-    invoke-virtual {v6, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 130
+    invoke-virtual {v6, v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 122
+    .line 132
     const-string v0, "\u041a\u043e\u0441\u0442\u044e\u043c"
 
     const-string v3, "Suit"
@@ -569,100 +972,100 @@
 
     move-result-object v0
 
-    invoke-virtual {v7, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 123
+    .line 133
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 124
+    .line 134
     const/16 v3, 0x10
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 125
+    .line 135
     new-instance v3, Landroid/widget/FrameLayout;
 
     invoke-direct {v3, p0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 126
-    const-string v4, "\u275a\u275a \u0421\u043f\u0440\u0438 \u0415\u041c\u0421"
+    .line 136
+    const-string v7, "\u275a\u275a \u0421\u043f\u0440\u0438 \u0415\u041c\u0421"
 
     const-string v8, "\u275a\u275a Stop EMS"
 
-    invoke-static {v4, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v7
 
     const/4 v8, 0x4
 
-    invoke-static {p0, v4, v8}, Lcom/isaigu/gymapp/widget/XemsUi;->button(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
+    invoke-static {p0, v7, v8}, Lcom/isaigu/gymapp/widget/XemsUi;->button(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
 
-    move-result-object v4
+    move-result-object v7
 
-    sput-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->emsStop:Landroid/widget/TextView;
+    sput-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->emsStop:Landroid/widget/TextView;
 
-    .line 127
-    sget-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->emsStop:Landroid/widget/TextView;
+    .line 137
+    sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->emsStop:Landroid/widget/TextView;
 
     new-instance v8, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;
 
     invoke-direct {v8, v11}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;-><init>(I)V
 
-    invoke-virtual {v4, v8}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 128
-    const-string v4, "\u25b6 \u041f\u0443\u0441\u043d\u0438 \u0415\u041c\u0421"
+    .line 138
+    const-string v7, "\u25b6 \u041f\u0443\u0441\u043d\u0438 \u0415\u041c\u0421"
 
     const-string v8, "\u25b6 Start EMS"
 
-    invoke-static {v4, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v7
 
-    invoke-static {p0, v4, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->button(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
+    invoke-static {p0, v7, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->button(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
 
-    move-result-object v4
+    move-result-object v7
 
-    sput-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->emsStart:Landroid/widget/TextView;
+    sput-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->emsStart:Landroid/widget/TextView;
 
-    .line 129
-    sget-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->emsStart:Landroid/widget/TextView;
+    .line 139
+    sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->emsStart:Landroid/widget/TextView;
 
     new-instance v8, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;
 
     invoke-direct {v8, v11}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;-><init>(I)V
 
-    invoke-virtual {v4, v8}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 130
-    sget-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->emsStop:Landroid/widget/TextView;
+    .line 140
+    sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->emsStop:Landroid/widget/TextView;
 
-    invoke-virtual {v3, v4}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v3, v7}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
-    .line 131
-    sget-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->emsStart:Landroid/widget/TextView;
+    .line 141
+    sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->emsStart:Landroid/widget/TextView;
 
-    invoke-virtual {v3, v4}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v3, v7}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
-    .line 132
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+    .line 142
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v4, v1, v12, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v7, v1, v12, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 133
+    .line 143
     const-string v3, "\u2014"
 
-    const-string v4, "\u0442\u0430\u0432\u0430\u043d"
+    const-string v7, "\u0442\u0430\u0432\u0430\u043d"
 
     const-string v8, "ceiling"
 
-    invoke-static {v4, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v7
 
     const/high16 v8, 0x41a00000    # 20.0f
 
@@ -670,56 +1073,56 @@
 
     invoke-direct {v9}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Step;-><init>()V
 
-    invoke-static {p0, v3, v4, v8, v9}, Lcom/isaigu/gymapp/widget/XemsUi;->stepper(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;FLcom/isaigu/gymapp/widget/XemsUi$OnStep;)Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
+    invoke-static {p0, v3, v7, v8, v9}, Lcom/isaigu/gymapp/widget/XemsUi;->stepper(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;FLcom/isaigu/gymapp/widget/XemsUi$OnStep;)Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
     move-result-object v3
 
     sput-object v3, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->ceiling:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
-    .line 134
+    .line 144
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v3, v1, v12, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 135
-    const/high16 v4, 0x41200000    # 10.0f
+    .line 145
+    const/high16 v7, 0x41200000    # 10.0f
 
-    invoke-static {p0, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+    invoke-static {p0, v7}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
-    move-result v4
+    move-result v7
 
-    iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    iput v7, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 136
-    sget-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->ceiling:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
+    .line 146
+    sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->ceiling:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
-    iget-object v4, v4, Lcom/isaigu/gymapp/widget/XemsUi$Stepper;->view:Landroid/widget/LinearLayout;
+    iget-object v7, v7, Lcom/isaigu/gymapp/widget/XemsUi$Stepper;->view:Landroid/widget/LinearLayout;
 
-    invoke-virtual {v0, v4, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v7, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 137
+    .line 147
     const/4 v3, 0x6
 
     invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v3
 
-    invoke-virtual {v7, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v4, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 138
+    .line 148
     const-string v0, ""
 
     const/high16 v3, 0x41400000    # 12.0f
 
-    sget v4, Lcom/isaigu/gymapp/widget/XemsUi;->HINT:I
+    sget v7, Lcom/isaigu/gymapp/widget/XemsUi;->HINT:I
 
-    invoke-static {p0, v0, v3, v4, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-static {p0, v0, v3, v7, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v0
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->ceilingHint:Landroid/widget/TextView;
 
-    .line 139
+    .line 149
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->ceilingHint:Landroid/widget/TextView;
 
     const/4 v3, 0x4
@@ -728,56 +1131,90 @@
 
     move-result-object v3
 
-    invoke-virtual {v7, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v4, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 141
-    const-string v0, "\u0418\u0433\u0440\u0430\u0442\u0430"
-
-    const-string v3, "The game"
-
-    invoke-static {v0, v3}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .line 151
+    invoke-static {p0}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxSection(Landroid/app/Activity;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    invoke-static {p0, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->label(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/TextView;
+    sput-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxSec:Landroid/widget/LinearLayout;
 
-    move-result-object v0
+    .line 152
+    sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxSec:Landroid/widget/LinearLayout;
 
-    const/16 v3, 0xe
-
-    invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v3
 
-    invoke-virtual {v7, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v4, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 142
+    .line 154
+    invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gameSec:Landroid/widget/LinearLayout;
+
+    .line 155
+    sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gameSec:Landroid/widget/LinearLayout;
+
+    invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v3
+
+    invoke-virtual {v4, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 156
+    sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gameSec:Landroid/widget/LinearLayout;
+
+    const-string v3, "\u0418\u0433\u0440\u0430\u0442\u0430"
+
+    const-string v7, "The game"
+
+    invoke-static {v3, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->label(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v3
+
+    const/16 v7, 0xe
+
+    invoke-static {p0, v7}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v7
+
+    invoke-virtual {v0, v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 157
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 143
+    .line 158
     new-instance v3, Landroid/widget/FrameLayout;
 
     invoke-direct {v3, p0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 144
-    const-string v4, "\u25b6 \u0421\u0442\u0430\u0440\u0442"
+    .line 159
+    const-string v7, "\u25b6 \u0421\u0442\u0430\u0440\u0442"
 
     const-string v8, "\u25b6 Start"
 
-    invoke-static {v4, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v7
 
-    invoke-static {p0, v4, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->button(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
+    invoke-static {p0, v7, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->button(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
 
-    move-result-object v4
+    move-result-object v7
 
-    sput-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gStart:Landroid/widget/TextView;
+    sput-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gStart:Landroid/widget/TextView;
 
-    .line 145
-    sget-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gStart:Landroid/widget/TextView;
+    .line 160
+    sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gStart:Landroid/widget/TextView;
 
     new-instance v8, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;
 
@@ -785,27 +1222,27 @@
 
     invoke-direct {v8, v9}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;-><init>(I)V
 
-    invoke-virtual {v4, v8}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 146
-    const-string v4, "\u275a\u275a \u041f\u0430\u0443\u0437\u0430"
+    .line 161
+    const-string v7, "\u275a\u275a \u041f\u0430\u0443\u0437\u0430"
 
     const-string v8, "\u275a\u275a Pause"
 
-    invoke-static {v4, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v7
 
     const/4 v8, 0x2
 
-    invoke-static {p0, v4, v8}, Lcom/isaigu/gymapp/widget/XemsUi;->button(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
+    invoke-static {p0, v7, v8}, Lcom/isaigu/gymapp/widget/XemsUi;->button(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
 
-    move-result-object v4
+    move-result-object v7
 
-    sput-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gPause:Landroid/widget/TextView;
+    sput-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gPause:Landroid/widget/TextView;
 
-    .line 147
-    sget-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gPause:Landroid/widget/TextView;
+    .line 162
+    sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gPause:Landroid/widget/TextView;
 
     new-instance v8, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;
 
@@ -813,25 +1250,25 @@
 
     invoke-direct {v8, v9}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;-><init>(I)V
 
-    invoke-virtual {v4, v8}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 148
-    const-string v4, "\u25b6 \u041f\u0440\u043e\u0434\u044a\u043b\u0436\u0438"
+    .line 163
+    const-string v7, "\u25b6 \u041f\u0440\u043e\u0434\u044a\u043b\u0436\u0438"
 
     const-string v8, "\u25b6 Go on"
 
-    invoke-static {v4, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v7
 
-    invoke-static {p0, v4, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->button(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
+    invoke-static {p0, v7, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->button(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
 
-    move-result-object v4
+    move-result-object v7
 
-    sput-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gResume:Landroid/widget/TextView;
+    sput-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gResume:Landroid/widget/TextView;
 
-    .line 149
-    sget-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gResume:Landroid/widget/TextView;
+    .line 164
+    sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gResume:Landroid/widget/TextView;
 
     new-instance v8, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;
 
@@ -839,177 +1276,181 @@
 
     invoke-direct {v8, v9}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;-><init>(I)V
 
-    invoke-virtual {v4, v8}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 150
-    sget-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gStart:Landroid/widget/TextView;
+    .line 165
+    sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gStart:Landroid/widget/TextView;
 
-    invoke-virtual {v3, v4}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v3, v7}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
-    .line 151
-    sget-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gPause:Landroid/widget/TextView;
+    .line 166
+    sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gPause:Landroid/widget/TextView;
 
-    invoke-virtual {v3, v4}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v3, v7}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
-    .line 152
-    sget-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gResume:Landroid/widget/TextView;
+    .line 167
+    sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gResume:Landroid/widget/TextView;
 
-    invoke-virtual {v3, v4}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v3, v7}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
-    .line 153
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+    .line 168
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
     const v8, 0x3fa66666    # 1.3f
 
-    invoke-direct {v4, v1, v12, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v7, v1, v12, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 154
+    .line 169
     const-string v3, "\u041d\u0438\u0432\u043e \u2212"
 
-    const-string v4, "Level \u2212"
+    const-string v7, "Level \u2212"
 
-    invoke-static {v3, v4}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    const/4 v4, 0x5
+    const/4 v7, 0x5
 
-    invoke-static {p0, v3, v4}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->small(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/TextView;
+    invoke-static {p0, v3, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->small(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/TextView;
 
     move-result-object v3
 
     invoke-static {v10, v2, p0}, Lcom/isaigu/gymapp/widget/XemsUi;->weight(FILandroid/content/Context;)Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object v4
+    move-result-object v7
 
-    invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 155
+    .line 170
     const-string v3, "\u041d\u0438\u0432\u043e +"
 
-    const-string v4, "Level +"
+    const-string v7, "Level +"
 
-    invoke-static {v3, v4}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    const/4 v4, 0x6
+    const/4 v7, 0x6
 
-    invoke-static {p0, v3, v4}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->small(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/TextView;
+    invoke-static {p0, v3, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->small(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/TextView;
 
     move-result-object v3
 
     invoke-static {v10, v2, p0}, Lcom/isaigu/gymapp/widget/XemsUi;->weight(FILandroid/content/Context;)Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object v4
+    move-result-object v7
 
-    invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 156
+    .line 171
     const-string v3, "\u25a0 \u041a\u0440\u0430\u0439"
 
-    const-string v4, "\u25a0 Finish"
+    const-string v7, "\u25a0 Finish"
 
-    invoke-static {v3, v4}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    const/4 v4, 0x7
+    const/4 v7, 0x7
 
-    invoke-static {p0, v3, v4}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->small(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/TextView;
+    invoke-static {p0, v3, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->small(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/TextView;
 
     move-result-object v3
 
     invoke-static {v10, v2, p0}, Lcom/isaigu/gymapp/widget/XemsUi;->weight(FILandroid/content/Context;)Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object v4
+    move-result-object v7
 
-    invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 157
-    const/4 v3, 0x6
+    .line 172
+    sget-object v3, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gameSec:Landroid/widget/LinearLayout;
 
-    invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v7, 0x6
 
-    move-result-object v3
+    invoke-static {p0, v7}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-virtual {v7, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    move-result-object v7
 
-    .line 158
+    invoke-virtual {v3, v0, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 173
     new-array v0, v11, [Landroid/widget/LinearLayout;
 
-    .line 159
+    .line 174
+    sget-object v3, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gameSec:Landroid/widget/LinearLayout;
+
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->chipRow(Landroid/content/Context;[Landroid/widget/LinearLayout;)Landroid/widget/HorizontalScrollView;
 
-    move-result-object v3
+    move-result-object v7
 
     invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object v4
+    move-result-object v8
 
-    invoke-virtual {v7, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 160
+    .line 175
     aget-object v3, v0, v1
 
-    const-string v4, "\u23ed \u041f\u0440\u0435\u0441\u043a\u043e\u0447\u0438 \u043e\u0431\u044f\u0441\u043d\u0435\u043d\u0438\u0435\u0442\u043e"
+    const-string v7, "\u23ed \u041f\u0440\u0435\u0441\u043a\u043e\u0447\u0438 \u043e\u0431\u044f\u0441\u043d\u0435\u043d\u0438\u0435\u0442\u043e"
 
     const-string v8, "\u23ed Skip the explanation"
 
-    invoke-static {v4, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v7
 
-    invoke-static {p0, v3, v4, v2}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->chip(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/lang/String;I)V
+    invoke-static {p0, v3, v7, v2}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->chip(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/lang/String;I)V
 
-    .line 161
+    .line 176
     aget-object v3, v0, v1
 
-    const-string v4, "? \u041f\u043e\u043a\u0430\u0436\u0438 \u043e\u0431\u044f\u0441\u043d\u0435\u043d\u0438\u0435\u0442\u043e"
+    const-string v7, "? \u041f\u043e\u043a\u0430\u0436\u0438 \u043e\u0431\u044f\u0441\u043d\u0435\u043d\u0438\u0435\u0442\u043e"
 
     const-string v8, "? Show the explanation"
 
-    invoke-static {v4, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v7
 
     const/16 v8, 0x9
 
-    invoke-static {p0, v3, v4, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->chip(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/lang/String;I)V
+    invoke-static {p0, v3, v7, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->chip(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/lang/String;I)V
 
-    .line 162
+    .line 177
     aget-object v3, v0, v1
 
-    const-string v4, "\u266b \u0414\u0440\u0443\u0433\u0430 \u043f\u0435\u0441\u0435\u043d"
+    const-string v7, "\u266b \u0414\u0440\u0443\u0433\u0430 \u043f\u0435\u0441\u0435\u043d"
 
     const-string v8, "\u266b Next song"
 
-    invoke-static {v4, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v7
 
     const/16 v8, 0xa
 
-    invoke-static {p0, v3, v4, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->chip(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/lang/String;I)V
+    invoke-static {p0, v3, v7, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->chip(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/lang/String;I)V
 
-    .line 163
+    .line 178
     aget-object v0, v0, v1
 
     const-string v3, "\u21bb \u0414\u0440\u0443\u0433\u0430 \u0437\u0430\u043b\u0430"
 
-    const-string v4, "\u21bb Next room"
+    const-string v7, "\u21bb Next room"
 
-    invoke-static {v3, v4}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    const/16 v4, 0xb
+    const/16 v7, 0xb
 
-    invoke-static {p0, v0, v3, v4}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->chip(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/lang/String;I)V
+    invoke-static {p0, v0, v3, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->chip(Landroid/app/Activity;Landroid/widget/LinearLayout;Ljava/lang/String;I)V
 
-    .line 165
+    .line 180
     const-string v0, "\u041f\u043e\u0441\u043e\u043a\u0430 \u0438 \u043c\u044f\u0441\u0442\u043e"
 
     const-string v3, "Direction and place"
@@ -1028,102 +1469,120 @@
 
     move-result-object v3
 
-    invoke-virtual {v7, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v4, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 166
+    .line 181
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 167
+    .line 182
     const-string v3, "\u2316 \u0426\u0435\u043d\u0442\u0440\u0438\u0440\u0430\u0439"
 
-    const-string v4, "\u2316 Centre"
+    const-string v7, "\u2316 Centre"
 
-    invoke-static {v3, v4}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    const/16 v4, 0xc
+    const/16 v7, 0xc
 
-    invoke-static {p0, v3, v4}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->small(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/TextView;
+    invoke-static {p0, v3, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->small(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/TextView;
 
     move-result-object v3
 
     invoke-static {v10, v1, p0}, Lcom/isaigu/gymapp/widget/XemsUi;->weight(FILandroid/content/Context;)Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object v4
+    move-result-object v7
 
-    invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 168
+    .line 183
     const-string v3, "\u25ce \u0412\u044a\u0440\u043d\u0438 \u0432 \u0441\u0440\u0435\u0434\u0430\u0442\u0430"
 
-    const-string v4, "\u25ce Back to the middle"
+    const-string v7, "\u25ce Back to the middle"
 
-    invoke-static {v3, v4}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    const/16 v7, 0xd
+
+    invoke-static {p0, v3, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->small(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/TextView;
 
     move-result-object v3
 
-    const/16 v4, 0xd
+    sput-object v3, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->middleBtn:Landroid/view/View;
 
-    invoke-static {p0, v3, v4}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->small(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/TextView;
-
-    move-result-object v3
+    .line 184
+    sget-object v3, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->middleBtn:Landroid/view/View;
 
     invoke-static {v10, v2, p0}, Lcom/isaigu/gymapp/widget/XemsUi;->weight(FILandroid/content/Context;)Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object v4
+    move-result-object v7
 
-    invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 169
+    .line 185
     const/4 v3, 0x6
 
     invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v3
 
-    invoke-virtual {v7, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v4, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 170
-    const-string v0, "\u0414\u043e\u043a\u043e\u0441\u043d\u0438 \u043f\u043e\u0434\u0430 \u043d\u0430 \u043a\u0430\u0440\u0442\u0438\u043d\u0430\u0442\u0430 \u2014 \u0442\u0430\u043c \u0441\u0432\u0435\u0442\u0432\u0430 \u0437\u043b\u0430\u0442\u0435\u043d \u043a\u0440\u044a\u0433 \u201e\u0415\u043b\u0430 \u0442\u0443\u043a\u201c"
-
-    const-string v3, "Tap the floor in the picture \u2014 a gold \"come here\" ring lights up there"
-
-    invoke-static {v0, v3}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
+    .line 186
+    const-string v0, ""
 
     const/high16 v3, 0x41400000    # 12.0f
 
-    sget v4, Lcom/isaigu/gymapp/widget/XemsUi;->HINT:I
+    sget v7, Lcom/isaigu/gymapp/widget/XemsUi;->HINT:I
 
-    invoke-static {p0, v0, v3, v4, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-static {p0, v0, v3, v7, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v0
 
+    sput-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->placeHint:Landroid/widget/TextView;
+
+    .line 187
+    sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->placeHint:Landroid/widget/TextView;
+
     const/4 v3, 0x4
 
-    .line 172
     invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v3
 
-    .line 170
-    invoke-virtual {v7, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v4, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 174
+    .line 189
+    invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->saySec:Landroid/widget/LinearLayout;
+
+    .line 190
+    sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->saySec:Landroid/widget/LinearLayout;
+
+    invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v3
+
+    invoke-virtual {v4, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 192
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 175
+    .line 193
     const/16 v3, 0x10
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 176
+    .line 194
     const-string v3, "\u041a\u0430\u0436\u0438 \u043c\u0443 (\u043f\u0440\u0435\u0434 \u043e\u0447\u0438\u0442\u0435)"
 
     const-string v4, "Tell them (in front of the eyes)"
@@ -1142,150 +1601,154 @@
 
     invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 178
+    .line 196
     const-string v3, ""
 
     const/high16 v4, 0x41480000    # 12.5f
 
-    sget v8, Lcom/isaigu/gymapp/widget/XemsUi;->GO_TEXT:I
+    sget v7, Lcom/isaigu/gymapp/widget/XemsUi;->GO_TEXT:I
 
-    invoke-static {p0, v3, v4, v8, v11}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-static {p0, v3, v4, v7, v11}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v3
 
     sput-object v3, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->sent:Landroid/widget/TextView;
 
-    .line 179
+    .line 197
     sget-object v3, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->sent:Landroid/widget/TextView;
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 180
-    const/16 v3, 0xe
+    .line 198
+    sget-object v3, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->saySec:Landroid/widget/LinearLayout;
 
-    invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+    const/16 v4, 0xe
 
-    move-result-object v3
+    invoke-static {p0, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-virtual {v7, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    move-result-object v4
 
-    .line 181
+    invoke-virtual {v3, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 199
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
-    move-result-object v8
+    move-result-object v7
 
-    .line 182
+    .line 200
     const/4 v0, 0x0
 
     move v4, v1
 
-    .line 183
-    :goto_321
+    .line 201
+    :goto_358
     sget-object v3, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->SAY:[[Ljava/lang/String;
 
     array-length v3, v3
 
-    if-ge v4, v3, :cond_36a
+    if-ge v4, v3, :cond_3a1
 
-    .line 184
+    .line 202
     rem-int/lit8 v3, v4, 0x2
 
-    if-nez v3, :cond_339
+    if-nez v3, :cond_370
 
-    .line 185
+    .line 203
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v3
 
-    .line 186
-    if-nez v4, :cond_366
+    .line 204
+    if-nez v4, :cond_39d
 
     move v0, v1
 
-    :goto_331
+    :goto_368
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v0
 
-    invoke-virtual {v8, v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v7, v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     move-object v0, v3
 
-    .line 188
-    :cond_339
+    .line 206
+    :cond_370
     sget-object v3, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->SAY:[[Ljava/lang/String;
 
     aget-object v3, v3, v4
 
     aget-object v3, v3, v1
 
-    sget-object v9, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->SAY:[[Ljava/lang/String;
+    sget-object v8, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->SAY:[[Ljava/lang/String;
 
-    aget-object v9, v9, v4
+    aget-object v8, v8, v4
 
-    aget-object v9, v9, v11
+    aget-object v8, v8, v11
 
-    invoke-static {v3, v9}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    const/4 v9, 0x2
+    const/4 v8, 0x2
 
-    invoke-static {p0, v3, v9}, Lcom/isaigu/gymapp/widget/XemsUi;->button(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
+    invoke-static {p0, v3, v8}, Lcom/isaigu/gymapp/widget/XemsUi;->button(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
 
-    move-result-object v9
+    move-result-object v8
 
-    .line 189
+    .line 207
     new-instance v3, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Say;
 
     invoke-direct {v3, v4}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Say;-><init>(I)V
 
-    invoke-virtual {v9, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v8, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 190
+    .line 208
     rem-int/lit8 v3, v4, 0x2
 
-    if-nez v3, :cond_368
+    if-nez v3, :cond_39f
 
     move v3, v1
 
-    :goto_35b
+    :goto_392
     invoke-static {v10, v3, p0}, Lcom/isaigu/gymapp/widget/XemsUi;->weight(FILandroid/content/Context;)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v3
 
-    invoke-virtual {v0, v9, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, v8, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 183
+    .line 201
     add-int/lit8 v3, v4, 0x1
 
     move v4, v3
 
-    goto :goto_321
+    goto :goto_358
 
-    :cond_366
+    :cond_39d
     move v0, v2
 
-    .line 186
-    goto :goto_331
+    .line 204
+    goto :goto_368
 
-    :cond_368
+    :cond_39f
     move v3, v2
 
-    .line 190
-    goto :goto_35b
+    .line 208
+    goto :goto_392
 
-    .line 192
-    :cond_36a
-    const/4 v0, 0x6
+    .line 210
+    :cond_3a1
+    sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->saySec:Landroid/widget/LinearLayout;
 
-    invoke-static {p0, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v2, 0x6
 
-    move-result-object v0
+    invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-virtual {v7, v8, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    move-result-object v2
 
-    .line 194
+    invoke-virtual {v0, v7, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 212
     iget-object v0, v5, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->body:Landroid/widget/LinearLayout;
 
     const/4 v2, 0x2
@@ -1296,7 +1759,7 @@
 
     invoke-virtual {v0, v6, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 196
+    .line 214
     const-string v0, "\ud83d\udcfa \u041a\u0430\u0440\u0442\u0438\u043d\u0430 \u043e\u0442 \u043e\u0447\u0438\u0442\u0435"
 
     const-string v2, "\ud83d\udcfa The client\'s own view"
@@ -1311,7 +1774,7 @@
 
     move-result-object v0
 
-    .line 197
+    .line 215
     new-instance v2, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;
 
     const/16 v3, 0xe
@@ -1320,12 +1783,12 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 198
+    .line 216
     iget-object v2, v5, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->footer:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 199
+    .line 217
     const-string v0, "\u2699 VR \u0445\u0430\u043f\u0442\u0438\u043a\u0430"
 
     const-string v2, "\u2699 VR haptics"
@@ -1340,7 +1803,7 @@
 
     move-result-object v0
 
-    .line 200
+    .line 218
     new-instance v2, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;
 
     const/16 v3, 0xf
@@ -1349,12 +1812,12 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 201
+    .line 219
     iget-object v2, v5, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->footer:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 202
+    .line 220
     iget-object v0, v5, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->footer:Landroid/widget/LinearLayout;
 
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->spacer(Landroid/content/Context;)Landroid/view/View;
@@ -1367,7 +1830,7 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 203
+    .line 221
     const-string v0, "\u0413\u043e\u0442\u043e\u0432\u043e"
 
     const-string v2, "Done"
@@ -1380,7 +1843,7 @@
 
     move-result-object v0
 
-    .line 204
+    .line 222
     new-instance v1, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;
 
     const/16 v2, 0x10
@@ -1389,7 +1852,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 205
+    .line 223
     iget-object v1, v5, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->footer:Landroid/widget/LinearLayout;
 
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
@@ -1404,7 +1867,7 @@
 
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 207
+    .line 225
     iget-object v0, v5, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->dialog:Landroid/app/Dialog;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Dismiss;
@@ -1413,22 +1876,22 @@
 
     invoke-virtual {v0, v1}, Landroid/app/Dialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 208
+    .line 226
     iget-object v0, v5, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->dialog:Landroid/app/Dialog;
 
     invoke-virtual {v0}, Landroid/app/Dialog;->show()V
 
-    .line 209
+    .line 227
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->refreshNow()V
 
-    .line 210
+    .line 228
     new-instance v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Refresh;
 
     invoke-direct {v0}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Refresh;-><init>()V
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->refresh:Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Refresh;
 
-    .line 211
+    .line 229
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->MAIN:Landroid/os/Handler;
 
     sget-object v1, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->refresh:Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Refresh;
@@ -1444,7 +1907,7 @@
     .registers 6
 
     .prologue
-    .line 221
+    .line 283
     const/4 v0, 0x0
 
     const v1, -0xa39440
@@ -1453,17 +1916,17 @@
 
     move-result-object v0
 
-    .line 222
+    .line 284
     new-instance v1, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;
 
     invoke-direct {v1, p3}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;-><init>(I)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 223
+    .line 285
     invoke-static {p0, p1, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->addChip(Landroid/content/Context;Landroid/widget/LinearLayout;Landroid/view/View;)V
 
-    .line 224
+    .line 286
     return-void
 .end method
 
@@ -1471,48 +1934,157 @@
     .registers 5
 
     .prologue
-    .line 315
+    .line 427
     const/4 v0, 0x0
 
     invoke-static {p0, p1, p2, v0}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->send(IIILjava/lang/String;)Z
 
     move-result v0
 
-    .line 316
+    .line 428
     if-nez v0, :cond_c
 
-    .line 317
+    .line 429
     sget-object v1, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->activity:Landroid/app/Activity;
 
     invoke-static {v1}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->notLinked(Landroid/content/Context;)V
 
-    .line 319
+    .line 431
     :cond_c
     return v0
+.end method
+
+.method static cue(II)V
+    .registers 5
+
+    .prologue
+    .line 409
+    invoke-static {p0, p1}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->buzz(II)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_25
+
+    .line 410
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "\u2713 "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "\u0412\u0438\u0431\u0440\u0438\u0440\u0430"
+
+    const-string v2, "Buzzed"
+
+    invoke-static {v1, v2}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->flashCue(Ljava/lang/String;)V
+
+    .line 415
+    :cond_24
+    :goto_24
+    return-void
+
+    .line 411
+    :cond_25
+    sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->activity:Landroid/app/Activity;
+
+    if-eqz v0, :cond_24
+
+    .line 412
+    sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->activity:Landroid/app/Activity;
+
+    const-string v1, "\u041e\u0447\u0438\u043b\u0430\u0442\u0430 \u043d\u0435 \u0441\u0430 \u0441\u0432\u044a\u0440\u0437\u0430\u043d\u0438"
+
+    const-string v2, "The headset is not linked"
+
+    invoke-static {v1, v2}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-static {v0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    .line 413
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    goto :goto_24
+.end method
+
+.method private static flashCue(Ljava/lang/String;)V
+    .registers 5
+
+    .prologue
+    .line 401
+    sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxCue:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_19
+
+    .line 402
+    sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxCue:Landroid/widget/TextView;
+
+    invoke-virtual {v0, p0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 403
+    sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxCue:Landroid/widget/TextView;
+
+    sget-object v1, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->CLEAR_SENT:Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$ClearSent;
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->removeCallbacks(Ljava/lang/Runnable;)Z
+
+    .line 404
+    sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxCue:Landroid/widget/TextView;
+
+    sget-object v1, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->CLEAR_SENT:Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$ClearSent;
+
+    const-wide/16 v2, 0x9c4
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/widget/TextView;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    .line 406
+    :cond_19
+    return-void
 .end method
 
 .method private static flashSent(Ljava/lang/String;)V
     .registers 5
 
     .prologue
-    .line 297
+    .line 391
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->sent:Landroid/widget/TextView;
 
     if-eqz v0, :cond_19
 
-    .line 298
+    .line 392
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->sent:Landroid/widget/TextView;
 
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 299
+    .line 393
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->sent:Landroid/widget/TextView;
 
     sget-object v1, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->CLEAR_SENT:Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$ClearSent;
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->removeCallbacks(Ljava/lang/Runnable;)Z
 
-    .line 300
+    .line 394
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->sent:Landroid/widget/TextView;
 
     sget-object v1, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->CLEAR_SENT:Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$ClearSent;
@@ -1521,7 +2093,7 @@
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/widget/TextView;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 302
+    .line 396
     :cond_19
     return-void
 .end method
@@ -1530,10 +2102,10 @@
     .registers 1
 
     .prologue
-    .line 66
+    .line 76
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->shell:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
-    .line 67
+    .line 77
     if-eqz v0, :cond_e
 
     iget-object v0, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->dialog:Landroid/app/Dialog;
@@ -1559,10 +2131,10 @@
     .registers 3
 
     .prologue
-    .line 323
+    .line 435
     if-eqz p0, :cond_12
 
-    .line 324
+    .line 436
     const-string v0, "\u0418\u0433\u0440\u0430\u0442\u0430 \u043d\u0435 \u0435 \u0441\u0432\u044a\u0440\u0437\u0430\u043d\u0430 \u2014 \u043f\u0443\u0441\u043d\u0438 XEMS Studio \u0432 \u043e\u0447\u0438\u043b\u0430\u0442\u0430"
 
     const-string v1, "The game is not linked \u2014 start XEMS Studio on the headset"
@@ -1577,10 +2149,10 @@
 
     move-result-object v0
 
-    .line 325
+    .line 437
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 327
+    .line 439
     :cond_12
     return-void
 .end method
@@ -1591,12 +2163,12 @@
     .prologue
     const/4 v6, 0x2
 
-    .line 282
+    .line 376
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 283
+    .line 377
     iget v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrView;->leftS:I
 
     if-ltz v1, :cond_3f
@@ -1607,7 +2179,7 @@
 
     if-eqz v1, :cond_3f
 
-    .line 284
+    .line 378
     sget-object v1, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     const-string v2, "%d:%02d "
@@ -1656,13 +2228,13 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 286
+    .line 380
     :cond_3f
     iget v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrView;->score:I
 
     if-lez v1, :cond_5f
 
-    .line 287
+    .line 381
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
 
     move-result v1
@@ -1673,7 +2245,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 288
+    .line 382
     :cond_4e
     iget v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrView;->score:I
 
@@ -1691,13 +2263,13 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 290
+    .line 384
     :cond_5f
     iget v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrView;->combo:I
 
     if-le v1, v6, :cond_7a
 
-    .line 291
+    .line 385
     const-string v1, "  \u00b7  "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1720,7 +2292,7 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    .line 293
+    .line 387
     :cond_7a
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -1733,14 +2305,14 @@
     .registers 3
 
     .prologue
-    .line 71
+    .line 81
     if-nez p0, :cond_3
 
-    .line 79
+    .line 89
     :goto_2
     return-void
 
-    .line 75
+    .line 85
     :cond_3
     :try_start_3
     invoke-static {p0}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->build(Landroid/app/Activity;)V
@@ -1749,11 +2321,11 @@
 
     goto :goto_2
 
-    .line 76
+    .line 86
     :catch_7
     move-exception v0
 
-    .line 77
+    .line 87
     const-string v1, "VrCoachScreen.open"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -1761,121 +2333,497 @@
     goto :goto_2
 .end method
 
+.method private static refreshBox()V
+    .registers 7
+
+    .prologue
+    .line 339
+    sget v0, Lcom/isaigu/gymapp/wearable/vr/VrBox;->punchL:I
+
+    .line 340
+    sget v1, Lcom/isaigu/gymapp/wearable/vr/VrBox;->punchR:I
+
+    .line 341
+    sget-object v2, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxBig:Landroid/widget/TextView;
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "\ud83d\udc4a "
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    add-int v5, v0, v1
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, " \u0443\u0434\u0430\u0440\u0430"
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v6, "\ud83d\udc4a "
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    add-int v6, v0, v1
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    const-string v6, " punches"
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-static {v4, v5}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v4, "   "
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "\u041b "
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, " \u00b7 \u0414 "
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v6, "L "
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v5, " \u00b7 R "
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 342
+    invoke-static {v4, v0}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 341
+    invoke-virtual {v2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 343
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrBox;->power()I
+
+    move-result v0
+
+    .line 344
+    sget-object v1, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxPace:Landroid/widget/TextView;
+
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrBox;->punches()I
+
+    move-result v2
+
+    if-lez v2, :cond_156
+
+    .line 345
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 344
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrBox;->perMinute()I
+
+    move-result v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, "/\u043c\u0438\u043d"
+
+    const-string v4, "/min"
+
+    invoke-static {v3, v4}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    .line 345
+    if-ltz v0, :cond_153
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, " \u00b7 \u0441\u0438\u043b\u0430 "
+
+    const-string v5, " \u00b7 power "
+
+    invoke-static {v4, v5}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v3, "%"
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    :goto_de
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 344
+    :goto_e6
+    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 346
+    sget-object v1, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxTaken:Landroid/widget/TextView;
+
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrBox;->any()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_159
+
+    .line 347
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "\u041f\u043e\u0435\u0442\u0438: \u0433\u043b\u0430\u0432\u0430 "
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    sget v2, Lcom/isaigu/gymapp/wearable/vr/VrBox;->head:I
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, " \u00b7 \u0442\u044f\u043b\u043e "
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    sget v2, Lcom/isaigu/gymapp/wearable/vr/VrBox;->body:I
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, " \u00b7 \u0432 \u0433\u0430\u0440\u0434\u0430 "
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    sget v2, Lcom/isaigu/gymapp/wearable/vr/VrBox;->blocked:I
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "Taken: head "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    sget v3, Lcom/isaigu/gymapp/wearable/vr/VrBox;->head:I
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, " \u00b7 body "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    sget v3, Lcom/isaigu/gymapp/wearable/vr/VrBox;->body:I
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, " \u00b7 on the guard "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    sget v3, Lcom/isaigu/gymapp/wearable/vr/VrBox;->blocked:I
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v0, v2}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 346
+    :goto_14f
+    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 350
+    return-void
+
+    .line 345
+    :cond_153
+    const-string v0, ""
+
+    goto :goto_de
+
+    :cond_156
+    const-string v0, ""
+
+    goto :goto_e6
+
+    .line 349
+    :cond_159
+    const-string v0, "\u041e\u0449\u0435 \u043d\u044f\u043c\u0430 \u0443\u0434\u0430\u0440\u0438 \u2014 \u0431\u0440\u043e\u044f\u0442 \u0441\u0435 \u043e\u0442 \u0445\u0430\u043f\u0442\u0438\u043a\u0430\u0442\u0430 \u043d\u0430 \u0438\u0433\u0440\u0430\u0442\u0430"
+
+    const-string v2, "No hits yet \u2014 counted from the game\'s haptics"
+
+    invoke-static {v0, v2}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_14f
+.end method
+
 .method private static refreshNow()V
-    .registers 9
+    .registers 10
 
     .prologue
     const/4 v3, 0x1
+
+    const/16 v5, 0x8
 
     const/4 v2, 0x4
 
     const/4 v1, 0x0
 
-    .line 229
+    .line 291
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->isShown()Z
 
     move-result v0
 
-    if-nez v0, :cond_a
+    if-nez v0, :cond_c
 
-    .line 260
-    :goto_9
+    .line 336
+    :goto_b
     return-void
 
-    .line 232
-    :cond_a
+    .line 294
+    :cond_c
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->view()Lcom/isaigu/gymapp/wearable/vr/VrView;
 
-    move-result-object v5
+    move-result-object v6
 
-    .line 233
+    .line 295
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->shell:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
-    .line 234
+    .line 296
     iget-object v4, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->badge:Landroid/widget/TextView;
 
     invoke-virtual {v4, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 235
-    if-nez v5, :cond_10b
+    .line 297
+    if-nez v6, :cond_146
 
-    .line 236
+    .line 298
     iget-object v0, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->badge:Landroid/widget/TextView;
 
     const-string v4, "\u041d\u044f\u043c\u0430 \u0432\u0440\u044a\u0437\u043a\u0430"
 
-    const-string v6, "Not linked"
+    const-string v7, "Not linked"
 
-    invoke-static {v4, v6}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v4, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
-    sget v6, Lcom/isaigu/gymapp/widget/XemsUi;->HINT:I
+    sget v7, Lcom/isaigu/gymapp/widget/XemsUi;->HINT:I
 
-    invoke-static {v0, v4, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->setBadge(Landroid/widget/TextView;Ljava/lang/String;I)V
+    invoke-static {v0, v4, v7}, Lcom/isaigu/gymapp/widget/XemsUi;->setBadge(Landroid/widget/TextView;Ljava/lang/String;I)V
 
-    .line 237
+    .line 299
     sget-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->state:Landroid/widget/TextView;
 
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->isLinked()Z
 
     move-result v0
 
-    if-eqz v0, :cond_101
+    if-eqz v0, :cond_13c
 
     const-string v0, "\u041e\u0447\u0438\u043b\u0430\u0442\u0430 \u0441\u0430 \u0441\u0432\u044a\u0440\u0437\u0430\u043d\u0438 \u2014 \u0438\u0433\u0440\u0430\u0442\u0430 \u043d\u0435 \u043f\u0440\u0430\u0449\u0430 \u043a\u0430\u0440\u0442\u0438\u043d\u0430"
 
-    const-string v6, "Headset linked \u2014 the game sends no picture"
+    const-string v7, "Headset linked \u2014 the game sends no picture"
 
-    invoke-static {v0, v6}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    :goto_36
+    :goto_38
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 239
+    .line 301
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->numbers:Landroid/widget/TextView;
 
     const-string v4, ""
 
     invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 245
-    :goto_40
+    .line 307
+    :goto_42
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->emsRunning()Z
 
     move-result v4
 
-    .line 246
-    sget-object v6, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->emsStop:Landroid/widget/TextView;
+    .line 308
+    sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->emsStop:Landroid/widget/TextView;
 
-    if-eqz v4, :cond_141
+    if-eqz v4, :cond_17c
 
     move v0, v1
 
-    :goto_49
-    invoke-virtual {v6, v0}, Landroid/widget/TextView;->setVisibility(I)V
+    :goto_4b
+    invoke-virtual {v7, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 247
-    sget-object v6, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->emsStart:Landroid/widget/TextView;
+    .line 309
+    sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->emsStart:Landroid/widget/TextView;
 
-    if-eqz v4, :cond_144
+    if-eqz v4, :cond_17f
 
     move v0, v2
 
-    :goto_51
-    invoke-virtual {v6, v0}, Landroid/widget/TextView;->setVisibility(I)V
+    :goto_53
+    invoke-virtual {v7, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 248
+    .line 310
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->ceiling()I
 
     move-result v4
 
-    .line 249
-    sget-object v6, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->ceiling:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
+    .line 311
+    sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->ceiling:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
-    if-ltz v4, :cond_147
+    if-ltz v4, :cond_182
 
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -1885,9 +2833,9 @@
 
     move-result-object v0
 
-    const-string v7, "%"
+    const-string v8, "%"
 
-    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -1895,35 +2843,35 @@
 
     move-result-object v0
 
-    :goto_6f
-    const-string v7, "\u0442\u0430\u0432\u0430\u043d"
+    :goto_71
+    const-string v8, "\u0442\u0430\u0432\u0430\u043d"
 
-    const-string v8, "ceiling"
+    const-string v9, "ceiling"
 
-    invoke-static {v7, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v8, v9}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-result-object v8
 
-    invoke-virtual {v6, v0, v7}, Lcom/isaigu/gymapp/widget/XemsUi$Stepper;->set(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v7, v0, v8}, Lcom/isaigu/gymapp/widget/XemsUi$Stepper;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 250
+    .line 312
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->ceiling:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
-    iget-object v6, v0, Lcom/isaigu/gymapp/widget/XemsUi$Stepper;->view:Landroid/widget/LinearLayout;
+    iget-object v7, v0, Lcom/isaigu/gymapp/widget/XemsUi$Stepper;->view:Landroid/widget/LinearLayout;
 
-    if-ltz v4, :cond_14b
+    if-ltz v4, :cond_186
 
     const/high16 v0, 0x3f800000    # 1.0f
 
-    :goto_82
-    invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->setAlpha(F)V
+    :goto_84
+    invoke-virtual {v7, v0}, Landroid/widget/LinearLayout;->setAlpha(F)V
 
-    .line 251
-    sget-object v6, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->ceilingHint:Landroid/widget/TextView;
+    .line 313
+    sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->ceilingHint:Landroid/widget/TextView;
 
-    if-ltz v4, :cond_150
+    if-ltz v4, :cond_18b
 
-    .line 252
+    .line 314
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1960,28 +2908,28 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v7, "Hits in the game move the strength up to the ceiling \u00b7 now "
+    const-string v8, "Hits in the game move the strength up to the ceiling \u00b7 now "
 
-    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
 
-    .line 253
+    .line 315
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->liveApplied()I
 
-    move-result v7
+    move-result v8
 
-    invoke-static {v1, v7}, Ljava/lang/Math;->max(II)I
+    invoke-static {v1, v8}, Ljava/lang/Math;->max(II)I
 
-    move-result v7
+    move-result v8
 
-    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v4
 
-    const-string v7, "%"
+    const-string v8, "%"
 
-    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
 
@@ -1989,108 +2937,179 @@
 
     move-result-object v4
 
-    .line 252
+    .line 314
     invoke-static {v0, v4}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 251
-    :goto_cf
-    invoke-virtual {v6, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    .line 313
+    :goto_d1
+    invoke-virtual {v7, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 255
-    if-eqz v5, :cond_15a
+    .line 317
+    if-eqz v6, :cond_195
 
-    invoke-virtual {v5}, Lcom/isaigu/gymapp/wearable/vr/VrView;->playing()Z
+    iget-boolean v0, v6, Lcom/isaigu/gymapp/wearable/vr/VrView;->layer:Z
 
-    move-result v0
-
-    if-eqz v0, :cond_15a
-
-    move v4, v3
-
-    .line 256
-    :goto_db
-    if-eqz v5, :cond_15c
-
-    invoke-virtual {v5}, Lcom/isaigu/gymapp/wearable/vr/VrView;->paused()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_15c
+    if-eqz v0, :cond_195
 
     move v0, v3
 
-    .line 257
-    :goto_e4
+    .line 318
+    :goto_db
+    sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxSec:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_198
+
+    move v4, v1
+
+    :goto_e0
+    invoke-virtual {v7, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 319
+    sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gameSec:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_19b
+
+    move v4, v5
+
+    :goto_e8
+    invoke-virtual {v7, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 320
+    sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->saySec:Landroid/widget/LinearLayout;
+
+    if-eqz v0, :cond_19e
+
+    move v4, v5
+
+    :goto_f0
+    invoke-virtual {v7, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 321
+    sget-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->middleBtn:Landroid/view/View;
+
+    if-eqz v0, :cond_1a1
+
+    :goto_f7
+    invoke-virtual {v4, v5}, Landroid/view/View;->setVisibility(I)V
+
+    .line 322
+    sget-object v5, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->placeHint:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_1a4
+
+    .line 323
+    const-string v4, "\u2316 = \u043a\u0430\u0440\u0442\u0438\u043d\u0430\u0442\u0430 \u0442\u0443\u043a: \u0441\u0440\u0435\u0434\u0430\u0442\u0430 \u0435 \u043a\u044a\u0434\u0435\u0442\u043e \u0441\u0442\u043e\u0438, \u043d\u0430\u043f\u0440\u0435\u0434 \u0435 \u043a\u044a\u0434\u0435\u0442\u043e \u0433\u043b\u0435\u0434\u0430. \u0421\u0430\u043c\u0430\u0442\u0430 \u0438\u0433\u0440\u0430 \u0441\u0435 \u0446\u0435\u043d\u0442\u0440\u0438\u0440\u0430 \u0432 \u043e\u0447\u0438\u043b\u0430\u0442\u0430: \u0437\u0430\u0434\u0440\u044a\u0436 \u0431\u0443\u0442\u043e\u043d\u0430 Meta \u043d\u0430 \u0434\u0435\u0441\u043d\u0438\u044f \u043a\u043e\u043d\u0442\u0440\u043e\u043b\u0435\u0440."
+
+    const-string v7, "\u2316 = the picture here: the middle is where they stand, ahead is where they look. The game itself centres on the headset: hold the Meta button."
+
+    invoke-static {v4, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 322
+    :goto_106
+    invoke-virtual {v5, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 328
+    if-eqz v0, :cond_10e
+
+    .line 329
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->refreshBox()V
+
+    .line 331
+    :cond_10e
+    if-eqz v6, :cond_1ae
+
+    invoke-virtual {v6}, Lcom/isaigu/gymapp/wearable/vr/VrView;->playing()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1ae
+
+    move v4, v3
+
+    .line 332
+    :goto_117
+    if-eqz v6, :cond_1b1
+
+    invoke-virtual {v6}, Lcom/isaigu/gymapp/wearable/vr/VrView;->paused()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1b1
+
+    .line 333
+    :goto_11f
     sget-object v5, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gStart:Landroid/widget/TextView;
 
-    if-nez v4, :cond_15e
+    if-nez v4, :cond_1b4
 
-    if-nez v0, :cond_15e
+    if-nez v3, :cond_1b4
 
-    move v3, v1
+    move v0, v1
 
-    :goto_eb
-    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setVisibility(I)V
+    :goto_126
+    invoke-virtual {v5, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 258
+    .line 334
     sget-object v5, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gPause:Landroid/widget/TextView;
 
-    if-eqz v4, :cond_160
+    if-eqz v4, :cond_1b7
 
-    if-nez v0, :cond_160
+    if-nez v3, :cond_1b7
 
-    move v3, v1
+    move v0, v1
 
-    :goto_f5
-    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setVisibility(I)V
+    :goto_130
+    invoke-virtual {v5, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 259
-    sget-object v3, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gResume:Landroid/widget/TextView;
+    .line 335
+    sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->gResume:Landroid/widget/TextView;
 
-    if-eqz v0, :cond_162
+    if-eqz v3, :cond_1ba
 
-    :goto_fc
-    invoke-virtual {v3, v1}, Landroid/widget/TextView;->setVisibility(I)V
+    :goto_137
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    goto/16 :goto_9
+    goto/16 :goto_b
 
-    .line 238
-    :cond_101
+    .line 300
+    :cond_13c
     const-string v0, "\u0427\u0430\u043a\u0430 XEMS Studio"
 
-    const-string v6, "Waiting for XEMS Studio"
+    const-string v7, "Waiting for XEMS Studio"
 
-    invoke-static {v0, v6}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    goto/16 :goto_36
+    goto/16 :goto_38
 
-    .line 241
-    :cond_10b
+    .line 303
+    :cond_146
     iget-object v0, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->badge:Landroid/widget/TextView;
 
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "\u25cf "
+    const-string v7, "\u25cf "
 
-    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
 
-    const-string v6, "\u041d\u0430 \u0436\u0438\u0432\u043e"
+    const-string v7, "\u041d\u0430 \u0436\u0438\u0432\u043e"
 
-    const-string v7, "Live"
+    const-string v8, "Live"
 
-    invoke-static {v6, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v8}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-result-object v7
 
-    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
 
@@ -2098,56 +3117,56 @@
 
     move-result-object v4
 
-    sget v6, Lcom/isaigu/gymapp/widget/XemsUi;->GO_TEXT:I
+    sget v7, Lcom/isaigu/gymapp/widget/XemsUi;->GO_TEXT:I
 
-    invoke-static {v0, v4, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->setBadge(Landroid/widget/TextView;Ljava/lang/String;I)V
+    invoke-static {v0, v4, v7}, Lcom/isaigu/gymapp/widget/XemsUi;->setBadge(Landroid/widget/TextView;Ljava/lang/String;I)V
 
-    .line 242
+    .line 304
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->state:Landroid/widget/TextView;
 
-    invoke-static {v5}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->stateText(Lcom/isaigu/gymapp/wearable/vr/VrView;)Ljava/lang/String;
+    invoke-static {v6}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->stateText(Lcom/isaigu/gymapp/wearable/vr/VrView;)Ljava/lang/String;
 
     move-result-object v4
 
     invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 243
+    .line 305
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->numbers:Landroid/widget/TextView;
 
-    invoke-static {v5}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->numbersText(Lcom/isaigu/gymapp/wearable/vr/VrView;)Ljava/lang/String;
+    invoke-static {v6}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->numbersText(Lcom/isaigu/gymapp/wearable/vr/VrView;)Ljava/lang/String;
 
     move-result-object v4
 
     invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    goto/16 :goto_40
+    goto/16 :goto_42
 
-    :cond_141
+    :cond_17c
     move v0, v2
 
-    .line 246
-    goto/16 :goto_49
+    .line 308
+    goto/16 :goto_4b
 
-    :cond_144
+    :cond_17f
     move v0, v1
 
-    .line 247
-    goto/16 :goto_51
+    .line 309
+    goto/16 :goto_53
 
-    .line 249
-    :cond_147
+    .line 311
+    :cond_182
     const-string v0, "\u2014"
 
-    goto/16 :goto_6f
+    goto/16 :goto_71
 
-    .line 250
-    :cond_14b
+    .line 312
+    :cond_186
     const v0, 0x3ee66666    # 0.45f
 
-    goto/16 :goto_82
+    goto/16 :goto_84
 
-    .line 254
-    :cond_150
+    .line 316
+    :cond_18b
     const-string v0, "\u0422\u0430\u0432\u0430\u043d\u044a\u0442 \u0441\u0435 \u043c\u0435\u043d\u0438, \u0434\u043e\u043a\u0430\u0442\u043e \u0438\u0433\u0440\u0430\u0442\u0430 \u0432\u043e\u0434\u0438 \u0441\u0438\u043b\u0430\u0442\u0430 \u043d\u0430 \u043f\u0443\u0441\u043d\u0430\u0442 \u0440\u0435\u0434"
 
     const-string v4, "The ceiling changes while the game drives a running row"
@@ -2156,58 +3175,100 @@
 
     move-result-object v0
 
-    goto/16 :goto_cf
+    goto/16 :goto_d1
 
-    :cond_15a
-    move v4, v1
-
-    .line 255
-    goto :goto_db
-
-    :cond_15c
+    :cond_195
     move v0, v1
 
-    .line 256
-    goto :goto_e4
+    .line 317
+    goto/16 :goto_db
 
-    :cond_15e
-    move v3, v2
+    :cond_198
+    move v4, v5
 
-    .line 257
-    goto :goto_eb
+    .line 318
+    goto/16 :goto_e0
 
-    :cond_160
-    move v3, v2
+    :cond_19b
+    move v4, v1
 
-    .line 258
-    goto :goto_f5
+    .line 319
+    goto/16 :goto_e8
 
-    :cond_162
+    :cond_19e
+    move v4, v1
+
+    .line 320
+    goto/16 :goto_f0
+
+    :cond_1a1
+    move v5, v1
+
+    .line 321
+    goto/16 :goto_f7
+
+    .line 326
+    :cond_1a4
+    const-string v4, "\u0414\u043e\u043a\u043e\u0441\u043d\u0438 \u043f\u043e\u0434\u0430 \u043d\u0430 \u043a\u0430\u0440\u0442\u0438\u043d\u0430\u0442\u0430 \u2014 \u0442\u0430\u043c \u0441\u0432\u0435\u0442\u0432\u0430 \u0437\u043b\u0430\u0442\u0435\u043d \u043a\u0440\u044a\u0433 \u201e\u0415\u043b\u0430 \u0442\u0443\u043a\u201c"
+
+    const-string v7, "Tap the floor in the picture \u2014 a gold \"come here\" ring lights up there"
+
+    invoke-static {v4, v7}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    goto/16 :goto_106
+
+    :cond_1ae
+    move v4, v1
+
+    .line 331
+    goto/16 :goto_117
+
+    :cond_1b1
+    move v3, v1
+
+    .line 332
+    goto/16 :goto_11f
+
+    :cond_1b4
+    move v0, v2
+
+    .line 333
+    goto/16 :goto_126
+
+    :cond_1b7
+    move v0, v2
+
+    .line 334
+    goto/16 :goto_130
+
+    :cond_1ba
     move v1, v2
 
-    .line 259
-    goto :goto_fc
+    .line 335
+    goto/16 :goto_137
 .end method
 
 .method private static small(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/TextView;
     .registers 5
 
     .prologue
-    .line 215
+    .line 277
     const/4 v0, 0x2
 
     invoke-static {p0, p1, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->button(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
 
     move-result-object v0
 
-    .line 216
+    .line 278
     new-instance v1, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;
 
     invoke-direct {v1, p2}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;-><init>(I)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 217
+    .line 279
     return-object v0
 .end method
 
@@ -2215,14 +3276,66 @@
     .registers 4
 
     .prologue
-    .line 263
+    .line 353
+    iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrView;->layer:Z
+
+    if-eqz v0, :cond_2c
+
+    .line 354
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->shortAppName()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 355
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "\u25b6 "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    if-eqz v0, :cond_1b
+
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_23
+
+    :cond_1b
+    const-string v0, "\u0418\u0433\u0440\u0430\u0442\u0430 \u0432 \u043e\u0447\u0438\u043b\u0430\u0442\u0430"
+
+    const-string v2, "The headset game"
+
+    invoke-static {v0, v2}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    :cond_23
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 371
+    :goto_2b
+    return-object v0
+
+    .line 357
+    :cond_2c
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/vr/VrView;->paused()Z
 
     move-result v0
 
-    if-eqz v0, :cond_34
+    if-eqz v0, :cond_60
 
-    .line 264
+    .line 358
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2267,17 +3380,15 @@
 
     move-result-object v0
 
-    .line 277
-    :goto_33
-    return-object v0
+    goto :goto_2b
 
-    .line 266
-    :cond_34
+    .line 360
+    :cond_60
     iget v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrView;->st:I
 
-    packed-switch v0, :pswitch_data_80
+    packed-switch v0, :pswitch_data_ac
 
-    .line 277
+    .line 371
     const-string v0, "\u0412 \u043c\u0435\u043d\u044e\u0442\u043e"
 
     const-string v1, "In the menu"
@@ -2286,10 +3397,10 @@
 
     move-result-object v0
 
-    goto :goto_33
+    goto :goto_2b
 
-    .line 268
-    :pswitch_42
+    .line 362
+    :pswitch_6e
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2322,10 +3433,10 @@
 
     move-result-object v0
 
-    goto :goto_33
+    goto :goto_2b
 
-    .line 270
-    :pswitch_64
+    .line 364
+    :pswitch_90
     const-string v0, "\u0411\u0440\u043e\u0438 \u0434\u043e \u0441\u0442\u0430\u0440\u0442\u0430"
 
     const-string v1, "Counting down"
@@ -2334,10 +3445,10 @@
 
     move-result-object v0
 
-    goto :goto_33
+    goto :goto_2b
 
-    .line 273
-    :pswitch_6d
+    .line 367
+    :pswitch_99
     const-string v0, "\u0423\u0447\u0438 \u043f\u0440\u0430\u0432\u0438\u043b\u0430\u0442\u0430"
 
     const-string v1, "Learning the rules"
@@ -2346,10 +3457,10 @@
 
     move-result-object v0
 
-    goto :goto_33
+    goto :goto_2b
 
-    .line 275
-    :pswitch_76
+    .line 369
+    :pswitch_a2
     const-string v0, "\u0420\u0435\u0437\u0443\u043b\u0442\u0430\u0442 \u043e\u0442 \u043d\u0438\u0432\u043e\u0442\u043e"
 
     const-string v1, "Level result"
@@ -2358,18 +3469,18 @@
 
     move-result-object v0
 
-    goto :goto_33
+    goto :goto_2b
 
-    .line 266
+    .line 360
     nop
 
-    :pswitch_data_80
+    :pswitch_data_ac
     .packed-switch 0x2
-        :pswitch_6d
-        :pswitch_6d
-        :pswitch_64
-        :pswitch_42
-        :pswitch_76
+        :pswitch_99
+        :pswitch_99
+        :pswitch_90
+        :pswitch_6e
+        :pswitch_a2
     .end packed-switch
 .end method
 
@@ -2377,7 +3488,7 @@
     .registers 3
 
     .prologue
-    .line 330
+    .line 442
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/widget/XemsLang;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0

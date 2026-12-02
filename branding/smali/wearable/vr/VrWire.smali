@@ -62,6 +62,8 @@
 
 .field public static final HF_PCM:I = 0x8
 
+.field public static final LEN_BUZZ:I = 0x24
+
 .field public static final LEN_CMD:I = 0x64
 
 .field public static final LEN_CTRL:I = 0x20
@@ -71,6 +73,8 @@
 .field public static final LEN_HELLO:I = 0x78
 
 .field public static final LEN_PONG:I = 0x28
+
+.field public static final LEN_POSE:I = 0x50
 
 .field public static final LEN_STATE:I = 0x30
 
@@ -100,6 +104,8 @@
 
 .field public static final T_ACK:I = 0x81
 
+.field public static final T_BUZZ:I = 0x85
+
 .field public static final T_CMD:I = 0x84
 
 .field public static final T_CTRL:I = 0x5
@@ -111,6 +117,8 @@
 .field public static final T_PING:I = 0x82
 
 .field public static final T_PONG:I = 0x4
+
+.field public static final T_POSE:I = 0x8
 
 .field public static final T_STATE:I = 0x83
 

@@ -34,7 +34,7 @@
     .registers 1
 
     .prologue
-    .line 297
+    .line 324
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -50,7 +50,7 @@
 
     const/4 v0, 0x0
 
-    .line 306
+    .line 333
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay;->lp:Landroid/view/WindowManager$LayoutParams;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay;->access$700()Landroid/view/WindowManager$LayoutParams;
 
@@ -65,12 +65,12 @@
 
     if-nez v2, :cond_f
 
-    .line 334
+    .line 361
     :cond_e
     :goto_e
     return v0
 
-    .line 309
+    .line 336
     :cond_f
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
@@ -78,13 +78,13 @@
 
     packed-switch v2, :pswitch_data_92
 
-    .line 334
+    .line 361
     :pswitch_16
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay$Drag;->moved:Z
 
     goto :goto_e
 
-    .line 311
+    .line 338
     :pswitch_19
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawX()F
 
@@ -92,14 +92,14 @@
 
     iput v2, p0, Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay$Drag;->x0:F
 
-    .line 312
+    .line 339
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
     move-result v2
 
     iput v2, p0, Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay$Drag;->y0:F
 
-    .line 313
+    .line 340
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay;->lp:Landroid/view/WindowManager$LayoutParams;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay;->access$700()Landroid/view/WindowManager$LayoutParams;
 
@@ -109,7 +109,7 @@
 
     iput v2, p0, Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay$Drag;->lx0:I
 
-    .line 314
+    .line 341
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay;->lp:Landroid/view/WindowManager$LayoutParams;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay;->access$700()Landroid/view/WindowManager$LayoutParams;
 
@@ -119,10 +119,10 @@
 
     iput v2, p0, Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay$Drag;->ly0:I
 
-    .line 315
+    .line 342
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay$Drag;->moved:Z
 
-    .line 316
+    .line 343
     instance-of v2, p1, Landroid/widget/TextView;
 
     if-nez v2, :cond_e
@@ -131,7 +131,7 @@
 
     goto :goto_e
 
-    .line 318
+    .line 345
     :pswitch_3d
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawX()F
 
@@ -141,7 +141,7 @@
 
     sub-float/2addr v2, v3
 
-    .line 319
+    .line 346
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
     move-result v3
@@ -150,7 +150,7 @@
 
     sub-float/2addr v3, v4
 
-    .line 320
+    .line 347
     invoke-static {v2}, Ljava/lang/Math;->abs(F)F
 
     move-result v4
@@ -177,16 +177,16 @@
 
     if-lez v4, :cond_65
 
-    .line 321
+    .line 348
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay$Drag;->moved:Z
 
-    .line 323
+    .line 350
     :cond_65
     iget-boolean v4, p0, Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay$Drag;->moved:Z
 
     if-eqz v4, :cond_e
 
-    .line 324
+    .line 351
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay;->lp:Landroid/view/WindowManager$LayoutParams;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay;->access$700()Landroid/view/WindowManager$LayoutParams;
 
@@ -200,7 +200,7 @@
 
     iput v2, v0, Landroid/view/WindowManager$LayoutParams;->x:I
 
-    .line 325
+    .line 352
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay;->lp:Landroid/view/WindowManager$LayoutParams;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay;->access$700()Landroid/view/WindowManager$LayoutParams;
 
@@ -214,7 +214,7 @@
 
     iput v2, v0, Landroid/view/WindowManager$LayoutParams;->y:I
 
-    .line 327
+    .line 354
     :try_start_7e
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay;->wm:Landroid/view/WindowManager;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachOverlay;->access$900()Landroid/view/WindowManager;
@@ -238,16 +238,16 @@
     :goto_8d
     move v0, v1
 
-    .line 330
+    .line 357
     goto :goto_e
 
-    .line 328
+    .line 355
     :catch_8f
     move-exception v0
 
     goto :goto_8d
 
-    .line 309
+    .line 336
     nop
 
     :pswitch_data_92

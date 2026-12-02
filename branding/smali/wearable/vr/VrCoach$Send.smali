@@ -30,19 +30,19 @@
     .registers 4
 
     .prologue
-    .line 254
+    .line 314
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 255
+    .line 315
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/vr/VrCoach$Send;->data:[B
 
-    .line 256
+    .line 316
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/vr/VrCoach$Send;->to:Ljava/net/InetAddress;
 
-    .line 257
+    .line 317
     iput p3, p0, Lcom/isaigu/gymapp/wearable/vr/VrCoach$Send;->port:I
 
-    .line 258
+    .line 318
     return-void
 .end method
 
@@ -52,13 +52,13 @@
     .registers 5
 
     .prologue
-    .line 262
+    .line 322
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCoach;->receiver:Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->access$000()Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;
 
     move-result-object v0
 
-    .line 263
+    .line 323
     if-eqz v0, :cond_f
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrCoach$Send;->data:[B
@@ -69,7 +69,7 @@
 
     invoke-virtual {v0, v1, v2, v3}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->sendRaw([BLjava/net/InetAddress;I)V
 
-    .line 264
+    .line 324
     :cond_f
     return-void
 .end method

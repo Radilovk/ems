@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 349
+    .line 390
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTwinView$Tick;->this$0:Lcom/isaigu/gymapp/wearable/vr/VrTwinView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 5
 
     .prologue
-    .line 352
+    .line 393
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTwinView$Tick;->this$0:Lcom/isaigu/gymapp/wearable/vr/VrTwinView;
 
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrTwinView;->attached:Z
@@ -50,17 +50,17 @@
 
     if-nez v0, :cond_9
 
-    .line 357
+    .line 398
     :goto_8
     return-void
 
-    .line 355
+    .line 396
     :cond_9
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTwinView$Tick;->this$0:Lcom/isaigu/gymapp/wearable/vr/VrTwinView;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/vr/VrTwinView;->invalidate()V
 
-    .line 356
+    .line 397
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTwinView$Tick;->this$0:Lcom/isaigu/gymapp/wearable/vr/VrTwinView;
 
     const-wide/16 v2, 0x42

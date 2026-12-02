@@ -104,7 +104,7 @@ Agent-facing files are in English on purpose (≈2–3× fewer tokens than Cyril
 | Voice commands module (XIAO nRF52840 Sense mic, Bulgarian, own recordings, DTW) | `docs/xems-voice.md` |
 | Motion module: 5 XIAO IMUs (wrists, shanks, T1) → pose, angles, reps; own app `motion/dist/xems-motion.apk` (`sh scripts/build-motion-app.sh`, bump `motion/app/VERSION`), not in xems27.apk | `docs/xems-motion.md` |
 | Quest 3 VR haptics → suit (OpenXR layer, UDP, manual mode, zones off) | `vr-bridge/README.md` |
-| VR coach: trainer's pult — the client live from above (game VIEW), commands into the game, Meta cast + floating pult | `docs/xems-vr-coach.md` |
+| VR coach: trainer's pult — the client live from above (game VIEW / layer pose in boxing), commands into the game, 📳 cue, round stats, Meta cast + floating pult | `docs/xems-vr-coach.md` |
 | License server | `server/CLAUDE.md`, `docs/xems-license-api.md`, `docs/xems-server-spec.md` |
 | XBody EMS unit OS (i.MX53 Yocto, Qt app), our mod → USB stick / SD image; XEMS panel + XIAO BLE bridge | `xbody/CLAUDE.md`, `docs/xbody-os.md`, `docs/xbody-xems-panel.md`, `docs/xbody-protocol.md` |
 

@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 413
+    .line 545
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 414
+    .line 546
     iput p1, p0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Say;->i:I
 
-    .line 415
+    .line 547
     return-void
 .end method
 
@@ -42,10 +42,10 @@
     .registers 5
 
     .prologue
-    .line 419
+    .line 551
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 420
+    .line 552
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->SAY:[[Ljava/lang/String;
 
     iget v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Say;->i:I
@@ -67,18 +67,18 @@
     aget-object v1, v1, v2
 
     # invokes: Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    invoke-static {v0, v1}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$200(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v1}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$300(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 421
+    .line 553
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->say(Ljava/lang/String;)Z
 
     move-result v0
 
     if-eqz v0, :cond_3e
 
-    .line 422
+    .line 554
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -94,7 +94,7 @@
     const-string v2, "Sent"
 
     # invokes: Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    invoke-static {v1, v2}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$200(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v1, v2}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$300(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -107,16 +107,16 @@
     move-result-object v0
 
     # invokes: Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->flashSent(Ljava/lang/String;)V
-    invoke-static {v0}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$300(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$500(Ljava/lang/String;)V
 
-    .line 426
+    .line 558
     :goto_3d
     return-void
 
-    .line 424
+    .line 556
     :cond_3e
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->activity:Landroid/app/Activity;
-    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$100()Landroid/app/Activity;
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$200()Landroid/app/Activity;
 
     move-result-object v0
 

@@ -1,4 +1,4 @@
-# VR coach — the trainer leads a client in the headset (1.1.615-ai)
+# VR coach — the trainer leads a client in the headset (1.1.615-ai; boxing 1.1.616-ai)
 
 Owner, 2026-12: "on the operator's tablet I want to see all the time what the client sees … over Wi-Fi … make it
 simpler and give it better functionality: the trainer guides the client in settings, orientation, practical use —
@@ -33,6 +33,25 @@ e.g. front calibration, position". For a client with the Quest 3 + the XEMS suit
   (⌖ Центрирай, ◎ Върни в средата); **Кажи му** (8 one-tap messages). Footer: 📺 Картина от очите, ⚙ VR хаптика.
 - Absolute limits (SafeGuard.enforce) stay on every send; nothing here goes around them.
 
+## Boxing / any patched game — layer mode (1.1.616-ai)
+Owner: "not only our game — the boxing too (the haptic sync is there), the screen and some hints / controller".
+- The XEMS OpenXR layer (`vr-bridge/quest-layer`, already inside the patched game) takes the head + both controllers
+  from the game's own `xrLocateViews` / `xrLocateSpace` (hooks; game space, metres) and sends `T_POSE 0x08` (80 B)
+  15×/s while paired. Tablet → layer `T_BUZZ 0x85` (36 B: hand 1/2/3, count, pulse / gap ms, amplitude): the layer
+  plays it with the game's own haptic action for that hand (remembered from the game's last vibration — so a cue works
+  once the game has vibrated that hand, i.e. after the first punch); not mirrored back as a game haptic.
+- `VrPoseTwin` turns a pose into a `VrView` (`layer = true`) around the tablet's own middle + ahead: the first pose,
+  then the trainer's ⌖. Standing height = the highest head since then. A fresh VIEW of XEMS Studio always wins.
+- `VrBox` (from the zone hits the bHaptics listener already sends): own punches L / R (hand dots) + average power,
+  punches / min, hits taken: head · body · on the guard (forearms); "↺ Нов рунд". Guard down = both hands > 35 cm
+  below the head for > 1.5 s while boxing (a punch / hit in the last 8 s).
+- Pult in layer mode: the twin closer (2.2 m ahead), a white burst on the punching hand, a ring on the head for a hit
+  taken (red head, amber body, blue guard); alerts: controllers not seen › guard down › > 0.9 m off the middle (no
+  "looks away" — the opponent moves). Right: Костюм · **Рундът** (numbers, 📳 Лява / 📳📳 Двете / 📳 Дясна,
+  👊 Удар във VR) · ⌖ (the picture only; the game itself centres with the Meta button held). No game commands, no
+  text in the headset (needs a composition layer over a foreign game — not done). Floating card: ❚❚/▶ EMS, 📳 ×3, ⌖.
+- Needs the game patched again with this layer (launcher / `xems_vr_patch.py` take `vr-bridge/prebuilt` from main).
+
 ## Floating pult over the cast (`VrCoachOverlay`)
 "📺 Картина от очите": asks once for "display over other apps", opens Meta Horizon (`com.oculus.twilight`, Play Store
 if missing; `<queries>` added by `apply-vr-bridge.py`), floats a 272 dp card: compact twin + alert, ❚❚/▶ EMS,
@@ -42,6 +61,9 @@ if missing; `<queries>` added by `apply-vr-bridge.py`), floats a 272 dp card: co
 - `sh scripts/vr-coach/run.sh` — the real game (headless, simulated player) vs a Python tablet: VIEWs, each CMD once.
 - `sh tools/app-sim/run.sh -Dtest=SimVrCoach` — the real APK vs a fake game on loopback: the pult, ❚❚, SAY,
   ⌖, MARK reach the game; screenshots `vr-coach-*.png` (incl. the floating card).
+- `sh tools/app-sim/run.sh -Dtest=SimVrBox` — a fake patched boxing game: poses + zone hits in, the round, guard
+  down, 📳 reaches the layer; `vr-box-*.png`. `bash vr-bridge/test/run.sh` — the layer: T_POSE values, T_BUZZ = 2
+  runtime pulses, not mirrored.
 - Game previews: `--say=<text>`, `--mark=<x>,<z>` (desktop args, `build.sh shot`).
 
 ## Limits / not yet

@@ -114,6 +114,13 @@ sheet on the tablet, which refreshes when a game changes them (`VrControl`, `VrC
 nothing before pairing, the paired address answered, a stranger ignored) + the layer → receiver run.
 Host loopback: hook cost ≈ 50–80 µs worst case, call → tablet dispatch ≈ 0.4 ms.
 
+## Trainer's picture + cue (T_POSE / T_BUZZ, 1.1.616-ai)
+Layer hooks `xrLocateViews` (head = mean of the eyes), `xrCreateActionSpace` / `xrLocateSpace` (the left / right
+grip spaces, located against the view base space) / `xrDestroySpace`; registered only if all four resolve. While
+paired: `T_POSE` 15×/s (head xyz + quat, hands xyz, flags). `T_BUZZ` from the paired tablet → N pulses straight to
+the runtime with the game's last haptic action for that hand (not mirrored). Shim exports the four too. Tablet side:
+`VrPoseTwin`, `VrBox`, docs/xems-vr-coach.md "Boxing".
+
 ## Zone hits (T_ZHIT, 1.1.579-ai)
 `xems_wire.h` has no T_ZHIT: it is sent only by the bHaptics listener (`bhaptics-spy/`, docs/xems-bhaptics-research.md),
 never by the OpenXR layer. 64 bytes: header · region u8 (ZR_*: 1/2 hands, 3 vest front, 4 vest back, 5 head, 6/7 forearms,

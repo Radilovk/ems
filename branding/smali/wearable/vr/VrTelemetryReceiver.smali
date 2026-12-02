@@ -47,6 +47,8 @@
 
 .field private final port:I
 
+.field private volatile poses:Lcom/isaigu/gymapp/wearable/vr/VrPoseSink;
+
 .field private volatile running:Z
 
 .field private final rx:[B
@@ -97,14 +99,14 @@
     .registers 5
 
     .prologue
-    .line 78
+    .line 79
     const v0, 0xbab8
 
     const/16 v1, 0x3c
 
     invoke-direct {p0, p1, p2, v0, v1}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;-><init>(Landroid/content/Context;Lcom/isaigu/gymapp/wearable/vr/VrHapticSink;II)V
 
-    .line 79
+    .line 80
     return-void
 .end method
 
@@ -114,7 +116,7 @@
     .prologue
     const-wide/16 v4, -0x1
 
-    .line 81
+    .line 82
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 36
@@ -229,18 +231,18 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->stxp:Ljava/net/DatagramPacket;
 
-    .line 62
+    .line 63
     const-string v0, ""
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->peerApp:Ljava/lang/String;
 
-    .line 73
+    .line 74
     iput-wide v4, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->statLastLatencyNs:J
 
-    .line 74
+    .line 75
     iput-wide v4, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->statRttNs:J
 
-    .line 82
+    .line 83
     if-nez p1, :cond_85
 
     const/4 v0, 0x0
@@ -248,13 +250,13 @@
     :goto_77
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->context:Landroid/content/Context;
 
-    .line 83
+    .line 84
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->sink:Lcom/isaigu/gymapp/wearable/vr/VrHapticSink;
 
-    .line 84
+    .line 85
     iput p3, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->port:I
 
-    .line 85
+    .line 86
     int-to-long v0, p4
 
     const-wide/32 v2, 0xf4240
@@ -263,10 +265,10 @@
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->maxStaleNs:J
 
-    .line 86
+    .line 87
     return-void
 
-    .line 82
+    .line 83
     :cond_85
     invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
@@ -279,17 +281,17 @@
     .registers 4
 
     .prologue
-    .line 383
+    .line 394
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->context:Landroid/content/Context;
 
     if-nez v0, :cond_5
 
-    .line 398
+    .line 409
     :cond_4
     :goto_4
     return-void
 
-    .line 385
+    .line 396
     :cond_5
     :try_start_5
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->context:Landroid/content/Context;
@@ -302,10 +304,10 @@
 
     check-cast v0, Landroid/net/wifi/WifiManager;
 
-    .line 386
+    .line 397
     if-eqz v0, :cond_4
 
-    .line 387
+    .line 398
     sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v2, 0x1d
@@ -314,7 +316,7 @@
 
     const/4 v1, 0x4
 
-    .line 389
+    .line 400
     :goto_18
     const-string v2, "xems-vr"
 
@@ -324,19 +326,19 @@
 
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->wifiLock:Landroid/net/wifi/WifiManager$WifiLock;
 
-    .line 390
+    .line 401
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->wifiLock:Landroid/net/wifi/WifiManager$WifiLock;
 
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/net/wifi/WifiManager$WifiLock;->setReferenceCounted(Z)V
 
-    .line 391
+    .line 402
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->wifiLock:Landroid/net/wifi/WifiManager$WifiLock;
 
     invoke-virtual {v1}, Landroid/net/wifi/WifiManager$WifiLock;->acquire()V
 
-    .line 392
+    .line 403
     const-string v1, "xems-vr"
 
     invoke-virtual {v0, v1}, Landroid/net/wifi/WifiManager;->createMulticastLock(Ljava/lang/String;)Landroid/net/wifi/WifiManager$MulticastLock;
@@ -345,14 +347,14 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->mcLock:Landroid/net/wifi/WifiManager$MulticastLock;
 
-    .line 393
+    .line 404
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->mcLock:Landroid/net/wifi/WifiManager$MulticastLock;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/net/wifi/WifiManager$MulticastLock;->setReferenceCounted(Z)V
 
-    .line 394
+    .line 405
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->mcLock:Landroid/net/wifi/WifiManager$MulticastLock;
 
     invoke-virtual {v0}, Landroid/net/wifi/WifiManager$MulticastLock;->acquire()V
@@ -361,11 +363,11 @@
 
     goto :goto_4
 
-    .line 395
+    .line 406
     :catch_3f
     move-exception v0
 
-    .line 396
+    .line 407
     const-string v1, "XemsVr"
 
     const-string v2, "wifi locks"
@@ -374,7 +376,7 @@
 
     goto :goto_4
 
-    .line 388
+    .line 399
     :cond_48
     const/4 v1, 0x3
 
@@ -387,40 +389,40 @@
     .prologue
     const-wide/16 v2, -0x1
 
-    .line 330
+    .line 341
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->peerUp:Z
 
     if-eqz v0, :cond_9
 
     invoke-direct {p0}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->linkDown()V
 
-    .line 331
+    .line 342
     :cond_9
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->peerAddr:Ljava/net/InetAddress;
 
-    .line 332
+    .line 343
     iput p2, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->peerPort:I
 
-    .line 333
+    .line 344
     iput p3, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->peerSession:I
 
-    .line 334
+    .line 345
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->haveSeq:Z
 
-    .line 335
+    .line 346
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->clock:Lcom/isaigu/gymapp/wearable/vr/VrClockSync;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/vr/VrClockSync;->reset()V
 
-    .line 336
+    .line 347
     iput-wide v2, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->statRttNs:J
 
-    .line 337
+    .line 348
     iput-wide v2, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->statLastLatencyNs:J
 
-    .line 338
+    .line 349
     return-void
 .end method
 
@@ -428,17 +430,17 @@
     .registers 16
 
     .prologue
-    .line 206
+    .line 212
     const/16 v0, 0x18
 
     if-ge p2, v0, :cond_5
 
-    .line 280
+    .line 291
     :cond_4
     :goto_4
     return-void
 
-    .line 207
+    .line 213
     :cond_5
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rxb:Ljava/nio/ByteBuffer;
 
@@ -464,7 +466,7 @@
 
     if-ne v0, v1, :cond_4
 
-    .line 208
+    .line 214
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rx:[B
 
     const/4 v1, 0x5
@@ -473,7 +475,7 @@
 
     and-int/lit16 v1, v0, 0xff
 
-    .line 209
+    .line 215
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rxb:Ljava/nio/ByteBuffer;
 
     const/16 v2, 0x8
@@ -482,7 +484,7 @@
 
     move-result v5
 
-    .line 210
+    .line 216
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rxb:Ljava/nio/ByteBuffer;
 
     const/16 v2, 0xc
@@ -491,7 +493,7 @@
 
     move-result v2
 
-    .line 211
+    .line 217
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rxb:Ljava/nio/ByteBuffer;
 
     const/16 v3, 0x10
@@ -500,29 +502,29 @@
 
     move-result-wide v6
 
-    .line 212
+    .line 218
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rxp:Ljava/net/DatagramPacket;
 
     invoke-virtual {v0}, Ljava/net/DatagramPacket;->getAddress()Ljava/net/InetAddress;
 
     move-result-object v3
 
-    .line 213
+    .line 219
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rxp:Ljava/net/DatagramPacket;
 
     invoke-virtual {v0}, Ljava/net/DatagramPacket;->getPort()I
 
     move-result v4
 
-    .line 215
+    .line 221
     const/4 v0, 0x5
 
     if-ne v1, v0, :cond_7f
 
-    .line 217
+    .line 223
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->control:Lcom/isaigu/gymapp/wearable/vr/VrControlSink;
 
-    .line 218
+    .line 224
     const/16 v0, 0x20
 
     if-lt p2, v0, :cond_4
@@ -541,7 +543,7 @@
 
     if-eqz v0, :cond_4
 
-    .line 219
+    .line 225
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rx:[B
 
     const/16 v1, 0x18
@@ -574,21 +576,21 @@
 
     move-wide v6, p3
 
-    .line 220
+    .line 226
     invoke-direct/range {v0 .. v7}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->sendState(Ljava/net/DatagramSocket;Lcom/isaigu/gymapp/wearable/vr/VrControlSink;Ljava/net/InetAddress;IIJ)V
 
     goto :goto_4
 
-    .line 224
+    .line 230
     :cond_7f
     const/4 v0, 0x7
 
     if-ne v1, v0, :cond_a6
 
-    .line 226
+    .line 232
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->views:Lcom/isaigu/gymapp/wearable/vr/VrViewSink;
 
-    .line 227
+    .line 233
     const/16 v1, 0xa8
 
     if-lt p2, v1, :cond_4
@@ -607,7 +609,7 @@
 
     if-eqz v1, :cond_4
 
-    .line 228
+    .line 234
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rxb:Ljava/nio/ByteBuffer;
 
     const-wide/32 v6, 0xf4240
@@ -622,7 +624,7 @@
 
     goto/16 :goto_4
 
-    .line 232
+    .line 238
     :cond_a6
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->peerUp:Z
 
@@ -646,11 +648,11 @@
 
     const/4 v0, 0x1
 
-    .line 233
+    .line 239
     :goto_bb
     if-nez v0, :cond_c7
 
-    .line 235
+    .line 241
     const/4 v8, 0x3
 
     if-ne v1, v8, :cond_4
@@ -659,20 +661,20 @@
 
     if-lt p2, v8, :cond_4
 
-    .line 236
+    .line 242
     invoke-direct {p0, v3, v4, v5}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->adopt(Ljava/net/InetAddress;II)V
 
-    .line 238
+    .line 244
     :cond_c7
     iput-wide p3, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->lastRxNs:J
 
-    .line 240
-    packed-switch v1, :pswitch_data_1ec
+    .line 246
+    packed-switch v1, :pswitch_data_204
 
     :pswitch_cc
     goto/16 :goto_4
 
-    .line 260
+    .line 266
     :pswitch_ce
     const/16 v0, 0x28
 
@@ -690,22 +692,22 @@
 
     move-wide v8, p3
 
-    .line 261
+    .line 267
     invoke-direct/range {v4 .. v9}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->onHaptic(IJJ)V
 
     goto/16 :goto_4
 
-    .line 232
+    .line 238
     :cond_e0
     const/4 v0, 0x0
 
     goto :goto_bb
 
-    .line 242
+    .line 248
     :pswitch_e2
     if-nez v0, :cond_140
 
-    .line 243
+    .line 249
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rx:[B
 
     const/16 v2, 0x1a
@@ -720,7 +722,7 @@
 
     move-result v1
 
-    .line 244
+    .line 250
     new-instance v2, Ljava/lang/String;
 
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rx:[B
@@ -737,12 +739,12 @@
 
     iput-object v2, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->peerApp:Ljava/lang/String;
 
-    .line 245
+    .line 251
     const/4 v1, 0x1
 
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->peerUp:Z
 
-    .line 246
+    .line 252
     const-string v1, "XemsVr"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -791,7 +793,7 @@
 
     invoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 247
+    .line 253
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->sink:Lcom/isaigu/gymapp/wearable/vr/VrHapticSink;
 
     const/4 v2, 0x1
@@ -800,16 +802,16 @@
 
     invoke-interface {v1, v2, v3}, Lcom/isaigu/gymapp/wearable/vr/VrHapticSink;->onVrLink(ZLjava/lang/String;)V
 
-    .line 249
+    .line 255
     :cond_140
     const/16 v1, 0x81
 
     invoke-direct {p0, p1, v1, p3, p4}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->sendSmall(Ljava/net/DatagramSocket;IJ)V
 
-    .line 250
+    .line 256
     if-nez v0, :cond_4
 
-    .line 251
+    .line 257
     const/16 v0, 0x82
 
     invoke-static {}, Ljava/lang/System;->nanoTime()J
@@ -818,7 +820,7 @@
 
     invoke-direct {p0, p1, v0, v2, v3}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->sendSmall(Ljava/net/DatagramSocket;IJ)V
 
-    .line 252
+    .line 258
     invoke-static {}, Ljava/lang/System;->nanoTime()J
 
     move-result-wide v0
@@ -831,13 +833,13 @@
 
     goto/16 :goto_4
 
-    .line 256
+    .line 262
     :pswitch_15c
     const/16 v0, 0x28
 
     if-lt p2, v0, :cond_4
 
-    .line 257
+    .line 263
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->clock:Lcom/isaigu/gymapp/wearable/vr/VrClockSync;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rxb:Ljava/nio/ByteBuffer;
@@ -874,8 +876,33 @@
 
     goto/16 :goto_4
 
-    .line 264
+    .line 270
     :pswitch_183
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->poses:Lcom/isaigu/gymapp/wearable/vr/VrPoseSink;
+
+    .line 271
+    const/16 v1, 0x50
+
+    if-lt p2, v1, :cond_4
+
+    if-eqz v0, :cond_4
+
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rxb:Ljava/nio/ByteBuffer;
+
+    const-wide/32 v6, 0xf4240
+
+    div-long v6, p3, v6
+
+    invoke-static {v1, v6, v7}, Lcom/isaigu/gymapp/wearable/vr/VrPose;->parse(Ljava/nio/ByteBuffer;J)Lcom/isaigu/gymapp/wearable/vr/VrPose;
+
+    move-result-object v1
+
+    invoke-interface {v0, v1, v3, v4}, Lcom/isaigu/gymapp/wearable/vr/VrPoseSink;->onVrPose(Lcom/isaigu/gymapp/wearable/vr/VrPose;Ljava/net/InetAddress;I)V
+
+    goto/16 :goto_4
+
+    .line 275
+    :pswitch_19b
     const/16 v0, 0x40
 
     if-lt p2, v0, :cond_4
@@ -892,13 +919,13 @@
 
     move-wide v8, p3
 
-    .line 265
+    .line 276
     invoke-direct/range {v4 .. v9}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->onZoneHit(IJJ)V
 
     goto/16 :goto_4
 
-    .line 268
-    :pswitch_195
+    .line 279
+    :pswitch_1ad
     const/16 v0, 0x1c
 
     if-lt p2, v0, :cond_4
@@ -909,7 +936,7 @@
 
     if-eqz v0, :cond_4
 
-    .line 270
+    .line 281
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rx:[B
 
     const/16 v1, 0x19
@@ -918,7 +945,7 @@
 
     and-int/lit16 v0, v0, 0xff
 
-    .line 271
+    .line 282
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->sink:Lcom/isaigu/gymapp/wearable/vr/VrHapticSink;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rx:[B
@@ -935,7 +962,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_1bf
+    if-eqz v3, :cond_1d7
 
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->clock:Lcom/isaigu/gymapp/wearable/vr/VrClockSync;
 
@@ -943,20 +970,20 @@
 
     move-result-wide p3
 
-    :cond_1bf
+    :cond_1d7
     invoke-interface {v1, v2, v0, p3, p4}, Lcom/isaigu/gymapp/wearable/vr/VrHapticSink;->onVrStop(IIJ)V
 
-    .line 272
+    .line 283
     const/4 v1, 0x2
 
     if-ne v0, v1, :cond_4
 
-    .line 273
+    .line 284
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->peerUp:Z
 
-    .line 274
+    .line 285
     const-string v0, "XemsVr"
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -981,7 +1008,7 @@
 
     invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 275
+    .line 286
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->sink:Lcom/isaigu/gymapp/wearable/vr/VrHapticSink;
 
     const/4 v1, 0x0
@@ -992,13 +1019,15 @@
 
     goto/16 :goto_4
 
-    .line 240
-    :pswitch_data_1ec
+    .line 246
+    :pswitch_data_204
     .packed-switch 0x1
         :pswitch_ce
-        :pswitch_195
+        :pswitch_1ad
         :pswitch_e2
         :pswitch_15c
+        :pswitch_cc
+        :pswitch_19b
         :pswitch_cc
         :pswitch_183
     .end packed-switch
@@ -1010,7 +1039,7 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 320
+    .line 331
     iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->haveSeq:Z
 
     if-eqz v1, :cond_14
@@ -1021,7 +1050,7 @@
 
     if-gtz v1, :cond_14
 
-    .line 321
+    .line 332
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->statReordered:J
 
     const-wide/16 v2, 0x1
@@ -1030,18 +1059,18 @@
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->statReordered:J
 
-    .line 322
+    .line 333
     const/4 v0, 0x0
 
-    .line 326
+    .line 337
     :goto_13
     return v0
 
-    .line 324
+    .line 335
     :cond_14
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->haveSeq:Z
 
-    .line 325
+    .line 336
     iput p1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->lastSeq:I
 
     goto :goto_13
@@ -1053,10 +1082,10 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 341
+    .line 352
     iput-boolean v3, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->peerUp:Z
 
-    .line 342
+    .line 353
     const-string v0, "XemsVr"
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1081,7 +1110,7 @@
 
     invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 343
+    .line 354
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->sink:Lcom/isaigu/gymapp/wearable/vr/VrHapticSink;
 
     const/4 v1, 0x3
@@ -1094,14 +1123,14 @@
 
     invoke-interface {v0, v1, v2, v4, v5}, Lcom/isaigu/gymapp/wearable/vr/VrHapticSink;->onVrStop(IIJ)V
 
-    .line 344
+    .line 355
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->sink:Lcom/isaigu/gymapp/wearable/vr/VrHapticSink;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->peerApp:Ljava/lang/String;
 
     invoke-interface {v0, v3, v1}, Lcom/isaigu/gymapp/wearable/vr/VrHapticSink;->onVrLink(ZLjava/lang/String;)V
 
-    .line 345
+    .line 356
     return-void
 .end method
 
@@ -1109,11 +1138,11 @@
     .registers 24
 
     .prologue
-    .line 283
-    .line 284
+    .line 294
+    .line 295
     const-wide/16 v12, -0x1
 
-    .line 285
+    .line 296
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->clock:Lcom/isaigu/gymapp/wearable/vr/VrClockSync;
@@ -1124,7 +1153,7 @@
 
     if-eqz v2, :cond_32
 
-    .line 286
+    .line 297
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->clock:Lcom/isaigu/gymapp/wearable/vr/VrClockSync;
@@ -1135,7 +1164,7 @@
 
     move-result-wide v10
 
-    .line 287
+    .line 298
     const-wide/16 v2, 0x0
 
     sub-long v4, p4, v10
@@ -1144,7 +1173,7 @@
 
     move-result-wide v12
 
-    .line 288
+    .line 299
     move-object/from16 v0, p0
 
     iget-wide v2, v0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->maxStaleNs:J
@@ -1153,7 +1182,7 @@
 
     if-lez v2, :cond_34
 
-    .line 289
+    .line 300
     move-object/from16 v0, p0
 
     iget-wide v2, v0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->statStale:J
@@ -1166,14 +1195,14 @@
 
     iput-wide v2, v0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->statStale:J
 
-    .line 303
+    .line 314
     :goto_31
     return-void
 
     :cond_32
     move-wide/from16 v10, p4
 
-    .line 293
+    .line 304
     :cond_34
     move-object/from16 v0, p0
 
@@ -1185,7 +1214,7 @@
 
     and-int/lit16 v3, v2, 0xff
 
-    .line 294
+    .line 305
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rx:[B
@@ -1196,7 +1225,7 @@
 
     and-int/lit16 v8, v2, 0xff
 
-    .line 295
+    .line 306
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rxb:Ljava/nio/ByteBuffer;
@@ -1207,7 +1236,7 @@
 
     move-result v4
 
-    .line 296
+    .line 307
     const/4 v2, 0x0
 
     cmpl-float v2, v4, v2
@@ -1216,7 +1245,7 @@
 
     const/4 v4, 0x0
 
-    .line 298
+    .line 309
     :cond_58
     :goto_58
     move-object/from16 v0, p0
@@ -1235,7 +1264,7 @@
 
     and-long v5, v6, v14
 
-    .line 299
+    .line 310
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rxb:Ljava/nio/ByteBuffer;
@@ -1246,12 +1275,12 @@
 
     move-result v7
 
-    .line 300
+    .line 311
     move-object/from16 v0, p0
 
     iput-wide v12, v0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->statLastLatencyNs:J
 
-    .line 301
+    .line 312
     move-object/from16 v0, p0
 
     iget-wide v14, v0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->statHaptics:J
@@ -1264,7 +1293,7 @@
 
     iput-wide v14, v0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->statHaptics:J
 
-    .line 302
+    .line 313
     move-object/from16 v0, p0
 
     iget-object v15, v0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->sink:Lcom/isaigu/gymapp/wearable/vr/VrHapticSink;
@@ -1283,7 +1312,7 @@
 
     goto :goto_31
 
-    .line 297
+    .line 308
     :cond_97
     const/high16 v2, 0x3f800000    # 1.0f
 
@@ -1300,17 +1329,17 @@
     .registers 16
 
     .prologue
-    .line 306
+    .line 317
     iget-object v9, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->zones:Lcom/isaigu/gymapp/wearable/vr/VrZoneSink;
 
-    .line 307
+    .line 318
     if-nez v9, :cond_5
 
-    .line 316
+    .line 327
     :goto_4
     return-void
 
-    .line 309
+    .line 320
     :cond_5
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rx:[B
 
@@ -1326,16 +1355,16 @@
 
     move-result v1
 
-    .line 310
+    .line 321
     new-array v3, v1, [I
 
-    .line 311
+    .line 322
     const/4 v0, 0x0
 
     :goto_16
     if-ge v0, v1, :cond_2b
 
-    .line 312
+    .line 323
     const/16 v2, 0x64
 
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rx:[B
@@ -1352,12 +1381,12 @@
 
     aput v2, v3, v0
 
-    .line 311
+    .line 322
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_16
 
-    .line 314
+    .line 325
     :cond_2b
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->clock:Lcom/isaigu/gymapp/wearable/vr/VrClockSync;
 
@@ -1381,7 +1410,7 @@
 
     move-result-wide v7
 
-    .line 315
+    .line 326
     :goto_41
     new-instance v0, Lcom/isaigu/gymapp/wearable/vr/VrZoneHit;
 
@@ -1415,7 +1444,7 @@
 
     goto :goto_4
 
-    .line 314
+    .line 325
     :cond_60
     const-wide/16 v7, -0x1
 
@@ -1428,7 +1457,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 402
+    .line 413
     :try_start_1
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->wifiLock:Landroid/net/wifi/WifiManager$WifiLock;
 
@@ -1446,7 +1475,7 @@
 
     invoke-virtual {v0}, Landroid/net/wifi/WifiManager$WifiLock;->release()V
 
-    .line 403
+    .line 414
     :cond_12
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->mcLock:Landroid/net/wifi/WifiManager$MulticastLock;
 
@@ -1466,18 +1495,18 @@
     :try_end_23
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_23} :catch_28
 
-    .line 406
+    .line 417
     :cond_23
     :goto_23
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->wifiLock:Landroid/net/wifi/WifiManager$WifiLock;
 
-    .line 407
+    .line 418
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->mcLock:Landroid/net/wifi/WifiManager$MulticastLock;
 
-    .line 408
+    .line 419
     return-void
 
-    .line 404
+    .line 415
     :catch_28
     move-exception v0
 
@@ -1490,14 +1519,14 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 348
+    .line 359
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->txb:Ljava/nio/ByteBuffer;
 
     const v1, 0x48525658    # 215385.38f
 
     invoke-virtual {v0, v3, v1}, Ljava/nio/ByteBuffer;->putInt(II)Ljava/nio/ByteBuffer;
 
-    .line 349
+    .line 360
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->tx:[B
 
     const/4 v1, 0x4
@@ -1506,7 +1535,7 @@
 
     aput-byte v2, v0, v1
 
-    .line 350
+    .line 361
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->tx:[B
 
     const/4 v1, 0x5
@@ -1515,14 +1544,14 @@
 
     aput-byte v2, v0, v1
 
-    .line 351
+    .line 362
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->txb:Ljava/nio/ByteBuffer;
 
     const/4 v1, 0x6
 
     invoke-virtual {v0, v1, v3}, Ljava/nio/ByteBuffer;->putShort(IS)Ljava/nio/ByteBuffer;
 
-    .line 352
+    .line 363
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->txb:Ljava/nio/ByteBuffer;
 
     const/16 v1, 0x8
@@ -1531,7 +1560,7 @@
 
     invoke-virtual {v0, v1, v2}, Ljava/nio/ByteBuffer;->putInt(II)Ljava/nio/ByteBuffer;
 
-    .line 353
+    .line 364
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->txb:Ljava/nio/ByteBuffer;
 
     const/16 v1, 0xc
@@ -1544,28 +1573,28 @@
 
     invoke-virtual {v0, v1, v2}, Ljava/nio/ByteBuffer;->putInt(II)Ljava/nio/ByteBuffer;
 
-    .line 354
+    .line 365
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->txb:Ljava/nio/ByteBuffer;
 
     const/16 v1, 0x10
 
     invoke-virtual {v0, v1, p3, p4}, Ljava/nio/ByteBuffer;->putLong(IJ)Ljava/nio/ByteBuffer;
 
-    .line 355
+    .line 366
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->txp:Ljava/net/DatagramPacket;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->peerAddr:Ljava/net/InetAddress;
 
     invoke-virtual {v0, v1}, Ljava/net/DatagramPacket;->setAddress(Ljava/net/InetAddress;)V
 
-    .line 356
+    .line 367
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->txp:Ljava/net/DatagramPacket;
 
     iget v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->peerPort:I
 
     invoke-virtual {v0, v1}, Ljava/net/DatagramPacket;->setPort(I)V
 
-    .line 358
+    .line 369
     :try_start_46
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->txp:Ljava/net/DatagramPacket;
 
@@ -1573,16 +1602,16 @@
     :try_end_4b
     .catch Ljava/lang/Exception; {:try_start_46 .. :try_end_4b} :catch_4c
 
-    .line 362
+    .line 373
     :cond_4b
     :goto_4b
     return-void
 
-    .line 359
+    .line 370
     :catch_4c
     move-exception v0
 
-    .line 360
+    .line 371
     iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->running:Z
 
     if-eqz v1, :cond_4b
@@ -1602,14 +1631,14 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 365
+    .line 376
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->stxb:Ljava/nio/ByteBuffer;
 
     const v1, 0x48525658    # 215385.38f
 
     invoke-virtual {v0, v3, v1}, Ljava/nio/ByteBuffer;->putInt(II)Ljava/nio/ByteBuffer;
 
-    .line 366
+    .line 377
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->stx:[B
 
     const/4 v1, 0x4
@@ -1618,7 +1647,7 @@
 
     aput-byte v2, v0, v1
 
-    .line 367
+    .line 378
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->stx:[B
 
     const/4 v1, 0x5
@@ -1627,21 +1656,21 @@
 
     aput-byte v2, v0, v1
 
-    .line 368
+    .line 379
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->stxb:Ljava/nio/ByteBuffer;
 
     const/4 v1, 0x6
 
     invoke-virtual {v0, v1, v3}, Ljava/nio/ByteBuffer;->putShort(IS)Ljava/nio/ByteBuffer;
 
-    .line 369
+    .line 380
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->stxb:Ljava/nio/ByteBuffer;
 
     const/16 v1, 0x8
 
     invoke-virtual {v0, v1, p5}, Ljava/nio/ByteBuffer;->putInt(II)Ljava/nio/ByteBuffer;
 
-    .line 370
+    .line 381
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->stxb:Ljava/nio/ByteBuffer;
 
     const/16 v1, 0xc
@@ -1654,31 +1683,31 @@
 
     invoke-virtual {v0, v1, v2}, Ljava/nio/ByteBuffer;->putInt(II)Ljava/nio/ByteBuffer;
 
-    .line 371
+    .line 382
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->stxb:Ljava/nio/ByteBuffer;
 
     const/16 v1, 0x10
 
     invoke-virtual {v0, v1, p6, p7}, Ljava/nio/ByteBuffer;->putLong(IJ)Ljava/nio/ByteBuffer;
 
-    .line 372
+    .line 383
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->stxb:Ljava/nio/ByteBuffer;
 
     const/16 v1, 0x18
 
     invoke-interface {p2, v0, v1}, Lcom/isaigu/gymapp/wearable/vr/VrControlSink;->fillState(Ljava/nio/ByteBuffer;I)V
 
-    .line 373
+    .line 384
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->stxp:Ljava/net/DatagramPacket;
 
     invoke-virtual {v0, p3}, Ljava/net/DatagramPacket;->setAddress(Ljava/net/InetAddress;)V
 
-    .line 374
+    .line 385
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->stxp:Ljava/net/DatagramPacket;
 
     invoke-virtual {v0, p4}, Ljava/net/DatagramPacket;->setPort(I)V
 
-    .line 376
+    .line 387
     :try_start_48
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->stxp:Ljava/net/DatagramPacket;
 
@@ -1686,16 +1715,16 @@
     :try_end_4d
     .catch Ljava/lang/Exception; {:try_start_48 .. :try_end_4d} :catch_4e
 
-    .line 380
+    .line 391
     :cond_4d
     :goto_4d
     return-void
 
-    .line 377
+    .line 388
     :catch_4e
     move-exception v0
 
-    .line 378
+    .line 389
     iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->running:Z
 
     if-eqz v1, :cond_4d
@@ -1715,7 +1744,7 @@
     .registers 3
 
     .prologue
-    .line 159
+    .line 165
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->statReordered:J
 
     return-wide v0
@@ -1725,7 +1754,7 @@
     .registers 3
 
     .prologue
-    .line 155
+    .line 161
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->statStale:J
 
     return-wide v0
@@ -1735,7 +1764,7 @@
     .registers 3
 
     .prologue
-    .line 151
+    .line 157
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->statHaptics:J
 
     return-wide v0
@@ -1745,7 +1774,7 @@
     .registers 2
 
     .prologue
-    .line 147
+    .line 153
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->peerUp:Z
 
     return v0
@@ -1755,7 +1784,7 @@
     .registers 3
 
     .prologue
-    .line 164
+    .line 170
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->statLastLatencyNs:J
 
     return-wide v0
@@ -1765,7 +1794,7 @@
     .registers 3
 
     .prologue
-    .line 168
+    .line 174
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->statRttNs:J
 
     return-wide v0
@@ -1775,7 +1804,7 @@
     .registers 9
 
     .prologue
-    .line 174
+    .line 180
     const/16 v0, -0x13
 
     :try_start_2
@@ -1783,22 +1812,22 @@
     :try_end_5
     .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_5} :catch_8d
 
-    .line 177
+    .line 183
     :goto_5
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->socket:Ljava/net/DatagramSocket;
 
-    .line 178
+    .line 184
     :goto_7
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->running:Z
 
     if-eqz v0, :cond_85
 
-    .line 179
+    .line 185
     invoke-static {}, Ljava/lang/System;->nanoTime()J
 
     move-result-wide v0
 
-    .line 180
+    .line 186
     iget-boolean v3, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->peerUp:Z
 
     if-eqz v3, :cond_23
@@ -1815,7 +1844,7 @@
 
     invoke-direct {p0}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->linkDown()V
 
-    .line 181
+    .line 187
     :cond_23
     iget-boolean v3, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->peerUp:Z
 
@@ -1827,19 +1856,19 @@
 
     if-ltz v3, :cond_38
 
-    .line 182
+    .line 188
     const/16 v3, 0x82
 
     invoke-direct {p0, v2, v3, v0, v1}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->sendSmall(Ljava/net/DatagramSocket;IJ)V
 
-    .line 183
+    .line 189
     const-wide/32 v4, 0xee6b280
 
     add-long/2addr v0, v4
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->nextPingNs:J
 
-    .line 185
+    .line 191
     :cond_38
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->peerUp:Z
 
@@ -1853,7 +1882,7 @@
 
     sub-long/2addr v0, v4
 
-    .line 187
+    .line 193
     :goto_43
     const-wide/16 v4, 0x1
 
@@ -1870,7 +1899,7 @@
 
     invoke-virtual {v2, v0}, Ljava/net/DatagramSocket;->setSoTimeout(I)V
 
-    .line 188
+    .line 194
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rxp:Ljava/net/DatagramPacket;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rx:[B
@@ -1879,7 +1908,7 @@
 
     invoke-virtual {v0, v1}, Ljava/net/DatagramPacket;->setLength(I)V
 
-    .line 189
+    .line 195
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rxp:Ljava/net/DatagramPacket;
 
     invoke-virtual {v2, v0}, Ljava/net/DatagramSocket;->receive(Ljava/net/DatagramPacket;)V
@@ -1887,7 +1916,7 @@
     .catch Ljava/net/SocketTimeoutException; {:try_start_48 .. :try_end_5e} :catch_90
     .catch Ljava/lang/Exception; {:try_start_48 .. :try_end_5e} :catch_79
 
-    .line 197
+    .line 203
     :try_start_5e
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->rxp:Ljava/net/DatagramPacket;
 
@@ -1905,11 +1934,11 @@
 
     goto :goto_7
 
-    .line 198
+    .line 204
     :catch_6c
     move-exception v0
 
-    .line 199
+    .line 205
     const-string v1, "XemsVr"
 
     const-string v3, "dispatch"
@@ -1918,17 +1947,17 @@
 
     goto :goto_7
 
-    .line 185
+    .line 191
     :cond_75
     const-wide/32 v0, 0x3b9aca00
 
     goto :goto_43
 
-    .line 192
+    .line 198
     :catch_79
     move-exception v0
 
-    .line 193
+    .line 199
     iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->running:Z
 
     if-eqz v1, :cond_85
@@ -1939,7 +1968,7 @@
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 202
+    .line 208
     :cond_85
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->peerUp:Z
 
@@ -1947,17 +1976,17 @@
 
     invoke-direct {p0}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->linkDown()V
 
-    .line 203
+    .line 209
     :cond_8c
     return-void
 
-    .line 175
+    .line 181
     :catch_8d
     move-exception v0
 
     goto/16 :goto_5
 
-    .line 190
+    .line 196
     :catch_90
     move-exception v0
 
@@ -1968,10 +1997,10 @@
     .registers 7
 
     .prologue
-    .line 105
+    .line 111
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->socket:Ljava/net/DatagramSocket;
 
-    .line 106
+    .line 112
     if-eqz v0, :cond_a
 
     iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->running:Z
@@ -1980,12 +2009,12 @@
 
     if-nez p2, :cond_b
 
-    .line 112
+    .line 118
     :cond_a
     :goto_a
     return-void
 
-    .line 108
+    .line 114
     :cond_b
     :try_start_b
     new-instance v1, Ljava/net/DatagramPacket;
@@ -2000,11 +2029,11 @@
 
     goto :goto_a
 
-    .line 109
+    .line 115
     :catch_15
     move-exception v0
 
-    .line 110
+    .line 116
     iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->running:Z
 
     if-eqz v1, :cond_a
@@ -2022,10 +2051,21 @@
     .registers 2
 
     .prologue
-    .line 95
+    .line 96
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->control:Lcom/isaigu/gymapp/wearable/vr/VrControlSink;
 
-    .line 96
+    .line 97
+    return-void
+.end method
+
+.method public setPoseSink(Lcom/isaigu/gymapp/wearable/vr/VrPoseSink;)V
+    .registers 2
+
+    .prologue
+    .line 106
+    iput-object p1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->poses:Lcom/isaigu/gymapp/wearable/vr/VrPoseSink;
+
+    .line 107
     return-void
 .end method
 
@@ -2033,10 +2073,10 @@
     .registers 2
 
     .prologue
-    .line 100
+    .line 101
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->views:Lcom/isaigu/gymapp/wearable/vr/VrViewSink;
 
-    .line 101
+    .line 102
     return-void
 .end method
 
@@ -2044,10 +2084,10 @@
     .registers 2
 
     .prologue
-    .line 91
+    .line 92
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->zones:Lcom/isaigu/gymapp/wearable/vr/VrZoneSink;
 
-    .line 92
+    .line 93
     return-void
 .end method
 
@@ -2060,7 +2100,7 @@
     .end annotation
 
     .prologue
-    .line 115
+    .line 121
     monitor-enter p0
 
     :try_start_1
@@ -2070,13 +2110,13 @@
 
     if-eqz v0, :cond_7
 
-    .line 130
+    .line 136
     :goto_5
     monitor-exit p0
 
     return-void
 
-    .line 116
+    .line 122
     :cond_7
     :try_start_7
     new-instance v0, Ljava/net/DatagramSocket;
@@ -2085,24 +2125,24 @@
 
     invoke-direct {v0, v1}, Ljava/net/DatagramSocket;-><init>(Ljava/net/SocketAddress;)V
 
-    .line 117
+    .line 123
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Ljava/net/DatagramSocket;->setReuseAddress(Z)V
 
-    .line 118
+    .line 124
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Ljava/net/DatagramSocket;->setBroadcast(Z)V
 
-    .line 119
+    .line 125
     const/high16 v1, 0x10000
 
     invoke-virtual {v0, v1}, Ljava/net/DatagramSocket;->setReceiveBufferSize(I)V
     :try_end_1a
     .catchall {:try_start_7 .. :try_end_1a} :catchall_40
 
-    .line 121
+    .line 127
     const/16 v1, 0xb8
 
     :try_start_1c
@@ -2111,7 +2151,7 @@
     .catch Ljava/net/SocketException; {:try_start_1c .. :try_end_1f} :catch_43
     .catchall {:try_start_1c .. :try_end_1f} :catchall_40
 
-    .line 124
+    .line 130
     :goto_1f
     :try_start_1f
     new-instance v1, Ljava/net/InetSocketAddress;
@@ -2122,18 +2162,18 @@
 
     invoke-virtual {v0, v1}, Ljava/net/DatagramSocket;->bind(Ljava/net/SocketAddress;)V
 
-    .line 125
+    .line 131
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->socket:Ljava/net/DatagramSocket;
 
-    .line 126
+    .line 132
     invoke-direct {p0}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->acquireWifi()V
 
-    .line 127
+    .line 133
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->running:Z
 
-    .line 128
+    .line 134
     new-instance v0, Ljava/lang/Thread;
 
     const-string v1, "xems-vr-rx"
@@ -2142,7 +2182,7 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->thread:Ljava/lang/Thread;
 
-    .line 129
+    .line 135
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->thread:Ljava/lang/Thread;
 
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
@@ -2151,7 +2191,7 @@
 
     goto :goto_5
 
-    .line 115
+    .line 121
     :catchall_40
     move-exception v0
 
@@ -2159,7 +2199,7 @@
 
     throw v0
 
-    .line 122
+    .line 128
     :catch_43
     move-exception v1
 
@@ -2170,7 +2210,7 @@
     .registers 5
 
     .prologue
-    .line 133
+    .line 139
     monitor-enter p0
 
     :try_start_1
@@ -2180,30 +2220,30 @@
 
     if-nez v0, :cond_7
 
-    .line 144
+    .line 150
     :goto_5
     monitor-exit p0
 
     return-void
 
-    .line 134
+    .line 140
     :cond_7
     const/4 v0, 0x0
 
     :try_start_8
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->running:Z
 
-    .line 135
+    .line 141
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->socket:Ljava/net/DatagramSocket;
 
-    .line 136
+    .line 142
     if-eqz v0, :cond_11
 
     invoke-virtual {v0}, Ljava/net/DatagramSocket;->close()V
     :try_end_11
     .catchall {:try_start_8 .. :try_end_11} :catchall_23
 
-    .line 138
+    .line 144
     :cond_11
     :try_start_11
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->thread:Ljava/lang/Thread;
@@ -2219,7 +2259,7 @@
     .catch Ljava/lang/InterruptedException; {:try_start_11 .. :try_end_1c} :catch_26
     .catchall {:try_start_11 .. :try_end_1c} :catchall_23
 
-    .line 142
+    .line 148
     :cond_1c
     :goto_1c
     const/4 v0, 0x0
@@ -2227,14 +2267,14 @@
     :try_start_1d
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->thread:Ljava/lang/Thread;
 
-    .line 143
+    .line 149
     invoke-direct {p0}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->releaseWifi()V
     :try_end_22
     .catchall {:try_start_1d .. :try_end_22} :catchall_23
 
     goto :goto_5
 
-    .line 133
+    .line 139
     :catchall_23
     move-exception v0
 
@@ -2242,11 +2282,11 @@
 
     throw v0
 
-    .line 139
+    .line 145
     :catch_26
     move-exception v0
 
-    .line 140
+    .line 146
     :try_start_27
     invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
 

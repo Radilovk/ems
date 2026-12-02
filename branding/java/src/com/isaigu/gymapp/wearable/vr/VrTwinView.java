@@ -26,6 +26,9 @@ public final class VrTwinView extends View {
     private static final float AHEAD_M = 5.0f;     // metres ahead the picture shows
     private static final float BEHIND_M = 1.4f;
     private static final float SIDE_M = 2.4f;
+    private static final float BOX_AHEAD_M = 2.2f;
+    private static final float BOX_BEHIND_M = 1.3f;
+    private static final float BOX_SIDE_M = 1.8f;
     private static final int GOLD = 0xFFFFC94D;
     private static final int RED = 0xFFFF4D4D;
     private static final int HAND_L = 0xFF37D0EB;
@@ -63,24 +66,32 @@ public final class VrTwinView extends View {
     /** The one thing the trainer should act on now, or null. */
     public static String alert(VrView v, boolean shortText) {
         if (v == null) {
-            return tr("Няма картина — пусни XEMS Studio в очилата", "No picture — start XEMS Studio on the headset");
+            return tr("Няма картина — пусни играта в очилата (XEMS Studio или пачната игра)",
+                    "No picture — start the game on the headset (XEMS Studio or a patched game)");
         }
         if (v.srcL == VrView.SRC_NONE && v.srcR == VrView.SRC_NONE) {
             return shortText ? tr("Не вижда ръцете", "Hands not seen")
+                    : v.layer ? tr("Не вижда контролерите — да ги хване и вдигне", "Controllers not seen — pick them up")
                     : tr("Не вижда ръцете — нека ги вдигне пред очилата", "Hands not seen — raise them in front of the headset");
         }
         if (v.srcL == VrView.SRC_NONE || v.srcR == VrView.SRC_NONE) {
             String side = v.srcL == VrView.SRC_NONE ? tr("лявата", "the left") : tr("дясната", "the right");
             return tr("Не вижда " + side + " ръка", "Can't see " + side + " hand");
         }
+        if (v.layer && VrBox.guardDown()) {
+            return shortText ? tr("Гардът е долу", "Guard down")
+                    : tr("Гардът е долу — ръцете пред лицето (📳 сигнал)", "Guard down — hands up to the face (📳 cue)");
+        }
         int off = v.offCentreCm();
-        if (off > 60) {
+        if (off > (v.layer ? 90 : 60)) {
             return shortText ? tr("Извън средата " + metres(off), "Off the middle " + metres(off))
+                    : v.layer ? tr("Отиде " + metres(off) + " от средата — да се върне", "Moved " + metres(off)
+                    + " off the middle — bring them back")
                     : tr("Излезе от средата с " + metres(off) + " — „Върни в средата“", "Off the middle by " + metres(off)
                     + " — \"Back to the middle\"");
         }
         int yaw = v.yawDeg();
-        if (v.playing() && !v.paused() && Math.abs(yaw) > 60) {
+        if (!v.layer && v.playing() && !v.paused() && Math.abs(yaw) > 60) {
             String way = yaw > 0 ? tr("вдясно", "right") : tr("вляво", "left");
             return shortText ? tr("Гледа " + way, "Looks " + way)
                     : tr("Гледа " + Math.abs(yaw) + "° " + way + " — ако напред е там: „Центрирай“", "Looks " + Math.abs(yaw)
@@ -132,9 +143,14 @@ public final class VrTwinView extends View {
         float d = getResources().getDisplayMetrics().density;
         float gauge = compact ? 0 : 34 * d;
         float pw = w - gauge;
-        scale = Math.min(pw / (2 * SIDE_M), h / (AHEAD_M + BEHIND_M));
+        VrView v = VrCoach.view();
+        boolean box = v != null && v.layer;            // boxing: nothing flies in, the hands matter — closer
+        float ahead = box ? BOX_AHEAD_M : AHEAD_M;
+        float behind = box ? BOX_BEHIND_M : BEHIND_M;
+        float side = box ? BOX_SIDE_M : SIDE_M;
+        scale = Math.min(pw / (2 * side), h / (ahead + behind));
         cx = pw / 2f;
-        cy = h - BEHIND_M * scale;
+        cy = h - behind * scale;
 
         fill.setStyle(Paint.Style.FILL);
         fill.setColor(XemsUi.dark ? 0xFF07111C : 0xFFEAF1F7);
@@ -148,15 +164,14 @@ public final class VrTwinView extends View {
             c.drawCircle(cx, cy, r / 100f * scale, line);
         }
         line.setColor(XemsUi.alpha(XemsUi.MUTED, 0x28));
-        c.drawLine(cx, cy - AHEAD_M * scale, cx, cy + BEHIND_M * scale, line);
-        c.drawLine(cx - SIDE_M * scale, cy, cx + SIDE_M * scale, cy, line);
+        c.drawLine(cx, cy - ahead * scale, cx, cy + behind * scale, line);
+        c.drawLine(cx - side * scale, cy, cx + side * scale, cy, line);
         if (!compact) {
             text.setTextSize(13 * d);
             text.setColor(XemsUi.MUTED);
             c.drawText(tr("▲ НАПРЕД", "▲ AHEAD"), cx, 22 * d, text);
         }
 
-        VrView v = VrCoach.view();
         if (v == null) {
             drawAlert(c, alert(null, compact), XemsUi.HINT, pw, h, d);
             return;
@@ -215,8 +230,11 @@ public final class VrTwinView extends View {
         c.drawPath(path, fill);
         hand(c, v.handL, v.srcL, HAND_L, tr("Л", "L"), d);
         hand(c, v.handR, v.srcR, HAND_R, tr("Д", "R"), d);
-        fill.setColor(headCol);
         float hr = Math.max(9 * d, 0.17f * scale);
+        if (v.layer) {
+            boxFlashes(c, v, hx, hy, hr, d);
+        }
+        fill.setColor(headCol);
         c.drawCircle(hx, hy, hr, fill);
         fill.setColor(0xFF06121C);
         c.drawCircle(hx + (float) Math.sin(yaw) * hr * 0.55f, hy - (float) Math.cos(yaw) * hr * 0.55f, hr * 0.28f, fill);
@@ -230,6 +248,29 @@ public final class VrTwinView extends View {
             drawAlert(c, a, lost ? RED : XemsUi.AMBER, pw, h, d);
         } else if (v.paused()) {
             drawAlert(c, tr("❚❚ Играта чака", "❚❚ The game waits"), XemsUi.PAUSE, pw, h, d);
+        }
+    }
+
+    /** Boxing: a white burst on the hand that just punched, a coloured ring on the head for a hit taken. */
+    private void boxFlashes(Canvas c, VrView v, float hx, float hy, float hr, float d) {
+        long now = VrCoach.nowMs();
+        long[] at = {VrBox.punchLAt, VrBox.punchRAt};
+        int[][] p = {v.handL, v.handR};
+        for (int i = 0; i < 2; i++) {
+            long age = now - at[i];
+            if (at[i] > 0 && age < 350) {
+                line.setColor(XemsUi.alpha(0xFFFFFFFF, (int) (230 * (1f - age / 350f))));
+                line.setStrokeWidth(3 * d);
+                c.drawCircle(sx(p[i][0]), sy(p[i][2]), 10 * d + age / 350f * 14 * d, line);
+            }
+        }
+        long age = now - VrBox.takenAt;
+        if (VrBox.takenAt > 0 && age < 500) {
+            int r = VrBox.takenRegion;
+            int col = r == VrWire.ZR_HEAD ? RED : r == VrWire.ZR_FOREARM_L || r == VrWire.ZR_FOREARM_R ? 0xFF4DA3FF : XemsUi.AMBER;
+            line.setColor(XemsUi.alpha(col, (int) (255 * (1f - age / 500f))));
+            line.setStrokeWidth(4 * d);
+            c.drawCircle(hx, hy, hr + 4 * d + age / 500f * 18 * d, line);
         }
     }
 
@@ -306,7 +347,7 @@ public final class VrTwinView extends View {
 
     @Override
     public boolean onTouchEvent(MotionEvent e) {
-        if (compact || scale <= 0) {
+        if (compact || scale <= 0 || VrCoach.layerOnly()) {
             return false;
         }
         if (e.getAction() == MotionEvent.ACTION_DOWN) {

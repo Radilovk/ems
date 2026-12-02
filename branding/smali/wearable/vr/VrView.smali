@@ -72,6 +72,8 @@
 
 .field public final kind:[I
 
+.field public layer:Z
+
 .field public leftS:I
 
 .field public level:I
@@ -161,12 +163,12 @@
     .prologue
     const v6, 0xffff
 
-    .line 49
+    .line 51
     new-instance v1, Lcom/isaigu/gymapp/wearable/vr/VrView;
 
     invoke-direct {v1}, Lcom/isaigu/gymapp/wearable/vr/VrView;-><init>()V
 
-    .line 50
+    .line 52
     const/16 v0, 0x18
 
     invoke-virtual {p0, v0}, Ljava/nio/ByteBuffer;->get(I)B
@@ -177,7 +179,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->st:I
 
-    .line 51
+    .line 53
     const/16 v0, 0x19
 
     invoke-virtual {p0, v0}, Ljava/nio/ByteBuffer;->get(I)B
@@ -188,7 +190,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->flags:I
 
-    .line 52
+    .line 54
     const/16 v0, 0x1a
 
     invoke-virtual {p0, v0}, Ljava/nio/ByteBuffer;->get(I)B
@@ -199,7 +201,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->level:I
 
-    .line 53
+    .line 55
     const/16 v0, 0x1b
 
     invoke-virtual {p0, v0}, Ljava/nio/ByteBuffer;->get(I)B
@@ -210,7 +212,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->combo:I
 
-    .line 54
+    .line 56
     const/16 v0, 0x1c
 
     invoke-virtual {p0, v0}, Ljava/nio/ByteBuffer;->getInt(I)I
@@ -219,7 +221,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->score:I
 
-    .line 55
+    .line 57
     const/16 v0, 0x20
 
     invoke-virtual {p0, v0}, Ljava/nio/ByteBuffer;->getShort(I)S
@@ -230,7 +232,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->playedS:I
 
-    .line 56
+    .line 58
     const/16 v0, 0x22
 
     invoke-virtual {p0, v0}, Ljava/nio/ByteBuffer;->getShort(I)S
@@ -239,7 +241,7 @@
 
     and-int/2addr v0, v6
 
-    .line 57
+    .line 59
     if-ne v0, v6, :cond_4b
 
     const/4 v0, -0x1
@@ -247,7 +249,7 @@
     :cond_4b
     iput v0, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->leftS:I
 
-    .line 58
+    .line 60
     const/16 v0, 0x24
 
     invoke-virtual {p0, v0}, Ljava/nio/ByteBuffer;->getInt(I)I
@@ -262,14 +264,14 @@
 
     iput-wide v2, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->ack:J
 
-    .line 59
+    .line 61
     const/16 v0, 0x28
 
     iget-object v2, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->head:[I
 
     invoke-static {p0, v0, v2}, Lcom/isaigu/gymapp/wearable/vr/VrView;->v3(Ljava/nio/ByteBuffer;I[I)V
 
-    .line 60
+    .line 62
     const/16 v0, 0x2e
 
     invoke-virtual {p0, v0}, Ljava/nio/ByteBuffer;->getShort(I)S
@@ -278,7 +280,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->yawDeci:I
 
-    .line 61
+    .line 63
     const/16 v0, 0x30
 
     invoke-virtual {p0, v0}, Ljava/nio/ByteBuffer;->getShort(I)S
@@ -287,21 +289,21 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->pitchDeci:I
 
-    .line 62
+    .line 64
     const/16 v0, 0x32
 
     iget-object v2, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->handL:[I
 
     invoke-static {p0, v0, v2}, Lcom/isaigu/gymapp/wearable/vr/VrView;->v3(Ljava/nio/ByteBuffer;I[I)V
 
-    .line 63
+    .line 65
     const/16 v0, 0x38
 
     iget-object v2, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->handR:[I
 
     invoke-static {p0, v0, v2}, Lcom/isaigu/gymapp/wearable/vr/VrView;->v3(Ljava/nio/ByteBuffer;I[I)V
 
-    .line 64
+    .line 66
     const/16 v0, 0x3e
 
     invoke-virtual {p0, v0}, Ljava/nio/ByteBuffer;->get(I)B
@@ -310,17 +312,17 @@
 
     and-int/lit16 v0, v0, 0xff
 
-    .line 65
+    .line 67
     and-int/lit8 v2, v0, 0xf
 
     iput v2, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->srcL:I
 
-    .line 66
+    .line 68
     shr-int/lit8 v0, v0, 0x4
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->srcR:I
 
-    .line 67
+    .line 69
     const/16 v0, 0xc
 
     const/16 v2, 0x3f
@@ -337,7 +339,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->n:I
 
-    .line 68
+    .line 70
     const/16 v0, 0x44
 
     invoke-virtual {p0, v0}, Ljava/nio/ByteBuffer;->getShort(I)S
@@ -348,7 +350,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->standCm:I
 
-    .line 69
+    .line 71
     const/4 v0, 0x0
 
     :goto_ab
@@ -356,12 +358,12 @@
 
     if-ge v0, v2, :cond_d5
 
-    .line 70
+    .line 72
     mul-int/lit8 v2, v0, 0x8
 
     add-int/lit8 v2, v2, 0x48
 
-    .line 71
+    .line 73
     iget-object v3, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->kind:[I
 
     invoke-virtual {p0, v2}, Ljava/nio/ByteBuffer;->get(I)B
@@ -372,7 +374,7 @@
 
     aput v4, v3, v0
 
-    .line 72
+    .line 74
     iget-object v3, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->eflags:[I
 
     add-int/lit8 v4, v2, 0x1
@@ -385,7 +387,7 @@
 
     aput v4, v3, v0
 
-    .line 73
+    .line 75
     add-int/lit8 v2, v2, 0x2
 
     iget-object v3, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->elem:[[I
@@ -394,16 +396,16 @@
 
     invoke-static {p0, v2, v3}, Lcom/isaigu/gymapp/wearable/vr/VrView;->v3(Ljava/nio/ByteBuffer;I[I)V
 
-    .line 69
+    .line 71
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_ab
 
-    .line 75
+    .line 77
     :cond_d5
     iput-wide p1, v1, Lcom/isaigu/gymapp/wearable/vr/VrView;->atMs:J
 
-    .line 76
+    .line 78
     return-object v1
 .end method
 
@@ -411,7 +413,7 @@
     .registers 5
 
     .prologue
-    .line 80
+    .line 82
     const/4 v0, 0x0
 
     invoke-virtual {p0, p1}, Ljava/nio/ByteBuffer;->getShort(I)S
@@ -420,7 +422,7 @@
 
     aput v1, p2, v0
 
-    .line 81
+    .line 83
     const/4 v0, 0x1
 
     add-int/lit8 v1, p1, 0x2
@@ -431,7 +433,7 @@
 
     aput v1, p2, v0
 
-    .line 82
+    .line 84
     const/4 v0, 0x2
 
     add-int/lit8 v1, p1, 0x4
@@ -442,7 +444,7 @@
 
     aput v1, p2, v0
 
-    .line 83
+    .line 85
     return-void
 .end method
 
@@ -452,7 +454,7 @@
     .registers 3
 
     .prologue
-    .line 105
+    .line 107
     iget v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrView;->standCm:I
 
     const/16 v1, 0x32
@@ -494,7 +496,7 @@
     .registers 5
 
     .prologue
-    .line 95
+    .line 97
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrView;->head:[I
 
     const/4 v1, 0x0
@@ -528,7 +530,7 @@
     .registers 2
 
     .prologue
-    .line 86
+    .line 88
     iget v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrView;->flags:I
 
     and-int/lit8 v0, v0, 0x1
@@ -550,7 +552,7 @@
     .registers 3
 
     .prologue
-    .line 90
+    .line 92
     iget v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrView;->st:I
 
     const/4 v1, 0x5
@@ -591,7 +593,7 @@
     .registers 3
 
     .prologue
-    .line 100
+    .line 102
     iget v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrView;->yawDeci:I
 
     int-to-float v0, v0

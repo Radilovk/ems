@@ -30,7 +30,7 @@ import java.nio.charset.Charset;
  * The owner's absolute limits stay on every send (SafeGuard.enforce) — nothing here goes around them.
  * No lambdas / anonymous classes (dx).
  */
-public final class VrCoach implements VrViewSink {
+public final class VrCoach implements VrViewSink, VrPoseSink {
     static final long STALE_MS = 2000L;
     private static final long RESEND_MS = 150L;
     private static final int RESEND_MAX = 6;
@@ -46,6 +46,10 @@ public final class VrCoach implements VrViewSink {
     private static volatile boolean openedThisLink;
     private static final long NEW_LINK_MS = 60000L;
     private static Handler tx;
+    /** Any patched game (boxing): the layer's pose → a VIEW around the tablet's own middle; where to send a cue. */
+    private static final VrPoseTwin TWIN = new VrPoseTwin();
+    private static volatile InetAddress layerAddr;
+    private static volatile int layerPort;
     private static int nextId = 1 + (int) (System.nanoTime() & 0x3FFFFFFF);
 
     // The one command still waiting for its ack (the receiver thread resends it).
@@ -120,13 +124,69 @@ public final class VrCoach implements VrViewSink {
         }
     }
 
+    // ================================================================ poses (receiver thread) — any patched game
+
+    @Override
+    public void onVrPose(VrPose p, InetAddress from, int port) {
+        layerAddr = from;
+        layerPort = port;
+        VrView g = last;
+        if (g != null && !g.layer && p.atMs - g.atMs < STALE_MS) {
+            return;                                     // our own game sends a richer VIEW — that one wins
+        }
+        VrView v = TWIN.toView(p);
+        if (v == null) {
+            return;
+        }
+        boolean wasLinked = linked();
+        VrView prev = last;
+        if (prev == null || v.atMs - prev.atMs > NEW_LINK_MS) {
+            openedThisLink = false;
+        }
+        last = v;
+        VrBox.onPose(v);
+        if (!wasLinked) {
+            MAIN.post(new OnLink());
+        }
+    }
+
+    /** The picture follows a game without commands (boxing): only the layer's pose. */
+    public static boolean layerOnly() {
+        VrView v = view();
+        return v != null && v.layer;
+    }
+
+    /** ⌖ for a layer game: the tablet's middle + ahead = where the client stands and looks now. */
+    public static boolean centreTwin() {
+        if (!layerOnly()) {
+            return false;
+        }
+        TWIN.recentre();
+        return true;
+    }
+
+    /**
+     * The trainer's cue in the client's hand: the controller vibrates (hand 1 left, 2 right, 3 both), {@code count}
+     * short pulses. Goes to the layer; it uses the game's own vibration (works once the game has vibrated that hand).
+     */
+    public static boolean buzz(int hand, int count) {
+        InetAddress to = layerAddr;
+        VrTelemetryReceiver r = receiver;
+        if (to == null || r == null || !VrDrive.isLinked()) {
+            return false;
+        }
+        txHandler().post(new Send(VrPose.buzzPacket(hand, count, 160, 140, 1f), to, layerPort));
+        WearableBleDiagLog.log("vr", "coach buzz hand " + hand + " ×" + count);
+        return true;
+    }
+
     // ================================================================ commands
 
     /** One command to the game (main thread). False = no game sends a view now. */
     public static boolean send(int op, int arg, int value, String text) {
         VrView v = view();
         InetAddress to = gameAddr;
-        if (v == null || to == null || receiver == null) {
+        if (v == null || v.layer || to == null || receiver == null) {
             return false;
         }
         byte[] t = text == null ? new byte[0] : text.getBytes(UTF8);

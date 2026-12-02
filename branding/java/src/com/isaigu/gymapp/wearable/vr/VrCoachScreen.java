@@ -59,6 +59,16 @@ public final class VrCoachScreen {
     private static TextView gResume;
     private static TextView sent;
     private static Refresh refresh;
+    /** Our game (commands) vs a game with only the layer's pose (boxing): which sections show. */
+    private static LinearLayout gameSec;
+    private static LinearLayout saySec;
+    private static LinearLayout boxSec;
+    private static View middleBtn;
+    private static TextView placeHint;
+    private static TextView boxBig;
+    private static TextView boxPace;
+    private static TextView boxTaken;
+    private static TextView boxCue;
 
     private VrCoachScreen() {}
 
@@ -138,7 +148,12 @@ public final class VrCoachScreen {
         ceilingHint = XemsUi.text(a, "", 12, XemsUi.HINT, false);
         right.addView(ceilingHint, XemsUi.matchWrap(a, 4));
 
-        right.addView(XemsUi.label(a, tr("Играта", "The game")), XemsUi.matchWrap(a, 14));
+        boxSec = boxSection(a);
+        right.addView(boxSec, XemsUi.matchWrap(a, 0));
+
+        gameSec = XemsUi.vertical(a);
+        right.addView(gameSec, XemsUi.matchWrap(a, 0));
+        gameSec.addView(XemsUi.label(a, tr("Играта", "The game")), XemsUi.matchWrap(a, 14));
         LinearLayout g = XemsUi.horizontal(a);
         FrameLayout gBtn = new FrameLayout(a);
         gStart = XemsUi.button(a, tr("▶ Старт", "▶ Start"), XemsUi.PRIMARY);
@@ -154,9 +169,9 @@ public final class VrCoachScreen {
         g.addView(small(a, tr("Ниво −", "Level −"), Click.LEVEL_DOWN), XemsUi.weight(1f, 8, a));
         g.addView(small(a, tr("Ниво +", "Level +"), Click.LEVEL_UP), XemsUi.weight(1f, 8, a));
         g.addView(small(a, tr("■ Край", "■ Finish"), Click.FINISH), XemsUi.weight(1f, 8, a));
-        right.addView(g, XemsUi.matchWrap(a, 6));
+        gameSec.addView(g, XemsUi.matchWrap(a, 6));
         LinearLayout[] holder = new LinearLayout[1];
-        right.addView(XemsUi.chipRow(a, holder), XemsUi.matchWrap(a, 8));
+        gameSec.addView(XemsUi.chipRow(a, holder), XemsUi.matchWrap(a, 8));
         chip(a, holder[0], tr("⏭ Прескочи обяснението", "⏭ Skip the explanation"), Click.SKIP);
         chip(a, holder[0], tr("? Покажи обяснението", "? Show the explanation"), Click.TUTORIAL);
         chip(a, holder[0], tr("♫ Друга песен", "♫ Next song"), Click.TRACK);
@@ -165,11 +180,14 @@ public final class VrCoachScreen {
         right.addView(XemsUi.label(a, tr("Посока и място", "Direction and place")), XemsUi.matchWrap(a, 14));
         LinearLayout o = XemsUi.horizontal(a);
         o.addView(small(a, tr("⌖ Центрирай", "⌖ Centre"), Click.RECENTER), XemsUi.weight(1f, 0, a));
-        o.addView(small(a, tr("◎ Върни в средата", "◎ Back to the middle"), Click.MIDDLE), XemsUi.weight(1f, 8, a));
+        middleBtn = small(a, tr("◎ Върни в средата", "◎ Back to the middle"), Click.MIDDLE);
+        o.addView(middleBtn, XemsUi.weight(1f, 8, a));
         right.addView(o, XemsUi.matchWrap(a, 6));
-        right.addView(XemsUi.text(a, tr("Докосни пода на картината — там светва златен кръг „Ела тук“",
-                "Tap the floor in the picture — a gold \"come here\" ring lights up there"), 12, XemsUi.HINT, false),
-                XemsUi.matchWrap(a, 4));
+        placeHint = XemsUi.text(a, "", 12, XemsUi.HINT, false);
+        right.addView(placeHint, XemsUi.matchWrap(a, 4));
+
+        saySec = XemsUi.vertical(a);
+        right.addView(saySec, XemsUi.matchWrap(a, 0));
 
         LinearLayout sayHead = XemsUi.horizontal(a);
         sayHead.setGravity(Gravity.CENTER_VERTICAL);
@@ -177,7 +195,7 @@ public final class VrCoachScreen {
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         sent = XemsUi.text(a, "", 12.5f, XemsUi.GO_TEXT, true);
         sayHead.addView(sent);
-        right.addView(sayHead, XemsUi.matchWrap(a, 14));
+        saySec.addView(sayHead, XemsUi.matchWrap(a, 14));
         LinearLayout grid = XemsUi.vertical(a);
         LinearLayout row = null;
         for (int i = 0; i < SAY.length; i++) {
@@ -189,7 +207,7 @@ public final class VrCoachScreen {
             b.setOnClickListener(new Say(i));
             row.addView(b, XemsUi.weight(1f, i % 2 == 0 ? 0 : 8, a));
         }
-        right.addView(grid, XemsUi.matchWrap(a, 6));
+        saySec.addView(grid, XemsUi.matchWrap(a, 6));
 
         s.body.addView(cols, XemsUi.matchWrap(a, 2));
 
@@ -209,6 +227,50 @@ public final class VrCoachScreen {
         refreshNow();
         refresh = new Refresh();
         MAIN.postDelayed(refresh, REFRESH_MS);
+    }
+
+    /**
+     * Boxing (a game with only the layer's pose): the round in numbers, the trainer's cue in the client's hand
+     * (the controller vibrates — the headset is loud, a touch always gets through) and the hit test.
+     */
+    private static LinearLayout boxSection(Activity a) {
+        LinearLayout b = XemsUi.vertical(a);
+        LinearLayout head = XemsUi.horizontal(a);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.addView(XemsUi.label(a, tr("Рундът", "The round")), new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView round = XemsUi.chip(a, tr("↺ Нов рунд", "↺ New round"), false, VrPanel.TINT);
+        round.setOnClickListener(new Click(Click.ROUND));
+        head.addView(round);
+        b.addView(head, XemsUi.matchWrap(a, 14));
+        LinearLayout nums = XemsUi.horizontal(a);
+        nums.setGravity(Gravity.BOTTOM);
+        boxBig = XemsUi.text(a, "", 26, XemsUi.TEXT, true);
+        nums.addView(boxBig, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        boxPace = XemsUi.text(a, "", 15, XemsUi.MUTED, true);
+        nums.addView(boxPace);
+        b.addView(nums, XemsUi.matchWrap(a, 4));
+        boxTaken = XemsUi.text(a, "", 14, XemsUi.MUTED, false);
+        b.addView(boxTaken, XemsUi.matchWrap(a, 2));
+
+        LinearLayout cueHead = XemsUi.horizontal(a);
+        cueHead.setGravity(Gravity.CENTER_VERTICAL);
+        cueHead.addView(XemsUi.label(a, tr("Сигнал в ръката (вибрира)", "Cue in the hand (vibrates)")),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        boxCue = XemsUi.text(a, "", 12.5f, XemsUi.GO_TEXT, true);
+        cueHead.addView(boxCue);
+        b.addView(cueHead, XemsUi.matchWrap(a, 14));
+        LinearLayout cue = XemsUi.horizontal(a);
+        cue.addView(small(a, tr("📳 Лява", "📳 Left"), Click.BUZZ_L), XemsUi.weight(1f, 0, a));
+        cue.addView(small(a, tr("📳📳 Двете", "📳📳 Both"), Click.BUZZ_BOTH), XemsUi.weight(1f, 8, a));
+        cue.addView(small(a, tr("📳 Дясна", "📳 Right"), Click.BUZZ_R), XemsUi.weight(1f, 8, a));
+        b.addView(cue, XemsUi.matchWrap(a, 6));
+        b.addView(XemsUi.text(a, tr("Уговорете знака преди рунда: лява / дясна = удари с нея, двете = гард и назад",
+                "Agree on it before the round: left / right = punch with it, both = guard up and step back"),
+                12, XemsUi.HINT, false), XemsUi.matchWrap(a, 4));
+        TextView hit = small(a, tr("👊 Удар във VR — сила и усещане", "👊 VR hit — strength and feel"), Click.HIT);
+        b.addView(hit, XemsUi.matchWrap(a, 10));
+        return b;
     }
 
     private static TextView small(Activity a, String label, int what) {
@@ -252,6 +314,20 @@ public final class VrCoachScreen {
                 ? tr("Ударите в играта движат силата до тавана · сега " + Math.max(0, VrDrive.liveApplied()) + "%",
                 "Hits in the game move the strength up to the ceiling · now " + Math.max(0, VrDrive.liveApplied()) + "%")
                 : tr("Таванът се мени, докато играта води силата на пуснат ред", "The ceiling changes while the game drives a running row"));
+        boolean box = v != null && v.layer;
+        boxSec.setVisibility(box ? View.VISIBLE : View.GONE);
+        gameSec.setVisibility(box ? View.GONE : View.VISIBLE);
+        saySec.setVisibility(box ? View.GONE : View.VISIBLE);
+        middleBtn.setVisibility(box ? View.GONE : View.VISIBLE);
+        placeHint.setText(box
+                ? tr("⌖ = картината тук: средата е където стои, напред е където гледа. Самата игра се центрира в "
+                + "очилата: задръж бутона Meta на десния контролер.", "⌖ = the picture here: the middle is where they "
+                + "stand, ahead is where they look. The game itself centres on the headset: hold the Meta button.")
+                : tr("Докосни пода на картината — там светва златен кръг „Ела тук“",
+                "Tap the floor in the picture — a gold \"come here\" ring lights up there"));
+        if (box) {
+            refreshBox();
+        }
         boolean playing = v != null && v.playing();
         boolean paused = v != null && v.paused();
         gStart.setVisibility(!playing && !paused ? View.VISIBLE : View.INVISIBLE);
@@ -259,7 +335,25 @@ public final class VrCoachScreen {
         gResume.setVisibility(paused ? View.VISIBLE : View.INVISIBLE);
     }
 
+    private static void refreshBox() {
+        int l = VrBox.punchL;
+        int r = VrBox.punchR;
+        boxBig.setText(tr("👊 " + (l + r) + " удара", "👊 " + (l + r) + " punches") + "   "
+                + tr("Л " + l + " · Д " + r, "L " + l + " · R " + r));
+        int pw = VrBox.power();
+        boxPace.setText(VrBox.punches() > 0 ? VrBox.perMinute() + tr("/мин", "/min")
+                + (pw >= 0 ? tr(" · сила ", " · power ") + pw + "%" : "") : "");
+        boxTaken.setText(VrBox.any()
+                ? tr("Поети: глава " + VrBox.head + " · тяло " + VrBox.body + " · в гарда " + VrBox.blocked,
+                "Taken: head " + VrBox.head + " · body " + VrBox.body + " · on the guard " + VrBox.blocked)
+                : tr("Още няма удари — броят се от хаптиката на играта", "No hits yet — counted from the game's haptics"));
+    }
+
     static String stateText(VrView v) {
+        if (v.layer) {
+            String n = VrDrive.shortAppName();
+            return "▶ " + (n == null || n.isEmpty() ? tr("Играта в очилата", "The headset game") : n);
+        }
         if (v.paused()) {
             return tr("❚❚ Пауза", "❚❚ Paused") + " · " + tr("ниво ", "level ") + v.level;
         }
@@ -303,10 +397,28 @@ public final class VrCoachScreen {
 
     private static final ClearSent CLEAR_SENT = new ClearSent();
 
+    private static void flashCue(String what) {
+        if (boxCue != null) {
+            boxCue.setText(what);
+            boxCue.removeCallbacks(CLEAR_SENT);
+            boxCue.postDelayed(CLEAR_SENT, 2500);
+        }
+    }
+
+    static void cue(int hand, int count) {
+        if (VrCoach.buzz(hand, count)) {
+            flashCue("✓ " + tr("Вибрира", "Buzzed"));
+        } else if (activity != null) {
+            android.widget.Toast.makeText(activity, tr("Очилата не са свързани", "The headset is not linked"),
+                    android.widget.Toast.LENGTH_SHORT).show();
+        }
+    }
+
     static final class ClearSent implements Runnable {
         @Override
         public void run() {
             if (sent != null) sent.setText("");
+            if (boxCue != null) boxCue.setText("");
         }
     }
 
@@ -335,7 +447,7 @@ public final class VrCoachScreen {
     static final class Click implements View.OnClickListener {
         static final int INFO = 0, EMS = 1, START = 2, PAUSE = 3, RESUME = 4, LEVEL_DOWN = 5, LEVEL_UP = 6,
                 FINISH = 7, SKIP = 8, TUTORIAL = 9, TRACK = 10, ROOM = 11, RECENTER = 12, MIDDLE = 13, CAST = 14,
-                HAPTICS = 15, DONE = 16;
+                HAPTICS = 15, DONE = 16, ROUND = 17, BUZZ_L = 18, BUZZ_R = 19, BUZZ_BOTH = 20, HIT = 21;
         private final int what;
 
         Click(int what) {
@@ -384,7 +496,27 @@ public final class VrCoachScreen {
                         cmd(VrWire.CMD_ROOM, 0, 0);
                         break;
                     case RECENTER:
-                        if (cmd(VrWire.CMD_RECENTER, 0, 0)) flashSent(tr("✓ Центрирано", "✓ Centred"));
+                        if (VrCoach.centreTwin()) {
+                            flashCue(tr("✓ Картината е центрирана", "✓ Picture centred"));
+                        } else if (cmd(VrWire.CMD_RECENTER, 0, 0)) {
+                            flashSent(tr("✓ Центрирано", "✓ Centred"));
+                        }
+                        break;
+                    case ROUND:
+                        VrBox.reset();
+                        flashCue(tr("✓ Нов рунд", "✓ New round"));
+                        break;
+                    case BUZZ_L:
+                        cue(VrWire.HAND_LEFT, 1);
+                        break;
+                    case BUZZ_R:
+                        cue(VrWire.HAND_RIGHT, 1);
+                        break;
+                    case BUZZ_BOTH:
+                        cue(VrWire.HAND_BOTH, 2);
+                        break;
+                    case HIT:
+                        VrHitPanel.open(activity);
                         break;
                     case MIDDLE:
                         if (cmd(VrWire.CMD_MARK, 1, 0) && twin != null) twin.markMiddle();
@@ -462,6 +594,7 @@ public final class VrCoachScreen {
                 shell = null;
                 refresh = null;
                 twin = null;
+                boxSec = null;
             }
         }
     }

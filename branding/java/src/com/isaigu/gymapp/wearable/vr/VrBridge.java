@@ -43,7 +43,9 @@ public final class VrBridge {
             VrTelemetryReceiver r = new VrTelemetryReceiver(context, new VrHapticRouter());
             r.setControl(new VrControl());              // the game's own impulse dock (XEMS Studio)
             r.setZoneSink(new VrZoneRouter());          // zone hits from the bHaptics listener (bhaptics-spy/)
-            r.setViewSink(new VrCoach());               // the trainer's pult: the game's VIEW in, CMDs out
+            VrCoach coach = new VrCoach();
+            r.setViewSink(coach);                       // the trainer's pult: the game's VIEW in, CMDs out
+            r.setPoseSink(coach);                       // any patched game (boxing): head + hands, the cue buzz
             r.start();
             receiver = r;
             VrCoach.bind(r, context);

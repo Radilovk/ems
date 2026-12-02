@@ -1121,7 +1121,77 @@ public final class ScaleSim {
         ok("name F123 is not a scale", !ScaleLink.looksLikeScale("F123"));
     }
 
+    /** Lefu Torre (Webber PS577 / CF577): the vendor demo's encoded words, the obfuscation, FFF3 frames. */
+    static void lefu() {
+        // PPBluetoothKit demo Calculate8Activity defaults → Bh25DecodeImpedance (x86_64 lib, by hand) in Ω×10
+        long[] enc = {14200484L, 545066830L, 851983L, 553539492L, 837002708L};       // z20 T LA RA LL RL
+        long[] enc100 = {1075846655L, 1349413202L, 1346232012L, 537449894L, 1088032976L};
+        int[] want100 = {190, 3153, 2948, 2188, 2202};
+        int[] want20 = {232, 3558, 3343, 2420, 2419};
+        for (int i = 0; i < 5; i++) {
+            eq("L decode z20 " + i, ScaleLefu.decode(enc[i]), want20[i], 0);
+        }
+        for (int i = 0; i < 5; i++) {
+            eq("L decode z100 " + i, ScaleLefu.decode(enc100[i]), want100[i], 0);
+        }
+        boolean round = true;
+        for (int ohm = 5; ohm < 9000; ohm += 37) {
+            for (int rnd = 0; rnd < 0x10000; rnd += 4093) {
+                round &= ScaleLefu.decode(ScaleLefu.encode(ohm, rnd)) == ohm;
+            }
+        }
+        ok("L encode/decode round trip", round);
+        eq("L time", hex(ScaleLefu.time(1790000000123L, 2 * 3600000)), "0406" + "803bb16a" + "02" + "01");
+        eq("L time west, half hour", hex(ScaleLefu.time(1790000000000L, -(3 * 3600000 + 1800000))),
+                "0406" + "7834b16a" + "83" + "01");
+        ok("L names", ScaleLefu.looksLike("CF577") && ScaleLefu.looksLike("LEFU-CF577") && ScaleLefu.looksLike("Webber PS577")
+                && ScaleLefu.looksLike("Liora") && ScaleLefu.looksLike("CF636_BG") && !ScaleLefu.looksLike("XEMS suit")
+                && !ScaleLefu.looksLike("Klausberg KB-7853"));
+        // a weigh-in: live, settled, three impedance frames, complete
+        double[] z20 = {21.6, 352.0, 331.5, 241.0, 238.8}, z100 = {19.4, 312.2, 294.0, 218.0, 216.5};
+        ScaleLefu.Reader r = new ScaleLefu.Reader();
+        ok("L live", r.add(hex("11 00 00 00 a4 1f 00 00 00 00 00 00 00 00 00 00")) == ScaleLefu.Reader.LIVE && !r.stable);
+        eq("L live kg", r.kg, 81.0, 1e-9);
+        ok("L settled", r.add(hex("11 00 05 00 b2 1f 00 00 00 00 00 00 00 00 00 00")) == ScaleLefu.Reader.LIVE && r.stable);
+        ok("L arms", r.add(lefuZ(0x03, z20[2], z100[2], z20[1], z100[1])) == ScaleLefu.Reader.IMPEDANCE);
+        ok("L trunk + right leg", r.add(lefuZ(0x0C, z20[0], z100[0], z20[4], z100[4])) == ScaleLefu.Reader.IMPEDANCE);
+        ok("L left leg", r.add(lefuZ(0x10, z20[3], z100[3], 0, 0)) == ScaleLefu.Reader.IMPEDANCE && r.complete8());
+        ok("L complete", r.add(hex("11 00 25 80 b2 1f 00 48 00 00 00 00 00 00 00 00")) == ScaleLefu.Reader.DONE);
+        ScaleProtocol.Reading m = r.reading();
+        eq("L kg", m.weightKg, 81.14, 1e-9);
+        for (int i = 0; i < 5; i++) {
+            eq("L z20 " + i, m.z20[i], z20[i], 1e-9);
+            eq("L z100 " + i, m.z100[i], z100[i], 1e-9);
+        }
+        ScaleBody b = ScaleBody.of(m, true, 43, 180);
+        ScaleBody p1 = ScaleBody.of(reading(81.14, Double.NaN, z20, z100), true, 43, 180);
+        ok("L → the same analysis as the P1 (" + (b == null ? "null" : b.fatKg + " kg fat") + ")", b != null
+                && b.fatKg == p1.fatKg && b.muscleKg == p1.muscleKg);
+        ScaleLefu.Reader f = new ScaleLefu.Reader();
+        f.add(lefuZ(0x03, z20[2], z100[2], z20[1], z100[1]));
+        ok("L failed segment", f.add(hex("16 00 00 00 08")) == ScaleLefu.Reader.FAILED);
+        f.add(hex("11 00 35 80 b2 1f 00 00 00 00 00 00 00 00 00 00"));
+        ok("L failed → weight only", f.reading().result && !f.reading().hasTrunk());
+    }
+
+    static byte[] lefuZ(int mask, double a20, double a100, double b20, double b100) {
+        byte[] f = new byte[20];
+        f[0] = 0x02;
+        f[1] = 0x12;
+        f[2] = (byte) mask;
+        f[3] = 0x05;
+        double[] v = {a20, a100, b20, b100};
+        for (int i = 0; i < 4; i++) {
+            long w = ScaleLefu.encode((int) Math.round(v[i] * 10), 0x5A3C + i * 977);
+            for (int k = 0; k < 4; k++) {
+                f[4 + i * 4 + k] = (byte) (w >> (8 * k));
+            }
+        }
+        return f;
+    }
+
     public static void main(String[] a) throws Exception {
+        lefu();
         xsCommands();
         xs();
         senssun();

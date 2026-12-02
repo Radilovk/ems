@@ -362,7 +362,7 @@ public final class ScaleLink {
         if (name == null) {
             name = advName(adv);
         }
-        return looksLikeScale(name) || ScaleSenssun.looksLike(name);
+        return looksLikeScale(name) || ScaleSenssun.looksLike(name) || ScaleLefu.looksLike(name);
     }
 
     static boolean looksLikeScale(String name) {
@@ -464,6 +464,8 @@ public final class ScaleLink {
         liveStable = false;
         results = 0;
         senssun.reset();
+        lefu.reset();
+        lefu.kg = 0;
         rawLogged = 0;
         xsSn = 0;
         xsHelloSent = false;
@@ -533,7 +535,27 @@ public final class ScaleLink {
             name = g.getDevice().getName();
         } catch (Throwable ignored) {
         }
-        boolean named = looksLikeScale(name) || ScaleSenssun.looksLike(name) || mac.equalsIgnoreCase(ScaleStore.mac(app));
+        boolean named = looksLikeScale(name) || ScaleSenssun.looksLike(name) || ScaleLefu.looksLike(name)
+                || mac.equalsIgnoreCase(ScaleStore.mac(app));
+        // Lefu Torre (Webber PS577 / CF577, Unique Health): FFF0 with FFF1 + FFF2 + FFF3 — before Senssun, whose layout
+        // A is FFF0 / FFF1 / FFF2 too; a Senssun advert (xs) or a Senssun name keeps it Senssun
+        BluetoothGattService lf = g.getService(ScaleLefu.SERVICE);
+        if (lf != null && lf.getCharacteristic(ScaleLefu.F1) != null && lf.getCharacteristic(ScaleLefu.F2) != null
+                && lf.getCharacteristic(ScaleLefu.F3) != null && xs == null && !ScaleSenssun.looksLike(name)
+                && (ScaleLefu.looksLike(name) || named)) {
+            ScaleStore.setMac(app, mac);
+            write = lf.getCharacteristic(ScaleLefu.F1);
+            gen = 'L';
+            log("gen L (Lefu Torre FFF1-3) " + name);
+            logServices(g);
+            subscribe(g, lf.getCharacteristic(ScaleLefu.F1));
+            subscribe(g, lf.getCharacteristic(ScaleLefu.F2));
+            subscribe(g, lf.getCharacteristic(ScaleLefu.F3));
+            ops.add(new Op(Op.MTU, null, null));        // the vendor SDK asks MTU before its first command
+            ops.add(new Op(Op.READY, null, null));
+            pump();
+            return;
+        }
         // FFF0 is common outside scales: Senssun layout A only on a scale-like name (or the saved scale)
         if (note != null && (sa == null || named || xs != null)) {
             ScaleStore.setMac(app, mac);
@@ -607,6 +629,10 @@ public final class ScaleLink {
         if (data == null) {
             return;
         }
+        if (gen == 'L') {
+            onFrameL(uuid, data);
+            return;
+        }
         if (gen != 'S' && gen != 'X' && rawLogged < RAW_S) {
             rawLogged++;      // the first frames of every ICOMON connection: a real P1 capture to check the decode
             log("rx " + uuid.toString().substring(4, 8) + " " + hexAll(data));
@@ -645,6 +671,11 @@ public final class ScaleLink {
             send(ScaleSenssun.date(c.get(java.util.Calendar.YEAR), c.get(java.util.Calendar.DAY_OF_YEAR)), true);
             send(ScaleSenssun.time(c.get(java.util.Calendar.HOUR_OF_DAY), c.get(java.util.Calendar.MINUTE),
                     c.get(java.util.Calendar.SECOND)), true);
+        } else if (gen == 'L') {
+            send(ScaleLefu.time(System.currentTimeMillis(),
+                    java.util.TimeZone.getDefault().getOffset(System.currentTimeMillis())), true);
+            send(ScaleLefu.startMeasure(), true);
+            main.postDelayed(new KeepAlive(this, ++beatToken), ScaleLefu.KEEP_ALIVE_MS);
         } else if (gen == 'X') {
             // nothing to say: listen and log
         } else {
@@ -795,6 +826,59 @@ public final class ScaleLink {
 
     boolean xsHelloSent;
 
+    // ------------------------------------------------------------------ Lefu Torre (ScaleLefu)
+
+    final ScaleLefu.Reader lefu = new ScaleLefu.Reader();
+
+    void onFrameL(java.util.UUID uuid, byte[] data) {
+        if (rawLogged < RAW_CAP) {
+            rawLogged++;      // every frame of the first weigh-ins: the capture to confirm the decode on the PS577
+            log("rx L " + uuid.toString().substring(4, 8) + " " + hexAll(data));
+        }
+        if (!ScaleLefu.F3.equals(uuid)) {
+            return;           // FFF1 answers / FFF2 bulk: logged only
+        }
+        int what = lefu.add(data);
+        if (what == ScaleLefu.Reader.LIVE) {
+            heard = true;
+            live(lefu.kg, lefu.stable);
+        } else if (what == ScaleLefu.Reader.FAILED) {
+            log("L impedance failed, segments 0x" + Integer.toHexString(lefu.failMask));
+        } else if (what == ScaleLefu.Reader.IMPEDANCE && lefu.fourElectrodes) {
+            log("L 4-electrode impedance frame (not this scale's kind): weight only");
+        } else if (what == ScaleLefu.Reader.DONE && lefu.anyNew && lefu.kg > 2) {
+            heard = true;
+            log(String.format(Locale.US, "L result %.2f kg, hr %d, z20 %s, z100 %s (Ω×10)", lefu.kg, lefu.bpm,
+                    java.util.Arrays.toString(lefu.z20), java.util.Arrays.toString(lefu.z100)));
+            live(lefu.kg, true);
+            finish(lefu.reading());
+            lefu.reset();     // the scale repeats "complete": only new frames make the next result
+        }
+    }
+
+    void keepAlive(int token) {
+        if (token != beatToken || gatt == null || gen != 'L' || closed) {
+            return;
+        }
+        send(ScaleLefu.keepAlive(), false);
+        main.postDelayed(new KeepAlive(this, token), ScaleLefu.KEEP_ALIVE_MS);
+    }
+
+    static final class KeepAlive implements Runnable {
+        final ScaleLink link;
+        final int token;
+
+        KeepAlive(ScaleLink link, int token) {
+            this.link = link;
+            this.token = token;
+        }
+
+        @Override
+        public void run() {
+            link.keepAlive(token);
+        }
+    }
+
     /** Time and the person on the scale (the SDK's workflow: sync time → set user → wait for data). */
     void xsHello(int ver, boolean v11Family) {
         xsHelloSent = true;
@@ -921,6 +1005,8 @@ public final class ScaleLink {
                 if (op.kind == Op.READY) {
                     onReady();
                     continue;
+                } else if (op.kind == Op.MTU) {
+                    started = Build.VERSION.SDK_INT >= 21 && gatt.requestMtu(247);
                 } else if (op.kind == Op.DESC) {
                     op.desc.setValue(op.data);
                     started = gatt.writeDescriptor(op.desc);
@@ -950,7 +1036,7 @@ public final class ScaleLink {
     }
 
     static final class Op {
-        static final int DESC = 1, WRITE_ACKED = 2, WRITE_FAST = 3, READY = 4;
+        static final int DESC = 1, WRITE_ACKED = 2, WRITE_FAST = 3, READY = 4, MTU = 5;
         final int kind;
         final BluetoothGattDescriptor desc;
         final byte[] data;
@@ -1030,6 +1116,12 @@ public final class ScaleLink {
 
         @Override
         public void onDescriptorWrite(BluetoothGatt g, BluetoothGattDescriptor d, int status) {
+            link.main.post(new Event(link, Event.OP_DONE, g, status, 0, null, null));
+        }
+
+        @Override
+        public void onMtuChanged(BluetoothGatt g, int mtu, int status) {
+            log("mtu " + mtu + " status " + status);
             link.main.post(new Event(link, Event.OP_DONE, g, status, 0, null, null));
         }
     }

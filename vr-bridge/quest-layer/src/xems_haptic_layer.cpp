@@ -22,6 +22,7 @@
 
 #include <algorithm>
 #include <atomic>
+#include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -48,6 +49,8 @@ constexpr int64_t     kHelloUnpairedNs = 500'000'000;
 constexpr int64_t     kHelloPairedNs   = 2'000'000'000;
 constexpr int64_t     kAckTimeoutNs    = 6'000'000'000;
 constexpr int         kDscpEf          = 0xB8;  // EF -> WMM AC_VO on the AP
+constexpr int64_t     kPoseEveryNs     = 66'000'000;      // T_POSE 15 Hz
+constexpr int64_t     kPoseFreshNs     = 1'000'000'000;   // older than this is not sent
 
 // ---------------------------------------------------------------- dispatch
 
@@ -61,6 +64,10 @@ struct Next {
     PFN_xrStringToPath                      stringToPath        = nullptr;
     PFN_xrPathToString                      pathToString        = nullptr;
     PFN_xrEnumerateBoundSourcesForAction    enumBoundSources    = nullptr;
+    PFN_xrLocateViews                       locateViews         = nullptr;   // the trainer's picture (T_POSE)
+    PFN_xrLocateSpace                       locateSpace         = nullptr;
+    PFN_xrCreateActionSpace                 createActionSpace   = nullptr;
+    PFN_xrDestroySpace                      destroySpace        = nullptr;
 };
 
 Next       g_next;
@@ -170,10 +177,13 @@ void sendHello(uint64_t addr) {
     sendTo(&h, sizeof h, addr);
 }
 
-// Discovery + heartbeat + clock-sync responder. Never touches the game thread.
+void sendPose();
+void playBuzz(wire::Buzz b);
+
+// Discovery + heartbeat + clock-sync responder + the trainer's picture and cues. Never touches the game thread.
 void controlLoop() {
     const uint64_t broadcast = packAddr(htonl(INADDR_BROADCAST), htons(wire::kPort));
-    uint64_t lastAck = 0, nextHello = 0, nextNote = nowNs() + 10'000'000'000ull;
+    uint64_t lastAck = 0, nextHello = 0, nextNote = nowNs() + 10'000'000'000ull, nextPose = 0;
     alignas(8) uint8_t buf[256];
 
     for (;;) {
@@ -197,8 +207,14 @@ void controlLoop() {
             nextHello = now + uint64_t(t ? kHelloPairedNs : kHelloUnpairedNs);
         }
 
+        if (now >= nextPose) {
+            nextPose = now + uint64_t(kPoseEveryNs);
+            if (g_link.target.load(std::memory_order_relaxed)) sendPose();
+        }
+
         pollfd fds[2] = {{g_link.fd, POLLIN, 0}, {g_link.wakeFd, POLLIN, 0}};
-        const int timeoutMs = int((nextHello - std::min(nextHello, nowNs())) / 1'000'000) + 1;
+        const uint64_t wake = std::min(nextHello, nextPose);
+        const int timeoutMs = int((wake - std::min(wake, nowNs())) / 1'000'000) + 1;
         if (::poll(fds, 2, timeoutMs) < 0) continue;
         if (fds[1].revents) return;
         if (!(fds[0].revents & POLLIN)) continue;
@@ -220,6 +236,11 @@ void controlLoop() {
                 lastAck = tRecv;
                 if (g_link.target.exchange(from, std::memory_order_acq_rel) != from)
                     XLOG("paired with %s:%u", inet_ntoa(src.sin_addr), ntohs(src.sin_port));
+            } else if (h.type == wire::T_BUZZ && size_t(n) >= sizeof(wire::Buzz) &&
+                       from == g_link.target.load(std::memory_order_relaxed)) {
+                wire::Buzz b;
+                memcpy(&b, buf, sizeof b);
+                playBuzz(b);
             } else if (h.type == wire::T_PING && from == g_link.target.load(std::memory_order_relaxed)) {
                 wire::Pong p{};
                 p.t0 = h.tNs;
@@ -265,6 +286,82 @@ void linkStop() {
     ::close(g_link.fd);
     g_link.fd = g_link.wakeFd = -1;
     g_link.target.store(0);
+}
+
+// ---------------------------------------------------------------- the trainer's picture: head + hands (T_POSE)
+// Copied from what the game itself asks the runtime for (its views, its controller spaces) — no extra runtime calls.
+// The game thread only ever try_locks: it never waits for the control thread.
+
+struct PoseStore {
+    std::mutex mu;
+    XrSpace    viewSpace = XR_NULL_HANDLE;   // the space the game locates its views in (hands must be in it too)
+    float      head[3]   = {};
+    float      headQ[4]  = {0, 0, 0, 1};
+    uint64_t   headNs    = 0;
+    float      hand[2][3] = {};
+    uint64_t   handNs[2] = {0, 0};
+    std::unordered_map<XrSpace, uint8_t> handSpace;   // controller pose spaces -> HAND_LEFT / HAND_RIGHT
+} g_pose;
+
+// The trainer's cue (T_BUZZ) uses the game's own haptic action, as the game last used it for that hand.
+struct BuzzTarget {
+    XrSession session = XR_NULL_HANDLE;
+    XrAction  action  = XR_NULL_HANDLE;
+    XrPath    sub     = XR_NULL_PATH;
+};
+std::mutex         g_buzzMu;
+BuzzTarget         g_buzz[2];
+std::atomic<bool>  g_buzzing{false};
+
+
+void sendPose() {
+    wire::Pose p{};
+    {
+        std::lock_guard<std::mutex> lk(g_pose.mu);
+        const uint64_t now = nowNs();
+        if (g_pose.headNs && now - g_pose.headNs < uint64_t(kPoseFreshNs)) {
+            p.flags |= wire::PF_HEAD;
+            memcpy(p.head, g_pose.head, sizeof p.head);
+            memcpy(p.headQ, g_pose.headQ, sizeof p.headQ);
+        }
+        for (int i = 0; i < 2; ++i) {
+            if (g_pose.handNs[i] && now - g_pose.handNs[i] < uint64_t(kPoseFreshNs)) {
+                p.flags |= i == 0 ? wire::PF_LEFT : wire::PF_RIGHT;
+                memcpy(i == 0 ? p.left : p.right, g_pose.hand[i], sizeof p.left);
+            }
+        }
+    }
+    if (!p.flags) return;
+    fillHeader(p.h, wire::T_POSE, nowNs());
+    sendPaired(&p, sizeof p);
+}
+
+void playBuzz(wire::Buzz b) {
+    if (g_buzzing.exchange(true)) return;            // one cue at a time
+    std::thread([b]() {
+        const int count = std::max(1, std::min<int>(b.count, 5));
+        const int pulse = std::max(30, std::min<int>(b.pulseMs, 600));
+        const int gap   = std::max(30, std::min<int>(b.gapMs, 600));
+        for (int i = 0; i < count && g_instance != XR_NULL_HANDLE; ++i) {
+            for (int h = 0; h < 2; ++h) {
+                if (!(b.hand & (h == 0 ? wire::HAND_LEFT : wire::HAND_RIGHT))) continue;
+                BuzzTarget t;
+                {
+                    std::lock_guard<std::mutex> lk(g_buzzMu);
+                    t = g_buzz[h];
+                }
+                if (t.action == XR_NULL_HANDLE || !g_next.applyHaptic) continue;
+                XrHapticActionInfo info{XR_TYPE_HAPTIC_ACTION_INFO, nullptr, t.action, t.sub};
+                XrHapticVibration v{XR_TYPE_HAPTIC_VIBRATION, nullptr, XrDuration(pulse) * 1'000'000,
+                                    XR_FREQUENCY_UNSPECIFIED, std::max(0.f, std::min(b.amplitude, 1.f))};
+                // Straight to the runtime, not through Hook_ApplyHapticFeedback: a cue is not a game haptic, the
+                // suit must not feel it.
+                g_next.applyHaptic(t.session, &info, reinterpret_cast<const XrHapticBaseHeader*>(&v));
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(pulse + gap));
+        }
+        g_buzzing.store(false);
+    }).detach();
 }
 
 // ---------------------------------------------------------------- hand resolution
@@ -360,6 +457,18 @@ bool decode(const XrHapticBaseHeader* fb, wire::Haptic& p) {
 
 // ---------------------------------------------------------------- hooks
 
+void rememberBuzzTarget(XrSession session, const XrHapticActionInfo* info, uint8_t hand) {
+    std::unique_lock<std::mutex> lk(g_buzzMu, std::try_to_lock);
+    if (!lk.owns_lock()) return;
+    for (int h = 0; h < 2; ++h) {
+        if (hand & (h == 0 ? wire::HAND_LEFT : wire::HAND_RIGHT)) {
+            g_buzz[h] = BuzzTarget{session, info->action,
+                                   info->subactionPath != XR_NULL_PATH ? info->subactionPath
+                                                                       : (h == 0 ? g_leftPath : g_rightPath)};
+        }
+    }
+}
+
 XRAPI_ATTR XrResult XRAPI_CALL Hook_ApplyHapticFeedback(XrSession session, const XrHapticActionInfo* info,
                                                         const XrHapticBaseHeader* fb) {
     const XrResult r = g_next.applyHaptic(session, info, fb);
@@ -367,9 +476,71 @@ XRAPI_ATTR XrResult XRAPI_CALL Hook_ApplyHapticFeedback(XrSession session, const
     wire::Haptic p{};
     if (!decode(fb, p)) return r;
     p.hand = resolveHand(session, info);
+    rememberBuzzTarget(session, info, p.hand);
     fillHeader(p.h, wire::T_HAPTIC, nowNs());
     sendPaired(&p, sizeof p);
     return r;
+}
+
+XRAPI_ATTR XrResult XRAPI_CALL Hook_LocateViews(XrSession session, const XrViewLocateInfo* li, XrViewState* vs,
+                                                uint32_t cap, uint32_t* count, XrView* views) {
+    const XrResult r = g_next.locateViews(session, li, vs, cap, count, views);
+    if (r != XR_SUCCESS || !li || !vs || !count || !views || cap == 0 || *count == 0) return r;
+    const XrViewStateFlags need = XR_VIEW_STATE_POSITION_VALID_BIT | XR_VIEW_STATE_ORIENTATION_VALID_BIT;
+    if ((vs->viewStateFlags & need) != need) return r;
+    const uint32_t n = std::min(*count, cap);
+    float c[3] = {0, 0, 0};
+    for (uint32_t i = 0; i < n; ++i) {
+        c[0] += views[i].pose.position.x;
+        c[1] += views[i].pose.position.y;
+        c[2] += views[i].pose.position.z;
+    }
+    std::unique_lock<std::mutex> lk(g_pose.mu, std::try_to_lock);
+    if (!lk.owns_lock()) return r;
+    g_pose.viewSpace = li->space;
+    for (int k = 0; k < 3; ++k) g_pose.head[k] = c[k] / float(n);
+    const XrQuaternionf& q = views[0].pose.orientation;
+    g_pose.headQ[0] = q.x; g_pose.headQ[1] = q.y; g_pose.headQ[2] = q.z; g_pose.headQ[3] = q.w;
+    g_pose.headNs = nowNs();
+    return r;
+}
+
+XRAPI_ATTR XrResult XRAPI_CALL Hook_LocateSpace(XrSpace space, XrSpace base, XrTime time, XrSpaceLocation* loc) {
+    const XrResult r = g_next.locateSpace(space, base, time, loc);
+    if (r != XR_SUCCESS || !loc || !(loc->locationFlags & XR_SPACE_LOCATION_POSITION_VALID_BIT)) return r;
+    std::unique_lock<std::mutex> lk(g_pose.mu, std::try_to_lock);
+    if (!lk.owns_lock()) return r;
+    auto it = g_pose.handSpace.find(space);
+    if (it == g_pose.handSpace.end()) return r;
+    if (g_pose.viewSpace != XR_NULL_HANDLE && base != g_pose.viewSpace) return r;   // another frame: not comparable
+    const int i = it->second == wire::HAND_LEFT ? 0 : 1;
+    g_pose.hand[i][0] = loc->pose.position.x;
+    g_pose.hand[i][1] = loc->pose.position.y;
+    g_pose.hand[i][2] = loc->pose.position.z;
+    g_pose.handNs[i] = nowNs();
+    return r;
+}
+
+XRAPI_ATTR XrResult XRAPI_CALL Hook_CreateActionSpace(XrSession session, const XrActionSpaceCreateInfo* info,
+                                                      XrSpace* space) {
+    const XrResult r = g_next.createActionSpace(session, info, space);
+    if (r != XR_SUCCESS || !info || !space) return r;
+    uint8_t hand = wire::HAND_UNKNOWN;
+    if (info->subactionPath == g_leftPath) hand = wire::HAND_LEFT;
+    else if (info->subactionPath == g_rightPath) hand = wire::HAND_RIGHT;
+    if (hand == wire::HAND_UNKNOWN) return r;
+    std::lock_guard<std::mutex> lk(g_pose.mu);     // rare (session start): a plain lock is fine
+    g_pose.handSpace[*space] = hand;
+    return r;
+}
+
+XRAPI_ATTR XrResult XRAPI_CALL Hook_DestroySpace(XrSpace space) {
+    {
+        std::lock_guard<std::mutex> lk(g_pose.mu);
+        g_pose.handSpace.erase(space);
+        if (g_pose.viewSpace == space) g_pose.viewSpace = XR_NULL_HANDLE;
+    }
+    return g_next.destroySpace(space);
 }
 
 XRAPI_ATTR XrResult XRAPI_CALL Hook_StopHapticFeedback(XrSession session, const XrHapticActionInfo* info) {
@@ -422,6 +593,12 @@ XRAPI_ATTR XrResult XRAPI_CALL Layer_GetInstanceProcAddr(XrInstance instance, co
         XEMS_HOOK("xrPollEvent", Hook_PollEvent)
         XEMS_HOOK("xrDestroyAction", Hook_DestroyAction)
         XEMS_HOOK("xrDestroyInstance", Hook_DestroyInstance)
+        if (g_next.locateViews && g_next.locateSpace && g_next.createActionSpace && g_next.destroySpace) {
+            XEMS_HOOK("xrLocateViews", Hook_LocateViews)
+            XEMS_HOOK("xrLocateSpace", Hook_LocateSpace)
+            XEMS_HOOK("xrCreateActionSpace", Hook_CreateActionSpace)
+            XEMS_HOOK("xrDestroySpace", Hook_DestroySpace)
+        }
     }
 #undef XEMS_HOOK
     if (!g_next.getInstanceProcAddr) {
@@ -466,6 +643,12 @@ XRAPI_ATTR XrResult XRAPI_CALL Layer_CreateApiLayerInstance(const XrInstanceCrea
         XLOG("dispatch incomplete, layer passive");
         g_instance = XR_NULL_HANDLE;
         return r;
+    }
+    // The picture (T_POSE) is optional: without these four the haptic bridge still works.
+    if (!(resolve("xrLocateViews", g_next.locateViews) && resolve("xrLocateSpace", g_next.locateSpace) &&
+          resolve("xrCreateActionSpace", g_next.createActionSpace) && resolve("xrDestroySpace", g_next.destroySpace))) {
+        g_next.locateViews = nullptr;
+        XLOG("pose hooks unavailable: no picture for the trainer");
     }
     g_next.stringToPath(g_instance, "/user/hand/left", &g_leftPath);
     g_next.stringToPath(g_instance, "/user/hand/right", &g_rightPath);

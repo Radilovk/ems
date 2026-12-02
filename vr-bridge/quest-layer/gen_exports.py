@@ -13,7 +13,8 @@ for h in ("openxr.h", "openxr_platform.h"):
 names = sorted(names)
 # Implemented in C++ by the shim (they go through the XEMS layer); everything else is a plain trampoline.
 OWN = {"xrGetInstanceProcAddr", "xrCreateInstance", "xrDestroyInstance", "xrApplyHapticFeedback",
-       "xrStopHapticFeedback", "xrPollEvent", "xrDestroyAction"}
+       "xrStopHapticFeedback", "xrPollEvent", "xrDestroyAction",
+       "xrLocateViews", "xrLocateSpace", "xrCreateActionSpace", "xrDestroySpace"}   # the trainer's picture (T_POSE)
 fwd = [n for n in names if n not in OWN]
 out = Path(__file__).resolve().parent / "src" / "loader_exports.h"
 out.write_text(

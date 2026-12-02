@@ -272,7 +272,7 @@
     .registers 4
 
     .prologue
-    .line 114
+    .line 115
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrZoneRouter;->FOCUS:Lcom/isaigu/gymapp/wearable/vr/VrZoneFocus;
 
     invoke-virtual {v0, p0, p1}, Lcom/isaigu/gymapp/wearable/vr/VrZoneFocus;->at(J)I
@@ -406,18 +406,18 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 118
+    .line 119
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrZoneRouter;->FOCUS:Lcom/isaigu/gymapp/wearable/vr/VrZoneFocus;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/vr/VrZoneFocus;->clear()V
 
-    .line 119
+    .line 120
     sput v1, Lcom/isaigu/gymapp/wearable/vr/VrZoneRouter;->taken:I
 
-    .line 120
+    .line 121
     sput v1, Lcom/isaigu/gymapp/wearable/vr/VrZoneRouter;->received:I
 
-    .line 121
+    .line 122
     return-void
 .end method
 
@@ -790,31 +790,40 @@
     sput v0, Lcom/isaigu/gymapp/wearable/vr/VrZoneRouter;->received:I
 
     .line 87
+    iget v0, p1, Lcom/isaigu/gymapp/wearable/vr/VrZoneHit;->region:I
+
+    invoke-virtual {p1}, Lcom/isaigu/gymapp/wearable/vr/VrZoneHit;->maxLevel()I
+
+    move-result v1
+
+    invoke-static {v0, v1}, Lcom/isaigu/gymapp/wearable/vr/VrBox;->onHit(II)V
+
+    .line 88
     iget-wide v0, p1, Lcom/isaigu/gymapp/wearable/vr/VrZoneHit;->latencyNs:J
 
     const-wide/16 v2, 0x0
 
     cmp-long v0, v0, v2
 
-    if-ltz v0, :cond_2e
+    if-ltz v0, :cond_37
 
     iget-wide v0, p1, Lcom/isaigu/gymapp/wearable/vr/VrZoneHit;->latencyNs:J
 
     div-long/2addr v0, v12
 
-    :goto_15
+    :goto_1e
     sput-wide v0, Lcom/isaigu/gymapp/wearable/vr/VrZoneRouter;->wifiMs:J
 
-    .line 88
+    .line 89
     iget v0, p1, Lcom/isaigu/gymapp/wearable/vr/VrZoneHit;->region:I
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/vr/VrZoneMap;->taken(I)Z
 
     move-result v0
 
-    if-nez v0, :cond_31
+    if-nez v0, :cond_3a
 
-    .line 89
+    .line 90
     iget v0, p1, Lcom/isaigu/gymapp/wearable/vr/VrZoneHit;->region:I
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/vr/VrZoneRouter;->regionName(I)Ljava/lang/String;
@@ -823,26 +832,26 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/vr/VrZoneRouter;->lastText:Ljava/lang/String;
 
-    .line 90
+    .line 91
     invoke-static {}, Ljava/lang/System;->nanoTime()J
 
     move-result-wide v0
 
     sput-wide v0, Lcom/isaigu/gymapp/wearable/vr/VrZoneRouter;->lastNs:J
 
-    .line 110
-    :cond_2d
-    :goto_2d
+    .line 111
+    :cond_36
+    :goto_36
     return-void
 
-    .line 87
-    :cond_2e
+    .line 88
+    :cond_37
     const-wide/16 v0, -0x1
 
-    goto :goto_15
+    goto :goto_1e
 
-    .line 93
-    :cond_31
+    .line 94
+    :cond_3a
     invoke-virtual {p1}, Lcom/isaigu/gymapp/wearable/vr/VrZoneHit;->maxLevel()I
 
     move-result v0
@@ -855,28 +864,28 @@
 
     div-int/lit8 v0, v0, 0x64
 
-    .line 94
+    .line 95
     invoke-virtual {p1}, Lcom/isaigu/gymapp/wearable/vr/VrZoneHit;->maxLevel()I
 
     move-result v1
 
-    if-lez v1, :cond_2d
+    if-lez v1, :cond_36
 
-    if-lez v0, :cond_2d
+    if-lez v0, :cond_36
 
-    .line 97
+    .line 98
     sget v1, Lcom/isaigu/gymapp/wearable/vr/VrZoneRouter;->taken:I
 
     add-int/lit8 v1, v1, 0x1
 
     sput v1, Lcom/isaigu/gymapp/wearable/vr/VrZoneRouter;->taken:I
 
-    .line 98
+    .line 99
     invoke-static {}, Ljava/lang/System;->nanoTime()J
 
     move-result-wide v8
 
-    .line 99
+    .line 100
     iget v1, p1, Lcom/isaigu/gymapp/wearable/vr/VrZoneHit;->region:I
 
     iget-object v2, p1, Lcom/isaigu/gymapp/wearable/vr/VrZoneHit;->levels:[I
@@ -885,7 +894,7 @@
 
     move-result v1
 
-    .line 100
+    .line 101
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -926,13 +935,13 @@
 
     sput-object v2, Lcom/isaigu/gymapp/wearable/vr/VrZoneRouter;->lastText:Ljava/lang/String;
 
-    .line 101
+    .line 102
     sput-wide v8, Lcom/isaigu/gymapp/wearable/vr/VrZoneRouter;->lastNs:J
 
-    .line 102
-    if-eqz v1, :cond_b9
-
     .line 103
+    if-eqz v1, :cond_c2
+
+    .line 104
     const-wide/32 v2, 0x7270e00
 
     iget v4, p1, Lcom/isaigu/gymapp/wearable/vr/VrZoneHit;->durationMs:I
@@ -945,7 +954,7 @@
 
     move-result-wide v4
 
-    .line 104
+    .line 105
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrSettings;->smoothness()I
 
     move-result v2
@@ -958,7 +967,7 @@
 
     mul-long/2addr v2, v12
 
-    .line 105
+    .line 106
     sget-object v7, Lcom/isaigu/gymapp/wearable/vr/VrZoneRouter;->FOCUS:Lcom/isaigu/gymapp/wearable/vr/VrZoneFocus;
 
     add-long v10, v8, v4
@@ -967,7 +976,7 @@
 
     invoke-virtual {v7, v1, v10, v11}, Lcom/isaigu/gymapp/wearable/vr/VrZoneFocus;->add(IJ)V
 
-    .line 106
+    .line 107
     sget-wide v10, Lcom/isaigu/gymapp/wearable/vr/VrHitParams;->untilNs:J
 
     add-long v12, v8, v4
@@ -980,7 +989,7 @@
 
     sput-wide v2, Lcom/isaigu/gymapp/wearable/vr/VrHitParams;->untilNs:J
 
-    .line 107
+    .line 108
     sget-object v1, Lcom/isaigu/gymapp/wearable/vr/VrHapticRouter;->PULSES:Lcom/isaigu/gymapp/wearable/vr/VrPulses;
 
     const/4 v2, 0x3
@@ -999,9 +1008,9 @@
 
     invoke-virtual/range {v1 .. v9}, Lcom/isaigu/gymapp/wearable/vr/VrPulses;->pulse(IFJZZJ)V
 
-    .line 109
-    :cond_b9
+    .line 110
+    :cond_c2
     invoke-static {v8, v9}, Lcom/isaigu/gymapp/wearable/mastogo/MastogoScreen;->vrHit(J)V
 
-    goto/16 :goto_2d
+    goto/16 :goto_36
 .end method

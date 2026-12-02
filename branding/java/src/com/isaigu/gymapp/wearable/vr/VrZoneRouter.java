@@ -84,6 +84,7 @@ public final class VrZoneRouter implements VrZoneSink {
     @Override
     public void onVrZoneHit(VrZoneHit h) {
         received++;
+        VrBox.onHit(h.region, h.maxLevel());            // the trainer's round: punches, hits taken
         wifiMs = h.latencyNs >= 0 ? h.latencyNs / 1000000L : -1;
         if (!VrZoneMap.taken(h.region)) {
             lastText = regionName(h.region);

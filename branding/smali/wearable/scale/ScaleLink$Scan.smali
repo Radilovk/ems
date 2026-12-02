@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 1208
+    .line 1237
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1209
+    .line 1238
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Scan;->link:Lcom/isaigu/gymapp/wearable/scale/ScaleLink;
 
-    .line 1210
+    .line 1239
     return-void
 .end method
 
@@ -42,16 +42,16 @@
     .registers 7
 
     .prologue
-    .line 1215
+    .line 1244
     if-eqz p1, :cond_7
 
-    .line 1216
+    .line 1245
     :try_start_2
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Scan;->link:Lcom/isaigu/gymapp/wearable/scale/ScaleLink;
 
     invoke-virtual {v0, p1, p2, p3}, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->saw(Landroid/bluetooth/BluetoothDevice;I[B)V
 
-    .line 1218
+    .line 1247
     :cond_7
     if-eqz p1, :cond_1f
 
@@ -63,7 +63,7 @@
 
     if-eqz v0, :cond_1f
 
-    .line 1219
+    .line 1248
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Scan;->link:Lcom/isaigu/gymapp/wearable/scale/ScaleLink;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->main:Landroid/os/Handler;
@@ -78,12 +78,12 @@
     :try_end_1f
     .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_1f} :catch_20
 
-    .line 1223
+    .line 1252
     :cond_1f
     :goto_1f
     return-void
 
-    .line 1221
+    .line 1250
     :catch_20
     move-exception v0
 

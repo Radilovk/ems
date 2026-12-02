@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 1230
+    .line 1259
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1231
+    .line 1260
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Found;->link:Lcom/isaigu/gymapp/wearable/scale/ScaleLink;
 
-    .line 1232
+    .line 1261
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Found;->device:Landroid/bluetooth/BluetoothDevice;
 
-    .line 1233
+    .line 1262
     return-void
 .end method
 
@@ -47,13 +47,13 @@
     .registers 3
 
     .prologue
-    .line 1237
+    .line 1266
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Found;->link:Lcom/isaigu/gymapp/wearable/scale/ScaleLink;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Found;->device:Landroid/bluetooth/BluetoothDevice;
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->found(Landroid/bluetooth/BluetoothDevice;)V
 
-    .line 1238
+    .line 1267
     return-void
 .end method

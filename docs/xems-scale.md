@@ -203,10 +203,18 @@ The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, n
   (obfuscated `g`, `G`, `a`, `f0`): key = MD5(MAC upper, no colons) hex → AES-128-CBC, PKCS7, IV sixteen ASCII "2",
   cipher text as hex of its Base64. On FFF2: app `C0` (random 15-char token) → unit `C1` (its token) → app `C2`
   ("mine_its") → unit `C3 01 00 01 00` = accepted. Packets: head, count, index, total bytes, ≤ 15 bytes, XOR.
-  Order here: notifications → MTU 247 (the packets are 21 bytes) → handshake (when the advert asks or says nothing;
+  Order here (1.1.621, changed in 1.1.622 — see below): notifications → MTU 247 → handshake (when the advert asks or says nothing;
   6 s without an answer → go on) → time + start. `ScaleLefu.Auth`, tested against a simulated unit in scale-sim.
   Also a hand-picked unit without a model name is Lefu by its GATT properties (FFF1 and FFF2 write + notify, FFF3
   notify; Senssun's FFF1 is notify-only).
+- **SDK order (1.1.622-ai)** — the owner's log of 1.1.621: connect → services → MTU 247 → C0 → about 4 s →
+  "disconnected 0", every time, no C1 and no frame at all (1.1.620 without C0: the same drop ~5 s after connect).
+  Key, cipher, packet layout and C2 = encrypt(mine + "_" + theirs) re-checked against the SDK: identical. What
+  differed is the order: `TorreDelegate` does FFF1 notify + **read** (the calculation version), FFF2 notify, FFF3
+  notify, then C0 at the **default MTU** (20-byte packets, 4 + 15 + 1); the MTU only after C3. Now the same; the
+  log has every GATT operation of a Lefu link (`op w|d|r <uuid> status N`, the FFF1 read in hex + ASCII) and each
+  characteristic with its properties on its own `[scale]` line. A handshake wait from a dropped link no longer
+  queues READY into the next link (`closeGatt` drops it).
 - **The log on the server (1.1.621-ai):** a scale page that closes after a link without a result (or any Lefu link)
   sends the scale's log to `POST /v1/devlog` (`ScaleLogSend`, kind `scale`) → D1 `device_log`, 14 days. Live after
   the server deploys (merge to main).

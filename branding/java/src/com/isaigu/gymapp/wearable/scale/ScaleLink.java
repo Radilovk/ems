@@ -587,15 +587,22 @@ public final class ScaleLink {
             log("gen L (Lefu Torre FFF1-3, calibration " + lefu.product + ") " + name);
             logServices(g);
             lefuF2 = lf.getCharacteristic(ScaleLefu.F2);
+            // the SDK's own order (TorreDelegate): FFF1 notify + read (calculation version), FFF2 notify, FFF3
+            // notify, then C0 at the default MTU (20-byte packets); the MTU only once the handshake is over
             subscribe(g, lf.getCharacteristic(ScaleLefu.F1));
+            Op rd = new Op(Op.READ, null, null);
+            rd.ch = lf.getCharacteristic(ScaleLefu.F1);
+            ops.add(rd);
             subscribe(g, lefuF2);
             subscribe(g, lf.getCharacteristic(ScaleLefu.F3));
-            // MTU first (the handshake's packets are 21 bytes), then the handshake when the advert asks for it or
-            // says nothing (a unit that does not want it ignores C0: the wait ends and the session goes on)
-            ops.add(new Op(Op.MTU, null, null));
             Integer au = lefuAuthFlag.get(mac.toUpperCase(Locale.ROOT));
             log("L advert: auth " + (au == null ? "unknown" : au.intValue() == 1 ? "required" : "not required"));
-            ops.add(new Op(au != null && au.intValue() == 0 ? Op.READY : Op.AUTH, null, null));
+            if (au != null && au.intValue() == 0) {
+                ops.add(new Op(Op.MTU, null, null));
+                ops.add(new Op(Op.READY, null, null));
+            } else {
+                ops.add(new Op(Op.AUTH, null, null));
+            }
             pump();
             return;
         }
@@ -639,12 +646,11 @@ public final class ScaleLink {
     void logServices(BluetoothGatt g) {
         try {
             for (BluetoothGattService sv : g.getServices()) {
-                StringBuilder b = new StringBuilder("svc ").append(sv.getUuid());
+                log("svc " + sv.getUuid());
                 for (BluetoothGattCharacteristic ch : sv.getCharacteristics()) {
-                    b.append("\n  chr ").append(ch.getUuid()).append(" props 0x")
-                            .append(Integer.toHexString(ch.getProperties()));
+                    // one line each: the server copy keeps only lines tagged [scale]
+                    log("  chr " + ch.getUuid() + " props 0x" + Integer.toHexString(ch.getProperties()));
                 }
-                log(b.toString());
             }
         } catch (Throwable t) {
             log("services: " + t);
@@ -971,12 +977,13 @@ public final class ScaleLink {
         if (!ok) {
             log("L auth failed — going on, the unit may still send");
         }
+        ops.add(new Op(Op.MTU, null, null));
         ops.add(new Op(Op.READY, null, null));
         pump();
     }
 
     void authWait(int token) {
-        if (token != authToken || lefuAuth == null) {
+        if (token != authToken || lefuAuth == null || gatt == null) {
             return;
         }
         log("L auth: no answer in " + AUTH_WAIT_MS / 1000 + " s — going on without it");
@@ -1118,6 +1125,8 @@ public final class ScaleLink {
         write = null;
         ops.clear();
         busy = false;
+        lefuAuth = null;      // a handshake wait of a dropped link must not queue READY into the next one
+        authToken++;
         if (g != null) {
             try {
                 g.disconnect();
@@ -1154,6 +1163,8 @@ public final class ScaleLink {
                 } else if (op.kind == Op.AUTH) {
                     lefuAuthStart();
                     continue;
+                } else if (op.kind == Op.READ) {
+                    started = op.ch != null && gatt.readCharacteristic(op.ch);
                 } else if (op.kind == Op.MTU) {
                     started = Build.VERSION.SDK_INT >= 21 && gatt.requestMtu(247);
                 } else if (op.kind == Op.DESC) {
@@ -1179,6 +1190,24 @@ public final class ScaleLink {
         }
     }
 
+    /** A finished GATT operation: every one on a Lefu link (the handshake's trail), a failed one on any link. */
+    void opResult(int what, int status, java.util.UUID uuid, byte[] data) {
+        if (what == 0 || gen != 'L' && status == 0) {
+            return;
+        }
+        String u = uuid != null ? uuid.toString().substring(4, 8) : "?";
+        log("op " + (char) what + " " + u + " status " + status
+                + (data != null ? " " + hexAll(data) + " \"" + ascii(data) + "\"" : ""));
+    }
+
+    static String ascii(byte[] d) {
+        StringBuilder b = new StringBuilder();
+        for (byte x : d) {
+            b.append(x >= 32 && x < 127 ? (char) x : '.');
+        }
+        return b.toString();
+    }
+
     void opDone() {
         busy = false;
         opToken++;
@@ -1186,7 +1215,7 @@ public final class ScaleLink {
     }
 
     static final class Op {
-        static final int DESC = 1, WRITE_ACKED = 2, WRITE_FAST = 3, READY = 4, MTU = 5, AUTH = 6;
+        static final int DESC = 1, WRITE_ACKED = 2, WRITE_FAST = 3, READY = 4, MTU = 5, AUTH = 6, READ = 7;
         final int kind;
         final BluetoothGattDescriptor desc;
         final byte[] data;
@@ -1263,12 +1292,20 @@ public final class ScaleLink {
 
         @Override
         public void onCharacteristicWrite(BluetoothGatt g, BluetoothGattCharacteristic ch, int status) {
-            link.main.post(new Event(link, Event.OP_DONE, g, status, 0, null, null));
+            link.main.post(new Event(link, Event.OP_DONE, g, status, 'w', ch != null ? ch.getUuid() : null, null));
         }
 
         @Override
         public void onDescriptorWrite(BluetoothGatt g, BluetoothGattDescriptor d, int status) {
-            link.main.post(new Event(link, Event.OP_DONE, g, status, 0, null, null));
+            java.util.UUID u = d != null && d.getCharacteristic() != null ? d.getCharacteristic().getUuid() : null;
+            link.main.post(new Event(link, Event.OP_DONE, g, status, 'd', u, null));
+        }
+
+        @Override
+        public void onCharacteristicRead(BluetoothGatt g, BluetoothGattCharacteristic ch, int status) {
+            byte[] v = ch != null ? ch.getValue() : null;
+            link.main.post(new Event(link, Event.OP_DONE, g, status, 'r', ch != null ? ch.getUuid() : null,
+                    v != null ? v.clone() : null));
         }
 
         @Override
@@ -1313,6 +1350,7 @@ public final class ScaleLink {
                 } else if (kind == CHANGED) {
                     link.onChanged(uuid, data);
                 } else {
+                    link.opResult(b, a, uuid, data);
                     link.opDone();
                 }
             } catch (Throwable t) {

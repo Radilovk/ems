@@ -21,6 +21,8 @@
 
 .field static final MTU:I = 0x5
 
+.field static final READ:I = 0x7
+
 .field static final READY:I = 0x4
 
 .field static final WRITE_ACKED:I = 0x2
@@ -43,18 +45,18 @@
     .registers 4
 
     .prologue
-    .line 1196
+    .line 1225
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1197
+    .line 1226
     iput p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->kind:I
 
-    .line 1198
+    .line 1227
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->desc:Landroid/bluetooth/BluetoothGattDescriptor;
 
-    .line 1199
+    .line 1228
     iput-object p3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->data:[B
 
-    .line 1200
+    .line 1229
     return-void
 .end method

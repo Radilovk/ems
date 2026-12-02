@@ -30,19 +30,19 @@
     .registers 4
 
     .prologue
-    .line 1366
+    .line 1404
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1367
+    .line 1405
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$ConnectTimeout;->link:Lcom/isaigu/gymapp/wearable/scale/ScaleLink;
 
-    .line 1368
+    .line 1406
     iput p2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$ConnectTimeout;->token:I
 
-    .line 1369
+    .line 1407
     iput-object p3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$ConnectTimeout;->mac:Ljava/lang/String;
 
-    .line 1370
+    .line 1408
     return-void
 .end method
 
@@ -52,7 +52,7 @@
     .registers 4
 
     .prologue
-    .line 1374
+    .line 1412
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$ConnectTimeout;->link:Lcom/isaigu/gymapp/wearable/scale/ScaleLink;
 
     iget v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$ConnectTimeout;->token:I
@@ -61,6 +61,6 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->connectTimeout(ILjava/lang/String;)V
 
-    .line 1375
+    .line 1413
     return-void
 .end method

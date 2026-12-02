@@ -15,7 +15,9 @@ import org.json.JSONObject;
  *       {@link #GEO} converts the foot-plate / handle geometry to the classic hand-to-foot one, calibrated once so
  *       that for the owner's report (a man) the model equals WLA25 — the geometry is the same for both sexes.</li>
  *   <li><b>Fat %</b> — the mean of the sex-aware estimates: Sun 2003, and the scale's own value when it sent one
- *       (it computes it with the profile's sex and age); for men without it also WLA25 (calibrated on men).</li>
+ *       (it computes it with the profile's sex and age); for men without it also WLA25 (calibrated on men). On a
+ *       Lefu scale (Webber PS577) its maker's BH270 over the device-trimmed impedances takes WLA25's place, for
+ *       both sexes ({@link ScaleLefu#fatPct}): an equation fitted on that hardware.</li>
  *   <li><b>Water</b> — 0.733 of the smoothed fat-free mass (the Wang 1999 hydration WLA25 uses — steadier than a
  *       TBW regression on one reading); <b>skeletal muscle</b> — Janssen 2000 (MRI, 388 adults; sex, age) as a
  *       share of that fat-free mass; the rest of the WLA25 chain (segments, bone, protein, visceral) from the fat
@@ -142,6 +144,14 @@ public final class ScaleModel {
         }
         double w = r.weightKg;
         double sun = clamp(100 * (w - ffmSun(male, heightCm, w, res)) / w, 3, 60);
+        if (r.lefu > 0) {
+            // a Lefu scale: its maker's own equation (BH270 over its hardware-trimmed impedances) takes WLA25's
+            // place — WLA25 is iComon's equation for the P1's electrodes; BH270 has no sex term, Sun 2003 brings it
+            double bh = ScaleLefu.fatPct(r, heightCm);
+            if (!Double.isNaN(bh)) {
+                return (sun + clamp(bh, 3, 60)) / 2;
+            }
+        }
         if (r.single) {
             // Sun 2003 is a 50 kHz equation (NHANES III): exactly what a single-frequency scale measures; WLA25's
             // regression needs the real 100 kHz values
@@ -313,6 +323,8 @@ public final class ScaleModel {
         }
         r.scaleFatPct = m.optDouble("sfat", Double.NaN);
         r.single = m.optInt("f1") == 1;
+        r.lefu = m.optInt("lf", 0);
+        r.bpm = m.optInt("hr", 0);
         return r;
     }
 

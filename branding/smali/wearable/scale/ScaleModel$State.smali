@@ -45,10 +45,10 @@
     .prologue
     const-wide/high16 v2, 0x7ff8000000000000L    # Double.NaN
 
-    .line 181
+    .line 191
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 182
+    .line 192
     iput-wide v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleModel$State;->lean:D
 
     const-wide/high16 v0, 0x3ff8000000000000L    # 1.5
@@ -57,7 +57,7 @@
 
     iput-wide v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleModel$State;->w:D
 
-    .line 185
+    .line 195
     iput-wide v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleModel$State;->ash:D
 
     const-wide v0, 0x3f22dfd694ccab3fL    # 1.44E-4
@@ -75,7 +75,7 @@
     .registers 3
 
     .prologue
-    .line 194
+    .line 204
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleModel$State;->lean:D
 
     invoke-static {v0, v1}, Ljava/lang/Double;->isNaN(D)Z

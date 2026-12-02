@@ -57,6 +57,13 @@ public final class ScaleProtocol {
          * measured value, ρ = z100 / z20 carries nothing (no readiness from it).
          */
         public boolean single;
+        /**
+         * From a Lefu scale (CF577 / Webber PS577): its calibration product (1 or 5, from the advert), 0 = not Lefu.
+         * The vendor's own BH270 equation joins the model.
+         */
+        public int lefu;
+        /** Heart rate the scale measured through the handles at this weigh-in (standing); 0 = none. */
+        public int bpm;
 
         static double[] nan5() {
             return new double[] {Double.NaN, Double.NaN, Double.NaN, Double.NaN, Double.NaN};

@@ -2149,8 +2149,8 @@ public final class ScaleScreen {
             v.find.setVisibility(View.VISIBLE);
             if (v.link.savedSilent()) {
                 // the saved scale says nothing: it sleeps until someone stands on it, or the phone holds it
-                v.say(tr("Кантарът мълчи — стъпете на него. Ако Fitdays е отворен на телефон, затворете го.",
-                        "The scale is silent — step on it. If Fitdays is open on a phone, close it."), XemsUi.AMBER);
+                v.say(tr("Кантарът мълчи — стъпете на него. Ако Fitdays или Unique Health е отворен на телефон, затворете го.",
+                        "The scale is silent — step on it. If Fitdays or Unique Health is open on a phone, close it."), XemsUi.AMBER);
             }
             ScaleLink.log("not found in 10 s: " + v.link.adverts() + " adverts, " + v.link.nearby().size()
                     + " devices near");

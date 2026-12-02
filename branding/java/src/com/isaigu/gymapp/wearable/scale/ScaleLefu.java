@@ -458,7 +458,8 @@ public final class ScaleLefu {
                 return NONE;
             }
             int t = f[0] & 0xFF;
-            if ((t == 0x11 || t == 0x19) && f.length >= 6) {
+            // 0x01 is what the Webber PS577 sends (real log, 1.1.624: `01 0d s s2 kg kg …`); 0x11 / 0x19 the SDK's others
+            if ((t == 0x01 || t == 0x11 || t == 0x19) && f.length >= 6) {
                 int s = f[2] & 0xFF, s2 = f[3] & 0xFF;
                 kg = ((f[4] & 0xFF) | (f[5] & 0xFF) << 8) / 100.0;
                 int w = s & 0x0C;

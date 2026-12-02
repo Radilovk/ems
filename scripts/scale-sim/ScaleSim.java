@@ -1145,6 +1145,7 @@ public final class ScaleSim {
         eq("L time west, half hour", hex(ScaleLefu.time(1790000000000L, -(3 * 3600000 + 1800000))),
                 "0406" + "7834b16a" + "83" + "01");
         lefuAuth();
+        lefuReal();
         ok("L generic names are not Lefu", !ScaleLefu.looksLike("SmartScale") && !ScaleLefu.looksLike("Body Pro")
                 && !ScaleLefu.looksLike("Balance Pro") && !ScaleLefu.looksLike("OnPoint") && !ScaleLefu.looksLike("IF_B7")
                 && !ScaleLefu.looksLike("Body Fat Scale") && !ScaleLefu.looksLike("FG2001ULB"));
@@ -1222,6 +1223,32 @@ public final class ScaleSim {
     }
 
     /** The handshake against a simulated unit that does what the SDK expects of it. */
+    /** The first real PS577 weigh-in (owner's log, 2026-12-02 20:48): weight frames are type 01, impedances type 02. */
+    static void lefuReal() {
+        ScaleLefu.Reader r = new ScaleLefu.Reader();
+        r.product = 5;
+        String[] fr = {
+            "01 0d 01 00 0d 20 00 00 00 00 00 00 00 00 00", "01 0d 01 00 f9 1f 00 00 00 00 00 00 00 00 00",
+            "01 0d 05 00 f9 1f 00 00 00 00 00 00 00 00 00", "01 0d 15 00 f9 1f 00 00 00 00 00 00 00 00 00",
+            "02 12 03 00 67 01 ea 00 64 bc 7d 40 2e 69 f0 21 e6 2a 39 10",
+            "02 12 0c 00 fb dd 65 60 ce 31 92 00 97 fc a1 01 5c 3a 99 10",
+            "02 0a 10 00 dc f4 2a 70 b1 4c 69 40", "01 0d 65 00 f9 1f 00 00 00 14 06 03 64 00 00",
+            "01 0d a5 00 f9 1f 00 55 00 14 06 03 64 00 00"};
+        int last = 0;
+        for (String f : fr) {
+            last = r.add(hex(f));
+        }
+        eq("L real: weight kg", (int) Math.round(r.kg * 100), 8185, 0);
+        ok("L real: five segments", r.complete8());
+        eq("L real: heart rate", r.bpm, 85, 0);
+        eq("L real: trunk 20 kHz", r.z20[ScaleProtocol.TRUNK], 126, 0);
+        eq("L real: right arm 20 kHz", r.z20[ScaleProtocol.RIGHT_ARM], 2501, 0);
+        eq("L real: left leg 100 kHz", r.z100[ScaleProtocol.LEFT_LEG], 1972, 0);
+        eq("L real: complete frame → done", r.add(hex("01 0d a5 80 f9 1f 00 55 00 14 06 03 64 00 00")),
+                ScaleLefu.Reader.DONE, 0);
+        ok("L real: last state " + last, last == ScaleLefu.Reader.LIVE || last == ScaleLefu.Reader.NONE);
+    }
+
     static void lefuAuth() {
         String mac = "88:4A:18:80:31:49";
         byte[] raw = new byte[40];

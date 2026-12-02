@@ -219,6 +219,12 @@ The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, n
   `accepted (C3)` the unit still sends no weight, the user step is next. **Guest / new client:** the scale page opens
   only from a client row (`ClientRow` / `ReportBridge`, keyed by `TrainUser.id`); a guest (`AutoSession.isGuest()`,
   `userId 0`) has no row, so no scale path yet.
+- **First working weigh-in (1.1.625-ai, owner's log 2026-12-02 20:47):** handshake `C1` → `C2` → `C3 01 00 01 00` accepted,
+  then the unit streams FFF3 by itself after `24 00`. **The weight frame is type `01`** (`01 0d s s2 kg_lo kg_hi … hr@7`),
+  not `11` — the reader ignored it, so no result. State bits as documented (s: `05` settled, `15` impedance measuring,
+  `25` done, `65` / `a5` heart rate measuring / done, s2 `80` complete). Impedances `02 12 …` decode right (same values as
+  the plain `03 0c 1f 01|03 …` frames, which are kept as a cross-check: right arm 250 Ω, trunk 12.6 Ω, legs ~225 Ω at
+  20 kHz). Test: `ScaleSim.lefuReal()` with the real frames.
 - **The log on the server (1.1.621-ai):** a scale page that closes after a link without a result (or any Lefu link)
   sends the scale's log to `POST /v1/devlog` (`ScaleLogSend`, kind `scale`) → D1 `device_log`, 14 days. Live after
   the server deploys (merge to main).

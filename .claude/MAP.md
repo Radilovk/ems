@@ -316,7 +316,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `ExerciseLibrary.java` (388L, compile:music-sync*,wearable) — The exercise library on the tablet: all 302 exercises (assets/xems/library.json — names, steps, muscles, position, cost…
 - `FloatCard.java` (255L, compile:music-sync*,wearable) — A floating card (the exercise card of Auto and of a map run) the trainer moves and sizes with the fingers: one finger d…
 - `FocusBoard.java` (3342L, compile:music-sync*,wearable) — Training screen, focus layout (owner, 1.1.412 — the BodyTech mock-ups): one client fills the place of the rows.
-- `FocusClients.java` (374L, compile:music-sync*,wearable) — The focus board's client menu (owner, 1.1.636): ▾ beside the client's name opens it under the chip — another client on …
+- `FocusClients.java` (383L, compile:music-sync*,wearable) — The focus board's client menu (owner, 1.1.636): ▾ beside the client's name opens it under the chip — another client on …
 - `ImpulseGlyph.java` (132L, compile:music-sync*,wearable) — The impulse symbols, drawn as vector paths (no font glyphs, crisp at any size): frequency = a sharp wave, time = a cloc…
 - `ImpulseMapView.java` (579L, compile:music-sync*,wearable) — The impulse map as a line: blocks side by side, width = time, colour = frequency (blue low → cyan → green → amber → mag…
 - `Kws.java` (455L, compile:music-sync*,wearable) — The trainer's own "тренер" (owner, 1.1.598: "train the model on my voice, on the tablet, no servers"): a small neural k…
@@ -1305,19 +1305,19 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L319 ## 13. Open
   - L325 ## Sources
 
-`docs/xems-focus-board.md` (189L)
+`docs/xems-focus-board.md` (192L)
   - L1 # Training screen — focus layout (1.1.412)
   - L7 ## Layout
   - L24 ## Rules
   - L34 ## 1.1.636 — another client from the name; one tap with 1 and 2 locked (owner)
-  - L50 ## 1.1.415 — phase, rings, lock, colours
-  - L67 ## 1.1.417 — colours of a marked muscle
-  - L73 ## 1.1.419 — upright (button)
-  - L88 ## 1.1.423 — board and rows in step, remove from the board
-  - L97 ## 1.1.440 — chip slide past Интензитет 1, massage from the left mode
-  - L162 ## 1.1.444 — chip slide: both impulses in proportion, back down, yellow to 100
-  - L173 ## 1.1.445 — ring ± with muscles marked: same as the chip slide
-  - L180 ## 1.1.449 — every muscle marked from a 0 start, the suit's link on the board
+  - L53 ## 1.1.415 — phase, rings, lock, colours
+  - L70 ## 1.1.417 — colours of a marked muscle
+  - L76 ## 1.1.419 — upright (button)
+  - L91 ## 1.1.423 — board and rows in step, remove from the board
+  - L100 ## 1.1.440 — chip slide past Интензитет 1, massage from the left mode
+  - L165 ## 1.1.444 — chip slide: both impulses in proportion, back down, yellow to 100
+  - L176 ## 1.1.445 — ring ± with muscles marked: same as the chip slide
+  - L183 ## 1.1.449 — every muscle marked from a 0 start, the suit's link on the board
 
 `docs/xems-license-api.md` (226L)
   - L1 # XEMS — лиценз, отключване на модули и обновяване (клиент v1.1.85)

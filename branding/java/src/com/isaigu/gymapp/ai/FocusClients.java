@@ -33,6 +33,8 @@ import java.util.Locale;
  * already trained); then everyone else by the client list's order and filters (one tap on the order chips changes it
  * for every list). A search field on top (our own keyboard, SearchPad). A layer in the activity's content (not a
  * focusable popup — UI-PITFALLS 2.4), a tap outside closes it. Loading = NextClient.swap (last settings).
+ * Admin tablet (1.1.637): "Костюм [XEMS] [X-Body]" under the search — the suit's standard, one tap
+ * (bodytech/SuitStandard.chooser, absent on a locked tablet).
  */
 public final class FocusClients {
     private static final String TAG = "xems_focus_clients";
@@ -126,6 +128,13 @@ public final class FocusClients {
             xl.leftMargin = XemsUi.dp(c, 4);
             head.addView(x, xl);
             card.addView(head);
+
+            // the suit's standard, one tap, preselected (owner, 1.1.637): admin tablet only — chooser() is null on a
+            // locked one; the tap sets this suit's standard at once, the client is then picked below
+            View std = com.isaigu.gymapp.bodytech.SuitStandard.chooser(c, it.data.macAddress, it);
+            if (std != null) {
+                card.addView(std, XemsUi.matchWrap(c, 8));
+            }
 
             // order: one tap, the same setting as the client list
             sorts = XemsUi.horizontal(c);

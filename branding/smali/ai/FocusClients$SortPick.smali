@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 332
+    .line 341
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 333
+    .line 342
     iput p1, p0, Lcom/isaigu/gymapp/ai/FocusClients$SortPick;->sort:I
 
-    .line 334
+    .line 343
     return-void
 .end method
 
@@ -42,10 +42,10 @@
     .registers 4
 
     .prologue
-    .line 338
+    .line 347
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 339
+    .line 348
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -54,14 +54,14 @@
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/wearable/ClientSort;->setSort(Landroid/content/Context;I)V
 
-    .line 340
+    .line 349
     # invokes: Lcom/isaigu/gymapp/ai/FocusClients;->paintSorts()V
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusClients;->access$100()V
 
-    .line 341
+    .line 350
     # invokes: Lcom/isaigu/gymapp/ai/FocusClients;->load()V
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusClients;->access$200()V
 
-    .line 342
+    .line 351
     return-void
 .end method

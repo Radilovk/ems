@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 349
+    .line 358
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 350
+    .line 359
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/FocusClients$Pick;->user:Lcom/isaigu/gymapp/bean/TrainUser;
 
-    .line 351
+    .line 360
     iput-boolean p2, p0, Lcom/isaigu/gymapp/ai/FocusClients$Pick;->own:Z
 
-    .line 352
+    .line 361
     return-void
 .end method
 
@@ -47,22 +47,22 @@
     .registers 5
 
     .prologue
-    .line 356
+    .line 365
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 357
+    .line 366
     iget-boolean v0, p0, Lcom/isaigu/gymapp/ai/FocusClients$Pick;->own:Z
 
     if-eqz v0, :cond_b
 
-    .line 358
+    .line 367
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusClients;->close()V
 
-    .line 371
+    .line 380
     :goto_a
     return-void
 
-    .line 361
+    .line 370
     :cond_b
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
@@ -72,31 +72,31 @@
 
     move-result-object v0
 
-    .line 362
+    .line 371
     # getter for: Lcom/isaigu/gymapp/ai/FocusClients;->item:Lcom/isaigu/gymapp/train/model/TrainItem;
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusClients;->access$300()Lcom/isaigu/gymapp/train/model/TrainItem;
 
     move-result-object v1
 
-    .line 363
+    .line 372
     iget-object v2, p0, Lcom/isaigu/gymapp/ai/FocusClients$Pick;->user:Lcom/isaigu/gymapp/bean/TrainUser;
 
     invoke-static {v0, v1, v2}, Lcom/isaigu/gymapp/wearable/NextClient;->swap(Landroid/app/Activity;Lcom/isaigu/gymapp/train/model/TrainItem;Lcom/isaigu/gymapp/bean/TrainUser;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 364
+    .line 373
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusClients;->close()V
 
-    .line 365
+    .line 374
     if-eqz v0, :cond_26
 
-    .line 366
+    .line 375
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->say(Ljava/lang/String;)V
 
     goto :goto_a
 
-    .line 369
+    .line 378
     :cond_26
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -130,7 +130,7 @@
 
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->say(Ljava/lang/String;)V
 
-    .line 370
+    .line 379
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->clientSwapped()V
 
     goto :goto_a

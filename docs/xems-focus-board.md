@@ -42,6 +42,9 @@ Idea: the BodyTech mock-ups (landscape) — one client fills the place of the ro
 - A tap → `NextClient.swap`: this suit takes the client with its last settings (its own program when none), as the
   next client's "Зареди"; a booking of the client near now counts as loaded (no question later). Refused while the
   suit trains ("спри с ■ и после смени клиента").
+- **Admin tablet only (1.1.637):** under the search "Костюм [XEMS] [X-Body]" — this suit's standard, the current one
+  preselected, one tap sets it at once (`SuitStandard.chooser`, as at the next client; a running suit gets its
+  strengths on the new channels). A locked tablet shows nothing of it.
 - **🔒 1 : 2 locked:** a tap on a muscle (chip or figure) marks it for **both** impulses, the next tap unmarks it —
   no yellow step (`PartPick.single`, set by `FocusBoard.chipClick`); closing the lock turns every yellow mark green
   (`PartPick.allGreen`). Unlocked: the 1st / 2nd / 3rd tap cycle as before.

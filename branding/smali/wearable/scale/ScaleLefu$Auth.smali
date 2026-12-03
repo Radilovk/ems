@@ -46,25 +46,25 @@
     .registers 4
 
     .prologue
-    .line 165
+    .line 180
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 161
+    .line 176
     const-string v0, ""
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Auth;->theirs:Ljava/lang/String;
 
-    .line 166
+    .line 181
     invoke-static {p1}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu;->key(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Auth;->key:Ljava/lang/String;
 
-    .line 167
+    .line 182
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Auth;->mine:Ljava/lang/String;
 
-    .line 168
+    .line 183
     return-void
 .end method
 
@@ -82,7 +82,7 @@
 
     const/4 v3, 0x0
 
-    .line 177
+    .line 192
     if-eqz p1, :cond_9
 
     array-length v4, p1
@@ -92,18 +92,18 @@
     :cond_9
     move v1, v3
 
-    .line 198
+    .line 213
     :cond_a
     :goto_a
     return v1
 
-    .line 180
+    .line 195
     :cond_b
     aget-byte v4, p1, v3
 
     and-int/lit16 v4, v4, 0xff
 
-    .line 181
+    .line 196
     const/16 v5, 0xc1
 
     if-ne v4, v5, :cond_78
@@ -114,7 +114,7 @@
 
     if-lt v5, v6, :cond_78
 
-    .line 182
+    .line 197
     aget-byte v4, p1, v2
 
     and-int/lit16 v4, v4, 0xff
@@ -123,7 +123,7 @@
 
     and-int/lit16 v5, v0, 0xff
 
-    .line 183
+    .line 198
     const/4 v0, 0x4
 
     array-length v6, p1
@@ -134,18 +134,18 @@
 
     move-result-object v0
 
-    .line 184
+    .line 199
     if-nez v5, :cond_62
 
     :goto_29
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Auth;->theirs:Ljava/lang/String;
 
-    .line 185
+    .line 200
     add-int/lit8 v0, v4, -0x1
 
     if-ne v5, v0, :cond_76
 
-    .line 186
+    .line 201
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Auth;->theirs:Ljava/lang/String;
 
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Auth;->key:Ljava/lang/String;
@@ -154,10 +154,10 @@
 
     move-result-object v0
 
-    .line 187
+    .line 202
     if-eqz v0, :cond_a
 
-    .line 190
+    .line 205
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -198,10 +198,10 @@
 
     move v1, v2
 
-    .line 191
+    .line 206
     goto :goto_a
 
-    .line 184
+    .line 199
     :cond_62
     new-instance v6, Ljava/lang/StringBuilder;
 
@@ -226,16 +226,16 @@
     :cond_76
     move v1, v3
 
-    .line 193
+    .line 208
     goto :goto_a
 
-    .line 195
+    .line 210
     :cond_78
     const/16 v2, 0xc3
 
     if-ne v4, v2, :cond_94
 
-    .line 196
+    .line 211
     array-length v2, p1
 
     invoke-static {p1, v3, v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu;->hexOf([BII)Ljava/lang/String;
@@ -269,7 +269,7 @@
     :cond_94
     move v1, v3
 
-    .line 198
+    .line 213
     goto/16 :goto_a
 .end method
 
@@ -284,7 +284,7 @@
     .end annotation
 
     .prologue
-    .line 172
+    .line 187
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Auth;->mine:Ljava/lang/String;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Auth;->key:Ljava/lang/String;

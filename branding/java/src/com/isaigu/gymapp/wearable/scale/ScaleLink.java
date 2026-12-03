@@ -483,6 +483,10 @@ public final class ScaleLink {
         lefu.reset();
         lefuAuth = null;
         lefuF2 = null;
+        lefuPull = null;
+        pullToken++;
+        lefuUserStep = 0;
+        userToken++;
         authToken++;
         lefu.kg = 0;
         rawLogged = 0;
@@ -724,8 +728,15 @@ public final class ScaleLink {
         } else if (gen == 'L') {
             send(ScaleLefu.time(System.currentTimeMillis(),
                     java.util.TimeZone.getDefault().getOffset(System.currentTimeMillis())), true);
-            send(ScaleLefu.startMeasure(), true);
-            main.postDelayed(new KeepAlive(this, ++beatToken), ScaleLefu.KEEP_ALIVE_MS);
+            if (lefuF2 != null) {
+                // who stands on it: the guest (Lefu's normalMemberId, all zeros), as the SDK's confirmCurrentUser —
+                // without it the unit idled exactly 26 s between "settled" and "measuring" on every weigh-in
+                lefuUserStep = 1;
+                sendTo(lefuF2, ScaleLefu.userStart());
+                main.postDelayed(new UserWait(this, ++userToken), USER_WAIT_MS);
+            } else {
+                lefuStart();
+            }
         } else if (gen == 'X') {
             // nothing to say: listen and log
         } else {
@@ -905,8 +916,35 @@ public final class ScaleLink {
             }
             return;
         }
+        if (ScaleLefu.F2.equals(uuid) && lefuUserStep != 0 && data.length >= 4 && (data[0] & 0xFF) == 0x05) {
+            int sub = data[2] & 0xFF, st = data[3] & 0xFF;
+            if (sub == 0x06 && lefuUserStep == 1) {
+                if (st == 0) {
+                    lefuUserStep = 2;
+                    sendTo(lefuF2, ScaleLefu.guestId());
+                    sendTo(lefuF2, ScaleLefu.userEnd());
+                } else {
+                    log("L user: refused (" + st + ") — measuring without it");
+                    lefuStart();
+                }
+            } else if (sub == 0x07 && lefuUserStep == 2) {
+                log(st == 0 ? "L user: guest set" : "L user: guest not taken (" + st + ") — measuring anyway");
+                lefuStart();
+            }
+            return;
+        }
+        if (ScaleLefu.F2.equals(uuid) && lefuPull != null && data.length > 0) {
+            int r = lefuPull.add(data);
+            for (byte[] p : lefuPull.out) {
+                sendTo(lefuF2, p);
+            }
+            if (r == ScaleLefu.Pull.DONE) {
+                pullDone(false);
+            }
+            return;
+        }
         if (!ScaleLefu.F3.equals(uuid)) {
-            return;           // FFF1 answers / FFF2 bulk: logged only
+            return;           // FFF1 answers / other FFF2 bulk: logged only
         }
         int what = lefu.add(data);
         if (what == ScaleLefu.Reader.LIVE) {
@@ -916,13 +954,138 @@ public final class ScaleLink {
             log("L impedance failed, segments 0x" + Integer.toHexString(lefu.failMask));
         } else if (what == ScaleLefu.Reader.IMPEDANCE && lefu.fourElectrodes) {
             log("L 4-electrode impedance frame (not this scale's kind): weight only");
-        } else if (what == ScaleLefu.Reader.DONE && lefu.anyNew && lefu.kg > 2) {
+        } else if (what == ScaleLefu.Reader.DONE && lefu.anyNew && lefu.kg > 2 && lefuPull == null) {
             heard = true;
             log(String.format(Locale.US, "L result %.2f kg, hr %d, z20 %s, z100 %s (Ω×10)", lefu.kg, lefu.bpm,
                     java.util.Arrays.toString(lefu.z20), java.util.Arrays.toString(lefu.z100)));
             live(lefu.kg, true);
-            finish(lefu.reading());
-            lefu.reset();     // the scale repeats "complete": only new frames make the next result
+            boolean full = lefu.failMask == 0 && lefu.complete8();
+            if (full && !lefu.signature().equals(lastSignature())) {
+                keepSignature(lefu.signature());
+                finish(lefu.reading());
+                lefu.reset();     // the scale repeats "complete": only new frames make the next result
+            } else {
+                // the unit measured (state 15 → 25, "05 01 01" = a new stored record) but sent nothing live, or
+                // replayed an older weigh-in to the 0.1 Ω: read this weigh-in back from its memory
+                log(full ? "L the impedances repeat the previous weigh-in exactly (the unit replayed its memory)"
+                        + " — reading this weigh-in from the unit's memory"
+                        : "L no impedances live — reading this weigh-in from the unit's memory");
+                startPull();
+            }
+        }
+    }
+
+    /** The online-user step before measuring: 0 none, 1 asked, 2 id sent. */
+    int lefuUserStep;
+    int userToken;
+    static final long USER_WAIT_MS = 3000;
+
+    void lefuStart() {
+        lefuUserStep = 0;
+        userToken++;
+        send(ScaleLefu.startMeasure(), true);
+        main.postDelayed(new KeepAlive(this, ++beatToken), ScaleLefu.KEEP_ALIVE_MS);
+    }
+
+    void userWait(int token) {
+        if (token == userToken && lefuUserStep != 0) {
+            log("L user: no answer in " + USER_WAIT_MS / 1000 + " s — measuring without it");
+            lefuStart();
+        }
+    }
+
+    static final class UserWait implements Runnable {
+        final ScaleLink link;
+        final int token;
+
+        UserWait(ScaleLink link, int token) {
+            this.link = link;
+            this.token = token;
+        }
+
+        @Override
+        public void run() {
+            link.userWait(token);
+        }
+    }
+
+    /** Reading the weigh-in back from the unit's memory (null = none). */
+    ScaleLefu.Pull lefuPull;
+    int pullToken;
+    static final long PULL_WAIT_MS = 15000;
+
+    void startPull() {
+        lefuPull = new ScaleLefu.Pull(System.currentTimeMillis(),
+                java.util.TimeZone.getDefault().getOffset(System.currentTimeMillis()), lefu.kg);
+        for (byte[] p : lefuPull.start()) {
+            sendTo(lefuF2, p);
+        }
+        main.postDelayed(new PullWait(this, ++pullToken), PULL_WAIT_MS);
+    }
+
+    void pullDone(boolean timedOut) {
+        ScaleLefu.Pull p = lefuPull;
+        if (p == null) {
+            return;
+        }
+        lefuPull = null;
+        pullToken++;
+        if (timedOut) {
+            sendTo(lefuF2, new byte[] {0x02, 0x02, 0x0A, 0x00});     // close a history read left open
+        }
+        ScaleLefu.Record r = p.best;
+        log("L memory: " + p.users.size() + " user(s), " + p.records + " record(s)"
+                + (timedOut ? ", no end in " + PULL_WAIT_MS / 1000 + " s" : "")
+                + (r != null ? String.format(Locale.US, " → this weigh-in: %.2f kg, z20 %s, z100 %s (Ω×10)", r.kg,
+                java.util.Arrays.toString(r.z20), java.util.Arrays.toString(r.z100))
+                : " → none from this weigh-in: weight only"));
+        if (r != null && !ScaleLefu.Reader.signatureOf(r).equals(lastSignature())) {
+            lefu.take(r);
+            keepSignature(lefu.signature());
+        } else {
+            lefu.reset();     // no stale segments on the page
+        }
+        finish(lefu.reading());
+        lefu.reset();
+    }
+
+    void pullWait(int token) {
+        if (token == pullToken && lefuPull != null) {
+            pullDone(true);
+        }
+    }
+
+    static final class PullWait implements Runnable {
+        final ScaleLink link;
+        final int token;
+
+        PullWait(ScaleLink link, int token) {
+            this.link = link;
+            this.token = token;
+        }
+
+        @Override
+        public void run() {
+            link.pullWait(token);
+        }
+    }
+
+    /** The last accepted impedances of this unit (a replay is never a new weigh-in). */
+    String lastSignature() {
+        try {
+            return gatt == null ? "" : ScaleStore.prefs(app).getString("lz" + gatt.getDevice().getAddress(), "");
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
+    void keepSignature(String s) {
+        try {
+            if (gatt != null) {
+                ScaleStore.prefs(app).edit().putString("lz" + gatt.getDevice().getAddress(), s).apply();
+            }
+        } catch (Throwable t) {
+            log("keep signature: " + t);
         }
     }
 

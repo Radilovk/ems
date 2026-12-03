@@ -1182,6 +1182,8 @@ public final class ScaleSim {
                 "0406" + "7834b16a" + "83" + "01");
         lefuAuth();
         lefuReal();
+        lefuMemory();
+        healthyAim();
         explain();
         ok("L generic names are not Lefu", !ScaleLefu.looksLike("SmartScale") && !ScaleLefu.looksLike("Body Pro")
                 && !ScaleLefu.looksLike("Balance Pro") && !ScaleLefu.looksLike("OnPoint") && !ScaleLefu.looksLike("IF_B7")
@@ -1261,6 +1263,125 @@ public final class ScaleSim {
 
     /** The handshake against a simulated unit that does what the SDK expects of it. */
     /** The first real PS577 weigh-in (owner's log, 2026-12-02 20:48): weight frames are type 01, impedances type 02. */
+    /** Owner 2026-12-03: 42 y, 175 cm, 82.3 kg, 13.8 % fat, athletic — the page said "fat +2.6 kg". */
+    static void healthyAim() {
+        try {
+            org.json.JSONObject m = new org.json.JSONObject();
+            m.put("w", 82.3);
+            m.put("fatKg", 82.3 * 0.138);
+            m.put("lean", 82.3 * 0.862);
+            ScaleDetail.Control c = ScaleDetail.control(m, true, 42, 175);
+            eq("aim: healthy fat → no fat to gain", c.fat, 0, 0.05);
+            eq("aim: healthy body → weight on target", c.total, 0, 0.05);
+            m.put("fatKg", 82.3 * 0.08);
+            m.put("lean", 82.3 * 0.92);
+            c = ScaleDetail.control(m, true, 42, 175);
+            ok("aim: 8 % (under 11) → gain only to the lower edge, " + c.fat, c.fat > 0 && c.fat < 3.5);
+            m.put("fatKg", 82.3 * 0.28);
+            m.put("lean", 82.3 * 0.72);
+            c = ScaleDetail.control(m, true, 42, 175);
+            ok("aim: 28 % → lose, " + c.fat, c.fat < -8);
+        } catch (Exception e) {
+            ok("aim: " + e, false);
+        }
+    }
+
+    /** The weigh-in read back from the unit's memory (1.1.629-ai): users → one user's history → the fresh record. */
+    static void lefuMemory() {
+        long now = 1796000000000L;
+        ScaleLefu.Pull p = new ScaleLefu.Pull(now, 7200000, 82.45);
+        java.util.List<byte[]> o = p.start();
+        eq("L mem: asks the users", ScaleLink.hexAll(o.get(0)), "05 02 05 00");
+        byte[] id = new byte[64];
+        byte[] name = "Xbody".getBytes();
+        System.arraycopy(name, 0, id, 0, name.length);
+        byte[] list = new byte[2 + 1 + 64];
+        list[2] = 1;
+        System.arraycopy(id, 0, list, 3, 64);
+        eq("L mem: list data waits", p.add(list), ScaleLefu.Pull.WAIT, 0);
+        eq("L mem: list end → first user", p.add(hex("05 02 05 00")), ScaleLefu.Pull.SEND, 0);
+        eq("L mem: one user", p.users.size(), 1, 0);
+        eq("L mem: list confirmed", ScaleLink.hexAll(p.out.get(0)), "05 02 05 01");
+        eq("L mem: history start", ScaleLink.hexAll(p.out.get(1)), "02 03 07 40 00");
+        eq("L mem: id sent", p.add(hex("02 02 07 00")), ScaleLefu.Pull.SEND, 0);
+        eq("L mem: id frame", p.out.get(0).length, 66, 0);
+        eq("L mem: id end", ScaleLink.hexAll(p.out.get(1)), "02 01 08");
+        p.add(hex("02 02 08 00"));
+        eq("L mem: read", ScaleLink.hexAll(p.out.get(0)), "02 01 09");
+        // two records: an old one (yesterday) and this weigh-in (40 s ago)
+        int[] z20 = {126, 2690, 2501, 2223, 2292}, z100 = {62, 2354, 2172, 1972, 2042};
+        byte[] batch = new byte[64 + 48 * 2];
+        System.arraycopy(id, 0, batch, 0, 64);
+        put(batch, 64, now / 1000 - 86400, 8150, z20, z100);
+        int[] y20 = {130, 2700, 2510, 2230, 2300}, y100 = {64, 2360, 2180, 1980, 2050};
+        put(batch, 64 + 48, now / 1000 - 40, 8245, y20, y100);
+        for (int i = 0; i * 100 < batch.length; i++) {      // in 100-byte pieces, the second one sent twice
+            int n = Math.min(100, batch.length - i * 100);
+            byte[] f = new byte[2 + n];
+            f[1] = (byte) i;
+            System.arraycopy(batch, i * 100, f, 2, n);
+            p.add(f);
+            if (i == 1) {
+                p.add(f);
+            }
+        }
+        eq("L mem: end of the user → done", p.add(hex("02 02 0a 01")), ScaleLefu.Pull.DONE, 0);
+        eq("L mem: end answered", ScaleLink.hexAll(p.out.get(0)), "02 02 0a 00");
+        eq("L mem: two records", p.records, 2, 0);
+        ok("L mem: this weigh-in found", p.best != null);
+        eq("L mem: its trunk 20 kHz", p.best.z20[ScaleProtocol.TRUNK], 130, 0);
+        eq("L mem: its right arm 100 kHz", p.best.z100[ScaleProtocol.RIGHT_ARM], 2180, 0);
+        eq("L mem: its left leg 20 kHz", p.best.z20[ScaleProtocol.LEFT_LEG], 2230, 0);
+        eq("L mem: its weight", p.best.kg, 82.45, 0.001);
+        ScaleLefu.Reader r = new ScaleLefu.Reader();
+        r.kg = 82.45;
+        r.take(p.best);
+        ok("L mem: reading carries the segments", r.reading().z20[ScaleProtocol.TRUNK] > 0);
+        // only an old record → nothing
+        ScaleLefu.Pull q = new ScaleLefu.Pull(now, 0, 82.45);
+        q.start();
+        q.add(list);
+        q.add(hex("05 02 05 00"));
+        q.add(hex("02 02 07 00"));
+        q.add(hex("02 02 08 00"));
+        byte[] old = new byte[64 + 48];
+        put(old, 64, now / 1000 - 3600, 8245, z20, z100);
+        byte[] f = new byte[2 + old.length];
+        System.arraycopy(old, 0, f, 2, old.length);
+        q.add(f);
+        q.add(hex("02 02 0a 01"));
+        ok("L mem: an hour-old record is not this weigh-in", q.best == null);
+        // no users on the unit → done at once
+        ScaleLefu.Pull e = new ScaleLefu.Pull(now, 0, 82);
+        e.start();
+        e.add(new byte[] {0, 0, 0});
+        eq("L mem: no users → done", e.add(hex("05 02 05 00")), ScaleLefu.Pull.DONE, 0);
+        // a replay is caught by the signature
+        ScaleLefu.Reader a = new ScaleLefu.Reader(), b = new ScaleLefu.Reader();
+        a.take(p.best);
+        b.take(p.best);
+        eq("L mem: same impedances → same signature", a.signature(), b.signature());
+    }
+
+    static void put(byte[] b, int at, long time, int kg100, int[] z20, int[] z100) {
+        for (int i = 0; i < 4; i++) {
+            b[at + i] = (byte) (time >> (8 * i));
+        }
+        b[at + 4] = (byte) kg100;
+        b[at + 5] = (byte) (kg100 >> 8);
+        b[at + 6] = 80;
+        b[at + 7] = 0;
+        int[] seg = {ScaleProtocol.RIGHT_ARM, ScaleProtocol.LEFT_ARM, ScaleProtocol.TRUNK, ScaleProtocol.RIGHT_LEG,
+                ScaleProtocol.LEFT_LEG};
+        for (int k = 0; k < 5; k++) {
+            long w20 = ScaleLefu.encode(z20[seg[k]], 0x5A3 + k), w100 = ScaleLefu.encode(z100[seg[k]], 0x2C7 + k);
+            for (int i = 0; i < 4; i++) {
+                b[at + 8 + k * 8 + i] = (byte) (w20 >> (8 * i));
+                b[at + 12 + k * 8 + i] = (byte) (w100 >> (8 * i));
+            }
+        }
+    }
+
     static void lefuReal() {
         ScaleLefu.Reader r = new ScaleLefu.Reader();
         r.product = 5;

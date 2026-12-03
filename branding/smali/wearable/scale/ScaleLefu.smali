@@ -6,6 +6,8 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
+        Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;,
+        Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;,
         Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;,
         Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Auth;
     }
@@ -73,14 +75,14 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu;->F3:Ljava/util/UUID;
 
-    .line 325
+    .line 340
     new-array v0, v1, [D
 
     fill-array-data v0, :array_36
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu;->TRIM_CF577:[D
 
-    .line 328
+    .line 343
     new-array v0, v1, [D
 
     fill-array-data v0, :array_6a
@@ -89,7 +91,7 @@
 
     return-void
 
-    .line 325
+    .line 340
     nop
 
     :array_36
@@ -108,7 +110,7 @@
         0x3fed63886594af4fL    # 0.9184
     .end array-data
 
-    .line 328
+    .line 343
     :array_6a
     .array-data 8
         0x3fee52bd3c361134L    # 0.9476
@@ -144,20 +146,20 @@
 
     const/4 v1, 0x0
 
-    .line 287
+    .line 302
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
     move v0, v1
 
-    .line 288
+    .line 303
     :goto_9
     array-length v2, p0
 
     if-ge v0, v2, :cond_74
 
-    .line 289
+    .line 304
     aget-byte v2, p0, v0
 
     and-int/lit16 v2, v2, 0xff
@@ -181,7 +183,7 @@
     :goto_1f
     or-int/2addr v5, v2
 
-    .line 290
+    .line 305
     add-int/lit8 v2, v0, 0x2
 
     array-length v6, p0
@@ -197,7 +199,7 @@
     :goto_2b
     or-int/2addr v5, v2
 
-    .line 291
+    .line 306
     const-string v2, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 
     shr-int/lit8 v6, v5, 0x12
@@ -224,7 +226,7 @@
 
     invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 292
+    .line 307
     add-int/lit8 v2, v0, 0x1
 
     array-length v6, p0
@@ -244,7 +246,7 @@
     :goto_56
     invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 293
+    .line 308
     add-int/lit8 v2, v0, 0x2
 
     array-length v6, p0
@@ -262,7 +264,7 @@
     :goto_66
     invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 288
+    .line 303
     add-int/lit8 v0, v0, 0x3
 
     goto :goto_9
@@ -270,28 +272,28 @@
     :cond_6c
     move v2, v1
 
-    .line 289
+    .line 304
     goto :goto_1f
 
     :cond_6e
     move v2, v1
 
-    .line 290
+    .line 305
     goto :goto_2b
 
     :cond_70
     move v2, v3
 
-    .line 292
+    .line 307
     goto :goto_56
 
     :cond_72
     move v2, v3
 
-    .line 293
+    .line 308
     goto :goto_66
 
-    .line 295
+    .line 310
     :cond_74
     invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -304,7 +306,7 @@
     .registers 5
 
     .prologue
-    .line 276
+    .line 291
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -313,7 +315,7 @@
 
     new-array v1, v0, [B
 
-    .line 277
+    .line 292
     const/4 v0, 0x0
 
     :goto_9
@@ -321,7 +323,7 @@
 
     if-ge v0, v2, :cond_22
 
-    .line 278
+    .line 293
     mul-int/lit8 v2, v0, 0x2
 
     mul-int/lit8 v3, v0, 0x2
@@ -342,12 +344,12 @@
 
     aput-byte v2, v1, v0
 
-    .line 277
+    .line 292
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_9
 
-    .line 280
+    .line 295
     :cond_22
     return-object v1
 .end method
@@ -360,7 +362,7 @@
 
     const/4 v6, 0x4
 
-    .line 99
+    .line 114
     const-wide/32 v0, 0xf000
 
     and-long/2addr v0, p0
@@ -377,7 +379,7 @@
 
     long-to-int v0, v0
 
-    .line 100
+    .line 115
     const-wide/32 v2, 0xf00000
 
     and-long/2addr v2, p0
@@ -388,7 +390,7 @@
 
     long-to-int v1, v2
 
-    .line 101
+    .line 116
     const-wide/32 v2, 0xf000000
 
     and-long/2addr v2, p0
@@ -421,7 +423,7 @@
 
     long-to-int v2, v2
 
-    .line 102
+    .line 117
     mul-int/2addr v1, v0
 
     sub-int v1, v2, v1
@@ -439,7 +441,7 @@
     .registers 9
 
     .prologue
-    .line 231
+    .line 246
     :try_start_0
     new-instance v0, Ljava/lang/String;
 
@@ -455,14 +457,14 @@
 
     move-result-object v1
 
-    .line 232
+    .line 247
     const-string v0, "AES/CBC/PKCS5Padding"
 
     invoke-static {v0}, Ljavax/crypto/Cipher;->getInstance(Ljava/lang/String;)Ljavax/crypto/Cipher;
 
     move-result-object v2
 
-    .line 233
+    .line 248
     const/4 v0, 0x2
 
     new-instance v3, Ljavax/crypto/spec/SecretKeySpec;
@@ -481,17 +483,17 @@
 
     const-string v6, "US-ASCII"
 
-    .line 234
+    .line 249
     invoke-virtual {v5, v6}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
 
     move-result-object v5
 
     invoke-direct {v4, v5}, Ljavax/crypto/spec/IvParameterSpec;-><init>([B)V
 
-    .line 233
+    .line 248
     invoke-virtual {v2, v0, v3, v4}, Ljavax/crypto/Cipher;->init(ILjava/security/Key;Ljava/security/spec/AlgorithmParameterSpec;)V
 
-    .line 235
+    .line 250
     new-instance v0, Ljava/lang/String;
 
     invoke-virtual {v2, v1}, Ljavax/crypto/Cipher;->doFinal([B)[B
@@ -504,15 +506,15 @@
     :try_end_3c
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_3c} :catch_3d
 
-    .line 237
+    .line 252
     :goto_3c
     return-object v0
 
-    .line 236
+    .line 251
     :catch_3d
     move-exception v0
 
-    .line 237
+    .line 252
     const/4 v0, 0x0
 
     goto :goto_3c
@@ -524,14 +526,14 @@
     .prologue
     const v6, 0xf000
 
-    .line 107
+    .line 122
     and-int/lit16 v0, p1, 0xff
 
     and-int/lit16 v1, p1, 0xf00
 
     shr-int/lit8 v1, v1, 0x8
 
-    .line 108
+    .line 123
     xor-int v2, p0, v0
 
     mul-int/2addr v0, v1
@@ -542,7 +544,7 @@
 
     and-int/2addr v0, v1
 
-    .line 109
+    .line 124
     and-int v1, p1, v6
 
     int-to-long v2, v1
@@ -577,7 +579,7 @@
 
     add-long/2addr v2, v4
 
-    .line 110
+    .line 125
     and-int v1, v0, v6
 
     shl-int/lit8 v1, v1, 0xc
@@ -615,7 +617,7 @@
     .registers 8
 
     .prologue
-    .line 219
+    .line 234
     :try_start_0
     const-string v0, "AES/CBC/PKCS5Padding"
 
@@ -623,7 +625,7 @@
 
     move-result-object v0
 
-    .line 220
+    .line 235
     const/4 v1, 0x1
 
     new-instance v2, Ljavax/crypto/spec/SecretKeySpec;
@@ -642,17 +644,17 @@
 
     const-string v5, "US-ASCII"
 
-    .line 221
+    .line 236
     invoke-virtual {v4, v5}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
 
     move-result-object v4
 
     invoke-direct {v3, v4}, Ljavax/crypto/spec/IvParameterSpec;-><init>([B)V
 
-    .line 220
+    .line 235
     invoke-virtual {v0, v1, v2, v3}, Ljavax/crypto/Cipher;->init(ILjava/security/Key;Ljava/security/spec/AlgorithmParameterSpec;)V
 
-    .line 222
+    .line 237
     const-string v1, "UTF-8"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
@@ -673,7 +675,7 @@
 
     move-result-object v0
 
-    .line 223
+    .line 238
     const/4 v1, 0x0
 
     array-length v2, v0
@@ -684,15 +686,15 @@
 
     move-result-object v0
 
-    .line 225
+    .line 240
     :goto_3c
     return-object v0
 
-    .line 224
+    .line 239
     :catch_3d
     move-exception v0
 
-    .line 225
+    .line 240
     const/4 v0, 0x0
 
     goto :goto_3c
@@ -702,26 +704,26 @@
     .registers 8
 
     .prologue
-    .line 408
+    .line 423
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu;->tbw(Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;I)D
 
     move-result-wide v0
 
-    .line 409
+    .line 424
     invoke-static {v0, v1}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v2
 
     if-eqz v2, :cond_d
 
-    .line 410
+    .line 425
     const-wide/high16 v0, 0x7ff8000000000000L    # Double.NaN
 
-    .line 413
+    .line 428
     :goto_c
     return-wide v0
 
-    .line 412
+    .line 427
     :cond_d
     const-wide v2, 0x3fe774bc6a7ef9dbL    # 0.733
 
@@ -737,7 +739,7 @@
 
     move-result-wide v0
 
-    .line 413
+    .line 428
     const-wide/high16 v2, 0x4059000000000000L    # 100.0
 
     iget-wide v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->weightKg:D
@@ -753,22 +755,34 @@
     goto :goto_c
 .end method
 
+.method public static guestId()[B
+    .registers 1
+
+    .prologue
+    .line 94
+    const/16 v0, 0x42
+
+    new-array v0, v0, [B
+
+    return-object v0
+.end method
+
 .method static hexOf([BII)Ljava/lang/String;
     .registers 7
 
     .prologue
     const/16 v3, 0x10
 
-    .line 268
+    .line 283
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 269
+    .line 284
     :goto_7
     if-ge p1, p2, :cond_25
 
-    .line 270
+    .line 285
     aget-byte v1, p0, p1
 
     shr-int/lit8 v1, v1, 0x4
@@ -793,12 +807,12 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 269
+    .line 284
     add-int/lit8 p1, p1, 0x1
 
     goto :goto_7
 
-    .line 272
+    .line 287
     :cond_25
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -811,7 +825,7 @@
     .registers 1
 
     .prologue
-    .line 92
+    .line 107
     const/4 v0, 0x2
 
     new-array v0, v0, [B
@@ -833,7 +847,7 @@
     .registers 4
 
     .prologue
-    .line 209
+    .line 224
     :try_start_0
     const-string v0, "MD5"
 
@@ -845,7 +859,7 @@
 
     const-string v2, ""
 
-    .line 210
+    .line 225
     invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object v1
@@ -866,7 +880,7 @@
 
     move-result-object v0
 
-    .line 211
+    .line 226
     const/4 v1, 0x0
 
     array-length v2, v0
@@ -877,15 +891,15 @@
 
     move-result-object v0
 
-    .line 213
+    .line 228
     :goto_24
     return-object v0
 
-    .line 212
+    .line 227
     :catch_25
     move-exception v0
 
-    .line 213
+    .line 228
     const-string v0, ""
 
     goto :goto_24
@@ -895,10 +909,10 @@
     .registers 6
 
     .prologue
-    .line 127
+    .line 142
     const/4 v0, -0x1
 
-    .line 128
+    .line 143
     const/4 v1, 0x0
 
     :goto_2
@@ -910,12 +924,12 @@
 
     if-ge v2, v3, :cond_16
 
-    .line 129
+    .line 144
     aget-byte v2, p0, v1
 
     and-int/lit16 v2, v2, 0xff
 
-    .line 130
+    .line 145
     if-eqz v2, :cond_16
 
     add-int v3, v1, v2
@@ -926,11 +940,11 @@
 
     if-lt v3, v4, :cond_17
 
-    .line 138
+    .line 153
     :cond_16
     return v0
 
-    .line 133
+    .line 148
     :cond_17
     add-int/lit8 v3, v1, 0x1
 
@@ -946,20 +960,20 @@
 
     if-lt v2, v3, :cond_2a
 
-    .line 134
+    .line 149
     add-int v0, v1, v2
 
     aget-byte v0, p0, v0
 
     and-int/lit16 v0, v0, 0xff
 
-    .line 136
+    .line 151
     :cond_2a
     add-int/lit8 v2, v2, 0x1
 
     add-int/2addr v1, v2
 
-    .line 137
+    .line 152
     goto :goto_2
 .end method
 
@@ -1174,12 +1188,12 @@
     .registers 2
 
     .prologue
-    .line 122
+    .line 137
     invoke-static {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu;->lastMfr([B)I
 
     move-result v0
 
-    .line 123
+    .line 138
     if-gez v0, :cond_8
 
     const/4 v0, -0x1
@@ -1217,12 +1231,12 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 243
+    .line 258
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
 
-    .line 244
+    .line 259
     if-eqz p0, :cond_e
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
@@ -1234,17 +1248,17 @@
     :cond_e
     move-object v0, v3
 
-    .line 264
+    .line 279
     :goto_f
     return-object v0
 
-    .line 247
+    .line 262
     :cond_10
     invoke-static {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu;->bytesOf(Ljava/lang/String;)[B
 
     move-result-object v5
 
-    .line 248
+    .line 263
     array-length v0, v5
 
     add-int/lit8 v0, v0, 0xe
@@ -1253,11 +1267,11 @@
 
     move v4, v1
 
-    .line 249
+    .line 264
     :goto_1a
     if-ge v4, v6, :cond_5a
 
-    .line 250
+    .line 265
     mul-int/lit8 v0, v4, 0xf
 
     const/16 v2, 0xf
@@ -1270,33 +1284,33 @@
 
     move-result v2
 
-    .line 251
+    .line 266
     add-int/lit8 v7, v2, 0x4
 
     add-int/lit8 v7, v7, 0x1
 
     new-array v7, v7, [B
 
-    .line 252
+    .line 267
     int-to-byte v8, p1
 
     aput-byte v8, v7, v1
 
-    .line 253
+    .line 268
     const/4 v8, 0x1
 
     int-to-byte v9, v6
 
     aput-byte v9, v7, v8
 
-    .line 254
+    .line 269
     const/4 v8, 0x2
 
     int-to-byte v9, v4
 
     aput-byte v9, v7, v8
 
-    .line 255
+    .line 270
     const/4 v8, 0x3
 
     array-length v9, v5
@@ -1305,7 +1319,7 @@
 
     aput-byte v9, v7, v8
 
-    .line 256
+    .line 271
     const/4 v8, 0x4
 
     invoke-static {v5, v0, v7, v8, v2}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
@@ -1314,7 +1328,7 @@
 
     move v2, v1
 
-    .line 258
+    .line 273
     :goto_42
     array-length v8, v7
 
@@ -1322,19 +1336,19 @@
 
     if-ge v0, v8, :cond_4e
 
-    .line 259
+    .line 274
     aget-byte v8, v7, v0
 
     xor-int/2addr v2, v8
 
     int-to-byte v2, v2
 
-    .line 258
+    .line 273
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_42
 
-    .line 261
+    .line 276
     :cond_4e
     array-length v0, v7
 
@@ -1342,10 +1356,10 @@
 
     aput-byte v2, v7, v0
 
-    .line 262
+    .line 277
     invoke-interface {v3, v7}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 249
+    .line 264
     add-int/lit8 v0, v4, 0x1
 
     move v4, v0
@@ -1355,7 +1369,7 @@
     :cond_5a
     move-object v0, v3
 
-    .line 264
+    .line 279
     goto :goto_f
 .end method
 
@@ -1363,7 +1377,7 @@
     .registers 1
 
     .prologue
-    .line 88
+    .line 103
     const/4 v0, 0x2
 
     new-array v0, v0, [B
@@ -1385,7 +1399,7 @@
     .registers 15
 
     .prologue
-    .line 375
+    .line 390
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->z20:[D
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu;->vendorOrder([D)[I
@@ -1398,7 +1412,7 @@
 
     move-result-object v3
 
-    .line 376
+    .line 391
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->weightKg:D
 
     const-wide/high16 v4, 0x4024000000000000L    # 10.0
@@ -1411,7 +1425,7 @@
 
     long-to-int v4, v0
 
-    .line 377
+    .line 392
     if-eqz v2, :cond_2a
 
     if-eqz v3, :cond_2a
@@ -1432,15 +1446,15 @@
 
     if-le p1, v0, :cond_2d
 
-    .line 378
+    .line 393
     :cond_2a
     const-wide/high16 v0, 0x7ff8000000000000L    # Double.NaN
 
-    .line 403
+    .line 418
     :goto_2c
     return-wide v0
 
-    .line 380
+    .line 395
     :cond_2d
     const/4 v0, 0x2
 
@@ -1465,7 +1479,7 @@
 
     aget-object v7, v5, v1
 
-    .line 381
+    .line 396
     const/4 v0, 0x2
 
     aget v0, v7, v0
@@ -1482,13 +1496,13 @@
 
     if-le v0, v8, :cond_4e
 
-    .line 382
+    .line 397
     :cond_4b
     const-wide/high16 v0, 0x7ff8000000000000L    # Double.NaN
 
     goto :goto_2c
 
-    .line 384
+    .line 399
     :cond_4e
     const/4 v0, 0x4
 
@@ -1505,7 +1519,7 @@
 
     aget v10, v8, v0
 
-    .line 385
+    .line 400
     aget v11, v7, v10
 
     const/16 v12, 0x3e8
@@ -1518,19 +1532,19 @@
 
     if-le v10, v11, :cond_69
 
-    .line 386
+    .line 401
     :cond_66
     const-wide/high16 v0, 0x7ff8000000000000L    # Double.NaN
 
     goto :goto_2c
 
-    .line 384
+    .line 399
     :cond_69
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_56
 
-    .line 380
+    .line 395
     :cond_6c
     add-int/lit8 v0, v1, 0x1
 
@@ -1538,7 +1552,7 @@
 
     goto :goto_39
 
-    .line 390
+    .line 405
     :cond_70
     iget v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->lefu:I
 
@@ -1548,7 +1562,7 @@
 
     const/4 v0, 0x5
 
-    .line 391
+    .line 406
     :goto_76
     const/4 v1, 0x0
 
@@ -1556,14 +1570,14 @@
 
     move-result-object v1
 
-    .line 392
+    .line 407
     const/4 v2, 0x6
 
     invoke-static {v3, v2, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu;->trim([III)[I
 
     move-result-object v0
 
-    .line 393
+    .line 408
     const/4 v2, 0x2
 
     const/4 v3, 0x2
@@ -1620,7 +1634,7 @@
 
     aput v3, v1, v2
 
-    .line 394
+    .line 409
     const/4 v2, 0x2
 
     const/4 v3, 0x2
@@ -1677,7 +1691,7 @@
 
     aput v3, v0, v2
 
-    .line 396
+    .line 411
     mul-int v2, p1, p1
 
     int-to-float v2, v2
@@ -1686,14 +1700,14 @@
 
     div-float/2addr v2, v3
 
-    .line 397
+    .line 412
     int-to-float v3, v4
 
     div-float/2addr v3, v2
 
     float-to-int v3, v3
 
-    .line 398
+    .line 413
     const v5, 0x4407af1b
 
     const v6, 0x40c4dd2f    # 6.152f
@@ -1826,7 +1840,7 @@
 
     add-float/2addr v0, v1
 
-    .line 401
+    .line 416
     const v1, 0x3ee3d70a    # 0.445f
 
     int-to-float v2, v3
@@ -1835,7 +1849,7 @@
 
     sub-float/2addr v0, v1
 
-    .line 402
+    .line 417
     const/high16 v1, 0x3e800000    # 0.25f
 
     int-to-float v2, v4
@@ -1872,7 +1886,7 @@
 
     move-result v0
 
-    .line 403
+    .line 418
     const/high16 v1, 0x3f000000    # 0.5f
 
     add-float/2addr v0, v1
@@ -1887,13 +1901,13 @@
 
     goto/16 :goto_2c
 
-    .line 390
+    .line 405
     :cond_169
     const/4 v0, 0x1
 
     goto/16 :goto_76
 
-    .line 384
+    .line 399
     :array_16c
     .array-data 4
         0x0
@@ -2033,7 +2047,7 @@
     .registers 3
 
     .prologue
-    .line 204
+    .line 219
     invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
 
     move-result-object v0
@@ -2063,7 +2077,7 @@
     .registers 3
 
     .prologue
-    .line 333
+    .line 348
     const/4 v0, 0x1
 
     invoke-static {p0, p1, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu;->trim([III)[I
@@ -2087,14 +2101,14 @@
 
     const/4 v8, 0x2
 
-    .line 337
+    .line 352
     const/4 v0, 0x5
 
     if-ne p2, v0, :cond_5e
 
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu;->TRIM_CF577_2:[D
 
-    .line 338
+    .line 353
     :goto_a
     const/4 v1, 0x6
 
@@ -2168,13 +2182,13 @@
 
     move v1, v2
 
-    .line 340
+    .line 355
     :goto_45
     const/4 v4, 0x6
 
     if-ge v1, v4, :cond_61
 
-    .line 341
+    .line 356
     aget v4, v3, v1
 
     int-to-float v4, v4
@@ -2199,24 +2213,24 @@
 
     aput v4, v3, v1
 
-    .line 340
+    .line 355
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_45
 
-    .line 337
+    .line 352
     :cond_5e
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu;->TRIM_CF577:[D
 
     goto :goto_a
 
-    .line 343
+    .line 358
     :cond_61
     const/4 v0, 0x5
 
     new-array v0, v0, [I
 
-    .line 344
+    .line 359
     aget v1, v3, v2
 
     mul-int/lit8 v1, v1, 0x2
@@ -2243,7 +2257,7 @@
 
     aput v1, v0, v10
 
-    .line 345
+    .line 360
     aget v1, v3, v2
 
     mul-int/lit8 v1, v1, 0x2
@@ -2270,7 +2284,7 @@
 
     aput v1, v0, v9
 
-    .line 346
+    .line 361
     aget v1, v3, v11
 
     mul-int/lit8 v1, v1, 0x2
@@ -2297,7 +2311,7 @@
 
     aput v1, v0, v2
 
-    .line 347
+    .line 362
     aget v1, v3, v11
 
     mul-int/lit8 v1, v1, 0x2
@@ -2324,7 +2338,7 @@
 
     aput v1, v0, v11
 
-    .line 348
+    .line 363
     aget v1, v3, v8
 
     aget v4, v3, v9
@@ -2343,7 +2357,7 @@
 
     aput v1, v0, v8
 
-    .line 349
+    .line 364
     return-object v0
 .end method
 
@@ -2353,7 +2367,7 @@
     .prologue
     const-wide/16 v6, 0xff
 
-    .line 114
+    .line 129
     aget-byte v0, p0, p1
 
     int-to-long v0, v0
@@ -2411,7 +2425,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 299
+    .line 314
     new-instance v4, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v4}, Ljava/io/ByteArrayOutputStream;-><init>()V
@@ -2422,7 +2436,7 @@
 
     move v3, v1
 
-    .line 301
+    .line 316
     :goto_9
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
@@ -2430,7 +2444,7 @@
 
     if-ge v0, v1, :cond_33
 
-    .line 302
+    .line 317
     const-string v1, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
@@ -2441,12 +2455,12 @@
 
     move-result v1
 
-    .line 303
+    .line 318
     if-gez v1, :cond_20
 
     move v1, v2
 
-    .line 301
+    .line 316
     :cond_1c
     :goto_1c
     add-int/lit8 v0, v0, 0x1
@@ -2455,24 +2469,24 @@
 
     goto :goto_9
 
-    .line 306
+    .line 321
     :cond_20
     shl-int/lit8 v3, v3, 0x6
 
     or-int/2addr v3, v1
 
-    .line 307
+    .line 322
     add-int/lit8 v1, v2, 0x6
 
-    .line 308
+    .line 323
     const/16 v2, 0x8
 
     if-lt v1, v2, :cond_1c
 
-    .line 309
+    .line 324
     add-int/lit8 v1, v1, -0x8
 
-    .line 310
+    .line 325
     shr-int v2, v3, v1
 
     and-int/lit16 v2, v2, 0xff
@@ -2481,13 +2495,61 @@
 
     goto :goto_1c
 
-    .line 313
+    .line 328
     :cond_33
     invoke-virtual {v4}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object v0
 
     return-object v0
+.end method
+
+.method public static userEnd()[B
+    .registers 1
+
+    .prologue
+    .line 99
+    const/4 v0, 0x3
+
+    new-array v0, v0, [B
+
+    fill-array-data v0, :array_8
+
+    return-object v0
+
+    nop
+
+    :array_8
+    .array-data 1
+        0x5t
+        0x1t
+        0x7t
+    .end array-data
+.end method
+
+.method public static userStart()[B
+    .registers 1
+
+    .prologue
+    .line 89
+    const/4 v0, 0x5
+
+    new-array v0, v0, [B
+
+    fill-array-data v0, :array_8
+
+    return-object v0
+
+    nop
+
+    :array_8
+    .array-data 1
+        0x5t
+        0x3t
+        0x6t
+        0x40t
+        0x0t
+    .end array-data
 .end method
 
 .method public static variant([B)I
@@ -2543,26 +2605,26 @@
     .prologue
     const/4 v8, 0x5
 
-    .line 354
+    .line 369
     new-array v2, v8, [I
 
     fill-array-data v2, :array_2a
 
-    .line 356
+    .line 371
     new-array v0, v8, [I
 
-    .line 357
+    .line 372
     const/4 v1, 0x0
 
     :goto_9
     if-ge v1, v8, :cond_1c
 
-    .line 358
+    .line 373
     aget v3, v2, v1
 
     aget-wide v4, p0, v3
 
-    .line 359
+    .line 374
     invoke-static {v4, v5}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v3
@@ -2575,15 +2637,15 @@
 
     if-gtz v3, :cond_1d
 
-    .line 360
+    .line 375
     :cond_1b
     const/4 v0, 0x0
 
-    .line 364
+    .line 379
     :cond_1c
     return-object v0
 
-    .line 362
+    .line 377
     :cond_1d
     const-wide/high16 v6, 0x4024000000000000L    # 10.0
 
@@ -2597,12 +2659,12 @@
 
     aput v3, v0, v1
 
-    .line 357
+    .line 372
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_9
 
-    .line 354
+    .line 369
     :array_2a
     .array-data 4
         0x2

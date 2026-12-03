@@ -15,25 +15,23 @@
 
 
 # instance fields
+.field bounds:[I
+
 .field drive:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLive$Drive;
 
 .field failed:Z
-
-.field files:[[B
 
 .field learnFail:Z
 
 .field name:Ljava/lang/String;
 
-.field score:Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove$Score;
+.field segs:[[B
 
 .field song:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
 
 .field uri:Landroid/net/Uri;
 
 .field video:Z
-
-.field waitFile:[B
 
 .field yt:Ljava/lang/String;
 

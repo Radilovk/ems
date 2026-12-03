@@ -271,38 +271,29 @@ through a headless fragment; songs join the player's playlist, `MusicPlaylistSto
   space" shows), the real `>ssta` delay, ssta-while-running on every firmware. App-sim `SimBluetensMusic` needs
   dl.google.com.
 
-## "Ритъм" as a drum machine (1.1.616-ai) — the song's own groove on the pad, started at every phrase
-Owner, 2026-12-03, a 140 BPM drill beat on 1.1.615 (metronome + music pulled by speed): "the music is chopped, no
-sync with the impulses — a smart approach that works". Why both failed: live `>str` (70–100 ms a round trip, one at
-a time) cannot carry a beat; a hit on every beat is not the song (drill kicks / snares are syncopated); speed changes
-and jumps chop the music. Measured on that song (offline, `MusicPlayerEngine` envelope): 140.000 BPM, hits on its
-16ths within ±3.6 ms, 4-bar phrases repeating with variations.
-- **Code:** `BluetensGroove` (pure: grid, score, files, start moment), `BluetensMusicTab` (plan + starts),
-  `BluetensMedia.Local.presented()` (Android's presentation clock). Test: `bash scripts/bluetens/run.sh` → `GrooveSim`.
-- **Grid:** the beat tracker's beats → least squares (first beats and > 40 ms outliers out), snapped to a whole BPM
-  within 0.12 (produced music); bars from a beat at or before 0.
-- **Score:** every bass / mid / high hit at the time it sounds → its 16th (strongest wins, level 1–3). Phrases of 4
-  bars; their start = the beat (16 tried — the tracker does not know "one") with fewest patterns, then least
-  difference. Alike phrases (≤ 10 differing steps, bass / mid count 2) share a pattern (per step the kind most of them
-  have), ≤ 8 a song; a phrase with no hit = none.
-- **Files (≈ 0.5–0.6 KB each):** `{110 ms silent lead}{the phrase ×3}{60 s silence}` — the lead takes the `>str` that
-  follows `>ssta` (the pad starts at 1); 16ths in whole ms with the fraction carried (within 0.5 ms, the phrase exact);
-  the reserve keeps the groove in time if one start is missed; the pad never stops by itself. Bass 4×50 Hz
-  200–280 µs, mid 5×100 Hz 160–220 µs, high 5 ms of 1 kHz 110–150 µs; "Удари + фон": one 100 µs tap on empty 16ths,
-  else a 20 µs pulse (timing only). Waiting file `XQWA/B`: lead + beats of taps / silence. Item i's files `XQ{A|B}k`
-  (sets take turns): the first item's go before ▶, the next one's load one file at a time while this one plays, only
-  when the line is free ≥ 2.5 s before the next start.
-- **Starts (the music is never touched):** every 20 ms the song ms heard now (file: `MediaPlayer.getTimestamp`,
-  presentation time with the output delay; YouTube: its time − its sound delay). Each pad's `>ssta` of the next
-  phrase is posted for `heard-time(boundary) − 110 − half its round trip − 40 (twitch) + trim`; skipped if the line is
-  busy (the pad goes on with its reserve). A jump of > 250 ms (move, pause), a pause or the next item → plan again:
-  the waiting beat from the next reachable beat (if the phrase is > 0.9 s away), the groove from the next phrase.
-- **Strength:** 55–100 % of the person's maximum by loudness, ≥ 400 ms apart, never 300 ms before / 150 ms after a
-  start; pause = 1.
-- **⚙ "Импулсът спрямо звука":** ±10 ms steps up to ±300, kept (`groove_trim`) — the one constant the tablet cannot
-  measure (a Bluetooth speaker the player does not report, the pad's own start delay).
-- **Log:** at each item: BPM, deviation, hits off the grid, phrases, patterns; once a second: time, phrase [pattern],
-  next start, starts (missed), trim, clock source; the first starts with file, rtt, strength.
+## "Ритъм" as segments (1.1.617-ai) — the full engine, re-anchored on the sound every ~7 s
+
+Owner, 2026-12-03, on 1.1.616: "it only counts the beats roughly — we must feel the music the way the XEMS engine
+does". The pad has no live stream (`>str` is 70–100 ms a round trip), so the precise music can only be a file the
+pad plays on its own clock. `BluetensSegments` (pure Java, test `scripts/bluetens/SegSim.java` in `run.sh`):
+
+- **Bounds:** the whole song is rendered once by `BluetensMusic` (bass / mid / high hits, felt level as width, the
+  melody with "Цялата музика"); boundaries every ~7 s (the first at ~2.5 s), each moved ±0.9 s to the quietest
+  moment — a `>ssta` resets the strength to 1 for ~100 ms, so it must fall where nothing is felt.
+- **A segment's file:** the engine's render from 110 ms before the boundary to 2.5 s after the next one (reserve:
+  a missed start goes on in time), then a minute of silence. Song ms `from` = file ms 110 exactly (the 20 ms grid is
+  absorbed by the preroll). Drill track (125 s): 19 segments, 0.4–0.75 KB each (≤ ~1 s to send).
+- **Files on the pad:** `XQ0`…`XQ2` take turns (segment ordinal over the playlist % 3) — the next two are loaded in
+  the quiet between starts, never the one playing. ▶ waits for the first item's first two.
+- **Starts:** `>ssta` is posted for `now + (boundary − heard) − 110 − halfRtt + trim`; `heard` = the media's own
+  presentation clock (`MediaPlayer.getTimestamp`), YouTube = position − its sound delay. Every segment re-anchors —
+  nothing drifts. Line busy / file missing → that start is skipped, the pad goes on with its reserve.
+- **Pause / move / new (non-chained) item:** the pad drops to strength 1 until it is in step again; a bridge file
+  `XQZ` (from 2.5 s ahead to the next boundary) is made, sent and started; a near boundary needs no bridge. A
+  gapless chained item: its first segment is started at the current item's end.
+- **Strength:** the person's maximum (the music's dynamics are inside the files); paused / out of step = 1.
+- **Trim** ("Импулсът спрямо звука", ±300 ms in 10 ms) moves every next start; kept in `groove_trim`.
+- Limits: ±~15 ms start jitter (BLE), a ~100 ms dip at each start (placed in quiet), ~2.5 s to rejoin after a move.
 
 ## Notes
 - Legal: talking to the device for interoperability is normally allowed; copying the vendor's programs or app

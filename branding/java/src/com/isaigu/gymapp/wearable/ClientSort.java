@@ -656,4 +656,142 @@ public final class ClientSort {
             XemsGuard.report("ClientSort.refresh", t);
         }
     }
+
+    // ------------------------------------------------------------------ the focus board's client menu (1.1.636)
+
+    /** One client of the focus board's menu. */
+    public static final class Entry {
+        public TrainUser user;
+        /** Today's appointment start (0 = none today). */
+        public long at;
+        /** Trained (or loaded) for today's appointment already. */
+        public boolean done;
+        /** Demo client. */
+        public boolean demo;
+        /** Last training start (0 = none) and how many. */
+        public long last;
+        public int count;
+        /** 0 = Demo, 1 = today's bookings, 2 = everyone else. */
+        public int group;
+    }
+
+    /**
+     * The focus board's client menu (owner, 1.1.636): Demo always first; then today's bookings from the calendar in
+     * their order (also those already trained, marked); then everyone else in the list's order and filters
+     * ({@link #view}). Clients in another training row are left out (the one on this suit, {@code keep}, stays).
+     */
+    public static List<Entry> board(Context c, long keep) {
+        List<Entry> out = new ArrayList<Entry>();
+        try {
+            List<TrainUser> all = Schedule.users();
+            Set<Long> busy = busy();
+            busy.remove(keep);
+            Map<Long, long[]> st = c != null ? stats(c) : new HashMap<Long, long[]>();
+            Set<Long> seen = new HashSet<Long>();
+            for (int i = 0; i < all.size(); i++) {
+                TrainUser u = all.get(i);
+                if (u != null && u.id == DEMO_ID && !busy.contains(u.id)) {
+                    out.add(entry(u, 0, st));
+                    seen.add(u.id);
+                    break;
+                }
+            }
+            long now = System.currentTimeMillis();
+            if (c != null && Schedule.canRead(c)) {
+                java.util.Calendar k = java.util.Calendar.getInstance();
+                k.setTimeInMillis(now);
+                k.set(java.util.Calendar.HOUR_OF_DAY, 0);
+                k.set(java.util.Calendar.MINUTE, 0);
+                k.set(java.util.Calendar.SECOND, 0);
+                k.set(java.util.Calendar.MILLISECOND, 0);
+                long from = k.getTimeInMillis();
+                List<Schedule.Appt> day = Schedule.read(c, from, from + DAY);
+                for (int i = 0; i < day.size(); i++) {
+                    Schedule.Appt ap = day.get(i);
+                    if (ap.user == null || seen.contains(ap.user.id) || busy.contains(ap.user.id)) {
+                        continue;
+                    }
+                    TrainUser u = byId(all, ap.user.id);
+                    Entry e = entry(u != null ? u : ap.user, 1, st);
+                    e.at = ap.begin;
+                    e.done = NextClient.done(c, ap) || NextClient.trainedSince(c, ap.user.id, ap.begin - 45 * 60000L);
+                    out.add(e);
+                    seen.add(ap.user.id);
+                }
+            }
+            long was = keepId;
+            keepId = keep;
+            List<TrainUser> rest;
+            try {
+                rest = view(all, true);
+            } finally {
+                keepId = was;
+            }
+            for (int i = 0; i < rest.size(); i++) {
+                TrainUser u = rest.get(i);
+                if (u != null && !seen.contains(u.id)) {
+                    out.add(entry(u, 2, st));
+                    seen.add(u.id);
+                }
+            }
+            // the one on the suit stays offered even when a filter hides it
+            TrainUser own = byId(all, keep);
+            if (own != null && !seen.contains(keep)) {
+                out.add(entry(own, 2, st));
+            }
+        } catch (Throwable t) {
+            XemsGuard.report("ClientSort.board", t);
+        }
+        return out;
+    }
+
+    private static Entry entry(TrainUser u, int group, Map<Long, long[]> st) {
+        Entry e = new Entry();
+        e.user = u;
+        e.group = group;
+        e.demo = u.id == DEMO_ID;
+        long[] s = st.get(u.id);
+        e.last = s != null ? s[0] : 0L;
+        e.count = s != null ? (int) s[1] : 0;
+        return e;
+    }
+
+    private static TrainUser byId(List<TrainUser> all, long id) {
+        for (int i = 0; i < all.size(); i++) {
+            TrainUser u = all.get(i);
+            if (u != null && u.id == id) {
+                return u;
+            }
+        }
+        return null;
+    }
+
+    /** The shown name of a client (the lists' own). */
+    public static String nameOf(TrainUser u) {
+        return u != null ? name(u) : "";
+    }
+
+    /** The order chosen for the client lists (A–Z, last, most, newest = 0…3) — one setting for every list. */
+    public static int sortOf(Context c) {
+        return c != null ? c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt("sort", SORT_NAME) : SORT_NAME;
+    }
+
+    public static void setSort(Context c, int s) {
+        if (c != null) {
+            c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("sort", s).apply();
+        }
+    }
+
+    public static String sortLabel(int s) {
+        return sortShort(s);
+    }
+
+    /** How many filters (sex, activity, goal) the client list has on. */
+    public static int filtersOn(Context c) {
+        if (c == null) {
+            return 0;
+        }
+        SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        return (p.getInt("sex", 0) != 0 ? 1 : 0) + (p.getInt("act", 0) != 0 ? 1 : 0) + (p.getInt("goal", 0) != 0 ? 1 : 0);
+    }
 }

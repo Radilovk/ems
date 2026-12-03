@@ -31,9 +31,11 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 5
+    .registers 6
 
     .prologue
+    const/4 v1, 0x1
+
     const/4 v0, 0x0
 
     .line 663
@@ -43,13 +45,13 @@
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->locked:Z
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$700()Z
 
-    move-result v1
+    move-result v2
 
-    if-nez v1, :cond_b
+    if-nez v2, :cond_c
 
-    const/4 v0, 0x1
+    move v0, v1
 
-    :cond_b
+    :cond_c
     # setter for: Lcom/isaigu/gymapp/ai/FocusBoard;->locked:Z
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$702(Z)Z
 
@@ -62,49 +64,67 @@
     invoke-virtual {v0}, Ljava/util/WeakHashMap;->clear()V
 
     .line 666
-    # invokes: Lcom/isaigu/gymapp/ai/FocusBoard;->current()Lcom/isaigu/gymapp/train/model/TrainItem;
-    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$900()Lcom/isaigu/gymapp/train/model/TrainItem;
+    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->current()Lcom/isaigu/gymapp/train/model/TrainItem;
 
     move-result-object v0
 
     .line 667
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->bean(Lcom/isaigu/gymapp/train/model/TrainItem;)Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
-    move-result-object v1
+    move-result-object v2
 
     .line 668
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->locked:Z
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$700()Z
 
-    move-result v2
+    move-result v3
 
-    if-eqz v2, :cond_37
+    if-eqz v3, :cond_38
 
-    if-eqz v1, :cond_37
+    if-eqz v2, :cond_38
 
     .line 669
-    iget v2, v1, Lcom/isaigu/gymapp/bean/ProgramDataBean;->strenth:I
+    iget v3, v2, Lcom/isaigu/gymapp/bean/ProgramDataBean;->strenth:I
 
-    iget v1, v1, Lcom/isaigu/gymapp/bean/ProgramDataBean;->pauseStrenthPercent:I
+    iget v2, v2, Lcom/isaigu/gymapp/bean/ProgramDataBean;->pauseStrenthPercent:I
 
     # invokes: Lcom/isaigu/gymapp/ai/FocusBoard;->ratio(Lcom/isaigu/gymapp/train/model/TrainItem;II)F
-    invoke-static {v0, v2, v1}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$1000(Lcom/isaigu/gymapp/train/model/TrainItem;II)F
+    invoke-static {v0, v3, v2}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$900(Lcom/isaigu/gymapp/train/model/TrainItem;II)F
 
     .line 670
-    const-string v0, "\u0421\u044a\u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u0435\u0442\u043e \u0435 \u0437\u0430\u043a\u043b\u044e\u0447\u0435\u043d\u043e: 1 \u0438 2 \u0441\u0435 \u0434\u0432\u0438\u0436\u0430\u0442 \u0437\u0430\u0435\u0434\u043d\u043e."
+    const-string v0, "\u0421\u044a\u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u0435\u0442\u043e \u0435 \u0437\u0430\u043a\u043b\u044e\u0447\u0435\u043d\u043e: 1 \u0438 2 \u0441\u0435 \u0434\u0432\u0438\u0436\u0430\u0442 \u0437\u0430\u0435\u0434\u043d\u043e \u2014 \u0435\u0434\u0438\u043d \u0434\u043e\u043f\u0438\u0440 \u043d\u0430 \u043c\u0443\u0441\u043a\u0443\u043b \u043c\u0435\u043d\u0438 \u0438 \u0434\u0432\u0430\u0442\u0430."
 
-    const-string v1, "Ratio locked: 1 and 2 move together."
+    const-string v2, "Ratio locked: 1 and 2 move together \u2014 one tap on a muscle changes both."
 
-    invoke-static {v0, v1}, Lcom/isaigu/gymapp/ai/AiText;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v2}, Lcom/isaigu/gymapp/ai/AiText;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
     # invokes: Lcom/isaigu/gymapp/ai/FocusBoard;->hint(Ljava/lang/String;)V
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$600(Ljava/lang/String;)V
 
+    .line 673
+    :cond_38
+    # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->locked:Z
+    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$700()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_47
+
     .line 674
-    :cond_37
-    :try_start_37
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/PartPick;->allGreen()V
+
+    .line 675
+    # setter for: Lcom/isaigu/gymapp/ai/FocusBoard;->pick:I
+    invoke-static {v1}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$1002(I)I
+
+    .line 676
+    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->refresh()V
+
+    .line 679
+    :cond_47
+    :try_start_47
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -132,13 +152,13 @@
 
     move-result-object v0
 
-    .line 675
+    .line 680
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
-    :try_end_53
-    .catch Ljava/lang/Throwable; {:try_start_37 .. :try_end_53} :catch_5b
+    :try_end_63
+    .catch Ljava/lang/Throwable; {:try_start_47 .. :try_end_63} :catch_6b
 
-    .line 678
-    :goto_53
+    .line 683
+    :goto_63
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -146,12 +166,12 @@
     # invokes: Lcom/isaigu/gymapp/ai/FocusBoard;->paintLock(Landroid/content/Context;)V
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$1100(Landroid/content/Context;)V
 
-    .line 679
+    .line 684
     return-void
 
-    .line 676
-    :catch_5b
+    .line 681
+    :catch_6b
     move-exception v0
 
-    goto :goto_53
+    goto :goto_63
 .end method

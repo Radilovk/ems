@@ -98,11 +98,25 @@ public final class SearchPad {
         }
     }
 
+    /** A search field of our own (no vendor id): it always looks for clients (focus board's menu, 1.1.636). */
+    public static void attachUsers(EditText et) {
+        attach(et);
+        if (et != null) {
+            et.setOnClickListener(new Open(et, USERS));
+        }
+    }
+
     static final class Open implements View.OnClickListener {
         private final EditText et;
+        private final int fixed;
 
         Open(EditText et) {
+            this(et, -1);
+        }
+
+        Open(EditText et, int fixed) {
             this.et = et;
+            this.fixed = fixed;
         }
 
         @Override
@@ -112,8 +126,11 @@ public final class SearchPad {
                 if (!(root instanceof ViewGroup) || ((ViewGroup) root).findViewWithTag(TAG) != null) {
                     return;
                 }
-                String name = v.getResources().getResourceEntryName(et.getId());
-                int kind = name.contains("user") ? USERS : name.contains("program") ? PROGRAMS : DEVICES;
+                int kind = fixed;
+                if (kind < 0) {
+                    String name = v.getResources().getResourceEntryName(et.getId());
+                    kind = name.contains("user") ? USERS : name.contains("program") ? PROGRAMS : DEVICES;
+                }
                 new SearchPad(et, (ViewGroup) root, kind).show();
             } catch (Throwable t) {
                 XemsGuard.report("SearchPad.open", t);

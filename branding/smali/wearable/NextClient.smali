@@ -4213,12 +4213,12 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 682
+    .line 726
     instance-of v1, p0, Landroid/support/v7/widget/RecyclerView;
 
     if-eqz v1, :cond_2f
 
-    .line 684
+    .line 728
     :try_start_5
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -4242,10 +4242,10 @@
 
     move-result-object v0
 
-    .line 685
+    .line 729
     if-eqz v0, :cond_2e
 
-    .line 686
+    .line 730
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -4268,21 +4268,21 @@
     :try_end_2e
     .catch Ljava/lang/Throwable; {:try_start_5 .. :try_end_2e} :catch_45
 
-    .line 698
+    .line 742
     :cond_2e
     :goto_2e
     return-void
 
-    .line 692
+    .line 736
     :cond_2f
     instance-of v1, p0, Landroid/view/ViewGroup;
 
     if-eqz v1, :cond_2e
 
-    .line 693
+    .line 737
     check-cast p0, Landroid/view/ViewGroup;
 
-    .line 694
+    .line 738
     :goto_35
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
@@ -4290,19 +4290,19 @@
 
     if-ge v0, v1, :cond_2e
 
-    .line 695
+    .line 739
     invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
 
     invoke-static {v1}, Lcom/isaigu/gymapp/wearable/NextClient;->notifyLists(Landroid/view/View;)V
 
-    .line 694
+    .line 738
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_35
 
-    .line 688
+    .line 732
     :catch_45
     move-exception v0
 
@@ -4773,7 +4773,7 @@
     .registers 5
 
     .prologue
-    .line 675
+    .line 719
     :try_start_0
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
@@ -4787,15 +4787,15 @@
     :try_end_b
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_b} :catch_c
 
-    .line 679
+    .line 723
     :goto_b
     return-void
 
-    .line 676
+    .line 720
     :catch_c
     move-exception v0
 
-    .line 677
+    .line 721
     const-string v1, "next"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -5101,6 +5101,339 @@
 
     .line 137
     goto/16 :goto_e
+.end method
+
+.method public static swap(Landroid/app/Activity;Lcom/isaigu/gymapp/train/model/TrainItem;Lcom/isaigu/gymapp/bean/TrainUser;)Ljava/lang/String;
+    .registers 19
+
+    .prologue
+    .line 679
+    if-eqz p0, :cond_12
+
+    if-eqz p1, :cond_12
+
+    :try_start_4
+    invoke-virtual/range {p1 .. p1}, Lcom/isaigu/gymapp/train/model/TrainItem;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_12
+
+    move-object/from16 v0, p1
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
+
+    if-eqz v2, :cond_12
+
+    if-nez p2, :cond_1b
+
+    .line 680
+    :cond_12
+    const-string v2, "\u041d\u044f\u043c\u0430 \u043a\u043e\u0441\u0442\u044e\u043c \u0437\u0430 \u043a\u043b\u0438\u0435\u043d\u0442\u0430."
+
+    const-string v3, "No suit for the client."
+
+    invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/NextClient;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 712
+    :goto_1a
+    return-object v2
+
+    .line 682
+    :cond_1b
+    move-object/from16 v0, p1
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
+
+    iget-boolean v2, v2, Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;->start:Z
+
+    if-eqz v2, :cond_2c
+
+    .line 683
+    const-string v2, "\u041a\u043e\u0441\u0442\u044e\u043c\u044a\u0442 \u0442\u0440\u0435\u043d\u0438\u0440\u0430 \u2014 \u0441\u043f\u0440\u0438 \u0441 \u25a0 \u0438 \u043f\u043e\u0441\u043b\u0435 \u0441\u043c\u0435\u043d\u0438 \u043a\u043b\u0438\u0435\u043d\u0442\u0430."
+
+    const-string v3, "The suit is training \u2014 stop it with \u25a0, then change the client."
+
+    invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/NextClient;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    goto :goto_1a
+
+    .line 686
+    :cond_2c
+    invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    .line 687
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v4
+
+    .line 688
+    const-wide/16 v6, 0x0
+
+    move-object/from16 v3, p2
+
+    invoke-static/range {v2 .. v7}, Lcom/isaigu/gymapp/wearable/NextPlan;->recommend(Landroid/content/Context;Lcom/isaigu/gymapp/bean/TrainUser;JJ)Lcom/isaigu/gymapp/wearable/NextPlan$Rec;
+
+    move-result-object v7
+
+    .line 689
+    if-eqz v7, :cond_ae
+
+    iget-object v3, v7, Lcom/isaigu/gymapp/wearable/NextPlan$Rec;->last:Lcom/isaigu/gymapp/wearable/NextPlan$Snap;
+
+    :goto_40
+    move-object/from16 v0, p2
+
+    move-object/from16 v1, p1
+
+    invoke-static {v0, v3, v1}, Lcom/isaigu/gymapp/wearable/NextPlan;->program(Lcom/isaigu/gymapp/bean/TrainUser;Lcom/isaigu/gymapp/wearable/NextPlan$Snap;Lcom/isaigu/gymapp/train/model/TrainItem;)Lcom/isaigu/gymapp/bean/TrainProgram;
+
+    move-result-object v6
+
+    .line 690
+    invoke-static/range {p2 .. p2}, Lcom/isaigu/gymapp/utils/BeanUtils;->cloneObject(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Lcom/isaigu/gymapp/bean/TrainUser;
+
+    .line 691
+    move-object/from16 v0, p1
+
+    iget-object v8, v0, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
+
+    if-eqz v3, :cond_b0
+
+    :goto_54
+    iput-object v3, v8, Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;->trainUser:Lcom/isaigu/gymapp/bean/TrainUser;
+
+    .line 692
+    if-eqz v6, :cond_5d
+
+    .line 693
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0, v6}, Lcom/isaigu/gymapp/train/model/TrainItem;->setTrainProgram(Lcom/isaigu/gymapp/bean/TrainProgram;)V
+
+    .line 695
+    :cond_5d
+    invoke-static {v2}, Lcom/isaigu/gymapp/wearable/Schedule;->canRead(Landroid/content/Context;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_b3
+
+    .line 696
+    const-wide/32 v8, 0xa4cb80
+
+    sub-long v8, v4, v8
+
+    const-wide/32 v10, 0xa4cb80
+
+    add-long/2addr v10, v4
+
+    invoke-static {v2, v8, v9, v10, v11}, Lcom/isaigu/gymapp/wearable/Schedule;->read(Landroid/content/Context;JJ)Ljava/util/List;
+
+    move-result-object v8
+
+    .line 697
+    const/4 v3, 0x0
+
+    move v6, v3
+
+    :goto_72
+    invoke-interface {v8}, Ljava/util/List;->size()I
+
+    move-result v3
+
+    if-ge v6, v3, :cond_b3
+
+    .line 698
+    invoke-interface {v8, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Lcom/isaigu/gymapp/wearable/Schedule$Appt;
+
+    .line 699
+    iget-object v9, v3, Lcom/isaigu/gymapp/wearable/Schedule$Appt;->user:Lcom/isaigu/gymapp/bean/TrainUser;
+
+    if-eqz v9, :cond_aa
+
+    iget-object v9, v3, Lcom/isaigu/gymapp/wearable/Schedule$Appt;->user:Lcom/isaigu/gymapp/bean/TrainUser;
+
+    iget-wide v10, v9, Lcom/isaigu/gymapp/bean/TrainUser;->id:J
+
+    move-object/from16 v0, p2
+
+    iget-wide v12, v0, Lcom/isaigu/gymapp/bean/TrainUser;->id:J
+
+    cmp-long v9, v10, v12
+
+    if-nez v9, :cond_aa
+
+    iget-wide v10, v3, Lcom/isaigu/gymapp/wearable/Schedule$Appt;->begin:J
+
+    const-wide/32 v12, 0x124f80
+
+    sub-long v12, v4, v12
+
+    const-wide/32 v14, 0x249f00
+
+    sub-long/2addr v12, v14
+
+    cmp-long v9, v10, v12
+
+    if-ltz v9, :cond_aa
+
+    iget-wide v10, v3, Lcom/isaigu/gymapp/wearable/Schedule$Appt;->begin:J
+
+    const-wide/32 v12, 0x5265c0
+
+    add-long/2addr v12, v4
+
+    cmp-long v9, v10, v12
+
+    if-gtz v9, :cond_aa
+
+    .line 701
+    invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/NextClient;->markDone(Landroid/content/Context;Lcom/isaigu/gymapp/wearable/Schedule$Appt;)V
+
+    .line 697
+    :cond_aa
+    add-int/lit8 v3, v6, 0x1
+
+    move v6, v3
+
+    goto :goto_72
+
+    .line 689
+    :cond_ae
+    const/4 v3, 0x0
+
+    goto :goto_40
+
+    :cond_b0
+    move-object/from16 v3, p2
+
+    .line 691
+    goto :goto_54
+
+    .line 705
+    :cond_b3
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/NextClient;->invalidate()V
+
+    .line 706
+    invoke-static/range {p0 .. p0}, Lcom/isaigu/gymapp/wearable/NextClient;->refreshRows(Landroid/app/Activity;)V
+
+    .line 707
+    const-string v3, "next"
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "board swap: user "
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    move-object/from16 v0, p2
+
+    iget-wide v4, v0, Lcom/isaigu/gymapp/bean/TrainUser;->id:J
+
+    invoke-virtual {v2, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v4, " "
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    .line 708
+    if-eqz v7, :cond_ee
+
+    iget-object v2, v7, Lcom/isaigu/gymapp/wearable/NextPlan$Rec;->last:Lcom/isaigu/gymapp/wearable/NextPlan$Snap;
+
+    if-eqz v2, :cond_ee
+
+    iget-object v2, v7, Lcom/isaigu/gymapp/wearable/NextPlan$Rec;->last:Lcom/isaigu/gymapp/wearable/NextPlan$Snap;
+
+    invoke-static {v2}, Lcom/isaigu/gymapp/wearable/NextPlan;->line(Lcom/isaigu/gymapp/wearable/NextPlan$Snap;)Ljava/lang/String;
+
+    move-result-object v2
+
+    :goto_e0
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 707
+    invoke-static {v3, v2}, Lcom/isaigu/gymapp/wearable/WearableBleDiagLog;->log(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 709
+    const/4 v2, 0x0
+
+    goto/16 :goto_1a
+
+    .line 708
+    :cond_ee
+    const-string v2, "own program"
+    :try_end_f0
+    .catch Ljava/lang/Throwable; {:try_start_4 .. :try_end_f0} :catch_f1
+
+    goto :goto_e0
+
+    .line 710
+    :catch_f1
+    move-exception v2
+
+    .line 711
+    const-string v3, "next"
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "swap: "
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v3, v2}, Lcom/isaigu/gymapp/wearable/WearableBleDiagLog;->log(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 712
+    const-string v2, "\u041a\u043b\u0438\u0435\u043d\u0442\u044a\u0442 \u043d\u0435 \u0441\u0435 \u0437\u0430\u0440\u0435\u0434\u0438."
+
+    const-string v3, "Could not load the client."
+
+    invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/NextClient;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    goto/16 :goto_1a
 .end method
 
 .method static tick(Landroid/content/Context;JLjava/util/List;I)V

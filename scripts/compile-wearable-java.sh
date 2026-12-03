@@ -216,6 +216,7 @@ WEARABLE_JAVA=(
   "${JAVA_SRC}/com/isaigu/gymapp/ai/AutoViews.java"
   "${JAVA_SRC}/com/isaigu/gymapp/ai/AutoBoard.java"
   "${JAVA_SRC}/com/isaigu/gymapp/ai/FocusBoard.java"
+  "${JAVA_SRC}/com/isaigu/gymapp/ai/FocusClients.java"
   "${JAVA_SRC}/com/isaigu/gymapp/ai/FloatCard.java"
   "${JAVA_SRC}/com/isaigu/gymapp/ai/AutoUi.java"
   "${JAVA_SRC}/com/isaigu/gymapp/ai/AiBrief.java"

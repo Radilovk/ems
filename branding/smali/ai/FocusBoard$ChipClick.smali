@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 2275
+    .line 2329
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2276
+    .line 2330
     iput p1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$ChipClick;->k:I
 
-    .line 2277
+    .line 2331
     return-void
 .end method
 
@@ -42,14 +42,14 @@
     .registers 3
 
     .prologue
-    .line 2281
+    .line 2335
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 2282
+    .line 2336
     iget v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$ChipClick;->k:I
 
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->chipClick(I)V
 
-    .line 2283
+    .line 2337
     return-void
 .end method

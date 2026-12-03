@@ -58,6 +58,24 @@
     return-void
 .end method
 
+.method private carrier()Z
+    .registers 2
+
+    .prologue
+    .line 203
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->program:I
+
+    invoke-static {v0}, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->get(I)Lcom/isaigu/gymapp/wearable/face/FaceProgram;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->carrier()Z
+
+    move-result v0
+
+    return v0
+.end method
+
 .method static fullUs(I)I
     .registers 2
 
@@ -65,9 +83,9 @@
     const/16 v0, 0x96
 
     .line 37
-    packed-switch p0, :pswitch_data_c
+    packed-switch p0, :pswitch_data_e
 
-    .line 41
+    .line 42
     :pswitch_5
     const/16 v0, 0x64
 
@@ -81,16 +99,21 @@
 
     goto :goto_7
 
-    .line 37
-    nop
+    .line 41
+    :pswitch_b
+    const/16 v0, 0x3e8
 
-    :pswitch_data_c
+    goto :goto_7
+
+    .line 37
+    :pswitch_data_e
     .packed-switch 0x7
         :pswitch_7
         :pswitch_5
         :pswitch_5
         :pswitch_8
         :pswitch_7
+        :pswitch_b
     .end packed-switch
 .end method
 
@@ -98,55 +121,59 @@
     .registers 2
 
     .prologue
-    .line 47
+    .line 48
     const/4 v0, 0x5
 
-    if-eq p0, v0, :cond_19
+    if-eq p0, v0, :cond_1d
 
     const/4 v0, 0x6
 
-    if-eq p0, v0, :cond_19
+    if-eq p0, v0, :cond_1d
 
     const/4 v0, 0x7
 
-    if-eq p0, v0, :cond_19
+    if-eq p0, v0, :cond_1d
 
     const/16 v0, 0x8
 
-    if-eq p0, v0, :cond_19
+    if-eq p0, v0, :cond_1d
 
     const/16 v0, 0x9
 
-    if-eq p0, v0, :cond_19
+    if-eq p0, v0, :cond_1d
 
     const/16 v0, 0xa
 
-    if-eq p0, v0, :cond_19
+    if-eq p0, v0, :cond_1d
 
     const/16 v0, 0xb
 
-    if-ne p0, v0, :cond_1b
+    if-eq p0, v0, :cond_1d
 
-    :cond_19
+    const/16 v0, 0xc
+
+    if-ne p0, v0, :cond_1f
+
+    :cond_1d
     const/4 v0, 0x1
 
-    :goto_1a
+    :goto_1e
     return v0
 
-    :cond_1b
+    :cond_1f
     const/4 v0, 0x0
 
-    goto :goto_1a
+    goto :goto_1e
 .end method
 
 .method private pad(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
     .registers 7
 
     .prologue
-    .line 79
+    .line 80
     const/4 v0, 0x0
 
-    .line 80
+    .line 81
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -170,7 +197,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 81
+    .line 82
     iget-object v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget v3, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->state:I
@@ -179,24 +206,24 @@
 
     if-ne v3, v4, :cond_26
 
-    .line 82
+    .line 83
     if-ne v1, p1, :cond_20
 
-    .line 88
+    .line 89
     :goto_1f
     return-object v0
 
-    .line 85
+    .line 86
     :cond_20
     add-int/lit8 v0, v1, 0x1
 
     :goto_22
     move v1, v0
 
-    .line 87
+    .line 88
     goto :goto_a
 
-    .line 88
+    .line 89
     :cond_24
     const/4 v0, 0x0
 
@@ -224,10 +251,10 @@
     .registers 5
 
     .prologue
-    .line 69
+    .line 70
     const/4 v0, 0x0
 
-    .line 70
+    .line 71
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
@@ -251,7 +278,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 71
+    .line 72
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->state:I
@@ -260,16 +287,16 @@
 
     if-ne v0, v3, :cond_22
 
-    .line 72
+    .line 73
     add-int/lit8 v0, v1, 0x1
 
     :goto_1f
     move v1, v0
 
-    .line 74
+    .line 75
     goto :goto_a
 
-    .line 75
+    .line 76
     :cond_21
     return v1
 
@@ -283,7 +310,7 @@
     .registers 2
 
     .prologue
-    .line 92
+    .line 93
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->program:I
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->get(I)Lcom/isaigu/gymapp/wearable/face/FaceProgram;
@@ -303,7 +330,7 @@
     .prologue
     const-wide/16 v0, 0x0
 
-    .line 293
+    .line 312
     if-ltz p1, :cond_2d
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->timeline:[Lcom/isaigu/gymapp/wearable/face/FaceTimeline;
@@ -318,7 +345,7 @@
 
     move-object v3, v2
 
-    .line 294
+    .line 313
     :goto_e
     if-eqz v3, :cond_1e
 
@@ -336,13 +363,13 @@
 
     if-gtz v2, :cond_30
 
-    .line 295
+    .line 314
     :cond_1e
     new-instance v2, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;
 
     invoke-direct {v2}, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;-><init>()V
 
-    .line 296
+    .line 315
     if-eqz v3, :cond_29
 
     invoke-virtual {v3}, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->totalMs()J
@@ -354,11 +381,11 @@
 
     move-object v0, v2
 
-    .line 299
+    .line 318
     :goto_2c
     return-object v0
 
-    .line 293
+    .line 312
     :cond_2d
     const/4 v2, 0x0
 
@@ -366,7 +393,7 @@
 
     goto :goto_e
 
-    .line 299
+    .line 318
     :cond_30
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -387,7 +414,7 @@
     .registers 2
 
     .prologue
-    .line 245
+    .line 264
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
@@ -399,12 +426,12 @@
     .registers 3
 
     .prologue
-    .line 145
+    .line 146
     invoke-direct {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->pad(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
     move-result-object v0
 
-    .line 146
+    .line 147
     if-eqz v0, :cond_f
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
@@ -428,7 +455,7 @@
     .registers 2
 
     .prologue
-    .line 253
+    .line 272
     const/4 v0, 0x0
 
     return v0
@@ -440,7 +467,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 237
+    .line 256
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
@@ -463,7 +490,7 @@
     .registers 2
 
     .prologue
-    .line 320
+    .line 339
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
@@ -474,12 +501,12 @@
 
     if-nez v0, :cond_f
 
-    .line 321
+    .line 340
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->stopAll()V
 
-    .line 323
+    .line 342
     :cond_f
     return-void
 .end method
@@ -488,7 +515,7 @@
     .registers 4
 
     .prologue
-    .line 109
+    .line 110
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->siteOf(I)I
 
     move-result v0
@@ -504,7 +531,7 @@
     .registers 3
 
     .prologue
-    .line 96
+    .line 97
     invoke-direct {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->sites()[I
 
     move-result-object v0
@@ -526,7 +553,7 @@
     .registers 2
 
     .prologue
-    .line 65
+    .line 66
     const-string v0, ""
 
     return-object v0
@@ -536,7 +563,7 @@
     .registers 2
 
     .prologue
-    .line 61
+    .line 62
     const-string v0, "bt"
 
     return-object v0
@@ -548,7 +575,7 @@
     .prologue
     const/4 v7, 0x0
 
-    .line 281
+    .line 300
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->timeline:[Lcom/isaigu/gymapp/wearable/face/FaceTimeline;
 
     aget-object v0, v0, v7
@@ -565,15 +592,15 @@
 
     if-gtz v0, :cond_14
 
-    .line 282
+    .line 301
     :cond_11
     const-wide/16 v0, 0x0
 
-    .line 285
+    .line 304
     :goto_13
     return-wide v0
 
-    .line 284
+    .line 303
     :cond_14
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->ended:Z
 
@@ -581,7 +608,7 @@
 
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->endedAt:J
 
-    .line 285
+    .line 304
     :goto_1a
     const-wide/high16 v2, 0x3ff0000000000000L    # 1.0
 
@@ -617,7 +644,7 @@
 
     goto :goto_13
 
-    .line 284
+    .line 303
     :cond_37
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -630,7 +657,7 @@
     .registers 5
 
     .prologue
-    .line 273
+    .line 292
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->ended:Z
 
     if-nez v0, :cond_21
@@ -655,19 +682,19 @@
 
     if-lez v0, :cond_21
 
-    .line 274
+    .line 293
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->ended:Z
 
-    .line 275
+    .line 294
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->endedAt:J
 
-    .line 277
+    .line 296
     :cond_21
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->ended:Z
 
@@ -678,7 +705,7 @@
     .registers 2
 
     .prologue
-    .line 113
+    .line 114
     const/4 v0, 0x0
 
     return v0
@@ -688,7 +715,7 @@
     .registers 2
 
     .prologue
-    .line 53
+    .line 54
     const/4 v0, 0x1
 
     return v0
@@ -698,7 +725,7 @@
     .registers 6
 
     .prologue
-    .line 303
+    .line 322
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->strength(I)I
 
     move-result v0
@@ -724,7 +751,7 @@
     .registers 2
 
     .prologue
-    .line 141
+    .line 142
     const/16 v0, 0x3c
 
     return v0
@@ -734,44 +761,44 @@
     .registers 7
 
     .prologue
-    .line 122
+    .line 123
     iput p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->program:I
 
-    .line 123
+    .line 124
     invoke-direct {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->ready()I
 
     move-result v0
 
-    .line 124
+    .line 125
     invoke-direct {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->sites()[I
 
     move-result-object v1
 
     array-length v1, v1
 
-    .line 125
+    .line 126
     if-nez v0, :cond_15
 
-    .line 126
+    .line 127
     if-eqz p2, :cond_12
 
     const-string v0, "\u0412\u043a\u043b\u044e\u0447\u0438 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e Bluetens \u2014 \u0442\u043e \u0441\u0435 \u0441\u0432\u044a\u0440\u0437\u0432\u0430 \u0441\u0430\u043c\u043e"
 
-    .line 132
+    .line 133
     :goto_11
     return-object v0
 
-    .line 126
+    .line 127
     :cond_12
     const-string v0, "Switch on a Bluetens pad \u2014 it connects by itself"
 
     goto :goto_11
 
-    .line 128
+    .line 129
     :cond_15
     if-ge v0, v1, :cond_5b
 
-    .line 129
+    .line 130
     if-eqz p2, :cond_3d
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -810,7 +837,7 @@
 
     goto :goto_11
 
-    .line 130
+    .line 131
     :cond_3d
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -842,7 +869,7 @@
 
     goto :goto_11
 
-    .line 132
+    .line 133
     :cond_5b
     const/4 v0, 0x0
 
@@ -853,7 +880,7 @@
     .registers 1
 
     .prologue
-    .line 262
+    .line 281
     return-void
 .end method
 
@@ -861,7 +888,7 @@
     .registers 2
 
     .prologue
-    .line 257
+    .line 276
     const/4 v0, 0x0
 
     return v0
@@ -873,12 +900,12 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 307
+    .line 326
     const/4 v0, 0x3
 
     new-array v4, v0, [J
 
-    .line 308
+    .line 327
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->timeline:[Lcom/isaigu/gymapp/wearable/face/FaceTimeline;
 
     aget-object v0, v0, v2
@@ -887,11 +914,11 @@
 
     move-object v0, v4
 
-    .line 316
+    .line 335
     :goto_b
     return-object v0
 
-    .line 311
+    .line 330
     :cond_c
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -907,7 +934,7 @@
 
     move v1, v2
 
-    .line 312
+    .line 331
     :goto_19
     iget-object v0, v5, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->sections:Ljava/util/List;
 
@@ -917,12 +944,12 @@
 
     if-ge v1, v0, :cond_4d
 
-    .line 313
+    .line 332
     if-nez v1, :cond_3d
 
     move v3, v2
 
-    .line 314
+    .line 333
     :goto_24
     aget-wide v6, v4, v3
 
@@ -946,14 +973,14 @@
 
     aput-wide v6, v4, v3
 
-    .line 312
+    .line 331
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0
 
     goto :goto_19
 
-    .line 313
+    .line 332
     :cond_3d
     iget-object v0, v5, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->sections:Ljava/util/List;
 
@@ -981,7 +1008,7 @@
     :cond_4d
     move-object v0, v4
 
-    .line 316
+    .line 335
     goto :goto_b
 .end method
 
@@ -993,33 +1020,33 @@
 
     const/4 v3, 0x0
 
-    .line 157
+    .line 158
     iput p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->program:I
 
-    .line 158
+    .line 159
     iput p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->minutes:I
 
-    .line 159
+    .line 160
     iput v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->widthUs:I
 
-    .line 160
+    .line 161
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->channels()I
 
     move-result v0
 
-    .line 161
+    .line 162
     if-nez v0, :cond_13
 
-    .line 162
+    .line 163
     invoke-virtual {p0, p1, p3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->notReady(IZ)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 198
+    .line 199
     :goto_12
     return-object v0
 
-    .line 164
+    .line 165
     :cond_13
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -1027,41 +1054,41 @@
 
     if-eqz v2, :cond_26
 
-    .line 166
+    .line 167
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->stopAll()V
 
-    .line 167
+    .line 168
     if-eqz p3, :cond_23
 
     const-string v0, "\u041d\u0430 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e\u0442\u043e \u0432\u044a\u0440\u0432\u0435\u0448\u0435 \u0434\u0440\u0443\u0433\u0430 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0430 \u2014 \u0441\u043f\u0440\u044f\u043d\u0430 \u0435. \u041d\u0430\u0442\u0438\u0441\u043d\u0438 \u201e\u041d\u0430\u0437\u0430\u0434\u201c \u0438 \u043f\u0430\u043a \u201e\u043a\u044a\u043c \u0441\u0438\u043b\u0430\u0442\u0430\u201c."
 
     goto :goto_12
 
-    .line 168
+    .line 169
     :cond_23
     const-string v0, "Another program was running on the pad \u2014 it is stopped. Tap Back, then to the strength again."
 
     goto :goto_12
 
-    .line 170
+    .line 171
     :cond_26
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iput-boolean v3, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->mine:Z
 
-    .line 171
+    .line 172
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iput-boolean v3, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->live:Z
 
-    .line 172
+    .line 173
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iput-boolean v3, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->libTab:Z
 
-    .line 173
+    .line 174
     invoke-virtual {p0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->siteOf(I)I
 
     move-result v2
@@ -1070,17 +1097,17 @@
 
     move-result v2
 
-    .line 174
+    .line 175
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iput v2, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->program:I
 
-    .line 175
+    .line 176
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iput p2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->minutes:I
 
-    .line 176
+    .line 177
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->prefs:Landroid/content/SharedPreferences;
@@ -1113,7 +1140,7 @@
 
     const-string v4, "live"
 
-    .line 177
+    .line 178
     invoke-interface {v2, v4, v3}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v2
@@ -1126,27 +1153,27 @@
 
     invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 178
+    .line 179
     iput-boolean v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->begun:Z
 
-    .line 179
+    .line 180
     iput-boolean v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->ended:Z
 
-    .line 180
+    .line 181
     const-wide/16 v4, 0x0
 
     move v2, v3
 
-    .line 182
+    .line 183
     :goto_76
     if-ge v2, v0, :cond_b5
 
-    .line 183
+    .line 184
     invoke-direct {p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->pad(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
     move-result-object v6
 
-    .line 184
+    .line 185
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->siteOf(I)I
 
     move-result v7
@@ -1155,12 +1182,12 @@
 
     move-result v7
 
-    .line 185
+    .line 186
     invoke-static {v7, p2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->build(II)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;
 
     move-result-object v8
 
-    .line 186
+    .line 187
     iget-object v9, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->timeline:[Lcom/isaigu/gymapp/wearable/face/FaceTimeline;
 
     invoke-static {v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->fullUs(I)I
@@ -1173,7 +1200,7 @@
 
     aput-object v10, v9, v2
 
-    .line 187
+    .line 188
     invoke-virtual {v8}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->ms()D
 
     move-result-wide v10
@@ -1184,10 +1211,10 @@
 
     move-result-wide v4
 
-    .line 188
+    .line 189
     if-eqz v6, :cond_b2
 
-    .line 189
+    .line 190
     iget-object v6, v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v6, v6, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
@@ -1206,13 +1233,13 @@
 
     invoke-virtual {v6, v7, v8}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->start(Ljava/lang/String;[B)V
 
-    .line 182
+    .line 183
     :cond_b2
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_76
 
-    .line 192
+    .line 193
     :cond_b5
     :goto_b5
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->timeline:[Lcom/isaigu/gymapp/wearable/face/FaceTimeline;
@@ -1221,35 +1248,35 @@
 
     if-ge v0, v2, :cond_c1
 
-    .line 193
+    .line 194
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->timeline:[Lcom/isaigu/gymapp/wearable/face/FaceTimeline;
 
     aput-object v1, v2, v0
 
-    .line 192
+    .line 193
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_b5
 
-    .line 195
+    .line 196
     :cond_c1
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iput-wide v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->lengthMs:J
 
-    .line 196
+    .line 197
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     iput-boolean v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->finished:Z
 
-    .line 197
+    .line 198
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->render()V
 
     move-object v0, v1
 
-    .line 198
+    .line 199
     goto/16 :goto_12
 .end method
 
@@ -1257,7 +1284,7 @@
     .registers 2
 
     .prologue
-    .line 57
+    .line 58
     sget-object v0, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->BLUETENS:[I
 
     return-object v0
@@ -1267,7 +1294,7 @@
     .registers 2
 
     .prologue
-    .line 249
+    .line 268
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->begun:Z
 
     if-eqz v0, :cond_c
@@ -1293,10 +1320,10 @@
     .registers 2
 
     .prologue
-    .line 118
+    .line 119
     iput p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->program:I
 
-    .line 119
+    .line 120
     return-void
 .end method
 
@@ -1306,12 +1333,12 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 210
+    .line 219
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->channels()I
 
-    move-result v2
+    move-result v3
 
-    .line 211
+    .line 220
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->begun:Z
 
     if-nez v0, :cond_11
@@ -1322,100 +1349,110 @@
 
     if-eqz v0, :cond_11
 
-    if-nez v2, :cond_12
+    if-nez v3, :cond_12
 
-    .line 226
+    .line 241
     :cond_11
     :goto_11
     return-void
 
-    .line 214
+    .line 223
     :cond_12
-    const/16 v0, 0x14
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->widthMin()I
 
-    const/16 v3, 0x96
+    move-result v0
 
-    invoke-static {v3, p1}, Ljava/lang/Math;->min(II)I
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->widthMax()I
 
-    move-result v3
+    move-result v2
 
-    invoke-static {v0, v3}, Ljava/lang/Math;->max(II)I
+    invoke-static {v2, p1}, Ljava/lang/Math;->min(II)I
+
+    move-result v2
+
+    invoke-static {v0, v2}, Ljava/lang/Math;->max(II)I
 
     move-result v0
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->widthUs:I
 
-    .line 215
+    .line 224
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->altName:Z
 
-    if-nez v0, :cond_8c
+    if-nez v0, :cond_93
 
     const/4 v0, 0x1
 
-    :goto_25
+    :goto_29
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->altName:Z
 
-    .line 216
-    :goto_27
-    if-ge v1, v2, :cond_91
+    move v2, v1
 
-    .line 217
-    invoke-direct {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->pad(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
+    .line 225
+    :goto_2c
+    if-ge v2, v3, :cond_b4
 
-    move-result-object v0
-
-    .line 218
-    iget v3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->program:I
-
-    invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->siteOf(I)I
-
-    move-result v4
-
-    invoke-static {v3, v4, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->padProgram(III)I
-
-    move-result v3
-
-    .line 219
-    iget v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->minutes:I
-
-    invoke-static {v3, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->build(II)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;
+    .line 226
+    invoke-direct {p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->pad(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
     move-result-object v4
 
-    invoke-static {v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->fullUs(I)I
+    .line 227
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->program:I
 
-    move-result v3
+    invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->siteOf(I)I
+
+    move-result v1
+
+    invoke-static {v0, v1, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->padProgram(III)I
+
+    move-result v1
+
+    .line 229
+    const/16 v0, 0xc
+
+    if-ne v1, v0, :cond_95
+
+    .line 230
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->minutes:I
 
     iget v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->widthUs:I
 
-    invoke-static {v4, v3, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->withWidth(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;II)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;
+    div-int/lit16 v5, v5, 0x3e8
 
-    move-result-object v3
+    invoke-static {v0, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->aussie(II)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;
 
-    .line 220
-    iget-object v4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->timeline:[Lcom/isaigu/gymapp/wearable/face/FaceTimeline;
+    move-result-object v0
 
-    iget v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->widthUs:I
+    .line 231
+    iget-object v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->timeline:[Lcom/isaigu/gymapp/wearable/face/FaceTimeline;
 
-    invoke-static {v3, v5}, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->of(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;I)Lcom/isaigu/gymapp/wearable/face/FaceTimeline;
+    invoke-static {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->fullUs(I)I
 
-    move-result-object v5
+    move-result v1
 
-    aput-object v5, v4, v1
+    invoke-static {v0, v1}, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->of(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;I)Lcom/isaigu/gymapp/wearable/face/FaceTimeline;
 
-    .line 221
-    if-eqz v0, :cond_89
+    move-result-object v1
 
-    iget-object v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
+    aput-object v1, v5, v2
 
-    iget-object v4, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
+    move-object v1, v0
 
-    iget-boolean v4, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->running:Z
+    .line 236
+    :goto_57
+    if-eqz v4, :cond_8f
 
-    if-eqz v4, :cond_89
+    iget-object v0, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
-    .line 222
-    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
+    iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
+
+    iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->running:Z
+
+    if-eqz v0, :cond_8f
+
+    .line 237
+    iget-object v0, v4, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-object v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->shell:Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;
 
@@ -1431,11 +1468,11 @@
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->altName:Z
 
-    if-eqz v0, :cond_8e
+    if-eqz v0, :cond_b1
 
     const-string v0, "A"
 
-    :goto_70
+    :goto_76
     invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -1450,36 +1487,71 @@
 
     move-result-object v0
 
-    invoke-virtual {v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->build()Ljava/lang/String;
+    invoke-virtual {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->build()Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v1
 
-    invoke-static {v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ascii(Ljava/lang/String;)[B
+    invoke-static {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->ascii(Ljava/lang/String;)[B
 
-    move-result-object v3
+    move-result-object v1
 
-    invoke-virtual {v4, v0, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->swap(Ljava/lang/String;[B)V
-
-    .line 216
-    :cond_89
-    add-int/lit8 v1, v1, 0x1
-
-    goto :goto_27
-
-    :cond_8c
-    move v0, v1
-
-    .line 215
-    goto :goto_25
-
-    .line 222
-    :cond_8e
-    const-string v0, "B"
-
-    goto :goto_70
+    invoke-virtual {v4, v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensShell;->swap(Ljava/lang/String;[B)V
 
     .line 225
-    :cond_91
+    :cond_8f
+    add-int/lit8 v1, v2, 0x1
+
+    move v2, v1
+
+    goto :goto_2c
+
+    :cond_93
+    move v0, v1
+
+    .line 224
+    goto :goto_29
+
+    .line 233
+    :cond_95
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->minutes:I
+
+    invoke-static {v1, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->build(II)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;
+
+    move-result-object v0
+
+    invoke-static {v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->fullUs(I)I
+
+    move-result v1
+
+    iget v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->widthUs:I
+
+    invoke-static {v0, v1, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->withWidth(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;II)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;
+
+    move-result-object v0
+
+    .line 234
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->timeline:[Lcom/isaigu/gymapp/wearable/face/FaceTimeline;
+
+    iget v5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->widthUs:I
+
+    invoke-static {v0, v5}, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->of(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;I)Lcom/isaigu/gymapp/wearable/face/FaceTimeline;
+
+    move-result-object v5
+
+    aput-object v5, v1, v2
+
+    move-object v1, v0
+
+    goto :goto_57
+
+    .line 237
+    :cond_b1
+    const-string v0, "B"
+
+    goto :goto_76
+
+    .line 240
+    :cond_b4
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -1495,12 +1567,12 @@
     .registers 5
 
     .prologue
-    .line 100
+    .line 101
     invoke-direct {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->sites()[I
 
     move-result-object v0
 
-    .line 101
+    .line 102
     const/4 v1, 0x0
 
     array-length v2, v0
@@ -1524,7 +1596,7 @@
     .registers 3
 
     .prologue
-    .line 105
+    .line 106
     add-int/lit8 v0, p1, 0x1
 
     invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
@@ -1538,12 +1610,12 @@
     .registers 3
 
     .prologue
-    .line 241
+    .line 260
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->begun:Z
 
-    .line 242
+    .line 261
     return-void
 .end method
 
@@ -1551,7 +1623,7 @@
     .registers 4
 
     .prologue
-    .line 289
+    .line 308
     const/4 v0, 0x0
 
     invoke-direct {p0, v0, p1, p2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->stateOf(IJ)Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;
@@ -1565,20 +1637,20 @@
     .registers 5
 
     .prologue
-    .line 150
+    .line 151
     invoke-direct {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->pad(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
     move-result-object v0
 
-    .line 151
+    .line 152
     if-eqz v0, :cond_b
 
-    .line 152
+    .line 153
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v1, v0, p2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->step(Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;I)V
 
-    .line 154
+    .line 155
     :cond_b
     return-void
 .end method
@@ -1587,12 +1659,12 @@
     .registers 2
 
     .prologue
-    .line 265
+    .line 284
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->page:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->stopAll()V
 
-    .line 266
+    .line 285
     return-void
 .end method
 
@@ -1600,7 +1672,7 @@
     .registers 3
 
     .prologue
-    .line 269
+    .line 288
     if-eqz p1, :cond_5
 
     const-string v0, "\u25a0  \u041a\u0440\u0430\u0439"
@@ -1618,12 +1690,12 @@
     .registers 4
 
     .prologue
-    .line 136
+    .line 137
     invoke-direct {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->pad(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
     move-result-object v0
 
-    .line 137
+    .line 138
     if-eqz v0, :cond_15
 
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
@@ -1653,17 +1725,41 @@
     .registers 5
 
     .prologue
-    .line 202
+    .line 208
+    invoke-direct {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->carrier()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_10
+
+    .line 209
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->widthUs:I
 
-    if-lez v0, :cond_7
+    if-lez v0, :cond_d
 
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->widthUs:I
 
-    :goto_6
+    .line 211
+    :goto_c
     return v0
 
-    :cond_7
+    .line 209
+    :cond_d
+    const/16 v0, 0xfa0
+
+    goto :goto_c
+
+    .line 211
+    :cond_10
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->widthUs:I
+
+    if-lez v0, :cond_17
+
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->widthUs:I
+
+    goto :goto_c
+
+    :cond_17
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->program:I
 
     const/4 v1, 0x0
@@ -1690,25 +1786,71 @@
 
     move-result v0
 
-    goto :goto_6
+    goto :goto_c
+.end method
+
+.method public widthMax()I
+    .registers 2
+
+    .prologue
+    .line 248
+    invoke-direct {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->carrier()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_9
+
+    const/16 v0, 0xfa0
+
+    :goto_8
+    return v0
+
+    :cond_9
+    const/16 v0, 0x96
+
+    goto :goto_8
 .end method
 
 .method public widthMin()I
     .registers 2
 
     .prologue
-    .line 229
+    .line 244
+    invoke-direct {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->carrier()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_9
+
+    const/16 v0, 0x7d0
+
+    :goto_8
+    return v0
+
+    :cond_9
     const/16 v0, 0x14
 
-    return v0
+    goto :goto_8
 .end method
 
 .method public widthStep()I
     .registers 2
 
     .prologue
-    .line 233
+    .line 252
+    invoke-direct {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensFace;->carrier()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_9
+
+    const/16 v0, 0x3e8
+
+    :goto_8
+    return v0
+
+    :cond_9
     const/4 v0, 0x5
 
-    return v0
+    goto :goto_8
 .end method

@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 1360
+    .line 1368
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1361
+    .line 1369
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$WidthTap;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
-    .line 1362
+    .line 1370
     iput p2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$WidthTap;->d:I
 
-    .line 1363
+    .line 1371
     return-void
 .end method
 
@@ -47,16 +47,16 @@
     .registers 4
 
     .prologue
-    .line 1367
+    .line 1375
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 1368
+    .line 1376
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$WidthTap;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     iget v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$WidthTap;->d:I
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->stepWidth(I)V
 
-    .line 1369
+    .line 1377
     return-void
 .end method

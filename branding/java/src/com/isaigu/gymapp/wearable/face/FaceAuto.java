@@ -118,6 +118,10 @@ public final class FaceAuto implements FaceDevice {
         return AutoSession.FACE_PW_MIN;
     }
 
+    public int widthMax() {
+        return AutoSession.FACE_PW_MAX;
+    }
+
     public int widthStep() {
         return AutoSession.FACE_PW_STEP;
     }

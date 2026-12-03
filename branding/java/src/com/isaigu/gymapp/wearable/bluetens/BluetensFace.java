@@ -38,6 +38,7 @@ public final class BluetensFace implements FaceDevice {
             case BluetensPrograms.CHIN: return BluetensPrograms.CHIN_US;
             case BluetensPrograms.FACE_RELAX: return BluetensPrograms.RELAX_US;
             case BluetensPrograms.JAW: return BluetensPrograms.JAW_US;
+            case BluetensPrograms.AUSSIE: return BluetensPrograms.AUSSIE_US * BluetensPrograms.AUSSIE_MS_MAX;
             default: return BluetensPrograms.FACE_US;
         }
     }
@@ -46,7 +47,7 @@ public final class BluetensFace implements FaceDevice {
     static boolean isFace(int p) {
         return p == BluetensPrograms.FACE || p == BluetensPrograms.FACE_TONE || p == BluetensPrograms.CHIN
                 || p == BluetensPrograms.FACE_DRAIN || p == BluetensPrograms.FACE_DRAIN_B
-                || p == BluetensPrograms.FACE_RELAX || p == BluetensPrograms.JAW;
+                || p == BluetensPrograms.FACE_RELAX || p == BluetensPrograms.JAW || p == BluetensPrograms.AUSSIE;
     }
 
     public int kind() {
@@ -198,7 +199,15 @@ public final class BluetensFace implements FaceDevice {
         return null;
     }
 
+    private boolean carrier() {
+        return FaceProgram.get(program).carrier();
+    }
+
+    /** The pulse, µs — or, for the Aussie current, the burst, µs (2000–4000). */
     public int width() {
+        if (carrier()) {
+            return widthUs > 0 ? widthUs : BluetensPrograms.AUSSIE_MS_MAX * 1000;
+        }
         return widthUs > 0 ? widthUs : fullUs(padProgram(program, siteOf(0), Math.max(1, channels())));
     }
 
@@ -211,13 +220,19 @@ public final class BluetensFace implements FaceDevice {
         if (begun || !page.running || n == 0) {
             return;
         }
-        widthUs = Math.max(BluetensPrograms.FACE_PW_MIN, Math.min(BluetensPrograms.FACE_PW_MAX, us));
+        widthUs = Math.max(widthMin(), Math.min(widthMax(), us));
         altName = !altName;
         for (int ch = 0; ch < n; ch++) {
             BluetensScreen.Pad pad = pad(ch);
             int file = padProgram(program, siteOf(ch), n);
-            BluetensLok l = BluetensPrograms.withWidth(BluetensPrograms.build(file, minutes), fullUs(file), widthUs);
-            timeline[ch] = FaceTimeline.of(l, widthUs);
+            BluetensLok l;
+            if (file == BluetensPrograms.AUSSIE) {
+                l = BluetensPrograms.aussie(minutes, widthUs / 1000);
+                timeline[ch] = FaceTimeline.of(l, fullUs(file));
+            } else {
+                l = BluetensPrograms.withWidth(BluetensPrograms.build(file, minutes), fullUs(file), widthUs);
+                timeline[ch] = FaceTimeline.of(l, widthUs);
+            }
             if (pad != null && pad.link.shell.running) {
                 pad.link.shell.swap("XF" + (altName ? "A" : "B") + widthUs, BluetensShell.ascii(l.build()));
             }
@@ -226,11 +241,15 @@ public final class BluetensFace implements FaceDevice {
     }
 
     public int widthMin() {
-        return BluetensPrograms.FACE_PW_MIN;
+        return carrier() ? BluetensPrograms.AUSSIE_MS_MIN * 1000 : BluetensPrograms.FACE_PW_MIN;
+    }
+
+    public int widthMax() {
+        return carrier() ? BluetensPrograms.AUSSIE_MS_MAX * 1000 : BluetensPrograms.FACE_PW_MAX;
     }
 
     public int widthStep() {
-        return BluetensPrograms.FACE_PW_STEP;
+        return carrier() ? 1000 : BluetensPrograms.FACE_PW_STEP;
     }
 
     public boolean canStart() {

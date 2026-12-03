@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 1299
+    .line 1307
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1300
+    .line 1308
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Next;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
-    .line 1301
+    .line 1309
     iput p2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Next;->to:I
 
-    .line 1302
+    .line 1310
     return-void
 .end method
 
@@ -47,18 +47,18 @@
     .registers 4
 
     .prologue
-    .line 1306
+    .line 1314
     invoke-virtual {p1}, Landroid/view/View;->isEnabled()Z
 
     move-result v0
 
     if-nez v0, :cond_7
 
-    .line 1310
+    .line 1318
     :goto_6
     return-void
 
-    .line 1309
+    .line 1317
     :cond_7
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Next;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 

@@ -675,15 +675,17 @@ public final class FaceStudio {
             c.setPadding(dp(14), dp(8), dp(8), dp(8));
             c.setBackgroundDrawable(XemsUi.rounded(XemsUi.SURFACE, dp(14), XemsUi.STROKE, dp(1)));
             LinearLayout txt = XemsUi.vertical(a);
-            txt.addView(XemsUi.text(a, tr("Импулс", "Pulse"), 15, XemsUi.TEXT, true));
-            txt.addView(XemsUi.text(a, tr("Боли в дълбочина? Намали импулса и добави сила.",
+            boolean burst = prog().carrier();
+            txt.addView(XemsUi.text(a, burst ? tr("Пакет · 1 kHz", "Burst · 1 kHz") : tr("Импулс", "Pulse"), 15, XemsUi.TEXT, true));
+            txt.addView(XemsUi.text(a, burst ? tr("4 ms — най-силно свиване · 2 ms — най-меко.", "4 ms — the strongest · 2 ms — the softest.")
+                    : tr("Боли в дълбочина? Намали импулса и добави сила.",
                     "Deep ache? Narrow the pulse and add strength."), 13, XemsUi.MUTED, false));
             c.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             TextView minus = XemsUi.iconButton(a, "−", XemsUi.CARD, XemsUi.TEXT, 44);
             TextView plus = XemsUi.iconButton(a, "+", XemsUi.CARD, XemsUi.TEXT, 44);
             minus.setOnClickListener(new WidthTap(this, -dev.widthStep()));
             plus.setOnClickListener(new WidthTap(this, dev.widthStep()));
-            widthValue = XemsUi.text(a, dev.width() + " µs", 17, XemsUi.TEXT, true);
+            widthValue = XemsUi.text(a, widthText(), 17, XemsUi.TEXT, true);
             widthValue.setGravity(Gravity.CENTER);
             c.addView(minus, new LinearLayout.LayoutParams(dp(44), dp(44)));
             c.addView(widthValue, new LinearLayout.LayoutParams(dp(86), ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -692,14 +694,19 @@ public final class FaceStudio {
         }
 
         void stepWidth(int d) {
-            int w = Math.max(dev.widthMin(), Math.min(150, dev.width() + d));
+            int w = Math.max(dev.widthMin(), Math.min(dev.widthMax(), dev.width() + d));
             if (w == dev.width()) {
                 return;
             }
             dev.setWidth(w);
             if (widthValue != null) {
-                widthValue.setText(dev.width() + " µs");
+                widthValue.setText(widthText());
             }
+        }
+
+        /** "100 µs", or the Aussie burst "4 ms". */
+        String widthText() {
+            return prog().carrier() ? dev.width() / 1000 + " ms" : dev.width() + " µs";
         }
 
         /** A site's share: "F3 назолабиална · лява   − 90 % +". */
@@ -736,7 +743,8 @@ public final class FaceStudio {
          *  device), the jaw 15, the rest 10. */
         int minutes() {
             switch (program) {
-                case FaceProgram.LIFT: return stats().week >= 3 ? 20 : 10;
+                case FaceProgram.LIFT:
+                case FaceProgram.AUSSIE: return stats().week >= 3 ? 20 : 10;
                 case FaceProgram.RELAX: return 20;
                 case FaceProgram.JAW_RELAX: return 15;
                 default: return 10;

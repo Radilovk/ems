@@ -316,6 +316,30 @@ part % × strength, no finer register), so ~4 master taps were one real step (em
 strength step, one tap moves the master by the smallest amount that changes the sent unit, and the studio shows the
 real unit (1, 2, 3 …). Finer than one unit needs the face connector's own attenuation (open item 1: mA per unit).
 
+## 14. Aussie lift — the kilohertz current on Bluetens (owner, 2026-12-03; 1.1.638-ai)
+Owner: "Разрешавам австралийския ток, приложен в правилен вариант… не може да изключваш нищо автоматично." The §12
+rule "any face pulse ≤ 150 µs" is about **one wide pulse at a low rate** (it reaches the periosteum); a 1 kHz burst is a
+different current and has its own limits below.
+- **The current (Ward et al.; 2024 crossover RCT):** a 1 kHz carrier in 2–4 ms bursts, 50 bursts a second (10–20 %
+  duty). 4 ms (20 %) gave the most torque, the shorter bursts less discomfort; the low skin impedance at 1 kHz and the
+  nerve summing the burst like one long pulse give a full contraction with a softer feel than low-frequency pulses.
+  Limb muscles only — on the face: ●●○ (the mechanism, not a facial trial).
+- **On the pad** (`BluetensPrograms.AUSSIE`, file `XAUS…`; `aussie(minutes, ms)`): F1000, `C` = burst ms (1 pulse per
+  ms), `I` = 20 − C, pulse 250 µs (= the manual editor's `BluetensProgram.BURST_US_MAX`, so one cap for both — the
+  pulse ends well inside its 1 ms period). The vendor's own files already run 1200 Hz bursts (70–100 µs, 4–9 pulses),
+  so the firmware makes kHz bursts. A true sine carrier is not possible (the pad makes rectangular pulses).
+- **Rhythm = the lift's:** wake-up 2 min in 2 ms bursts, 2 s : 8 s; work in the chosen burst (default 4 ms) 3 s : 6 s;
+  let-go 2 min in 2 ms bursts. Soft rise / fall per hold: 1 ms at half width → full width → +1 ms per 0.1 s.
+- **Studio:** procedure `FaceProgram.AUSSIE` "Aussie лифтинг" (Bluetens only — `FaceProgram.BLUETENS`; the suit tops out at
+  120 Hz), cheek pads as the lift, course as the lift (12 weeks, 10 → 20 min). The width stepper becomes
+  **„Пакет · 1 kHz“ 2 / 3 / 4 ms** (`FaceDevice.widthMax`, `FaceProgram.carrier()`); `FaceTimeline` draws a burst train as
+  one contraction at the burst rate.
+- **Tests:** `bash scripts/bluetens/run.sh` → `faceAussie()`: carrier only 1000 Hz, bursts 1–4 ms every 20 ms, pulse ≤ the
+  editor's cap, holds 3 s (2 s wake / let-go) with rest ≥ 2×, work bursts as chosen, length per minutes, the editor and
+  the face file share their numbers.
+- Open: the scope (item 1 below) tells whether 250 µs is one phase or the whole pulse — if one phase with room in the
+  period, the cap can rise towards a fuller carrier.
+
 ## 13. Open
 1. Strength → mA for both units (0.5–1 kΩ, USB scope, 100 µs) → a hard face cap; tells whether "µs" is one phase,
    and whether Bluetens really gives 20–45 µs pulses.

@@ -71,26 +71,26 @@
     .registers 19
 
     .prologue
-    .line 84
+    .line 93
     invoke-static {p1, p2}, Ljava/lang/Math;->round(D)J
 
     move-result-wide v4
 
-    .line 85
+    .line 94
     invoke-static {p3, p4}, Ljava/lang/Math;->round(D)J
 
     move-result-wide v6
 
-    .line 86
+    .line 95
     cmp-long v2, v6, v4
 
     if-gtz v2, :cond_d
 
-    .line 100
+    .line 109
     :goto_c
     return-void
 
-    .line 89
+    .line 98
     :cond_d
     iget v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->n:I
 
@@ -166,7 +166,7 @@
 
     sub-float v2, v2, p5
 
-    .line 90
+    .line 99
     invoke-static {v2}, Ljava/lang/Math;->abs(F)F
 
     move-result v2
@@ -179,7 +179,7 @@
 
     if-gez v2, :cond_6b
 
-    .line 91
+    .line 100
     :cond_5d
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->end:[J
 
@@ -191,7 +191,7 @@
 
     goto :goto_c
 
-    .line 89
+    .line 98
     :cond_66
     const/4 v2, 0x0
 
@@ -204,7 +204,7 @@
 
     goto :goto_32
 
-    .line 94
+    .line 103
     :cond_6b
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->start:[J
 
@@ -212,21 +212,21 @@
 
     aput-wide v4, v2, v3
 
-    .line 95
+    .line 104
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->end:[J
 
     iget v3, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->n:I
 
     aput-wide v6, v2, v3
 
-    .line 96
+    .line 105
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->level:[F
 
     iget v3, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->n:I
 
     aput p5, v2, v3
 
-    .line 97
+    .line 106
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->phase:[B
 
     iget v3, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->n:I
@@ -237,7 +237,7 @@
 
     aput-byte v4, v2, v3
 
-    .line 98
+    .line 107
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->hz:[S
 
     iget v3, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->n:I
@@ -248,7 +248,7 @@
 
     aput-short v4, v2, v3
 
-    .line 99
+    .line 108
     iget v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->n:I
 
     add-int/lit8 v2, v2, 0x1
@@ -262,12 +262,12 @@
     .registers 15
 
     .prologue
-    .line 164
+    .line 173
     new-instance v3, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;
 
     invoke-direct {v3}, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;-><init>()V
 
-    .line 165
+    .line 174
     const/4 v0, 0x1
 
     invoke-static {v0, p2}, Ljava/lang/Math;->max(II)I
@@ -280,7 +280,7 @@
 
     mul-long/2addr v4, v0
 
-    .line 166
+    .line 175
     const/4 v0, 0x0
 
     invoke-static {v0, p3}, Ljava/lang/Math;->max(II)I
@@ -295,7 +295,7 @@
 
     add-long v6, v4, v0
 
-    .line 167
+    .line 176
     const-wide/16 v0, 0x0
 
     cmp-long v0, v6, v0
@@ -308,11 +308,11 @@
 
     rem-long/2addr v0, v6
 
-    .line 168
+    .line 177
     :goto_23
     iput p6, v3, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->hz:I
 
-    .line 169
+    .line 178
     cmp-long v2, v0, v4
 
     if-gez v2, :cond_51
@@ -322,15 +322,15 @@
     :goto_2a
     iput-boolean v2, v3, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->on:Z
 
-    .line 170
+    .line 179
     iget-boolean v2, v3, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->on:Z
 
     if-eqz v2, :cond_62
 
-    .line 171
+    .line 180
     const/high16 v2, 0x3f800000    # 1.0f
 
-    .line 172
+    .line 181
     if-lez p4, :cond_53
 
     int-to-long v6, p4
@@ -339,14 +339,14 @@
 
     if-gez v6, :cond_53
 
-    .line 173
+    .line 182
     long-to-float v2, v0
 
     int-to-float v6, p4
 
     div-float/2addr v2, v6
 
-    .line 177
+    .line 186
     :cond_3c
     :goto_3c
     const/4 v6, 0x0
@@ -363,28 +363,28 @@
 
     iput v2, v3, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->level:F
 
-    .line 178
+    .line 187
     sub-long v0, v4, v0
 
     iput-wide v0, v3, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->leftMs:J
 
-    .line 182
+    .line 191
     :goto_4d
     return-object v3
 
-    .line 167
+    .line 176
     :cond_4e
     const-wide/16 v0, 0x0
 
     goto :goto_23
 
-    .line 169
+    .line 178
     :cond_51
     const/4 v2, 0x0
 
     goto :goto_2a
 
-    .line 174
+    .line 183
     :cond_53
     if-lez p5, :cond_3c
 
@@ -396,7 +396,7 @@
 
     if-lez v6, :cond_3c
 
-    .line 175
+    .line 184
     sub-long v6, v4, v0
 
     long-to-float v2, v6
@@ -407,7 +407,7 @@
 
     goto :goto_3c
 
-    .line 180
+    .line 189
     :cond_62
     sub-long v0, v6, v0
 
@@ -417,7 +417,7 @@
 .end method
 
 .method public static of(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;I)Lcom/isaigu/gymapp/wearable/face/FaceTimeline;
-    .registers 22
+    .registers 24
 
     .prologue
     .line 45
@@ -552,7 +552,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_10b
+    if-eqz v2, :cond_167
 
     invoke-interface/range {v16 .. v16}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -561,7 +561,7 @@
     check-cast v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     .line 58
-    if-nez v12, :cond_dd
+    if-nez v12, :cond_e7
 
     move-object/from16 v0, p0
 
@@ -573,7 +573,7 @@
 
     const/4 v7, 0x1
 
-    if-le v6, v7, :cond_dd
+    if-le v6, v7, :cond_e7
 
     const/4 v9, 0x0
 
@@ -586,7 +586,7 @@
     :goto_7d
     iget v6, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->repeat:I
 
-    if-ge v13, v6, :cond_106
+    if-ge v13, v6, :cond_162
 
     .line 60
     iget-object v6, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->blocks:Ljava/util/List;
@@ -596,11 +596,12 @@
     move-result-object v17
 
     :cond_87
+    :goto_87
     invoke-interface/range {v17 .. v17}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v6
 
-    if-eqz v6, :cond_f0
+    if-eqz v6, :cond_14c
 
     invoke-interface/range {v17 .. v17}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -611,16 +612,135 @@
     check-cast v11, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
     .line 61
+    iget v6, v11, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;->freq10:I
+
+    const/16 v7, 0x1388
+
+    if-lt v6, v7, :cond_f8
+
+    iget v6, v11, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;->interval:I
+
+    if-lez v6, :cond_f8
+
+    iget v6, v11, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;->interval:I
+
+    const/16 v7, 0x32
+
+    if-ge v6, v7, :cond_f8
+
+    .line 63
+    const-wide v6, 0x40c3880000000000L    # 10000.0
+
+    iget v8, v11, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;->freq10:I
+
+    int-to-double v0, v8
+
+    move-wide/from16 v18, v0
+
+    div-double v6, v6, v18
+
+    iget v8, v11, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;->cluster:I
+
+    int-to-double v0, v8
+
+    move-wide/from16 v18, v0
+
+    mul-double v6, v6, v18
+
+    iget v8, v11, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;->interval:I
+
+    int-to-double v0, v8
+
+    move-wide/from16 v18, v0
+
+    add-double v18, v18, v6
+
+    .line 64
+    iget v6, v11, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;->repeat:I
+
+    int-to-double v6, v6
+
+    mul-double v20, v18, v6
+
+    .line 65
+    const/high16 v6, 0x3f800000    # 1.0f
+
+    iget v7, v11, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;->impulse:I
+
+    iget v8, v11, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;->cluster:I
+
+    mul-int/2addr v7, v8
+
+    int-to-float v7, v7
+
+    move/from16 v0, p1
+
+    int-to-float v8, v0
+
+    div-float/2addr v7, v8
+
+    invoke-static {v6, v7}, Ljava/lang/Math;->min(FF)F
+
+    move-result v8
+
+    .line 66
+    add-double v6, v4, v20
+
+    const-wide v10, 0x408f400000000000L    # 1000.0
+
+    div-double v10, v10, v18
+
+    invoke-static {v10, v11}, Ljava/lang/Math;->round(D)J
+
+    move-result-wide v10
+
+    long-to-int v10, v10
+
+    invoke-direct/range {v3 .. v10}, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->add(DDFII)V
+
+    .line 67
+    add-double v4, v4, v20
+
+    .line 68
+    goto :goto_87
+
+    .line 58
+    :cond_e7
+    if-ne v12, v15, :cond_f6
+
+    move-object/from16 v0, p0
+
+    iget-object v6, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->sections:Ljava/util/List;
+
+    invoke-interface {v6}, Ljava/util/List;->size()I
+
+    move-result v6
+
+    const/4 v7, 0x2
+
+    if-le v6, v7, :cond_f6
+
+    const/4 v9, 0x2
+
+    goto :goto_7b
+
+    :cond_f6
+    const/4 v9, 0x1
+
+    goto :goto_7b
+
+    .line 70
+    :cond_f8
     const/4 v6, 0x0
 
     move v14, v6
 
-    :goto_96
+    :goto_fa
     iget v6, v11, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;->repeat:I
 
     if-ge v14, v6, :cond_87
 
-    .line 62
+    .line 71
     const-wide v6, 0x40c3880000000000L    # 10000.0
 
     iget v8, v11, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;->freq10:I
@@ -639,15 +759,20 @@
 
     mul-double v18, v18, v6
 
-    .line 63
+    .line 72
     iget v6, v11, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;->freq10:I
 
-    div-int/lit8 v10, v6, 0xa
+    const/16 v7, 0x1388
 
-    .line 64
+    if-lt v6, v7, :cond_145
+
+    const/16 v10, 0x32
+
+    .line 73
+    :goto_119
     const/16 v6, 0x14
 
-    if-lt v10, v6, :cond_ee
+    if-lt v10, v6, :cond_14a
 
     const/high16 v6, 0x3f800000    # 1.0f
 
@@ -665,21 +790,21 @@
 
     move-result v8
 
-    .line 65
-    :goto_c2
+    .line 74
+    :goto_12a
     add-double v6, v4, v18
 
     invoke-direct/range {v3 .. v10}, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->add(DDFII)V
 
-    .line 66
+    .line 75
     add-double v4, v4, v18
 
-    .line 67
+    .line 76
     iget v6, v11, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;->interval:I
 
-    if-lez v6, :cond_d9
+    if-lez v6, :cond_141
 
-    .line 68
+    .line 77
     iget v6, v11, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;->interval:I
 
     int-to-double v6, v6
@@ -690,59 +815,42 @@
 
     invoke-direct/range {v3 .. v10}, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->add(DDFII)V
 
-    .line 69
+    .line 78
     iget v6, v11, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;->interval:I
 
     int-to-double v6, v6
 
     add-double/2addr v4, v6
 
-    .line 61
-    :cond_d9
+    .line 70
+    :cond_141
     add-int/lit8 v6, v14, 0x1
 
     move v14, v6
 
-    goto :goto_96
+    goto :goto_fa
 
-    .line 58
-    :cond_dd
-    if-ne v12, v15, :cond_ec
+    .line 72
+    :cond_145
+    iget v6, v11, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;->freq10:I
 
-    move-object/from16 v0, p0
+    div-int/lit8 v10, v6, 0xa
 
-    iget-object v6, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->sections:Ljava/util/List;
-
-    invoke-interface {v6}, Ljava/util/List;->size()I
-
-    move-result v6
-
-    const/4 v7, 0x2
-
-    if-le v6, v7, :cond_ec
-
-    const/4 v9, 0x2
-
-    goto :goto_7b
-
-    :cond_ec
-    const/4 v9, 0x1
-
-    goto :goto_7b
-
-    .line 64
-    :cond_ee
-    const/4 v8, 0x0
-
-    goto :goto_c2
+    goto :goto_119
 
     .line 73
-    :cond_f0
+    :cond_14a
+    const/4 v8, 0x0
+
+    goto :goto_12a
+
+    .line 82
+    :cond_14c
     iget v6, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->interval:I
 
-    if-lez v6, :cond_101
+    if-lez v6, :cond_15d
 
-    .line 74
+    .line 83
     iget v6, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->interval:I
 
     int-to-double v6, v6
@@ -755,7 +863,7 @@
 
     invoke-direct/range {v3 .. v10}, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->add(DDFII)V
 
-    .line 75
+    .line 84
     iget v6, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->interval:I
 
     int-to-double v6, v6
@@ -763,24 +871,24 @@
     add-double/2addr v4, v6
 
     .line 59
-    :cond_101
+    :cond_15d
     add-int/lit8 v6, v13, 0x1
 
     move v13, v6
 
     goto/16 :goto_7d
 
-    .line 78
-    :cond_106
+    .line 87
+    :cond_162
     add-int/lit8 v2, v12, 0x1
 
     move v12, v2
 
-    .line 79
+    .line 88
     goto/16 :goto_61
 
-    .line 80
-    :cond_10b
+    .line 89
+    :cond_167
     return-object v3
 .end method
 
@@ -796,20 +904,20 @@
 
     const/4 v5, 0x0
 
-    .line 108
+    .line 117
     new-instance v6, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;
 
     invoke-direct {v6}, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;-><init>()V
 
-    .line 109
+    .line 118
     iput-wide p1, v6, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->elapsedMs:J
 
-    .line 110
+    .line 119
     iget-wide v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->total:J
 
     iput-wide v2, v6, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->totalMs:J
 
-    .line 111
+    .line 120
     iget v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->n:I
 
     if-eqz v2, :cond_18
@@ -820,7 +928,7 @@
 
     if-ltz v2, :cond_27
 
-    .line 112
+    .line 121
     :cond_18
     iget-wide v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->total:J
 
@@ -831,24 +939,24 @@
     :goto_1e
     iput-boolean v0, v6, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->done:Z
 
-    .line 113
+    .line 122
     const/4 v0, 0x2
 
     iput v0, v6, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->phase:I
 
     move-object v0, v6
 
-    .line 156
+    .line 165
     :goto_24
     return-object v0
 
     :cond_25
     move v0, v1
 
-    .line 112
+    .line 121
     goto :goto_1e
 
-    .line 117
+    .line 126
     :cond_27
     iget v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->n:I
 
@@ -856,18 +964,18 @@
 
     move v4, v1
 
-    .line 118
+    .line 127
     :goto_2c
     if-ge v4, v2, :cond_42
 
-    .line 119
+    .line 128
     add-int v3, v4, v2
 
     add-int/lit8 v3, v3, 0x1
 
     ushr-int/lit8 v3, v3, 0x1
 
-    .line 120
+    .line 129
     iget-object v7, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->start:[J
 
     aget-wide v8, v7, v3
@@ -879,10 +987,10 @@
     :goto_3c
     move v4, v3
 
-    .line 125
+    .line 134
     goto :goto_2c
 
-    .line 123
+    .line 132
     :cond_3e
     add-int/lit8 v2, v3, -0x1
 
@@ -890,27 +998,27 @@
 
     goto :goto_3c
 
-    .line 126
+    .line 135
     :cond_42
     invoke-static {v1, v4}, Ljava/lang/Math;->max(II)I
 
     move-result v2
 
-    .line 127
+    .line 136
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->phase:[B
 
     aget-byte v3, v3, v2
 
     iput v3, v6, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->phase:I
 
-    .line 128
+    .line 137
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->hz:[S
 
     aget-short v3, v3, v2
 
     iput v3, v6, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->hz:I
 
-    .line 129
+    .line 138
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->level:[F
 
     aget v3, v3, v2
@@ -922,14 +1030,14 @@
     :goto_5a
     iput-boolean v0, v6, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->on:Z
 
-    .line 132
+    .line 141
     iget-boolean v0, v6, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->on:Z
 
     if-eqz v0, :cond_e0
 
     move v0, v2
 
-    .line 133
+    .line 142
     :goto_61
     add-int/lit8 v1, v0, 0x1
 
@@ -961,7 +1069,7 @@
 
     if-nez v1, :cond_84
 
-    .line 134
+    .line 143
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_61
@@ -969,10 +1077,10 @@
     :cond_82
     move v0, v1
 
-    .line 129
+    .line 138
     goto :goto_5a
 
-    .line 137
+    .line 146
     :cond_84
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->level:[F
 
@@ -980,7 +1088,7 @@
 
     move v3, v2
 
-    .line 138
+    .line 147
     :goto_89
     if-lez v3, :cond_a6
 
@@ -1008,7 +1116,7 @@
 
     if-nez v1, :cond_a6
 
-    .line 139
+    .line 148
     add-int/lit8 v3, v3, -0x1
 
     goto :goto_89
@@ -1016,11 +1124,11 @@
     :cond_a6
     move v1, v3
 
-    .line 141
+    .line 150
     :goto_a7
     if-gt v1, v0, :cond_b4
 
-    .line 142
+    .line 151
     iget-object v7, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->level:[F
 
     aget v7, v7, v1
@@ -1029,12 +1137,12 @@
 
     move-result v4
 
-    .line 141
+    .line 150
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_a7
 
-    .line 144
+    .line 153
     :cond_b4
     cmpl-float v1, v4, v5
 
@@ -1051,11 +1159,11 @@
 
     move v1, v3
 
-    .line 145
+    .line 154
     :goto_c0
     if-gt v1, v0, :cond_d5
 
-    .line 146
+    .line 155
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->hz:[S
 
     aget-short v2, v2, v1
@@ -1064,14 +1172,14 @@
 
     if-le v2, v3, :cond_d0
 
-    .line 147
+    .line 156
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->hz:[S
 
     aget-short v2, v2, v1
 
     iput v2, v6, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->hz:I
 
-    .line 145
+    .line 154
     :cond_d0
     add-int/lit8 v1, v1, 0x1
 
@@ -1080,13 +1188,13 @@
     :cond_d3
     move v1, v5
 
-    .line 144
+    .line 153
     goto :goto_bd
 
     :cond_d5
     move v2, v0
 
-    .line 155
+    .line 164
     :cond_d6
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->end:[J
 
@@ -1098,10 +1206,10 @@
 
     move-object v0, v6
 
-    .line 156
+    .line 165
     goto/16 :goto_24
 
-    .line 151
+    .line 160
     :cond_e0
     :goto_e0
     add-int/lit8 v0, v2, 0x1
@@ -1134,7 +1242,7 @@
 
     if-nez v0, :cond_d6
 
-    .line 152
+    .line 161
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_e0
@@ -1144,7 +1252,7 @@
     .registers 3
 
     .prologue
-    .line 103
+    .line 112
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline;->total:J
 
     return-wide v0

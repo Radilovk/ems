@@ -201,18 +201,18 @@
     .registers 3
 
     .prologue
-    .line 916
+    .line 924
     if-nez p0, :cond_3
 
-    .line 921
+    .line 929
     :goto_2
     return-void
 
-    .line 919
+    .line 927
     :cond_3
     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setEnabled(Z)V
 
-    .line 920
+    .line 928
     if-eqz p1, :cond_e
 
     const/high16 v0, 0x3f800000    # 1.0f
@@ -238,21 +238,21 @@
 
     const/4 v2, 0x0
 
-    .line 1028
+    .line 1036
     iget v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->step:I
 
     const/4 v1, 0x2
 
     if-ne v0, v1, :cond_24
 
-    .line 1029
+    .line 1037
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
     instance-of v0, v0, Lcom/isaigu/gymapp/wearable/face/FaceAuto;
 
     if-eqz v0, :cond_1e
 
-    .line 1030
+    .line 1038
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getStage()Lcom/isaigu/gymapp/ai/AutoSession$Stage;
 
     move-result-object v0
@@ -261,23 +261,23 @@
 
     if-ne v0, v1, :cond_18
 
-    .line 1031
+    .line 1039
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->stop()V
 
-    .line 1036
+    .line 1044
     :cond_18
     :goto_18
     iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->prepared:Z
 
-    .line 1037
+    .line 1045
     invoke-virtual {p0, v3}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->go(I)V
 
-    .line 1041
+    .line 1049
     :cond_1d
     :goto_1d
     return-void
 
-    .line 1034
+    .line 1042
     :cond_1e
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
@@ -285,13 +285,13 @@
 
     goto :goto_18
 
-    .line 1038
+    .line 1046
     :cond_24
     iget v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->step:I
 
     if-ne v0, v3, :cond_1d
 
-    .line 1039
+    .line 1047
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->go(I)V
 
     goto :goto_1d
@@ -537,32 +537,32 @@
 
     const/4 v10, 0x0
 
-    .line 794
+    .line 802
     invoke-static {}, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->bg()Z
 
     move-result v1
 
-    .line 795
+    .line 803
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->prog()Lcom/isaigu/gymapp/wearable/face/FaceProgram;
 
     move-result-object v2
 
-    .line 796
+    .line 804
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->stats()Lcom/isaigu/gymapp/wearable/face/FaceCourse$Stats;
 
     move-result-object v3
 
-    .line 797
+    .line 805
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v4
 
-    .line 798
+    .line 806
     invoke-virtual {v4, v11}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 799
+    .line 807
     const/high16 v0, 0x41f00000    # 30.0f
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
@@ -571,7 +571,7 @@
 
     invoke-virtual {v4, v10, v0, v10, v10}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 800
+    .line 808
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     const-string v5, "\u2713"
@@ -584,10 +584,10 @@
 
     move-result-object v0
 
-    .line 801
+    .line 809
     invoke-virtual {v0, v12}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 802
+    .line 810
     sget v5, Lcom/isaigu/gymapp/widget/XemsUi;->GO:I
 
     const/high16 v6, 0x42300000    # 44.0f
@@ -604,7 +604,7 @@
 
     invoke-virtual {v0, v5}, Landroid/widget/TextView;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 803
+    .line 811
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v6, 0x42b00000    # 88.0f
@@ -623,13 +623,13 @@
 
     invoke-virtual {v4, v0, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 804
+    .line 812
     iget-boolean v5, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->recorded:Z
 
-    .line 805
+    .line 813
     if-eqz v5, :cond_1ad
 
-    .line 806
+    .line 814
     iget v0, v3, Lcom/isaigu/gymapp/wearable/face/FaceCourse$Stats;->planned:I
 
     if-lez v0, :cond_184
@@ -690,7 +690,7 @@
 
     move-result-object v0
 
-    .line 809
+    .line 817
     :goto_99
     iget-object v6, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
@@ -702,27 +702,27 @@
 
     move-result-object v0
 
-    .line 810
+    .line 818
     invoke-virtual {v0, v12}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 811
+    .line 819
     invoke-virtual {p0, v13}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
 
     move-result v6
 
     invoke-virtual {v0, v10, v6, v10, v10}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 812
+    .line 820
     invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 813
+    .line 821
     iget v0, v3, Lcom/isaigu/gymapp/wearable/face/FaceCourse$Stats;->planned:I
 
     if-lez v0, :cond_cc
 
     if-eqz v5, :cond_cc
 
-    .line 814
+    .line 822
     invoke-virtual {p0, v3, v2}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->courseBar(Lcom/isaigu/gymapp/wearable/face/FaceCourse$Stats;Lcom/isaigu/gymapp/wearable/face/FaceProgram;)Landroid/view/View;
 
     move-result-object v0
@@ -743,7 +743,7 @@
 
     invoke-virtual {v4, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 816
+    .line 824
     :cond_cc
     iget-wide v6, v3, Lcom/isaigu/gymapp/wearable/face/FaceCourse$Stats;->nextMs:J
 
@@ -753,7 +753,7 @@
 
     if-lez v0, :cond_10e
 
-    .line 817
+    .line 825
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -798,20 +798,20 @@
 
     move-result-object v0
 
-    .line 819
+    .line 827
     invoke-virtual {v0, v12}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 820
+    .line 828
     invoke-virtual {p0, v13}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
 
     move-result v1
 
     invoke-virtual {v0, v10, v1, v10, v10}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 821
+    .line 829
     invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 823
+    .line 831
     :cond_10e
     iget-boolean v0, v3, Lcom/isaigu/gymapp/wearable/face/FaceCourse$Stats;->finished:Z
 
@@ -821,7 +821,7 @@
 
     if-nez v0, :cond_135
 
-    .line 824
+    .line 832
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     const-string v1, "\u041a\u0443\u0440\u0441\u044a\u0442 \u0437\u0430 \u043b\u0438\u0444\u0442\u0438\u043d\u0433 \u0435 \u0437\u0430\u0432\u044a\u0440\u0448\u0435\u043d \u2014 \u043e\u0442\u0442\u0443\u043a \u201e\u0422\u043e\u043d\u0443\u0441 \u0438 \u0441\u0442\u0435\u0433\u043d\u0430\u0442\u043e\u0441\u0442\u201c 2\u20133 \u043f\u044a\u0442\u0438 \u0441\u0435\u0434\u043c\u0438\u0447\u043d\u043e \u043f\u0430\u0437\u0438 \u0435\u0444\u0435\u043a\u0442\u0430."
@@ -840,26 +840,26 @@
 
     move-result-object v0
 
-    .line 826
+    .line 834
     invoke-virtual {v0, v12}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 827
+    .line 835
     invoke-virtual {p0, v14}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
 
     move-result v1
 
     invoke-virtual {v0, v10, v1, v10, v10}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 828
+    .line 836
     invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 830
+    .line 838
     :cond_135
     iget v0, v3, Lcom/isaigu/gymapp/wearable/face/FaceCourse$Stats;->done:I
 
     if-gt v0, v11, :cond_158
 
-    .line 831
+    .line 839
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     const-string v1, "\u041b\u0435\u043a\u0430 \u0447\u0435\u0440\u0432\u0435\u043d\u0438\u043d\u0430 \u043f\u043e\u0434 \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u0434\u0438\u0442\u0435 \u0435 \u043d\u043e\u0440\u043c\u0430\u043b\u043d\u0430 \u0438 \u043c\u0438\u043d\u0430\u0432\u0430 \u0434\u043e 20 \u043c\u0438\u043d\u0443\u0442\u0438."
@@ -878,20 +878,20 @@
 
     move-result-object v0
 
-    .line 833
+    .line 841
     invoke-virtual {v0, v12}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 834
+    .line 842
     invoke-virtual {p0, v13}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
 
     move-result v1
 
     invoke-virtual {v0, v10, v1, v10, v10}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 835
+    .line 843
     invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 837
+    .line 845
     :cond_158
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->right:Landroid/widget/LinearLayout;
 
@@ -903,7 +903,7 @@
 
     invoke-virtual {v0, v4, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 838
+    .line 846
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->footer:Landroid/widget/LinearLayout;
@@ -916,7 +916,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 839
+    .line 847
     const-string v0, "\u0413\u043e\u0442\u043e\u0432\u043e"
 
     const-string v1, "Done"
@@ -935,10 +935,10 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->primary:Landroid/widget/TextView;
 
-    .line 840
+    .line 848
     return-void
 
-    .line 807
+    .line 815
     :cond_184
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -980,7 +980,7 @@
 
     goto/16 :goto_99
 
-    .line 808
+    .line 816
     :cond_1ad
     const-string v0, "\u0421\u043f\u0440\u044f\u043d\u043e \u0440\u0430\u043d\u043e \u2014 \u043d\u0435 \u0441\u0435 \u0431\u0440\u043e\u0438 \u0432 \u043a\u0443\u0440\u0441\u0430"
 
@@ -1712,24 +1712,24 @@
 
     const/4 v9, 0x0
 
-    .line 749
+    .line 757
     invoke-static {}, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->bg()Z
 
     move-result v6
 
-    .line 750
+    .line 758
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v7
 
-    .line 751
+    .line 759
     const/16 v0, 0x10
 
     invoke-virtual {v7, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 752
+    .line 760
     new-instance v0, Lcom/isaigu/gymapp/wearable/face/FaceRing;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
@@ -1738,7 +1738,7 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->ring:Lcom/isaigu/gymapp/wearable/face/FaceRing;
 
-    .line 753
+    .line 761
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->ring:Lcom/isaigu/gymapp/wearable/face/FaceRing;
 
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->ACCENT:I
@@ -1759,7 +1759,7 @@
 
     invoke-virtual/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/face/FaceRing;->setColors(IIIII)V
 
-    .line 754
+    .line 762
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->ring:Lcom/isaigu/gymapp/wearable/face/FaceRing;
 
     const/4 v1, 0x3
@@ -1804,7 +1804,7 @@
 
     const-string v3, "HOLD"
 
-    .line 755
+    .line 763
     invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -1825,10 +1825,10 @@
 
     move-result-object v4
 
-    .line 754
+    .line 762
     invoke-virtual {v0, v1, v2, v3, v4}, Lcom/isaigu/gymapp/wearable/face/FaceRing;->setWords([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 756
+    .line 764
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->prog()Lcom/isaigu/gymapp/wearable/face/FaceProgram;
 
     move-result-object v0
@@ -1837,7 +1837,7 @@
 
     if-eqz v0, :cond_95
 
-    .line 757
+    .line 765
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->ring:Lcom/isaigu/gymapp/wearable/face/FaceRing;
 
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->prog()Lcom/isaigu/gymapp/wearable/face/FaceProgram;
@@ -1861,7 +1861,7 @@
     :goto_92
     invoke-virtual {v1, v0}, Lcom/isaigu/gymapp/wearable/face/FaceRing;->setSteady(Ljava/lang/String;)V
 
-    .line 759
+    .line 767
     :cond_95
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->ring:Lcom/isaigu/gymapp/wearable/face/FaceRing;
 
@@ -1879,14 +1879,14 @@
 
     invoke-virtual {v7, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 760
+    .line 768
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 761
+    .line 769
     const/high16 v1, 0x41900000    # 18.0f
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
@@ -1895,7 +1895,7 @@
 
     invoke-virtual {v0, v1, v9, v9, v9}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 762
+    .line 770
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     const-string v2, ""
@@ -1910,12 +1910,12 @@
 
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->statusLine:Landroid/widget/TextView;
 
-    .line 763
+    .line 771
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->statusLine:Landroid/widget/TextView;
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 764
+    .line 772
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, -0x2
@@ -1924,7 +1924,7 @@
 
     invoke-virtual {v7, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 765
+    .line 773
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->right:Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
@@ -1937,7 +1937,7 @@
 
     invoke-virtual {v0, v7, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 766
+    .line 774
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->right:Landroid/widget/LinearLayout;
 
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->strengthRow()Landroid/view/View;
@@ -1954,7 +1954,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 767
+    .line 775
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
     invoke-interface {v0}, Lcom/isaigu/gymapp/wearable/face/FaceDevice;->canPause()Z
@@ -1963,7 +1963,7 @@
 
     if-eqz v0, :cond_126
 
-    .line 768
+    .line 776
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     const-string v1, "\u275a\u275a  \u041f\u0430\u0443\u0437\u0430"
@@ -1982,7 +1982,7 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->pauseBtn:Landroid/widget/TextView;
 
-    .line 769
+    .line 777
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->pauseBtn:Landroid/widget/TextView;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Pause;
@@ -1991,7 +1991,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 770
+    .line 778
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->footer:Landroid/widget/LinearLayout;
@@ -2010,7 +2010,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 772
+    .line 780
     :cond_126
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
@@ -2028,7 +2028,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 773
+    .line 781
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->hint:Landroid/widget/TextView;
 
     invoke-virtual {p0, v12}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
@@ -2041,7 +2041,7 @@
 
     invoke-virtual {v0, v1, v9, v2, v9}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 774
+    .line 782
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
@@ -2058,7 +2058,7 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->stopBtn:Landroid/widget/TextView;
 
-    .line 775
+    .line 783
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->stopBtn:Landroid/widget/TextView;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Stop;
@@ -2067,7 +2067,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 776
+    .line 784
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->footer:Landroid/widget/LinearLayout;
@@ -2090,15 +2090,15 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 777
+    .line 785
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->primary:Landroid/widget/TextView;
 
-    .line 778
+    .line 786
     return-void
 
-    .line 757
+    .line 765
     :cond_17a
     const-string v0, "\u041f\u041e\u0422\u0423\u041f\u0412\u0410\u041d\u0415"
 
@@ -2550,17 +2550,17 @@
 
     const/4 v5, 0x0
 
-    .line 843
+    .line 851
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 844
+    .line 852
     invoke-virtual {v0, v5, v5, v5, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 845
+    .line 853
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
     const/16 v2, 0x30
@@ -2581,14 +2581,14 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 846
+    .line 854
     new-instance v1, Landroid/view/View;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     invoke-direct {v1, v2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 847
+    .line 855
     iget v2, p2, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->tint:I
 
     invoke-virtual {p0, v3}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
@@ -2603,7 +2603,7 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 848
+    .line 856
     iget v2, p1, Lcom/isaigu/gymapp/wearable/face/FaceCourse$Stats;->done:I
 
     int-to-float v2, v2
@@ -2624,14 +2624,14 @@
 
     move-result v2
 
-    .line 849
+    .line 857
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v3, v5, v7, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 850
+    .line 858
     new-instance v1, Landroid/view/View;
 
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
@@ -2646,10 +2646,10 @@
 
     invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 851
+    .line 859
     invoke-virtual {v0, v5, v5, v5, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 852
+    .line 860
     return-object v0
 .end method
 
@@ -2971,15 +2971,15 @@
     .registers 3
 
     .prologue
-    .line 871
+    .line 879
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->closed:Z
 
-    .line 872
+    .line 880
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->hide()V
 
-    .line 873
+    .line 881
     # getter for: Lcom/isaigu/gymapp/wearable/face/FaceStudio;->current:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->access$000()Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
@@ -2987,13 +2987,13 @@
 
     if-ne v0, p0, :cond_10
 
-    .line 874
+    .line 882
     const/4 v0, 0x0
 
     # setter for: Lcom/isaigu/gymapp/wearable/face/FaceStudio;->current:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->access$002(Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;)Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
-    .line 876
+    .line 884
     :cond_10
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
@@ -3003,40 +3003,40 @@
 
     if-nez v0, :cond_1e
 
-    .line 878
+    .line 886
     :try_start_18
     invoke-static {}, Lcom/isaigu/gymapp/wearable/SessionRecorder;->finishAssisted()V
     :try_end_1b
     .catch Ljava/lang/Throwable; {:try_start_18 .. :try_end_1b} :catch_1f
 
-    .line 883
+    .line 891
     :goto_1b
     :try_start_1b
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->close()V
     :try_end_1e
     .catch Ljava/lang/Throwable; {:try_start_1b .. :try_end_1e} :catch_26
 
-    .line 888
+    .line 896
     :cond_1e
     :goto_1e
     return-void
 
-    .line 879
+    .line 887
     :catch_1f
     move-exception v0
 
-    .line 880
+    .line 888
     const-string v1, "FaceStudio.report"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto :goto_1b
 
-    .line 884
+    .line 892
     :catch_26
     move-exception v0
 
-    .line 885
+    .line 893
     const-string v1, "FaceStudio.closeAuto"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -3054,7 +3054,7 @@
 
     const/4 v5, 0x0
 
-    .line 899
+    .line 907
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->hint:Landroid/widget/TextView;
 
     invoke-virtual {v0}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
@@ -3063,7 +3063,7 @@
 
     if-nez v0, :cond_2e
 
-    .line 900
+    .line 908
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->footer:Landroid/widget/LinearLayout;
@@ -3082,7 +3082,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 901
+    .line 909
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->hint:Landroid/widget/TextView;
 
     invoke-virtual {p0, v6}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
@@ -3095,7 +3095,7 @@
 
     invoke-virtual {v0, v1, v5, v2, v5}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 903
+    .line 911
     :cond_2e
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
@@ -3103,10 +3103,10 @@
 
     move-result-object v0
 
-    .line 904
+    .line 912
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 905
+    .line 913
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->footer:Landroid/widget/LinearLayout;
@@ -3127,7 +3127,7 @@
 
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 906
+    .line 914
     return-object v0
 .end method
 
@@ -3135,7 +3135,7 @@
     .registers 8
 
     .prologue
-    .line 910
+    .line 918
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     const/4 v1, 0x3
@@ -3144,10 +3144,10 @@
 
     move-result-object v0
 
-    .line 911
+    .line 919
     invoke-virtual {v0, p2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 912
+    .line 920
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->footer:Landroid/widget/LinearLayout;
@@ -3166,7 +3166,7 @@
 
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 913
+    .line 921
     return-void
 .end method
 
@@ -3407,7 +3407,7 @@
 
     const/16 v1, 0xa
 
-    .line 738
+    .line 745
     iget v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->program:I
 
     packed-switch v2, :pswitch_data_1a
@@ -3415,13 +3415,13 @@
     :pswitch_9
     move v0, v1
 
-    .line 742
+    .line 750
     :cond_a
     :goto_a
     :pswitch_a
     return v0
 
-    .line 739
+    .line 747
     :pswitch_b
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->stats()Lcom/isaigu/gymapp/wearable/face/FaceCourse$Stats;
 
@@ -3437,13 +3437,13 @@
 
     goto :goto_a
 
-    .line 741
+    .line 749
     :pswitch_16
     const/16 v0, 0xf
 
     goto :goto_a
 
-    .line 738
+    .line 745
     nop
 
     :pswitch_data_1a
@@ -3453,6 +3453,10 @@
         :pswitch_9
         :pswitch_a
         :pswitch_16
+        :pswitch_9
+        :pswitch_9
+        :pswitch_9
+        :pswitch_b
     .end packed-switch
 .end method
 
@@ -3460,7 +3464,7 @@
     .registers 3
 
     .prologue
-    .line 1021
+    .line 1029
     const/4 v0, 0x2
 
     if-ne p1, v0, :cond_8
@@ -3469,11 +3473,11 @@
 
     if-eqz v0, :cond_8
 
-    .line 1025
+    .line 1033
     :goto_7
     return-void
 
-    .line 1024
+    .line 1032
     :cond_8
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->go(I)V
 
@@ -3486,7 +3490,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 1011
+    .line 1019
     iget v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->program:I
 
     if-eq p1, v0, :cond_9
@@ -3495,24 +3499,24 @@
 
     if-eqz v0, :cond_a
 
-    .line 1018
+    .line 1026
     :cond_9
     :goto_9
     return-void
 
-    .line 1014
+    .line 1022
     :cond_a
     iput p1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->program:I
 
-    .line 1015
+    .line 1023
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
     invoke-interface {v0, p1}, Lcom/isaigu/gymapp/wearable/face/FaceDevice;->select(I)V
 
-    .line 1016
+    .line 1024
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->prepared:Z
 
-    .line 1017
+    .line 1025
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->go(I)V
 
     goto :goto_9
@@ -4383,17 +4387,17 @@
     .registers 7
 
     .prologue
-    .line 856
+    .line 864
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->recorded:Z
 
     if-eqz v0, :cond_5
 
-    .line 868
+    .line 876
     :cond_4
     :goto_4
     return-void
 
-    .line 859
+    .line 867
     :cond_5
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
@@ -4401,14 +4405,14 @@
 
     move-result-wide v0
 
-    .line 860
+    .line 868
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
     invoke-interface {v2}, Lcom/isaigu/gymapp/wearable/face/FaceDevice;->courseKey()Ljava/lang/String;
 
     move-result-object v2
 
-    .line 861
+    .line 869
     const-wide v4, 0x3fe3333333333333L    # 0.6
 
     cmpg-double v0, v0, v4
@@ -4423,7 +4427,7 @@
 
     if-eqz v0, :cond_4
 
-    .line 864
+    .line 872
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->prefs:Landroid/content/SharedPreferences;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -4460,7 +4464,7 @@
 
     move-result-object v0
 
-    .line 865
+    .line 873
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v4
@@ -4471,7 +4475,7 @@
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 866
+    .line 874
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -4512,7 +4516,7 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 867
+    .line 875
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->recorded:Z
@@ -4526,7 +4530,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 926
+    .line 934
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->closed:Z
 
     if-nez v0, :cond_9
@@ -4535,23 +4539,23 @@
 
     if-nez v0, :cond_a
 
-    .line 982
+    .line 990
     :cond_9
     :goto_9
     return-void
 
-    .line 929
+    .line 937
     :cond_a
     invoke-static {}, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->bg()Z
 
     move-result v3
 
-    .line 930
+    .line 938
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v4
 
-    .line 931
+    .line 939
     iget v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->step:I
 
     if-nez v0, :cond_6d
@@ -4560,24 +4564,24 @@
 
     if-eqz v0, :cond_6d
 
-    .line 932
+    .line 940
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->stats()Lcom/isaigu/gymapp/wearable/face/FaceCourse$Stats;
 
     move-result-object v2
 
-    .line 933
+    .line 941
     invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/face/FaceCourse;->line(Lcom/isaigu/gymapp/wearable/face/FaceCourse$Stats;Z)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 934
+    .line 942
     iget-wide v6, v2, Lcom/isaigu/gymapp/wearable/face/FaceCourse$Stats;->nextMs:J
 
     cmp-long v6, v6, v4
 
     if-lez v6, :cond_7c
 
-    .line 935
+    .line 943
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -4606,7 +4610,7 @@
 
     iget-wide v6, v2, Lcom/isaigu/gymapp/wearable/face/FaceCourse$Stats;->nextMs:J
 
-    .line 936
+    .line 944
     invoke-static {v6, v7, v4, v5, v3}, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->when(JJZ)Ljava/lang/String;
 
     move-result-object v6
@@ -4619,14 +4623,14 @@
 
     move-result-object v0
 
-    .line 937
+    .line 945
     iget-object v6, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->statusLine:Landroid/widget/TextView;
 
     sget v7, Lcom/isaigu/gymapp/widget/XemsUi;->AMBER:I
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 941
+    .line 949
     :goto_58
     iget-boolean v2, v2, Lcom/isaigu/gymapp/wearable/face/FaceCourse$Stats;->finished:Z
 
@@ -4636,7 +4640,7 @@
 
     if-nez v2, :cond_68
 
-    .line 942
+    .line 950
     const-string v0, "\u041a\u0443\u0440\u0441\u044a\u0442 \u0435 \u0437\u0430\u0432\u044a\u0440\u0448\u0435\u043d \u2014 \u0437\u0430 \u043f\u043e\u0434\u0434\u0440\u044a\u0436\u043a\u0430 \u0438\u0437\u0431\u0435\u0440\u0438 \u201e\u0422\u043e\u043d\u0443\u0441 \u0438 \u0441\u0442\u0435\u0433\u043d\u0430\u0442\u043e\u0441\u0442\u201c"
 
     const-string v2, "The course is complete \u2014 for upkeep pick Tone & firmness"
@@ -4645,7 +4649,7 @@
 
     move-result-object v0
 
-    .line 944
+    .line 952
     :cond_68
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->statusLine:Landroid/widget/TextView;
 
@@ -4654,7 +4658,7 @@
     :cond_6d
     move v0, v1
 
-    .line 946
+    .line 954
     :goto_6e
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->values:[Landroid/widget/TextView;
 
@@ -4662,21 +4666,21 @@
 
     if-ge v0, v2, :cond_ca
 
-    .line 947
+    .line 955
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->values:[Landroid/widget/TextView;
 
     aget-object v2, v2, v0
 
     if-nez v2, :cond_84
 
-    .line 946
+    .line 954
     :cond_79
     :goto_79
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_6e
 
-    .line 939
+    .line 947
     :cond_7c
     iget-object v6, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->statusLine:Landroid/widget/TextView;
 
@@ -4686,7 +4690,7 @@
 
     goto :goto_58
 
-    .line 950
+    .line 958
     :cond_84
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
@@ -4698,7 +4702,7 @@
 
     add-int/lit8 v2, v0, -0x1
 
-    .line 951
+    .line 959
     :goto_8e
     iget-object v6, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
@@ -4706,19 +4710,19 @@
 
     move-result v6
 
-    .line 952
+    .line 960
     iget-object v7, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->lastShown:[I
 
     aget v7, v7, v0
 
     if-eq v6, v7, :cond_79
 
-    .line 953
+    .line 961
     iget-object v7, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->lastShown:[I
 
     aput v6, v7, v0
 
-    .line 954
+    .line 962
     iget-object v7, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->values:[Landroid/widget/TextView;
 
     aget-object v7, v7, v0
@@ -4759,10 +4763,10 @@
     :cond_c3
     move v2, v0
 
-    .line 950
+    .line 958
     goto :goto_8e
 
-    .line 954
+    .line 962
     :cond_c5
     invoke-static {v6}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
@@ -4770,7 +4774,7 @@
 
     goto :goto_bf
 
-    .line 957
+    .line 965
     :cond_ca
     iget v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->step:I
 
@@ -4778,7 +4782,7 @@
 
     if-ne v0, v2, :cond_fa
 
-    .line 958
+    .line 966
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->primary:Landroid/widget/TextView;
 
     iget-boolean v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->prepared:Z
@@ -4798,7 +4802,7 @@
     :cond_de
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->enable(Landroid/widget/TextView;Z)V
 
-    .line 959
+    .line 967
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->hint:Landroid/widget/TextView;
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->prepared:Z
@@ -4813,7 +4817,7 @@
 
     if-nez v0, :cond_16b
 
-    .line 960
+    .line 968
     const-string v0, "\u041a\u0430\u0447\u0432\u0430\u0439 \u043f\u043e \u0435\u0434\u043d\u0430 \u0441\u0442\u044a\u043f\u043a\u0430"
 
     const-string v2, "Raise one step at a time"
@@ -4822,11 +4826,11 @@
 
     move-result-object v0
 
-    .line 959
+    .line 967
     :goto_f7
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 963
+    .line 971
     :cond_fa
     iget v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->step:I
 
@@ -4834,19 +4838,19 @@
 
     if-ne v0, v1, :cond_9
 
-    .line 964
+    .line 972
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
     invoke-interface {v0, v4, v5}, Lcom/isaigu/gymapp/wearable/face/FaceDevice;->state(J)Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;
 
     move-result-object v1
 
-    .line 965
+    .line 973
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->ring:Lcom/isaigu/gymapp/wearable/face/FaceRing;
 
     if-eqz v0, :cond_11a
 
-    .line 966
+    .line 974
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->ring:Lcom/isaigu/gymapp/wearable/face/FaceRing;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
@@ -4863,13 +4867,13 @@
 
     invoke-virtual {v0, v2, v1, v4}, Lcom/isaigu/gymapp/wearable/face/FaceRing;->set([JLcom/isaigu/gymapp/wearable/face/FaceTimeline$State;Z)V
 
-    .line 968
+    .line 976
     :cond_11a
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->statusLine:Landroid/widget/TextView;
 
     if-eqz v0, :cond_127
 
-    .line 969
+    .line 977
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->statusLine:Landroid/widget/TextView;
 
     invoke-virtual {p0, v1, v3}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->runLine(Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;Z)Ljava/lang/String;
@@ -4878,13 +4882,13 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 971
+    .line 979
     :cond_127
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->pauseBtn:Landroid/widget/TextView;
 
     if-eqz v0, :cond_140
 
-    .line 972
+    .line 980
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->pauseBtn:Landroid/widget/TextView;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
@@ -4906,13 +4910,13 @@
     :goto_13d
     invoke-virtual {v2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 974
+    .line 982
     :cond_140
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->stopBtn:Landroid/widget/TextView;
 
     if-eqz v0, :cond_14f
 
-    .line 975
+    .line 983
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->stopBtn:Landroid/widget/TextView;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
@@ -4923,7 +4927,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 977
+    .line 985
     :cond_14f
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->hint:Landroid/widget/TextView;
 
@@ -4939,7 +4943,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 978
+    .line 986
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
     invoke-interface {v0}, Lcom/isaigu/gymapp/wearable/face/FaceDevice;->finished()Z
@@ -4948,12 +4952,12 @@
 
     if-eqz v0, :cond_9
 
-    .line 979
+    .line 987
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->toDone()V
 
     goto/16 :goto_9
 
-    .line 961
+    .line 969
     :cond_16b
     const-string v0, "\u041f\u0440\u043e\u0433\u0440\u0430\u043c\u0430\u0442\u0430 \u0432\u0435\u0447\u0435 \u0442\u0435\u0447\u0435"
 
@@ -4970,7 +4974,7 @@
 
     goto :goto_f7
 
-    .line 972
+    .line 980
     :cond_177
     const-string v0, "\u275a\u275a  \u041f\u0430\u0443\u0437\u0430"
 
@@ -5042,12 +5046,12 @@
     .registers 6
 
     .prologue
-    .line 985
+    .line 993
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->prog()Lcom/isaigu/gymapp/wearable/face/FaceProgram;
 
     move-result-object v0
 
-    .line 986
+    .line 994
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -5551,7 +5555,7 @@
     .registers 3
 
     .prologue
-    .line 732
+    .line 739
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
     invoke-interface {v0}, Lcom/isaigu/gymapp/wearable/face/FaceDevice;->hasMaster()Z
@@ -5580,19 +5584,19 @@
 
     const/high16 v7, 0x40c00000    # 6.0f
 
-    .line 707
+    .line 714
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 708
+    .line 715
     const/16 v1, 0x10
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 709
+    .line 716
     const/high16 v1, 0x41000000    # 8.0f
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
@@ -5613,7 +5617,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 710
+    .line 717
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
 
     const/high16 v2, 0x41600000    # 14.0f
@@ -5636,7 +5640,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 711
+    .line 718
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
@@ -5653,12 +5657,12 @@
 
     move-result-object v1
 
-    .line 712
+    .line 719
     const/16 v2, 0x11
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 713
+    .line 720
     sget v2, Lcom/isaigu/gymapp/widget/XemsUi;->ACCENT:I
 
     const/high16 v3, 0x40e00000    # 7.0f
@@ -5675,7 +5679,7 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 714
+    .line 721
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v3, 0x42080000    # 34.0f
@@ -5694,7 +5698,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 715
+    .line 722
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     const-string v2, "\u2212"
@@ -5709,7 +5713,7 @@
 
     move-result-object v1
 
-    .line 716
+    .line 723
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     const-string v3, "+"
@@ -5724,7 +5728,7 @@
 
     move-result-object v2
 
-    .line 717
+    .line 724
     new-instance v3, Lcom/isaigu/gymapp/wearable/face/FaceStudio$StepCh;
 
     invoke-direct {v3, p0, p1}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$StepCh;-><init>(Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;I)V
@@ -5733,14 +5737,14 @@
 
     invoke-static {v1, v3, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->repeatOnHold(Landroid/view/View;Lcom/isaigu/gymapp/widget/XemsUi$OnStep;I)V
 
-    .line 718
+    .line 725
     new-instance v3, Lcom/isaigu/gymapp/wearable/face/FaceStudio$PlusTap;
 
     invoke-direct {v3, p0, p1}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$PlusTap;-><init>(Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;I)V
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 719
+    .line 726
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     const-string v4, "100 %"
@@ -5753,12 +5757,12 @@
 
     move-result-object v3
 
-    .line 720
+    .line 727
     const/16 v4, 0x11
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 721
+    .line 728
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->values:[Landroid/widget/TextView;
 
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->slot(I)I
@@ -5767,7 +5771,7 @@
 
     aput-object v3, v4, v5
 
-    .line 722
+    .line 729
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {p0, v8}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
@@ -5780,17 +5784,17 @@
 
     invoke-direct {v4, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 723
+    .line 730
     invoke-virtual {p0, v7}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
 
     move-result v5
 
     iput v5, v4, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 724
+    .line 731
     invoke-virtual {v0, v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 725
+    .line 732
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v4, -0x2
@@ -5799,7 +5803,7 @@
 
     invoke-virtual {v0, v3, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 726
+    .line 733
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {p0, v8}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
@@ -5814,7 +5818,7 @@
 
     invoke-virtual {v0, v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 727
+    .line 734
     return-object v0
 .end method
 
@@ -6287,7 +6291,7 @@
     .registers 3
 
     .prologue
-    .line 1044
+    .line 1052
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
     invoke-interface {v0}, Lcom/isaigu/gymapp/wearable/face/FaceDevice;->canStart()Z
@@ -6296,11 +6300,11 @@
 
     if-nez v0, :cond_9
 
-    .line 1049
+    .line 1057
     :goto_8
     return-void
 
-    .line 1047
+    .line 1055
     :cond_9
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
@@ -6308,7 +6312,7 @@
 
     invoke-interface {v0, v1}, Lcom/isaigu/gymapp/wearable/face/FaceDevice;->start(Landroid/content/Context;)V
 
-    .line 1048
+    .line 1056
     const/4 v0, 0x3
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->go(I)V
@@ -6320,14 +6324,14 @@
     .registers 5
 
     .prologue
-    .line 891
+    .line 899
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
     invoke-interface {v0}, Lcom/isaigu/gymapp/wearable/face/FaceDevice;->courseKey()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 892
+    .line 900
     if-eqz v0, :cond_40
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -6373,7 +6377,7 @@
 
     move-result-object v0
 
-    .line 893
+    .line 901
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->prog()Lcom/isaigu/gymapp/wearable/face/FaceProgram;
 
     move-result-object v1
@@ -6388,7 +6392,7 @@
 
     return-object v0
 
-    .line 892
+    .line 900
     :cond_40
     const-string v0, ""
 
@@ -6399,14 +6403,18 @@
     .registers 5
 
     .prologue
-    .line 695
+    .line 697
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
     invoke-interface {v0}, Lcom/isaigu/gymapp/wearable/face/FaceDevice;->widthMin()I
 
     move-result v0
 
-    const/16 v1, 0x96
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
+
+    invoke-interface {v1}, Lcom/isaigu/gymapp/wearable/face/FaceDevice;->widthMax()I
+
+    move-result v1
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
@@ -6424,61 +6432,41 @@
 
     move-result v0
 
-    .line 696
+    .line 698
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
     invoke-interface {v1}, Lcom/isaigu/gymapp/wearable/face/FaceDevice;->width()I
 
     move-result v1
 
-    if-ne v0, v1, :cond_20
+    if-ne v0, v1, :cond_24
 
-    .line 703
-    :cond_1f
-    :goto_1f
+    .line 705
+    :cond_23
+    :goto_23
     return-void
 
-    .line 699
-    :cond_20
+    .line 701
+    :cond_24
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
     invoke-interface {v1, v0}, Lcom/isaigu/gymapp/wearable/face/FaceDevice;->setWidth(I)V
 
-    .line 700
+    .line 702
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->widthValue:Landroid/widget/TextView;
 
-    if-eqz v0, :cond_1f
+    if-eqz v0, :cond_23
 
-    .line 701
+    .line 703
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->widthValue:Landroid/widget/TextView;
 
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
-
-    invoke-interface {v2}, Lcom/isaigu/gymapp/wearable/face/FaceDevice;->width()I
-
-    move-result v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const-string v2, " \u00b5s"
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->widthText()Ljava/lang/String;
 
     move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    goto :goto_1f
+    goto :goto_23
 .end method
 
 .method strengthRow()Landroid/view/View;
@@ -6876,13 +6864,13 @@
     .registers 5
 
     .prologue
-    .line 1053
+    .line 1061
     :try_start_0
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->refresh()V
     :try_end_3
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_3} :catch_1f
 
-    .line 1057
+    .line 1065
     :goto_3
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->closed:Z
 
@@ -6902,7 +6890,7 @@
 
     if-eqz v0, :cond_1e
 
-    .line 1058
+    .line 1066
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->main:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->tick:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Tick;
@@ -6911,15 +6899,15 @@
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 1060
+    .line 1068
     :cond_1e
     return-void
 
-    .line 1054
+    .line 1062
     :catch_1f
     move-exception v0
 
-    .line 1055
+    .line 1063
     const-string v1, "FaceStudio.tick"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -6971,7 +6959,7 @@
     .prologue
     const/4 v1, 0x4
 
-    .line 783
+    .line 791
     iget v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->step:I
 
     if-eq v0, v1, :cond_9
@@ -6980,16 +6968,16 @@
 
     if-eqz v0, :cond_a
 
-    .line 791
+    .line 799
     :cond_9
     :goto_9
     return-void
 
-    .line 786
+    .line 794
     :cond_a
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->record()V
 
-    .line 787
+    .line 795
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     if-eqz v0, :cond_1b
@@ -7004,13 +6992,13 @@
 
     if-nez v0, :cond_20
 
-    .line 788
+    .line 796
     :cond_1b
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->reshow(Landroid/app/Activity;)V
 
-    .line 790
+    .line 798
     :cond_20
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->go(I)V
 
@@ -7021,12 +7009,12 @@
     .registers 4
 
     .prologue
-    .line 1004
+    .line 1012
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->stats()Lcom/isaigu/gymapp/wearable/face/FaceCourse$Stats;
 
     move-result-object v0
 
-    .line 1005
+    .line 1013
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->badge:Landroid/widget/TextView;
@@ -7047,7 +7035,7 @@
 
     invoke-static {v1, v0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->setBadge(Landroid/widget/TextView;Ljava/lang/String;I)V
 
-    .line 1006
+    .line 1014
     return-void
 .end method
 
@@ -7055,24 +7043,24 @@
     .registers 5
 
     .prologue
-    .line 990
+    .line 998
     invoke-static {}, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->bg()Z
 
     move-result v0
 
-    .line 991
+    .line 999
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->prog()Lcom/isaigu/gymapp/wearable/face/FaceProgram;
 
     move-result-object v1
 
-    .line 992
+    .line 1000
     iget v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->step:I
 
     const/4 v3, 0x1
 
     if-ne v2, v3, :cond_33
 
-    .line 993
+    .line 1001
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->caption:Landroid/widget/TextView;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
@@ -7083,7 +7071,7 @@
 
     if-nez v0, :cond_2a
 
-    .line 994
+    .line 1002
     const-string v0, "\u0412\u0441\u044f\u043a\u043e \u0433\u043d\u0435\u0437\u0434\u043e F \u2014 \u043d\u0430 \u0441\u0432\u043e\u0435\u0442\u043e \u043c\u044f\u0441\u0442\u043e, \u0434\u0432\u043e\u0439\u043a\u0430\u0442\u0430 \u043f\u043e \u043c\u0443\u0441\u043a\u0443\u043b\u0430"
 
     const-string v2, "Each F socket on its site, the pair along the muscle"
@@ -7092,22 +7080,22 @@
 
     move-result-object v0
 
-    .line 993
+    .line 1001
     :goto_1f
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 996
+    .line 1004
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->captionSub:Landroid/widget/TextView;
 
     const-string v1, ""
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1001
+    .line 1009
     :goto_29
     return-void
 
-    .line 995
+    .line 1003
     :cond_2a
     const-string v0, "\u0412\u0441\u044f\u043a\u043e \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u2014 \u043d\u0430 \u0441\u0432\u043e\u0435\u0442\u043e \u043c\u044f\u0441\u0442\u043e"
 
@@ -7119,7 +7107,7 @@
 
     goto :goto_1f
 
-    .line 998
+    .line 1006
     :cond_33
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->caption:Landroid/widget/TextView;
 
@@ -7129,7 +7117,7 @@
 
     invoke-virtual {v2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 999
+    .line 1007
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->captionSub:Landroid/widget/TextView;
 
     const-string v1, ""
@@ -7140,14 +7128,14 @@
 .end method
 
 .method widthRow(Z)Landroid/view/View;
-    .registers 12
+    .registers 13
 
     .prologue
-    const/4 v9, -0x2
+    const/4 v10, -0x2
 
     const/high16 v5, 0x41600000    # 14.0f
 
-    const/high16 v7, 0x3f800000    # 1.0f
+    const/high16 v9, 0x3f800000    # 1.0f
 
     const/high16 v4, 0x41000000    # 8.0f
 
@@ -7158,17 +7146,17 @@
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
-    move-result-object v0
+    move-result-object v1
 
     .line 674
-    const/16 v1, 0x10
+    const/16 v0, 0x10
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     .line 675
     invoke-virtual {p0, v5}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
 
-    move-result v1
+    move-result v0
 
     invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
 
@@ -7182,10 +7170,10 @@
 
     move-result v4
 
-    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v1, v0, v2, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 676
-    sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
+    sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
 
     invoke-virtual {p0, v5}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
 
@@ -7195,80 +7183,97 @@
 
     sget v3, Lcom/isaigu/gymapp/widget/XemsUi;->STROKE:I
 
-    invoke-virtual {p0, v7}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
+    invoke-virtual {p0, v9}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
 
     move-result v4
 
-    invoke-static {v1, v2, v3, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->rounded(IFII)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {v0, v2, v3, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->rounded(IFII)Landroid/graphics/drawable/GradientDrawable;
 
-    move-result-object v1
+    move-result-object v0
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
     .line 677
-    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
-    invoke-static {v1}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
-
-    move-result-object v1
-
-    .line 678
-    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
-
-    const-string v3, "\u0418\u043c\u043f\u0443\u043b\u0441"
-
-    const-string v4, "Pulse"
-
-    invoke-static {v3, v4}, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v3
-
-    const/high16 v4, 0x41700000    # 15.0f
-
-    sget v5, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
-
-    const/4 v6, 0x1
-
-    invoke-static {v2, v3, v4, v5, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v2
 
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    .line 678
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->prog()Lcom/isaigu/gymapp/wearable/face/FaceProgram;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->carrier()Z
+
+    move-result v3
 
     .line 679
-    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
+    iget-object v4, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
-    const-string v3, "\u0411\u043e\u043b\u0438 \u0432 \u0434\u044a\u043b\u0431\u043e\u0447\u0438\u043d\u0430? \u041d\u0430\u043c\u0430\u043b\u0438 \u0438\u043c\u043f\u0443\u043b\u0441\u0430 \u0438 \u0434\u043e\u0431\u0430\u0432\u0438 \u0441\u0438\u043b\u0430."
+    if-eqz v3, :cond_104
 
-    const-string v4, "Deep ache? Narrow the pulse and add strength."
+    const-string v0, "\u041f\u0430\u043a\u0435\u0442 \u00b7 1 kHz"
 
-    invoke-static {v3, v4}, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v5, "Burst \u00b7 1 kHz"
 
-    move-result-object v3
+    invoke-static {v0, v5}, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    const/high16 v4, 0x41500000    # 13.0f
+    move-result-object v0
+
+    :goto_55
+    const/high16 v5, 0x41700000    # 15.0f
+
+    sget v6, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
+
+    const/4 v7, 0x1
+
+    invoke-static {v4, v0, v5, v6, v7}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 680
+    iget-object v4, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
+
+    if-eqz v3, :cond_10e
+
+    const-string v0, "4 ms \u2014 \u043d\u0430\u0439-\u0441\u0438\u043b\u043d\u043e \u0441\u0432\u0438\u0432\u0430\u043d\u0435 \u00b7 2 ms \u2014 \u043d\u0430\u0439-\u043c\u0435\u043a\u043e."
+
+    const-string v3, "4 ms \u2014 the strongest \u00b7 2 ms \u2014 the softest."
+
+    invoke-static {v0, v3}, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 681
+    :goto_6d
+    const/high16 v3, 0x41500000    # 13.0f
 
     sget v5, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
     const/4 v6, 0x0
 
-    invoke-static {v2, v3, v4, v5, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    .line 680
+    invoke-static {v4, v0, v3, v5, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 681
-    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+    .line 683
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v3, 0x0
 
-    invoke-direct {v2, v3, v9, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v0, v3, v10, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 682
-    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
+    .line 684
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     const-string v2, "\u2212"
 
@@ -7278,11 +7283,11 @@
 
     const/16 v5, 0x2c
 
-    invoke-static {v1, v2, v3, v4, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->iconButton(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
+    invoke-static {v0, v2, v3, v4, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->iconButton(Landroid/content/Context;Ljava/lang/String;III)Landroid/widget/TextView;
 
-    move-result-object v1
+    move-result-object v0
 
-    .line 683
+    .line 685
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
     const-string v3, "+"
@@ -7297,7 +7302,7 @@
 
     move-result-object v2
 
-    .line 684
+    .line 686
     new-instance v3, Lcom/isaigu/gymapp/wearable/face/FaceStudio$WidthTap;
 
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
@@ -7310,9 +7315,9 @@
 
     invoke-direct {v3, p0, v4}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$WidthTap;-><init>(Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;I)V
 
-    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 685
+    .line 687
     new-instance v3, Lcom/isaigu/gymapp/wearable/face/FaceStudio$WidthTap;
 
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
@@ -7325,30 +7330,10 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 686
+    .line 688
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
 
-    new-instance v4, Ljava/lang/StringBuilder;
-
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
-
-    iget-object v5, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
-
-    invoke-interface {v5}, Lcom/isaigu/gymapp/wearable/face/FaceDevice;->width()I
-
-    move-result v5
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v5, " \u00b5s"
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->widthText()Ljava/lang/String;
 
     move-result-object v4
 
@@ -7364,14 +7349,14 @@
 
     iput-object v3, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->widthValue:Landroid/widget/TextView;
 
-    .line 687
+    .line 689
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->widthValue:Landroid/widget/TextView;
 
     const/16 v4, 0x11
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 688
+    .line 690
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {p0, v8}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
@@ -7384,10 +7369,10 @@
 
     invoke-direct {v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 689
-    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->widthValue:Landroid/widget/TextView;
+    .line 691
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->widthValue:Landroid/widget/TextView;
 
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -7397,12 +7382,12 @@
 
     move-result v4
 
-    invoke-direct {v3, v4, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v3, v4, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 690
-    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+    .line 692
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {p0, v8}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dp(F)I
 
@@ -7412,10 +7397,106 @@
 
     move-result v4
 
-    invoke-direct {v1, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v0, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v0, v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 691
+    .line 693
+    return-object v1
+
+    .line 679
+    :cond_104
+    const-string v0, "\u0418\u043c\u043f\u0443\u043b\u0441"
+
+    const-string v5, "Pulse"
+
+    invoke-static {v0, v5}, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto/16 :goto_55
+
+    .line 681
+    :cond_10e
+    const-string v0, "\u0411\u043e\u043b\u0438 \u0432 \u0434\u044a\u043b\u0431\u043e\u0447\u0438\u043d\u0430? \u041d\u0430\u043c\u0430\u043b\u0438 \u0438\u043c\u043f\u0443\u043b\u0441\u0430 \u0438 \u0434\u043e\u0431\u0430\u0432\u0438 \u0441\u0438\u043b\u0430."
+
+    const-string v3, "Deep ache? Narrow the pulse and add strength."
+
+    invoke-static {v0, v3}, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto/16 :goto_6d
+.end method
+
+.method widthText()Ljava/lang/String;
+    .registers 3
+
+    .prologue
+    .line 709
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->prog()Lcom/isaigu/gymapp/wearable/face/FaceProgram;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->carrier()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_26
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
+
+    invoke-interface {v1}, Lcom/isaigu/gymapp/wearable/face/FaceDevice;->width()I
+
+    move-result v1
+
+    div-int/lit16 v1, v1, 0x3e8
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " ms"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    :goto_25
     return-object v0
+
+    :cond_26
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
+
+    invoke-interface {v1}, Lcom/isaigu/gymapp/wearable/face/FaceDevice;->width()I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " \u00b5s"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_25
 .end method

@@ -81,17 +81,17 @@
         "total_s": 1200,
         "zones": [100, 100, 100, 100, 100, 100, 0, 0, 0, 0],
         "phases": [
-          {"id": "WARMUP", "name_bg": "Включване", "duration_s": 119, "cooldown": false, "wave": false, "phi": [0.60, 0.70], "env": [0.60, 0.80], "hint_bg": "Седни удобно, лицето отпуснато — ъглите на устата тръгват леко нагоре",
+          {"id": "WARMUP", "name_bg": "Включване", "duration_s": 119, "cooldown": false, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Седни удобно, лицето отпуснато — ъглите на устата тръгват леко нагоре",
             "steps": [
               {"hz": 70, "pw_us": 100, "on_s": 2, "off_s": 8, "ramp_up_ms": 500, "ramp_down_ms": 500, "sigma": 1, "zones": null}
             ]
           },
-          {"id": "MAIN", "name_bg": "Лифтинг", "duration_s": 961, "cooldown": false, "wave": false, "phi": [0.70, 0.70], "env": [1, 1], "hint_bg": "Лицето отпуснато — бузите се повдигат сами; без болка, без мигане",
+          {"id": "MAIN", "name_bg": "Лифтинг", "duration_s": 961, "cooldown": false, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Лицето отпуснато — бузите се повдигат сами; без болка, без мигане",
             "steps": [
               {"hz": 70, "pw_us": 100, "on_s": 3, "off_s": 6, "ramp_up_ms": 500, "ramp_down_ms": 500, "sigma": 1, "zones": null}
             ]
           },
-          {"id": "COOLDOWN", "name_bg": "Отпускане", "duration_s": 120, "cooldown": true, "wave": false, "phi": [0.50, 0.50], "env": [0.50, 0.50], "hint_bg": "Отпусни лицето — само меки кратки стягания",
+          {"id": "COOLDOWN", "name_bg": "Отпускане", "duration_s": 120, "cooldown": true, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Отпусни лицето — само меки кратки стягания",
             "steps": [
               {"hz": 30, "pw_us": 100, "on_s": 2, "off_s": 8, "ramp_up_ms": 500, "ramp_down_ms": 500, "sigma": 1, "zones": null}
             ]
@@ -136,19 +136,19 @@
         "total_s": 1200,
         "zones": [100, 100, 100, 100, 100, 100, 0, 0, 0, 100],
         "phases": [
-          {"id": "WARMUP", "name_bg": "Включване", "duration_s": 119, "cooldown": false, "wave": false, "phi": [0.60, 0.70], "env": [0.60, 0.80], "hint_bg": "Седни изправен, лицето отпуснато",
+          {"id": "WARMUP", "name_bg": "Включване", "duration_s": 119, "cooldown": false, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Седни изправен, лицето отпуснато",
             "steps": [
               {"hz": 70, "pw_us": 100, "on_s": 2, "off_s": 3, "ramp_up_ms": 500, "ramp_down_ms": 500, "sigma": 1, "zones": [100, 100, 100, 100, 100, 100, 0, 0, 0, 0]},
               {"hz": 50, "pw_us": 100, "on_s": 2, "off_s": 3, "ramp_up_ms": 500, "ramp_down_ms": 500, "sigma": 1, "zones": [0, 0, 0, 0, 0, 0, 0, 0, 0, 100]}
             ]
           },
-          {"id": "MAIN", "name_bg": "Скули и брадичка", "duration_s": 961, "cooldown": false, "wave": false, "phi": [0.70, 0.70], "env": [1, 1], "hint_bg": "Бузите, после брадичката — без храна и вода, без болка",
+          {"id": "MAIN", "name_bg": "Скули и брадичка", "duration_s": 961, "cooldown": false, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Бузите, после брадичката — без храна и вода, без болка",
             "steps": [
               {"hz": 70, "pw_us": 100, "on_s": 3, "off_s": 3, "ramp_up_ms": 500, "ramp_down_ms": 500, "sigma": 1, "zones": [100, 100, 100, 100, 100, 100, 0, 0, 0, 0]},
               {"hz": 50, "pw_us": 100, "on_s": 3, "off_s": 3, "ramp_up_ms": 500, "ramp_down_ms": 500, "sigma": 1, "zones": [0, 0, 0, 0, 0, 0, 0, 0, 0, 100]}
             ]
           },
-          {"id": "COOLDOWN", "name_bg": "Отпускане", "duration_s": 120, "cooldown": true, "wave": false, "phi": [0.50, 0.50], "env": [0.50, 0.50], "hint_bg": "Отпусни лицето — само меки кратки стягания",
+          {"id": "COOLDOWN", "name_bg": "Отпускане", "duration_s": 120, "cooldown": true, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Отпусни лицето — само меки кратки стягания",
             "steps": [
               {"hz": 30, "pw_us": 100, "on_s": 2, "off_s": 8, "ramp_up_ms": 500, "ramp_down_ms": 500, "sigma": 1, "zones": null}
             ]
@@ -193,17 +193,17 @@
         "total_s": 900,
         "zones": [100, 100, 100, 100, 100, 100, 0, 0, 0, 0],
         "phases": [
-          {"id": "WARMUP", "name_bg": "Включване", "duration_s": 86, "cooldown": false, "wave": false, "phi": [0.60, 0.70], "env": [0.60, 0.80], "hint_bg": "Седни удобно, лицето отпуснато — ъглите на устата тръгват леко нагоре",
+          {"id": "WARMUP", "name_bg": "Включване", "duration_s": 86, "cooldown": false, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Седни удобно, лицето отпуснато — ъглите на устата тръгват леко нагоре",
             "steps": [
               {"hz": 35, "pw_us": 100, "on_s": 2, "off_s": 8, "ramp_up_ms": 500, "ramp_down_ms": 500, "sigma": 1, "zones": null}
             ]
           },
-          {"id": "MAIN", "name_bg": "Тонус и стегнатост", "duration_s": 694, "cooldown": false, "wave": false, "phi": [0.70, 0.70], "env": [1, 1], "hint_bg": "Меко, равномерно стягане — усеща се, не боли",
+          {"id": "MAIN", "name_bg": "Тонус и стегнатост", "duration_s": 694, "cooldown": false, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Меко, равномерно стягане — усеща се, не боли",
             "steps": [
               {"hz": 35, "pw_us": 100, "on_s": 4, "off_s": 5, "ramp_up_ms": 500, "ramp_down_ms": 500, "sigma": 1, "zones": null}
             ]
           },
-          {"id": "COOLDOWN", "name_bg": "Отпускане", "duration_s": 120, "cooldown": true, "wave": false, "phi": [0.50, 0.50], "env": [0.50, 0.50], "hint_bg": "Отпусни лицето — само меки кратки стягания",
+          {"id": "COOLDOWN", "name_bg": "Отпускане", "duration_s": 120, "cooldown": true, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Отпусни лицето — само меки кратки стягания",
             "steps": [
               {"hz": 30, "pw_us": 100, "on_s": 2, "off_s": 8, "ramp_up_ms": 500, "ramp_down_ms": 500, "sigma": 1, "zones": null}
             ]
@@ -248,22 +248,22 @@
         "total_s": 840,
         "zones": [100, 100, 100, 100, 100, 100, 0, 0, 0, 100],
         "phases": [
-          {"id": "OPEN", "name_bg": "Отваряне", "duration_s": 108, "cooldown": false, "wave": true, "phi": [0.80, 0.80], "env": [1, 1], "hint_bg": "Главата леко назад — първо се отваря пътят под брадичката",
+          {"id": "OPEN", "name_bg": "Отваряне", "duration_s": 108, "cooldown": false, "wave": true, "phi": [1, 1], "env": [1, 1], "hint_bg": "Главата леко назад — първо се отваря пътят под брадичката",
             "steps": [
               {"hz": 30, "pw_us": 100, "on_s": 1, "off_s": 1, "ramp_up_ms": 300, "ramp_down_ms": 300, "sigma": 1, "zones": [0, 0, 0, 0, 0, 0, 0, 0, 0, 100]},
               {"hz": 30, "pw_us": 100, "on_s": 1, "off_s": 1, "ramp_up_ms": 300, "ramp_down_ms": 0, "sigma": 0, "zones": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
             ]
           },
-          {"id": "WAVE", "name_bg": "Лимфна вълна", "duration_s": 612, "cooldown": false, "wave": true, "phi": [0.80, 0.80], "env": [1, 1], "hint_bg": "Вълната тръгва от носа към челюстта и ухото — само се отпусни",
+          {"id": "WAVE", "name_bg": "Лимфна вълна", "duration_s": 612, "cooldown": false, "wave": true, "phi": [1, 1], "env": [1, 1], "hint_bg": "Вълната тръгва от носа към челюстта и ухото — само се отпусни",
             "steps": [
               {"hz": 30, "pw_us": 100, "on_s": 1, "off_s": 1, "ramp_up_ms": 300, "ramp_down_ms": 300, "sigma": 1, "zones": [0, 0, 100, 100, 0, 0, 0, 0, 0, 0]},
-              {"hz": 30, "pw_us": 100, "on_s": 1, "off_s": 1, "ramp_up_ms": 300, "ramp_down_ms": 300, "sigma": 1, "zones": [0, 0, 50, 50, 100, 100, 0, 0, 0, 0]},
-              {"hz": 30, "pw_us": 100, "on_s": 1, "off_s": 1, "ramp_up_ms": 300, "ramp_down_ms": 300, "sigma": 1, "zones": [100, 100, 0, 0, 50, 50, 0, 0, 0, 0]},
-              {"hz": 30, "pw_us": 100, "on_s": 1, "off_s": 1, "ramp_up_ms": 300, "ramp_down_ms": 300, "sigma": 1, "zones": [50, 50, 0, 0, 0, 0, 0, 0, 0, 100]},
+              {"hz": 30, "pw_us": 100, "on_s": 1, "off_s": 1, "ramp_up_ms": 300, "ramp_down_ms": 300, "sigma": 1, "zones": [0, 0, 100, 100, 100, 100, 0, 0, 0, 0]},
+              {"hz": 30, "pw_us": 100, "on_s": 1, "off_s": 1, "ramp_up_ms": 300, "ramp_down_ms": 300, "sigma": 1, "zones": [100, 100, 0, 0, 100, 100, 0, 0, 0, 0]},
+              {"hz": 30, "pw_us": 100, "on_s": 1, "off_s": 1, "ramp_up_ms": 300, "ramp_down_ms": 300, "sigma": 1, "zones": [100, 100, 0, 0, 0, 0, 0, 0, 0, 100]},
               {"hz": 30, "pw_us": 100, "on_s": 1, "off_s": 2, "ramp_up_ms": 300, "ramp_down_ms": 0, "sigma": 0, "zones": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
             ]
           },
-          {"id": "COOLDOWN", "name_bg": "Отпускане", "duration_s": 120, "cooldown": true, "wave": false, "phi": [0.50, 0.50], "env": [0.50, 0.50], "hint_bg": "Отпусни лицето — само меки кратки стягания",
+          {"id": "COOLDOWN", "name_bg": "Отпускане", "duration_s": 120, "cooldown": true, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Отпусни лицето — само меки кратки стягания",
             "steps": [
               {"hz": 30, "pw_us": 100, "on_s": 2, "off_s": 8, "ramp_up_ms": 500, "ramp_down_ms": 500, "sigma": 1, "zones": null}
             ]
@@ -308,17 +308,17 @@
         "total_s": 1320,
         "zones": [0, 0, 0, 0, 0, 0, 0, 0, 100, 0],
         "phases": [
-          {"id": "WARMUP", "name_bg": "Включване", "duration_s": 96, "cooldown": false, "wave": false, "phi": [0.60, 0.70], "env": [0.60, 0.90], "hint_bg": "Затвори очи — само изтръпване, нищо не мърда",
+          {"id": "WARMUP", "name_bg": "Включване", "duration_s": 96, "cooldown": false, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Затвори очи — само изтръпване, нищо не мърда",
             "steps": [
               {"hz": 100, "pw_us": 50, "on_s": 4, "off_s": 4, "ramp_up_ms": 1000, "ramp_down_ms": 1000, "sigma": 1, "zones": null}
             ]
           },
-          {"id": "MAIN", "name_bg": "Отпускане на мимиката", "duration_s": 1104, "cooldown": false, "wave": false, "phi": [0.70, 0.70], "env": [1, 1], "hint_bg": "Затвори очи и отпусни челото",
+          {"id": "MAIN", "name_bg": "Отпускане на мимиката", "duration_s": 1104, "cooldown": false, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Затвори очи и отпусни челото",
             "steps": [
               {"hz": 100, "pw_us": 50, "on_s": 4, "off_s": 4, "ramp_up_ms": 1000, "ramp_down_ms": 1000, "sigma": 1, "zones": null}
             ]
           },
-          {"id": "COOLDOWN", "name_bg": "Затихване", "duration_s": 120, "cooldown": true, "wave": false, "phi": [0.50, 0.50], "env": [0.50, 0.50], "hint_bg": "Остани отпуснат още малко",
+          {"id": "COOLDOWN", "name_bg": "Затихване", "duration_s": 120, "cooldown": true, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Остани отпуснат още малко",
             "steps": [
               {"hz": 100, "pw_us": 50, "on_s": 4, "off_s": 4, "ramp_up_ms": 1000, "ramp_down_ms": 1000, "sigma": 1, "zones": null}
             ]
@@ -363,18 +363,18 @@
         "total_s": 1320,
         "zones": [0, 0, 0, 0, 0, 0, 100, 100, 100, 0],
         "phases": [
-          {"id": "WARMUP", "name_bg": "Включване", "duration_s": 96, "cooldown": false, "wave": false, "phi": [0.60, 0.70], "env": [0.60, 0.90], "hint_bg": "Затвори очи — само изтръпване, нищо не мърда",
+          {"id": "WARMUP", "name_bg": "Включване", "duration_s": 96, "cooldown": false, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Затвори очи — само изтръпване, нищо не мърда",
             "steps": [
               {"hz": 100, "pw_us": 50, "on_s": 4, "off_s": 4, "ramp_up_ms": 1000, "ramp_down_ms": 1000, "sigma": 1, "zones": null}
             ]
           },
-          {"id": "MAIN", "name_bg": "Свежо лице", "duration_s": 1104, "cooldown": false, "wave": false, "phi": [0.70, 0.70], "env": [1, 1], "hint_bg": "Отпусни челото и челюстта, зъбите да не се допират",
+          {"id": "MAIN", "name_bg": "Свежо лице", "duration_s": 1104, "cooldown": false, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Отпусни челото и челюстта, зъбите да не се допират",
             "steps": [
               {"hz": 100, "pw_us": 50, "on_s": 4, "off_s": 4, "ramp_up_ms": 1000, "ramp_down_ms": 1000, "sigma": 1, "zones": null},
               {"hz": 80, "pw_us": 50, "on_s": 4, "off_s": 4, "ramp_up_ms": 1000, "ramp_down_ms": 1000, "sigma": 1, "zones": null}
             ]
           },
-          {"id": "COOLDOWN", "name_bg": "Затихване", "duration_s": 120, "cooldown": true, "wave": false, "phi": [0.50, 0.50], "env": [0.50, 0.50], "hint_bg": "Остани отпуснат още малко",
+          {"id": "COOLDOWN", "name_bg": "Затихване", "duration_s": 120, "cooldown": true, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Остани отпуснат още малко",
             "steps": [
               {"hz": 100, "pw_us": 50, "on_s": 4, "off_s": 4, "ramp_up_ms": 1000, "ramp_down_ms": 1000, "sigma": 1, "zones": null}
             ]
@@ -419,7 +419,7 @@
         "total_s": 1020,
         "zones": [0, 0, 0, 0, 0, 0, 100, 100, 0, 0],
         "phases": [
-          {"id": "WARMUP", "name_bg": "Включване", "duration_s": 72, "cooldown": false, "wave": false, "phi": [0.60, 0.90], "env": [0.60, 0.90], "hint_bg": "Затвори очи — само изтръпване, нищо не мърда",
+          {"id": "WARMUP", "name_bg": "Включване", "duration_s": 72, "cooldown": false, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Затвори очи — само изтръпване, нищо не мърда",
             "steps": [
               {"hz": 2, "pw_us": 150, "on_s": 10, "off_s": 1, "ramp_up_ms": 200, "ramp_down_ms": 200, "sigma": 1, "zones": null}
             ]
@@ -429,7 +429,7 @@
               {"hz": 2, "pw_us": 150, "on_s": 10, "off_s": 1, "ramp_up_ms": 200, "ramp_down_ms": 200, "sigma": 1, "zones": null}
             ]
           },
-          {"id": "COOLDOWN", "name_bg": "Затихване", "duration_s": 120, "cooldown": true, "wave": false, "phi": [0.50, 0.50], "env": [0.50, 0.50], "hint_bg": "Остани отпуснат още малко",
+          {"id": "COOLDOWN", "name_bg": "Затихване", "duration_s": 120, "cooldown": true, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Остани отпуснат още малко",
             "steps": [
               {"hz": 2, "pw_us": 150, "on_s": 10, "off_s": 1, "ramp_up_ms": 200, "ramp_down_ms": 200, "sigma": 1, "zones": null}
             ]
@@ -474,17 +474,17 @@
         "total_s": 840,
         "zones": [0, 0, 0, 0, 0, 0, 0, 0, 0, 100],
         "phases": [
-          {"id": "WARMUP", "name_bg": "Включване", "duration_s": 79, "cooldown": false, "wave": false, "phi": [0.60, 0.70], "env": [0.60, 0.80], "hint_bg": "Седни изправен, без храна и вода",
+          {"id": "WARMUP", "name_bg": "Включване", "duration_s": 79, "cooldown": false, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Седни изправен, без храна и вода",
             "steps": [
               {"hz": 30, "pw_us": 150, "on_s": 2, "off_s": 6, "ramp_up_ms": 500, "ramp_down_ms": 500, "sigma": 1, "zones": null}
             ]
           },
-          {"id": "MAIN", "name_bg": "Стегнат профил", "duration_s": 641, "cooldown": false, "wave": false, "phi": [0.70, 0.70], "env": [1, 1], "hint_bg": "Под брадичката се стяга — не преглъщай по време на стягането",
+          {"id": "MAIN", "name_bg": "Стегнат профил", "duration_s": 641, "cooldown": false, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Под брадичката се стяга — не преглъщай по време на стягането",
             "steps": [
               {"hz": 30, "pw_us": 150, "on_s": 4, "off_s": 8, "ramp_up_ms": 500, "ramp_down_ms": 500, "sigma": 1, "zones": null}
             ]
           },
-          {"id": "COOLDOWN", "name_bg": "Отпускане", "duration_s": 120, "cooldown": true, "wave": false, "phi": [0.50, 0.50], "env": [0.50, 0.50], "hint_bg": "Отпусни лицето — само меки кратки стягания",
+          {"id": "COOLDOWN", "name_bg": "Отпускане", "duration_s": 120, "cooldown": true, "wave": false, "phi": [1, 1], "env": [1, 1], "hint_bg": "Отпусни лицето — само меки кратки стягания",
             "steps": [
               {"hz": 30, "pw_us": 150, "on_s": 2, "off_s": 8, "ramp_up_ms": 500, "ramp_down_ms": 500, "sigma": 1, "zones": null}
             ]

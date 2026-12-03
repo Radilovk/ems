@@ -8,9 +8,10 @@ package com.isaigu.gymapp.wearable.bluetens;
  */
 public final class BluetensPrograms {
     public static final int RECOVER = 0, MASSAGE = 1, RELIEF = 2, ACTIVATE = 3, WARMUP = 4,
-            FACE = 5, FACE_TONE = 6, CHIN = 7, FACE_DRAIN = 8, FACE_DRAIN_B = 9, FACE_RELAX = 10, JAW = 11;
+            FACE = 5, FACE_TONE = 6, CHIN = 7, FACE_DRAIN = 8, FACE_DRAIN_B = 9, FACE_RELAX = 10, JAW = 11,
+            AUSSIE = 12;
     public static final int[] ALL = {RECOVER, MASSAGE, RELIEF, ACTIVATE, WARMUP, FACE, FACE_TONE, CHIN, FACE_DRAIN, FACE_DRAIN_B,
-            FACE_RELAX, JAW};
+            FACE_RELAX, JAW, AUSSIE};
     public static final int[] MINUTES = {10, 15, 20, 30};
 
     private BluetensPrograms() {}
@@ -28,6 +29,7 @@ public final class BluetensPrograms {
             case FACE_DRAIN_B: return bg ? "Лимфодренаж на лицето" : "Depuff";
             case FACE_RELAX: return bg ? "Ботокс ефект" : "Botox effect";
             case JAW: return bg ? "Релаксация на челюстта" : "Jaw relaxation";
+            case AUSSIE: return bg ? "Лице · Aussie лифтинг" : "Face · Aussie lift";
             default: return bg ? "Загряване" : "Warm-up";
         }
     }
@@ -47,6 +49,8 @@ public final class BluetensPrograms {
             case FACE_DRAIN_B: return bg ? "Мускулна помпа, бузите се редуват" : "A muscle pump, the cheeks take turns";
             case FACE_RELAX: return bg ? "Нежно изтръпване на челото" : "A gentle tingle on the forehead";
             case JAW: return bg ? "Дълбоко ритмично потупване" : "A deep rhythmic tapping";
+            case AUSSIE: return bg ? "Плътно, меко свиване на бузата 3 s, 6 s отдих · средночестотен ток"
+                    : "A full, smooth cheek contraction for 3 s, 6 s rest · medium-frequency current";
             default: return bg ? "Вълна от бавно към по-бързо и обратно" : "A wave from slow to quicker and back";
         }
     }
@@ -84,6 +88,12 @@ public final class BluetensPrograms {
                     : "100 Hz · 50 µs, sensory only — no movement; every train starts soft";
             case JAW: return bg ? "Серии от 7 импулса при 100 Hz, 2 пъти в секунда · 150 µs; сменя се с 3 серии в секунда"
                     : "Bursts of 7 pulses at 100 Hz, twice a second · 150 µs; alternates with 3 a second";
+            case AUSSIE: return bg ? "Австралийски ток: носеща 1000 Hz (импулси " + AUSSIE_US + " µs), пакети по 2–4 ms 50 пъти "
+                    + "в секунда (запълване 10–20 %). 3 s с плавно качване и спускане, 6 s тишина; включване и отпускане по 2 min "
+                    + "с пакети 2 ms. 4 ms = най-силно свиване, 2 ms = най-меко. " + CHEEK_BG
+                    : "Aussie current: a 1000 Hz carrier (" + AUSSIE_US + " µs pulses) in 2–4 ms bursts 50 times a second "
+                    + "(10–20 % duty). 3 s with a soft rise and fall, 6 s silence; 2 min wake-up and let-go in 2 ms bursts. "
+                    + "4 ms = the strongest contraction, 2 ms = the softest. " + CHEEK_EN;
             default: return bg ? "4 → 12 → 4 Hz · 250 µs" : "4 → 12 → 4 Hz · 250 µs";
         }
     }
@@ -100,6 +110,7 @@ public final class BluetensPrograms {
             case FACE_DRAIN_B: return 10;
             case FACE_RELAX: return 20;
             case JAW: return 15;
+            case AUSSIE: return 10;
             default: return 20;
         }
     }
@@ -117,6 +128,7 @@ public final class BluetensPrograms {
             case FACE_DRAIN_B: return 0xFF38BDF8;
             case FACE_RELAX: return 0xFFF5B021;
             case JAW: return 0xFF34D399;
+            case AUSSIE: return 0xFFFF8A4C;
             default: return 0xFFFB7185;
         }
     }
@@ -136,6 +148,7 @@ public final class BluetensPrograms {
             case FACE_DRAIN_B: code = "FDB"; break;
             case FACE_RELAX: code = "FRX"; break;
             case JAW: code = "JAW"; break;
+            case AUSSIE: code = "AUS"; break;
             default: code = "WRM"; break;
         }
         return "X" + code + minutes;
@@ -156,6 +169,7 @@ public final class BluetensPrograms {
             case FACE_DRAIN_B: drain(lok, totalMs, true); break;
             case FACE_RELAX: relax(lok, totalMs); break;
             case JAW: jaw(lok, totalMs); break;
+            case AUSSIE: aussie(lok, totalMs, AUSSIE_MS_MAX); break;
             default: recover(lok, totalMs); break;
         }
         return lok;
@@ -240,6 +254,7 @@ public final class BluetensPrograms {
                 return site == com.isaigu.gymapp.wearable.face.FaceArt.FOREHEAD ? FACE_RELAX : JAW;
             case com.isaigu.gymapp.wearable.face.FaceProgram.JAW_RELAX: return JAW;
             case com.isaigu.gymapp.wearable.face.FaceProgram.CONTOUR: return CHIN;
+            case com.isaigu.gymapp.wearable.face.FaceProgram.AUSSIE: return AUSSIE;
             default: return FACE;
         }
     }
@@ -371,6 +386,73 @@ public final class BluetensPrograms {
         BluetensLok.block(cyc, 40, 430, JAW_US, 1000, 7);              // 7 × 100 Hz + 0.43 s ≈ 2 Hz · 20 s
         BluetensLok.block(cyc, 60, 283, JAW_US, 1000, 5);              // 5 × 100 Hz + 0.28 s ≈ 3 Hz · 20 s
         fill(lok, cyc, total, 0);
+    }
+
+    /**
+     * The Aussie current (Ward et al.: burst-modulated kilohertz AC, docs/xems-face.md §14): a 1 kHz carrier — here
+     * the pad's own pulses at 1000 Hz, each {@link #AUSSIE_US} µs (the manual editor's cap,
+     * {@link BluetensProgram#BURST_US_MAX}, the same numbers as its CARRIER_HZ — BluetensSim checks they match; the face
+     * studio's offline build has no BluetensProgram: the pulse must end well inside its 1 ms period) — chopped into 2–4 ms bursts 50 times a second (one burst
+     * every 20 ms, 10–20 % duty). 4 ms bursts gave the most torque (20 % duty), 2 ms the least discomfort; the motor
+     * nerve sums the burst like one long pulse, the skin's impedance at 1 kHz is low. Not the suit's rule for single
+     * pulses (≤ 150 µs on the face): that rule is about one wide low-rate pulse reaching the periosteum.
+     */
+    public static final int AUSSIE_HZ = 1000, AUSSIE_US = 250, AUSSIE_RATE = 50, AUSSIE_MS_MIN = 2, AUSSIE_MS_MAX = 4;
+    /** One burst period, ms (50 bursts a second). */
+    public static final int AUSSIE_PERIOD_MS = 1000 / AUSSIE_RATE;
+
+    /** {@code count} bursts of {@code ms} at {@code us}, then {@code restMs} more silence after the last one. */
+    static void bursts(BluetensLok.Section s, int ms, int us, int count, int restMs) {
+        int gap = AUSSIE_PERIOD_MS - ms;
+        if (count > 1) {
+            BluetensLok.block(s, count - 1, gap, us, AUSSIE_HZ * 10, ms);
+        }
+        BluetensLok.block(s, 1, gap + restMs, us, AUSSIE_HZ * 10, ms);
+    }
+
+    /**
+     * One Aussie contraction: the charge per burst rises in 0.1 s steps (a 1 ms burst at half width, then full width,
+     * then one more ms per step up to {@code ms}), holds, falls the same way, and {@code restMs} of silence.
+     */
+    static void aussieHold(BluetensLok.Section s, int ms, int totalMs, int restMs) {
+        int[][] rise = new int[ms][];
+        rise[0] = new int[] {1, AUSSIE_US / 2};
+        for (int c = 1; c < ms; c++) {
+            rise[c] = new int[] {c, AUSSIE_US};
+        }
+        int step = 100 / AUSSIE_PERIOD_MS;                                     // bursts in 0.1 s
+        int holdMs = Math.max(AUSSIE_PERIOD_MS, totalMs - 2 * rise.length * 100);
+        for (int[] r : rise) {
+            bursts(s, r[0], r[1], step, 0);
+        }
+        bursts(s, ms, AUSSIE_US, Math.max(1, holdMs / AUSSIE_PERIOD_MS), 0);
+        for (int i = rise.length - 1; i >= 0; i--) {
+            bursts(s, rise[i][0], rise[i][1], step, i == 0 ? restMs : 0);
+        }
+    }
+
+    /**
+     * Face · Aussie lift: wake-up 2 min of 2 ms bursts (2 s : 8 s), work in {@code ms} bursts (2–4; the studio's
+     * stepper) 3 s : 6 s — the lift's own rhythm — and 2 min let-go in 2 ms bursts.
+     */
+    public static void aussie(BluetensLok lok, double total, int ms) {
+        int b = Math.max(AUSSIE_MS_MIN, Math.min(AUSSIE_MS_MAX, ms));
+        BluetensLok.Section in = lok.section(1);
+        aussieHold(in, AUSSIE_MS_MIN, 2000, 8000);
+        in.repeat = (int) Math.max(1, Math.round(120000.0 / in.ms()));
+        BluetensLok.Section cyc = lok.section(1);
+        aussieHold(cyc, b, 3000, 6000);
+        BluetensLok.Section out = lok.section(1);
+        aussieHold(out, AUSSIE_MS_MIN, 2000, 8000);
+        out.repeat = (int) Math.max(1, Math.round(120000.0 / out.ms()));
+        fill(lok, cyc, total, in.ms() + out.ms());
+    }
+
+    /** The Aussie file at another burst length (the studio's stepper), the minutes as chosen. */
+    public static BluetensLok aussie(int minutes, int ms) {
+        BluetensLok lok = new BluetensLok();
+        aussie(lok, Math.max(1, minutes) * 60000.0, ms);
+        return lok;
     }
 
     static void warmup(BluetensLok lok, double total) {

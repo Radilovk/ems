@@ -58,9 +58,18 @@ public final class FaceTimeline {
             int ph = sec == 0 && lok.sections.size() > 1 ? 0 : sec == last && lok.sections.size() > 2 ? 2 : 1;
             for (int r = 0; r < s.repeat; r++) {
                 for (BluetensLok.Block b : s.blocks) {
+                    if (b.freq10 >= 5000 && b.interval > 0 && b.interval < 50) {
+                        // kilohertz bursts (the Aussie current): the burst train is one contraction at the burst rate
+                        double per = 10000.0 / b.freq10 * b.cluster + b.interval;
+                        double len = per * b.repeat;
+                        float lv = Math.min(1f, b.impulse * b.cluster / (float) fullUs);
+                        t.add(at, at + len, lv, ph, (int) Math.round(1000.0 / per));
+                        at += len;
+                        continue;
+                    }
                     for (int k = 0; k < b.repeat; k++) {
                         double on = 10000.0 / b.freq10 * b.cluster;
-                        int h = b.freq10 / 10;
+                        int h = b.freq10 >= 5000 ? 50 : b.freq10 / 10;      // a kHz burst is felt at the burst rate
                         float lv = h >= 20 ? Math.min(1f, b.impulse / (float) fullUs) : 0f;
                         t.add(at, at + on, lv, ph, h);
                         at += on;

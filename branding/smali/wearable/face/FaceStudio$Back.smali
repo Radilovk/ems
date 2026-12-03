@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 1316
+    .line 1324
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1317
+    .line 1325
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Back;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
-    .line 1318
+    .line 1326
     return-void
 .end method
 
@@ -42,11 +42,11 @@
     .registers 3
 
     .prologue
-    .line 1322
+    .line 1330
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Back;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->back()V
 
-    .line 1323
+    .line 1331
     return-void
 .end method

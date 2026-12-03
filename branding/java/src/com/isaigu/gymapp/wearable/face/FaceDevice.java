@@ -52,6 +52,9 @@ public interface FaceDevice {
     /** The narrowest width the device can give (XEMS 50 — the suit's unit; Bluetens 20). */
     int widthMin();
 
+    /** The widest width the stepper offers (150 µs on the face; the Aussie current: its 4 ms burst). */
+    int widthMax();
+
     /** One tap of the width stepper (XEMS 50 µs — the suit has no finer step; Bluetens 5 µs). */
     int widthStep();
 

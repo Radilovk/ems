@@ -15,15 +15,23 @@ public final class FaceProgram {
     /** Where it works. */
     public static final int CHEEK = 0, CHIN = 1, FOREHEAD = 2, JAW = 3;
 
-    public static final int LIFT = 0, FIRM = 1, DRAIN = 2, RELAX = 3, JAW_RELAX = 4, CONTOUR = 5, OVAL = 6, CALM = 7;
+    public static final int LIFT = 0, FIRM = 1, DRAIN = 2, RELAX = 3, JAW_RELAX = 4, CONTOUR = 5, OVAL = 6, CALM = 7,
+            AUSSIE = 8;
     /** The order on the effect step (the lift first; the sensory ones last). */
     public static final int[] XEMS = {LIFT, OVAL, FIRM, DRAIN, RELAX, CALM, JAW_RELAX, CONTOUR};
-    public static final int[] BLUETENS = XEMS;
+    /** Bluetens adds the Aussie lift (a 1 kHz carrier — the suit tops out at 120 Hz). */
+    public static final int[] BLUETENS = {LIFT, AUSSIE, OVAL, FIRM, DRAIN, RELAX, CALM, JAW_RELAX, CONTOUR};
+
+    /** A kilohertz carrier in bursts (the Aussie current): the studio's stepper sets the burst, not the pulse. */
+    public boolean carrier() {
+        return id == AUSSIE;
+    }
 
     /** XEMS (the face connector): the sites (= sockets F1–F10, {@link FaceArt} sites) each procedure drives. */
     public int[] xemsSites() {
         switch (id) {
             case LIFT:
+            case AUSSIE:
             case FIRM: return new int[] {FaceArt.ZM_L, FaceArt.ZM_R, FaceArt.NL_L, FaceArt.NL_R, FaceArt.LC_L, FaceArt.LC_R};
             case OVAL: return new int[] {FaceArt.ZM_L, FaceArt.ZM_R, FaceArt.NL_L, FaceArt.NL_R, FaceArt.LC_L, FaceArt.LC_R, FaceArt.CHIN};
             case DRAIN: return new int[] {FaceArt.CHIN, FaceArt.NL_L, FaceArt.NL_R, FaceArt.LC_L, FaceArt.LC_R, FaceArt.ZM_L, FaceArt.ZM_R};
@@ -38,6 +46,7 @@ public final class FaceProgram {
     public int[] bluetensSites() {
         switch (id) {
             case LIFT:
+            case AUSSIE:
             case FIRM: return new int[] {FaceArt.ZM_L, FaceArt.ZM_R};
             case OVAL: return new int[] {FaceArt.ZM_L, FaceArt.ZM_R, FaceArt.CHIN};
             case DRAIN: return new int[] {FaceArt.ZM_L, FaceArt.ZM_R, FaceArt.CHIN};
@@ -108,6 +117,13 @@ public final class FaceProgram {
                     "Мускулите на скулите и горната устна", "Cheekbone and upper-lip muscles",
                     "m. zygomaticus major et minor · m. levator labii sup.",
                     70, 3, 6, 0xFFFF6F91, "↗", 3, 2, 1, 12, 56),
+            // Aussie current (Ward: 1 kHz AC in 2–4 ms bursts — more torque than Russian / low-frequency currents in
+            // limb muscles); the lift's rhythm and course
+            new FaceProgram(AUSSIE, CHEEK, false, "Aussie лифтинг", "Aussie lift",
+                    "По-силно свиване на скулите, по-меко усещане", "A stronger cheek contraction, a softer feel",
+                    "Мускулите на скулите и горната устна", "Cheekbone and upper-lip muscles",
+                    "m. zygomaticus major et minor · m. levator labii sup.",
+                    50, 3, 6, 0xFFFF8A4C, "≈", 2, 2, 1, 12, 56),
             new FaceProgram(FIRM, CHEEK, false, "Тонус и стегнатост", "Tone & firmness",
                     "Поддържа ефекта от лифтинга", "Keeps the lift's effect",
                     "Мимическите мускули на бузите", "The cheeks' expression muscles", "mm. faciei",
@@ -174,6 +190,9 @@ public final class FaceProgram {
         if (id == CALM) {
             return bg ? "80 ↔ 100 Hz · без движение" : "80 ↔ 100 Hz · no movement";
         }
+        if (id == AUSSIE) {
+            return bg ? "1 kHz · пакети · 3/6 s" : "1 kHz · bursts · 3/6 s";
+        }
         if (id == OVAL) {
             return bg ? "70 Hz · скули ↔ брадичка" : "70 Hz · cheeks ↔ chin";
         }
@@ -186,7 +205,8 @@ public final class FaceProgram {
     /** When / how often, short (a chip). */
     public String course(boolean bg) {
         switch (id) {
-            case LIFT: return bg ? "курс 12 седмици" : "12-week course";
+            case LIFT:
+            case AUSSIE: return bg ? "курс 12 седмици" : "12-week course";
             case FIRM: return bg ? "2–3 пъти седмично" : "2–3 times a week";
             case DRAIN: return bg ? "сутрин · преди събитие" : "mornings · before an event";
             case OVAL: return bg ? "курс 12 седмици" : "12-week course";
@@ -224,6 +244,16 @@ public final class FaceProgram {
                         + "on, 6 off, no effort and no expression lines.\n\nOver the course the muscles grow fuller and lift the "
                         + "tissue from within: defined cheekbones, a softer nasolabial fold. In a clinical trial the muscle grew "
                         + "about 18 % thicker in 12 weeks.\n\nA 12-week course, then Tone & firmness 2–3 times a week.";
+            case AUSSIE:
+                return bg ? "Австралийски ток — средночестотен (1000 Hz), подаван на кратки пакети 50 пъти в секунда. "
+                        + "Кожата пропуска високата честота по-лесно, нервът сумира пакета като един импулс — свиването "
+                        + "е плътно и силно при по-меко усещане по кожата.\n\n"
+                        + "Същият ритъм като лифтинга: 3 секунди работа, 6 отдих. Стъпката „Пакет“ избира 2 ms (най-меко) "
+                        + "до 4 ms (най-силно свиване).\n\nКурс 12 седмици, като лифтинга."
+                        : "The Aussie current — medium frequency (1000 Hz) in short bursts 50 times a second. The skin "
+                        + "passes the high frequency more easily and the nerve sums the burst like one pulse — a full, strong "
+                        + "contraction with a softer feel on the skin.\n\nThe lift's rhythm: 3 seconds on, 6 off. The Burst "
+                        + "step picks 2 ms (softest) to 4 ms (strongest).\n\nA 12-week course, like the lift.";
             case FIRM:
                 return bg ? "По-меко и по-дълго стягане на мимическите мускули на бузите. Тонизира мускулите и пази "
                         + "стегнатостта, постигната с лифтинга.\n\n"

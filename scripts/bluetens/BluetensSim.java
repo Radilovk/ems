@@ -457,6 +457,64 @@ public final class BluetensSim {
         }
     }
 
+    /**
+     * The face's Aussie lift (docs/xems-face.md §14): a 1 kHz carrier only, bursts of 1–4 ms every 20 ms (50 a second),
+     * pulses within the editor's cap, holds of ≈ 3 s (≈ 2 s in the wake-up / let-go) with a rest ≥ 2× the hold, the
+     * work bursts as chosen (2–4 ms), the length as chosen, and the studio's picture sees each hold as one contraction.
+     */
+    static void faceAussie() {
+        for (int ms = BluetensPrograms.AUSSIE_MS_MIN; ms <= BluetensPrograms.AUSSIE_MS_MAX; ms++) {
+            for (int m : BluetensPrograms.MINUTES) {
+                BluetensLok lok = BluetensPrograms.aussie(m, ms);
+                String tag = "aussie " + ms + " ms / " + m + " min";
+                BluetensLok back = BluetensLok.parse(lok.build());
+                check(Math.abs(back.ms() - lok.ms()) < 1, tag + ": round trip");
+                check(Math.abs(back.ms() - m * 60000.0) <= 60000, tag + ": length " + back.ms() / 60000);
+                check(lok.build().length() < 2000, tag + ": small file");
+                int widest = 0;
+                for (int si = 0; si < back.sections.size(); si++) {
+                    BluetensLok.Section sec = back.sections.get(si);
+                    double hold = 0;
+                    for (BluetensLok.Block b : sec.blocks) {
+                        check(b.freq10 == BluetensPrograms.AUSSIE_HZ * 10, tag + ": carrier " + b.freq10 / 10);
+                        check(b.impulse > 0 && b.impulse <= BluetensProgram.BURST_US_MAX, tag + ": pulse " + b.impulse);
+                        check(b.cluster >= 1 && b.cluster <= BluetensPrograms.AUSSIE_MS_MAX, tag + ": burst " + b.cluster);
+                        double period = 1000.0 / BluetensPrograms.AUSSIE_HZ * b.cluster + b.interval;
+                        if (b.interval < 1000) {
+                            check(Math.abs(period - BluetensPrograms.AUSSIE_PERIOD_MS) < 1e-6, tag + ": burst period " + period);
+                            hold += period * b.repeat;
+                            if (si == 1) {
+                                widest = Math.max(widest, b.cluster);
+                            }
+                        } else {
+                            hold += BluetensPrograms.AUSSIE_PERIOD_MS;
+                            double rest = b.interval - (BluetensPrograms.AUSSIE_PERIOD_MS - b.cluster);
+                            double want = si == 1 ? 3000 : 2000;
+                            check(Math.abs(hold - want) <= 60, tag + ": hold " + hold + " ms (want " + want + ")");
+                            check(rest >= 2 * hold - 100, tag + ": rest " + rest + " ≥ 2× hold " + hold);
+                            hold = 0;
+                        }
+                    }
+                    if (si != 1) {
+                        for (BluetensLok.Block b : sec.blocks) {
+                            check(b.cluster <= BluetensPrograms.AUSSIE_MS_MIN, tag + ": wake-up / let-go in 2 ms bursts");
+                        }
+                    }
+                }
+                check(widest == ms, tag + ": work bursts " + widest + " ms");
+                com.isaigu.gymapp.wearable.face.FaceTimeline t =
+                        com.isaigu.gymapp.wearable.face.FaceTimeline.of(lok, BluetensPrograms.AUSSIE_US * BluetensPrograms.AUSSIE_MS_MAX);
+                check(t != null, tag + ": the studio's timeline");
+            }
+        }
+        check(BluetensPrograms.AUSSIE_HZ == BluetensProgram.CARRIER_HZ && BluetensPrograms.AUSSIE_US == BluetensProgram.BURST_US_MAX,
+                "aussie: the face file and the editor share the carrier and the pulse cap");
+        check(BluetensPrograms.build(BluetensPrograms.AUSSIE, 10).build().equals(BluetensPrograms.aussie(10, 4).build()),
+                "aussie: the default file is the 4 ms one");
+        check(BluetensPrograms.faceFile(com.isaigu.gymapp.wearable.face.FaceProgram.AUSSIE,
+                com.isaigu.gymapp.wearable.face.FaceArt.ZM_R, 2) == BluetensPrograms.AUSSIE, "aussie: the studio's file");
+    }
+
     static void liveSwap() {
         for (int variant = 0; variant < 3; variant++) {
             Pad pad = new Pad();
@@ -668,6 +726,9 @@ public final class BluetensSim {
                 for (BluetensLok.Section s : back.sections) {
                     for (BluetensLok.Block b : s.blocks) {
                         double hz = b.freq10 / 10.0;
+                        if (p == BluetensPrograms.AUSSIE) {
+                            continue;                                  // its own checks: faceAussie()
+                        }
                         check(b.impulse >= 50 && b.impulse <= 400, tag + " P " + b.impulse);
                         check(hz <= 120, tag + " Hz " + hz);
                         check(hz < 100 || b.impulse <= 300, tag + " 100 Hz+ at most 300 us");
@@ -753,6 +814,7 @@ public final class BluetensSim {
         full();
         liveSwap();
         faceWidth();
+        faceAussie();
         File out = new File(a.length > 0 ? a[0] : ".");
         programs(out);
         manual(out);

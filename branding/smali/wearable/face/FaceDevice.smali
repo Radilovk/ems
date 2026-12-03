@@ -109,6 +109,9 @@
 .method public abstract width()I
 .end method
 
+.method public abstract widthMax()I
+.end method
+
 .method public abstract widthMin()I
 .end method
 

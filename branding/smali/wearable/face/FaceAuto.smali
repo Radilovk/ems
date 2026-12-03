@@ -108,21 +108,21 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 280
+    .line 284
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getPlan()Lcom/isaigu/gymapp/ai/AutoModel$Plan;
 
     move-result-object v0
 
-    .line 281
+    .line 285
     if-nez v0, :cond_9
 
     move-object v0, v1
 
-    .line 289
+    .line 293
     :goto_8
     return-object v0
 
-    .line 284
+    .line 288
     :cond_9
     iget-object v0, v0, Lcom/isaigu/gymapp/ai/AutoModel$Plan;->phases:Ljava/util/List;
 
@@ -143,7 +143,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/ai/AutoModel$Phase;
 
-    .line 285
+    .line 289
     const-string v3, "MAIN"
 
     iget-object v4, v0, Lcom/isaigu/gymapp/ai/AutoModel$Phase;->id:Ljava/lang/String;
@@ -162,7 +162,7 @@
 
     if-nez v3, :cond_f
 
-    .line 286
+    .line 290
     iget-object v0, v0, Lcom/isaigu/gymapp/ai/AutoModel$Phase;->steps:Ljava/util/List;
 
     const/4 v1, 0x0
@@ -178,7 +178,7 @@
     :cond_37
     move-object v0, v1
 
-    .line 289
+    .line 293
     goto :goto_8
 .end method
 
@@ -260,12 +260,12 @@
     .registers 3
 
     .prologue
-    .line 178
+    .line 182
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getStage()Lcom/isaigu/gymapp/ai/AutoSession$Stage;
 
     move-result-object v0
 
-    .line 179
+    .line 183
     sget-object v1, Lcom/isaigu/gymapp/ai/AutoSession$Stage;->CALIB:Lcom/isaigu/gymapp/ai/AutoSession$Stage;
 
     if-eq v0, v1, :cond_c
@@ -290,7 +290,7 @@
     .registers 3
 
     .prologue
-    .line 126
+    .line 130
     const/4 v0, -0x1
 
     return v0
@@ -300,7 +300,7 @@
     .registers 2
 
     .prologue
-    .line 187
+    .line 191
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->running()Z
 
     move-result v0
@@ -312,7 +312,7 @@
     .registers 3
 
     .prologue
-    .line 169
+    .line 173
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getStage()Lcom/isaigu/gymapp/ai/AutoSession$Stage;
 
     move-result-object v0
@@ -342,15 +342,15 @@
     .registers 2
 
     .prologue
-    .line 306
+    .line 310
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->started:Z
 
     if-nez v0, :cond_7
 
-    .line 307
+    .line 311
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->close()V
 
-    .line 309
+    .line 313
     :cond_7
     return-void
 .end method
@@ -450,7 +450,7 @@
     .registers 3
 
     .prologue
-    .line 228
+    .line 232
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->share:D
 
     return-wide v0
@@ -460,7 +460,7 @@
     .registers 2
 
     .prologue
-    .line 224
+    .line 228
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->ended:Z
 
     return v0
@@ -490,35 +490,35 @@
     .registers 8
 
     .prologue
-    .line 268
+    .line 272
     invoke-virtual {p0, p2, p3}, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->state(J)Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;
 
     move-result-object v1
 
-    .line 269
+    .line 273
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->siteOf(I)I
 
     move-result v2
 
-    .line 270
+    .line 274
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->leaderZones()[I
 
     move-result-object v0
 
-    .line 271
+    .line 275
     if-nez v0, :cond_16
 
-    .line 272
+    .line 276
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getPlan()Lcom/isaigu/gymapp/ai/AutoModel$Plan;
 
     move-result-object v0
 
-    .line 273
+    .line 277
     if-eqz v0, :cond_31
 
     iget-object v0, v0, Lcom/isaigu/gymapp/ai/AutoModel$Plan;->zones:[I
 
-    .line 275
+    .line 279
     :cond_16
     :goto_16
     if-eqz v0, :cond_33
@@ -541,7 +541,7 @@
 
     div-float/2addr v0, v2
 
-    .line 276
+    .line 280
     :goto_27
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->leaderStrength()I
 
@@ -556,19 +556,19 @@
     :goto_30
     return v0
 
-    .line 273
+    .line 277
     :cond_31
     const/4 v0, 0x0
 
     goto :goto_16
 
-    .line 275
+    .line 279
     :cond_33
     const/high16 v0, 0x3f800000    # 1.0f
 
     goto :goto_27
 
-    .line 276
+    .line 280
     :cond_36
     const/4 v0, 0x0
 
@@ -631,15 +631,15 @@
     .prologue
     const-wide/16 v0, 0x0
 
-    .line 215
+    .line 219
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getEngine()Lcom/isaigu/gymapp/ai/AutoEngine;
 
     move-result-object v2
 
-    .line 216
+    .line 220
     if-eqz v2, :cond_22
 
-    .line 217
+    .line 221
     invoke-virtual {v2}, Lcom/isaigu/gymapp/ai/AutoEngine;->getElapsedS()D
 
     move-result-wide v4
@@ -650,7 +650,7 @@
 
     add-double/2addr v4, v6
 
-    .line 218
+    .line 222
     iget-wide v6, p0, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->share:D
 
     cmpl-double v3, v4, v0
@@ -670,13 +670,13 @@
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->share:D
 
-    .line 220
+    .line 224
     :cond_22
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->ended:Z
 
-    .line 221
+    .line 225
     return-void
 .end method
 
@@ -684,10 +684,10 @@
     .registers 1
 
     .prologue
-    .line 196
+    .line 200
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->togglePause()V
 
-    .line 197
+    .line 201
     return-void
 .end method
 
@@ -695,12 +695,12 @@
     .registers 3
 
     .prologue
-    .line 191
+    .line 195
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getEngine()Lcom/isaigu/gymapp/ai/AutoEngine;
 
     move-result-object v0
 
-    .line 192
+    .line 196
     if-eqz v0, :cond_10
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/ai/AutoEngine;->getState()Lcom/isaigu/gymapp/ai/AutoEngine$State;
@@ -726,26 +726,26 @@
     .registers 11
 
     .prologue
-    .line 293
+    .line 297
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getPlan()Lcom/isaigu/gymapp/ai/AutoModel$Plan;
 
     move-result-object v0
 
-    .line 294
+    .line 298
     const/4 v1, 0x3
 
     new-array v2, v1, [J
 
-    .line 295
+    .line 299
     if-nez v0, :cond_b
 
     move-object v0, v2
 
-    .line 302
+    .line 306
     :goto_a
     return-object v0
 
-    .line 298
+    .line 302
     :cond_b
     iget-object v0, v0, Lcom/isaigu/gymapp/ai/AutoModel$Plan;->phases:Ljava/util/List;
 
@@ -766,7 +766,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/ai/AutoModel$Phase;
 
-    .line 299
+    .line 303
     invoke-virtual {v0}, Lcom/isaigu/gymapp/ai/AutoModel$Phase;->isCooldown()Z
 
     move-result v1
@@ -775,7 +775,7 @@
 
     const/4 v1, 0x2
 
-    .line 300
+    .line 304
     :goto_24
     aget-wide v4, v2, v1
 
@@ -793,7 +793,7 @@
 
     goto :goto_11
 
-    .line 299
+    .line 303
     :cond_30
     const-string v1, "WARMUP"
 
@@ -817,7 +817,7 @@
     :cond_3e
     move-object v0, v2
 
-    .line 302
+    .line 306
     goto :goto_a
 .end method
 
@@ -827,77 +827,77 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 148
+    .line 152
     iput p1, p0, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->program:I
 
-    .line 149
+    .line 153
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getInput()Lcom/isaigu/gymapp/ai/AutoModel$Input;
 
     move-result-object v0
 
-    .line 150
+    .line 154
     if-nez v0, :cond_11
 
-    .line 151
+    .line 155
     if-eqz p3, :cond_e
 
     const-string v0, "\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u043d\u0438\u044f\u0442 \u0440\u0435\u0436\u0438\u043c \u043d\u0435 \u0435 \u0433\u043e\u0442\u043e\u0432"
 
-    .line 165
+    .line 169
     :cond_d
     :goto_d
     return-object v0
 
-    .line 151
+    .line 155
     :cond_e
     const-string v0, "Auto is not ready"
 
     goto :goto_d
 
-    .line 153
+    .line 157
     :cond_11
     sget-object v1, Lcom/isaigu/gymapp/ai/AutoModel$Goal;->TONE:Lcom/isaigu/gymapp/ai/AutoModel$Goal;
 
     iput-object v1, v0, Lcom/isaigu/gymapp/ai/AutoModel$Input;->goal:Lcom/isaigu/gymapp/ai/AutoModel$Goal;
 
-    .line 154
+    .line 158
     sget-object v1, Lcom/isaigu/gymapp/ai/AutoModel$Kind;->PASSIVE:Lcom/isaigu/gymapp/ai/AutoModel$Kind;
 
     iput-object v1, v0, Lcom/isaigu/gymapp/ai/AutoModel$Input;->kind:Lcom/isaigu/gymapp/ai/AutoModel$Kind;
 
-    .line 155
+    .line 159
     invoke-static {p1}, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->autoId(I)Ljava/lang/String;
 
     move-result-object v1
 
     iput-object v1, v0, Lcom/isaigu/gymapp/ai/AutoModel$Input;->programId:Ljava/lang/String;
 
-    .line 156
+    .line 160
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->buildPlan()V
 
-    .line 157
+    .line 161
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->leaderBlock()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 158
+    .line 162
     if-nez v0, :cond_d
 
-    .line 161
+    .line 165
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->beginCalibration()V
 
-    .line 162
+    .line 166
     iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->started:Z
 
-    .line 163
+    .line 167
     iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->ended:Z
 
-    .line 164
+    .line 168
     const-wide/16 v0, 0x0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->share:D
 
-    .line 165
+    .line 169
     const/4 v0, 0x0
 
     goto :goto_d
@@ -917,7 +917,7 @@
     .registers 3
 
     .prologue
-    .line 183
+    .line 187
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getStage()Lcom/isaigu/gymapp/ai/AutoSession$Stage;
 
     move-result-object v0
@@ -1036,10 +1036,10 @@
     .registers 4
 
     .prologue
-    .line 173
+    .line 177
     invoke-static {p1}, Lcom/isaigu/gymapp/ai/AutoSession;->startRun(Landroid/content/Context;)V
 
-    .line 174
+    .line 178
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getStage()Lcom/isaigu/gymapp/ai/AutoSession$Stage;
 
     move-result-object v0
@@ -1053,10 +1053,10 @@
     :goto_c
     iput-boolean v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->started:Z
 
-    .line 175
+    .line 179
     return-void
 
-    .line 174
+    .line 178
     :cond_f
     const/4 v0, 0x0
 
@@ -1067,19 +1067,19 @@
     .registers 14
 
     .prologue
-    .line 232
+    .line 236
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getEngine()Lcom/isaigu/gymapp/ai/AutoEngine;
 
     move-result-object v8
 
-    .line 234
+    .line 238
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->lastCycleMs()J
 
     move-result-wide v0
 
     sub-long v0, p1, v0
 
-    .line 235
+    .line 239
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getStage()Lcom/isaigu/gymapp/ai/AutoSession$Stage;
 
     move-result-object v2
@@ -1088,17 +1088,17 @@
 
     if-ne v2, v3, :cond_4d
 
-    .line 237
+    .line 241
     invoke-static {}, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->mainStep()Lcom/isaigu/gymapp/ai/AutoModel$Step;
 
     move-result-object v5
 
-    .line 238
+    .line 242
     if-eqz v5, :cond_3e
 
     iget v6, v5, Lcom/isaigu/gymapp/ai/AutoModel$Step;->hz:I
 
-    .line 239
+    .line 243
     :goto_1a
     if-eqz v5, :cond_47
 
@@ -1118,7 +1118,7 @@
 
     if-gez v2, :cond_47
 
-    .line 240
+    .line 244
     iget v2, v5, Lcom/isaigu/gymapp/ai/AutoModel$Step;->onS:I
 
     iget v3, v5, Lcom/isaigu/gymapp/ai/AutoModel$Step;->offS:I
@@ -1131,20 +1131,20 @@
 
     move-result-object v0
 
-    .line 241
+    .line 245
     :goto_38
     iput v6, v0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->hz:I
 
-    .line 242
+    .line 246
     const/4 v1, 0x1
 
     iput v1, v0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->phase:I
 
-    .line 263
+    .line 267
     :goto_3d
     return-object v0
 
-    .line 238
+    .line 242
     :cond_3e
     iget v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->program:I
 
@@ -1156,7 +1156,7 @@
 
     goto :goto_1a
 
-    .line 240
+    .line 244
     :cond_47
     new-instance v0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;
 
@@ -1164,24 +1164,24 @@
 
     goto :goto_38
 
-    .line 245
+    .line 249
     :cond_4d
     if-nez v8, :cond_55
 
-    .line 246
+    .line 250
     new-instance v0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;
 
     invoke-direct {v0}, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;-><init>()V
 
     goto :goto_3d
 
-    .line 248
+    .line 252
     :cond_55
     invoke-virtual {v8}, Lcom/isaigu/gymapp/ai/AutoEngine;->getCurrent()Lcom/isaigu/gymapp/ai/AutoEngine$Cmd;
 
     move-result-object v9
 
-    .line 249
+    .line 253
     invoke-virtual {v8}, Lcom/isaigu/gymapp/ai/AutoEngine;->getState()Lcom/isaigu/gymapp/ai/AutoEngine$State;
 
     move-result-object v2
@@ -1204,7 +1204,7 @@
 
     move v7, v2
 
-    .line 250
+    .line 254
     :goto_6d
     if-eqz v7, :cond_e6
 
@@ -1218,7 +1218,7 @@
 
     if-lez v2, :cond_e6
 
-    .line 251
+    .line 255
     iget v2, v9, Lcom/isaigu/gymapp/ai/AutoEngine$Cmd;->onS:I
 
     iget v3, v9, Lcom/isaigu/gymapp/ai/AutoEngine$Cmd;->offS:I
@@ -1233,22 +1233,22 @@
 
     move-result-object v1
 
-    .line 252
+    .line 256
     :goto_87
     if-eqz v9, :cond_8d
 
-    .line 253
+    .line 257
     iget v0, v9, Lcom/isaigu/gymapp/ai/AutoEngine$Cmd;->hz:I
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->hz:I
 
-    .line 255
+    .line 259
     :cond_8d
     invoke-virtual {v8}, Lcom/isaigu/gymapp/ai/AutoEngine;->phase()Lcom/isaigu/gymapp/ai/AutoModel$Phase;
 
     move-result-object v0
 
-    .line 256
+    .line 260
     if-nez v0, :cond_ec
 
     const/4 v0, 0x1
@@ -1256,7 +1256,7 @@
     :goto_94
     iput v0, v1, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->phase:I
 
-    .line 257
+    .line 261
     invoke-virtual {v8}, Lcom/isaigu/gymapp/ai/AutoEngine;->getElapsedS()D
 
     move-result-wide v2
@@ -1271,7 +1271,7 @@
 
     iput-wide v2, v1, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->elapsedMs:J
 
-    .line 258
+    .line 262
     invoke-virtual {v8}, Lcom/isaigu/gymapp/ai/AutoEngine;->getElapsedS()D
 
     move-result-wide v2
@@ -1292,7 +1292,7 @@
 
     iput-wide v2, v1, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->totalMs:J
 
-    .line 259
+    .line 263
     invoke-virtual {v8}, Lcom/isaigu/gymapp/ai/AutoEngine;->getState()Lcom/isaigu/gymapp/ai/AutoEngine$State;
 
     move-result-object v0
@@ -1315,10 +1315,10 @@
     :goto_cc
     iput-boolean v0, v1, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->done:Z
 
-    .line 260
+    .line 264
     if-nez v7, :cond_e0
 
-    .line 261
+    .line 265
     invoke-virtual {v8}, Lcom/isaigu/gymapp/ai/AutoEngine;->phaseRemainingS()D
 
     move-result-wide v2
@@ -1336,10 +1336,10 @@
     :cond_e0
     move-object v0, v1
 
-    .line 263
+    .line 267
     goto/16 :goto_3d
 
-    .line 249
+    .line 253
     :cond_e3
     const/4 v2, 0x0
 
@@ -1347,7 +1347,7 @@
 
     goto :goto_6d
 
-    .line 251
+    .line 255
     :cond_e6
     new-instance v1, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;
 
@@ -1355,7 +1355,7 @@
 
     goto :goto_87
 
-    .line 256
+    .line 260
     :cond_ec
     invoke-virtual {v0}, Lcom/isaigu/gymapp/ai/AutoModel$Phase;->isCooldown()Z
 
@@ -1387,7 +1387,7 @@
 
     goto :goto_94
 
-    .line 259
+    .line 263
     :cond_102
     const/4 v0, 0x0
 
@@ -1398,22 +1398,22 @@
     .registers 7
 
     .prologue
-    .line 130
+    .line 134
     if-ltz p1, :cond_a
 
-    .line 131
+    .line 135
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->siteOf(I)I
 
     move-result v0
 
     invoke-static {v0, p2}, Lcom/isaigu/gymapp/ai/AutoSession;->adjustChannel(II)V
 
-    .line 145
+    .line 149
     :cond_9
     :goto_9
     return-void
 
-    .line 134
+    .line 138
     :cond_a
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getStage()Lcom/isaigu/gymapp/ai/AutoSession$Stage;
 
@@ -1423,15 +1423,15 @@
 
     if-ne v0, v1, :cond_39
 
-    .line 136
+    .line 140
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->leaderStrength()I
 
     move-result v1
 
-    .line 137
+    .line 141
     const/4 v0, 0x1
 
-    .line 138
+    .line 142
     :goto_17
     mul-int v2, v0, p2
 
@@ -1461,12 +1461,12 @@
 
     if-ne v2, v3, :cond_33
 
-    .line 139
+    .line 143
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_17
 
-    .line 141
+    .line 145
     :cond_33
     const/4 v1, -0x1
 
@@ -1476,7 +1476,7 @@
 
     goto :goto_9
 
-    .line 142
+    .line 146
     :cond_39
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getStage()Lcom/isaigu/gymapp/ai/AutoSession$Stage;
 
@@ -1486,7 +1486,7 @@
 
     if-ne v0, v1, :cond_9
 
-    .line 143
+    .line 147
     invoke-static {p2}, Lcom/isaigu/gymapp/ai/AutoSession;->nudge(I)V
 
     goto :goto_9
@@ -1496,15 +1496,15 @@
     .registers 11
 
     .prologue
-    .line 200
+    .line 204
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getEngine()Lcom/isaigu/gymapp/ai/AutoEngine;
 
     move-result-object v0
 
-    .line 201
+    .line 205
     if-eqz v0, :cond_23
 
-    .line 202
+    .line 206
     iget-wide v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->share:D
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/ai/AutoEngine;->getElapsedS()D
@@ -1535,11 +1535,11 @@
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->share:D
 
-    .line 204
+    .line 208
     :cond_23
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->stop()V
 
-    .line 205
+    .line 209
     return-void
 .end method
 
@@ -1547,12 +1547,12 @@
     .registers 4
 
     .prologue
-    .line 208
+    .line 212
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getEngine()Lcom/isaigu/gymapp/ai/AutoEngine;
 
     move-result-object v0
 
-    .line 209
+    .line 213
     if-eqz v0, :cond_1e
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/ai/AutoEngine;->phase()Lcom/isaigu/gymapp/ai/AutoModel$Phase;
@@ -1573,7 +1573,7 @@
 
     const/4 v0, 0x1
 
-    .line 210
+    .line 214
     :goto_17
     if-eqz v0, :cond_23
 
@@ -1584,13 +1584,13 @@
     :goto_1d
     return-object v0
 
-    .line 209
+    .line 213
     :cond_1e
     const/4 v0, 0x0
 
     goto :goto_17
 
-    .line 210
+    .line 214
     :cond_20
     const-string v0, "\u25a0  End"
 
@@ -1651,6 +1651,16 @@
     return v0
 .end method
 
+.method public widthMax()I
+    .registers 2
+
+    .prologue
+    .line 122
+    const/16 v0, 0x96
+
+    return v0
+.end method
+
 .method public widthMin()I
     .registers 2
 
@@ -1665,7 +1675,7 @@
     .registers 2
 
     .prologue
-    .line 122
+    .line 126
     const/16 v0, 0x32
 
     return v0

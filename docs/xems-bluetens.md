@@ -116,28 +116,6 @@ of it mixes into the training screen. The owner has a classic pad and a Duo.
   - **Only on an unlocked (admin) tablet** (`SuitStandard.unlocked()`): a locked tablet has no dock tile, no menu row,
     and `BluetensScreen.open` does nothing.
 - Not done yet: no device test (protocol from the vendor app only); `>mode` (async, Eurocept) is not sent.
-- **1.1.613 (owner: "no manual sync — it must correct itself, precisely, in real time"; "not one frequency for the
-  whole rhythm"):** four sensation programs on the pad (uploaded once, ~25 B each, an hour): `XKB` deep thump 50 Hz ·
-  250 µs, `XKM` punch 100 Hz · 200 µs, `XKH` tingle 5 ms of 1 kHz × 25/s · 150 µs, `XKL` melody taps 8/s · 180 µs.
-  `BluetensLive.drive` per **20 ms**: level + sensation (bass / punch hold 80 ms, highs 40 ms lighter, melody faint;
-  ≤ 400 ms strong a second). Every 20 ms: `position − audio latency + RTT/2 + 40 ms` → level; **before each main hit**
-  (bass ↔ punch) the pads are switched to its program (`>ssta` + `>str 1`, ≈ 2 RTT) once the hit before has ended —
-  highs ride on the current program (an eighth-note hat is closer than a switch takes); only-highs passages get the
-  tingle. Sync is **measured, never set**: the pads' `>str` round trip (EMA), YouTube's audio output latency from the
-  page (WebAudio `baseLatency + outputLatency` of a running context — Bluetooth speakers included), a file's from
-  Android (`AudioManager.getOutputLatency`, 120 ms if unknown). The manual "Звук спрямо тялото" is gone. Test:
-  `liveDrive()` — 140 BPM live clip: every hit on the eighth grid, bass + punch + tingle, ~2 switches a second.
-- **Third test (owner, 1.1.611): "terrible sync — the file is reloaded every time; neither the start nor the stop is
-  on time; YouTube must be started again by hand".** Rendering the music into files was the wrong model for this pad:
-  every start / pause / seek / next part = an upload (~700 B/s) + `>ssta` (restarts). **1.1.612 — live** (`BluetensLive`),
-  as Music EMS drives the suit: one base program (`XBASE`, 50 Hz · 200 µs, an hour, 22 B — uploaded once, md5 after),
-  and the music **as the strength**: every 40 ms the media's own clock (file or YouTube — whatever the trainer does in
-  YouTube's own controls, now visible) → the map's level per 100 ms (`BluetensLive.drive`: bass / mid hit = its felt
-  level, highs lighter, melody faint, 0 between; ≤ 4 strong windows a second) read at `position − 120 ms (sound) + RTT/2
-  (the pad's measured `>str` round trip, ~70–100 ms) + 40 ms (muscle) − sync` → each person's strength = level × their
-  maximum (sent only on a change; 1 = nothing). − / + and "Всички" set the maximum (🔒 as before). Start = `>ssta XBASE`
-  + play; pause / seek / resume / next song = the media only. Lost: the per-hit frequency and width (the pad has no live
-  command for them) — the beat, the dynamics and the timing are what the strength carries. Test: `liveDrive()`.
 - **Second device test (owner's log, Duo 3.0.12, 1.1.610):** `>md5 XACT10` → `1002: failure` (no file); `>cat XACT10
   -l=84` → `1028: failure` at once — **a new file is refused when the memory is full** (filled by the earlier "Ритъм"
   parts); rewriting an existing file (`XLIVA`) works, so "На живо" and the face (files already there) ran, "Готови"
@@ -156,154 +134,21 @@ of it mixes into the training screen. The owner has a classic pad and a Duo.
   100×; a write that returns an error → again, up to 3×). Recovery: an upload with no "end of cat" is finished with
   spaces + one line end of its own length (`BluetensShell.fill`); a pad that does not answer the first `>ver` after
   linking gets 13 000 of them (stuck from an earlier session), then the hello again. The pads' conversation is in
-  `BluetensShell.log` (the "Ритъм" readiness chips open it). Offline test: `stuck()` in `BluetensSim`.
+  `BluetensShell.log` (tap the footer line). Offline test: `stuck()` in `BluetensSim`.
 
-## Music in the muscles (1.1.603–607-ai) — tab "Музика"
-Owner, 2026-12-01: "the same engine as Music EMS on Bluetens — the most real feel of the music in the muscles,
-hearing it with the body"; then (1.1.604) "a playlist, songs straight after each other; several pads, one per
-person; all together and each alone, up to what the person bears; quiet sounds felt too, at their own frequency".
-Code (compile:wearable): `BluetensMusic` (pure: song → .lok), `BluetensMusicTab` (playlist, analysis, upload,
-gapless audio + pad switching), `BluetensMusicStrip` (hits as bars + play head), `BluetensMusicPick` (system picker
-through a headless fragment; songs join the player's playlist, `MusicPlaylistStorage`). Offline test:
-`bash scripts/bluetens/run.sh` (`music()`, `normalising()` in `BluetensSim`).
-- **Why rendered, not streamed:** the pad has no live Hz / width command (only `>str`), and BLE gives ~10 updates/s.
-  The music engine (`MusicPlayerEngine.buildEnvelope`: level, rhythm onsets per band, tone, 20 ms) reads each song;
-  `BluetensMusic` writes it into the program; the pad plays it on its own clock, each hit to the millisecond. Only Hz
-  that divide 1000 (50 / 100 / 1000) → whole-ms blocks → file time = song time.
-- **Level = a broadcast-style processor for the skin** (radio: loudness normalisation + slow AGC + kept transients;
-  not a plain limiter, which flattens the punch). Felt electric magnitude grows ~charge^3.5 (Stevens; loudness
-  ~intensity^0.3), so a song's 30–40 dB must become a narrow charge band, or quiet parts vanish and loud ones hurt:
-  (1) per song, its 95th percentile = 0 dB (every song of a playlist felt alike, as ReplayGain); (2) AGC 3 : 1 over
-  ±1.5 s, at most +15 / −4 dB (a quiet verse comes up, the chorus stays a bit over it); (3) hits keep their
-  transient (width × 0.82…1 by the onset); (4) felt dB → width factor 2^(dB/35): −30 dB = 0.55 (just over the
-  threshold when the strength is set for the loud parts), 0 dB = 1. Under −45 dB: silence. Test: a −24 dB verse is
-  felt at ~82 % of the chorus width.
-- **Depth and place by the sound's frequency:** bass hit → 2 / 3 pulses at 50 Hz, ≤ 280 µs (wide reaches the deep
-  motor fibres: thump); mid → 3 / 5 at 100 Hz, ≤ 230 µs (punch); high → 3 / 5 ms burst of 1 kHz, ≤ 160 µs (narrow,
-  surface: tingle). "Цялата музика" adds the melody between hits: single pulses 4–8 / s, brighter = faster and
-  narrower (100 µs), darker = slower and wider (180 µs). "Само ударите" = hits only.
-- **Timing for the ear:** a twitch peaks 40–60 ms after its pulse → bass hits start 40 ms, mid 30, melody 20 before
-  the sound; the tingle (sensory) at the sound. Audio output latency 120 ms built in; "Звук спрямо тялото" ±20 ms
-  steps up to ±600 ms (a Bluetooth speaker is later), kept.
-- **Limits:** ≤ 280 µs at 50 Hz, ≤ 230 from 100 Hz, ≤ 250 at 1 kHz; a fused stretch ≤ 80 ms; ≤ 300 ms of fused hits in
-  any second (fatigue — the later hit gives way); between hits ≤ 8 Hz.
-- **Size:** the vendor's files reach 12.8 KB / 2 896 blocks / 501 a section → ≤ 12 000 B, ≤ 300 blocks a section,
-  ≤ 60 sections. Repeated bars → a section with R. Otherwise in turn: coarser widths, slower melody, no melody, the
-  weakest hits (hi-hats first). Live-recorded test songs: 2 min ≈ 10 KB with melody; 4 min = all hits, no melody;
-  6 min = hi-hats thinned.
-- **Playlist (up to 10):** tap songs in the order to play (numbers; tap again = out; "Изчисти"). Files `XM00…XM09`:
-  the first = 3 s lead-in + song + 3 s tail, the rest = 300 ms + song + 3 s tail (the pad never stops between
-  songs). As soon as the songs are read and pads linked, every program goes to every pad (md5: only what is new;
-  ~700 B/s per pad, all pads at once) — "Слагам песните в устройствата · 5/16", then ✓; ▶ waits for it.
-- **Gapless:** the audio is the clock — `setNextMediaPlayer` chains the songs with no gap. Every 40 ms the position is
-  read; near the end the next file is started on every pad (`BluetensShell.play` = `>ssta` + `>str` back) at
-  `end + 120 ms − sync − 300 ms − 40 ms (BLE)`, so its music lands where the next song is heard. Pads and sound
-  re-align every song.
-- **Several pads (up to 6, one per person):** cards slide sideways. "Всички заедно" − / +: one step on every running pad,
-  up only to each one's 🔒 limit. A person's limit = the value the trainer lowers them to with their own − ("what
-  they bear"); their + stops there; tap 🔒 to lift it. Lead-in: each pad comes back from 1 to 70 % of what it had last
-  music session (by pad), never over its limit; any − / + stops that.
-- **Workout clips (1.1.605):** "＋ Песен / клип" takes audio and video. A clip's sound track is read by the same
-  engine (`MusicPlayerEngine` picks the file's audio track). Its picture plays in the left card while it runs (⛶ =
-  full screen, `BluetensVideo`: pause / resume, "Всички" − / +, each person's strength with 🔒, ✕ back), letterboxed.
-  Pictures do not chain: after a clip the next item starts 220 ms later, with its part on the pads.
-- **Parts:** every item is cut into ≤ 2-minute parts (no part under 20 s), one file each (`XM00…`, at most 30): a
-  40-minute clip fits, every part keeps full detail (≈ 10 KB), and a resume re-sends at most one part. The felt level
-  and the beat are worked out over the whole item once (`BluetensMusic.analyse` → `Song`), so the parts match.
-  Inside an item the next part is switched on the pads where the sound reaches its start.
-- **Beat grid (`BluetensBeat`):** tempo by a comb over the first 3 min (70–190 BPM, ½ BPM steps, mild preference around
-  120 against half / double), then a phase-locked walk (an onset near the expected beat pulls the beat 20 % and the
-  period 5 %, at most ±4 %; none = keep the count). When steady (≥ 60 % of beats found an onset), every hit within
-  35 ms of a 16th of the beat goes onto it. Test: a live 140 BPM clip (±20 ms) → 139.95 BPM, 100 %, kicks on whole
-  beats within ~5 ms. The tempo shows by the item ("140 BPM · 3:24") and under the strip.
-- **Pause / move:** ⏸ (footer or full screen) pauses the sound and stops the pads (their strength kept); while paused a
-  touch on the strip moves the play head (whole item); ▶ Продължи renders that part from there (`XMRS`), sends it to
-  every pad (~1–15 s by how much of the part is left), starts it with the strength back, and the sound follows
-  `300 − 20 − 120 ms + sync` after the first pad answers. ■ in a pause ends the session.
-- **YouTube (1.1.606) — first in the tab:** "＋ Линк" takes a YouTube link (straight from the clipboard when one is
-  there; otherwise a field). Nothing of the clip is kept on the tablet: it plays from YouTube in the page
-  (`BluetensTube`, one WebView with m.youtube.com), and the tablet keeps only its **map** (`BluetensMaps`, filesDir
-  `xems_bluetens_maps/yt_<id>.map`: per 20 ms level dB×100 + rhythm + tone, 4 B ≈ 11 KB a minute; felt level, beat and
-  the pads' programs are worked out from it again). Title from YouTube's public oEmbed, else the page title.
-  - **Ads:** `assets/xems/yt-xems.js` carries YT Контрол's data layer verbatim (Radilovk/Game `yt-control/src/hook.js`,
-    the owner's project): ads and Shorts are cut out of YouTube's JSON before the player sees them. Injected before the
-    page's own code via the WebView's support-library glue (`BluetensDocStart` — what androidx's
-    `addDocumentStartJavaScript` does, by reflection, the vendor app has no androidx); without that feature, at page
-    start + a DOM fallback (an ad that gets through is muted and skipped). Only https YouTube / consent hosts load inside.
-  - **Clock:** the page reports the video's own `currentTime` every 40 ms; `BluetensTube.position` smooths it (re-anchors
-    on a jump > 120 ms, else 15 % toward it). YouTube's own start delay is measured each time (`yt_latency`, EMA) and
-    the start is asked that much earlier. The page shows only the picture (YouTube's controls hidden; XEMS drives
-    play / pause / seek / speed; YouTube's autoplay held). Buffering / an ad mid-way = an automatic pause of sound and
-    pads, and an automatic resume when the clip has data again.
-  - **A map — two ways:** 🎧 **Научи**: the clip plays once in the page at 2×, silent (🔈 to hear it); its sound goes
-    through WebAudio (`createMediaElementSource` on the video — YouTube's MSE stream is same-origin) into the music
-    engine's bands (full RMS, bass ≤ 150 Hz 2-pole, mid, treble ≥ 2.5 kHz) per 20 ms of the **clip's** time, so 2× and
-    dropped blocks do not shift it → `MusicPlayerEngine.fromBuckets` → the same curves as a file. No permission, no
-    sound kept. Checked in headless Chromium (a 140 BPM test clip, 20 s): learned in 10 s, 998 contiguous buckets,
-    47 kicks found (46.7 expected), 7.6 ms mean off the true beat (the 20 ms grid). 📁 **От файл**: the same clip from a
-    file, read once (not added to the library, not kept) — its map is used for the YouTube item (start assumed equal;
-    "Звук спрямо тялото" fixes a constant offset).
-  - Items without a map stay out of the playlist (hint says so). A YouTube item after another item starts when it is
-    loaded (its pads wait: the part before ends in a 20 s faint tail). Files keep a map too (no second decode).
-  - Risks (not on a tablet yet): YouTube page changes (CSS selectors, `.ad-showing`), the EU consent page (shown big
-    once, accept inside), WebView versions without document-start (fallback), WebAudio on a progressive (non-MSE)
-    stream = silence → "дай файла му с 📁".
-- **"Ритъм" — its own page (1.1.607, owner: "the best practical design, easy, intuitive").** Menu / bar tile
-  "Ритъм" (`XemsNav.K_RHYTHM`, icon `XemsIcon.BEAT`, magenta) → `BluetensScreen.openMusic`; the Bluetens page keeps its
-  4 tabs. The page body is `BluetensMusicTab.fillPage` (the tabs' layout stays built but hidden: links, footer, render
-  shared). Landscape, side by side — checked in app-sim (`SimBluetensMusic` → `tools/app-sim/out/rhythm-*.png`):
-  - **Preparing:** left — sources, `▶ YouTube | ♪ От таблета`: one wide "＋ Постави линк от YouTube" (from the
-    clipboard), rows with YouTube's thumbnail (kept in the maps folder), title, one state line (✓ 140 BPM · 15:00 /
-    уча · 34 % / ще го науча / не се чу), one big ＋ / ✓ (in the playlist) and ⋯ (научи отново · карта от файл ·
-    махни). A clip without a map **is learned by itself** (the playlist's ones, one at a time) in a panel over the list
-    (picture, %, 🔇/🔈, ✕). Right — "Плейлист" (count · total time) + ⚙; a **readiness line** of chips (each pad ✓ /
-    свързвам · Карти 3/3 · В устройствата 6/6 · YouTube ✓); the playlist as **cards sliding sideways** (picture with its
-    number, title, state, ◀ ✕ ▶; a tap shows its strip); the strip of hits + "Ритъм 128 BPM · 256 удара в минута" and the
-    colour key (● бас дълбоко · ● удари · ● високи леко). ▶ in the footer lights up when everything is ready.
-  - **⚙** (rare): Усещане (само ударите / цялата музика) and Звук спрямо тялото, each with one line why.
-  - **Session:** left — the stage: "2/3 · title" + time left; the YouTube / clip picture big (⛶), or for a song a
-    **"now" window** (10 s, the play head at a third, every hit its true width, the coming ones bright); under it the
-    whole item's strip (seek while paused). Right — "Всички заедно" − / + and **one row per person** (colour number,
-    name + link / battery, 🔒 limit, − strength +, 52 dp). Footer: ⏸ Пауза · ■ Спри.
-  - The strip draws one column per pixel (the strongest hit there, its kind's colour; the melody soft under it), so a
-    30-minute clip reads as its shape, not a block.
-- Not verified on a pad yet: the pad's clock drift, its file-system room for 10 songs (≤ 120 KB; NOTIFY "insufficient
-  space" shows), the real `>ssta` delay, ssta-while-running on every firmware. App-sim `SimBluetensMusic` needs
-  dl.google.com.
+## Music on the pads — removed (1.1.635-ai)
 
-## "Ритъм" as segments (1.1.617-ai) — the full engine, re-anchored on the sound every ~7 s
-
-Owner, 2026-12-03, on 1.1.616: "it only counts the beats roughly — we must feel the music the way the XEMS engine
-does". The pad has no live stream (`>str` is 70–100 ms a round trip), so the precise music can only be a file the
-pad plays on its own clock. `BluetensSegments` (pure Java, test `scripts/bluetens/SegSim.java` in `run.sh`):
-
-- **Bounds:** the whole song is rendered once by `BluetensMusic` (bass / mid / high hits, felt level as width, the
-  melody with "Цялата музика"); boundaries every ~7 s (the first at ~2.5 s), each moved ±0.9 s to the quietest
-  moment — a `>ssta` resets the strength to 1 for ~100 ms, so it must fall where nothing is felt.
-- **A segment's file:** the engine's render from 110 ms before the boundary to 2.5 s after the next one (reserve:
-  a missed start goes on in time), then a minute of silence. Song ms `from` = file ms 110 exactly (the 20 ms grid is
-  absorbed by the preroll). Drill track (125 s): 19 segments, 0.4–0.75 KB each (≤ ~1 s to send).
-- **Files on the pad:** `XQ0`…`XQ2` take turns (segment ordinal over the playlist % 3) — the next two are loaded in
-  the quiet between starts, never the one playing. ▶ waits for the first item's first two.
-- **Starts:** `>ssta` is posted for `now + (boundary − heard) − 110 − halfRtt + trim`; `heard` = the media's own
-  presentation clock (`MediaPlayer.getTimestamp`), YouTube = position − its sound delay. Every segment re-anchors —
-  nothing drifts. Line busy / file missing → that start is skipped, the pad goes on with its reserve.
-- **Pause / move / new (non-chained) item:** the pad drops to strength 1 until it is in step again; a bridge file
-  `XQZ` (from 2.5 s ahead to the next boundary) is made, sent and started; a near boundary needs no bridge. A
-  gapless chained item: its first segment is started at the current item's end.
-- **Strength:** the person's maximum (the music's dynamics are inside the files); paused / out of step = 1.
-- **No hand trim** (owner, 2026-12-03: "they must set themselves — no manual sync"). The pad's own start delay
-  (write of `>ssta` → its file starts) is **measured while it plays** (`BluetensSegments.Delay`): the pad's `>stat`
-  tick counts whole seconds of the running file, so it turns at start + delay + 1000·j. About once a second, in the
-  quiet between starts and uploads, a silent `>stat` is placed just around the expected turn (and now and then
-  ±300 ms off it); each answer says "turned / not yet" → the delay with the fewest contradictions. Used once ≥ 12
-  probes agree and every far probe agrees (a tick that does not follow the start is then refused, and half the round
-  trip stays); kept per pad (`bt_delay_<mac>`) as the next session's starting value. Log: "♪ сам такт: файлът тръгва
-  N ms след командата". Test (`SegSim`): ±25 ms BLE noise → within ~12 ms after 30 probes.
-- The music side needs nothing: a file's clock is the player's own presentation stamp (output latency included).
-  YouTube: its time less the measured sound delay.
-- Limits: ±~15 ms start jitter (BLE), a ~100 ms dip at each start (placed in quiet), ~2.5 s to rejoin after a move;
-  the one thing not measurable from the tablet is the uplink half of a BLE round trip (taken as half of it).
+Owner, 2026-12-03: "remove every idea of music on Bluetens — the whole module; music stays only for XEMS".
+Gone: the "Ритъм" page and its dock / menu item (`XemsNav.K_RHYTHM`; a saved bar drops the key by itself),
+`BluetensMusicTab`, `BluetensMusic`, `BluetensMusicPick`, `BluetensMusicStrip`, `BluetensMedia`, `BluetensTube`
+(+ `branding/bluetens/yt-xems.js`), `BluetensVideo`, `BluetensLive`, `BluetensSegments`, `BluetensBeat`,
+`BluetensMaps`, their tests (`SegSim`, `yt-learn`, app-sim `SimBluetensMusic`, the music parts of `BluetensSim`).
+What was tried and why it failed (1.1.603–631): files rendered from the song (every start / pause / seek = upload +
+restart), the music as live `>str` (70–100 ms a round trip — too slow for a beat), a metronome holding the song by
+speed (chopped the music), a drum machine of the song's patterns (only the beats), the full engine in ~7 s segments
+re-anchored on the sound (untested on a pad). The pad has no live stream; precise timing exists only inside a file
+it plays on its own clock. Kept from that work: the shell fixes from the device tests above (write retry, stuck-pad
+recovery, memory full → `>ls` / `>rm` of our files — now also the old music files `XM..`, `XQ0–2`, `XQZ`).
 
 ## Notes
 - Legal: talking to the device for interoperability is normally allowed; copying the vendor's programs or app

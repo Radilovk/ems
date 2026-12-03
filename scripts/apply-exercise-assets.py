@@ -85,11 +85,6 @@ def main() -> int:
         raise SystemExit("branding/bluetens/programs.json: incomplete — run scripts/bluetens/import-vendor.py")
     shutil.copy2(blt, DEST.parent / "bluetens.json")
     print(f"assets/xems/bluetens.json ({len(bltd['programs'])} Bluetens programs, {blt.stat().st_size} B)")
-    yt = ROOT / "branding" / "bluetens" / "yt-xems.js"         # YouTube in the Bluetens music tab (BluetensTube)
-    if not yt.is_file() or b"XEMSYT" not in yt.read_bytes():
-        raise SystemExit("branding/bluetens/yt-xems.js missing or incomplete")
-    shutil.copy2(yt, DEST.parent / "yt-xems.js")
-    print(f"assets/xems/yt-xems.js ({yt.stat().st_size} B)")
     # the measuring stage: the client on the scale (by sex), a still picture (ScaleStage; no video)
     measure = sorted((body / "scale" / "measure").glob("*.*"))
     want = {"female-hero.webp", "male-hero.webp"}

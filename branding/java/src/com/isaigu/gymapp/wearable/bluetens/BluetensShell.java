@@ -68,11 +68,9 @@ public final class BluetensShell {
     public boolean running;
     /** Files this link put on the pad or found there (md5): never cleared to make room. */
     final java.util.Set<String> keep = new java.util.HashSet<String>();
-    /** Round trip of a {@code >str} (sent → answered), ms, smoothed — "Ритъм" sends each strength half of it early. */
+    /** Round trip of a {@code >str} (sent → answered), ms, smoothed. */
     public int rttMs = 120;
     long strSentAt;
-    /** "Ритъм" live: every strength change is a note in the log otherwise — 10 a second would bury the rest. */
-    public boolean quietStr;
 
     /** The file the pad plays now (never removed to make room). */
     String runningFile;
@@ -111,12 +109,6 @@ public final class BluetensShell {
     }
     /** Seconds the pad says the program has run (from {@code >stat}). */
     public int tickS;
-    /**
-     * "Ритъм" measures the pad's start delay ({@link BluetensSegments.Delay}): when the last {@code >ssta} was
-     * written, when the last {@link #tickProbe} was written (and which start it belongs to), its tick, a count.
-     */
-    public long sstaSentMs, statSentMs, statRef;
-    public int statTick, statSeq;
     public boolean uploading;
     /** A running program is being replaced ({@link #swap}): a stop on the way is not the end of the session. */
     public boolean swapping;
@@ -305,16 +297,6 @@ public final class BluetensShell {
         add(new Req(BAT, ">bat"));
     }
 
-    /** A quiet {@code >stat} for timing (no log line, no page refresh): {@link #statTick} / {@link #statSeq}. */
-    public void tickProbe() {
-        Req r = new Req(STAT, ">stat");
-        r.value = -2;
-        add(r);
-    }
-
-    static long nowMs() {
-        return System.nanoTime() / 1000000L;
-    }
 
     public boolean idle() {
         return cur == null && queue.isEmpty();
@@ -356,23 +338,9 @@ public final class BluetensShell {
         }
         cur = queue.remove(0);
         int t = ++token;
-        if (cur.kind == SSTA) {
-            sstaSentMs = nowMs();
-        }
-        if (cur.kind == STAT && cur.value == -2) {
-            statSentMs = nowMs();
-            statRef = sstaSentMs;
-            io.send(ascii(">stat\r\n"));
-            io.later(new Timeout(this, t), TIMEOUT_MS);
-            return;
-        }
         if (cur.kind == STR) {
             strSentAt = System.currentTimeMillis();
-            if (quietStr) {
-                io.send(ascii(">str " + cur.value + "\r\n"));
-            } else {
-                send(">str " + cur.value);
-            }
+            send(">str " + cur.value);
         } else if (cur.kind == CAT) {
             uploading = true;
             ev.onUpload(this, true);
@@ -458,14 +426,14 @@ public final class BluetensShell {
                 gone.add(n);
             }
         }
-        // the big ones of "Ритъм", whether the list showed them or not
+        // the files of the removed music module ("Ритъм", up to 1.1.634), whether the list showed them or not
         for (int i = 0; i < 30; i++) {
             String n = String.format(Locale.ROOT, "XM%02d", i);
             if (!keep.contains(n) && (ls.then == null || !n.equals(ls.then.file))) {
                 gone.add(n);
             }
         }
-        for (String n : new String[] {"XMRS", "XMUS"}) {
+        for (String n : new String[] {"XMRS", "XMUS", "XMA", "XMB", "XQ0", "XQ1", "XQ2", "XQZ"}) {
             if (!keep.contains(n)) {
                 gone.add(n);
             }
@@ -621,9 +589,7 @@ public final class BluetensShell {
         if (l.length() == 0) {
             return;
         }
-        if (!(quietStr && cur != null && (cur.kind == STR || (cur.kind == STAT && cur.value == -2)))) {
-            note("← " + (l.length() > 90 ? l.substring(0, 90) + "…" : l));
-        }
+        note("← " + (l.length() > 90 ? l.substring(0, 90) + "…" : l));
         if (l.startsWith("NOTIFY ")) {
             notify(l.substring(7).trim());
             return;
@@ -649,14 +615,8 @@ public final class BluetensShell {
                 break;
             }
             case STAT:
-                if (cur.value == -2 && l.contains("tick")) {
-                    stat(l, false);
-                    if (statTick != Integer.MIN_VALUE) {
-                        statSeq++;
-                    }
-                    done();
-                } else if (l.contains("tick") || l.contains("md5")) {
-                    stat(l, true);
+                if (l.contains("tick") || l.contains("md5")) {
+                    stat(l);
                     done();
                 }
                 break;
@@ -839,8 +799,7 @@ public final class BluetensShell {
         }
     }
 
-    void stat(String l, boolean tell) {
-        tickS = l.contains("tick") ? Integer.MIN_VALUE : tickS;
+    void stat(String l) {
         for (String part : l.split(",")) {
             String[] kv = part.split("=");
             if (kv.length < 2) {
@@ -856,15 +815,7 @@ public final class BluetensShell {
             } catch (NumberFormatException ignored) {
             }
         }
-        if (tickS == Integer.MIN_VALUE) {
-            tickS = 0;
-            statTick = Integer.MIN_VALUE;
-        } else {
-            statTick = tickS;
-        }
-        if (tell) {
-            ev.onInfo(this);
-        }
+        ev.onInfo(this);
     }
 
     void startKeepAlive() {
@@ -875,7 +826,7 @@ public final class BluetensShell {
         if (t != keepAliveToken || closed || !running) {
             return;
         }
-        if (idle() && !quietStr) {                         // "Ритъм" keeps the line busy itself (its tick probes)
+        if (idle()) {
             battery();
         }
         io.later(new KeepAlive(this, t), KEEP_ALIVE_MS);

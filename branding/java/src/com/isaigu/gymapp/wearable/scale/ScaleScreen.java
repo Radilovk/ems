@@ -881,7 +881,7 @@ public final class ScaleScreen {
             top.addView(pa);
             top.addView(XemsUi.text(a, tr(" г. тяло", " y body"), 14, XemsUi.MUTED, false));
             seg.addView(top, XemsUi.matchWrap(a, 0));
-            seg.addView(zoneBoard(ScaleDetail.zones(m, male, heightCm), bg, 400), XemsUi.matchWrap(a, 8));
+            seg.addView(zoneBoard(ScaleDetail.zones(m, male, age, heightCm), bg, 400), XemsUi.matchWrap(a, 8));
             row.addView(seg);
 
             // 2. the four values that matter, the build, the way to the goal, at most two actions
@@ -1010,7 +1010,7 @@ public final class ScaleScreen {
                 LinearLayout page = XemsUi.vertical(a);
                 page.setBackgroundColor(XemsUi.BG);
                 page.setPadding(dp(10), dp(12), dp(10), dp(12));
-                page.addView(zoneBoard(ScaleDetail.zones(cur(), male, heightCm), bg, 380), XemsUi.matchWrap(a, 0));
+                page.addView(zoneBoard(ScaleDetail.zones(cur(), male, age, heightCm), bg, 380), XemsUi.matchWrap(a, 0));
                 int w = dp(460);
                 page.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
                         View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
@@ -1070,7 +1070,7 @@ public final class ScaleScreen {
             }
             LinearLayout zc = XemsUi.card(a);
             zc.addView(XemsUi.label(a, tr("Сегментен анализ · % от нормата", "Segmental analysis · % of normal")));
-            ScaleDetail.Zone[] zs = ScaleDetail.zones(m, male, heightCm);
+            ScaleDetail.Zone[] zs = ScaleDetail.zones(m, male, age, heightCm);
             for (int seg : ScaleDetail.ORDER) {
                 ScaleDetail.Zone z = zs[seg];
                 LinearLayout line = XemsUi.horizontal(a);

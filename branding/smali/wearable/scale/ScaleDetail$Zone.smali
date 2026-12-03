@@ -15,11 +15,19 @@
 
 
 # instance fields
+.field public fatHi:D
+
 .field public fatKg:D
+
+.field public fatLo:D
 
 .field public fatPct:D
 
+.field public fatShare:D
+
 .field public fatStatus:I
+
+.field public fatVh:D
 
 .field public musHi:D
 
@@ -41,10 +49,10 @@
 
     const-wide/high16 v0, 0x7ff8000000000000L    # Double.NaN
 
-    .line 377
+    .line 414
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 378
+    .line 415
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatKg:D
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatPct:D
@@ -53,10 +61,26 @@
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musPct:D
 
-    .line 379
+    .line 416
     iput v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatStatus:I
 
     iput v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musStatus:I
+
+    .line 418
+    iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatShare:D
+
+    .line 420
+    const-wide/high16 v0, 0x4054000000000000L    # 80.0
+
+    iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatLo:D
+
+    const-wide/high16 v0, 0x405e000000000000L    # 120.0
+
+    iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatHi:D
+
+    const-wide/high16 v0, 0x4064000000000000L    # 160.0
+
+    iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatVh:D
 
     return-void
 .end method

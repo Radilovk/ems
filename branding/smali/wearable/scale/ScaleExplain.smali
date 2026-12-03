@@ -1312,17 +1312,17 @@
     .prologue
     const-wide/16 v10, 0x0
 
-    .line 649
+    .line 660
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->prev:Lorg/json/JSONObject;
 
     if-nez v0, :cond_7
 
-    .line 672
+    .line 683
     :cond_6
     :goto_6
     return-void
 
-    .line 652
+    .line 663
     :cond_7
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->v(Ljava/lang/String;)D
 
@@ -1332,7 +1332,7 @@
 
     move-result-wide v2
 
-    .line 653
+    .line 664
     invoke-static {v0, v1}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v4
@@ -1345,10 +1345,10 @@
 
     if-nez v4, :cond_6
 
-    .line 656
+    .line 667
     sub-double v2, v0, v2
 
-    .line 657
+    .line 668
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->by:Ljava/util/Map;
 
     invoke-interface {v0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1357,12 +1357,12 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Metric;
 
-    .line 658
+    .line 669
     if-eqz v0, :cond_f5
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Metric;->unit:Ljava/lang/String;
 
-    .line 659
+    .line 670
     :goto_29
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->m:Lorg/json/JSONObject;
 
@@ -1390,12 +1390,12 @@
 
     move-result-wide v4
 
-    .line 660
+    .line 671
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 661
+    .line 672
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1423,7 +1423,7 @@
 
     move-result-object v1
 
-    .line 662
+    .line 673
     invoke-static {v2, v3, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->signed(DLjava/lang/String;)Ljava/lang/String;
 
     move-result-object v7
@@ -1452,7 +1452,7 @@
 
     move-result-object v8
 
-    .line 663
+    .line 674
     cmp-long v1, v4, v10
 
     if-nez v1, :cond_114
@@ -1470,7 +1470,7 @@
 
     move-result-object v1
 
-    .line 664
+    .line 675
     invoke-static {v2, v3, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->signed(DLjava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -1489,14 +1489,14 @@
 
     move-result-object v0
 
-    .line 661
+    .line 672
     invoke-virtual {p0, v7, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
     invoke-virtual {v6, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 665
+    .line 676
     const-string v0, "fat"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1538,7 +1538,7 @@
 
     if-ltz v0, :cond_db
 
-    .line 666
+    .line 677
     const-string v0, "\u0417\u0430 \u0434\u043d\u0438 \u043c\u0430\u0437\u043d\u0438\u043d\u0438 \u0438 \u043c\u0443\u0441\u043a\u0443\u043b\u0438 \u043d\u0435 \u0441\u0435 \u043c\u0435\u043d\u044f\u0442 \u0442\u043e\u043b\u043a\u043e\u0432\u0430 \u2014 \u0442\u043e\u0432\u0430 \u0435 \u0432\u043e\u0434\u0430 (\u0445\u0440\u0430\u043d\u0430, \u0441\u043e\u043b, \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430, \u0447\u0430\u0441 \u043d\u0430 \u0434\u0435\u043d\u044f). \u0418\u0441\u0442\u0438\u043d\u0441\u043a\u0430\u0442\u0430 \u043f\u0440\u043e\u043c\u044f\u043d\u0430 \u043b\u0438\u0447\u0438 \u0441\u043b\u0435\u0434 3\u20134 \u0441\u0435\u0434\u043c\u0438\u0446\u0438."
 
     const-string v1, "Fat and muscle do not change that much in days \u2014 it is water (food, salt, training, time of day). A real change shows after 3\u20134 weeks."
@@ -1549,7 +1549,7 @@
 
     invoke-virtual {v6, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 671
+    .line 682
     :cond_db
     new-instance v0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Block;
 
@@ -1575,13 +1575,13 @@
 
     goto/16 :goto_6
 
-    .line 658
+    .line 669
     :cond_f5
     const-string v0, ""
 
     goto/16 :goto_29
 
-    .line 661
+    .line 672
     :cond_f9
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -1609,7 +1609,7 @@
 
     goto/16 :goto_58
 
-    .line 663
+    .line 674
     :cond_114
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -1647,7 +1647,7 @@
     .end annotation
 
     .prologue
-    .line 582
+    .line 593
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1656,14 +1656,14 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 583
+    .line 594
     const-string v2, "bmr"
 
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->v(Ljava/lang/String;)D
 
     move-result-wide v2
 
-    .line 584
+    .line 595
     const-string v4, "bmr"
 
     invoke-virtual {v4, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1672,7 +1672,7 @@
 
     if-eqz v4, :cond_bd
 
-    .line 585
+    .line 596
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -1711,7 +1711,7 @@
 
     move-result-object v5
 
-    .line 586
+    .line 597
     invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n0(D)Ljava/lang/String;
 
     move-result-object v2
@@ -1730,14 +1730,14 @@
 
     move-result-object v2
 
-    .line 585
+    .line 596
     invoke-virtual {p0, v4, v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 595
+    .line 606
     :goto_59
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -1785,7 +1785,7 @@
 
     const-string v4, "lean"
 
-    .line 597
+    .line 608
     invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->v(Ljava/lang/String;)D
 
     move-result-wide v4
@@ -1808,14 +1808,14 @@
 
     move-result-object v3
 
-    .line 595
+    .line 606
     invoke-virtual {p0, v2, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 598
+    .line 609
     const-string v2, "\u0412\u0430\u0448\u0430\u0442\u0430 \u0441\u0442\u043e\u0439\u043d\u043e\u0441\u0442"
 
     const-string v3, "Your value"
@@ -1826,7 +1826,7 @@
 
     invoke-static {p2, v2, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/StringBuilder;)V
 
-    .line 599
+    .line 610
     const-string v0, "\u0421\u0432\u044a\u0440\u0437\u0430\u043d\u043e \u0441"
 
     const-string v2, "Moves with"
@@ -1837,10 +1837,10 @@
 
     invoke-static {p2, v0, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/StringBuilder;)V
 
-    .line 600
+    .line 611
     return-void
 
-    .line 588
+    .line 599
     :cond_bd
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -1878,7 +1878,7 @@
 
     sub-double/2addr v6, v8
 
-    .line 589
+    .line 600
     invoke-static {v6, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n0(D)Ljava/lang/String;
 
     move-result-object v5
@@ -1901,7 +1901,7 @@
 
     add-double/2addr v6, v8
 
-    .line 590
+    .line 601
     invoke-static {v6, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n0(D)Ljava/lang/String;
 
     move-result-object v5
@@ -1934,7 +1934,7 @@
 
     mul-double/2addr v6, v2
 
-    .line 591
+    .line 602
     invoke-static {v6, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n0(D)Ljava/lang/String;
 
     move-result-object v6
@@ -1957,7 +1957,7 @@
 
     sub-double/2addr v6, v8
 
-    .line 592
+    .line 603
     invoke-static {v6, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n0(D)Ljava/lang/String;
 
     move-result-object v6
@@ -1980,7 +1980,7 @@
 
     add-double/2addr v2, v6
 
-    .line 593
+    .line 604
     invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n0(D)Ljava/lang/String;
 
     move-result-object v2
@@ -1999,7 +1999,7 @@
 
     move-result-object v2
 
-    .line 588
+    .line 599
     invoke-virtual {p0, v4, v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -2087,9 +2087,13 @@
 
     move-object/from16 v0, p0
 
-    iget v14, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->h:I
+    iget v14, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->age:I
 
-    invoke-static {v2, v3, v14}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zones(Lorg/json/JSONObject;ZI)[Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;
+    move-object/from16 v0, p0
+
+    iget v15, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->h:I
+
+    invoke-static {v2, v3, v14, v15}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zones(Lorg/json/JSONObject;ZII)[Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;
 
     move-result-object v14
 
@@ -2099,10 +2103,10 @@
     .line 329
     const/4 v3, 0x0
 
-    :goto_46
+    :goto_4a
     const/4 v15, 0x5
 
-    if-ge v3, v15, :cond_6b
+    if-ge v3, v15, :cond_6f
 
     .line 330
     aget-object v15, v14, v3
@@ -2115,9 +2119,9 @@
 
     move-result v15
 
-    if-nez v15, :cond_68
+    if-nez v15, :cond_6c
 
-    if-ltz v2, :cond_67
+    if-ltz v2, :cond_6b
 
     aget-object v15, v14, v3
 
@@ -2133,19 +2137,19 @@
 
     cmpl-double v15, v16, v18
 
-    if-lez v15, :cond_68
+    if-lez v15, :cond_6c
 
-    :cond_67
+    :cond_6b
     move v2, v3
 
     .line 329
-    :cond_68
+    :cond_6c
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_46
+    goto :goto_4a
 
     .line 334
-    :cond_6b
+    :cond_6f
     const-string v3, "fat"
 
     move-object/from16 v0, p1
@@ -2154,7 +2158,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_3b4
+    if-eqz v3, :cond_3bb
 
     .line 335
     new-instance v3, Ljava/lang/StringBuilder;
@@ -2199,11 +2203,11 @@
 
     iget-boolean v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->male:Z
 
-    if-eqz v3, :cond_2dc
+    if-eqz v3, :cond_2e3
 
     const-string v3, "\u043c\u044a\u0436"
 
-    :goto_a4
+    :goto_a8
     invoke-virtual {v15, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v3
@@ -2292,11 +2296,11 @@
 
     iget-boolean v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->male:Z
 
-    if-eqz v3, :cond_2e0
+    if-eqz v3, :cond_2e7
 
     const-string v3, "man"
 
-    :goto_ff
+    :goto_103
     invoke-virtual {v8, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v3
@@ -2360,7 +2364,7 @@
 
     const/4 v8, 0x4
 
-    if-eq v3, v8, :cond_147
+    if-eq v3, v8, :cond_14b
 
     const-string v3, "fat"
 
@@ -2370,10 +2374,10 @@
 
     move-result v3
 
-    if-eqz v3, :cond_2e4
+    if-eqz v3, :cond_2eb
 
     .line 340
-    :cond_147
+    :cond_14b
     const-string v3, "\u041f\u043e\u0434 \u0441\u0440\u0435\u0434\u0430\u0442\u0430 \u0441\u0442\u0435 \u2014 \u0441\u0442\u0435\u0433\u043d\u0430\u0442\u043e \u0442\u044f\u043b\u043e. "
 
     const-string v8, "Below the middle \u2014 a lean body. "
@@ -2387,8 +2391,8 @@
     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 364
-    :goto_154
-    if-ltz v2, :cond_221
+    :goto_158
+    if-ltz v2, :cond_228
 
     .line 365
     new-instance v3, Ljava/lang/StringBuilder;
@@ -2495,17 +2499,17 @@
     invoke-virtual {v6, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 369
-    if-nez v2, :cond_212
+    if-nez v2, :cond_219
 
     aget-object v3, v14, v2
 
-    iget-wide v8, v3, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatPct:D
+    iget-wide v8, v3, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatShare:D
 
-    const-wide/high16 v10, 0x405e000000000000L    # 120.0
+    const-wide v10, 0x3ff2666666666666L    # 1.15
 
     cmpl-double v3, v8, v10
 
-    if-lez v3, :cond_212
+    if-lez v3, :cond_219
 
     const-string v3, "fat"
 
@@ -2515,7 +2519,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_212
+    if-nez v3, :cond_219
 
     .line 370
     new-instance v3, Ljava/lang/StringBuilder;
@@ -2532,13 +2536,13 @@
 
     iget-boolean v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->male:Z
 
-    if-eqz v3, :cond_483
+    if-eqz v3, :cond_48a
 
     .line 371
     const-string v3, "\u043f\u0440\u0438 \u043c\u044a\u0436\u0435\u0442\u0435 \u043a\u043e\u0440\u0435\u043c\u044a\u0442 \u0435 \u043f\u044a\u0440\u0432\u043e\u0442\u043e \u043c\u044f\u0441\u0442\u043e, \u043a\u044a\u0434\u0435\u0442\u043e \u043c\u0430\u0437\u043d\u0438\u043d\u0438\u0442\u0435 \u0441\u0435 \u0442\u0440\u0443\u043f\u0430\u0442, \u0438 \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u043e\u0442\u043e, \u043e\u0442\u043a\u044a\u0434\u0435\u0442\u043e \u0441\u043b\u0438\u0437\u0430\u0442. "
 
     .line 372
-    :goto_1e6
+    :goto_1ed
     invoke-virtual {v8, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v3
@@ -2562,13 +2566,13 @@
 
     iget-boolean v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->male:Z
 
-    if-eqz v3, :cond_487
+    if-eqz v3, :cond_48e
 
     .line 374
     const-string v3, "in men the belly is the first place fat goes and the last it leaves. "
 
     .line 375
-    :goto_201
+    :goto_208
     invoke-virtual {v9, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v3
@@ -2587,8 +2591,8 @@
     invoke-virtual {v6, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 377
-    :cond_212
-    if-nez v2, :cond_221
+    :cond_219
+    if-nez v2, :cond_228
 
     .line 378
     const-string v2, "\u041c\u0430\u0437\u043d\u0438\u043d\u0438\u0442\u0435 \u0432 \u0442\u0440\u0443\u043f\u0430 \u0432\u044a\u0440\u0432\u044f\u0442 \u0441 \u0432\u0438\u0441\u0446\u0435\u0440\u0430\u043b\u043d\u0438\u0442\u0435 \u0438 \u0441 \u043e\u0431\u0438\u043a\u043e\u043b\u043a\u0430\u0442\u0430 \u043d\u0430 \u0442\u0430\u043b\u0438\u044f\u0442\u0430 \u2014 \u0442\u0435 \u0441\u0430 \u0438 \u043d\u0430\u0439-\u0432\u0430\u0436\u043d\u0438\u0442\u0435 \u0437\u0430 \u0437\u0434\u0440\u0430\u0432\u0435\u0442\u043e. "
@@ -2604,7 +2608,7 @@
     invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 383
-    :cond_221
+    :cond_228
     const-string v2, "muscle"
 
     move-object/from16 v0, p0
@@ -2615,7 +2619,7 @@
 
     const/4 v3, 0x4
 
-    if-ne v2, v3, :cond_243
+    if-ne v2, v3, :cond_24a
 
     const-string v2, "fat"
 
@@ -2625,7 +2629,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_243
+    if-eqz v2, :cond_24a
 
     .line 384
     const-string v2, "\u041c\u0443\u0441\u043a\u0443\u043b\u0438\u0442\u0435 \u0432\u0438 \u0441\u0430 \u043d\u0430\u0434 \u0441\u0440\u0435\u0434\u043d\u043e\u0442\u043e \u2014 \u0442\u044f\u043b\u043e\u0442\u043e \u0435 \u0441\u0438\u043b\u043d\u043e, \u043d\u043e \u043d\u043e\u0441\u0438 \u0438 \u0438\u0437\u043b\u0438\u0448\u043d\u0438 \u043c\u0430\u0437\u043d\u0438\u043d\u0438. "
@@ -2641,7 +2645,7 @@
     invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 387
-    :cond_243
+    :cond_24a
     const-string v2, "visc"
 
     move-object/from16 v0, p1
@@ -2650,7 +2654,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_25c
+    if-eqz v2, :cond_263
 
     move-object/from16 v0, p0
 
@@ -2666,9 +2670,9 @@
 
     const/16 v3, 0xa
 
-    if-ge v2, v3, :cond_266
+    if-ge v2, v3, :cond_26d
 
-    :cond_25c
+    :cond_263
     const-string v2, "fat"
 
     move-object/from16 v0, p0
@@ -2677,10 +2681,10 @@
 
     move-result v2
 
-    if-eqz v2, :cond_48f
+    if-eqz v2, :cond_496
 
     .line 388
-    :cond_266
+    :cond_26d
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -2696,11 +2700,11 @@
 
     iget-boolean v2, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->male:Z
 
-    if-eqz v2, :cond_48b
+    if-eqz v2, :cond_492
 
     const-string v2, " (\u043f\u0440\u0438 \u043c\u044a\u0436\u0435\u0442\u0435 \u2014 \u043f\u043e-\u043b\u0435\u0441\u043d\u043e \u0432 \u043a\u043e\u0440\u0435\u043c\u0430)"
 
-    :goto_279
+    :goto_280
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
@@ -2740,8 +2744,8 @@
     invoke-virtual {v7, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 401
-    :cond_29f
-    :goto_29f
+    :cond_2a6
+    :goto_2a6
     const-string v2, "\u0412\u0430\u0448\u0430\u0442\u0430 \u0441\u0442\u043e\u0439\u043d\u043e\u0441\u0442"
 
     const-string v3, "Your value"
@@ -2805,19 +2809,19 @@
     return-void
 
     .line 335
-    :cond_2dc
+    :cond_2e3
     const-string v3, "\u0436\u0435\u043d\u0430"
 
-    goto/16 :goto_a4
+    goto/16 :goto_a8
 
     .line 337
-    :cond_2e0
+    :cond_2e7
     const-string v3, "woman"
 
-    goto/16 :goto_ff
+    goto/16 :goto_103
 
     .line 341
-    :cond_2e4
+    :cond_2eb
     const-string v3, "fat"
 
     move-object/from16 v0, p0
@@ -2826,7 +2830,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_3a5
+    if-eqz v3, :cond_3ac
 
     .line 342
     move-object/from16 v0, p0
@@ -2866,7 +2870,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_39f
+    if-nez v3, :cond_3a6
 
     iget-wide v10, v8, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->fat:D
 
@@ -2874,7 +2878,7 @@
 
     cmpg-double v3, v10, v12
 
-    if-gez v3, :cond_39f
+    if-gez v3, :cond_3a6
 
     .line 344
     new-instance v3, Ljava/lang/StringBuilder;
@@ -2909,7 +2913,7 @@
 
     move-result-object v3
 
-    :goto_33d
+    :goto_344
     invoke-virtual {v9, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v3
@@ -2941,7 +2945,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_3a2
+    if-nez v3, :cond_3a9
 
     iget-wide v12, v8, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->fat:D
 
@@ -2949,7 +2953,7 @@
 
     cmpg-double v3, v12, v16
 
-    if-gez v3, :cond_3a2
+    if-gez v3, :cond_3a9
 
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -2984,7 +2988,7 @@
     move-result-object v3
 
     .line 346
-    :goto_386
+    :goto_38d
     invoke-virtual {v10, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v3
@@ -3008,22 +3012,22 @@
 
     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    goto/16 :goto_154
+    goto/16 :goto_158
 
     .line 344
-    :cond_39f
+    :cond_3a6
     const-string v3, ""
 
-    goto :goto_33d
+    goto :goto_344
 
     .line 346
-    :cond_3a2
+    :cond_3a9
     const-string v3, ""
 
-    goto :goto_386
+    goto :goto_38d
 
     .line 348
-    :cond_3a5
+    :cond_3ac
     const-string v3, "\u0412 \u0437\u0434\u0440\u0430\u0432\u043e\u0441\u043b\u043e\u0432\u043d\u0438\u0442\u0435 \u0433\u0440\u0430\u043d\u0438\u0446\u0438 \u0441\u0442\u0435. "
 
     const-string v8, "Within the healthy range. "
@@ -3036,10 +3040,10 @@
 
     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    goto/16 :goto_154
+    goto/16 :goto_158
 
     .line 350
-    :cond_3b4
+    :cond_3bb
     const-string v3, "subc"
 
     move-object/from16 v0, p1
@@ -3048,7 +3052,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_413
+    if-eqz v3, :cond_41a
 
     .line 351
     new-instance v3, Ljava/lang/StringBuilder;
@@ -3133,10 +3137,10 @@
 
     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    goto/16 :goto_154
+    goto/16 :goto_158
 
     .line 356
-    :cond_413
+    :cond_41a
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->m:Lorg/json/JSONObject;
@@ -3173,12 +3177,12 @@
     .line 358
     const/16 v3, 0x9
 
-    if-gt v8, v3, :cond_46f
+    if-gt v8, v3, :cond_476
 
     const-string v3, "\u0422\u043e\u0432\u0430 \u0435 \u0432 \u043d\u043e\u0440\u043c\u0430\u0442\u0430 (\u0434\u043e 9). "
 
     .line 359
-    :goto_439
+    :goto_440
     invoke-virtual {v9, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v3
@@ -3210,12 +3214,12 @@
     .line 360
     const/16 v3, 0x9
 
-    if-gt v8, v3, :cond_479
+    if-gt v8, v3, :cond_480
 
     const-string v3, "Normal (up to 9). "
 
     .line 362
-    :goto_45c
+    :goto_463
     invoke-virtual {v10, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v3
@@ -3233,60 +3237,60 @@
 
     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    goto/16 :goto_154
+    goto/16 :goto_158
 
     .line 358
-    :cond_46f
+    :cond_476
     const/16 v3, 0xf
 
-    if-ge v8, v3, :cond_476
+    if-ge v8, v3, :cond_47d
 
     const-string v3, "\u041d\u0430\u0434 \u043d\u043e\u0440\u043c\u0430\u0442\u0430 (10\u201314): \u0442\u043e\u0432\u0430 \u0435 \u043c\u0430\u0437\u043d\u0438\u043d\u0430\u0442\u0430, \u0441\u0432\u044a\u0440\u0437\u0430\u043d\u0430 \u0441 \u043a\u0440\u044a\u0432\u043d\u043e, \u0437\u0430\u0445\u0430\u0440 \u0438 \u0441\u044a\u0440\u0446\u0435. "
 
-    goto :goto_439
+    goto :goto_440
 
     .line 359
-    :cond_476
+    :cond_47d
     const-string v3, "\u0412\u0438\u0441\u043e\u043a\u043e (15+): \u044f\u0441\u0435\u043d \u0437\u0434\u0440\u0430\u0432\u0435\u043d \u0440\u0438\u0441\u043a. "
 
-    goto :goto_439
+    goto :goto_440
 
     .line 361
-    :cond_479
+    :cond_480
     const/16 v3, 0xf
 
-    if-ge v8, v3, :cond_480
+    if-ge v8, v3, :cond_487
 
     const-string v3, "Above normal (10\u201314): the fat linked to blood pressure, sugar and heart. "
 
-    goto :goto_45c
+    goto :goto_463
 
     .line 362
-    :cond_480
+    :cond_487
     const-string v3, "High (15+): a clear health risk. "
 
-    goto :goto_45c
+    goto :goto_463
 
     .line 372
-    :cond_483
+    :cond_48a
     const-string v3, "\u043f\u0440\u0438 \u0436\u0435\u043d\u0438\u0442\u0435 \u0441\u043b\u0435\u0434 40 \u043c\u0430\u0437\u043d\u0438\u043d\u0438\u0442\u0435 \u0441\u0435 \u043c\u0435\u0441\u0442\u044f\u0442 \u043a\u044a\u043c \u043a\u043e\u0440\u0435\u043c\u0430. "
 
-    goto/16 :goto_1e6
+    goto/16 :goto_1ed
 
     .line 375
-    :cond_487
+    :cond_48e
     const-string v3, "in women after 40 fat moves to the belly. "
 
-    goto/16 :goto_201
+    goto/16 :goto_208
 
     .line 390
-    :cond_48b
+    :cond_492
     const-string v2, " (\u043f\u0440\u0438 \u0436\u0435\u043d\u0438\u0442\u0435 \u0441\u043b\u0435\u0434 \u043c\u0435\u043d\u043e\u043f\u0430\u0443\u0437\u0430)"
 
-    goto/16 :goto_279
+    goto/16 :goto_280
 
     .line 397
-    :cond_48f
+    :cond_496
     const-string v2, "fat"
 
     move-object/from16 v0, p0
@@ -3297,7 +3301,7 @@
 
     const/4 v3, 0x4
 
-    if-eq v2, v3, :cond_4a4
+    if-eq v2, v3, :cond_4ab
 
     const-string v2, "fat"
 
@@ -3307,10 +3311,10 @@
 
     move-result v2
 
-    if-eqz v2, :cond_29f
+    if-eqz v2, :cond_2a6
 
     .line 398
-    :cond_4a4
+    :cond_4ab
     const-string v2, "\u041f\u0430\u0437\u0435\u0442\u0435 \u0431\u0435\u043b\u0442\u044a\u043a\u0430 \u0438 \u0441\u044a\u043d\u044f; \u043f\u0440\u0438 \u0446\u0435\u043b \u043c\u0443\u0441\u043a\u0443\u043b\u0438 \u2014 200\u2013300 kcal \u043d\u0430\u0434 \u0434\u043d\u0435\u0432\u043d\u0438\u0442\u0435 \u043a\u0430\u043b\u043e\u0440\u0438\u0438."
 
     const-string v3, "Keep protein and sleep; for muscle gain \u2014 200\u2013300 kcal over the daily calories."
@@ -3323,7 +3327,7 @@
 
     invoke-virtual {v7, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    goto/16 :goto_29f
+    goto/16 :goto_2a6
 .end method
 
 .method static heart(Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;Ljava/util/List;)V
@@ -3340,12 +3344,12 @@
     .end annotation
 
     .prologue
-    .line 634
+    .line 645
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 635
+    .line 646
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->m:Lorg/json/JSONObject;
 
     const-string v2, "hr"
@@ -3356,7 +3360,7 @@
 
     move-result v0
 
-    .line 636
+    .line 647
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -3411,7 +3415,7 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 638
+    .line 649
     const/16 v2, 0x64
 
     if-le v0, v2, :cond_62
@@ -3427,7 +3431,7 @@
     :goto_53
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 644
+    .line 655
     const-string v0, "\u0412\u0430\u0448\u0430\u0442\u0430 \u0441\u0442\u043e\u0439\u043d\u043e\u0441\u0442"
 
     const-string v2, "Your value"
@@ -3438,10 +3442,10 @@
 
     invoke-static {p1, v0, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/StringBuilder;)V
 
-    .line 645
+    .line 656
     return-void
 
-    .line 642
+    .line 653
     :cond_62
     const-string v0, "\u041f\u0440\u0430\u0432 \u043f\u0443\u043b\u0441\u044a\u0442 \u0435 \u0441 5\u201310 \u0443\u0434\u0430\u0440\u0430 \u043f\u043e-\u0432\u0438\u0441\u043e\u043a \u043e\u0442 \u043b\u0435\u0433\u043d\u0430\u043b; \u0437\u0430 \u043f\u0443\u043b\u0441 \u0432 \u043f\u043e\u043a\u043e\u0439 \u2014 \u0441\u0443\u0442\u0440\u0438\u043d \u0432 \u043b\u0435\u0433\u043b\u043e\u0442\u043e. "
 
@@ -4716,12 +4720,12 @@
     .end annotation
 
     .prologue
-    .line 676
+    .line 687
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 677
+    .line 688
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
@@ -4739,7 +4743,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Block;
 
-    .line 678
+    .line 689
     iget-object v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Block;->head:Ljava/lang/String;
 
     sget-object v4, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
@@ -4770,7 +4774,7 @@
 
     goto :goto_9
 
-    .line 680
+    .line 691
     :cond_33
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -4861,12 +4865,12 @@
 
     const-wide/16 v6, 0x0
 
-    .line 603
+    .line 614
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 604
+    .line 615
     const-string v0, "page"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -4875,12 +4879,12 @@
 
     if-eqz v0, :cond_146
 
-    .line 605
+    .line 616
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->b:Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;
 
     iget-wide v2, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->physicalAge:D
 
-    .line 606
+    .line 617
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -4931,7 +4935,7 @@
 
     move-result-object v4
 
-    .line 607
+    .line 618
     invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n0(D)Ljava/lang/String;
 
     move-result-object v2
@@ -4962,14 +4966,14 @@
 
     move-result-object v2
 
-    .line 606
+    .line 617
     invoke-virtual {p0, v0, v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 608
+    .line 619
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -4990,7 +4994,7 @@
 
     const-string v0, "\u043d\u0430\u0434 \u0441\u0440\u0435\u0434\u043d\u043e\u0442\u043e \u2014 \u043f\u043e\u0434\u043c\u043b\u0430\u0434\u044f\u0432\u0430"
 
-    .line 609
+    .line 620
     :goto_82
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5002,7 +5006,7 @@
 
     move-result-object v2
 
-    .line 610
+    .line 621
     const-string v0, "fat"
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->high(Ljava/lang/String;)Z
@@ -5024,7 +5028,7 @@
 
     move-result-object v2
 
-    .line 611
+    .line 622
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->b:Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;
 
     iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->restHr:D
@@ -5062,7 +5066,7 @@
 
     move-result-object v3
 
-    .line 612
+    .line 623
     const-string v0, "muscle"
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->st(Ljava/lang/String;)I
@@ -5073,7 +5077,7 @@
 
     const-string v0, "above average \u2014 younger"
 
-    .line 613
+    .line 624
     :goto_cf
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -5085,7 +5089,7 @@
 
     move-result-object v3
 
-    .line 614
+    .line 625
     const-string v0, "fat"
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->high(Ljava/lang/String;)Z
@@ -5107,7 +5111,7 @@
 
     move-result-object v3
 
-    .line 615
+    .line 626
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->b:Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;
 
     iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->restHr:D
@@ -5135,14 +5139,14 @@
 
     move-result-object v0
 
-    .line 608
+    .line 619
     invoke-virtual {p0, v2, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 630
+    .line 641
     :goto_10e
     const-string v0, "\u0412\u0430\u0448\u0430\u0442\u0430 \u0441\u0442\u043e\u0439\u043d\u043e\u0441\u0442"
 
@@ -5154,10 +5158,10 @@
 
     invoke-static {p2, v0, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/StringBuilder;)V
 
-    .line 631
+    .line 642
     return-void
 
-    .line 609
+    .line 620
     :cond_11a
     const-string v0, "muscle"
 
@@ -5176,19 +5180,19 @@
 
     goto/16 :goto_82
 
-    .line 610
+    .line 621
     :cond_12a
     const-string v0, "\u0432 \u043d\u043e\u0440\u043c\u0430\u0442\u0430 \u0438\u043b\u0438 \u043f\u043e\u0434 \u043d\u0435\u044f"
 
     goto/16 :goto_96
 
-    .line 611
+    .line 622
     :cond_12e
     const-string v0, " \u0438 \u043f\u0443\u043b\u0441\u0430 \u0432 \u043f\u043e\u043a\u043e\u0439"
 
     goto/16 :goto_ac
 
-    .line 613
+    .line 624
     :cond_132
     const-string v0, "muscle"
 
@@ -5207,19 +5211,19 @@
 
     goto :goto_cf
 
-    .line 614
+    .line 625
     :cond_140
     const-string v0, "normal or under"
 
     goto :goto_e3
 
-    .line 615
+    .line 626
     :cond_143
     const-string v0, " and resting heart rate"
 
     goto :goto_f9
 
-    .line 617
+    .line 628
     :cond_146
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->m:Lorg/json/JSONObject;
 
@@ -5233,7 +5237,7 @@
 
     move-result-object v0
 
-    .line 618
+    .line 629
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -5280,7 +5284,7 @@
 
     const-string v4, "score"
 
-    .line 619
+    .line 630
     invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->v(Ljava/lang/String;)D
 
     move-result-wide v4
@@ -5303,14 +5307,14 @@
 
     move-result-object v3
 
-    .line 618
+    .line 629
     invoke-virtual {p0, v2, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 620
+    .line 631
     iget-wide v2, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->fat:D
 
     invoke-static {v2, v3}, Ljava/lang/Double;->isNaN(D)Z
@@ -5325,7 +5329,7 @@
 
     if-gez v2, :cond_1f4
 
-    .line 621
+    .line 632
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -5372,7 +5376,7 @@
 
     neg-double v4, v4
 
-    .line 622
+    .line 633
     invoke-static {v4, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n1(D)Ljava/lang/String;
 
     move-result-object v4
@@ -5391,14 +5395,14 @@
 
     move-result-object v3
 
-    .line 621
+    .line 632
     invoke-virtual {p0, v2, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 624
+    .line 635
     :cond_1f4
     iget-wide v2, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->muscle:D
 
@@ -5414,7 +5418,7 @@
 
     if-lez v2, :cond_247
 
-    .line 625
+    .line 636
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -5457,7 +5461,7 @@
 
     iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->muscle:D
 
-    .line 626
+    .line 637
     invoke-static {v4, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n1(D)Ljava/lang/String;
 
     move-result-object v0
@@ -5476,14 +5480,14 @@
 
     move-result-object v0
 
-    .line 625
+    .line 636
     invoke-virtual {p0, v2, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 628
+    .line 639
     :cond_247
     const-string v0, "\u043c\u0443\u0441\u043a\u0443\u043b\u0438\u0442\u0435 \u043d\u0430\u0434 \u043d\u043e\u0440\u043c\u0430\u0442\u0430 \u0434\u043e\u0431\u0430\u0432\u044f\u0442. "
 
@@ -7267,7 +7271,7 @@
 .end method
 
 .method static weight(Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;Ljava/lang/String;Ljava/util/List;)V
-    .registers 15
+    .registers 13
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -7281,19 +7285,19 @@
     .end annotation
 
     .prologue
-    const-wide/high16 v10, 0x4039000000000000L    # 25.0
+    const-wide/high16 v8, 0x4039000000000000L    # 25.0
 
     .line 546
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
     .line 547
-    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->m:Lorg/json/JSONObject;
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->m:Lorg/json/JSONObject;
 
     iget-boolean v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->male:Z
 
@@ -7301,9 +7305,9 @@
 
     iget v5, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->h:I
 
-    invoke-static {v2, v3, v4, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->control(Lorg/json/JSONObject;ZII)Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;
+    invoke-static {v0, v3, v4, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->control(Lorg/json/JSONObject;ZII)Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;
 
-    move-result-object v2
+    move-result-object v0
 
     .line 548
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->m:Lorg/json/JSONObject;
@@ -7359,7 +7363,7 @@
 
     move-result-object v3
 
-    iget-wide v4, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->target:D
+    iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->target:D
 
     invoke-static {v4, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n1(D)Ljava/lang/String;
 
@@ -7406,7 +7410,7 @@
 
     move-result-object v4
 
-    iget-wide v6, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->target:D
+    iget-wide v6, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->target:D
 
     invoke-static {v6, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n1(D)Ljava/lang/String;
 
@@ -7431,10 +7435,10 @@
 
     move-result-object v3
 
-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 556
-    iget-wide v4, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->total:D
+    iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->total:D
 
     invoke-static {v4, v5}, Ljava/lang/Double;->isNaN(D)Z
 
@@ -7442,7 +7446,7 @@
 
     if-nez v3, :cond_f4
 
-    iget-wide v4, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->total:D
+    iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->total:D
 
     invoke-static {v4, v5}, Ljava/lang/Math;->abs(D)D
 
@@ -7465,7 +7469,7 @@
 
     move-result-object v3
 
-    iget-wide v4, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->total:D
+    iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->total:D
 
     neg-double v4, v4
 
@@ -7499,125 +7503,360 @@
 
     move-result-object v4
 
-    iget-wide v6, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->total:D
+    iget-wide v6, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->total:D
 
     neg-double v6, v6
 
-    const-string v2, " kg"
+    const-string v0, " kg"
 
     .line 558
-    invoke-static {v6, v7, v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->signed(DLjava/lang/String;)Ljava/lang/String;
+    invoke-static {v6, v7, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->signed(DLjava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v2
+    move-result-object v0
 
     const-string v4, " from it. "
 
-    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
     .line 557
-    invoke-virtual {p0, v3, v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {p0, v3, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 573
+    .line 584
     :cond_f4
     :goto_f4
-    const-string v2, "\u0418\u0422\u041c \u0438 \u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u043d\u043e\u0442\u043e \u0442\u0435\u0433\u043b\u043e \u0433\u043b\u0435\u0434\u0430\u0442 \u0441\u0430\u043c\u043e \u0442\u0435\u0433\u043b\u043e \u0438 \u0440\u044a\u0441\u0442; \u043a\u0430\u043a\u0432\u043e \u0435 \u0442\u0435\u0433\u043b\u043e\u0442\u043e \u2014 \u043c\u0443\u0441\u043a\u0443\u043b \u0438\u043b\u0438 \u043c\u0430\u0437\u043d\u0438\u043d\u0430 \u2014 \u043f\u043e\u043a\u0430\u0437\u0432\u0430\u0442 \u043c\u0430\u0437\u043d\u0438\u043d\u0438\u0442\u0435 \u0438 \u043c\u0443\u0441\u043a\u0443\u043b\u0438\u0442\u0435."
+    const-string v0, "\u0418\u0422\u041c \u0438 \u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u043d\u043e\u0442\u043e \u0442\u0435\u0433\u043b\u043e \u0433\u043b\u0435\u0434\u0430\u0442 \u0441\u0430\u043c\u043e \u0442\u0435\u0433\u043b\u043e \u0438 \u0440\u044a\u0441\u0442; \u043a\u0430\u043a\u0432\u043e \u0435 \u0442\u0435\u0433\u043b\u043e\u0442\u043e \u2014 \u043c\u0443\u0441\u043a\u0443\u043b \u0438\u043b\u0438 \u043c\u0430\u0437\u043d\u0438\u043d\u0430 \u2014 \u043f\u043e\u043a\u0430\u0437\u0432\u0430\u0442 \u043c\u0430\u0437\u043d\u0438\u043d\u0438\u0442\u0435 \u0438 \u043c\u0443\u0441\u043a\u0443\u043b\u0438\u0442\u0435."
 
     const-string v3, "BMI and the standard weight see only weight and height; whether it is muscle or fat \u2014 the fat and muscle values show."
 
-    invoke-virtual {p0, v2, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {p0, v0, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 577
-    const-string v2, "\u0412\u0430\u0448\u0430\u0442\u0430 \u0441\u0442\u043e\u0439\u043d\u043e\u0441\u0442"
+    .line 588
+    const-string v0, "\u0412\u0430\u0448\u0430\u0442\u0430 \u0441\u0442\u043e\u0439\u043d\u043e\u0441\u0442"
 
     const-string v3, "Your value"
 
-    invoke-virtual {p0, v2, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {p2, v2, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/StringBuilder;)V
-
-    .line 578
-    const-string v0, "\u0421\u0432\u044a\u0440\u0437\u0430\u043d\u043e \u0441"
-
-    const-string v2, "Moves with"
-
-    invoke-virtual {p0, v0, v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {p0, v0, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
     invoke-static {p2, v0, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/StringBuilder;)V
 
-    .line 579
+    .line 589
+    const-string v0, "\u0421\u0432\u044a\u0440\u0437\u0430\u043d\u043e \u0441"
+
+    const-string v1, "Moves with"
+
+    invoke-virtual {p0, v0, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p2, v0, v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->add(Ljava/util/List;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+
+    .line 590
     return-void
 
-    .line 561
+    .line 560
     :cond_116
-    new-instance v2, Ljava/lang/StringBuilder;
+    const-string v0, "obes"
 
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_208
+
+    .line 561
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->m:Lorg/json/JSONObject;
+
+    iget-boolean v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->male:Z
+
+    iget v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->age:I
+
+    iget v5, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->h:I
+
+    invoke-static {v0, v3, v4, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->stdWeightOf(Lorg/json/JSONObject;ZII)D
+
+    move-result-wide v4
+
+    const-string v0, "obes"
+
+    invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->v(Ljava/lang/String;)D
+
+    move-result-wide v6
+
+    .line 562
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "\u0422\u0435\u0433\u043b\u043e\u0442\u043e \u0435 "
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-static {v6, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n0(D)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v3, " % \u043e\u0442 \u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u043d\u043e\u0442\u043e \u0437\u0430 \u0432\u0430\u0441 \u2014 "
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-static {v4, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n1(D)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v3, " \u043a\u0433: \u0432\u0430\u0448\u0430\u0442\u0430 \u0431\u0435\u0437\u043c\u0430\u0441\u0442\u043d\u0430 \u043c\u0430\u0441\u0430 \u043f\u043b\u044e\u0441 \u043c\u0430\u0437\u043d\u0438\u043d\u0438 \u0432 \u0441\u0440\u0435\u0434\u0430\u0442\u0430 \u043d\u0430 \u0437\u0434\u0440\u0430\u0432\u043e\u0441\u043b\u043e\u0432\u043d\u043e\u0442\u043e \u0437\u0430 \u043f\u043e\u043b \u0438 \u0432\u044a\u0437\u0440\u0430\u0441\u0442. "
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v8, "Weight is "
+
+    invoke-virtual {v3, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    .line 564
+    invoke-static {v6, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n0(D)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v6, " % of your standard \u2014 "
+
+    invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-static {v4, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n1(D)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v4, " kg: your lean mass plus fat at the middle of the healthy range for sex and age. "
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 562
+    invoke-virtual {p0, v0, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 566
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "\u0422\u0430\u0431\u043b\u0438\u0446\u0430\u0442\u0430 \u043d\u0430 \u043a\u0430\u043d\u0442\u0430\u0440\u0438\u0442\u0435 (\u0418\u0422\u041c "
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->male:Z
+
+    if-eqz v0, :cond_202
+
+    const-string v0, "22"
+
+    :goto_19e
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v3, ") \u0434\u0430\u0432\u0430 "
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->h:I
+
+    iget-boolean v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->male:Z
+
+    .line 567
+    invoke-static {v3, v4}, Lcom/isaigu/gymapp/wearable/scale/ScaleBody;->stdWeight(IZ)F
+
+    move-result v3
+
+    float-to-double v4, v3
+
+    invoke-static {v4, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n1(D)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v3, " \u043a\u0433 \u0437\u0430 \u0432\u0441\u0435\u043a\u0438 \u0441 \u0442\u043e\u0437\u0438 \u0440\u044a\u0441\u0442 \u2014 \u0442\u044f \u043d\u0435 \u0437\u043d\u0430\u0435 \u043a\u043e\u043b\u043a\u043e \u043c\u0443\u0441\u043a\u0443\u043b\u0438 \u043d\u043e\u0441\u0438\u0442\u0435, \u0437\u0430\u0442\u043e\u0432\u0430 \u043c\u0443\u0441\u043a\u0443\u043b\u0435\u0441\u0442 \u0447\u043e\u0432\u0435\u043a \u043f\u0440\u0438 \u043d\u0435\u044f \u0432\u0438\u043d\u0430\u0433\u0438 \u0435 \u201e\u043d\u0430\u0434 \u043d\u043e\u0440\u043c\u0430\u0442\u0430\u201c. "
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "The scales\' table (BMI "
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    .line 569
+    iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->male:Z
+
+    if-eqz v0, :cond_205
+
+    const-string v0, "22"
+
+    :goto_1d4
+    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v4, ") gives "
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->h:I
+
+    iget-boolean v5, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->male:Z
+
+    invoke-static {v4, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleBody;->stdWeight(IZ)F
+
+    move-result v4
+
+    float-to-double v4, v4
+
+    invoke-static {v4, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n1(D)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v4, " kg to anyone this tall \u2014 it does not know your muscle, so a muscular person is always \"over the norm\" by it. "
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 566
+    invoke-virtual {p0, v3, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto/16 :goto_f4
+
+    :cond_202
+    const-string v0, "21"
+
+    goto :goto_19e
+
+    .line 569
+    :cond_205
+    const-string v0, "21"
+
+    goto :goto_1d4
+
+    .line 573
+    :cond_208
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v6, "\u0418\u0422\u041c "
 
-    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v2
+    move-result-object v0
 
     invoke-static {v4, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n1(D)Ljava/lang/String;
 
     move-result-object v6
 
-    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v2
+    move-result-object v0
 
-    const-string v6, " \u0438 \u0442\u0435\u0433\u043b\u043e "
+    const-string v6, ". "
 
-    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v2
+    move-result-object v0
 
-    const-string v6, "obes"
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {p0, v6}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->v(Ljava/lang/String;)D
-
-    move-result-wide v6
-
-    invoke-static {v6, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n0(D)Ljava/lang/String;
-
-    move-result-object v6
-
-    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    const-string v6, " % \u043e\u0442 \u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u043d\u043e\u0442\u043e \u0437\u0430 \u0440\u044a\u0441\u0442\u0430. "
-
-    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
+    move-result-object v0
 
     new-instance v6, Ljava/lang/StringBuilder;
 
@@ -7629,7 +7868,6 @@
 
     move-result-object v6
 
-    .line 562
     invoke-static {v4, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n1(D)Ljava/lang/String;
 
     move-result-object v7
@@ -7638,27 +7876,7 @@
 
     move-result-object v6
 
-    const-string v7, " and weight "
-
-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v6
-
-    const-string v7, "obes"
-
-    invoke-virtual {p0, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->v(Ljava/lang/String;)D
-
-    move-result-wide v8
-
-    invoke-static {v8, v9}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain;->n0(D)Ljava/lang/String;
-
-    move-result-object v7
-
-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v6
-
-    const-string v7, " % of the standard for the height. "
+    const-string v7, ". "
 
     invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -7668,49 +7886,48 @@
 
     move-result-object v6
 
-    .line 561
-    invoke-virtual {p0, v2, v6}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {p0, v0, v6}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 563
-    cmpl-double v2, v4, v10
+    .line 574
+    cmpl-double v0, v4, v8
 
-    if-ltz v2, :cond_192
+    if-ltz v0, :cond_25c
 
-    if-eqz v3, :cond_192
+    if-eqz v3, :cond_25c
 
-    .line 564
-    const-string v2, "\u041f\u043e \u0442\u0430\u0431\u043b\u0438\u0446\u0430\u0442\u0430 \u0442\u043e\u0432\u0430 \u0435 \u201e\u043d\u0430\u0434 \u043d\u043e\u0440\u043c\u0430\u0442\u0430\u201c, \u043d\u043e \u043c\u0430\u0437\u043d\u0438\u043d\u0438\u0442\u0435 \u0432\u0438 \u0441\u0430 \u043d\u043e\u0440\u043c\u0430\u043b\u043d\u0438 \u2014 \u0438\u0437\u043b\u0438\u0448\u044a\u043a\u044a\u0442 \u0435 \u043c\u0443\u0441\u043a\u0443\u043b. \u0417\u0430\u0442\u043e\u0432\u0430 \u0442\u0443\u043a \u043d\u0435 \u0435 \u043e\u0446\u0432\u0435\u0442\u0435\u043d\u043e \u043a\u0430\u0442\u043e \u043f\u0440\u043e\u0431\u043b\u0435\u043c. "
+    .line 575
+    const-string v0, "\u041f\u043e \u0442\u0430\u0431\u043b\u0438\u0446\u0430\u0442\u0430 \u0442\u043e\u0432\u0430 \u0435 \u201e\u043d\u0430\u0434 \u043d\u043e\u0440\u043c\u0430\u0442\u0430\u201c, \u043d\u043e \u043c\u0430\u0437\u043d\u0438\u043d\u0438\u0442\u0435 \u0432\u0438 \u0441\u0430 \u043d\u043e\u0440\u043c\u0430\u043b\u043d\u0438 \u2014 \u0438\u0437\u043b\u0438\u0448\u044a\u043a\u044a\u0442 \u0435 \u043c\u0443\u0441\u043a\u0443\u043b. \u0417\u0430\u0442\u043e\u0432\u0430 \u0442\u0443\u043a \u043d\u0435 \u0435 \u043e\u0446\u0432\u0435\u0442\u0435\u043d\u043e \u043a\u0430\u0442\u043e \u043f\u0440\u043e\u0431\u043b\u0435\u043c. "
 
     const-string v3, "By the table this is \"above normal\", but your fat is normal \u2014 the excess is muscle. So it is not coloured as a problem. "
 
-    invoke-virtual {p0, v2, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {p0, v0, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     goto/16 :goto_f4
 
-    .line 568
-    :cond_192
-    cmpl-double v2, v4, v10
+    .line 579
+    :cond_25c
+    cmpl-double v0, v4, v8
 
-    if-ltz v2, :cond_f4
+    if-ltz v0, :cond_f4
 
-    .line 569
-    const-string v2, "\u041d\u0430\u0434 \u043d\u043e\u0440\u043c\u0430\u0442\u0430, \u0438 \u043c\u0430\u0437\u043d\u0438\u043d\u0438\u0442\u0435 \u0441\u044a\u0449\u043e \u0441\u0430 \u043d\u0430\u0434 \u043d\u043e\u0440\u043c\u0430\u0442\u0430 \u2014 \u0438\u0437\u043b\u0438\u0448\u044a\u043a\u044a\u0442 \u0435 \u043c\u0430\u0437\u043d\u0438\u043d\u0430. "
+    .line 580
+    const-string v0, "\u041d\u0430\u0434 \u043d\u043e\u0440\u043c\u0430\u0442\u0430, \u0438 \u043c\u0430\u0437\u043d\u0438\u043d\u0438\u0442\u0435 \u0441\u044a\u0449\u043e \u0441\u0430 \u043d\u0430\u0434 \u043d\u043e\u0440\u043c\u0430\u0442\u0430 \u2014 \u0438\u0437\u043b\u0438\u0448\u044a\u043a\u044a\u0442 \u0435 \u043c\u0430\u0437\u043d\u0438\u043d\u0430. "
 
     const-string v3, "Above normal, and fat is above normal too \u2014 the excess is fat. "
 
-    invoke-virtual {p0, v2, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {p0, v0, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     goto/16 :goto_f4
 .end method

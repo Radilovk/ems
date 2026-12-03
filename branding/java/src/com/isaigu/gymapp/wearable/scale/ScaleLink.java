@@ -485,6 +485,8 @@ public final class ScaleLink {
         lefuF2 = null;
         lefuPull = null;
         pullToken++;
+        lefuUserStep = 0;
+        userToken++;
         authToken++;
         lefu.kg = 0;
         rawLogged = 0;
@@ -726,8 +728,15 @@ public final class ScaleLink {
         } else if (gen == 'L') {
             send(ScaleLefu.time(System.currentTimeMillis(),
                     java.util.TimeZone.getDefault().getOffset(System.currentTimeMillis())), true);
-            send(ScaleLefu.startMeasure(), true);
-            main.postDelayed(new KeepAlive(this, ++beatToken), ScaleLefu.KEEP_ALIVE_MS);
+            if (lefuF2 != null) {
+                // who stands on it: the guest (Lefu's normalMemberId, all zeros), as the SDK's confirmCurrentUser —
+                // without it the unit idled exactly 26 s between "settled" and "measuring" on every weigh-in
+                lefuUserStep = 1;
+                sendTo(lefuF2, ScaleLefu.userStart());
+                main.postDelayed(new UserWait(this, ++userToken), USER_WAIT_MS);
+            } else {
+                lefuStart();
+            }
         } else if (gen == 'X') {
             // nothing to say: listen and log
         } else {
@@ -907,6 +916,23 @@ public final class ScaleLink {
             }
             return;
         }
+        if (ScaleLefu.F2.equals(uuid) && lefuUserStep != 0 && data.length >= 4 && (data[0] & 0xFF) == 0x05) {
+            int sub = data[2] & 0xFF, st = data[3] & 0xFF;
+            if (sub == 0x06 && lefuUserStep == 1) {
+                if (st == 0) {
+                    lefuUserStep = 2;
+                    sendTo(lefuF2, ScaleLefu.guestId());
+                    sendTo(lefuF2, ScaleLefu.userEnd());
+                } else {
+                    log("L user: refused (" + st + ") — measuring without it");
+                    lefuStart();
+                }
+            } else if (sub == 0x07 && lefuUserStep == 2) {
+                log(st == 0 ? "L user: guest set" : "L user: guest not taken (" + st + ") — measuring anyway");
+                lefuStart();
+            }
+            return;
+        }
         if (ScaleLefu.F2.equals(uuid) && lefuPull != null && data.length > 0) {
             int r = lefuPull.add(data);
             for (byte[] p : lefuPull.out) {
@@ -946,6 +972,40 @@ public final class ScaleLink {
                         : "L no impedances live — reading this weigh-in from the unit's memory");
                 startPull();
             }
+        }
+    }
+
+    /** The online-user step before measuring: 0 none, 1 asked, 2 id sent. */
+    int lefuUserStep;
+    int userToken;
+    static final long USER_WAIT_MS = 3000;
+
+    void lefuStart() {
+        lefuUserStep = 0;
+        userToken++;
+        send(ScaleLefu.startMeasure(), true);
+        main.postDelayed(new KeepAlive(this, ++beatToken), ScaleLefu.KEEP_ALIVE_MS);
+    }
+
+    void userWait(int token) {
+        if (token == userToken && lefuUserStep != 0) {
+            log("L user: no answer in " + USER_WAIT_MS / 1000 + " s — measuring without it");
+            lefuStart();
+        }
+    }
+
+    static final class UserWait implements Runnable {
+        final ScaleLink link;
+        final int token;
+
+        UserWait(ScaleLink link, int token) {
+            this.link = link;
+            this.token = token;
+        }
+
+        @Override
+        public void run() {
+            link.userWait(token);
         }
     }
 

@@ -238,6 +238,18 @@ The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, n
   none → weight only, said in the log (`L memory: … → none`). 15 s cap. Test: `ScaleSim.lefuMemory()`. If the log
   shows `0 user(s)`, the unit keeps guest weigh-ins without segments — then the next step is our own user on the
   unit (`syncUserInfo`).
+- **Owner's verdict on 1.1.629 + speed (1.1.630-ai, 2026-12-03):** the missing impedances were the unit itself
+  (Unique Health got none either; a restart fixed it). The memory read stays: it only runs when "complete" comes
+  without segments or with a replay, so a normal weigh-in loses no time. **Speed:** every logged weigh-in idled
+  exactly 26 s between "settled" (`05`) and "measuring" (`15`) — a fixed time-out, not the person. Lefu's SDK tells
+  the unit who stands on it before measuring (`confirmCurrentUser`); now ours does too, as the guest (the SDK's
+  `normalMemberId`, 64 zero bytes): `05 03 06 40 00` → `05 .. 06 00` → `00 00 id[64]` + `05 01 07` → `05 .. 07 st`,
+  then `24 00`; no answer in 3 s → measuring as before. Log lines `L user: …`; the gap 05 → 15 in the next log
+  tells whether the wait is gone.
+- **Healthy weight (1.1.630-ai, owner: "+2.6 kg fat for me at 13.8 %"):** `ScaleDetail.control` aimed every body
+  at the **middle** of the healthy fat range (16.5 % for a man of 40–59), so a lean, healthy body was told to gain
+  fat. Now `fatAim`: inside the range the fat % stays as it is (gap 0 → "в норма"), below it only up to the lower
+  edge, above it down to the middle as before. Test `ScaleSim.healthyAim()`.
 - **The log on the server (1.1.621-ai):** a scale page that closes after a link without a result (or any Lefu link)
   sends the scale's log to `POST /v1/devlog` (`ScaleLogSend`, kind `scale`) → D1 `device_log`, 14 days. Live after
   the server deploys (merge to main).

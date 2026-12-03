@@ -33,15 +33,15 @@
     .prologue
     const/4 v1, 0x5
 
-    .line 548
+    .line 563
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 552
+    .line 567
     new-array v0, v1, [I
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;->z20:[I
 
-    .line 553
+    .line 568
     new-array v0, v1, [I
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;->z100:[I
@@ -57,7 +57,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 556
+    .line 571
     move v1, v0
 
     :goto_2
@@ -65,7 +65,7 @@
 
     if-ge v1, v2, :cond_15
 
-    .line 557
+    .line 572
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;->z20:[I
 
     aget v2, v2, v1
@@ -78,18 +78,18 @@
 
     if-gtz v2, :cond_12
 
-    .line 561
+    .line 576
     :cond_11
     :goto_11
     return v0
 
-    .line 556
+    .line 571
     :cond_12
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_2
 
-    .line 561
+    .line 576
     :cond_15
     const/4 v0, 0x1
 

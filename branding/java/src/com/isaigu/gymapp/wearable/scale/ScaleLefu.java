@@ -84,6 +84,21 @@ public final class ScaleLefu {
                 (byte) tz, 0x01};
     }
 
+    /** The online user (FFF2, SDK {@code sendCurrentUserinfoStart}): announce a 64-byte id → ok {@code 05 .. 06 00}. */
+    public static byte[] userStart() {
+        return new byte[] {0x05, 0x03, 0x06, 0x40, 0x00};
+    }
+
+    /** The id itself in one data frame ({@code 00 seq} + 64 bytes): the guest, Lefu's normalMemberId (zeros). */
+    public static byte[] guestId() {
+        return new byte[66];
+    }
+
+    /** End of the id → {@code 05 .. 07 st} (00 taken, 01 bad, else no such user). */
+    public static byte[] userEnd() {
+        return new byte[] {0x05, 0x01, 0x07};
+    }
+
     public static byte[] startMeasure() {
         return new byte[] {0x24, 0x00};
     }

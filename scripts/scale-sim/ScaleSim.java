@@ -1183,6 +1183,7 @@ public final class ScaleSim {
         lefuAuth();
         lefuReal();
         lefuMemory();
+        healthyAim();
         explain();
         ok("L generic names are not Lefu", !ScaleLefu.looksLike("SmartScale") && !ScaleLefu.looksLike("Body Pro")
                 && !ScaleLefu.looksLike("Balance Pro") && !ScaleLefu.looksLike("OnPoint") && !ScaleLefu.looksLike("IF_B7")
@@ -1262,6 +1263,29 @@ public final class ScaleSim {
 
     /** The handshake against a simulated unit that does what the SDK expects of it. */
     /** The first real PS577 weigh-in (owner's log, 2026-12-02 20:48): weight frames are type 01, impedances type 02. */
+    /** Owner 2026-12-03: 42 y, 175 cm, 82.3 kg, 13.8 % fat, athletic — the page said "fat +2.6 kg". */
+    static void healthyAim() {
+        try {
+            org.json.JSONObject m = new org.json.JSONObject();
+            m.put("w", 82.3);
+            m.put("fatKg", 82.3 * 0.138);
+            m.put("lean", 82.3 * 0.862);
+            ScaleDetail.Control c = ScaleDetail.control(m, true, 42, 175);
+            eq("aim: healthy fat → no fat to gain", c.fat, 0, 0.05);
+            eq("aim: healthy body → weight on target", c.total, 0, 0.05);
+            m.put("fatKg", 82.3 * 0.08);
+            m.put("lean", 82.3 * 0.92);
+            c = ScaleDetail.control(m, true, 42, 175);
+            ok("aim: 8 % (under 11) → gain only to the lower edge, " + c.fat, c.fat > 0 && c.fat < 3.5);
+            m.put("fatKg", 82.3 * 0.28);
+            m.put("lean", 82.3 * 0.72);
+            c = ScaleDetail.control(m, true, 42, 175);
+            ok("aim: 28 % → lose, " + c.fat, c.fat < -8);
+        } catch (Exception e) {
+            ok("aim: " + e, false);
+        }
+    }
+
     /** The weigh-in read back from the unit's memory (1.1.629-ai): users → one user's history → the fresh record. */
     static void lefuMemory() {
         long now = 1796000000000L;

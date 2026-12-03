@@ -86,65 +86,65 @@
     .registers 8
 
     .prologue
-    .line 601
+    .line 616
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 592
+    .line 607
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->phase:I
 
-    .line 593
+    .line 608
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->user:I
 
-    .line 594
+    .line 609
     new-instance v0, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->buf:Ljava/io/ByteArrayOutputStream;
 
-    .line 595
+    .line 610
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->seqs:Ljava/util/Set;
 
-    .line 596
+    .line 611
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->users:Ljava/util/List;
 
-    .line 597
+    .line 612
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->out:Ljava/util/List;
 
-    .line 602
+    .line 617
     const-wide/16 v0, 0x3e8
 
     div-long v0, p1, v0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->nowS:J
 
-    .line 603
+    .line 618
     div-int/lit16 v0, p3, 0x3e8
 
     int-to-long v0, v0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->offsetS:J
 
-    .line 604
+    .line 619
     iput-wide p4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->liveKg:D
 
-    .line 605
+    .line 620
     return-void
 .end method
 
@@ -156,19 +156,19 @@
 
     const/4 v1, 0x0
 
-    .line 711
+    .line 726
     new-instance v2, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;
 
     invoke-direct {v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;-><init>()V
 
-    .line 712
+    .line 727
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu;->u32([BI)J
 
     move-result-wide v4
 
     iput-wide v4, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;->time:J
 
-    .line 713
+    .line 728
     add-int/lit8 v0, p1, 0x4
 
     aget-byte v0, p0, v0
@@ -193,14 +193,14 @@
 
     iput-wide v4, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;->kg:D
 
-    .line 714
+    .line 729
     add-int/lit8 v0, p1, 0x6
 
     aget-byte v0, p0, v0
 
     and-int/lit16 v0, v0, 0xff
 
-    .line 715
+    .line 730
     const/16 v3, 0xff
 
     if-ne v0, v3, :cond_2d
@@ -210,7 +210,7 @@
     :cond_2d
     iput v0, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;->bpm:I
 
-    .line 716
+    .line 731
     add-int/lit8 v0, p1, 0x7
 
     aget-byte v0, p0, v0
@@ -221,21 +221,21 @@
 
     move-object v0, v2
 
-    .line 725
+    .line 740
     :goto_38
     return-object v0
 
-    .line 719
+    .line 734
     :cond_39
     new-array v0, v8, [I
 
     fill-array-data v0, :array_6c
 
-    .line 721
+    .line 736
     :goto_3e
     if-ge v1, v8, :cond_69
 
-    .line 722
+    .line 737
     iget-object v3, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;->z20:[I
 
     aget v4, v0, v1
@@ -256,7 +256,7 @@
 
     aput v5, v3, v4
 
-    .line 723
+    .line 738
     iget-object v3, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;->z100:[I
 
     aget v4, v0, v1
@@ -277,7 +277,7 @@
 
     aput v5, v3, v4
 
-    .line 721
+    .line 736
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_3e
@@ -285,10 +285,10 @@
     :cond_69
     move-object v0, v2
 
-    .line 725
+    .line 740
     goto :goto_38
 
-    .line 719
+    .line 734
     nop
 
     :array_6c
@@ -317,12 +317,12 @@
 
     const/4 v1, 0x0
 
-    .line 617
+    .line 632
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->out:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->clear()V
 
-    .line 618
+    .line 633
     if-eqz p1, :cond_13
 
     array-length v2, p1
@@ -333,21 +333,21 @@
 
     if-ne v2, v8, :cond_14
 
-    .line 675
+    .line 690
     :cond_13
     :goto_13
     return v1
 
-    .line 621
+    .line 636
     :cond_14
     aget-byte v2, p1, v1
 
     and-int/lit16 v3, v2, 0xff
 
-    .line 622
+    .line 637
     if-nez v3, :cond_37
 
-    .line 623
+    .line 638
     iget v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->phase:I
 
     if-ne v2, v7, :cond_2e
@@ -368,7 +368,7 @@
 
     if-eqz v0, :cond_13
 
-    .line 626
+    .line 641
     :cond_2e
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->buf:Ljava/io/ByteArrayOutputStream;
 
@@ -380,13 +380,13 @@
 
     goto :goto_13
 
-    .line 629
+    .line 644
     :cond_37
     array-length v2, p1
 
     if-lt v2, v7, :cond_13
 
-    .line 632
+    .line 647
     aget-byte v2, p1, v6
 
     and-int/lit16 v4, v2, 0xff
@@ -399,7 +399,7 @@
 
     and-int/lit16 v2, v2, 0xff
 
-    .line 633
+    .line 648
     :goto_45
     const/4 v5, 0x5
 
@@ -413,19 +413,19 @@
 
     if-nez v5, :cond_96
 
-    .line 634
+    .line 649
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->buf:Ljava/io/ByteArrayOutputStream;
 
     invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object v2
 
-    .line 635
+    .line 650
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->buf:Ljava/io/ByteArrayOutputStream;
 
     invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->reset()V
 
-    .line 636
+    .line 651
     array-length v0, v2
 
     if-lez v0, :cond_84
@@ -434,7 +434,7 @@
 
     and-int/lit16 v0, v0, 0xff
 
-    .line 637
+    .line 652
     :goto_61
     if-ge v1, v0, :cond_86
 
@@ -448,7 +448,7 @@
 
     if-gt v3, v4, :cond_86
 
-    .line 638
+    .line 653
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->users:Ljava/util/List;
 
     mul-int/lit8 v4, v1, 0x40
@@ -467,7 +467,7 @@
 
     invoke-interface {v3, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 637
+    .line 652
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_61
@@ -475,16 +475,16 @@
     :cond_82
     move v2, v1
 
-    .line 632
+    .line 647
     goto :goto_45
 
     :cond_84
     move v0, v1
 
-    .line 636
+    .line 651
     goto :goto_61
 
-    .line 640
+    .line 655
     :cond_86
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->out:Ljava/util/List;
 
@@ -494,14 +494,14 @@
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 641
+    .line 656
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->next()I
 
     move-result v1
 
     goto/16 :goto_13
 
-    .line 643
+    .line 658
     :cond_96
     if-ne v3, v6, :cond_cc
 
@@ -513,26 +513,26 @@
 
     if-ne v5, v0, :cond_cc
 
-    .line 644
+    .line 659
     if-eqz v2, :cond_a7
 
-    .line 645
+    .line 660
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->next()I
 
     move-result v1
 
     goto/16 :goto_13
 
-    .line 647
+    .line 662
     :cond_a7
     iput v6, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->phase:I
 
-    .line 648
+    .line 663
     const/16 v2, 0x42
 
     new-array v2, v2, [B
 
-    .line 649
+    .line 664
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->users:Ljava/util/List;
 
     iget v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->user:I
@@ -545,12 +545,12 @@
 
     invoke-static {v3, v1, v2, v6, v4}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 650
+    .line 665
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->out:Ljava/util/List;
 
     invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 651
+    .line 666
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->out:Ljava/util/List;
 
     new-array v2, v7, [B
@@ -561,10 +561,10 @@
 
     move v1, v0
 
-    .line 652
+    .line 667
     goto/16 :goto_13
 
-    .line 654
+    .line 669
     :cond_cc
     if-ne v3, v6, :cond_f7
 
@@ -576,31 +576,31 @@
 
     if-ne v5, v6, :cond_f7
 
-    .line 655
+    .line 670
     if-eqz v2, :cond_de
 
-    .line 656
+    .line 671
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->next()I
 
     move-result v1
 
     goto/16 :goto_13
 
-    .line 658
+    .line 673
     :cond_de
     iput v7, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->phase:I
 
-    .line 659
+    .line 674
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->buf:Ljava/io/ByteArrayOutputStream;
 
     invoke-virtual {v1}, Ljava/io/ByteArrayOutputStream;->reset()V
 
-    .line 660
+    .line 675
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->seqs:Ljava/util/Set;
 
     invoke-interface {v1}, Ljava/util/Set;->clear()V
 
-    .line 661
+    .line 676
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->out:Ljava/util/List;
 
     new-array v2, v7, [B
@@ -611,10 +611,10 @@
 
     move v1, v0
 
-    .line 662
+    .line 677
     goto/16 :goto_13
 
-    .line 664
+    .line 679
     :cond_f7
     if-ne v3, v6, :cond_13
 
@@ -626,34 +626,34 @@
 
     if-ne v0, v7, :cond_13
 
-    .line 665
+    .line 680
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->buf:Ljava/io/ByteArrayOutputStream;
 
     invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object v0
 
-    .line 666
+    .line 681
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->buf:Ljava/io/ByteArrayOutputStream;
 
     invoke-virtual {v3}, Ljava/io/ByteArrayOutputStream;->reset()V
 
-    .line 667
+    .line 682
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->seqs:Ljava/util/Set;
 
     invoke-interface {v3}, Ljava/util/Set;->clear()V
 
-    .line 668
+    .line 683
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->batch([B)V
 
-    .line 669
+    .line 684
     array-length v0, v0
 
     if-lez v0, :cond_119
 
     if-eqz v2, :cond_13
 
-    .line 672
+    .line 687
     :cond_119
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->out:Ljava/util/List;
 
@@ -663,14 +663,14 @@
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 673
+    .line 688
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->next()I
 
     move-result v1
 
     goto/16 :goto_13
 
-    .line 640
+    .line 655
     nop
 
     :array_12a
@@ -681,7 +681,7 @@
         0x1t
     .end array-data
 
-    .line 651
+    .line 666
     :array_130
     .array-data 1
         0x2t
@@ -689,7 +689,7 @@
         0x8t
     .end array-data
 
-    .line 661
+    .line 676
     :array_136
     .array-data 1
         0x2t
@@ -697,7 +697,7 @@
         0x9t
     .end array-data
 
-    .line 672
+    .line 687
     :array_13c
     .array-data 1
         0x2t
@@ -713,25 +713,25 @@
     .prologue
     const/16 v0, 0x30
 
-    .line 690
+    .line 705
     array-length v1, p1
 
     add-int/lit8 v1, v1, -0x40
 
-    .line 691
+    .line 706
     if-gtz v1, :cond_8
 
-    .line 704
+    .line 719
     :cond_7
     return-void
 
-    .line 694
+    .line 709
     :cond_8
     rem-int/lit8 v2, v1, 0x30
 
     if-nez v2, :cond_56
 
-    .line 695
+    .line 710
     :cond_c
     :goto_c
     const/16 v1, 0x40
@@ -743,19 +743,19 @@
 
     if-gt v2, v3, :cond_7
 
-    .line 696
+    .line 711
     invoke-static {p1, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->record([BI)Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;
 
     move-result-object v2
 
-    .line 697
+    .line 712
     iget v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->records:I
 
     add-int/lit8 v3, v3, 0x1
 
     iput v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->records:I
 
-    .line 698
+    .line 713
     if-eqz v2, :cond_54
 
     invoke-virtual {v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;->complete()Z
@@ -786,7 +786,7 @@
 
     sub-double/2addr v4, v6
 
-    .line 699
+    .line 714
     invoke-static {v4, v5}, Ljava/lang/Math;->abs(D)D
 
     move-result-wide v4
@@ -812,17 +812,17 @@
 
     if-lez v3, :cond_54
 
-    .line 701
+    .line 716
     :cond_52
     iput-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->best:Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;
 
-    .line 695
+    .line 710
     :cond_54
     add-int/2addr v1, v0
 
     goto :goto_e
 
-    .line 694
+    .line 709
     :cond_56
     rem-int/lit8 v1, v1, 0x32
 
@@ -839,7 +839,7 @@
     .prologue
     const-wide/16 v4, 0x384
 
-    .line 707
+    .line 722
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->nowS:J
 
     sub-long v0, p1, v0
@@ -886,14 +886,14 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 679
+    .line 694
     iget v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->user:I
 
     add-int/lit8 v1, v1, 0x1
 
     iput v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->user:I
 
-    .line 680
+    .line 695
     iget v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->user:I
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->users:Ljava/util/List;
@@ -904,10 +904,10 @@
 
     if-ge v1, v2, :cond_1f
 
-    .line 681
+    .line 696
     iput v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->phase:I
 
-    .line 682
+    .line 697
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->out:Ljava/util/List;
 
     const/4 v2, 0x5
@@ -918,22 +918,22 @@
 
     invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 686
+    .line 701
     :goto_1e
     return v0
 
-    .line 685
+    .line 700
     :cond_1f
     const/4 v0, 0x4
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->phase:I
 
-    .line 686
+    .line 701
     const/4 v0, 0x2
 
     goto :goto_1e
 
-    .line 682
+    .line 697
     :array_24
     .array-data 1
         0x2t
@@ -955,22 +955,22 @@
     .end annotation
 
     .prologue
-    .line 608
+    .line 623
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->out:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 609
+    .line 624
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->phase:I
 
-    .line 610
+    .line 625
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->buf:Ljava/io/ByteArrayOutputStream;
 
     invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->reset()V
 
-    .line 611
+    .line 626
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->out:Ljava/util/List;
 
     const/4 v1, 0x4
@@ -981,12 +981,12 @@
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 612
+    .line 627
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;->out:Ljava/util/List;
 
     return-object v0
 
-    .line 611
+    .line 626
     nop
 
     :array_1c

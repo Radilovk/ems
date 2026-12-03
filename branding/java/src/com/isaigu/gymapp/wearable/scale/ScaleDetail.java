@@ -89,6 +89,22 @@ public final class ScaleDetail {
         return (n.edges[2] + n.edges[3]) / 2;
     }
 
+    /**
+     * The fat % this body should aim for (1.1.630-ai, owner: "+2.6 kg fat for me at 13.8 % — strange"). Inside the
+     * healthy range it stays where it is — nobody is told to gain fat to reach the middle of the range; below it, up
+     * to its lower edge only; above it, down to the middle (as before).
+     */
+    public static double fatAim(boolean male, int age, double fatPct) {
+        ScaleInsight.Norm n = ScaleInsight.fatNorm(Double.NaN, male, age, new String[] {"", "", "", "", ""});
+        if (Double.isNaN(fatPct)) {
+            return fatTarget(male, age);
+        }
+        if (fatPct < n.edges[2]) {
+            return n.edges[2];
+        }
+        return fatPct <= n.edges[3] ? fatPct : fatTarget(male, age);
+    }
+
     /** The lowest normal lean mass for the height (FFMI men 17, women 14). */
     static double leanFloor(boolean male, int heightCm) {
         double h2 = Math.pow(heightCm / 100.0, 2);
@@ -107,7 +123,7 @@ public final class ScaleDetail {
         }
         double w = m.optDouble("w"), lean = m.optDouble("lean"), fat = m.optDouble("fatKg", w - lean);
         double needLean = Math.max(lean, leanFloor(male, heightCm));
-        double f = fatTarget(male, age) / 100;
+        double f = fatAim(male, age, w > 0 ? 100 * fat / w : Double.NaN) / 100;
         c.target = needLean / (1 - f);
         c.muscle = needLean - lean;
         c.fat = c.target * f - fat;

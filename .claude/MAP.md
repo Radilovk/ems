@@ -175,7 +175,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/remove-ramp.py` (458L, build:L90) — Remove ramp UI and always send zero ramp bytes to the device.
 - `scripts/reorder-muscles.py` (84L, build:L49) — Reorder muscle group columns in train UI layouts (visual only, IDs unchanged).
 - `scripts/repo-map.py` (329L) — Token-cheap navigation for agents: generated repo map + per-file outline.
-- `scripts/scale-sim/ScaleSim.java` (1542L) — Offline test of the scale protocol and body composition against real captures published by the two MIT projects (sacoma…
+- `scripts/scale-sim/ScaleSim.java` (1566L) — Offline test of the scale protocol and body composition against real captures published by the two MIT projects (sacoma…
 - `scripts/scale-sim/run.sh` (14L) — Offline test of the body-composition scale (wearable/scale: protocol A + B, WLA25 body composition) on the JVM,
 - `scripts/serve-branding.sh` (15L) — Local web server for branding YAML maps and DEVELOPMENT.md reference.
 - `scripts/setup-android-toolchain.sh` (57L) — Java → smali toolchain without the Google Android SDK (cloud sessions: dl.google.com is blocked).
@@ -499,11 +499,11 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `RestHrStore.java` (84L, compile:music-sync*,wearable) — The client's resting heart rate as it was measured on this tablet (prefs "xems_heart", key r&lt;userId&gt; = JSON array…
 - `ScaleAnalysis.java` (639L, compile:music-sync*,wearable) — "Анализ" — every value of a weigh-in, explorable (Fitdays' list of values is the checklist, not the design): <ul> <li><…
 - `ScaleBody.java` (234L, compile:music-sync*,wearable) — Body composition from one scale measurement — iCOMON's WLA25, the algorithm Fitdays uses for these scales, so the numbe…
-- `ScaleDetail.java` (862L, compile:music-sync*,wearable) — The full report of one weigh-in, as the fitness apps list it — every value with its status word — plus the five zones a…
+- `ScaleDetail.java` (878L, compile:music-sync*,wearable) — The full report of one weigh-in, as the fitness apps list it — every value with its status word — plus the five zones a…
 - `ScaleExplain.java` (683L, compile:music-sync*,wearable) — What one value of a weigh-in means for THIS person — said for a wide audience, from the number itself, the other values…
 - `ScaleInsight.java` (928L, compile:music-sync*,wearable) — What the scale's measurements mean for EMS — pure Java (docs/xems-scale.md "EMS use", docs/xems-ems-physiology.md §6): …
-- `ScaleLefu.java` (729L, compile:music-sync*,wearable) — The Lefu 8-electrode scales ("Torre" protocol of Lefu's PPBluetoothKit; Unique Health app, package {@code com.lefu.xin}…
-- `ScaleLink.java` (1552L, compile:music-sync*,wearable) — The body-composition scale, straight over BLE (no Fitdays, no cloud), for as long as the page is open: find the scale w…
+- `ScaleLefu.java` (744L, compile:music-sync*,wearable) — The Lefu 8-electrode scales ("Torre" protocol of Lefu's PPBluetoothKit; Unique Health app, package {@code com.lefu.xin}…
+- `ScaleLink.java` (1612L, compile:music-sync*,wearable) — The body-composition scale, straight over BLE (no Fitdays, no cloud), for as long as the page is open: find the scale w…
 - `ScaleLogSend.java` (89L, compile:music-sync*,wearable) — The scale's connection log to our server (POST /v1/devlog, kind "scale") when a scale page closes after a link that gav…
 - `ScaleModel.java` (458L, compile:music-sync*,wearable) — XEMS body model over the scale's impedances: sex-aware, and steady from one weigh-in to the next.
 - `ScaleProtocol.java` (408L, compile:music-sync*,wearable) — The ICOMON body-composition scale (Lepulse Lescale P1, Fitdays app) over BLE service FFB0, plaintext — pure Java, no ra…
@@ -1525,38 +1525,38 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L44 ## 3. UI / UX
   - L57 ## 4. Какво да се провери на първото истинско мерене
 
-`docs/xems-scale.md` (734L)
+`docs/xems-scale.md` (746L)
   - L1 # Body-composition scale (Lepulse Lescale P1) — direct BLE, no Fitdays
   - L47 ## Code (`branding/java/src/com/isaigu/gymapp/wearable/scale/`, compile:wearable)
   - L66 ## Senssun / MovingLife scales — Klausberg KB-7853 (1.1.306–307-ai, `ScaleSenssun`)
   - L120 ## Lefu / Unique Health — Webber PS577 "Liora" (1.1.618-ai, `ScaleLefu`)
   - L165 ### BH270 read statically — what was taken, what was left (1.1.619-ai)
   - L186 ### Lefu without disturbing the other scales (1.1.620-ai)
-  - L309 ## Guest with the scale (1.1.624-ai)
-  - L318 ## EMS use (1.1.286-ai)
-  - L329 ## Where the scale's data goes — every algorithm that uses the body (1.1.292-ai)
-  - L353 ### Readiness and focus, second pass (1.1.311-ai)
-  - L367 ### Client card — "Тяло" (1.1.310-ai)
-  - L381 ### Weight: the newest entry wins — typed or weighed (1.1.458-ai, owner)
-  - L388 ### Strength is never derived from the body (1.1.458-ai, owner)
-  - L394 ### Weight: the scale wins over the card (1.1.315-ai, owner; superseded by "newest entry wins" above)
-  - L401 ### Trend: tap a dot (1.1.315-ai)
-  - L405 ## Body type, physical age — what the fitness apps get wrong (1.1.287-ai)
-  - L424 ## XEMS model — sex-aware, steady (1.1.295-ai, `ScaleModel`)
-  - L450 ## Physiological limit between weigh-ins (1.1.342-ai, owner: "fat can't change that much in minutes")
-  - L460 ## State vs trait — why physical age jumped (1.1.300-ai)
-  - L474 ## One session must be enough — per-value stability (1.1.301-ai)
-  - L519 ## Owner's Fitdays report = test vector (1.1.288-ai)
-  - L526 ## Figures (1.1.288-ai)
-  - L531 ## Measuring — the stage and the session (1.1.301-ai, owner: "why does it make me step off?")
-  - L563 ## Scientific basis — "Научна основа" (1.1.298-ai, `ScaleSources`)
-  - L576 ## Result page (`ScaleScreen`) — two views
-  - L673 ## What the hardware is
-  - L684 ## Two verified open-source decoders (both MIT — portable to Java)
-  - L705 ## Measuring protocol (owner: no suit, thin clothes)
-  - L713 ## Validation path
-  - L718 ## Gemini / LLM
-  - L723 ## Licences of the ported code
+  - L321 ## Guest with the scale (1.1.624-ai)
+  - L330 ## EMS use (1.1.286-ai)
+  - L341 ## Where the scale's data goes — every algorithm that uses the body (1.1.292-ai)
+  - L365 ### Readiness and focus, second pass (1.1.311-ai)
+  - L379 ### Client card — "Тяло" (1.1.310-ai)
+  - L393 ### Weight: the newest entry wins — typed or weighed (1.1.458-ai, owner)
+  - L400 ### Strength is never derived from the body (1.1.458-ai, owner)
+  - L406 ### Weight: the scale wins over the card (1.1.315-ai, owner; superseded by "newest entry wins" above)
+  - L413 ### Trend: tap a dot (1.1.315-ai)
+  - L417 ## Body type, physical age — what the fitness apps get wrong (1.1.287-ai)
+  - L436 ## XEMS model — sex-aware, steady (1.1.295-ai, `ScaleModel`)
+  - L462 ## Physiological limit between weigh-ins (1.1.342-ai, owner: "fat can't change that much in minutes")
+  - L472 ## State vs trait — why physical age jumped (1.1.300-ai)
+  - L486 ## One session must be enough — per-value stability (1.1.301-ai)
+  - L531 ## Owner's Fitdays report = test vector (1.1.288-ai)
+  - L538 ## Figures (1.1.288-ai)
+  - L543 ## Measuring — the stage and the session (1.1.301-ai, owner: "why does it make me step off?")
+  - L575 ## Scientific basis — "Научна основа" (1.1.298-ai, `ScaleSources`)
+  - L588 ## Result page (`ScaleScreen`) — two views
+  - L685 ## What the hardware is
+  - L696 ## Two verified open-source decoders (both MIT — portable to Java)
+  - L717 ## Measuring protocol (owner: no suit, thin clothes)
+  - L725 ## Validation path
+  - L730 ## Gemini / LLM
+  - L735 ## Licences of the ported code
 
 `docs/xems-server-spec.md` (287L)
   - L1 # XEMS сървър — задание за доразработка (лицензи, функции, обновяване)

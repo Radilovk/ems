@@ -294,7 +294,11 @@ public final class VrCoachScreen {
         VrView v = VrCoach.view();
         XemsUi.Shell s = shell;
         s.badge.setVisibility(View.VISIBLE);
-        if (v == null) {
+        if (v == null && VrBox.active()) {
+            XemsUi.setBadge(s.badge, "● " + tr("Удари на живо", "Hits live"), XemsUi.GO_TEXT);
+            state.setText(tr("▶ Бокс — броят се ударите", "▶ Boxing — hits are counted"));
+            numbers.setText(tr("без схема: играта не праща поза", "no picture: the game sends no pose"));
+        } else if (v == null) {
             XemsUi.setBadge(s.badge, tr("Няма връзка", "Not linked"), XemsUi.HINT);
             state.setText(VrDrive.isLinked() ? tr("Очилата са свързани — играта не праща картина",
                     "Headset linked — the game sends no picture") : tr("Чака XEMS Studio", "Waiting for XEMS Studio"));
@@ -314,7 +318,8 @@ public final class VrCoachScreen {
                 ? tr("Ударите в играта движат силата до тавана · сега " + Math.max(0, VrDrive.liveApplied()) + "%",
                 "Hits in the game move the strength up to the ceiling · now " + Math.max(0, VrDrive.liveApplied()) + "%")
                 : tr("Таванът се мени, докато играта води силата на пуснат ред", "The ceiling changes while the game drives a running row"));
-        boolean box = v != null && v.layer;
+        // boxing: the layer's pose, or (a Meta Store game, not patchable) only the zone hits of the bHaptics listener
+        boolean box = v != null ? v.layer : VrBox.active() || VrBox.any();
         boxSec.setVisibility(box ? View.VISIBLE : View.GONE);
         gameSec.setVisibility(box ? View.GONE : View.VISIBLE);
         saySec.setVisibility(box ? View.GONE : View.VISIBLE);

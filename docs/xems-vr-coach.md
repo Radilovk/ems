@@ -51,6 +51,8 @@ Owner: "not only our game — the boxing too (the haptic sync is there), the scr
   👊 Удар във VR) · ⌖ (the picture only; the game itself centres with the Meta button held). No game commands, no
   text in the headset (needs a composition layer over a foreign game — not done). Floating card: ❚❚/▶ EMS, 📳 ×3, ⌖.
 - Needs the game patched again with this layer (launcher / `xems_vr_patch.py` take `vr-bridge/prebuilt` from main).
+- A Meta Store game (Thrill of the Fight) cannot be patched (re-signed → refused by Horizon OS): no pose, no 📳 —
+  only the bHaptics listener's zone hits. The pult still shows "Рундът" from them (1.1.618-ai), no picture.
 
 ## Floating pult over the cast (`VrCoachOverlay`)
 "📺 Картина от очите": asks once for "display over other apps", opens Meta Horizon (`com.oculus.twilight`, Play Store

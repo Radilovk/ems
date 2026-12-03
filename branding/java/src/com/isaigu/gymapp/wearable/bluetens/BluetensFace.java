@@ -22,6 +22,12 @@ public final class BluetensFace implements FaceDevice {
     private int widthUs;
     private boolean altName;
     private int minutes = 10;
+    /**
+     * Face Sculpt keeps its own clock (docs/xems-face.md §15): the cheek pads end at minute 15 while the mask works on,
+     * so "the pads stopped" is not "the procedure ended". {@code sculptAt} = its start, {@code stopped} = ■ pressed.
+     */
+    private long sculptAt;
+    private boolean stopped;
 
     BluetensFace(BluetensScreen.Page page) {
         this.page = page;
@@ -47,7 +53,8 @@ public final class BluetensFace implements FaceDevice {
     static boolean isFace(int p) {
         return p == BluetensPrograms.FACE || p == BluetensPrograms.FACE_TONE || p == BluetensPrograms.CHIN
                 || p == BluetensPrograms.FACE_DRAIN || p == BluetensPrograms.FACE_DRAIN_B
-                || p == BluetensPrograms.FACE_RELAX || p == BluetensPrograms.JAW || p == BluetensPrograms.AUSSIE;
+                || p == BluetensPrograms.FACE_RELAX || p == BluetensPrograms.JAW || p == BluetensPrograms.AUSSIE
+                || p == BluetensPrograms.SCULPT_CHEEK || p == BluetensPrograms.SCULPT_CHEEK_B || p == BluetensPrograms.SCULPT_CHIN;
     }
 
     public int kind() {
@@ -178,13 +185,15 @@ public final class BluetensFace implements FaceDevice {
                 .putBoolean("live", false).putBoolean("lib", false).apply();
         begun = false;
         ended = false;
+        stopped = false;
+        sculptAt = 0;
         long longest = 0;
         // each device its own file, on its own site
         for (int ch = 0; ch < n; ch++) {
             BluetensScreen.Pad pad = pad(ch);
             int file = padProgram(program, siteOf(ch), n);
             BluetensLok l = BluetensPrograms.build(file, minutes);
-            timeline[ch] = FaceTimeline.of(l, fullUs(file));
+            timeline[ch] = timelineOf(l, file, fullUs(file));
             longest = Math.max(longest, (long) l.ms());
             if (pad != null) {
                 pad.link.shell.start(BluetensPrograms.fileName(file, minutes), BluetensShell.ascii(l.build()));
@@ -197,6 +206,17 @@ public final class BluetensFace implements FaceDevice {
         page.finished = false;
         page.render();
         return null;
+    }
+
+    private boolean sculpt() {
+        return program == FaceProgram.SCULPT;
+    }
+
+    /** The timeline of a file: Face Sculpt's are cut into its stages by time. */
+    private static FaceTimeline timelineOf(BluetensLok l, int file, int full) {
+        boolean sc = file == BluetensPrograms.SCULPT_CHEEK || file == BluetensPrograms.SCULPT_CHEEK_B
+                || file == BluetensPrograms.SCULPT_CHIN;
+        return FaceTimeline.of(l, full, sc ? FaceProgram.SCULPT_STAGES : null);
     }
 
     private boolean carrier() {
@@ -231,7 +251,7 @@ public final class BluetensFace implements FaceDevice {
                 timeline[ch] = FaceTimeline.of(l, fullUs(file));
             } else {
                 l = BluetensPrograms.withWidth(BluetensPrograms.build(file, minutes), fullUs(file), widthUs);
-                timeline[ch] = FaceTimeline.of(l, widthUs);
+                timeline[ch] = timelineOf(l, file, widthUs);
             }
             if (pad != null && pad.link.shell.running) {
                 pad.link.shell.swap("XF" + (altName ? "A" : "B") + widthUs, BluetensShell.ascii(l.build()));
@@ -258,14 +278,16 @@ public final class BluetensFace implements FaceDevice {
 
     public void start(android.content.Context c) {
         begun = true;
+        // Face Sculpt's clock starts with the files (the drainage already ran while the strength was found)
+        sculptAt = page.startedAt > 0 ? page.startedAt : System.currentTimeMillis();
     }
 
     public boolean active() {
-        return page.running;
+        return page.running || (sculpt() && begun && !finished());
     }
 
     public boolean running() {
-        return begun && page.running;
+        return begun && (page.running || (sculpt() && !finished()));
     }
 
     public boolean canPause() {
@@ -281,6 +303,7 @@ public final class BluetensFace implements FaceDevice {
     }
 
     public void stop() {
+        stopped = true;
         page.stopAll();
     }
 
@@ -289,6 +312,16 @@ public final class BluetensFace implements FaceDevice {
     }
 
     public boolean finished() {
+        if (!ended && begun && sculpt() && sculptAt > 0) {
+            long t = System.currentTimeMillis() - sculptAt;
+            // the end of the light stage, ■, or the pads stopped before the cheeks' part was over (a pad's own button)
+            boolean early = !page.running && t < FaceProgram.SCULPT_STAGES[0] + FaceProgram.SCULPT_STAGES[1] - 5000;
+            if (t >= FaceProgram.sculptMs() || (stopped && !page.running) || early) {
+                ended = true;
+                endedAt = System.currentTimeMillis();
+            }
+            return ended;
+        }
         if (!ended && begun && !page.running && page.startedAt > 0) {
             ended = true;
             endedAt = System.currentTimeMillis();
@@ -297,6 +330,10 @@ public final class BluetensFace implements FaceDevice {
     }
 
     public double doneShare() {
+        if (sculpt()) {
+            long end = ended ? endedAt : System.currentTimeMillis();
+            return sculptAt <= 0 ? 0 : Math.min(1.0, (end - sculptAt) / (double) FaceProgram.sculptMs());
+        }
         if (timeline[0] == null || page.startedAt <= 0) {
             return 0;
         }
@@ -305,11 +342,41 @@ public final class BluetensFace implements FaceDevice {
     }
 
     public FaceTimeline.State state(long now) {
+        if (sculpt() && begun && sculptAt > 0) {
+            long t = now - sculptAt;
+            int stage = FaceProgram.sculptStage(t);
+            // the cheeks set the beat while they work; under the mask the chin does (if there is one)
+            int ch = stage < FaceProgram.SCULPT_LIGHT ? 0 : chinChannel();
+            FaceTimeline.State st = ch >= 0 ? stateOf(ch, now) : new FaceTimeline.State();
+            if (ch < 0 || st.done) {
+                st.on = false;
+                st.level = 0;
+                st.leftMs = FaceProgram.sculptStageLeft(t);
+            }
+            st.elapsedMs = t;
+            st.totalMs = FaceProgram.sculptMs();
+            st.phase = stage;
+            st.done = t >= st.totalMs;
+            return st;
+        }
         return stateOf(0, now);
+    }
+
+    /** The device under the chin in Face Sculpt, −1 = none. */
+    public int chinChannel() {
+        for (int ch = 0; ch < channels(); ch++) {
+            if (siteOf(ch) == FaceArt.CHIN) {
+                return ch;
+            }
+        }
+        return -1;
     }
 
     private FaceTimeline.State stateOf(int ch, long now) {
         FaceTimeline t = ch >= 0 && ch < timeline.length ? timeline[ch] : null;
+        if (t != null && sculpt() && begun && sculptAt > 0) {
+            return t.at(now - sculptAt);                                // its own clock: the cheeks end before the chin
+        }
         if (t == null || !page.running || page.startedAt <= 0) {
             FaceTimeline.State st = new FaceTimeline.State();
             st.totalMs = t != null ? t.totalMs() : 0;
@@ -324,6 +391,12 @@ public final class BluetensFace implements FaceDevice {
 
     public long[] phases() {
         long[] out = new long[3];
+        if (sculpt()) {
+            for (int i = 0; i < 3; i++) {
+                out[i] = FaceProgram.SCULPT_STAGES[i];
+            }
+            return out;
+        }
         if (timeline[0] == null) {
             return out;
         }

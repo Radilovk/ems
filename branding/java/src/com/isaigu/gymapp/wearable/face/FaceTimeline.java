@@ -42,6 +42,14 @@ public final class FaceTimeline {
 
     /** The timeline of a Bluetens face program: ON = the pulses of a block at ≥ 20 Hz (level by its width). */
     public static FaceTimeline of(BluetensLok lok, int fullUs) {
+        return of(lok, fullUs, null);
+    }
+
+    /**
+     * The same, with the phases cut by time ({@code stages}, ms each — Face Sculpt's drainage · lift · light) instead
+     * of by the file's first and last section.
+     */
+    public static FaceTimeline of(BluetensLok lok, int fullUs, long[] stages) {
         int cap = 2;
         for (BluetensLok.Section s : lok.sections) {
             int b = 0;
@@ -55,9 +63,10 @@ public final class FaceTimeline {
         int sec = 0;
         int last = Math.max(1, lok.sections.size() - 1);
         for (BluetensLok.Section s : lok.sections) {
-            int ph = sec == 0 && lok.sections.size() > 1 ? 0 : sec == last && lok.sections.size() > 2 ? 2 : 1;
+            int ph0 = sec == 0 && lok.sections.size() > 1 ? 0 : sec == last && lok.sections.size() > 2 ? 2 : 1;
             for (int r = 0; r < s.repeat; r++) {
                 for (BluetensLok.Block b : s.blocks) {
+                    int ph = stages != null ? stageAt(stages, at) : ph0;
                     if (b.freq10 >= 5000 && b.interval > 0 && b.interval < 50) {
                         // kilohertz bursts (the Aussie current): the burst train is one contraction at the burst rate
                         double per = 10000.0 / b.freq10 * b.cluster + b.interval;
@@ -80,13 +89,25 @@ public final class FaceTimeline {
                     }
                 }
                 if (s.interval > 0) {
-                    t.add(at, at + s.interval, 0f, ph, 0);
+                    t.add(at, at + s.interval, 0f, stages != null ? stageAt(stages, at) : ph0, 0);
                     at += s.interval;
                 }
             }
             sec++;
         }
         return t;
+    }
+
+    /** The stage at {@code ms} (the last one beyond the end). */
+    static int stageAt(long[] stages, double ms) {
+        double t = 0;
+        for (int i = 0; i < stages.length; i++) {
+            t += stages[i];
+            if (ms < t) {
+                return Math.min(2, i);
+            }
+        }
+        return Math.min(2, stages.length - 1);
     }
 
     private void add(double a, double b, float lv, int ph, int h) {

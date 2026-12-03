@@ -25,6 +25,10 @@
 
 .field public final level:[F
 
+.field public light:F
+
+.field public maskZone:I
+
 .field public muscle:Z
 
 .field public nogo:Z
@@ -53,39 +57,44 @@
 
     const/16 v1, 0xa
 
-    .line 46
+    .line 50
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 48
+    .line 52
     new-array v0, v1, [Z
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->on:[Z
 
-    .line 50
+    .line 54
     new-array v0, v1, [F
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->level:[F
 
-    .line 52
+    .line 56
     new-array v0, v1, [Ljava/lang/String;
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->label:[Ljava/lang/String;
 
-    .line 54
+    .line 58
     new-array v0, v1, [Z
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->dim:[Z
 
-    .line 55
+    .line 59
     iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->pads:Z
 
-    .line 58
+    .line 62
     iput-boolean v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->muscle:Z
 
-    .line 61
+    .line 65
     const/16 v0, 0x46
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->hz:I
+
+    .line 79
+    const/4 v0, -0x1
+
+    iput v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->maskZone:I
 
     return-void
 .end method
@@ -98,7 +107,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 74
+    .line 82
     move v0, v1
 
     :goto_2
@@ -106,36 +115,36 @@
 
     if-ge v0, v2, :cond_1b
 
-    .line 75
+    .line 83
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->on:[Z
 
     aput-boolean v1, v2, v0
 
-    .line 76
+    .line 84
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->level:[F
 
     const/4 v3, 0x0
 
     aput v3, v2, v0
 
-    .line 77
+    .line 85
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->label:[Ljava/lang/String;
 
     const/4 v3, 0x0
 
     aput-object v3, v2, v0
 
-    .line 78
+    .line 86
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->dim:[Z
 
     aput-boolean v1, v2, v0
 
-    .line 74
+    .line 82
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_2
 
-    .line 80
+    .line 88
     :cond_1b
     return-void
 .end method

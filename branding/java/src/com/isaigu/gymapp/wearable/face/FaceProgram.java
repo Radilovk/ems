@@ -16,11 +16,84 @@ public final class FaceProgram {
     public static final int CHEEK = 0, CHIN = 1, FOREHEAD = 2, JAW = 3;
 
     public static final int LIFT = 0, FIRM = 1, DRAIN = 2, RELAX = 3, JAW_RELAX = 4, CONTOUR = 5, OVAL = 6, CALM = 7,
-            AUSSIE = 8;
+            AUSSIE = 8, SCULPT = 9;
     /** The order on the effect step (the lift first; the sensory ones last). */
     public static final int[] XEMS = {LIFT, OVAL, FIRM, DRAIN, RELAX, CALM, JAW_RELAX, CONTOUR};
     /** Bluetens adds the Aussie lift (a 1 kHz carrier — the suit tops out at 120 Hz). */
-    public static final int[] BLUETENS = {LIFT, AUSSIE, OVAL, FIRM, DRAIN, RELAX, CALM, JAW_RELAX, CONTOUR};
+    public static final int[] BLUETENS = {SCULPT, LIFT, AUSSIE, OVAL, FIRM, DRAIN, RELAX, CALM, JAW_RELAX, CONTOUR};
+
+    /**
+     * Face Sculpt (docs/xems-face.md §15): drainage → lift (Bluetens on the cheeks and under the chin) → light (the
+     * Silk'n LED EMS mask, F1 + its EMS, the chin pad goes on). The stages' lengths, ms; the studio's clock keeps them.
+     */
+    public static final long[] SCULPT_STAGES = {5 * 60000L, 10 * 60000L, 10 * 60000L};
+    public static final int SCULPT_DRAIN = 0, SCULPT_LIFT = 1, SCULPT_LIGHT = 2;
+
+    /** The whole Face Sculpt, ms. */
+    public static long sculptMs() {
+        long t = 0;
+        for (long x : SCULPT_STAGES) {
+            t += x;
+        }
+        return t;
+    }
+
+    /** The stage at {@code ms} after the start (the last one past the end). */
+    public static int sculptStage(long ms) {
+        long t = 0;
+        for (int i = 0; i < SCULPT_STAGES.length; i++) {
+            t += SCULPT_STAGES[i];
+            if (ms < t) {
+                return i;
+            }
+        }
+        return SCULPT_STAGES.length - 1;
+    }
+
+    /** Until the end of the stage at {@code ms}, ms. */
+    public static long sculptStageLeft(long ms) {
+        long t = 0;
+        for (int i = 0; i < SCULPT_STAGES.length; i++) {
+            t += SCULPT_STAGES[i];
+            if (ms < t) {
+                return t - ms;
+            }
+        }
+        return 0;
+    }
+
+    /** The stage's name on the ring. */
+    public static String sculptStageName(int st, boolean bg) {
+        switch (st) {
+            case SCULPT_DRAIN: return bg ? "Дренаж" : "Drainage";
+            case SCULPT_LIFT: return bg ? "Лифтинг" : "Lift";
+            default: return bg ? "Светлина" : "Light";
+        }
+    }
+
+    /**
+     * What the hands do now (the run's big card): {@code leftMs} = until the stage ends, {@code chin} = a third pad
+     * works under the chin.
+     */
+    public static String sculptDo(int st, long leftMs, boolean chin, boolean bg) {
+        switch (st) {
+            case SCULPT_DRAIN:
+                return bg ? "Дренаж — бузите и брадичката помпят течността към лимфните възли. Клиентът е отпуснат."
+                        : "Drainage — the cheeks and the chin pump the fluid towards the lymph nodes. The client relaxes.";
+            case SCULPT_LIFT:
+                if (leftMs <= 60000) {
+                    return bg ? "След минута — маската. Подготви я: заредена, лентите разхлабени, до клиента."
+                            : "The mask in a minute. Get it ready: charged, straps loose, next to the client.";
+                }
+                return bg ? "Лифтинг — скулите работят 3 s, почиват 6 s. Ъгълът на устата се повдига, без мигане."
+                        : "Lift — the cheekbones work 3 s, rest 6 s. The mouth corner lifts, no blinking.";
+            default:
+                return bg ? "Маската: свали електродите от бузите" + (chin ? " (3 остава под брадичката)" : "")
+                        + " · сложи маската · задръж ⏻ → F1 · задръж EMS → L1, качвай до приятно потрепване."
+                        : "The mask: take the pads off the cheeks" + (chin ? " (3 stays under the chin)" : "")
+                        + " · put the mask on · hold ⏻ → F1 · hold EMS → L1, raise to a pleasant twitch.";
+        }
+    }
 
     /** A kilohertz carrier in bursts (the Aussie current): the studio's stepper sets the burst, not the pulse. */
     public boolean carrier() {
@@ -33,7 +106,8 @@ public final class FaceProgram {
             case LIFT:
             case AUSSIE:
             case FIRM: return new int[] {FaceArt.ZM_L, FaceArt.ZM_R, FaceArt.NL_L, FaceArt.NL_R, FaceArt.LC_L, FaceArt.LC_R};
-            case OVAL: return new int[] {FaceArt.ZM_L, FaceArt.ZM_R, FaceArt.NL_L, FaceArt.NL_R, FaceArt.LC_L, FaceArt.LC_R, FaceArt.CHIN};
+            case OVAL:
+            case SCULPT: return new int[] {FaceArt.ZM_L, FaceArt.ZM_R, FaceArt.NL_L, FaceArt.NL_R, FaceArt.LC_L, FaceArt.LC_R, FaceArt.CHIN};
             case DRAIN: return new int[] {FaceArt.CHIN, FaceArt.NL_L, FaceArt.NL_R, FaceArt.LC_L, FaceArt.LC_R, FaceArt.ZM_L, FaceArt.ZM_R};
             case RELAX: return new int[] {FaceArt.FOREHEAD};
             case CALM: return new int[] {FaceArt.FOREHEAD, FaceArt.JAW_L, FaceArt.JAW_R};
@@ -48,7 +122,8 @@ public final class FaceProgram {
             case LIFT:
             case AUSSIE:
             case FIRM: return new int[] {FaceArt.ZM_L, FaceArt.ZM_R};
-            case OVAL: return new int[] {FaceArt.ZM_L, FaceArt.ZM_R, FaceArt.CHIN};
+            case OVAL:
+            case SCULPT: return new int[] {FaceArt.ZM_L, FaceArt.ZM_R, FaceArt.CHIN};
             case DRAIN: return new int[] {FaceArt.ZM_L, FaceArt.ZM_R, FaceArt.CHIN};
             case RELAX: return new int[] {FaceArt.FOREHEAD};
             case CALM: return new int[] {FaceArt.FOREHEAD, FaceArt.JAW_L, FaceArt.JAW_R};
@@ -111,6 +186,13 @@ public final class FaceProgram {
     }
 
     private static final FaceProgram[] ALL = {
+            // Face Sculpt: the lift's rhythm (Kavanagh 2012) + drainage + red / NIR light (633 + 830 nm: split-face RCT,
+            // wrinkles −36 %, elasticity +19 %); 3 times a week — the mask's own EMS limit
+            new FaceProgram(SCULPT, CHEEK, false, "Face Sculpt", "Face Sculpt",
+                    "Дренаж, лифтинг и светлина в една процедура", "Drainage, lift and light in one session",
+                    "Скулите, брадичката и кожата на лицето", "Cheekbones, chin and the skin of the face",
+                    "m. zygomaticus · m. digastricus · LED 633–1072 nm",
+                    70, 3, 6, 0xFFFF5D73, "✦", 2, 2, 2, 12, 36),
             // Kavanagh 2012 RCT: 20 min, 5×/week, 12 weeks → zygomaticus +18.6 %; ours 2 weeks × 3 then × 5 = 56
             new FaceProgram(LIFT, CHEEK, false, "Лифтинг на скулите", "Cheekbone lift",
                     "Изразителни скули, по-мека гънка", "Defined cheekbones, a softer fold",
@@ -190,6 +272,9 @@ public final class FaceProgram {
         if (id == CALM) {
             return bg ? "80 ↔ 100 Hz · без движение" : "80 ↔ 100 Hz · no movement";
         }
+        if (id == SCULPT) {
+            return bg ? "3 етапа · 25 мин" : "3 stages · 25 min";
+        }
         if (id == AUSSIE) {
             return bg ? "1 kHz · пакети · 3/6 s" : "1 kHz · bursts · 3/6 s";
         }
@@ -207,6 +292,7 @@ public final class FaceProgram {
         switch (id) {
             case LIFT:
             case AUSSIE: return bg ? "курс 12 седмици" : "12-week course";
+            case SCULPT: return bg ? "3 пъти седмично · 12 седм." : "3 times a week · 12 wk";
             case FIRM: return bg ? "2–3 пъти седмично" : "2–3 times a week";
             case DRAIN: return bg ? "сутрин · преди събитие" : "mornings · before an event";
             case OVAL: return bg ? "курс 12 седмици" : "12-week course";
@@ -244,6 +330,24 @@ public final class FaceProgram {
                         + "on, 6 off, no effort and no expression lines.\n\nOver the course the muscles grow fuller and lift the "
                         + "tissue from within: defined cheekbones, a softer nasolabial fold. In a clinical trial the muscle grew "
                         + "about 18 % thicker in 12 weeks.\n\nA 12-week course, then Tone & firmness 2–3 times a week.";
+            case SCULPT:
+                return bg ? "Подписната процедура — 25 минути в три етапа.\n\n"
+                        + "1. Дренаж (5 мин): ритмични съкращения на бузите и под брадичката изпомпват задържаната течност "
+                        + "към лимфните възли — подпухването спада.\n"
+                        + "2. Лифтинг (10 мин): скуловите мускули работят 3 s и почиват 6 s — същият импулс като в клиничното "
+                        + "проучване, където мускулът става с около 18 % по-плътен за 12 седмици.\n"
+                        + "3. Светлина (10 мин): маската Silk'n — червена, тъмночервена и инфрачервена светлина (633, 660, 830, "
+                        + "1072 nm) за колагена и еластичността на кожата, плюс нейната лека електростимулация; под брадичката "
+                        + "работи третото устройство.\n\n"
+                        + "Курс 12 седмици по 3 пъти седмично (не по-често — ограничението на маската)."
+                        : "The signature procedure — 25 minutes in three stages.\n\n"
+                        + "1. Drainage (5 min): rhythmic contractions of the cheeks and under the chin pump held fluid to the "
+                        + "lymph nodes — less puffiness.\n"
+                        + "2. Lift (10 min): the cheekbone muscles work 3 s and rest 6 s — the pulse of the clinical trial in "
+                        + "which the muscle grew about 18 % thicker in 12 weeks.\n"
+                        + "3. Light (10 min): the Silk'n mask — red, deep red and infrared light (633, 660, 830, 1072 nm) for the "
+                        + "skin's collagen and elasticity, plus its gentle stimulation; the third pad works under the chin.\n\n"
+                        + "A 12-week course, 3 times a week (not more often — the mask's limit).";
             case AUSSIE:
                 return bg ? "Австралийски ток — средночестотен (1000 Hz), подаван на кратки пакети 50 пъти в секунда. "
                         + "Кожата пропуска високата честота по-лесно, нервът сумира пакета като един импулс — свиването "
@@ -307,6 +411,14 @@ public final class FaceProgram {
 
     /** Where the pads go — three short lines next to the picture. {@code pairs2} = XEMS (the connector's sockets). */
     public String[] place(boolean bg, boolean pairs2) {
+        if (id == SCULPT) {
+            return bg ? new String[] {"Почисти лицето, без крем · маската — заредена, до клиента",
+                    "1 и 2 — по линията на скулата, като на картината · 3 — под брадичката",
+                    "На 15-тата минута бузите се освобождават и идва маската — студиото казва кога"}
+                    : new String[] {"Clean the face, no cream · the mask charged, next to the client",
+                    "1 and 2 — along the cheekbone line, as in the picture · 3 — under the chin",
+                    "At minute 15 the cheeks come free and the mask goes on — the studio says when"};
+        }
         if (id == CALM) {
             return bg ? new String[] {"Почисти челото и бузите, без крем",
                     "Чело — двойката близо, два пръста над веждите · челюст — стисни зъби, сложи на мускула",
@@ -365,6 +477,9 @@ public final class FaceProgram {
                         : "Raise until a clear tightening is felt under the chin — no pain";
             case CALM:
                 return bg ? "Качвай до ясно, приятно изтръпване — нищо не мърда" : "Raise to a clear, pleasant tingle — nothing moves";
+            case SCULPT:
+                return bg ? "Бузите — докато ритмично се повдигат · брадичката — ясно стягане · без болка"
+                        : "The cheeks — until they lift rhythmically · the chin — a clear tightening · no pain";
             case DRAIN:
                 return bg ? "Качвай, докато бузата ритмично се повдига — меко, без болка" : "Raise until the cheek lifts rhythmically — soft, no pain";
             default:

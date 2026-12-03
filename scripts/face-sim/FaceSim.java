@@ -46,6 +46,7 @@ public class FaceSim {
             s.nogo = true;
             svg(new File(out, "blt-" + id + "-place.svg"), s, true);
         }
+        mask(out);
         if (fails > 0) {
             System.out.println("face sim FAILED: " + fails);
             System.exit(1);
@@ -172,6 +173,69 @@ public class FaceSim {
         check(st.done == 1 && st.week == 1 && st.nextMs >= now + 2 * day - 4 * 3600_000L, "early weeks: every 2 days");
     }
 
+    /**
+     * Face Sculpt's light stage (docs/xems-face.md §15): the mask's LEDs sit inside its outline, never in the eye's
+     * keep-out zone, the nose or the mouth, the chin pad shows under it; an SVG of the scene to look at.
+     */
+    static void mask(File out) throws Exception {
+        FaceArt.Scene s = scene(FaceProgram.get(FaceProgram.SCULPT), false);
+        s.light = 1f;
+        s.outline = true;
+        s.t = 0.4f;
+        s.level[FaceArt.CHIN] = 1f;
+        java.util.List<FaceArt.Prim> prims = FaceArt.compose(s);
+        int leds = 0;
+        for (FaceArt.Prim p : prims) {
+            if (p.role != FaceArt.LIGHT || !p.fill || p.path.length != 32) {
+                continue;
+            }
+            leds++;
+            float x = (p.path[1] + p.path[13]) / 2, y = p.path[2];               // circle(): M at the right, C … left
+            float ex = (Math.abs(x - FaceArt.AXIS) - Math.abs(FaceArt.EYE[0] - FaceArt.AXIS)) / (FaceArt.EYE_RX - 2 * FaceArt.CM + 10);
+            float ey = (y - FaceArt.EYE[1]) / (FaceArt.EYE_RY - 2 * FaceArt.CM + 30);
+            check(ex * ex + ey * ey > 1f, "mask LED over the eye at " + x + "," + y);
+            check(!FaceArt.openingAt(x, y), "mask LED in an opening at " + x + "," + y);
+        }
+        check(leds > 60, "mask: the LEDs are drawn (" + leds + ")");
+        // the 16 EMS electrodes (Silk'n: 16, both sides; zones eye · cheekbone · masseter · mouth corner; no forehead)
+        check(FaceArt.MASK_EMS_PTS.length * 2 == 16 && FaceArt.MASK_EMS_ZONE.length == FaceArt.MASK_EMS_PTS.length,
+                "mask: 16 electrodes, 8 a side");
+        int[] perZone = new int[FaceArt.MASK_ZONES];
+        for (int i = 0; i < FaceArt.MASK_EMS_PTS.length; i++) {
+            float[] e = FaceArt.MASK_EMS_PTS[i];
+            perZone[FaceArt.MASK_EMS_ZONE[i]]++;
+            check(FaceArt.inMask(e[0], e[1], 0.97f), "mask electrode inside the mask " + e[0] + "," + e[1]);
+            check(e[0] > FaceArt.AXIS, "mask electrode on the person's left half (mirrored for the right)");
+            check(!FaceArt.openingAt(e[0], e[1]), "mask electrode not over an opening " + e[0] + "," + e[1]);
+            check(e[1] > FaceArt.EYE[1] - 2 * FaceArt.CM, "mask electrode not on the forehead " + e[1]);
+        }
+        for (int z = 0; z < FaceArt.MASK_ZONES; z++) {
+            check(perZone[z] == 2, "mask zone " + z + ": one pair a side");
+        }
+        int rings = 0;
+        for (FaceArt.Prim p : prims) {
+            if (p.role == FaceArt.MASK_EMS) {
+                rings++;
+            }
+            if (p.role == FaceArt.LIGHT && p.fill && p.path.length == 32) {
+                float x = (p.path[1] + p.path[13]) / 2, y = p.path[2];
+                check(!FaceArt.nearMaskEms(x, y, 20f), "mask: an LED drawn on an electrode " + x + "," + y);
+            }
+        }
+        check(rings == 16, "mask: 16 rings drawn (" + rings + ")");
+        check(FaceArt.maskZoneAt(0) == 0 && FaceArt.maskZoneAt(3200) == -1 && FaceArt.maskZoneAt(3600) == 1
+                && FaceArt.maskZoneAt(4 * 3500 + 100) == 0, "mask: zones 3 s each, 0.5 s off, in turn");
+        s.light = 0f;
+        int none = 0;
+        for (FaceArt.Prim p : FaceArt.compose(s)) {
+            none += p.role == FaceArt.LIGHT ? 1 : 0;
+        }
+        check(none == 0, "mask: no light outside its stage");
+        s.light = 1f;
+        s.maskZone = 2;
+        svg(new File(out, "sculpt-light.svg"), s, true);
+    }
+
     /** The scene of a procedure: its sites on, labelled F1… (XEMS) or 1… (Bluetens devices). */
     static FaceArt.Scene scene(FaceProgram p, boolean xems) {
         FaceArt.Scene s = new FaceArt.Scene();
@@ -273,6 +337,8 @@ public class FaceSim {
                 case FaceArt.SPARK: fill = "#ffffff"; break;
                 case FaceArt.RIPPLE: stroke = accent; w = 3f; break;
                 case FaceArt.FLOW: stroke = accent; fill = accent; w = 3f; break;
+                case FaceArt.MASK_EMS: stroke = "#e9eef2"; w = 3.2f * p.width; break;
+                case FaceArt.LIGHT: if (p.fill) { fill = "#ff3b4e"; } else { stroke = "#ff8a95"; w = 3f * p.width; } break;
                 case FaceArt.CORNER: fill = "#ffffff"; extra = " filter='url(#glow)'"; break;
                 default: stroke = "#ffffff"; break;
             }

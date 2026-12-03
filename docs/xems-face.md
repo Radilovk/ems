@@ -340,6 +340,48 @@ different current and has its own limits below.
 - Open: the scope (item 1 below) tells whether 250 µs is one phase or the whole pulse — if one phase with room in the
   period, the cap can rise towards a fuller carrier.
 
+## 15. Face Sculpt — stage A: Bluetens + the Silk'n LED EMS mask (owner, 2026-12-03; 1.1.639-ai)
+The signature procedure: 25 min, three stages, the studio's clock leads them (the mask has no Bluetooth).
+| Stage | min | Bluetens (1 cheek L · 2 cheek R · 3 under the chin) | Mask |
+|---|---|---|---|
+| 1 Дренаж | 0–5 | pump 30 Hz · 100 µs 1 s : 2 s; the wave as in DRAIN (chin first, cheeks 1.5 s later; 2 pads — the cheeks take turns) | off, ready |
+| 2 Лифтинг | 5–15 | cheeks: lift 70 Hz · 100 µs 3 s : 6 s (last min let-go 30 Hz); chin: firming 30 Hz · 100 µs 4 s : 8 s | 1 min before: amber card + tone "get it ready" |
+| 3 Светлина | 15–25 | cheek files have ended (pads come off); chin works on, let-go in its last minute | on: hold ⏻ → **F1** (633 + 660 + 830 + 1072 nm), hold EMS → L1 → up to a pleasant twitch; its 10-min timer ends with the stage |
+- **One width, one strength:** every Bluetens part is 100 µs (the chin's firming too, not its usual 150), so the strength
+  found in the drainage (the strength step runs the drainage) holds for the lift and the firming. The width stepper
+  scales all of it (20–150 µs).
+- **Why the classic lift and not Aussie here:** Aussie's 4 × 250 µs burst is ~10× the charge of a 100 µs pulse — the
+  strength found in the drainage would be far too strong for it. Aussie stays its own procedure.
+- **Course:** 3 times a week (Silk'n: EMS / blue ≤ 10 min, ≤ 3 sessions a week), 12 weeks = 36; ≥ 2 days apart.
+- **Code:** `FaceProgram.SCULPT` (+ `SCULPT_STAGES`, `sculptStage`, `sculptDo` — the run's card), `BluetensPrograms.SCULPT_*`
+  (`sculptCheek` 15 min, `sculptChin` 25 min — the studio's only, not in `ALL`), `BluetensFace` keeps Face Sculpt's own
+  clock (the cheeks stop at 15 min; ended = 25 min, ■, or the pads stopped before minute 15),
+  `FaceTimeline.of(lok, full, stages)` (phases by time), `FaceStudio.sculptStage` (card, tone at each change, two at
+  the mask), `FaceArt.mask` (the light stage: the mask's veil, its LEDs, its 16 electrodes; cheek pads hidden).
+- **Tests:** `bash scripts/bluetens/run.sh` → `faceSculpt()` (lengths, widths, rates, rest ≥ 2× hold, stages on the clock,
+  chin on under the mask, the wave, the stepper); `bash scripts/face-sim/run.sh` → `mask()` (16 electrodes, 8 a side,
+  4 zones × 1 pair, inside the mask, not on the forehead or an opening, no LED on an electrode, zone timing) +
+  `sculpt-light.svg`.
+
+## 16. The Silk'n LED EMS mask — what is known (FAC06, SILK000203; read 2026-12-03)
+| | | source |
+|---|---|---|
+| EMS electrodes | **16**, both sides; zones **masseter, mouth corners, cheeks, eye area**; "each area is powered for 3 seconds, followed by a 0.5-second relaxation" | silkn.eu FAQ; WhoWhatWear: "span the lower jaw, mouth, cheeks and outer-eye area. They pulse one area at a time" |
+| forehead | **no EMS electrode** in any source; the photo's 16 silver rings are 8 + 8 on the sides; the two small marks on the forehead are not among them | product photo, silkn.eu |
+| EMS levels | 8 (L1–L8), a higher level starts ~1.5 s after the press | user manual |
+| EMS Hz / µs / mA | **not published** anywhere — only the scope gives them (§13 item 1) | — |
+| LED modes | F1 633 + 660 + 830 + 1072 nm · 31.4–53.4 mW/cm² · 18.8–32 J/cm²; F2 605 + 660 + 830 + 1072 · 26.9–46.3 mW/cm²; F3 633 + 660 · 41.6 mW/cm²; F4 blue 463 nm (on the remote) · 55 mW/cm² | silkn.eu specs |
+| EMS with | F1–F3 only | manual |
+| limits | EMS / blue ≤ 10 min a session, ≤ 3 sessions a week; auto-off 10 min | manual, silkn.eu |
+| skin | clean and dry; the electrodes must touch (straps snug) — "EMS only works when I press the mask" (a buyer) | silkn.eu, Lyko review |
+| not for | pregnancy, children, epilepsy, thyroid disease / medication, photo-allergy / light-sensitising drugs, skin disease, wounds, metal implants in the face / mouth | manual |
+| power | 3.7 V 2000 mAh Li in the remote; mask plugs into the remote's charging port | manual |
+Picture (`FaceArt.MASK_EMS_PTS`): the 8 rings of a side read off the photo, scaled by the eyes' distance, the lateral ones
+pulled in for the face's turning side; pairs by Silk'n's zones (eye · cheekbone · masseter · mouth corner). The real
+pairing and order are not published — the continuity test (stage B) settles them.
+Note: two of the mask's own zones (the outer eye area, the masseter) are ones our own programs keep the current off (§4, §9: eye ≥ 2 cm,
+masseter sensory only). They stay — the mask is built and certified for them; the studio's card says "до приятно потрепване".
+
 ## 13. Open
 1. Strength → mA for both units (0.5–1 kΩ, USB scope, 100 µs) → a hard face cap; tells whether "µs" is one phase,
    and whether Bluetens really gives 20–45 µs pulses.

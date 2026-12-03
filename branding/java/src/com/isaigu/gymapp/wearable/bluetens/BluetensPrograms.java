@@ -9,7 +9,9 @@ package com.isaigu.gymapp.wearable.bluetens;
 public final class BluetensPrograms {
     public static final int RECOVER = 0, MASSAGE = 1, RELIEF = 2, ACTIVATE = 3, WARMUP = 4,
             FACE = 5, FACE_TONE = 6, CHIN = 7, FACE_DRAIN = 8, FACE_DRAIN_B = 9, FACE_RELAX = 10, JAW = 11,
-            AUSSIE = 12;
+            AUSSIE = 12, SCULPT_CHEEK = 13, SCULPT_CHEEK_B = 14, SCULPT_CHIN = 15;
+    /** Face Sculpt's files (the studio only — not in {@link #ALL}: their length is the procedure's, not the minutes). */
+    public static final int[] SCULPT = {SCULPT_CHEEK, SCULPT_CHEEK_B, SCULPT_CHIN};
     public static final int[] ALL = {RECOVER, MASSAGE, RELIEF, ACTIVATE, WARMUP, FACE, FACE_TONE, CHIN, FACE_DRAIN, FACE_DRAIN_B,
             FACE_RELAX, JAW, AUSSIE};
     public static final int[] MINUTES = {10, 15, 20, 30};
@@ -30,6 +32,9 @@ public final class BluetensPrograms {
             case FACE_RELAX: return bg ? "Ботокс ефект" : "Botox effect";
             case JAW: return bg ? "Релаксация на челюстта" : "Jaw relaxation";
             case AUSSIE: return bg ? "Лице · Aussie лифтинг" : "Face · Aussie lift";
+            case SCULPT_CHEEK:
+            case SCULPT_CHEEK_B: return bg ? "Face Sculpt · буза" : "Face Sculpt · cheek";
+            case SCULPT_CHIN: return bg ? "Face Sculpt · брадичка" : "Face Sculpt · chin";
             default: return bg ? "Загряване" : "Warm-up";
         }
     }
@@ -49,6 +54,9 @@ public final class BluetensPrograms {
             case FACE_DRAIN_B: return bg ? "Мускулна помпа, бузите се редуват" : "A muscle pump, the cheeks take turns";
             case FACE_RELAX: return bg ? "Нежно изтръпване на челото" : "A gentle tingle on the forehead";
             case JAW: return bg ? "Дълбоко ритмично потупване" : "A deep rhythmic tapping";
+            case SCULPT_CHEEK:
+            case SCULPT_CHEEK_B: return bg ? "5 мин помпа, после 10 мин лифтинг 3 s : 6 s" : "5 min pump, then 10 min lift 3 s : 6 s";
+            case SCULPT_CHIN: return bg ? "5 мин помпа, после 20 мин стягане 4 s : 8 s" : "5 min pump, then 20 min firming 4 s : 8 s";
             case AUSSIE: return bg ? "Плътно, меко свиване на бузата 3 s, 6 s отдих · средночестотен ток"
                     : "A full, smooth cheek contraction for 3 s, 6 s rest · medium-frequency current";
             default: return bg ? "Вълна от бавно към по-бързо и обратно" : "A wave from slow to quicker and back";
@@ -88,6 +96,15 @@ public final class BluetensPrograms {
                     : "100 Hz · 50 µs, sensory only — no movement; every train starts soft";
             case JAW: return bg ? "Серии от 7 импулса при 100 Hz, 2 пъти в секунда · 150 µs; сменя се с 3 серии в секунда"
                     : "Bursts of 7 pulses at 100 Hz, twice a second · 150 µs; alternates with 3 a second";
+            case SCULPT_CHEEK:
+            case SCULPT_CHEEK_B: return bg ? "Дренаж 5 min: 30 Hz · 100 µs, 1 s : 2 s (втората буза 1,5 s по-късно); лифтинг 10 min: "
+                    + "70 Hz · 100 µs, 3 s : 6 s; последната минута — отпускане 30 Hz 2 s : 8 s."
+                    : "Drainage 5 min: 30 Hz · 100 µs, 1 s : 2 s (the second cheek 1.5 s later); lift 10 min: 70 Hz · 100 µs, "
+                    + "3 s : 6 s; the last minute — let-go 30 Hz 2 s : 8 s.";
+            case SCULPT_CHIN: return bg ? "Дренаж 5 min: 30 Hz · 100 µs, 1 s : 2 s; стягане 19 min: 30 Hz · 100 µs, 4 s : 8 s; "
+                    + "последната минута — отпускане. Импулсът е като на бузите, за да важи една сила."
+                    : "Drainage 5 min: 30 Hz · 100 µs, 1 s : 2 s; firming 19 min: 30 Hz · 100 µs, 4 s : 8 s; the last minute — "
+                    + "let-go. The pulse is the cheeks' so one strength holds.";
             case AUSSIE: return bg ? "Австралийски ток: носеща 1000 Hz (импулси " + AUSSIE_US + " µs), пакети по 2–4 ms 50 пъти "
                     + "в секунда (запълване 10–20 %). 3 s с плавно качване и спускане, 6 s тишина; включване и отпускане по 2 min "
                     + "с пакети 2 ms. 4 ms = най-силно свиване, 2 ms = най-меко. " + CHEEK_BG
@@ -111,6 +128,9 @@ public final class BluetensPrograms {
             case FACE_RELAX: return 20;
             case JAW: return 15;
             case AUSSIE: return 10;
+            case SCULPT_CHEEK:
+            case SCULPT_CHEEK_B: return 15;
+            case SCULPT_CHIN: return 25;
             default: return 20;
         }
     }
@@ -129,6 +149,9 @@ public final class BluetensPrograms {
             case FACE_RELAX: return 0xFFF5B021;
             case JAW: return 0xFF34D399;
             case AUSSIE: return 0xFFFF8A4C;
+            case SCULPT_CHEEK:
+            case SCULPT_CHEEK_B:
+            case SCULPT_CHIN: return 0xFFFF5D73;
             default: return 0xFFFB7185;
         }
     }
@@ -149,6 +172,9 @@ public final class BluetensPrograms {
             case FACE_RELAX: code = "FRX"; break;
             case JAW: code = "JAW"; break;
             case AUSSIE: code = "AUS"; break;
+            case SCULPT_CHEEK: code = "SCA"; break;
+            case SCULPT_CHEEK_B: code = "SCB"; break;
+            case SCULPT_CHIN: code = "SCC"; break;
             default: code = "WRM"; break;
         }
         return "X" + code + minutes;
@@ -170,6 +196,9 @@ public final class BluetensPrograms {
             case FACE_RELAX: relax(lok, totalMs); break;
             case JAW: jaw(lok, totalMs); break;
             case AUSSIE: aussie(lok, totalMs, AUSSIE_MS_MAX); break;
+            case SCULPT_CHEEK: sculptCheek(lok, false); break;
+            case SCULPT_CHEEK_B: sculptCheek(lok, true); break;
+            case SCULPT_CHIN: sculptChin(lok); break;
             default: recover(lok, totalMs); break;
         }
         return lok;
@@ -255,6 +284,12 @@ public final class BluetensPrograms {
             case com.isaigu.gymapp.wearable.face.FaceProgram.JAW_RELAX: return JAW;
             case com.isaigu.gymapp.wearable.face.FaceProgram.CONTOUR: return CHIN;
             case com.isaigu.gymapp.wearable.face.FaceProgram.AUSSIE: return AUSSIE;
+            case com.isaigu.gymapp.wearable.face.FaceProgram.SCULPT:
+                // the drainage's wave as in DRAIN: the chin opens, the cheeks follow (with two: the cheeks take turns)
+                if (chin) {
+                    return SCULPT_CHIN;
+                }
+                return devices >= 3 || site == com.isaigu.gymapp.wearable.face.FaceArt.ZM_R ? SCULPT_CHEEK_B : SCULPT_CHEEK;
             default: return FACE;
         }
     }
@@ -453,6 +488,62 @@ public final class BluetensPrograms {
         BluetensLok lok = new BluetensLok();
         aussie(lok, Math.max(1, minutes) * 60000.0, ms);
         return lok;
+    }
+
+    /** A section of {@code hold}s repeated to fill {@code ms} (at least once). */
+    static BluetensLok.Section holds(BluetensLok lok, int hz, int[] rise, int us, int holdMs, int restMs, double ms) {
+        BluetensLok.Section sec = lok.section(1);
+        hold(sec, hz, rise, us, holdMs, restMs);
+        sec.repeat = (int) Math.max(1, Math.round(ms / sec.ms()));
+        return sec;
+    }
+
+    /**
+     * Face Sculpt's drainage (docs/xems-face.md §15), 5 min: 30 s wake-up (30 Hz 1 s : 3 s at 70 µs), then the pump —
+     * 30 Hz · 100 µs, 1 s : 2 s; {@code late} = half a cycle (1.5 s) later, the wave of {@link #drain}.
+     */
+    static void sculptDrain(BluetensLok lok, boolean late) {
+        double left = SCULPT_DRAIN_MS;
+        if (late) {
+            BluetensLok.Section d = lok.section(1);
+            BluetensLok.block(d, 1, 1500, 50, 300, 1);                 // one faint pulse, then the half-cycle wait
+            left -= d.ms();
+        }
+        BluetensLok.Section in = holds(lok, 30, new int[] {60}, 70, 800, 3000, 30000);
+        left -= in.ms();
+        holds(lok, 30, new int[] {60, 80}, FACE_US, 600, 2000, left);
+    }
+
+    /** The stages of Face Sculpt on a pad, ms (= FaceProgram.SCULPT_STAGES). */
+    public static final int SCULPT_DRAIN_MS = 5 * 60000, SCULPT_LIFT_MS = 10 * 60000, SCULPT_LIGHT_MS = 10 * 60000;
+
+    /**
+     * A cheek in Face Sculpt, 15 min: the drainage, then the lift (70 Hz · 100 µs, 3 s : 6 s, as {@link #face}) for 9
+     * min and 1 min of let-go — the file ends when the mask goes on (the cheeks are free then).
+     */
+    static void sculptCheek(BluetensLok lok, boolean late) {
+        sculptDrain(lok, late);
+        BluetensLok.Section out = lok.section(1);
+        hold(out, 30, new int[] {70}, 70, 1800, 8000);
+        out.repeat = (int) Math.max(1, Math.round(60000.0 / out.ms()));
+        // the lift goes between: sections play in order, so build it and move the let-go last
+        lok.sections.remove(out);
+        holds(lok, 70, new int[] {50, 65, 80, 90}, FACE_US, 2200, 6000, SCULPT_LIFT_MS - out.ms());
+        lok.sections.add(out);
+    }
+
+    /**
+     * The chin in Face Sculpt, 25 min (it works on under the mask): the drainage, then firming 30 Hz · 100 µs (the
+     * cheeks' pulse, so one strength found in the drainage holds) 4 s : 8 s, and 1 min of let-go.
+     */
+    static void sculptChin(BluetensLok lok) {
+        sculptDrain(lok, false);
+        BluetensLok.Section out = lok.section(1);
+        hold(out, 30, new int[] {70}, 70, 1800, 8000);
+        out.repeat = (int) Math.max(1, Math.round(60000.0 / out.ms()));
+        lok.sections.remove(out);
+        holds(lok, 30, new int[] {60, 75, 90}, FACE_US, 3400, 8000, SCULPT_LIFT_MS + SCULPT_LIGHT_MS - out.ms());
+        lok.sections.add(out);
     }
 
     static void warmup(BluetensLok lok, double total) {

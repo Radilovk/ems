@@ -64,6 +64,20 @@
 
 .field public static final RELIEF:I = 0x2
 
+.field public static final SCULPT:[I
+
+.field public static final SCULPT_CHEEK:I = 0xd
+
+.field public static final SCULPT_CHEEK_B:I = 0xe
+
+.field public static final SCULPT_CHIN:I = 0xf
+
+.field public static final SCULPT_DRAIN_MS:I = 0x493e0
+
+.field public static final SCULPT_LIFT_MS:I = 0x927c0
+
+.field public static final SCULPT_LIGHT_MS:I = 0x927c0
+
 .field public static final WARMUP:I = 0x4
 
 
@@ -72,28 +86,45 @@
     .registers 1
 
     .prologue
-    .line 13
+    .line 14
+    const/4 v0, 0x3
+
+    new-array v0, v0, [I
+
+    fill-array-data v0, :array_1a
+
+    sput-object v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->SCULPT:[I
+
+    .line 15
     const/16 v0, 0xd
 
     new-array v0, v0, [I
 
-    fill-array-data v0, :array_12
+    fill-array-data v0, :array_24
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->ALL:[I
 
-    .line 15
+    .line 17
     const/4 v0, 0x4
 
     new-array v0, v0, [I
 
-    fill-array-data v0, :array_30
+    fill-array-data v0, :array_42
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->MINUTES:[I
 
     return-void
 
-    .line 13
-    :array_12
+    .line 14
+    :array_1a
+    .array-data 4
+        0xd
+        0xe
+        0xf
+    .end array-data
+
+    .line 15
+    :array_24
     .array-data 4
         0x0
         0x1
@@ -110,8 +141,8 @@
         0xc
     .end array-data
 
-    .line 15
-    :array_30
+    .line 17
+    :array_42
     .array-data 4
         0xa
         0xf
@@ -124,7 +155,7 @@
     .registers 1
 
     .prologue
-    .line 17
+    .line 19
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -144,29 +175,29 @@
 
     const/4 v1, 0x1
 
-    .line 215
+    .line 244
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v0
 
-    .line 216
+    .line 245
     const/16 v4, 0x3c
 
     const/16 v5, 0x2d0
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 217
+    .line 246
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v4
 
-    .line 218
+    .line 247
     new-array v11, v9, [I
 
     fill-array-data v11, :array_5c
 
-    .line 219
+    .line 248
     array-length v12, v11
 
     move v10, v2
@@ -180,17 +211,17 @@
 
     move v6, v2
 
-    .line 220
+    .line 249
     invoke-static/range {v4 .. v9}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 219
+    .line 248
     add-int/lit8 v5, v10, 0x1
 
     move v10, v5
 
     goto :goto_1d
 
-    .line 222
+    .line 251
     :cond_2a
     const/16 v9, 0xaf
 
@@ -202,7 +233,7 @@
 
     invoke-static/range {v4 .. v9}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 223
+    .line 252
     const/16 v7, 0xc8
 
     const/16 v8, 0x28
@@ -215,12 +246,12 @@
 
     invoke-static/range {v4 .. v9}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 224
+    .line 253
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v5
 
-    .line 225
+    .line 254
     const/16 v8, 0xfa
 
     const/16 v9, 0x1e
@@ -233,7 +264,7 @@
 
     invoke-static/range {v5 .. v10}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 226
+    .line 255
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->ms()D
 
     move-result-wide v0
@@ -250,10 +281,10 @@
 
     invoke-static/range {v3 .. v8}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->fill(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;DD)V
 
-    .line 227
+    .line 256
     return-void
 
-    .line 218
+    .line 247
     :array_5c
     .array-data 4
         0x78
@@ -268,12 +299,12 @@
     .registers 8
 
     .prologue
-    .line 453
+    .line 488
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;
 
     invoke-direct {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;-><init>()V
 
-    .line 454
+    .line 489
     const/4 v1, 0x1
 
     invoke-static {v1, p0}, Ljava/lang/Math;->max(II)I
@@ -288,7 +319,7 @@
 
     invoke-static {v0, v2, v3, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->aussie(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;DI)V
 
-    .line 455
+    .line 490
     return-object v0
 .end method
 
@@ -296,7 +327,7 @@
     .registers 15
 
     .prologue
-    .line 439
+    .line 474
     const/4 v0, 0x2
 
     const/4 v1, 0x4
@@ -309,14 +340,14 @@
 
     move-result v0
 
-    .line 440
+    .line 475
     const/4 v1, 0x1
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v2
 
-    .line 441
+    .line 476
     const/4 v1, 0x2
 
     const/16 v3, 0x7d0
@@ -325,7 +356,7 @@
 
     invoke-static {v2, v1, v3, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->aussieHold(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;III)V
 
-    .line 442
+    .line 477
     const-wide/16 v4, 0x1
 
     const-wide v6, 0x40fd4c0000000000L    # 120000.0
@@ -348,28 +379,28 @@
 
     iput v1, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->repeat:I
 
-    .line 443
+    .line 478
     const/4 v1, 0x1
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v1
 
-    .line 444
+    .line 479
     const/16 v3, 0xbb8
 
     const/16 v4, 0x1770
 
     invoke-static {v1, v0, v3, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->aussieHold(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;III)V
 
-    .line 445
+    .line 480
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v0
 
-    .line 446
+    .line 481
     const/4 v3, 0x2
 
     const/16 v4, 0x7d0
@@ -378,7 +409,7 @@
 
     invoke-static {v0, v3, v4, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->aussieHold(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;III)V
 
-    .line 447
+    .line 482
     const-wide/16 v4, 0x1
 
     const-wide v6, 0x40fd4c0000000000L    # 120000.0
@@ -401,7 +432,7 @@
 
     iput v3, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->repeat:I
 
-    .line 448
+    .line 483
     invoke-virtual {v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->ms()D
 
     move-result-wide v2
@@ -418,7 +449,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->fill(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;DD)V
 
-    .line 449
+    .line 484
     return-void
 .end method
 
@@ -434,10 +465,10 @@
 
     const/4 v1, 0x0
 
-    .line 418
+    .line 453
     new-array v4, p1, [[I
 
-    .line 419
+    .line 454
     new-array v0, v5, [I
 
     fill-array-data v0, :array_5e
@@ -446,11 +477,11 @@
 
     move v0, v3
 
-    .line 420
+    .line 455
     :goto_f
     if-ge v0, p1, :cond_1c
 
-    .line 421
+    .line 456
     new-array v2, v5, [I
 
     aput v0, v2, v1
@@ -459,16 +490,16 @@
 
     aput-object v2, v4, v0
 
-    .line 420
+    .line 455
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_f
 
-    .line 423
+    .line 458
     :cond_1c
     const/4 v5, 0x5
 
-    .line 424
+    .line 459
     const/16 v0, 0x14
 
     array-length v2, v4
@@ -483,7 +514,7 @@
 
     move-result v2
 
-    .line 425
+    .line 460
     array-length v6, v4
 
     move v0, v1
@@ -493,19 +524,19 @@
 
     aget-object v7, v4, v0
 
-    .line 426
+    .line 461
     aget v8, v7, v1
 
     aget v7, v7, v3
 
     invoke-static {p0, v8, v7, v5, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->bursts(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIII)V
 
-    .line 425
+    .line 460
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_2c
 
-    .line 428
+    .line 463
     :cond_3a
     div-int/lit8 v0, v2, 0x14
 
@@ -515,7 +546,7 @@
 
     invoke-static {p0, p1, v9, v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->bursts(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIII)V
 
-    .line 429
+    .line 464
     array-length v0, v4
 
     add-int/lit8 v0, v0, -0x1
@@ -525,7 +556,7 @@
     :goto_47
     if-ltz v2, :cond_5d
 
-    .line 430
+    .line 465
     aget-object v0, v4, v2
 
     aget v6, v0, v1
@@ -541,7 +572,7 @@
     :goto_54
     invoke-static {p0, v6, v7, v5, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->bursts(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIII)V
 
-    .line 429
+    .line 464
     add-int/lit8 v0, v2, -0x1
 
     move v2, v0
@@ -551,14 +582,14 @@
     :cond_5b
     move v0, v1
 
-    .line 430
+    .line 465
     goto :goto_54
 
-    .line 432
+    .line 467
     :cond_5d
     return-void
 
-    .line 419
+    .line 454
     :array_5e
     .array-data 4
         0x1
@@ -567,17 +598,19 @@
 .end method
 
 .method public static build(II)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;
-    .registers 9
+    .registers 10
 
     .prologue
+    const/4 v7, 0x0
+
     const/4 v6, 0x1
 
-    .line 158
+    .line 184
     new-instance v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;
 
     invoke-direct {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;-><init>()V
 
-    .line 159
+    .line 185
     invoke-static {v6, p1}, Ljava/lang/Math;->max(II)I
 
     move-result v1
@@ -588,107 +621,126 @@
 
     mul-double/2addr v2, v4
 
-    .line 160
-    packed-switch p0, :pswitch_data_4a
+    .line 186
+    packed-switch p0, :pswitch_data_56
 
-    .line 173
+    .line 202
     invoke-static {v0, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->recover(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;D)V
 
-    .line 175
-    :goto_17
+    .line 204
+    :goto_18
     return-object v0
 
-    .line 161
-    :pswitch_18
+    .line 187
+    :pswitch_19
     invoke-static {v0, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->massage(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;D)V
 
-    goto :goto_17
+    goto :goto_18
 
-    .line 162
-    :pswitch_1c
+    .line 188
+    :pswitch_1d
     invoke-static {v0, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->relief(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;D)V
 
-    goto :goto_17
+    goto :goto_18
 
-    .line 163
-    :pswitch_20
+    .line 189
+    :pswitch_21
     invoke-static {v0, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->activate(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;D)V
 
-    goto :goto_17
+    goto :goto_18
 
-    .line 164
-    :pswitch_24
+    .line 190
+    :pswitch_25
     invoke-static {v0, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->warmup(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;D)V
 
-    goto :goto_17
+    goto :goto_18
 
-    .line 165
-    :pswitch_28
+    .line 191
+    :pswitch_29
     invoke-static {v0, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->face(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;D)V
 
-    goto :goto_17
+    goto :goto_18
 
-    .line 166
-    :pswitch_2c
+    .line 192
+    :pswitch_2d
     invoke-static {v0, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->faceTone(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;D)V
 
-    goto :goto_17
+    goto :goto_18
 
-    .line 167
-    :pswitch_30
+    .line 193
+    :pswitch_31
     invoke-static {v0, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->chin(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;D)V
 
-    goto :goto_17
+    goto :goto_18
 
-    .line 168
-    :pswitch_34
-    const/4 v1, 0x0
+    .line 194
+    :pswitch_35
+    invoke-static {v0, v2, v3, v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->drain(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;DZ)V
 
-    invoke-static {v0, v2, v3, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->drain(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;DZ)V
+    goto :goto_18
 
-    goto :goto_17
-
-    .line 169
+    .line 195
     :pswitch_39
     invoke-static {v0, v2, v3, v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->drain(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;DZ)V
 
-    goto :goto_17
+    goto :goto_18
 
-    .line 170
+    .line 196
     :pswitch_3d
     invoke-static {v0, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->relax(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;D)V
 
-    goto :goto_17
+    goto :goto_18
 
-    .line 171
+    .line 197
     :pswitch_41
     invoke-static {v0, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->jaw(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;D)V
 
-    goto :goto_17
+    goto :goto_18
 
-    .line 172
+    .line 198
     :pswitch_45
     const/4 v1, 0x4
 
     invoke-static {v0, v2, v3, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->aussie(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;DI)V
 
-    goto :goto_17
+    goto :goto_18
 
-    .line 160
-    :pswitch_data_4a
+    .line 199
+    :pswitch_4a
+    invoke-static {v0, v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->sculptCheek(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;Z)V
+
+    goto :goto_18
+
+    .line 200
+    :pswitch_4e
+    invoke-static {v0, v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->sculptCheek(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;Z)V
+
+    goto :goto_18
+
+    .line 201
+    :pswitch_52
+    invoke-static {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->sculptChin(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;)V
+
+    goto :goto_18
+
+    .line 186
+    :pswitch_data_56
     .packed-switch 0x1
-        :pswitch_18
-        :pswitch_1c
-        :pswitch_20
-        :pswitch_24
-        :pswitch_28
-        :pswitch_2c
-        :pswitch_30
-        :pswitch_34
+        :pswitch_19
+        :pswitch_1d
+        :pswitch_21
+        :pswitch_25
+        :pswitch_29
+        :pswitch_2d
+        :pswitch_31
+        :pswitch_35
         :pswitch_39
         :pswitch_3d
         :pswitch_41
         :pswitch_45
+        :pswitch_4a
+        :pswitch_4e
+        :pswitch_52
     .end packed-switch
 .end method
 
@@ -700,13 +752,13 @@
 
     const/4 v6, 0x1
 
-    .line 406
+    .line 441
     rsub-int/lit8 v2, p1, 0x14
 
-    .line 407
+    .line 442
     if-le p3, v6, :cond_f
 
-    .line 408
+    .line 443
     add-int/lit8 v1, p3, -0x1
 
     move-object v0, p0
@@ -717,7 +769,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 410
+    .line 445
     :cond_f
     add-int/2addr v2, p4
 
@@ -731,7 +783,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 411
+    .line 446
     return-void
 .end method
 
@@ -747,19 +799,19 @@
 
     const/16 v1, 0x1e
 
-    .line 318
+    .line 353
     invoke-static {p0, v1, v7, v8, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->wake(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;IIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v6
 
-    .line 319
+    .line 354
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v0
 
-    .line 320
+    .line 355
     const/4 v2, 0x4
 
     new-array v2, v2, [I
@@ -772,12 +824,12 @@
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->hold(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;I[IIII)V
 
-    .line 321
+    .line 356
     invoke-static {p0, v1, v7, v8, v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->wake(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;IIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v1
 
-    .line 322
+    .line 357
     invoke-virtual {v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->ms()D
 
     move-result-wide v2
@@ -796,10 +848,10 @@
 
     invoke-static/range {v2 .. v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->fill(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;DD)V
 
-    .line 323
+    .line 358
     return-void
 
-    .line 320
+    .line 355
     nop
 
     :array_34
@@ -821,13 +873,13 @@
 
     const/16 v1, 0xa
 
-    .line 102
-    packed-switch p0, :pswitch_data_1a
+    .line 119
+    packed-switch p0, :pswitch_data_1c
 
     :pswitch_9
     move v0, v2
 
-    .line 114
+    .line 134
     :goto_a
     :pswitch_a
     return v0
@@ -835,49 +887,53 @@
     :pswitch_b
     move v0, v1
 
-    .line 105
+    .line 122
     goto :goto_a
 
     :pswitch_d
     move v0, v1
 
-    .line 106
+    .line 123
     goto :goto_a
 
     :pswitch_f
     move v0, v1
 
-    .line 107
+    .line 124
     goto :goto_a
 
     :pswitch_11
     move v0, v1
 
-    .line 108
+    .line 125
     goto :goto_a
 
     :pswitch_13
     move v0, v1
 
-    .line 110
+    .line 127
     goto :goto_a
 
     :pswitch_15
     move v0, v2
 
-    .line 111
+    .line 128
     goto :goto_a
 
     :pswitch_17
     move v0, v1
 
-    .line 113
+    .line 130
     goto :goto_a
 
-    .line 102
-    nop
+    .line 133
+    :pswitch_19
+    const/16 v0, 0x19
 
-    :pswitch_data_1a
+    goto :goto_a
+
+    .line 119
+    :pswitch_data_1c
     .packed-switch 0x1
         :pswitch_a
         :pswitch_9
@@ -891,6 +947,9 @@
         :pswitch_15
         :pswitch_a
         :pswitch_17
+        :pswitch_a
+        :pswitch_a
+        :pswitch_19
     .end packed-switch
 .end method
 
@@ -898,19 +957,19 @@
     .registers 3
 
     .prologue
-    .line 60
-    packed-switch p0, :pswitch_data_64
+    .line 68
+    packed-switch p0, :pswitch_data_74
 
-    .line 97
+    .line 114
     :pswitch_3
-    if-eqz p1, :cond_60
+    if-eqz p1, :cond_70
 
     const-string v0, "4 \u2192 12 \u2192 4 Hz \u00b7 250 \u00b5s"
 
     :goto_7
     return-object v0
 
-    .line 61
+    .line 69
     :pswitch_8
     if-eqz p1, :cond_d
 
@@ -923,7 +982,7 @@
 
     goto :goto_7
 
-    .line 62
+    .line 70
     :pswitch_10
     if-eqz p1, :cond_15
 
@@ -931,13 +990,13 @@
 
     goto :goto_7
 
-    .line 63
+    .line 71
     :cond_15
     const-string v0, "80 Hz bursts of 0.1 s twice a second + 4 Hz \u00b7 200 \u00b5s"
 
     goto :goto_7
 
-    .line 64
+    .line 72
     :pswitch_18
     if-eqz p1, :cond_1d
 
@@ -945,13 +1004,13 @@
 
     goto :goto_7
 
-    .line 65
+    .line 73
     :cond_1d
     const-string v0, "100 Hz bursts (7 and 5 pulses) 2\u20133 times a second \u00b7 150 \u00b5s"
 
     goto :goto_7
 
-    .line 66
+    .line 74
     :pswitch_20
     if-eqz p1, :cond_25
 
@@ -959,43 +1018,43 @@
 
     goto :goto_7
 
-    .line 67
+    .line 75
     :cond_25
     const-string v0, "50 Hz \u00b7 300 \u00b5s for 4 s with a soft rise, 6 s rest at 4 Hz"
 
     goto :goto_7
 
-    .line 68
+    .line 76
     :pswitch_28
     if-eqz p1, :cond_2d
 
-    .line 70
+    .line 78
     const-string v0, "70 Hz \u00b7 100 \u00b5s: 3 s \u0441 \u043f\u043b\u0430\u0432\u043d\u043e \u043a\u0430\u0447\u0432\u0430\u043d\u0435 \u0438 \u0441\u043f\u0443\u0441\u043a\u0430\u043d\u0435, 6 s \u0442\u0438\u0448\u0438\u043d\u0430; \u0432\u043a\u043b\u044e\u0447\u0432\u0430\u043d\u0435 2 min (2 s : 8 s), \u043e\u0442\u043f\u0443\u0441\u043a\u0430\u043d\u0435 2 min \u043d\u0430 30 Hz. \u041d\u0438\u0449\u043e \u043f\u043e\u0434 20 Hz \u2014 \u043d\u0430 \u043b\u0438\u0446\u0435\u0442\u043e \u043f\u043e\u0442\u0440\u0435\u043f\u0432\u0430\u043d\u0438\u044f\u0442\u0430 \u0441\u0430 \u043d\u0435\u043f\u0440\u0438\u044f\u0442\u043d\u0438. \u0415\u043b\u0435\u043a\u0442\u0440\u043e\u0434\u0438 \u043f\u043e \u043b\u0438\u043d\u0438\u044f\u0442\u0430 \u043d\u0430 \u0441\u043a\u0443\u043b\u043e\u0432\u0438\u044f \u043c\u0443\u0441\u043a\u0443\u043b: \u0433\u043e\u0440\u043d\u0438\u044f\u0442 \u043f\u043e\u0434 \u0441\u043a\u0443\u043b\u0430\u0442\u0430, \u043d\u0430 \u043c\u0443\u0441\u043a\u0443\u043b\u0430, \u043d\u0435 \u0432\u044a\u0440\u0445\u0443 \u043a\u043e\u0441\u0442\u0442\u0430, \u0434\u043e\u043b\u043d\u0438\u044f\u0442 2\u20133 cm \u043f\u043e-\u043d\u0430\u0434\u043e\u043b\u0443 \u043a\u044a\u043c \u044a\u0433\u044a\u043b\u0430 \u043d\u0430 \u0443\u0441\u0442\u0430\u0442\u0430 (\u043d\u0435 \u043d\u0430 \u0443\u0441\u0442\u043d\u0430\u0442\u0430). \u041d\u0435 \u043f\u0440\u0435\u0434 \u0443\u0445\u043e\u0442\u043e \u2014 \u0442\u0430\u043c \u043d\u0435\u0440\u0432\u044a\u0442 \u0441\u0442\u0438\u0433\u0430 \u0434\u043e \u043e\u043a\u043e\u0442\u043e (\u043c\u0438\u0433\u0430\u043d\u0435). \u0414\u0432\u043e\u0439\u043a\u0430\u0442\u0430 \u0435 \u043e\u0442 \u0435\u0434\u043d\u0430 \u0441\u0442\u0440\u0430\u043d\u0430; \u043b\u044f\u0432\u0430 \u0438 \u0434\u044f\u0441\u043d\u0430 \u0431\u0443\u0437\u0430 \u2014 \u043e\u0442\u0434\u0435\u043b\u0435\u043d \u0443\u0440\u0435\u0434, \u0432\u0441\u044f\u043a\u0430 \u0441\u044a\u0441 \u0441\u0432\u043e\u044f \u0441\u0438\u043b\u0430. \u041a\u0443\u0440\u0441: 2 \u0441\u0435\u0434\u043c\u0438\u0446\u0438 \u043f\u043e 10 min 3 \u043f\u044a\u0442\u0438, \u043f\u043e\u0441\u043b\u0435 20 min 5 \u043f\u044a\u0442\u0438 \u0441\u0435\u0434\u043c\u0438\u0447\u043d\u043e, 12 \u0441\u0435\u0434\u043c\u0438\u0446\u0438."
 
     goto :goto_7
 
-    .line 73
+    .line 81
     :cond_2d
     const-string v0, "70 Hz \u00b7 100 \u00b5s: 3 s with a soft rise and fall, 6 s silence; 2 min wake-up (2 s : 8 s), 2 min let-go at 30 Hz. Nothing under 20 Hz \u2014 twitches are unpleasant on the face. Pads along the cheek muscle: the upper under the cheekbone, on the muscle, not on the bone, the lower 2\u20133 cm further towards the mouth corner (not on the lip). Not in front of the ear \u2014 the nerve there reaches the eye (blinking). The pair on one side; left and right cheek \u2014 a pad each, its own strength. Course: 2 weeks of 10 min 3 times, then 20 min 5 times a week, 12 weeks."
 
     goto :goto_7
 
-    .line 74
+    .line 82
     :pswitch_30
     if-eqz p1, :cond_35
 
-    .line 75
+    .line 83
     const-string v0, "35 Hz \u00b7 100 \u00b5s: 5 s \u043c\u0435\u043a\u043e \u0441\u0442\u044f\u0433\u0430\u043d\u0435, 5 s \u0442\u0438\u0448\u0438\u043d\u0430 \u2014 \u0443\u043c\u043e\u0440\u044f\u0432\u0430 \u043c\u043d\u043e\u0433\u043e \u043f\u043e-\u0431\u0430\u0432\u043d\u043e \u043e\u0442 70 Hz. \u0415\u043b\u0435\u043a\u0442\u0440\u043e\u0434\u0438 \u043f\u043e \u043b\u0438\u043d\u0438\u044f\u0442\u0430 \u043d\u0430 \u0441\u043a\u0443\u043b\u043e\u0432\u0438\u044f \u043c\u0443\u0441\u043a\u0443\u043b: \u0433\u043e\u0440\u043d\u0438\u044f\u0442 \u043f\u043e\u0434 \u0441\u043a\u0443\u043b\u0430\u0442\u0430, \u043d\u0430 \u043c\u0443\u0441\u043a\u0443\u043b\u0430, \u043d\u0435 \u0432\u044a\u0440\u0445\u0443 \u043a\u043e\u0441\u0442\u0442\u0430, \u0434\u043e\u043b\u043d\u0438\u044f\u0442 2\u20133 cm \u043f\u043e-\u043d\u0430\u0434\u043e\u043b\u0443 \u043a\u044a\u043c \u044a\u0433\u044a\u043b\u0430 \u043d\u0430 \u0443\u0441\u0442\u0430\u0442\u0430 (\u043d\u0435 \u043d\u0430 \u0443\u0441\u0442\u043d\u0430\u0442\u0430). \u041d\u0435 \u043f\u0440\u0435\u0434 \u0443\u0445\u043e\u0442\u043e \u2014 \u0442\u0430\u043c \u043d\u0435\u0440\u0432\u044a\u0442 \u0441\u0442\u0438\u0433\u0430 \u0434\u043e \u043e\u043a\u043e\u0442\u043e (\u043c\u0438\u0433\u0430\u043d\u0435). \u0414\u0432\u043e\u0439\u043a\u0430\u0442\u0430 \u0435 \u043e\u0442 \u0435\u0434\u043d\u0430 \u0441\u0442\u0440\u0430\u043d\u0430; \u043b\u044f\u0432\u0430 \u0438 \u0434\u044f\u0441\u043d\u0430 \u0431\u0443\u0437\u0430 \u2014 \u043e\u0442\u0434\u0435\u043b\u0435\u043d \u0443\u0440\u0435\u0434, \u0432\u0441\u044f\u043a\u0430 \u0441\u044a\u0441 \u0441\u0432\u043e\u044f \u0441\u0438\u043b\u0430. \u0421\u043b\u0435\u0434 \u043a\u0443\u0440\u0441\u0430 \u0437\u0430 \u043f\u043e\u0432\u0434\u0438\u0433\u0430\u043d\u0435: 10\u201315 min 2\u20133 \u043f\u044a\u0442\u0438 \u0441\u0435\u0434\u043c\u0438\u0447\u043d\u043e."
 
     goto :goto_7
 
-    .line 77
+    .line 85
     :cond_35
     const-string v0, "35 Hz \u00b7 100 \u00b5s: 5 s soft hold, 5 s silence \u2014 tires far slower than 70 Hz. Pads along the cheek muscle: the upper under the cheekbone, on the muscle, not on the bone, the lower 2\u20133 cm further towards the mouth corner (not on the lip). Not in front of the ear \u2014 the nerve there reaches the eye (blinking). The pair on one side; left and right cheek \u2014 a pad each, its own strength. After the lift course: 10\u201315 min 2\u20133 times a week."
 
     goto :goto_7
 
-    .line 78
+    .line 86
     :pswitch_38
     if-eqz p1, :cond_3d
 
@@ -1003,13 +1062,13 @@
 
     goto :goto_7
 
-    .line 81
+    .line 89
     :cond_3d
     const-string v0, "30 Hz \u00b7 150 \u00b5s: 4 s hold, 8 s silence (small muscles \u2014 low rate). Both pads under the chin, left and right of the midline, between the chin bone and the hyoid; never on the side of the neck. Seated, no food or drink \u2014 the current moves the swallowing muscles. A contour effect is not proven."
 
     goto :goto_7
 
-    .line 85
+    .line 93
     :pswitch_40
     if-eqz p1, :cond_45
 
@@ -1017,13 +1076,13 @@
 
     goto :goto_7
 
-    .line 86
+    .line 94
     :cond_45
     const-string v0, "30 Hz \u00b7 100 \u00b5s: 1 s hold, 2 s rest; the second cheek 1.5 s later \u2014 a wave"
 
     goto :goto_7
 
-    .line 87
+    .line 95
     :pswitch_48
     if-eqz p1, :cond_4d
 
@@ -1031,13 +1090,13 @@
 
     goto :goto_7
 
-    .line 88
+    .line 96
     :cond_4d
     const-string v0, "100 Hz \u00b7 50 \u00b5s, sensory only \u2014 no movement; every train starts soft"
 
     goto :goto_7
 
-    .line 89
+    .line 97
     :pswitch_50
     if-eqz p1, :cond_55
 
@@ -1045,37 +1104,65 @@
 
     goto :goto_7
 
-    .line 90
+    .line 98
     :cond_55
     const-string v0, "Bursts of 7 pulses at 100 Hz, twice a second \u00b7 150 \u00b5s; alternates with 3 a second"
 
     goto :goto_7
 
-    .line 91
+    .line 100
     :pswitch_58
     if-eqz p1, :cond_5d
 
-    .line 93
+    const-string v0, "\u0414\u0440\u0435\u043d\u0430\u0436 5 min: 30 Hz \u00b7 100 \u00b5s, 1 s : 2 s (\u0432\u0442\u043e\u0440\u0430\u0442\u0430 \u0431\u0443\u0437\u0430 1,5 s \u043f\u043e-\u043a\u044a\u0441\u043d\u043e); \u043b\u0438\u0444\u0442\u0438\u043d\u0433 10 min: 70 Hz \u00b7 100 \u00b5s, 3 s : 6 s; \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0430\u0442\u0430 \u043c\u0438\u043d\u0443\u0442\u0430 \u2014 \u043e\u0442\u043f\u0443\u0441\u043a\u0430\u043d\u0435 30 Hz 2 s : 8 s."
+
+    goto :goto_7
+
+    .line 102
+    :cond_5d
+    const-string v0, "Drainage 5 min: 30 Hz \u00b7 100 \u00b5s, 1 s : 2 s (the second cheek 1.5 s later); lift 10 min: 70 Hz \u00b7 100 \u00b5s, 3 s : 6 s; the last minute \u2014 let-go 30 Hz 2 s : 8 s."
+
+    goto :goto_7
+
+    .line 104
+    :pswitch_60
+    if-eqz p1, :cond_65
+
+    const-string v0, "\u0414\u0440\u0435\u043d\u0430\u0436 5 min: 30 Hz \u00b7 100 \u00b5s, 1 s : 2 s; \u0441\u0442\u044f\u0433\u0430\u043d\u0435 19 min: 30 Hz \u00b7 100 \u00b5s, 4 s : 8 s; \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0430\u0442\u0430 \u043c\u0438\u043d\u0443\u0442\u0430 \u2014 \u043e\u0442\u043f\u0443\u0441\u043a\u0430\u043d\u0435. \u0418\u043c\u043f\u0443\u043b\u0441\u044a\u0442 \u0435 \u043a\u0430\u0442\u043e \u043d\u0430 \u0431\u0443\u0437\u0438\u0442\u0435, \u0437\u0430 \u0434\u0430 \u0432\u0430\u0436\u0438 \u0435\u0434\u043d\u0430 \u0441\u0438\u043b\u0430."
+
+    goto :goto_7
+
+    .line 106
+    :cond_65
+    const-string v0, "Drainage 5 min: 30 Hz \u00b7 100 \u00b5s, 1 s : 2 s; firming 19 min: 30 Hz \u00b7 100 \u00b5s, 4 s : 8 s; the last minute \u2014 let-go. The pulse is the cheeks\' so one strength holds."
+
+    goto :goto_7
+
+    .line 108
+    :pswitch_68
+    if-eqz p1, :cond_6d
+
+    .line 110
     const-string v0, "\u0410\u0432\u0441\u0442\u0440\u0430\u043b\u0438\u0439\u0441\u043a\u0438 \u0442\u043e\u043a: \u043d\u043e\u0441\u0435\u0449\u0430 1000 Hz (\u0438\u043c\u043f\u0443\u043b\u0441\u0438 250 \u00b5s), \u043f\u0430\u043a\u0435\u0442\u0438 \u043f\u043e 2\u20134 ms 50 \u043f\u044a\u0442\u0438 \u0432 \u0441\u0435\u043a\u0443\u043d\u0434\u0430 (\u0437\u0430\u043f\u044a\u043b\u0432\u0430\u043d\u0435 10\u201320 %). 3 s \u0441 \u043f\u043b\u0430\u0432\u043d\u043e \u043a\u0430\u0447\u0432\u0430\u043d\u0435 \u0438 \u0441\u043f\u0443\u0441\u043a\u0430\u043d\u0435, 6 s \u0442\u0438\u0448\u0438\u043d\u0430; \u0432\u043a\u043b\u044e\u0447\u0432\u0430\u043d\u0435 \u0438 \u043e\u0442\u043f\u0443\u0441\u043a\u0430\u043d\u0435 \u043f\u043e 2 min \u0441 \u043f\u0430\u043a\u0435\u0442\u0438 2 ms. 4 ms = \u043d\u0430\u0439-\u0441\u0438\u043b\u043d\u043e \u0441\u0432\u0438\u0432\u0430\u043d\u0435, 2 ms = \u043d\u0430\u0439-\u043c\u0435\u043a\u043e. \u0415\u043b\u0435\u043a\u0442\u0440\u043e\u0434\u0438 \u043f\u043e \u043b\u0438\u043d\u0438\u044f\u0442\u0430 \u043d\u0430 \u0441\u043a\u0443\u043b\u043e\u0432\u0438\u044f \u043c\u0443\u0441\u043a\u0443\u043b: \u0433\u043e\u0440\u043d\u0438\u044f\u0442 \u043f\u043e\u0434 \u0441\u043a\u0443\u043b\u0430\u0442\u0430, \u043d\u0430 \u043c\u0443\u0441\u043a\u0443\u043b\u0430, \u043d\u0435 \u0432\u044a\u0440\u0445\u0443 \u043a\u043e\u0441\u0442\u0442\u0430, \u0434\u043e\u043b\u043d\u0438\u044f\u0442 2\u20133 cm \u043f\u043e-\u043d\u0430\u0434\u043e\u043b\u0443 \u043a\u044a\u043c \u044a\u0433\u044a\u043b\u0430 \u043d\u0430 \u0443\u0441\u0442\u0430\u0442\u0430 (\u043d\u0435 \u043d\u0430 \u0443\u0441\u0442\u043d\u0430\u0442\u0430). \u041d\u0435 \u043f\u0440\u0435\u0434 \u0443\u0445\u043e\u0442\u043e \u2014 \u0442\u0430\u043c \u043d\u0435\u0440\u0432\u044a\u0442 \u0441\u0442\u0438\u0433\u0430 \u0434\u043e \u043e\u043a\u043e\u0442\u043e (\u043c\u0438\u0433\u0430\u043d\u0435). \u0414\u0432\u043e\u0439\u043a\u0430\u0442\u0430 \u0435 \u043e\u0442 \u0435\u0434\u043d\u0430 \u0441\u0442\u0440\u0430\u043d\u0430; \u043b\u044f\u0432\u0430 \u0438 \u0434\u044f\u0441\u043d\u0430 \u0431\u0443\u0437\u0430 \u2014 \u043e\u0442\u0434\u0435\u043b\u0435\u043d \u0443\u0440\u0435\u0434, \u0432\u0441\u044f\u043a\u0430 \u0441\u044a\u0441 \u0441\u0432\u043e\u044f \u0441\u0438\u043b\u0430."
 
     goto :goto_7
 
-    .line 96
-    :cond_5d
+    .line 113
+    :cond_6d
     const-string v0, "Aussie current: a 1000 Hz carrier (250 \u00b5s pulses) in 2\u20134 ms bursts 50 times a second (10\u201320 % duty). 3 s with a soft rise and fall, 6 s silence; 2 min wake-up and let-go in 2 ms bursts. 4 ms = the strongest contraction, 2 ms = the softest. Pads along the cheek muscle: the upper under the cheekbone, on the muscle, not on the bone, the lower 2\u20133 cm further towards the mouth corner (not on the lip). Not in front of the ear \u2014 the nerve there reaches the eye (blinking). The pair on one side; left and right cheek \u2014 a pad each, its own strength."
 
     goto :goto_7
 
-    .line 97
-    :cond_60
+    .line 114
+    :cond_70
     const-string v0, "4 \u2192 12 \u2192 4 Hz \u00b7 250 \u00b5s"
 
     goto :goto_7
 
-    .line 60
+    .line 68
     nop
 
-    :pswitch_data_64
+    :pswitch_data_74
     .packed-switch 0x0
         :pswitch_8
         :pswitch_10
@@ -1089,7 +1176,10 @@
         :pswitch_40
         :pswitch_48
         :pswitch_50
+        :pswitch_68
         :pswitch_58
+        :pswitch_58
+        :pswitch_60
     .end packed-switch
 .end method
 
@@ -1107,15 +1197,15 @@
 
     const/4 v1, 0x1
 
-    .line 354
+    .line 389
     if-eqz p3, :cond_17
 
-    .line 355
+    .line 390
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v0
 
-    .line 356
+    .line 391
     const/16 v3, 0x32
 
     const/16 v4, 0x12c
@@ -1124,7 +1214,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 358
+    .line 393
     :cond_17
     const/16 v0, 0x3e8
 
@@ -1134,12 +1224,12 @@
 
     move-result-object v0
 
-    .line 359
+    .line 394
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v3
 
-    .line 360
+    .line 395
     const/4 v1, 0x2
 
     new-array v5, v1, [I
@@ -1154,14 +1244,14 @@
 
     invoke-static/range {v3 .. v8}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->hold(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;I[IIII)V
 
-    .line 361
+    .line 396
     const/16 v1, 0x1f40
 
     invoke-static {p0, v9, v10, v8, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->wake(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;IIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v1
 
-    .line 362
+    .line 397
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->ms()D
 
     move-result-wide v4
@@ -1185,16 +1275,16 @@
 
     invoke-static/range {v2 .. v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->fill(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;DD)V
 
-    .line 363
+    .line 398
     return-void
 
-    .line 362
+    .line 397
     :cond_4b
     const/4 v2, 0x0
 
     goto :goto_42
 
-    .line 360
+    .line 395
     nop
 
     :array_4e
@@ -1214,19 +1304,19 @@
 
     const/16 v1, 0x46
 
-    .line 297
+    .line 332
     invoke-static {p0, v1, v1, v7, v8}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->wake(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;IIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v6
 
-    .line 298
+    .line 333
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v0
 
-    .line 299
+    .line 334
     const/4 v2, 0x4
 
     new-array v2, v2, [I
@@ -1241,14 +1331,14 @@
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->hold(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;I[IIII)V
 
-    .line 300
+    .line 335
     const/16 v2, 0x1e
 
     invoke-static {p0, v2, v1, v7, v8}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->wake(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;IIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v1
 
-    .line 301
+    .line 336
     invoke-virtual {v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->ms()D
 
     move-result-wide v2
@@ -1267,10 +1357,10 @@
 
     invoke-static/range {v2 .. v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->fill(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;DD)V
 
-    .line 302
+    .line 337
     return-void
 
-    .line 299
+    .line 334
     nop
 
     :array_36
@@ -1286,124 +1376,150 @@
     .registers 9
 
     .prologue
-    const/16 v3, 0x9
-
     const/4 v0, 0x7
 
     const/4 v1, 0x5
 
-    const/4 v5, 0x1
+    const/4 v5, 0x3
 
     const/16 v2, 0x8
 
-    .line 242
-    if-ne p1, v3, :cond_f
+    const/4 v4, 0x1
 
-    move v4, v5
+    .line 271
+    const/16 v3, 0x9
 
-    .line 243
-    :goto_a
-    packed-switch p0, :pswitch_data_36
+    if-ne p1, v3, :cond_10
+
+    move v3, v4
+
+    .line 272
+    :goto_b
+    packed-switch p0, :pswitch_data_46
 
     move v0, v1
 
-    .line 258
-    :cond_e
-    :goto_e
-    :pswitch_e
+    .line 293
+    :cond_f
+    :goto_f
+    :pswitch_f
     return v0
 
-    .line 242
-    :cond_f
-    const/4 v4, 0x0
+    .line 271
+    :cond_10
+    const/4 v3, 0x0
 
-    goto :goto_a
+    goto :goto_b
 
-    .line 244
-    :pswitch_11
+    .line 273
+    :pswitch_12
     const/4 v0, 0x6
 
-    goto :goto_e
+    goto :goto_f
 
-    .line 245
-    :pswitch_13
-    if-nez v4, :cond_e
+    .line 274
+    :pswitch_14
+    if-nez v3, :cond_f
 
     move v0, v1
 
-    goto :goto_e
+    goto :goto_f
 
-    .line 248
-    :pswitch_17
-    if-eqz v4, :cond_1b
+    .line 277
+    :pswitch_18
+    if-eqz v3, :cond_1c
 
     move v0, v2
 
-    .line 249
-    goto :goto_e
+    .line 278
+    goto :goto_f
 
-    .line 251
-    :cond_1b
-    const/4 v0, 0x3
+    .line 280
+    :cond_1c
+    if-ge p2, v5, :cond_20
 
-    if-ge p2, v0, :cond_20
-
-    if-ne p1, v5, :cond_22
+    if-ne p1, v4, :cond_23
 
     :cond_20
-    move v0, v3
+    const/16 v0, 0x9
 
-    goto :goto_e
+    goto :goto_f
 
-    :cond_22
+    :cond_23
     move v0, v2
 
-    goto :goto_e
+    goto :goto_f
 
-    .line 252
-    :pswitch_24
+    .line 281
+    :pswitch_25
     const/16 v0, 0xa
 
-    goto :goto_e
+    goto :goto_f
 
-    .line 254
-    :pswitch_27
-    if-ne p1, v2, :cond_2c
+    .line 283
+    :pswitch_28
+    if-ne p1, v2, :cond_2d
 
     const/16 v0, 0xa
 
-    goto :goto_e
+    goto :goto_f
 
-    :cond_2c
+    :cond_2d
     const/16 v0, 0xb
 
-    goto :goto_e
+    goto :goto_f
 
-    .line 255
-    :pswitch_2f
+    .line 284
+    :pswitch_30
     const/16 v0, 0xb
 
-    goto :goto_e
+    goto :goto_f
 
-    .line 257
-    :pswitch_32
+    .line 286
+    :pswitch_33
     const/16 v0, 0xc
 
-    goto :goto_e
+    goto :goto_f
 
-    .line 243
+    .line 289
+    :pswitch_36
+    if-eqz v3, :cond_3b
+
+    .line 290
+    const/16 v0, 0xf
+
+    goto :goto_f
+
+    .line 292
+    :cond_3b
+    if-ge p2, v5, :cond_3f
+
+    if-ne p1, v4, :cond_42
+
+    :cond_3f
+    const/16 v0, 0xe
+
+    goto :goto_f
+
+    :cond_42
+    const/16 v0, 0xd
+
+    goto :goto_f
+
+    .line 272
     nop
 
-    :pswitch_data_36
+    :pswitch_data_46
     .packed-switch 0x1
-        :pswitch_11
-        :pswitch_17
-        :pswitch_24
-        :pswitch_2f
-        :pswitch_e
-        :pswitch_13
-        :pswitch_27
-        :pswitch_32
+        :pswitch_12
+        :pswitch_18
+        :pswitch_25
+        :pswitch_30
+        :pswitch_f
+        :pswitch_14
+        :pswitch_28
+        :pswitch_33
+        :pswitch_36
     .end packed-switch
 .end method
 
@@ -1415,7 +1531,7 @@
 
     const/16 v1, 0x23
 
-    .line 306
+    .line 341
     const/16 v0, 0xbb8
 
     const/16 v2, 0x1b58
@@ -1424,14 +1540,14 @@
 
     move-result-object v6
 
-    .line 307
+    .line 342
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v0
 
-    .line 308
+    .line 343
     const/4 v2, 0x3
 
     new-array v2, v2, [I
@@ -1446,7 +1562,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->hold(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;I[IIII)V
 
-    .line 309
+    .line 344
     const/16 v1, 0x1e
 
     const/16 v2, 0x7d0
@@ -1457,7 +1573,7 @@
 
     move-result-object v1
 
-    .line 310
+    .line 345
     invoke-virtual {v6}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->ms()D
 
     move-result-wide v2
@@ -1476,10 +1592,10 @@
 
     invoke-static/range {v2 .. v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->fill(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;DD)V
 
-    .line 311
+    .line 346
     return-void
 
-    .line 308
+    .line 343
     nop
 
     :array_3c
@@ -1494,19 +1610,19 @@
     .registers 3
 
     .prologue
-    .line 39
-    packed-switch p0, :pswitch_data_64
+    .line 44
+    packed-switch p0, :pswitch_data_74
 
-    .line 54
+    .line 62
     :pswitch_3
-    if-eqz p1, :cond_60
+    if-eqz p1, :cond_70
 
     const-string v0, "\u0412\u044a\u043b\u043d\u0430 \u043e\u0442 \u0431\u0430\u0432\u043d\u043e \u043a\u044a\u043c \u043f\u043e-\u0431\u044a\u0440\u0437\u043e \u0438 \u043e\u0431\u0440\u0430\u0442\u043d\u043e"
 
     :goto_7
     return-object v0
 
-    .line 40
+    .line 45
     :pswitch_8
     if-eqz p1, :cond_d
 
@@ -1519,7 +1635,7 @@
 
     goto :goto_7
 
-    .line 41
+    .line 46
     :pswitch_10
     if-eqz p1, :cond_15
 
@@ -1532,7 +1648,7 @@
 
     goto :goto_7
 
-    .line 42
+    .line 47
     :pswitch_18
     if-eqz p1, :cond_1d
 
@@ -1545,7 +1661,7 @@
 
     goto :goto_7
 
-    .line 43
+    .line 48
     :pswitch_20
     if-eqz p1, :cond_25
 
@@ -1558,7 +1674,7 @@
 
     goto :goto_7
 
-    .line 44
+    .line 49
     :pswitch_28
     if-eqz p1, :cond_2d
 
@@ -1566,13 +1682,13 @@
 
     goto :goto_7
 
-    .line 45
+    .line 50
     :cond_2d
     const-string v0, "The cheek lifts for 3 s and rests 6 s \u00b7 a pad per cheek, its own strength"
 
     goto :goto_7
 
-    .line 46
+    .line 51
     :pswitch_30
     if-eqz p1, :cond_35
 
@@ -1585,7 +1701,7 @@
 
     goto :goto_7
 
-    .line 47
+    .line 52
     :pswitch_38
     if-eqz p1, :cond_3d
 
@@ -1598,7 +1714,7 @@
 
     goto :goto_7
 
-    .line 49
+    .line 54
     :pswitch_40
     if-eqz p1, :cond_45
 
@@ -1611,7 +1727,7 @@
 
     goto :goto_7
 
-    .line 50
+    .line 55
     :pswitch_48
     if-eqz p1, :cond_4d
 
@@ -1624,7 +1740,7 @@
 
     goto :goto_7
 
-    .line 51
+    .line 56
     :pswitch_50
     if-eqz p1, :cond_55
 
@@ -1637,30 +1753,56 @@
 
     goto :goto_7
 
-    .line 52
+    .line 58
     :pswitch_58
     if-eqz p1, :cond_5d
+
+    const-string v0, "5 \u043c\u0438\u043d \u043f\u043e\u043c\u043f\u0430, \u043f\u043e\u0441\u043b\u0435 10 \u043c\u0438\u043d \u043b\u0438\u0444\u0442\u0438\u043d\u0433 3 s : 6 s"
+
+    goto :goto_7
+
+    :cond_5d
+    const-string v0, "5 min pump, then 10 min lift 3 s : 6 s"
+
+    goto :goto_7
+
+    .line 59
+    :pswitch_60
+    if-eqz p1, :cond_65
+
+    const-string v0, "5 \u043c\u0438\u043d \u043f\u043e\u043c\u043f\u0430, \u043f\u043e\u0441\u043b\u0435 20 \u043c\u0438\u043d \u0441\u0442\u044f\u0433\u0430\u043d\u0435 4 s : 8 s"
+
+    goto :goto_7
+
+    :cond_65
+    const-string v0, "5 min pump, then 20 min firming 4 s : 8 s"
+
+    goto :goto_7
+
+    .line 60
+    :pswitch_68
+    if-eqz p1, :cond_6d
 
     const-string v0, "\u041f\u043b\u044a\u0442\u043d\u043e, \u043c\u0435\u043a\u043e \u0441\u0432\u0438\u0432\u0430\u043d\u0435 \u043d\u0430 \u0431\u0443\u0437\u0430\u0442\u0430 3 s, 6 s \u043e\u0442\u0434\u0438\u0445 \u00b7 \u0441\u0440\u0435\u0434\u043d\u043e\u0447\u0435\u0441\u0442\u043e\u0442\u0435\u043d \u0442\u043e\u043a"
 
     goto :goto_7
 
-    .line 53
-    :cond_5d
+    .line 61
+    :cond_6d
     const-string v0, "A full, smooth cheek contraction for 3 s, 6 s rest \u00b7 medium-frequency current"
 
     goto :goto_7
 
-    .line 54
-    :cond_60
+    .line 62
+    :cond_70
     const-string v0, "A wave from slow to quicker and back"
 
     goto :goto_7
 
-    .line 39
+    .line 44
     nop
 
-    :pswitch_data_64
+    :pswitch_data_74
     .packed-switch 0x0
         :pswitch_8
         :pswitch_10
@@ -1674,7 +1816,10 @@
         :pswitch_40
         :pswitch_48
         :pswitch_50
+        :pswitch_68
         :pswitch_58
+        :pswitch_58
+        :pswitch_60
     .end packed-switch
 .end method
 
@@ -1682,14 +1827,14 @@
     .registers 5
 
     .prologue
-    .line 139
-    packed-switch p0, :pswitch_data_42
+    .line 162
+    packed-switch p0, :pswitch_data_4a
 
-    .line 152
+    .line 178
     :pswitch_3
     const-string v0, "WRM"
 
-    .line 154
+    .line 180
     :goto_5
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -1715,82 +1860,98 @@
 
     return-object v0
 
-    .line 140
+    .line 163
     :pswitch_1d
     const-string v0, "REC"
 
     goto :goto_5
 
-    .line 141
+    .line 164
     :pswitch_20
     const-string v0, "MAS"
 
     goto :goto_5
 
-    .line 142
+    .line 165
     :pswitch_23
     const-string v0, "REL"
 
     goto :goto_5
 
-    .line 143
+    .line 166
     :pswitch_26
     const-string v0, "ACT"
 
     goto :goto_5
 
-    .line 144
+    .line 167
     :pswitch_29
     const-string v0, "FLF"
 
     goto :goto_5
 
-    .line 145
+    .line 168
     :pswitch_2c
     const-string v0, "FTN"
 
     goto :goto_5
 
-    .line 146
+    .line 169
     :pswitch_2f
     const-string v0, "CHN"
 
     goto :goto_5
 
-    .line 147
+    .line 170
     :pswitch_32
     const-string v0, "FDR"
 
     goto :goto_5
 
-    .line 148
+    .line 171
     :pswitch_35
     const-string v0, "FDB"
 
     goto :goto_5
 
-    .line 149
+    .line 172
     :pswitch_38
     const-string v0, "FRX"
 
     goto :goto_5
 
-    .line 150
+    .line 173
     :pswitch_3b
     const-string v0, "JAW"
 
     goto :goto_5
 
-    .line 151
+    .line 174
     :pswitch_3e
     const-string v0, "AUS"
 
     goto :goto_5
 
-    .line 139
-    nop
+    .line 175
+    :pswitch_41
+    const-string v0, "SCA"
 
-    :pswitch_data_42
+    goto :goto_5
+
+    .line 176
+    :pswitch_44
+    const-string v0, "SCB"
+
+    goto :goto_5
+
+    .line 177
+    :pswitch_47
+    const-string v0, "SCC"
+
+    goto :goto_5
+
+    .line 162
+    :pswitch_data_4a
     .packed-switch 0x0
         :pswitch_1d
         :pswitch_20
@@ -1805,6 +1966,9 @@
         :pswitch_38
         :pswitch_3b
         :pswitch_3e
+        :pswitch_41
+        :pswitch_44
+        :pswitch_47
     .end packed-switch
 .end method
 
@@ -1812,12 +1976,12 @@
     .registers 12
 
     .prologue
-    .line 180
+    .line 209
     invoke-virtual {p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->ms()D
 
     move-result-wide v0
 
-    .line 181
+    .line 210
     const-wide/16 v2, 0x1
 
     sub-double v4, p2, p4
@@ -1836,7 +2000,7 @@
 
     iput v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->repeat:I
 
-    .line 182
+    .line 211
     return-void
 .end method
 
@@ -1844,7 +2008,7 @@
     .registers 18
 
     .prologue
-    .line 274
+    .line 309
     const/4 v0, 0x1
 
     int-to-float v1, p1
@@ -1861,7 +2025,7 @@
 
     move-result v5
 
-    .line 275
+    .line 310
     array-length v7, p2
 
     const/4 v0, 0x0
@@ -1873,7 +2037,7 @@
 
     aget v3, p2, v6
 
-    .line 276
+    .line 311
     const/4 v1, 0x1
 
     const/4 v2, 0x0
@@ -1884,14 +2048,14 @@
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 275
+    .line 310
     add-int/lit8 v0, v6, 0x1
 
     move v6, v0
 
     goto :goto_10
 
-    .line 278
+    .line 313
     :cond_20
     const/4 v7, 0x1
 
@@ -1923,7 +2087,7 @@
 
     invoke-static/range {v6 .. v11}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 279
+    .line 314
     array-length v0, p2
 
     add-int/lit8 v0, v0, -0x1
@@ -1933,7 +2097,7 @@
     :goto_3c
     if-ltz v6, :cond_51
 
-    .line 280
+    .line 315
     const/4 v1, 0x1
 
     if-nez v6, :cond_4f
@@ -1949,22 +2113,71 @@
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 279
+    .line 314
     add-int/lit8 v0, v6, -0x1
 
     move v6, v0
 
     goto :goto_3c
 
-    .line 280
+    .line 315
     :cond_4f
     const/4 v2, 0x0
 
     goto :goto_43
 
-    .line 282
+    .line 317
     :cond_51
     return-void
+.end method
+
+.method static holds(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;I[IIIID)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
+    .registers 14
+
+    .prologue
+    .line 495
+    const/4 v0, 0x1
+
+    invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
+
+    move-result-object v0
+
+    move v1, p1
+
+    move-object v2, p2
+
+    move v3, p3
+
+    move v4, p4
+
+    move v5, p5
+
+    .line 496
+    invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->hold(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;I[IIII)V
+
+    .line 497
+    const-wide/16 v2, 0x1
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->ms()D
+
+    move-result-wide v4
+
+    div-double v4, p6, v4
+
+    invoke-static {v4, v5}, Ljava/lang/Math;->round(D)J
+
+    move-result-wide v4
+
+    invoke-static {v2, v3, v4, v5}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v2
+
+    long-to-int v1, v2
+
+    iput v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->repeat:I
+
+    .line 498
+    return-object v0
 .end method
 
 .method static jaw(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;D)V
@@ -1975,14 +2188,14 @@
 
     const/16 v3, 0x96
 
-    .line 385
+    .line 420
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v0
 
-    .line 386
+    .line 421
     const/16 v1, 0x28
 
     const/16 v2, 0x1ae
@@ -1991,7 +2204,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 387
+    .line 422
     const/16 v1, 0x3c
 
     const/16 v2, 0x11b
@@ -2000,7 +2213,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 388
+    .line 423
     const-wide/16 v6, 0x0
 
     move-object v2, p0
@@ -2011,7 +2224,7 @@
 
     invoke-static/range {v2 .. v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->fill(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;DD)V
 
-    .line 389
+    .line 424
     return-void
 .end method
 
@@ -2027,22 +2240,22 @@
 
     const/4 v1, 0x1
 
-    .line 197
+    .line 226
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v0
 
-    .line 198
+    .line 227
     const/16 v5, 0x78
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 199
+    .line 228
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v5
 
-    .line 200
+    .line 229
     const/16 v7, 0x190
 
     const/16 v9, 0x320
@@ -2065,15 +2278,15 @@
 
     move v10, v4
 
-    .line 201
+    .line 230
     invoke-static/range {v5 .. v10}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 202
+    .line 231
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v6
 
-    .line 203
+    .line 232
     const/16 v10, 0x14
 
     const/16 v11, 0x3c
@@ -2086,7 +2299,7 @@
 
     invoke-static/range {v6 .. v11}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 204
+    .line 233
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->ms()D
 
     move-result-wide v0
@@ -2103,7 +2316,7 @@
 
     invoke-static/range {v4 .. v9}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->fill(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;DD)V
 
-    .line 205
+    .line 234
     return-void
 .end method
 
@@ -2111,19 +2324,19 @@
     .registers 3
 
     .prologue
-    .line 20
-    packed-switch p0, :pswitch_data_64
+    .line 22
+    packed-switch p0, :pswitch_data_74
 
-    .line 33
+    .line 38
     :pswitch_3
-    if-eqz p1, :cond_60
+    if-eqz p1, :cond_70
 
     const-string v0, "\u0417\u0430\u0433\u0440\u044f\u0432\u0430\u043d\u0435"
 
     :goto_7
     return-object v0
 
-    .line 21
+    .line 23
     :pswitch_8
     if-eqz p1, :cond_d
 
@@ -2136,7 +2349,7 @@
 
     goto :goto_7
 
-    .line 22
+    .line 24
     :pswitch_10
     if-eqz p1, :cond_15
 
@@ -2149,7 +2362,7 @@
 
     goto :goto_7
 
-    .line 23
+    .line 25
     :pswitch_18
     if-eqz p1, :cond_1d
 
@@ -2162,7 +2375,7 @@
 
     goto :goto_7
 
-    .line 24
+    .line 26
     :pswitch_20
     if-eqz p1, :cond_25
 
@@ -2175,7 +2388,7 @@
 
     goto :goto_7
 
-    .line 25
+    .line 27
     :pswitch_28
     if-eqz p1, :cond_2d
 
@@ -2188,7 +2401,7 @@
 
     goto :goto_7
 
-    .line 26
+    .line 28
     :pswitch_30
     if-eqz p1, :cond_35
 
@@ -2201,7 +2414,7 @@
 
     goto :goto_7
 
-    .line 27
+    .line 29
     :pswitch_38
     if-eqz p1, :cond_3d
 
@@ -2214,7 +2427,7 @@
 
     goto :goto_7
 
-    .line 29
+    .line 31
     :pswitch_40
     if-eqz p1, :cond_45
 
@@ -2227,7 +2440,7 @@
 
     goto :goto_7
 
-    .line 30
+    .line 32
     :pswitch_48
     if-eqz p1, :cond_4d
 
@@ -2240,7 +2453,7 @@
 
     goto :goto_7
 
-    .line 31
+    .line 33
     :pswitch_50
     if-eqz p1, :cond_55
 
@@ -2253,7 +2466,7 @@
 
     goto :goto_7
 
-    .line 32
+    .line 34
     :pswitch_58
     if-eqz p1, :cond_5d
 
@@ -2266,16 +2479,42 @@
 
     goto :goto_7
 
-    .line 33
-    :cond_60
+    .line 36
+    :pswitch_60
+    if-eqz p1, :cond_65
+
+    const-string v0, "Face Sculpt \u00b7 \u0431\u0443\u0437\u0430"
+
+    goto :goto_7
+
+    :cond_65
+    const-string v0, "Face Sculpt \u00b7 cheek"
+
+    goto :goto_7
+
+    .line 37
+    :pswitch_68
+    if-eqz p1, :cond_6d
+
+    const-string v0, "Face Sculpt \u00b7 \u0431\u0440\u0430\u0434\u0438\u0447\u043a\u0430"
+
+    goto :goto_7
+
+    :cond_6d
+    const-string v0, "Face Sculpt \u00b7 chin"
+
+    goto :goto_7
+
+    .line 38
+    :cond_70
     const-string v0, "Warm-up"
 
     goto :goto_7
 
-    .line 20
+    .line 22
     nop
 
-    :pswitch_data_64
+    :pswitch_data_74
     .packed-switch 0x0
         :pswitch_8
         :pswitch_10
@@ -2290,6 +2529,9 @@
         :pswitch_48
         :pswitch_50
         :pswitch_58
+        :pswitch_60
+        :pswitch_60
+        :pswitch_68
     .end packed-switch
 .end method
 
@@ -2303,24 +2545,24 @@
 
     const/4 v1, 0x1
 
-    .line 185
+    .line 214
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v0
 
-    .line 186
+    .line 215
     const/16 v4, 0x50
 
     const/16 v5, 0x1e0
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 187
+    .line 216
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v4
 
-    .line 188
+    .line 217
     const/16 v8, 0x1e
 
     const/16 v9, 0x5a
@@ -2333,7 +2575,7 @@
 
     invoke-static/range {v4 .. v9}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 189
+    .line 218
     const/16 v8, 0x32
 
     const/16 v9, 0x4b
@@ -2346,7 +2588,7 @@
 
     invoke-static/range {v4 .. v9}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 190
+    .line 219
     const/16 v8, 0x46
 
     const/16 v9, 0x69
@@ -2359,12 +2601,12 @@
 
     invoke-static/range {v4 .. v9}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 191
+    .line 220
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v5
 
-    .line 192
+    .line 221
     const/16 v8, 0xc8
 
     const/16 v9, 0x14
@@ -2377,7 +2619,7 @@
 
     invoke-static/range {v5 .. v10}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 193
+    .line 222
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->ms()D
 
     move-result-wide v0
@@ -2394,7 +2636,7 @@
 
     invoke-static/range {v3 .. v8}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->fill(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;DD)V
 
-    .line 194
+    .line 223
     return-void
 .end method
 
@@ -2410,33 +2652,33 @@
 
     const/4 v1, 0x1
 
-    .line 372
+    .line 407
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v0
 
-    .line 373
+    .line 408
     const/16 v4, 0x190
 
     const/4 v5, 0x4
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 374
+    .line 409
     const/16 v4, 0x2bc
 
     const/4 v5, 0x7
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 375
+    .line 410
     const/16 v5, 0xa
 
     move v4, v6
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 376
+    .line 411
     const/16 v2, 0x1f4
 
     const/16 v5, 0x208
@@ -2445,7 +2687,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 377
+    .line 412
     const-wide/16 v6, 0x0
 
     move-object v2, p0
@@ -2456,7 +2698,7 @@
 
     invoke-static/range {v2 .. v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->fill(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;DD)V
 
-    .line 378
+    .line 413
     return-void
 .end method
 
@@ -2468,14 +2710,14 @@
 
     const/16 v3, 0x96
 
-    .line 208
+    .line 237
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v0
 
-    .line 209
+    .line 238
     const/16 v1, 0x14
 
     const/16 v2, 0x1ae
@@ -2484,7 +2726,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 210
+    .line 239
     const/16 v1, 0x1e
 
     const/16 v2, 0x11b
@@ -2493,7 +2735,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 211
+    .line 240
     const-wide/16 v6, 0x0
 
     move-object v2, p0
@@ -2504,8 +2746,324 @@
 
     invoke-static/range {v2 .. v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->fill(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;DD)V
 
-    .line 212
+    .line 241
     return-void
+.end method
+
+.method static sculptCheek(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;Z)V
+    .registers 14
+
+    .prologue
+    const/4 v2, 0x1
+
+    const/16 v3, 0x46
+
+    .line 525
+    invoke-static {p0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->sculptDrain(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;Z)V
+
+    .line 526
+    invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
+
+    move-result-object v0
+
+    .line 527
+    const/16 v1, 0x1e
+
+    new-array v2, v2, [I
+
+    const/4 v4, 0x0
+
+    aput v3, v2, v4
+
+    const/16 v4, 0x708
+
+    const/16 v5, 0x1f40
+
+    invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->hold(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;I[IIII)V
+
+    .line 528
+    const-wide/16 v4, 0x1
+
+    const-wide v6, 0x40ed4c0000000000L    # 60000.0
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->ms()D
+
+    move-result-wide v8
+
+    div-double/2addr v6, v8
+
+    invoke-static {v6, v7}, Ljava/lang/Math;->round(D)J
+
+    move-result-wide v6
+
+    invoke-static {v4, v5, v6, v7}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v4
+
+    long-to-int v1, v4
+
+    iput v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->repeat:I
+
+    .line 530
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->sections:Ljava/util/List;
+
+    invoke-interface {v1, v0}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
+
+    .line 531
+    const/4 v1, 0x4
+
+    new-array v4, v1, [I
+
+    fill-array-data v4, :array_54
+
+    const/16 v5, 0x64
+
+    const/16 v6, 0x898
+
+    const/16 v7, 0x1770
+
+    const-wide v8, 0x41224f8000000000L    # 600000.0
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->ms()D
+
+    move-result-wide v10
+
+    sub-double/2addr v8, v10
+
+    move-object v2, p0
+
+    invoke-static/range {v2 .. v9}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->holds(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;I[IIIID)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
+
+    .line 532
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->sections:Ljava/util/List;
+
+    invoke-interface {v1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 533
+    return-void
+
+    .line 531
+    :array_54
+    .array-data 4
+        0x32
+        0x41
+        0x50
+        0x5a
+    .end array-data
+.end method
+
+.method static sculptChin(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;)V
+    .registers 15
+
+    .prologue
+    const/16 v5, 0x1f40
+
+    const/16 v3, 0x46
+
+    const/16 v1, 0x1e
+
+    const/4 v2, 0x1
+
+    const/4 v4, 0x0
+
+    .line 540
+    invoke-static {p0, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->sculptDrain(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;Z)V
+
+    .line 541
+    invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
+
+    move-result-object v0
+
+    .line 542
+    new-array v2, v2, [I
+
+    aput v3, v2, v4
+
+    const/16 v4, 0x708
+
+    invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->hold(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;I[IIII)V
+
+    .line 543
+    const-wide/16 v2, 0x1
+
+    const-wide v6, 0x40ed4c0000000000L    # 60000.0
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->ms()D
+
+    move-result-wide v8
+
+    div-double/2addr v6, v8
+
+    invoke-static {v6, v7}, Ljava/lang/Math;->round(D)J
+
+    move-result-wide v6
+
+    invoke-static {v2, v3, v6, v7}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v2
+
+    long-to-int v2, v2
+
+    iput v2, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->repeat:I
+
+    .line 544
+    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->sections:Ljava/util/List;
+
+    invoke-interface {v2, v0}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
+
+    .line 545
+    const/4 v2, 0x3
+
+    new-array v8, v2, [I
+
+    fill-array-data v8, :array_56
+
+    const/16 v9, 0x64
+
+    const/16 v10, 0xd48
+
+    const-wide v2, 0x41324f8000000000L    # 1200000.0
+
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->ms()D
+
+    move-result-wide v6
+
+    sub-double v12, v2, v6
+
+    move-object v6, p0
+
+    move v7, v1
+
+    move v11, v5
+
+    invoke-static/range {v6 .. v13}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->holds(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;I[IIIID)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
+
+    .line 546
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->sections:Ljava/util/List;
+
+    invoke-interface {v1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 547
+    return-void
+
+    .line 545
+    nop
+
+    :array_56
+    .array-data 4
+        0x3c
+        0x4b
+        0x5a
+    .end array-data
+.end method
+
+.method static sculptDrain(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;Z)V
+    .registers 13
+
+    .prologue
+    const/16 v10, 0x1e
+
+    const/4 v1, 0x1
+
+    .line 506
+    const-wide v6, 0x41124f8000000000L    # 300000.0
+
+    .line 507
+    if-eqz p1, :cond_4f
+
+    .line 508
+    invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
+
+    move-result-object v0
+
+    .line 509
+    const/16 v2, 0x5dc
+
+    const/16 v3, 0x32
+
+    const/16 v4, 0x12c
+
+    move v5, v1
+
+    invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
+
+    .line 510
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->ms()D
+
+    move-result-wide v2
+
+    sub-double v2, v6, v2
+
+    move-wide v8, v2
+
+    .line 512
+    :goto_1f
+    new-array v2, v1, [I
+
+    const/4 v0, 0x0
+
+    const/16 v1, 0x3c
+
+    aput v1, v2, v0
+
+    const/16 v3, 0x46
+
+    const/16 v4, 0x320
+
+    const/16 v5, 0xbb8
+
+    const-wide v6, 0x40dd4c0000000000L    # 30000.0
+
+    move-object v0, p0
+
+    move v1, v10
+
+    invoke-static/range {v0 .. v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->holds(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;I[IIIID)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
+
+    move-result-object v0
+
+    .line 513
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->ms()D
+
+    move-result-wide v0
+
+    sub-double v6, v8, v0
+
+    .line 514
+    const/4 v0, 0x2
+
+    new-array v2, v0, [I
+
+    fill-array-data v2, :array_52
+
+    const/16 v3, 0x64
+
+    const/16 v4, 0x258
+
+    const/16 v5, 0x7d0
+
+    move-object v0, p0
+
+    move v1, v10
+
+    invoke-static/range {v0 .. v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->holds(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;I[IIIID)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
+
+    .line 515
+    return-void
+
+    :cond_4f
+    move-wide v8, v6
+
+    goto :goto_1f
+
+    .line 514
+    nop
+
+    :array_52
+    .array-data 4
+        0x3c
+        0x50
+    .end array-data
 .end method
 
 .method public static tint(I)I
@@ -2514,10 +3072,10 @@
     .prologue
     const v0, -0xcb2c67
 
-    .line 119
-    packed-switch p0, :pswitch_data_2e
+    .line 139
+    packed-switch p0, :pswitch_data_32
 
-    .line 132
+    .line 155
     :pswitch_6
     const v0, -0x48e7b
 
@@ -2525,64 +3083,70 @@
     :pswitch_9
     return v0
 
-    .line 120
+    .line 140
     :pswitch_a
     const v0, -0xc82f15
 
     goto :goto_9
 
-    .line 121
+    .line 141
     :pswitch_e
     const v0, -0x587406
 
     goto :goto_9
 
-    .line 123
+    .line 143
     :pswitch_12
     const v0, -0xa61f5
 
     goto :goto_9
 
-    .line 124
+    .line 144
     :pswitch_16
     const v0, -0xb8d4a
 
     goto :goto_9
 
-    .line 125
+    .line 145
     :pswitch_1a
     const v0, -0x178607
 
     goto :goto_9
 
-    .line 126
+    .line 146
     :pswitch_1e
     const v0, -0x7e7308
 
     goto :goto_9
 
-    .line 128
+    .line 148
     :pswitch_22
     const v0, -0xc74208
 
     goto :goto_9
 
-    .line 129
+    .line 149
     :pswitch_26
     const v0, -0xa4fdf
 
     goto :goto_9
 
-    .line 131
+    .line 151
     :pswitch_2a
     const/16 v0, -0x75b4
 
     goto :goto_9
 
-    .line 119
+    .line 154
+    :pswitch_2d
+    const v0, -0xa28d
+
+    goto :goto_9
+
+    .line 139
     nop
 
-    :pswitch_data_2e
+    :pswitch_data_32
     .packed-switch 0x0
         :pswitch_a
         :pswitch_e
@@ -2597,6 +3161,9 @@
         :pswitch_26
         :pswitch_9
         :pswitch_2a
+        :pswitch_2d
+        :pswitch_2d
+        :pswitch_2d
     .end packed-switch
 .end method
 
@@ -2606,12 +3173,12 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 286
+    .line 321
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v0
 
-    .line 287
+    .line 322
     new-array v2, v1, [I
 
     const/4 v1, 0x0
@@ -2638,7 +3205,7 @@
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->hold(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;I[IIII)V
 
-    .line 288
+    .line 323
     const-wide/16 v2, 0x1
 
     const-wide v4, 0x40fd4c0000000000L    # 120000.0
@@ -2661,7 +3228,7 @@
 
     iput v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->repeat:I
 
-    .line 289
+    .line 324
     return-object v0
 .end method
 
@@ -2673,19 +3240,19 @@
 
     const/4 v2, 0x0
 
-    .line 459
+    .line 550
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->section(I)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
     move-result-object v0
 
-    .line 460
+    .line 551
     const/16 v3, 0x8
 
     new-array v7, v3, [I
 
     fill-array-data v7, :array_2a
 
-    .line 461
+    .line 552
     array-length v8, v7
 
     move v6, v2
@@ -2695,7 +3262,7 @@
 
     aget v5, v7, v6
 
-    .line 462
+    .line 553
     const/16 v3, 0xfa
 
     mul-int/lit8 v4, v5, 0xa
@@ -2704,14 +3271,14 @@
 
     invoke-static/range {v0 .. v5}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->block(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;IIIII)Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 461
+    .line 552
     add-int/lit8 v3, v6, 0x1
 
     move v6, v3
 
     goto :goto_f
 
-    .line 464
+    .line 555
     :cond_20
     const-wide/16 v6, 0x0
 
@@ -2723,10 +3290,10 @@
 
     invoke-static/range {v2 .. v7}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensPrograms;->fill(Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;DD)V
 
-    .line 465
+    .line 556
     return-void
 
-    .line 460
+    .line 551
     nop
 
     :array_2a
@@ -2748,7 +3315,7 @@
     .prologue
     const/16 v8, 0x14
 
-    .line 339
+    .line 374
     const/16 v0, 0x96
 
     invoke-static {v0, p2}, Ljava/lang/Math;->min(II)I
@@ -2759,7 +3326,7 @@
 
     move-result v1
 
-    .line 340
+    .line 375
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok;->sections:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -2779,7 +3346,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;
 
-    .line 341
+    .line 376
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->blocks:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -2799,7 +3366,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 342
+    .line 377
     iget v4, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;->impulse:I
 
     int-to-double v4, v4
@@ -2824,7 +3391,7 @@
 
     long-to-int v4, v4
 
-    .line 343
+    .line 378
     invoke-static {v1, v4}, Ljava/lang/Math;->min(II)I
 
     move-result v4
@@ -2837,7 +3404,7 @@
 
     goto :goto_24
 
-    .line 346
+    .line 381
     :cond_4c
     return-object p0
 .end method

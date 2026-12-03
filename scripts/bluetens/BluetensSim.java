@@ -515,6 +515,82 @@ public final class BluetensSim {
                 com.isaigu.gymapp.wearable.face.FaceArt.ZM_R, 2) == BluetensPrograms.AUSSIE, "aussie: the studio's file");
     }
 
+    /**
+     * Face Sculpt's pad files (docs/xems-face.md §15): the cheeks 15 min (drainage 5 · lift 9 · let-go 1), the chin 25 min
+     * (drainage 5 · firming 19 · let-go 1); one pulse width for all (100 µs — one strength found in the drainage holds),
+     * ≥ 20 Hz, the pump 1 : 2, the lift 3 : 6, the chin 4 : 8; the stages on the studio's clock see the lift at minute 6
+     * and the chin still working at minute 20; the wave (chin first, cheeks 1.5 s later) and the width stepper.
+     */
+    static void faceSculpt() {
+        com.isaigu.gymapp.wearable.face.FaceProgram fp = com.isaigu.gymapp.wearable.face.FaceProgram.get(
+                com.isaigu.gymapp.wearable.face.FaceProgram.SCULPT);
+        check(fp.id == com.isaigu.gymapp.wearable.face.FaceProgram.SCULPT, "sculpt: the procedure exists");
+        check(com.isaigu.gymapp.wearable.face.FaceProgram.sculptMs() == 25 * 60000L, "sculpt: 25 min");
+        long[] want = {15 * 60000L, 15 * 60000L, 25 * 60000L};
+        for (int i = 0; i < BluetensPrograms.SCULPT.length; i++) {
+            int f = BluetensPrograms.SCULPT[i];
+            BluetensLok lok = BluetensPrograms.build(f, 25);
+            String tag = BluetensPrograms.fileName(f, 25);
+            BluetensLok back = BluetensLok.parse(lok.build());
+            check(Math.abs(back.ms() - lok.ms()) < 1, tag + ": round trip");
+            check(Math.abs(back.ms() - want[i]) <= 15000, tag + ": length " + back.ms() / 60000 + " min");
+            check(lok.build().length() < 2000, tag + ": small file");
+            check(tag.length() <= 8, tag + ": file name");
+            double fused = 0;
+            for (BluetensLok.Section sec : back.sections) {
+                for (BluetensLok.Block b : sec.blocks) {
+                    double hz = b.freq10 / 10.0;
+                    check(hz >= BluetensPrograms.FACE_HZ_MIN && hz <= 70, tag + ": rate " + hz);
+                    check(b.impulse <= BluetensPrograms.FACE_US, tag + ": width " + b.impulse);
+                    fused += 1000.0 / hz * b.cluster;
+                    if (b.interval > 0) {
+                        if (b.interval >= 1000 && fused > 500) {
+                            boolean chin = f == BluetensPrograms.SCULPT_CHIN && fused > 3500;
+                            check(b.interval >= (chin ? 2 * fused - 100 : 2 * fused - 100), tag + ": rest " + b.interval
+                                    + " ≥ 2× the hold " + Math.round(fused));
+                            check(fused <= 4100, tag + ": a hold ≤ 4 s (" + Math.round(fused) + ")");
+                        }
+                        fused = 0;
+                    }
+                }
+            }
+            com.isaigu.gymapp.wearable.face.FaceTimeline t = com.isaigu.gymapp.wearable.face.FaceTimeline.of(lok,
+                    BluetensPrograms.FACE_US, com.isaigu.gymapp.wearable.face.FaceProgram.SCULPT_STAGES);
+            check(t.at(60000).phase == 0 && t.at(6 * 60000).phase == 1, tag + ": stages on the clock");
+            int hz6 = 0;
+            for (long ms = 6 * 60000; ms < 6 * 60000 + 12000; ms += 250) {
+                hz6 = Math.max(hz6, t.at(ms).hz);
+            }
+            check(hz6 == (f == BluetensPrograms.SCULPT_CHIN ? 30 : 70), tag + ": minute 6 runs " + hz6 + " Hz");
+            if (f == BluetensPrograms.SCULPT_CHIN) {
+                boolean on = false;
+                for (long ms = 20 * 60000; ms < 20 * 60000 + 13000; ms += 250) {
+                    on |= t.at(ms).on;
+                }
+                check(on && t.at(20 * 60000).phase == 2, "sculpt chin: works under the mask");
+            } else {
+                check(t.at(16 * 60000).done || !t.at(16 * 60000).on, tag + ": the cheeks are free when the mask goes on");
+            }
+            BluetensLok w = BluetensPrograms.withWidth(BluetensPrograms.build(f, 25), BluetensPrograms.FACE_US, 60);
+            check(Math.abs(w.ms() - lok.ms()) < 0.5, tag + ": the width stepper keeps the length");
+        }
+        int sp = com.isaigu.gymapp.wearable.face.FaceProgram.SCULPT;
+        check(BluetensPrograms.faceFile(sp, com.isaigu.gymapp.wearable.face.FaceArt.CHIN, 3) == BluetensPrograms.SCULPT_CHIN
+                && BluetensPrograms.faceFile(sp, com.isaigu.gymapp.wearable.face.FaceArt.ZM_L, 3) == BluetensPrograms.SCULPT_CHEEK_B
+                && BluetensPrograms.faceFile(sp, com.isaigu.gymapp.wearable.face.FaceArt.ZM_L, 2) == BluetensPrograms.SCULPT_CHEEK
+                && BluetensPrograms.faceFile(sp, com.isaigu.gymapp.wearable.face.FaceArt.ZM_R, 2) == BluetensPrograms.SCULPT_CHEEK_B,
+                "sculpt: the wave (chin first; two pads — the cheeks take turns)");
+        check(com.isaigu.gymapp.wearable.face.FaceProgram.sculptStage(4 * 60000) == 0
+                && com.isaigu.gymapp.wearable.face.FaceProgram.sculptStage(14 * 60000) == 1
+                && com.isaigu.gymapp.wearable.face.FaceProgram.sculptStage(16 * 60000) == 2
+                && com.isaigu.gymapp.wearable.face.FaceProgram.sculptStageLeft(14 * 60000) == 60000, "sculpt: the studio's clock");
+        boolean inList = false;
+        for (int p : BluetensPrograms.ALL) {
+            inList |= p == BluetensPrograms.SCULPT_CHEEK || p == BluetensPrograms.SCULPT_CHIN;
+        }
+        check(!inList, "sculpt: its files are the studio's only");
+    }
+
     static void liveSwap() {
         for (int variant = 0; variant < 3; variant++) {
             Pad pad = new Pad();
@@ -815,6 +891,7 @@ public final class BluetensSim {
         liveSwap();
         faceWidth();
         faceAussie();
+        faceSculpt();
         File out = new File(a.length > 0 ? a[0] : ".");
         programs(out);
         manual(out);

@@ -142,6 +142,10 @@ public final class FaceStudio {
         TextView stopBtn;
         TextView statusLine;
         TextView widthValue;
+        /** Face Sculpt: what the hands do now (the run), and the stage it was last drawn for (−1 = none yet). */
+        TextView stageCard;
+        int stageShown = -1;
+        boolean soonShown;
         final int[] lastShown = new int[12];
 
         Studio(Activity a, FaceDevice dev, int program) {
@@ -745,6 +749,7 @@ public final class FaceStudio {
             switch (program) {
                 case FaceProgram.LIFT:
                 case FaceProgram.AUSSIE: return stats().week >= 3 ? 20 : 10;
+                case FaceProgram.SCULPT: return (int) (FaceProgram.sculptMs() / 60000);
                 case FaceProgram.RELAX: return 20;
                 case FaceProgram.JAW_RELAX: return 15;
                 default: return 10;
@@ -759,7 +764,9 @@ public final class FaceStudio {
             r.setGravity(Gravity.CENTER_VERTICAL);
             ring = new FaceRing(a);
             ring.setColors(XemsUi.ACCENT, 0xFFFF6F91, XemsUi.TEXT, XemsUi.MUTED, XemsUi.alpha(XemsUi.MUTED, 0x30));
-            ring.setWords(new String[] {tr("Включване", "Wake-up"), prog().name(b), tr("Отпускане", "Let go")},
+            boolean sculpt = prog().id == FaceProgram.SCULPT;
+            ring.setWords(sculpt ? new String[] {FaceProgram.sculptStageName(0, b), FaceProgram.sculptStageName(1, b),
+                    FaceProgram.sculptStageName(2, b)} : new String[] {tr("Включване", "Wake-up"), prog().name(b), tr("Отпускане", "Let go")},
                     tr("СТЯГАНЕ", "HOLD"), tr("ОТДИХ", "REST"), tr("ПАУЗА", "PAUSED"));
             if (prog().sensory) {
                 ring.setSteady(prog().id == FaceProgram.RELAX ? tr("НЕЖЕН ТОК", "GENTLE CURRENT") : tr("ПОТУПВАНЕ", "TAPPING"));
@@ -771,6 +778,14 @@ public final class FaceStudio {
             side.addView(statusLine);
             r.addView(side, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             right.addView(r, XemsUi.matchWrap(a, 8));
+            stageCard = null;
+            stageShown = -1;
+            soonShown = false;
+            if (sculpt) {
+                stageCard = XemsUi.text(a, "", 17, XemsUi.TEXT, true);
+                stageCard.setPadding(dp(16), dp(14), dp(16), dp(14));
+                right.addView(stageCard, XemsUi.matchWrap(a, 12));
+            }
             right.addView(strengthRow(), XemsUi.matchWrap(a, 16));
             if (dev.canPause()) {
                 pauseBtn = XemsUi.button(a, tr("❚❚  Пауза", "❚❚  Pause"), XemsUi.SECONDARY);
@@ -983,9 +998,47 @@ public final class FaceStudio {
                     stopBtn.setText(dev.stopLabel(b));
                 }
                 hint.setText(prog().runHint(st.on, b));
+                if (stageCard != null) {
+                    sculptStage(st, b);
+                }
                 if (dev.finished()) {
                     toDone();
                 }
+            }
+        }
+
+        /**
+         * Face Sculpt's card: the stage and what to do — redrawn when the stage changes (a tone, the card's colour
+         * flips) and once a minute before the mask, so the hands are ready.
+         */
+        void sculptStage(FaceTimeline.State st, boolean b) {
+            int stage = st.phase;
+            long left = FaceProgram.sculptStageLeft(st.elapsedMs);
+            boolean soon = stage == FaceProgram.SCULPT_LIFT && left <= 60000;
+            if (stage == stageShown && soon == soonShown) {
+                return;
+            }
+            boolean chin = dev instanceof com.isaigu.gymapp.wearable.bluetens.BluetensFace
+                    && ((com.isaigu.gymapp.wearable.bluetens.BluetensFace) dev).chinChannel() >= 0;
+            int tint = stage == FaceProgram.SCULPT_LIGHT ? 0xFFFF3B4E : soon ? XemsUi.AMBER : prog().tint;
+            stageCard.setText((stage + 1) + " · " + FaceProgram.sculptStageName(stage, b).toUpperCase() + "\n"
+                    + FaceProgram.sculptDo(stage, left, chin, b));
+            stageCard.setBackgroundDrawable(XemsUi.rounded(XemsUi.alpha(tint, 0x26), dp(16), XemsUi.alpha(tint, 0xAA), dp(2)));
+            if (stageShown >= 0 && (stage != stageShown || soon)) {
+                beep(stage == FaceProgram.SCULPT_LIGHT);
+            }
+            stageShown = stage;
+            soonShown = soon;
+        }
+
+        /** A short tone at a stage change (two for the mask): the hands may be busy, the eyes elsewhere. */
+        void beep(boolean twice) {
+            try {
+                android.media.ToneGenerator g = new android.media.ToneGenerator(android.media.AudioManager.STREAM_NOTIFICATION, 90);
+                g.startTone(twice ? android.media.ToneGenerator.TONE_PROP_BEEP2 : android.media.ToneGenerator.TONE_PROP_BEEP, 400);
+                main.postDelayed(new ToneEnd(g), 800);
+            } catch (Throwable t) {
+                XemsGuard.report("FaceStudio.beep", t);
             }
         }
 
@@ -1111,6 +1164,8 @@ public final class FaceStudio {
             s.placing = v.step == PLACE;
             s.muscle = true;
             s.drain = p.id == FaceProgram.DRAIN;
+            s.light = 0;
+            s.maskZone = -1;
             s.sensory = p.sensory;
             s.small = xems;
             s.outline = v.step == RUN || v.step == STRENGTH;
@@ -1134,6 +1189,10 @@ public final class FaceStudio {
                         // the cheeks, then the chin: 3 s each
                         long t = (long) (s.t * 1000) + (sites[k] == FaceArt.CHIN ? 3000 : 0);
                         lv = FaceTimeline.cycle(t, 3, 3, 500, 500, p.hz).level * 0.85f;
+                    } else if (p.id == FaceProgram.SCULPT) {
+                        // the preview: the lift's beat under the mask's light
+                        s.light = v.step == PICK ? 0.7f : 0f;
+                        lv = FaceTimeline.cycle((long) (s.t * 1000), p.onS, p.offS, 500, 500, p.hz).level * 0.85f;
                     } else if (p.id == FaceProgram.DRAIN) {
                         // the wave: each site a little later than the one before
                         lv = FaceTimeline.cycle((long) (s.t * 1000) - k * 600L, 1, 2, 300, 300, p.hz).level * 0.85f;
@@ -1153,6 +1212,20 @@ public final class FaceStudio {
             }
             if (!v.dev.active()) {
                 return;
+            }
+            if (p.id == FaceProgram.SCULPT && v.step == RUN) {
+                s.drain = st.phase == FaceProgram.SCULPT_DRAIN;
+                s.light = st.phase == FaceProgram.SCULPT_LIGHT ? 1f : 0f;
+                if (st.phase == FaceProgram.SCULPT_LIGHT) {
+                    // the mask's EMS walks its zones (3 s each, as Silk'n describes it): the pair at work glows
+                    s.maskZone = FaceArt.maskZoneAt(st.elapsedMs - FaceProgram.SCULPT_STAGES[0] - FaceProgram.SCULPT_STAGES[1]);
+                    // the cheeks are free under the mask: only the chin's pad stays on the picture
+                    for (int k = 0; k < sites.length; k++) {
+                        if (sites[k] != FaceArt.CHIN) {
+                            s.on[sites[k]] = false;
+                        }
+                    }
+                }
             }
             for (int ch = 0; ch < v.dev.channels(); ch++) {
                 float lv = v.dev.level(ch, now);
@@ -1177,6 +1250,24 @@ public final class FaceStudio {
     }
 
     // ================================================================ listeners (named: dx-safe)
+
+    /** Releases the tone generator after its beep. */
+    static final class ToneEnd implements Runnable {
+        private final android.media.ToneGenerator g;
+
+        ToneEnd(android.media.ToneGenerator g) {
+            this.g = g;
+        }
+
+        @Override
+        public void run() {
+            try {
+                g.release();
+            } catch (Throwable t) {
+                XemsGuard.report("FaceStudio.toneEnd", t);
+            }
+        }
+    }
 
     static final class Tick implements Runnable {
         private final Studio v;

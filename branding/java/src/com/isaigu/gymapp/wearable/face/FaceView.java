@@ -227,6 +227,17 @@ public final class FaceView extends View {
                 fill(c, accent, a * 0.25f);
                 stroke(c, accent, a, 3f * scale);
                 return;
+            case FaceArt.LIGHT:
+                // the LED mask: its own warm red, whatever the theme's accent
+                if (p.fill) {
+                    fill(c, 0xFFFF3B4E, a);
+                } else {
+                    stroke(c, 0xFFFF8A95, a, 3f * scale * p.width);
+                }
+                return;
+            case FaceArt.MASK_EMS:
+                stroke(c, 0xFFE9EEF2, a, 3.2f * scale * p.width);
+                return;
             case FaceArt.CORNER:
                 paint.setStyle(Paint.Style.STROKE);
                 paint.setColor(0xFFFFFFFF);

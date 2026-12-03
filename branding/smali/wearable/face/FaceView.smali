@@ -244,9 +244,9 @@
 
     const/high16 v6, 0x437f0000    # 255.0f
 
-    const/high16 v5, 0x40400000    # 3.0f
+    const/4 v5, -0x1
 
-    const/4 v4, -0x1
+    const/high16 v4, 0x40400000    # 3.0f
 
     .line 173
     const/4 v0, 0x0
@@ -270,7 +270,7 @@
 
     if-gtz v0, :cond_1d
 
-    .line 241
+    .line 252
     :cond_1c
     :goto_1c
     return-void
@@ -399,11 +399,11 @@
     .line 191
     iget v1, p2, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->role:I
 
-    packed-switch v1, :pswitch_data_166
+    packed-switch v1, :pswitch_data_190
 
-    .line 239
+    .line 250
     :pswitch_8f
-    invoke-direct {p0, p1, v4, v2, v0}, Lcom/isaigu/gymapp/wearable/face/FaceView;->stroke(Landroid/graphics/Canvas;IFF)V
+    invoke-direct {p0, p1, v5, v2, v0}, Lcom/isaigu/gymapp/wearable/face/FaceView;->stroke(Landroid/graphics/Canvas;IFF)V
 
     goto :goto_1c
 
@@ -548,7 +548,7 @@
 
     iget v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->scale:F
 
-    mul-float/2addr v1, v5
+    mul-float/2addr v1, v4
 
     invoke-direct {p0, p1, v0, v2, v1}, Lcom/isaigu/gymapp/wearable/face/FaceView;->stroke(Landroid/graphics/Canvas;IFF)V
 
@@ -570,7 +570,7 @@
 
     .line 221
     :pswitch_11b
-    invoke-direct {p0, p1, v4, v2}, Lcom/isaigu/gymapp/wearable/face/FaceView;->fill(Landroid/graphics/Canvas;IF)V
+    invoke-direct {p0, p1, v5, v2}, Lcom/isaigu/gymapp/wearable/face/FaceView;->fill(Landroid/graphics/Canvas;IF)V
 
     goto/16 :goto_1c
 
@@ -580,7 +580,7 @@
 
     iget v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->scale:F
 
-    mul-float/2addr v1, v5
+    mul-float/2addr v1, v4
 
     invoke-direct {p0, p1, v0, v2, v1}, Lcom/isaigu/gymapp/wearable/face/FaceView;->stroke(Landroid/graphics/Canvas;IFF)V
 
@@ -599,26 +599,73 @@
 
     iget v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->scale:F
 
-    mul-float/2addr v1, v5
+    mul-float/2addr v1, v4
 
     invoke-direct {p0, p1, v0, v2, v1}, Lcom/isaigu/gymapp/wearable/face/FaceView;->stroke(Landroid/graphics/Canvas;IFF)V
 
     goto/16 :goto_1c
 
-    .line 231
+    .line 232
     :pswitch_13b
+    iget-boolean v0, p2, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->fill:Z
+
+    if-eqz v0, :cond_147
+
+    .line 233
+    const v0, -0xc4b2
+
+    invoke-direct {p0, p1, v0, v2}, Lcom/isaigu/gymapp/wearable/face/FaceView;->fill(Landroid/graphics/Canvas;IF)V
+
+    goto/16 :goto_1c
+
+    .line 235
+    :cond_147
+    const/16 v0, -0x756b
+
+    iget v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->scale:F
+
+    mul-float/2addr v1, v4
+
+    iget v3, p2, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->width:F
+
+    mul-float/2addr v1, v3
+
+    invoke-direct {p0, p1, v0, v2, v1}, Lcom/isaigu/gymapp/wearable/face/FaceView;->stroke(Landroid/graphics/Canvas;IFF)V
+
+    goto/16 :goto_1c
+
+    .line 239
+    :pswitch_154
+    const v0, -0x16110e
+
+    const v1, 0x404ccccd    # 3.2f
+
+    iget v3, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->scale:F
+
+    mul-float/2addr v1, v3
+
+    iget v3, p2, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->width:F
+
+    mul-float/2addr v1, v3
+
+    invoke-direct {p0, p1, v0, v2, v1}, Lcom/isaigu/gymapp/wearable/face/FaceView;->stroke(Landroid/graphics/Canvas;IFF)V
+
+    goto/16 :goto_1c
+
+    .line 242
+    :pswitch_165
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->paint:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 232
+    .line 243
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->paint:Landroid/graphics/Paint;
 
-    invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setColor(I)V
+    invoke-virtual {v0, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 233
+    .line 244
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->paint:Landroid/graphics/Paint;
 
     mul-float v1, v6, v2
@@ -629,7 +676,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 234
+    .line 245
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->paint:Landroid/graphics/Paint;
 
     const/high16 v1, 0x41900000    # 18.0f
@@ -640,20 +687,20 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 235
+    .line 246
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 236
-    invoke-direct {p0, p1, v4, v2}, Lcom/isaigu/gymapp/wearable/face/FaceView;->fill(Landroid/graphics/Canvas;IF)V
+    .line 247
+    invoke-direct {p0, p1, v5, v2}, Lcom/isaigu/gymapp/wearable/face/FaceView;->fill(Landroid/graphics/Canvas;IF)V
 
     goto/16 :goto_1c
 
     .line 191
-    :pswitch_data_166
+    :pswitch_data_190
     .packed-switch 0x6
         :pswitch_ce
         :pswitch_d9
@@ -666,8 +713,10 @@
         :pswitch_11b
         :pswitch_120
         :pswitch_8f
-        :pswitch_13b
+        :pswitch_165
         :pswitch_12a
+        :pswitch_13b
+        :pswitch_154
     .end packed-switch
 .end method
 
@@ -675,19 +724,19 @@
     .registers 8
 
     .prologue
-    .line 244
+    .line 255
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->paint:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 245
+    .line 256
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 246
+    .line 257
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->paint:Landroid/graphics/Paint;
 
     const/high16 v1, 0x437f0000    # 255.0f
@@ -710,14 +759,14 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 247
+    .line 258
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 248
+    .line 259
     return-void
 .end method
 
@@ -848,19 +897,19 @@
     .prologue
     const/high16 v4, 0x3f800000    # 1.0f
 
-    .line 251
+    .line 262
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->paint:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 252
+    .line 263
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 253
+    .line 264
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->paint:Landroid/graphics/Paint;
 
     const/high16 v1, 0x437f0000    # 255.0f
@@ -881,7 +930,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 254
+    .line 265
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->paint:Landroid/graphics/Paint;
 
     invoke-static {v4, p4}, Ljava/lang/Math;->max(FF)F
@@ -890,14 +939,14 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 255
+    .line 266
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 256
+    .line 267
     return-void
 .end method
 
@@ -905,33 +954,33 @@
     .registers 10
 
     .prologue
-    .line 259
+    .line 270
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
 
-    .line 260
+    .line 271
     const/4 v0, 0x0
 
     move v7, v0
 
-    .line 261
+    .line 272
     :goto_7
     array-length v0, p1
 
     if-ge v7, v0, :cond_8e
 
-    .line 262
+    .line 273
     aget v0, p1, v7
 
-    .line 263
+    .line 274
     const/4 v1, 0x0
 
     cmpl-float v1, v0, v1
 
     if-nez v1, :cond_2a
 
-    .line 264
+    .line 275
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->path:Landroid/graphics/Path;
 
     add-int/lit8 v1, v7, 0x1
@@ -952,16 +1001,16 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 265
+    .line 276
     add-int/lit8 v0, v7, 0x3
 
     :goto_28
     move v7, v0
 
-    .line 276
+    .line 287
     goto :goto_7
 
-    .line 266
+    .line 277
     :cond_2a
     const/high16 v1, 0x3f800000    # 1.0f
 
@@ -969,7 +1018,7 @@
 
     if-nez v1, :cond_48
 
-    .line 267
+    .line 278
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->path:Landroid/graphics/Path;
 
     add-int/lit8 v1, v7, 0x1
@@ -990,12 +1039,12 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 268
+    .line 279
     add-int/lit8 v0, v7, 0x3
 
     goto :goto_28
 
-    .line 269
+    .line 280
     :cond_48
     const/high16 v1, 0x40000000    # 2.0f
 
@@ -1003,7 +1052,7 @@
 
     if-nez v0, :cond_86
 
-    .line 270
+    .line 281
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->path:Landroid/graphics/Path;
 
     add-int/lit8 v1, v7, 0x1
@@ -1056,23 +1105,23 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 271
+    .line 282
     add-int/lit8 v0, v7, 0x7
 
     goto :goto_28
 
-    .line 273
+    .line 284
     :cond_86
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceView;->path:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->close()V
 
-    .line 274
+    .line 285
     add-int/lit8 v0, v7, 0x1
 
     goto :goto_28
 
-    .line 277
+    .line 288
     :cond_8e
     return-void
 .end method

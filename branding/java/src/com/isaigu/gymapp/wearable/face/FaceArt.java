@@ -38,6 +38,10 @@ public final class FaceArt {
     public static final int CORNER = 17;
     /** A lymph node the drainage pumps towards. */
     public static final int FLOW = 18;
+    /** The LED mask's light (Face Sculpt's third stage): the mask's outline and its LEDs. */
+    public static final int LIGHT = 19;
+    /** One of the mask's 16 EMS electrodes (a silver ring; its zone's pair brighter while that zone works). */
+    public static final int MASK_EMS = 20;
 
     // path commands in a float[]: M x y | L x y | C x1 y1 x2 y2 x y | Z
     public static final float M = 0, L = 1, C = 2, Z = 3;
@@ -69,6 +73,10 @@ public final class FaceArt {
         public boolean sensory;
         /** The XEMS connector's small pads (12 × 16 mm) instead of the Bluetens / single-pair 16 × 19 mm. */
         public boolean small;
+        /** The LED mask is on (Face Sculpt's light stage), 0…1 — drawn under everything else. */
+        public float light;
+        /** The mask's EMS zone working now (0 eye · 1 cheekbone · 2 masseter · 3 mouth corner), −1 = none / unknown. */
+        public int maskZone = -1;
 
         public void clear() {
             for (int i = 0; i < SITES; i++) {
@@ -213,6 +221,9 @@ public final class FaceArt {
 
     public static List<Prim> compose(Scene s) {
         List<Prim> out = new ArrayList<Prim>();
+        if (s.light > 0) {
+            mask(out, s);
+        }
         if (s.nogo) {
             nogo(out, s);
         }
@@ -250,6 +261,130 @@ public final class FaceArt {
             }
         }
         return out;
+    }
+
+    /** The mask: centre, half sizes (the picture's face, forehead to chin). */
+    public static final float[] MASK_C = {600, 700};
+    public static final float MASK_RX = 310, MASK_RY = 345;
+
+    /**
+     * The LED mask over the face: a soft red veil with its outline and a grid of LEDs that breathe slowly — never over
+     * the eyes, the nose or the mouth (the mask's openings).
+     */
+    private static void mask(List<Prim> out, Scene s) {
+        float breathe = 0.75f + 0.25f * (float) Math.sin(s.t * 1.3f);
+        Prim veil = new Prim(LIGHT, maskOutline(), true);
+        veil.alpha = 0.16f * s.light * breathe;
+        out.add(veil);
+        Prim rim = new Prim(LIGHT, maskOutline(), false);
+        rim.alpha = 0.55f * s.light;
+        rim.width = 1.2f;
+        out.add(rim);
+        float step = 36f;
+        for (float y = MASK_C[1] - MASK_RY + step; y < MASK_C[1] + MASK_RY - step / 2; y += step) {
+            for (float x = MASK_C[0] - MASK_RX + step; x < MASK_C[0] + MASK_RX; x += step) {
+                if (!inMask(x, y, 0.9f) || openingAt(x, y)) {
+                    continue;
+                }
+                if (nearMaskEms(x, y, 22f)) {
+                    continue;
+                }
+                Prim led = new Prim(LIGHT, circle(x, y, 4.5f), true);
+                led.alpha = s.light * (0.55f + 0.35f * (float) Math.sin(s.t * 2f + x * 0.03f + y * 0.02f));
+                out.add(led);
+            }
+        }
+        maskEms(out, s);
+    }
+
+    /**
+     * The Silk'n LED EMS mask's 16 electrodes, 8 a side (the person's left here, mirrored for the right): read off the
+     * product photo (the 16 silver rings — scaled by the eyes' distance, mask eye line = picture eye line; the lateral ones pulled in
+     * a little: the flat photo vs the face's turning side) and grouped
+     * by the zones Silk'n names (masseter, mouth corners, cheeks, eye area — each 3 s, then 0.5 s off). The forehead
+     * has none. docs/xems-face.md §16.
+     */
+    public static final float[][] MASK_EMS_PTS = {
+            {870, 498}, {872, 592},          // eye area — beside the outer eye corner
+            {839, 671}, {764, 700},          // cheekbone — under the eye
+            {856, 760}, {812, 876},          // masseter — the side of the cheek to the jaw
+            {743, 826}, {718, 944}};         // mouth corner — beside and below it
+    /** The zone of each electrode above (0 eye · 1 cheekbone · 2 masseter · 3 mouth corner). */
+    public static final int[] MASK_EMS_ZONE = {0, 0, 1, 1, 2, 2, 3, 3};
+    public static final int MASK_ZONES = 4;
+    /** Silk'n's rhythm per zone: 3 s on, 0.5 s off, one zone after the other. */
+    public static final int MASK_ZONE_ON_MS = 3000, MASK_ZONE_OFF_MS = 500;
+
+    /** The mask's EMS zone {@code ms} into its EMS (as Silk'n describes the sequence; the real order is not published). */
+    public static int maskZoneAt(long ms) {
+        long per = MASK_ZONE_ON_MS + MASK_ZONE_OFF_MS;
+        long t = ((ms % (per * MASK_ZONES)) + per * MASK_ZONES) % (per * MASK_ZONES);
+        return t % per < MASK_ZONE_ON_MS ? (int) (t / per) : -1;
+    }
+
+    /** The 16 electrodes: rings on both sides; the working zone's pair glows. */
+    private static void maskEms(List<Prim> out, Scene s) {
+        for (int side = 0; side < 2; side++) {
+            for (int i = 0; i < MASK_EMS_PTS.length; i++) {
+                float x = side == 0 ? MASK_EMS_PTS[i][0] : 2 * AXIS - MASK_EMS_PTS[i][0];
+                float y = MASK_EMS_PTS[i][1];
+                boolean live = s.maskZone == MASK_EMS_ZONE[i];
+                if (live) {
+                    Prim g = new Prim(GLOW, circle(x, y, 20f), false);
+                    g.alpha = s.light;
+                    out.add(g);
+                }
+                Prim ring = new Prim(MASK_EMS, circle(x, y, 13f), false);
+                ring.alpha = s.light * (live ? 1f : 0.7f);
+                ring.width = live ? 1.6f : 1f;
+                out.add(ring);
+            }
+        }
+    }
+
+    /** Within {@code r} of one of the 16 electrodes (either side). */
+    public static boolean nearMaskEms(float x, float y, float r) {
+        for (float[] p : MASK_EMS_PTS) {
+            for (int side = 0; side < 2; side++) {
+                float px = side == 0 ? p[0] : 2 * AXIS - p[0];
+                if ((x - px) * (x - px) + (y - p[1]) * (y - p[1]) < r * r) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** The mask's outline: a superellipse (n = 3 — the mask is squarer than an oval: wide at the brow and the jaw). */
+    static float[] maskOutline() {
+        int k = 72;
+        float[] p = new float[k * 3 + 1];
+        for (int i = 0; i < k; i++) {
+            double a = 2 * Math.PI * i / k;
+            double c = Math.cos(a), sn = Math.sin(a);
+            p[i * 3] = i == 0 ? M : L;
+            p[i * 3 + 1] = MASK_C[0] + (float) (MASK_RX * Math.signum(c) * Math.pow(Math.abs(c), 2.0 / 3));
+            p[i * 3 + 2] = MASK_C[1] + (float) (MASK_RY * Math.signum(sn) * Math.pow(Math.abs(sn), 2.0 / 3));
+        }
+        p[k * 3] = Z;
+        return p;
+    }
+
+    /** Inside the mask's outline shrunk by {@code k} (1 = the outline). */
+    public static boolean inMask(float x, float y, float k) {
+        double ex = Math.abs((x - MASK_C[0]) / (MASK_RX * k)), ey = Math.abs((y - MASK_C[1]) / (MASK_RY * k));
+        return ex * ex * ex + ey * ey * ey < 1;
+    }
+
+    /** The mask's openings: the eyes, the nose, the mouth. */
+    public static boolean openingAt(float x, float y) {
+        float ax = Math.abs(x - AXIS);
+        float ex = (ax - Math.abs(EYE[0] - AXIS)) / 92f;
+        float ey = (y - EYE[1]) / 58f;
+        boolean eye = ex * ex + ey * ey <= 1f;
+        boolean nose = ax < 48 && y > 600 && y < 820;
+        boolean mouth = ax < Math.abs(MOUTH[0] - AXIS) + 20 && Math.abs(y - MOUTH[1]) < 40;
+        return eye || nose || mouth;
     }
 
     // ---------------------------------------------------------------- muscles

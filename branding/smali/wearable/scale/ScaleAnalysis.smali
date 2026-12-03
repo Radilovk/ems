@@ -1227,18 +1227,18 @@
 .end method
 
 .method focusZone(I)V
-    .registers 14
+    .registers 13
 
     .prologue
-    const/4 v5, 0x3
+    const/4 v2, 0x3
 
-    const/4 v6, -0x1
+    const/4 v5, -0x1
 
-    const/4 v4, 0x2
+    const/4 v1, 0x2
 
     const/4 v3, 0x1
 
-    const/4 v1, 0x0
+    const/4 v10, 0x0
 
     .line 431
     if-ltz p1, :cond_a
@@ -1257,24 +1257,24 @@
     iput p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->zone:I
 
     .line 435
-    iput v6, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->focused:I
+    iput v5, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->focused:I
 
     .line 436
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->tiles:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
-    move-result-object v2
+    move-result-object v4
 
     :cond_15
     :goto_15
-    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
     if-eqz v0, :cond_27
 
-    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
 
@@ -1284,7 +1284,7 @@
     if-eqz v0, :cond_15
 
     .line 438
-    invoke-virtual {p0, v0, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->mark(Landroid/widget/LinearLayout;Z)V
+    invoke-virtual {p0, v0, v10}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->mark(Landroid/widget/LinearLayout;Z)V
 
     goto :goto_15
 
@@ -1292,12 +1292,12 @@
     :cond_27
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->comp:Lcom/isaigu/gymapp/wearable/scale/ScaleViews$Composition;
 
-    invoke-virtual {v0, v6}, Lcom/isaigu/gymapp/wearable/scale/ScaleViews$Composition;->select(I)V
+    invoke-virtual {v0, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleViews$Composition;->select(I)V
 
     .line 442
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->path:Lcom/isaigu/gymapp/wearable/scale/ScaleViews$Path2Target;
 
-    iput-boolean v1, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleViews$Path2Target;->selected:Z
+    iput-boolean v10, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleViews$Path2Target;->selected:Z
 
     .line 443
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->path:Lcom/isaigu/gymapp/wearable/scale/ScaleViews$Path2Target;
@@ -1315,15 +1315,15 @@
 
     move-result-object v0
 
-    const-string v2, "\u041c\u0410\u0417\u041d\u0418\u041d\u0418"
+    const-string v4, "\u041c\u0410\u0417\u041d\u0418\u041d\u0418"
 
-    const-string v6, "FAT"
+    const-string v5, "FAT"
 
-    invoke-static {v2, v6}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v4, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v4
 
-    invoke-virtual {v0, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v0
 
@@ -1333,259 +1333,254 @@
     .line 446
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->zones:[Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;
 
-    aget-object v6, v0, p1
+    aget-object v5, v0, p1
 
     .line 447
     if-eq p1, v3, :cond_56
 
-    if-ne p1, v4, :cond_193
-
-    :cond_56
-    move v0, v3
+    if-ne p1, v1, :cond_56
 
     .line 448
-    :goto_57
-    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fGroup:Landroid/widget/TextView;
+    :cond_56
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fGroup:Landroid/widget/TextView;
 
-    const-string v7, "\u0417\u041e\u041d\u0410"
+    const-string v4, "\u0417\u041e\u041d\u0410"
 
-    const-string v8, "ZONE"
+    const-string v6, "ZONE"
 
-    invoke-static {v7, v8}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v4, v6}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v7
+    move-result-object v4
 
-    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 449
-    iget-object v7, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fTitle:Landroid/widget/TextView;
+    iget-object v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fTitle:Landroid/widget/TextView;
 
-    iget-boolean v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->bg:Z
+    iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->bg:Z
 
-    if-eqz v2, :cond_196
+    if-eqz v0, :cond_191
 
     invoke-static {p1}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zoneBg(I)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    :goto_6e
-    invoke-virtual {v7, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    :goto_6d
+    invoke-virtual {v4, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 450
-    iget-object v7, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fValue:Landroid/widget/TextView;
+    iget-object v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fValue:Landroid/widget/TextView;
 
-    iget-wide v8, v6, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musKg:D
+    iget-wide v6, v5, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musKg:D
+
+    invoke-static {v6, v7}, Ljava/lang/Double;->isNaN(D)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_197
+
+    const-string v0, "\u2014"
+
+    :goto_7c
+    invoke-virtual {v4, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 451
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fUnit:Landroid/widget/TextView;
+
+    const-string v4, " \u043a\u0433 \u043c\u0443\u0441\u043a\u0443\u043b\u043d\u0430 \u043c\u0430\u0441\u0430"
+
+    const-string v6, " kg muscle mass"
+
+    invoke-static {v4, v6}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 452
+    iget v0, v5, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musStatus:I
+
+    invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->status(I)V
+
+    .line 453
+    iget-object v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fSub:Landroid/widget/TextView;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v6, "\u043c\u0430\u0437\u043d\u0438\u043d\u0438 "
+
+    const-string v7, "fat "
+
+    invoke-static {v6, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    iget-wide v8, v5, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatKg:D
 
     invoke-static {v8, v9}, Ljava/lang/Double;->isNaN(D)Z
 
-    move-result v2
+    move-result v0
 
-    if-eqz v2, :cond_19c
+    if-eqz v0, :cond_19f
 
-    const-string v2, "\u2014"
+    const-string v0, "\u2014"
 
-    :goto_7d
-    invoke-virtual {v7, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 451
-    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fUnit:Landroid/widget/TextView;
-
-    const-string v7, " \u043a\u0433 \u043c\u0443\u0441\u043a\u0443\u043b\u043d\u0430 \u043c\u0430\u0441\u0430"
-
-    const-string v8, " kg muscle mass"
-
-    invoke-static {v7, v8}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v7
-
-    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 452
-    iget v2, v6, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musStatus:I
-
-    invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->status(I)V
-
-    .line 453
-    iget-object v7, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fSub:Landroid/widget/TextView;
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v8, "\u043c\u0430\u0437\u043d\u0438\u043d\u0438 "
-
-    const-string v9, "fat "
-
-    invoke-static {v8, v9}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v8
-
-    invoke-virtual {v2, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v8
-
-    iget-wide v10, v6, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatKg:D
-
-    invoke-static {v10, v11}, Ljava/lang/Double;->isNaN(D)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_1a4
-
-    const-string v2, "\u2014"
-
-    :goto_af
-    invoke-virtual {v8, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v7, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 454
-    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fSub:Landroid/widget/TextView;
-
-    invoke-virtual {v2, v1}, Landroid/widget/TextView;->setVisibility(I)V
-
-    .line 455
-    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fBarTitle:Landroid/widget/TextView;
-
-    const-string v7, "\u041c\u0423\u0421\u041a\u0423\u041b\u041d\u0410 \u041c\u0410\u0421\u0410 \u00b7 % \u041e\u0422 \u041d\u041e\u0420\u041c\u0410\u0422\u0410"
-
-    const-string v8, "MUSCLE MASS \u00b7 % OF NORM"
-
-    invoke-static {v7, v8}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v7
-
-    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 456
-    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fBarTitle:Landroid/widget/TextView;
-
-    invoke-virtual {v2, v1}, Landroid/widget/TextView;->setVisibility(I)V
-
-    .line 457
-    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fBar:Lcom/isaigu/gymapp/wearable/scale/ScaleViews$NormBar;
-
-    invoke-virtual {v2, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleViews$NormBar;->setVisibility(I)V
-
-    .line 458
-    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fBar:Lcom/isaigu/gymapp/wearable/scale/ScaleViews$NormBar;
-
-    iget-wide v8, v6, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musPct:D
-
-    iget-boolean v7, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->bg:Z
-
-    invoke-static {v8, v9, v0, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zoneMuscleNorm(DZZ)Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;
+    :goto_ae
+    invoke-virtual {v6, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    invoke-virtual {v2, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleViews$NormBar;->set(Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;)V
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v4, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 454
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fSub:Landroid/widget/TextView;
+
+    invoke-virtual {v0, v10}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 455
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fBarTitle:Landroid/widget/TextView;
+
+    const-string v4, "\u041c\u0423\u0421\u041a\u0423\u041b\u041d\u0410 \u041c\u0410\u0421\u0410 \u00b7 % \u041e\u0422 \u041d\u041e\u0420\u041c\u0410\u0422\u0410"
+
+    const-string v6, "MUSCLE MASS \u00b7 % OF NORM"
+
+    invoke-static {v4, v6}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 456
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fBarTitle:Landroid/widget/TextView;
+
+    invoke-virtual {v0, v10}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 457
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fBar:Lcom/isaigu/gymapp/wearable/scale/ScaleViews$NormBar;
+
+    invoke-virtual {v0, v10}, Lcom/isaigu/gymapp/wearable/scale/ScaleViews$NormBar;->setVisibility(I)V
+
+    .line 458
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fBar:Lcom/isaigu/gymapp/wearable/scale/ScaleViews$NormBar;
+
+    iget-boolean v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->bg:Z
+
+    invoke-static {v5, v4}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zoneMuscleNorm(Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;Z)Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Lcom/isaigu/gymapp/wearable/scale/ScaleViews$NormBar;->set(Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;)V
 
     .line 459
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fBar2Title:Landroid/widget/TextView;
 
-    const-string v2, "\u041c\u0410\u0417\u041d\u0418\u041d\u0418 \u00b7 % \u041e\u0422 \u041d\u041e\u0420\u041c\u0410\u0422\u0410"
+    const-string v4, "\u041c\u0410\u0417\u041d\u0418\u041d\u0418 \u00b7 % \u041e\u0422 \u041d\u041e\u0420\u041c\u0410\u0422\u0410"
 
-    const-string v7, "FAT \u00b7 % OF NORM"
+    const-string v6, "FAT \u00b7 % OF NORM"
 
-    invoke-static {v2, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v4, v6}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v4
 
-    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 460
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fBar2Title:Landroid/widget/TextView;
 
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
+    invoke-virtual {v0, v10}, Landroid/widget/TextView;->setVisibility(I)V
 
     .line 461
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fBar2:Lcom/isaigu/gymapp/wearable/scale/ScaleViews$NormBar;
 
-    invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleViews$NormBar;->setVisibility(I)V
+    invoke-virtual {v0, v10}, Lcom/isaigu/gymapp/wearable/scale/ScaleViews$NormBar;->setVisibility(I)V
 
     .line 462
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fBar2:Lcom/isaigu/gymapp/wearable/scale/ScaleViews$NormBar;
 
-    iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->bg:Z
+    iget-boolean v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->bg:Z
 
-    invoke-static {v6, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zoneFatNorm(Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;Z)Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;
+    invoke-static {v5, v4}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zoneFatNorm(Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;Z)Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;
 
-    move-result-object v1
+    move-result-object v4
 
-    invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleViews$NormBar;->set(Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;)V
+    invoke-virtual {v0, v4}, Lcom/isaigu/gymapp/wearable/scale/ScaleViews$NormBar;->set(Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;)V
 
     .line 463
-    const-string v1, ""
+    const-string v4, ""
 
     .line 464
-    if-eqz p1, :cond_1db
+    if-eqz p1, :cond_1d6
 
     .line 465
-    if-ne p1, v3, :cond_1c5
+    if-ne p1, v3, :cond_1c0
 
-    move v0, v4
+    move v0, v1
 
     .line 468
-    :goto_10c
-    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->zones:[Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;
+    :goto_109
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->zones:[Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;
 
-    aget-object v0, v2, v0
+    aget-object v0, v1, v0
 
-    iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musKg:D
+    iget-wide v0, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musKg:D
 
     .line 469
-    invoke-static {v4, v5}, Ljava/lang/Double;->isNaN(D)Z
+    invoke-static {v0, v1}, Ljava/lang/Double;->isNaN(D)Z
 
-    move-result v0
+    move-result v2
 
-    if-nez v0, :cond_1de
+    if-nez v2, :cond_1d9
 
-    iget-wide v8, v6, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musKg:D
+    iget-wide v6, v5, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musKg:D
 
-    invoke-static {v8, v9}, Ljava/lang/Double;->isNaN(D)Z
+    invoke-static {v6, v7}, Ljava/lang/Double;->isNaN(D)Z
 
-    move-result v0
+    move-result v2
 
-    if-nez v0, :cond_1de
+    if-nez v2, :cond_1d9
 
-    iget-wide v8, v6, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musKg:D
+    iget-wide v6, v5, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musKg:D
 
-    invoke-static {v4, v5, v8, v9}, Ljava/lang/Math;->max(DD)D
+    invoke-static {v0, v1, v6, v7}, Ljava/lang/Math;->max(DD)D
 
-    move-result-wide v8
+    move-result-wide v6
 
-    const-wide/16 v10, 0x0
+    const-wide/16 v8, 0x0
 
-    cmpl-double v0, v8, v10
+    cmpl-double v2, v6, v8
 
-    if-lez v0, :cond_1de
+    if-lez v2, :cond_1d9
 
     .line 470
-    iget-wide v0, v6, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musKg:D
+    iget-wide v6, v5, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musKg:D
 
-    sub-double/2addr v0, v4
+    sub-double/2addr v6, v0
 
-    invoke-static {v0, v1}, Ljava/lang/Math;->abs(D)D
+    invoke-static {v6, v7}, Ljava/lang/Math;->abs(D)D
+
+    move-result-wide v6
+
+    iget-wide v8, v5, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musKg:D
+
+    invoke-static {v0, v1, v8, v9}, Ljava/lang/Math;->max(DD)D
 
     move-result-wide v0
 
-    iget-wide v8, v6, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musKg:D
+    div-double v0, v6, v0
 
-    invoke-static {v4, v5, v8, v9}, Ljava/lang/Math;->max(DD)D
+    const-wide/high16 v6, 0x4059000000000000L    # 100.0
 
-    move-result-wide v4
-
-    div-double/2addr v0, v4
-
-    const-wide/high16 v4, 0x4059000000000000L    # 100.0
-
-    mul-double/2addr v0, v4
+    mul-double/2addr v0, v6
 
     .line 471
     new-instance v2, Ljava/lang/StringBuilder;
@@ -1594,9 +1589,9 @@
 
     const-string v4, "\u0420\u0430\u0437\u043b\u0438\u043a\u0430 \u0441 \u0434\u0440\u0443\u0433\u0430\u0442\u0430 \u0441\u0442\u0440\u0430\u043d\u0430: "
 
-    const-string v5, "Difference to the other side: "
+    const-string v6, "Difference to the other side: "
 
-    invoke-static {v4, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v4, v6}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
@@ -1606,9 +1601,9 @@
 
     invoke-static {v0, v1}, Ljava/lang/Math;->round(D)J
 
-    move-result-wide v4
+    move-result-wide v6
 
-    invoke-virtual {v2, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v6, v7}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
@@ -1619,11 +1614,11 @@
     move-result-object v2
 
     .line 472
-    const-wide/high16 v4, 0x4018000000000000L    # 6.0
+    const-wide/high16 v6, 0x4018000000000000L    # 6.0
 
-    cmpl-double v0, v0, v4
+    cmpl-double v0, v0, v6
 
-    if-ltz v0, :cond_1d2
+    if-ltz v0, :cond_1cd
 
     const-string v0, " \u2014 \u043d\u0430\u0434 \u043d\u043e\u0440\u043c\u0430\u0442\u0430 (\u0434\u043e 6 %)."
 
@@ -1634,7 +1629,7 @@
     move-result-object v0
 
     .line 473
-    :goto_16a
+    :goto_168
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -1644,7 +1639,7 @@
     move-result-object v0
 
     .line 478
-    :goto_172
+    :goto_170
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fWhat:Landroid/widget/TextView;
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -1660,7 +1655,7 @@
 
     move-result-object v4
 
-    iget v0, v6, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musStatus:I
+    iget v0, v5, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musStatus:I
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->statusColor(I)I
 
@@ -1679,88 +1674,82 @@
 
     goto/16 :goto_a
 
-    :cond_193
-    move v0, v1
-
-    .line 447
-    goto/16 :goto_57
-
     .line 449
-    :cond_196
+    :cond_191
     invoke-static {p1}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zoneEn(I)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    goto/16 :goto_6e
+    goto/16 :goto_6d
 
     .line 450
-    :cond_19c
-    iget-wide v8, v6, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musKg:D
+    :cond_197
+    iget-wide v6, v5, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musKg:D
+
+    invoke-static {v6, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->one(D)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto/16 :goto_7c
+
+    .line 453
+    :cond_19f
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget-wide v8, v5, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatKg:D
 
     invoke-static {v8, v9}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->one(D)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v7
 
-    goto/16 :goto_7d
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 453
-    :cond_1a4
-    new-instance v2, Ljava/lang/StringBuilder;
+    move-result-object v0
 
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v7, " \u043a\u0433"
 
-    iget-wide v10, v6, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatKg:D
+    const-string v8, " kg"
 
-    invoke-static {v10, v11}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->one(D)Ljava/lang/String;
+    invoke-static {v7, v8}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v9
+    move-result-object v7
 
-    invoke-virtual {v2, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v2
+    move-result-object v0
 
-    const-string v9, " \u043a\u0433"
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    const-string v10, " kg"
+    move-result-object v0
 
-    invoke-static {v9, v10}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v9
-
-    invoke-virtual {v2, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    goto/16 :goto_af
+    goto/16 :goto_ae
 
     .line 465
-    :cond_1c5
-    if-ne p1, v4, :cond_1ca
+    :cond_1c0
+    if-ne p1, v1, :cond_1c5
 
     move v0, v3
 
     .line 466
-    goto/16 :goto_10c
+    goto/16 :goto_109
 
-    :cond_1ca
-    if-ne p1, v5, :cond_1cf
+    :cond_1c5
+    if-ne p1, v2, :cond_1ca
 
     const/4 v0, 0x4
 
-    goto/16 :goto_10c
+    goto/16 :goto_109
 
-    :cond_1cf
-    move v0, v5
+    :cond_1ca
+    move v0, v2
 
     .line 467
-    goto/16 :goto_10c
+    goto/16 :goto_109
 
     .line 473
-    :cond_1d2
+    :cond_1cd
     const-string v0, " \u2014 \u0432 \u043d\u043e\u0440\u043c\u0430\u0442\u0430."
 
     const-string v1, " \u2014 within normal."
@@ -1769,18 +1758,18 @@
 
     move-result-object v0
 
-    goto :goto_16a
+    goto :goto_168
 
     .line 476
-    :cond_1db
+    :cond_1d6
     const-string v0, ""
 
-    goto :goto_172
+    goto :goto_170
 
-    :cond_1de
-    move-object v0, v1
+    :cond_1d9
+    move-object v0, v4
 
-    goto :goto_172
+    goto :goto_170
 .end method
 
 .method footer()V

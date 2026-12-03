@@ -901,7 +901,7 @@
 
     .line 190
     :cond_121
-    invoke-static {v0, p2, p4}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->ofNormal(Lorg/json/JSONObject;ZI)[[D
+    invoke-static {v0, p2, p3, p4}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->ofNormal(Lorg/json/JSONObject;ZII)[[D
 
     move-result-object v0
 

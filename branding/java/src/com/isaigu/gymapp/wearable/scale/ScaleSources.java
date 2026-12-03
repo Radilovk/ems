@@ -87,6 +87,13 @@ public final class ScaleSources {
                 "FFMI and FMI — why a muscular person is not \"overweight\" and a lean woman not \"in deficit\".",
                 "Schutz Y, Kyle UUG, Pichard C. Int J Obes 2002;26:953–960",
                 "5 635 души, 18–98 г.", "5,635 adults aged 18–98", 5635, "10.1038/sj.ijo.0802037"));
+        s.add(new Source(T_STUDY, "Колко мускули носи по-тежкото тяло", "How much muscle a heavier body carries",
+                "Излишното тегло е около ¾ мазнини и ¼ безмастна маса — затова нормата на мускулите расте с теглото "
+                        + "и пълен човек не е „с отлични мускули“ само защото е тежък.",
+                "Excess weight is about ¾ fat and ¼ fat-free mass — so the muscle norm grows with the weight and a "
+                        + "heavy body is not \"excellent muscle\" for its weight alone.",
+                "Webster JD, Hesp R, Garrow JS. Hum Nutr Clin Nutr 1984;38:299–306",
+                "104 жени · плътност, вода, калий", "104 women · density, water, potassium", 104, ""));
         s.add(new Source(T_STUDY, "Граници за наднормено и затлъстяване", "Overweight and obesity limits",
                 "Праговете на мазнините спрямо ръста (FMI) — по национална извадка, не по ИТМ.",
                 "The fat-for-height (FMI) limits — from a national sample, not from BMI.",

@@ -455,7 +455,7 @@ final class ScaleAnalysis implements ScaleViews.OnSegment {
         fBarTitle.setText(tr("МУСКУЛНА МАСА · % ОТ НОРМАТА", "MUSCLE MASS · % OF NORM"));
         fBarTitle.setVisibility(View.VISIBLE);
         fBar.setVisibility(View.VISIBLE);
-        fBar.set(ScaleDetail.zoneMuscleNorm(z.musPct, arm, bg));
+        fBar.set(ScaleDetail.zoneMuscleNorm(z, bg));
         fBar2Title.setText(tr("МАЗНИНИ · % ОТ НОРМАТА", "FAT · % OF NORM"));
         fBar2Title.setVisibility(View.VISIBLE);
         fBar2.setVisibility(View.VISIBLE);

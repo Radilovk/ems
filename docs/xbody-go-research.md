@@ -1,0 +1,86 @@
+# XBody Go — how the Bluetooth battery unit (Actiwear G2) drives the suit, and what to look for
+
+Purpose: before any capture, know the target. This is the profile of the data we expect, built from the FDA 510(k)
+filings (K221200, K242926, K190038), the XBody accessory pages, and — the biggest head start — the **already
+decoded Newave protocol** (`docs/xbody-protocol.md`), because the Go app ("Actiwave Personal Trainer" 5.x) is the
+same Qt code base as the Newave unit (3.2.0), only the link to the stimulator is BLE instead of a serial cable.
+
+## 1. The system
+```
+Surface Go 2 (Windows)                 Actiwear G2 (battery, on the suit)          Suit electrodes
+  "Actiwave Personal Trainer" 5.x  ──BLE──▶  stimulator board + Li-ion 4×3.7V  ──wires/magnets──▶  body zones
+     (trainer UI, the brain)                 (dumb executor of frames)
+```
+- One tablet drives **up to 6 Actiwear G2** at once (group training). So on air we expect **one BLE link per unit**,
+  each addressed separately (6 connections, or one with a unit id in the frame).
+- Pairing is **NFC, one touch** (tablet taps the unit) — the NFC tap most likely hands over the BLE address / a
+  bond key, then the real control runs over BLE. **Look at what the NFC tap writes** — it may carry the pairing
+  secret we need to connect from Android.
+- Actiwear G2 size 1.96×1.96×0.98 in. The unit is a **dumb executor**: like Newave, the tablet runs the whole
+  impulse/pause clock and streams the full state continuously; the unit just applies it. Expect a **periodic write
+  (~20–50 ms)** carrying the live per-channel output, not one-shot commands.
+
+## 2. Electrical envelope (the numbers we expect inside the frames)
+From K242926 / K221200 (subject = Go/Pro, Actiwear G2):
+- Waveform: **symmetric biphasic rectangular**.
+- Frequency: **1–150 Hz** (Newave serial field `tp = (int)(1000/Hz)`; expect the same period encoding, or raw Hz).
+- Pulse width: **50–500 µs** (Newave `ti`, u16 µs).
+- Max output: **20.8 V / 41.6 mA @ 500 Ω**, max current 60 mA, max phase charge 16.64 µC, current density
+  0.65 mA/cm². These are ceilings a safe driver must never exceed — and values the frames must stay under.
+- Channels: Newave/XBody is **10 individual galvanically isolated channels**. Expect **10 per-channel levels** in
+  the frame (Newave: `uems[10]`, output = master% × channel% scaled 0–50000, effective % = uems/500).
+- Power: Li-ion 4×3.7 V (≈14.8 V pack). Expect a **battery level** field in the unit's notifications (the one thing
+  Newave's board could NOT report back, but a BLE unit very likely does — the tablet shows per-unit battery %).
+
+## 3. The data model we already own (the head start)
+`docs/xbody-protocol.md` fully decodes the Newave serial protocol. The BLE frames are almost certainly a repackaging
+of the same two structures. **Search the capture for these shapes:**
+
+- `GUIMsgStimulationParameters` (44 B): type, `Levels[10]` u16 (ch% ×10, 0–1000), `MasterLevel` u16, `ImpulseFrequency`
+  u16 Hz, `ImpulseAmplification` u16 (100–1100), `ImpulseWidth` u16 µs (50–400/500), `ImpulseDuration` u32 ms,
+  `PauseDuration` u32 ms.
+- `pc_emse` (38 B): `'R'`, bits (bit0 stim-on, bit1 training-active, bit14 pre-pulse, bit15 bi/uni-polar),
+  packet_counter u16, `tr` amplification, `ti` width, `tp` period, prepulse, gap, `uems[10]`, CRC16/MODBUS LE.
+- Control messages: start (0x0A), stop (0x0B), params (0x0C). Power-off was `0x4F 0x00`.
+- Framing on serial was `'S'` + hex + CRC16/MODBUS CRLF. **Over BLE the framing changes** (no ASCII-hex needed) —
+  expect raw little-endian structs on a vendor characteristic, maybe still CRC16/MODBUS at the end.
+
+### Channel ↔ body zone (same mapping expected)
+0 trapez, 1 back, 2 chest, 3 waist, 4 arm, 5 abdomen, 6 bottom, 7 front-thigh (legext), 8 back-thigh (legflex),
+9 calf (optional). Verifying this mapping on the Go is one capture goal (raise one zone at a time).
+
+## 4. What is NEW vs Newave (the unknowns to resolve)
+1. **BLE transport**: which GATT service/characteristic UUIDs carry control (write) and status/battery (notify).
+   128-bit vendor UUIDs expected. Find the write char (control) and the notify char (battery/status).
+2. **Unit addressing** for up to 6 units: separate connections vs a unit id byte.
+3. **Pairing / NFC**: is there a bond key or app-level auth handshake before control is accepted? (Common in BLE
+   medical kit.) This is the likeliest blocker for an Android reimplementation.
+4. **Write type**: Write-Command (no response) vs Write-Request — matters for throughput at 20–50 ms cadence.
+5. **Watchdog**: how fast the unit cuts output when the stream stops (safety; bodytech/WiEMS both have one).
+
+## 5. Dry suit (DrySuit / DryWear) — what differs
+- The DrySuit is only a **different electrode/conductor medium**, NOT a different protocol. K242926: "the same
+  software programming except for minor functionalities… a feature that allows users to select the DrySuit among
+  the available training suits." So on air, DrySuit vs wet suit is at most **a suit-type field / selection**, the
+  stimulation frames are the same.
+- DrySuit conductor: PFA-coated stainless-steel filament yarn (dry, no water). TS2.1/TS3.0 are wet (tap water) with
+  PVC-insulated lead wires. DryWear = electrodes fixed with Velcro, DryWear fabric as the conductive medium.
+- Practical note for us: a dry suit may present a **different electrode impedance** than the 500 Ω test load, so the
+  unit's output voltage for the same % can differ — but the control values the tablet sends are unchanged.
+- In the app this shows up under **Administration Menu → Suit Types** (seen in the owner's photo). Worth a capture
+  of switching suit type to confirm it is just a selection, not a different control path.
+
+## 6. Target profile — exactly what to capture / extract
+When we get a BLE HCI log (preferred) or the app binary, pull these in order:
+1. **GATT table**: all service + characteristic UUIDs; mark the control (write) and status (notify) chars.
+2. **The periodic control write**: its length and the 10 per-channel bytes/words inside — map to `uems[10]`.
+   Raise one zone 0→10→20% at a time, ~5 s apart, to label each channel offset (same method as WiEMS).
+3. **Global params**: where Hz (1–150), width (50–500 µs), master level, impulse/pause durations sit.
+4. **Start / stop / pause** control bytes.
+5. **Battery / status notifications** from the unit.
+6. **Pairing / auth**: anything written right after connect before control is accepted; the NFC tap payload.
+7. **CRC / counter**: trailing checksum (try CRC16/MODBUS first) and any packet counter.
+8. **Safety ceilings**: confirm nothing exceeds 150 Hz / 500 µs / 60 mA — our Android driver must clamp to these.
+
+With 1–8 known, the Android driver is "one more suit" in XEMS (pattern: `bodytech/`, `wiems/`), with a simulator
+first (`scripts/ble-sim`) and the same one training screen.

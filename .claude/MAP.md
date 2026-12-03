@@ -958,6 +958,16 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L54 ## Languages (1.1.160-ai)
   - L60 ## One training, shown at the end (1.1.162-ai)
 
+`docs/xbody-go-research.md` (87L)
+  - L1 # XBody Go — how the Bluetooth battery unit (Actiwear G2) drives the suit, and what to look for
+  - L8 ## 1. The system
+  - L23 ## 2. Electrical envelope (the numbers we expect inside the frames)
+  - L35 ## 3. The data model we already own (the head start)
+  - L48 ### Channel ↔ body zone (same mapping expected)
+  - L52 ## 4. What is NEW vs Newave (the unknowns to resolve)
+  - L61 ## 5. Dry suit (DrySuit / DryWear) — what differs
+  - L73 ## 6. Target profile — exactly what to capture / extract
+
 `docs/xbody-go.md` (32L)
   - L1 # XBody Go (Actiwear G2, Windows tablet) — what is known, plan
   - L5 ## Facts (sources: FDA K242926 / K221200, xbodyworld accessories, owner's photo 2026-11-28)

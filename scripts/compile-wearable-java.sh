@@ -135,6 +135,7 @@ WEARABLE_JAVA=(
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/scale/ScaleSenssun.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/scale/ScaleLefu.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/scale/ScaleLogSend.java"
+  "${JAVA_SRC}/com/isaigu/gymapp/wearable/scale/ScaleTest.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/scale/ScaleExplain.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/scale/ScaleBody.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/scale/ScaleModel.java"

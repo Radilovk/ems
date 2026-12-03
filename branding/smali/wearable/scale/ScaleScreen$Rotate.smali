@@ -27,13 +27,13 @@
     .registers 2
 
     .prologue
-    .line 2538
+    .line 2596
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2539
+    .line 2597
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Rotate;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
-    .line 2540
+    .line 2598
     return-void
 .end method
 
@@ -47,7 +47,7 @@
 
     const/4 v2, 0x0
 
-    .line 2544
+    .line 2602
     sub-int v0, p4, p2
 
     if-lez v0, :cond_27
@@ -67,7 +67,7 @@
 
     if-eq v0, v3, :cond_27
 
-    .line 2545
+    .line 2603
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Rotate;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
     sub-int v3, p5, p3
@@ -79,30 +79,30 @@
     :goto_1b
     iput-boolean v1, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->portrait:Z
 
-    .line 2546
+    .line 2604
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Rotate;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Dens;->hold(Landroid/app/Activity;)V
 
-    .line 2547
+    .line 2605
     invoke-virtual {p1, p0}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
-    .line 2549
+    .line 2607
     :cond_27
     return-void
 
     :cond_28
     move v0, v2
 
-    .line 2544
+    .line 2602
     goto :goto_d
 
     :cond_2a
     move v1, v2
 
-    .line 2545
+    .line 2603
     goto :goto_1b
 .end method
 
@@ -110,7 +110,7 @@
     .registers 3
 
     .prologue
-    .line 2554
+    .line 2612
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Rotate;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
@@ -118,17 +118,17 @@
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Dens;->hold(Landroid/app/Activity;)V
 
-    .line 2555
+    .line 2613
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Rotate;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->build()V
 
-    .line 2556
+    .line 2614
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Rotate;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->arrange()V
 
-    .line 2557
+    .line 2615
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Rotate;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
     const/4 v1, 0x0
@@ -137,15 +137,15 @@
     :try_end_17
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_17} :catch_18
 
-    .line 2561
+    .line 2619
     :goto_17
     return-void
 
-    .line 2558
+    .line 2616
     :catch_18
     move-exception v0
 
-    .line 2559
+    .line 2617
     const-string v1, "ScaleScreen.rotate"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V

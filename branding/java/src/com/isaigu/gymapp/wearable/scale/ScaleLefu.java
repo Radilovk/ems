@@ -503,6 +503,27 @@ public final class ScaleLefu {
             z100[seg] = decode(u32(f, at + 4));
         }
 
+        /** The ten impedances as one string — two live weigh-ins can never match to the 0.1 Ω. */
+        public String signature() {
+            return java.util.Arrays.toString(z20) + java.util.Arrays.toString(z100);
+        }
+
+        public static String signatureOf(Record r) {
+            return java.util.Arrays.toString(r.z20) + java.util.Arrays.toString(r.z100);
+        }
+
+        /** A stored weigh-in pulled from the unit's memory ({@link Pull}) in place of the live frames. */
+        public void take(Record r) {
+            for (int i = 0; i < 5; i++) {
+                z20[i] = r.z20[i];
+                z100[i] = r.z100[i];
+            }
+            failMask = 0;
+            if (r.bpm > 0 && bpm == 0) {
+                bpm = r.bpm;
+            }
+        }
+
         /** The finished weigh-in for the page: all five segments, or the weight alone. */
         public ScaleProtocol.Reading reading() {
             ScaleProtocol.Reading r = new ScaleProtocol.Reading();
@@ -516,6 +537,190 @@ public final class ScaleLefu {
                     r.z20[i] = z20[i] / 10.0;
                     r.z100[i] = z100[i] / 10.0;
                 }
+            }
+            return r;
+        }
+    }
+
+    // ------------------------------------------------------------------ the unit's memory (FFF2)
+
+    /** One stored weigh-in of a user on the unit: time (Unix s), kg, heart rate, the ten impedances (Ω×10). */
+    public static final class Record {
+        public long time;
+        public double kg;
+        public int bpm;
+        public final int[] z20 = new int[5];
+        public final int[] z100 = new int[5];
+
+        public boolean complete() {
+            for (int i = 0; i < 5; i++) {
+                if (z20[i] <= 0 || z100[i] <= 0) {
+                    return false;
+                }
+            }
+            return true;
+        }
+    }
+
+    /**
+     * The weigh-in from the unit's memory (1.1.629-ai). Owner's log 2026-12-03: the PS577 measured (state 15 → 25,
+     * then {@code 05 01 01} = "a new record in the history") but sent no impedance frame live, and on the evening
+     * before it sent the same ten impedances, to the 0.1 Ω, four times in 30 min — the Unique Health weigh-in of
+     * 20:05 replayed. The unit files each weigh-in under the user it recognised (the user Unique Health made), so we
+     * read it back the way Lefu's SDK does ({@code TorreDelegate} / {@code ProtocalTorreDeviceHelper} 4.6.30):
+     * <ol>
+     * <li>users: {@code 05 02 05 00} → {@code 00 seq …} data (count, then 64-byte ids) → {@code 05 .. 05} →
+     * {@code 05 02 05 01};</li>
+     * <li>per user: {@code 02 03 07 40 00} → ok {@code 02 .. 07 00} → the id {@code 00 00 id[64]} and
+     * {@code 02 01 08} → ok {@code 02 .. 08 00} → {@code 02 01 09} → {@code 00 seq …} (repeats dropped) →
+     * {@code 02 .. 0A st}: st 00 = a batch, more follow; else the end, answered {@code 02 02 0A 00};</li>
+     * <li>a batch = the 64-byte id, then 48-byte records (50 with foot length): time u32, kg×100 u16, heart rate,
+     * kind (00 = eight electrodes), ten encoded u32 — right arm, left arm, trunk, right leg, left leg, each
+     * 20 kHz then 100 kHz.</li>
+     * </ol>
+     * Only a record from this weigh-in counts: the newest complete one within {@link #FRESH_S} of now (the unit's
+     * clock is set by us in UTC; local-as-UTC is accepted too) and within 1.5 kg of the live weight.
+     */
+    public static final class Pull {
+        public static final int WAIT = 0, SEND = 1, DONE = 2;
+        static final int LIST = 0, START = 1, ID = 2, HIST = 3, END = 4;
+        public static final long FRESH_S = 15 * 60;
+
+        final long nowS;
+        final long offsetS;
+        final double liveKg;
+        int phase = LIST;
+        int user = -1;
+        final java.io.ByteArrayOutputStream buf = new java.io.ByteArrayOutputStream();
+        final java.util.Set<Integer> seqs = new java.util.HashSet<Integer>();
+        public final java.util.List<byte[]> users = new java.util.ArrayList<byte[]>();
+        public final java.util.List<byte[]> out = new java.util.ArrayList<byte[]>();
+        public Record best;
+        public int records;
+
+        public Pull(long nowMs, int offsetMs, double liveKg) {
+            this.nowS = nowMs / 1000;
+            this.offsetS = offsetMs / 1000;
+            this.liveKg = liveKg;
+        }
+
+        public java.util.List<byte[]> start() {
+            out.clear();
+            phase = LIST;
+            buf.reset();
+            out.add(new byte[] {0x05, 0x02, 0x05, 0x00});
+            return out;
+        }
+
+        /** One FFF2 notification → WAIT / SEND ({@link #out}) / DONE ({@link #out} may still hold the closing frame). */
+        public int add(byte[] f) {
+            out.clear();
+            if (f == null || f.length < 2 || phase == END) {
+                return WAIT;
+            }
+            int t = f[0] & 0xFF;
+            if (t == 0x00) {
+                if (phase == HIST && !seqs.add(Integer.valueOf(f[1] & 0xFF))) {
+                    return WAIT;
+                }
+                buf.write(f, 2, f.length - 2);
+                return WAIT;
+            }
+            if (f.length < 3) {
+                return WAIT;
+            }
+            int sub = f[2] & 0xFF, st = f.length > 3 ? f[3] & 0xFF : 0;
+            if (t == 0x05 && sub == 0x05 && phase == LIST) {
+                byte[] b = buf.toByteArray();
+                buf.reset();
+                int n = b.length > 0 ? b[0] & 0xFF : 0;
+                for (int i = 0; i < n && 1 + (i + 1) * 64 <= b.length; i++) {
+                    users.add(java.util.Arrays.copyOfRange(b, 1 + i * 64, 1 + (i + 1) * 64));
+                }
+                out.add(new byte[] {0x05, 0x02, 0x05, 0x01});
+                return next();
+            }
+            if (t == 0x02 && sub == 0x07 && phase == START) {
+                if (st != 0) {
+                    return next();
+                }
+                phase = ID;
+                byte[] id = new byte[66];
+                System.arraycopy(users.get(user), 0, id, 2, 64);
+                out.add(id);
+                out.add(new byte[] {0x02, 0x01, 0x08});
+                return SEND;
+            }
+            if (t == 0x02 && sub == 0x08 && phase == ID) {
+                if (st != 0) {
+                    return next();
+                }
+                phase = HIST;
+                buf.reset();
+                seqs.clear();
+                out.add(new byte[] {0x02, 0x01, 0x09});
+                return SEND;
+            }
+            if (t == 0x02 && sub == 0x0A && phase == HIST) {
+                byte[] b = buf.toByteArray();
+                buf.reset();
+                seqs.clear();
+                batch(b);
+                if (b.length > 0 && st == 0) {
+                    return WAIT;
+                }
+                out.add(new byte[] {0x02, 0x02, 0x0A, 0x00});
+                return next();
+            }
+            return WAIT;
+        }
+
+        int next() {
+            user++;
+            if (user < users.size()) {
+                phase = START;
+                out.add(new byte[] {0x02, 0x03, 0x07, 0x40, 0x00});
+                return SEND;
+            }
+            phase = END;
+            return DONE;
+        }
+
+        void batch(byte[] b) {
+            int body = b.length - 64;
+            if (body <= 0) {
+                return;
+            }
+            int size = body % 48 == 0 ? 48 : body % 50 == 0 ? 50 : 48;
+            for (int at = 64; at + 48 <= b.length; at += size) {
+                Record r = record(b, at);
+                records++;
+                if (r != null && r.complete() && fresh(r.time)
+                        && (liveKg <= 2 || Math.abs(r.kg - liveKg) <= 1.5)
+                        && (best == null || r.time > best.time)) {
+                    best = r;
+                }
+            }
+        }
+
+        boolean fresh(long t) {
+            return Math.abs(t - nowS) <= FRESH_S || Math.abs(t - (nowS + offsetS)) <= FRESH_S;
+        }
+
+        static Record record(byte[] b, int at) {
+            Record r = new Record();
+            r.time = u32(b, at);
+            r.kg = ((b[at + 4] & 0xFF) | (b[at + 5] & 0xFF) << 8) / 100.0;
+            int hr = b[at + 6] & 0xFF;
+            r.bpm = hr == 0xFF ? 0 : hr;
+            if ((b[at + 7] & 0xFF) != 0) {
+                return r;           // 4-electrode kinds: no segments
+            }
+            int[] seg = {ScaleProtocol.RIGHT_ARM, ScaleProtocol.LEFT_ARM, ScaleProtocol.TRUNK,
+                    ScaleProtocol.RIGHT_LEG, ScaleProtocol.LEFT_LEG};
+            for (int k = 0; k < 5; k++) {
+                r.z20[seg[k]] = decode(u32(b, at + 8 + k * 8));
+                r.z100[seg[k]] = decode(u32(b, at + 12 + k * 8));
             }
             return r;
         }

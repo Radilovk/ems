@@ -74,6 +74,42 @@
     return-void
 .end method
 
+.method public static signatureOf(Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;)Ljava/lang/String;
+    .registers 3
+
+    .prologue
+    .line 512
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;->z20:[I
+
+    invoke-static {v1}, Ljava/util/Arrays;->toString([I)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;->z100:[I
+
+    invoke-static {v1}, Ljava/util/Arrays;->toString([I)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
 
 # virtual methods
 .method public add([B)I
@@ -437,23 +473,23 @@
 
     const/4 v0, 0x1
 
-    .line 508
+    .line 529
     new-instance v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;
 
     invoke-direct {v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;-><init>()V
 
-    .line 509
+    .line 530
     iget-wide v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->kg:D
 
     iput-wide v4, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->weightKg:D
 
-    .line 510
+    .line 531
     iput-boolean v0, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->stable:Z
 
-    .line 511
+    .line 532
     iput-boolean v0, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->result:Z
 
-    .line 512
+    .line 533
     iget v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->product:I
 
     if-ne v3, v1, :cond_16
@@ -463,12 +499,12 @@
     :cond_16
     iput v0, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->lefu:I
 
-    .line 513
+    .line 534
     iget v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->bpm:I
 
     iput v0, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->bpm:I
 
-    .line 514
+    .line 535
     iget v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->failMask:I
 
     if-nez v0, :cond_40
@@ -479,13 +515,13 @@
 
     if-eqz v0, :cond_40
 
-    .line 515
+    .line 536
     const/4 v0, 0x0
 
     :goto_27
     if-ge v0, v1, :cond_40
 
-    .line 516
+    .line 537
     iget-object v3, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->z20:[D
 
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->z20:[I
@@ -498,7 +534,7 @@
 
     aput-wide v4, v3, v0
 
-    .line 517
+    .line 538
     iget-object v3, v2, Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;->z100:[D
 
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->z100:[I
@@ -511,12 +547,12 @@
 
     aput-wide v4, v3, v0
 
-    .line 515
+    .line 536
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_27
 
-    .line 520
+    .line 541
     :cond_40
     return-object v2
 .end method
@@ -561,5 +597,101 @@
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->anyNew:Z
 
     .line 444
+    return-void
+.end method
+
+.method public signature()Ljava/lang/String;
+    .registers 3
+
+    .prologue
+    .line 508
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->z20:[I
+
+    invoke-static {v1}, Ljava/util/Arrays;->toString([I)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->z100:[I
+
+    invoke-static {v1}, Ljava/util/Arrays;->toString([I)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public take(Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;)V
+    .registers 6
+
+    .prologue
+    const/4 v1, 0x0
+
+    .line 517
+    move v0, v1
+
+    :goto_2
+    const/4 v2, 0x5
+
+    if-ge v0, v2, :cond_18
+
+    .line 518
+    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->z20:[I
+
+    iget-object v3, p1, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;->z20:[I
+
+    aget v3, v3, v0
+
+    aput v3, v2, v0
+
+    .line 519
+    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->z100:[I
+
+    iget-object v3, p1, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;->z100:[I
+
+    aget v3, v3, v0
+
+    aput v3, v2, v0
+
+    .line 517
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_2
+
+    .line 521
+    :cond_18
+    iput v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->failMask:I
+
+    .line 522
+    iget v0, p1, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;->bpm:I
+
+    if-lez v0, :cond_26
+
+    iget v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->bpm:I
+
+    if-nez v0, :cond_26
+
+    .line 523
+    iget v0, p1, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;->bpm:I
+
+    iput v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;->bpm:I
+
+    .line 525
+    :cond_26
     return-void
 .end method

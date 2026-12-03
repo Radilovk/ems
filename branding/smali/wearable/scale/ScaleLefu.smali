@@ -6,6 +6,8 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
+        Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Pull;,
+        Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Record;,
         Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Reader;,
         Lcom/isaigu/gymapp/wearable/scale/ScaleLefu$Auth;
     }

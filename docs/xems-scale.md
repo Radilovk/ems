@@ -225,6 +225,19 @@ The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, n
   `25` done, `65` / `a5` heart rate measuring / done, s2 `80` complete). Impedances `02 12 …` decode right (same values as
   the plain `03 0c 1f 01|03 …` frames, which are kept as a cross-check: right arm 250 Ω, trunk 12.6 Ω, legs ~225 Ω at
   20 kHz). Test: `ScaleSim.lefuReal()` with the real frames.
+- **Weigh-in read back from the unit's memory (1.1.629-ai, owner's log 2026-12-03 01:34):** "it shows weight
+  only though the scale measured everything". The unit measured (state `15` → `25`, then `05 01 01` = "a new record
+  in the history") but sent **no impedance frame live**; and the evening before it sent the same ten impedances to
+  the 0.1 Ω four times in 30 min (20:48–21:19) — the Unique Health weigh-in of 20:05 replayed, not a measurement.
+  The unit files each weigh-in under the user it recognised (the one Unique Health made). Now, when "complete"
+  arrives without all five segments, or with exactly the impedances last accepted from this unit (`lz<MAC>` in the
+  scale prefs), `ScaleLink` reads the weigh-in back as Lefu's SDK does (`ScaleLefu.Pull`): users `05 02 05 00` →
+  per user `02 03 07 40 00`, the 64-byte id, `02 01 08`, `02 01 09` → `00 seq …` batches → `02 .. 0A st` (answered
+  `02 02 0A 00`); a record = time u32 · kg×100 · hr · kind 00 · ten encoded u32 (RA, LA, trunk, RL, LL × 20/100 kHz).
+  Only the newest complete record within 15 min of now (UTC or local-as-UTC) and 1.5 kg of the live weight counts;
+  none → weight only, said in the log (`L memory: … → none`). 15 s cap. Test: `ScaleSim.lefuMemory()`. If the log
+  shows `0 user(s)`, the unit keeps guest weigh-ins without segments — then the next step is our own user on the
+  unit (`syncUserInfo`).
 - **The log on the server (1.1.621-ai):** a scale page that closes after a link without a result (or any Lefu link)
   sends the scale's log to `POST /v1/devlog` (`ScaleLogSend`, kind `scale`) → D1 `device_log`, 14 days. Live after
   the server deploys (merge to main).

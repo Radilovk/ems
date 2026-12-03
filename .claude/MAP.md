@@ -513,7 +513,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `VrCoach.java` (327L, compile:music-sync*,wearable) — The trainer's line to the client in VR (owner, 2026-12: "the trainer sees all the time what the client does and guides …
 - `VrCoachInfo.java` (80L, compile:music-sync*,wearable) — The ⓘ of "Пулт VR": what each part does, in a few lines (kept off the pult itself).
 - `VrCoachOverlay.java` (381L, compile:music-sync*,wearable) — "Картина от очите" (owner, 2026-12: "the simplest way, over Wi-Fi, no cable"): Meta's own cast to the Meta Horizon app …
-- `VrCoachScreen.java` (602L, compile:music-sync*,wearable) — "Пулт VR" — the trainer leads a client who wears the headset and the suit (owner, 2026-12).
+- `VrCoachScreen.java` (607L, compile:music-sync*,wearable) — "Пулт VR" — the trainer leads a client who wears the headset and the suit (owner, 2026-12).
 - `VrControl.java` (125L, compile:music-sync*,wearable) — The impulse dock of XEMS Studio (owner, 2026-10: "a dock for the impulses, channels, strength"): the game's "Костюм" pa…
 - `VrControlSink.java` (16L, compile:music-sync*,wearable) — Where a game's own impulse controls leave the network layer (XEMS Studio's "Костюм" page and wrist dock, vr-workout/scr…
 - `VrDrive.java` (274L, compile:music-sync*,wearable) — The game's haptic level ({@link VrPulses}) → the XEMS controller, the way MusicSync drives it: the trainer's strength o…
@@ -1664,15 +1664,15 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L105 ## XEMS side (1.1.480-ai) — `wearable/voice/`
   - L118 ## Phase 3 — learned model
 
-`docs/xems-vr-coach.md` (73L)
+`docs/xems-vr-coach.md` (75L)
   - L1 # VR coach — the trainer leads a client in the headset (1.1.615-ai; boxing 1.1.616-ai)
   - L7 ## Two pictures
   - L13 ## Wire (UDP 47800, same socket as the impulse dock; mirror `tablet.gd` / `coach.gd` ↔ `VrWire` / `VrView` / `VrCoach`)
   - L24 ## Tablet: "Пулт VR" (`VrCoachScreen`, full screen, landscape)
   - L36 ## Boxing / any patched game — layer mode (1.1.616-ai)
-  - L55 ## Floating pult over the cast (`VrCoachOverlay`)
-  - L60 ## Tests
-  - L69 ## Limits / not yet
+  - L57 ## Floating pult over the cast (`VrCoachOverlay`)
+  - L62 ## Tests
+  - L71 ## Limits / not yet
 
 `docs/xems-wiems-app.md` (559L)
   - L1 # XEMS WiEMS — light tablet app for one WiEMS unit, XEMS or bodytech suit (wiems/app, v1.21)

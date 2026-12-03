@@ -112,19 +112,11 @@ public final class BluetensShell {
     /** Seconds the pad says the program has run (from {@code >stat}). */
     public int tickS;
     /**
-     * "Ритъм" metronome ({@link BluetensMetro.Clock}): the tick exactly as the pad said it, and when the {@code >stat}
-     * that brought it was sent / answered; the same for the last {@code >ssta} — monotonic ms ({@link #nowMs}).
+     * "Ритъм" measures the pad's start delay ({@link BluetensSegments.Delay}): when the last {@code >ssta} was
+     * written, when the last {@link #tickProbe} was written (and which start it belongs to), its tick, a count.
      */
-    public double tickExact = -1;
-    public boolean tickFraction;
-    public long statSentMs, statGotMs, sstaSentMs, sstaGotMs;
-    /** {@code >stat} several times a second while the metronome runs: not in the log. */
-    public boolean quietStat;
-    long curSentMs;
-
-    public static long nowMs() {
-        return System.nanoTime() / 1000000L;
-    }
+    public long sstaSentMs, statSentMs, statRef;
+    public int statTick, statSeq;
     public boolean uploading;
     /** A running program is being replaced ({@link #swap}): a stop on the way is not the end of the session. */
     public boolean swapping;
@@ -309,21 +301,19 @@ public final class BluetensShell {
         add(new Req(OSTO, ">osto"));
     }
 
-    /** One {@code >stat} unless one is queued or on its way (the metronome's clock). */
-    public void statNow() {
-        if (cur != null && cur.kind == STAT) {
-            return;
-        }
-        for (Req r : queue) {
-            if (r.kind == STAT) {
-                return;
-            }
-        }
-        add(new Req(STAT, ">stat"));
-    }
-
     public void battery() {
         add(new Req(BAT, ">bat"));
+    }
+
+    /** A quiet {@code >stat} for timing (no log line, no page refresh): {@link #statTick} / {@link #statSeq}. */
+    public void tickProbe() {
+        Req r = new Req(STAT, ">stat");
+        r.value = -2;
+        add(r);
+    }
+
+    static long nowMs() {
+        return System.nanoTime() / 1000000L;
     }
 
     public boolean idle() {
@@ -366,10 +356,17 @@ public final class BluetensShell {
         }
         cur = queue.remove(0);
         int t = ++token;
-        curSentMs = nowMs();
-        if (cur.kind == STAT && quietStat) {
+        if (cur.kind == SSTA) {
+            sstaSentMs = nowMs();
+        }
+        if (cur.kind == STAT && cur.value == -2) {
+            statSentMs = nowMs();
+            statRef = sstaSentMs;
             io.send(ascii(">stat\r\n"));
-        } else if (cur.kind == STR) {
+            io.later(new Timeout(this, t), TIMEOUT_MS);
+            return;
+        }
+        if (cur.kind == STR) {
             strSentAt = System.currentTimeMillis();
             if (quietStr) {
                 io.send(ascii(">str " + cur.value + "\r\n"));
@@ -624,7 +621,7 @@ public final class BluetensShell {
         if (l.length() == 0) {
             return;
         }
-        if (!(quietStr && cur != null && cur.kind == STR) && !(quietStat && cur != null && cur.kind == STAT)) {
+        if (!(quietStr && cur != null && (cur.kind == STR || (cur.kind == STAT && cur.value == -2)))) {
             note("← " + (l.length() > 90 ? l.substring(0, 90) + "…" : l));
         }
         if (l.startsWith("NOTIFY ")) {
@@ -652,8 +649,14 @@ public final class BluetensShell {
                 break;
             }
             case STAT:
-                if (l.contains("tick") || l.contains("md5")) {
-                    stat(l);
+                if (cur.value == -2 && l.contains("tick")) {
+                    stat(l, false);
+                    if (statTick != Integer.MIN_VALUE) {
+                        statSeq++;
+                    }
+                    done();
+                } else if (l.contains("tick") || l.contains("md5")) {
+                    stat(l, true);
                     done();
                 }
                 break;
@@ -746,9 +749,6 @@ public final class BluetensShell {
                         running = true;
                         strength = 1;
                         tickS = 0;
-                        tickExact = -1;
-                        sstaSentMs = curSentMs;
-                        sstaGotMs = nowMs();
                         if (cur.swap) {
                             swapping = false;                // the queued >str brings the strength back
                             if (!was) {
@@ -839,7 +839,8 @@ public final class BluetensShell {
         }
     }
 
-    void stat(String l) {
+    void stat(String l, boolean tell) {
+        tickS = l.contains("tick") ? Integer.MIN_VALUE : tickS;
         for (String part : l.split(",")) {
             String[] kv = part.split("=");
             if (kv.length < 2) {
@@ -848,19 +849,22 @@ public final class BluetensShell {
             String k = kv[0].trim();
             try {
                 if ("tick".equals(k)) {
-                    String v = kv[1].trim();
-                    tickExact = Double.parseDouble(v);
-                    tickFraction = v.indexOf('.') >= 0;
-                    tickS = (int) tickExact;
-                    statSentMs = curSentMs;
-                    statGotMs = nowMs();
+                    tickS = Integer.parseInt(kv[1].trim());
                 } else if ("str".equals(k)) {
                     strength = Integer.parseInt(kv[1].trim());
                 }
             } catch (NumberFormatException ignored) {
             }
         }
-        ev.onInfo(this);
+        if (tickS == Integer.MIN_VALUE) {
+            tickS = 0;
+            statTick = Integer.MIN_VALUE;
+        } else {
+            statTick = tickS;
+        }
+        if (tell) {
+            ev.onInfo(this);
+        }
     }
 
     void startKeepAlive() {
@@ -871,7 +875,7 @@ public final class BluetensShell {
         if (t != keepAliveToken || closed || !running) {
             return;
         }
-        if (idle()) {
+        if (idle() && !quietStr) {                         // "Ритъм" keeps the line busy itself (its tick probes)
             battery();
         }
         io.later(new KeepAlive(this, t), KEEP_ALIVE_MS);

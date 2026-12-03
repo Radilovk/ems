@@ -175,7 +175,7 @@ final class BluetensTube {
     }
 
     void speed(double r) {
-        js(String.format(Locale.ROOT, "XEMSYT.rate(%.4f)", r));   // the metronome needs 0.1 % steps
+        js(String.format(Locale.ROOT, "XEMSYT.rate(%.2f)", r));
     }
 
     /** The clip's time now, ms — smoothed between the page's 40 ms reports. */

@@ -15,15 +15,17 @@
 
 
 # instance fields
+.field bounds:[I
+
 .field drive:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLive$Drive;
 
 .field failed:Z
 
-.field grid:[F
-
 .field learnFail:Z
 
 .field name:Ljava/lang/String;
+
+.field segs:[[B
 
 .field song:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
 

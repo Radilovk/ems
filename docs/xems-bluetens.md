@@ -271,32 +271,39 @@ through a headless fragment; songs join the player's playlist, `MusicPlaylistSto
   space" shows), the real `>ssta` delay, ssta-while-running on every firmware. App-sim `SimBluetensMusic` needs
   dl.google.com.
 
-## "Ритъм" as a metronome (1.1.615-ai) — the pad keeps the beat, the music follows it
-Owner, 2026-12-02, testing 1.1.612–614 (live `>str` every 20 ms + four sensations switched by `>ssta`): "no sync with
-the music — the approach is wrong"; "a fixed beat, 140 or 150 BPM, corrected in real time; a low background rhythm
-(6–10 Hz) and on the beat stronger, higher hits (50 Hz); full sync first, even if only the strength moves"; no XIAO.
-- **Why live strength cannot carry a beat:** `>str` answers in 70–100 ms, one request at a time — a new value leaves
-  only after the last answer (±50 ms jitter, ~10 a second), an 80 ms hit is as long as one round trip, and `>ssta`
-  restarts the output. The ear hears 20–30 ms.
-- **Now (`BluetensMetro`, pure Java):** one file `XKT` — per beat a hit (4 × 50 Hz, 280 µs = 80 ms) and, with "Удари +
-  фон", single 110 µs taps on the other three 16ths (≈ 9 Hz at 140); a whole number of ms a beat, ~9 000 beats. Started
-  once with ▶, played by the pad's crystal. Strength moves only slowly (loud / quiet parts, ≥ 400 ms apart, 55–100 % of
-  the person's maximum; pause = 1).
-- **Tempo (⚙ "Темпо"):** "На песента" (the first song's BPM, folded into 100–180) or 130 / 140 / 150 / 160. Every song
-  of the playlist is held on it (a 70 BPM song on its half beats, a fast one on every other).
-- **The pad's clock (`Clock`):** beat 0 = middle of the `>ssta` round trip. While playing, `>stat` is asked whenever the
-  line is free (not logged): `tick=k` between send and answer bounds the start to `(sent − (k+1)·1 s, got − k·1 s]`;
-  40 s of bounds intersected; used only when tighter than the round trip. A tick that does not count from the start
-  (from boot) is found (it never fits the round trip) and ignored.
-- **The music on the beat (`Lock`):** every 20 ms the beat heard (media position − sound delay) is compared with the beat
-  felt (pad beat + 40 ms twitch); the song plays at its own-tempo ratio (song beat over 8 beats ÷ pad beat) × (1 + error
-  / 1.5 s, ≤ ±5 %), 0.88–1.12×, pitch kept (`MediaPlayer.setPlaybackParams`, YouTube `playbackRate`). A file more than
-  90 ms off (start, a move, the next song) jumps onto the beat once (≤ every 3 s). The music's start waits for the next
-  pad beat. A second pad started apart from the first by > 25 ms is started again on the first one's beat (≤ 5 times).
-- **Log, once a second:** song time, pad BPM, song BPM, speed, phase (✓ < 25 ms), clock source ±doubt, rtt,
-  tick−ssta, level. Offline: `bash scripts/bluetens/run.sh` (`MetroSim`: exact beat in the file for 120–175 BPM; clock
-  within the round trip; music 138.5 / 140 / 70.2 / 146 BPM from ±190 ms → mean ≈ 1 ms, worst ≤ 5 ms after 15 s).
-- **To check on the pad:** what `tick` counts (from `>ssta`?), how steady the `>ssta` delay is, whether `>str` ramps.
+## "Ритъм" as segments (1.1.617-ai) — the full engine, re-anchored on the sound every ~7 s
+
+Owner, 2026-12-03, on 1.1.616: "it only counts the beats roughly — we must feel the music the way the XEMS engine
+does". The pad has no live stream (`>str` is 70–100 ms a round trip), so the precise music can only be a file the
+pad plays on its own clock. `BluetensSegments` (pure Java, test `scripts/bluetens/SegSim.java` in `run.sh`):
+
+- **Bounds:** the whole song is rendered once by `BluetensMusic` (bass / mid / high hits, felt level as width, the
+  melody with "Цялата музика"); boundaries every ~7 s (the first at ~2.5 s), each moved ±0.9 s to the quietest
+  moment — a `>ssta` resets the strength to 1 for ~100 ms, so it must fall where nothing is felt.
+- **A segment's file:** the engine's render from 110 ms before the boundary to 2.5 s after the next one (reserve:
+  a missed start goes on in time), then a minute of silence. Song ms `from` = file ms 110 exactly (the 20 ms grid is
+  absorbed by the preroll). Drill track (125 s): 19 segments, 0.4–0.75 KB each (≤ ~1 s to send).
+- **Files on the pad:** `XQ0`…`XQ2` take turns (segment ordinal over the playlist % 3) — the next two are loaded in
+  the quiet between starts, never the one playing. ▶ waits for the first item's first two.
+- **Starts:** `>ssta` is posted for `now + (boundary − heard) − 110 − halfRtt + trim`; `heard` = the media's own
+  presentation clock (`MediaPlayer.getTimestamp`), YouTube = position − its sound delay. Every segment re-anchors —
+  nothing drifts. Line busy / file missing → that start is skipped, the pad goes on with its reserve.
+- **Pause / move / new (non-chained) item:** the pad drops to strength 1 until it is in step again; a bridge file
+  `XQZ` (from 2.5 s ahead to the next boundary) is made, sent and started; a near boundary needs no bridge. A
+  gapless chained item: its first segment is started at the current item's end.
+- **Strength:** the person's maximum (the music's dynamics are inside the files); paused / out of step = 1.
+- **No hand trim** (owner, 2026-12-03: "they must set themselves — no manual sync"). The pad's own start delay
+  (write of `>ssta` → its file starts) is **measured while it plays** (`BluetensSegments.Delay`): the pad's `>stat`
+  tick counts whole seconds of the running file, so it turns at start + delay + 1000·j. About once a second, in the
+  quiet between starts and uploads, a silent `>stat` is placed just around the expected turn (and now and then
+  ±300 ms off it); each answer says "turned / not yet" → the delay with the fewest contradictions. Used once ≥ 12
+  probes agree and every far probe agrees (a tick that does not follow the start is then refused, and half the round
+  trip stays); kept per pad (`bt_delay_<mac>`) as the next session's starting value. Log: "♪ сам такт: файлът тръгва
+  N ms след командата". Test (`SegSim`): ±25 ms BLE noise → within ~12 ms after 30 probes.
+- The music side needs nothing: a file's clock is the player's own presentation stamp (output latency included).
+  YouTube: its time less the measured sound delay.
+- Limits: ±~15 ms start jitter (BLE), a ~100 ms dip at each start (placed in quiet), ~2.5 s to rejoin after a move;
+  the one thing not measurable from the tablet is the uplink half of a BLE round trip (taken as half of it).
 
 ## Notes
 - Legal: talking to the device for interoperability is normally allowed; copying the vendor's programs or app

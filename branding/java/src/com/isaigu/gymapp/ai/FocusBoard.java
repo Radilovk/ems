@@ -432,7 +432,7 @@ public final class FocusBoard {
     }
 
     /** The client on the board: the chosen one while it is in a slot, else the first. */
-    private static TrainItem current() {
+    static TrainItem current() {
         List<TrainItem> list = clients();
         if (focus != null && list.contains(focus)) {
             return focus;
@@ -667,8 +667,13 @@ public final class FocusBoard {
             ProgramDataBean b = bean(it);
             if (locked && b != null) {
                 ratio(it, b.strenth, b.pauseStrenthPercent);
-                hint(AiText.t("Съотношението е заключено: 1 и 2 се движат заедно.",
-                        "Ratio locked: 1 and 2 move together."));
+                hint(AiText.t("Съотношението е заключено: 1 и 2 се движат заедно — един допир на мускул мени и двата.",
+                        "Ratio locked: 1 and 2 move together — one tap on a muscle changes both."));
+            }
+            if (locked) {
+                PartPick.allGreen();                // no muscle stays on the second impulse alone
+                pick = 1;
+                refresh();
             }
             try {
                 v.getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(K_LOCK, locked)
@@ -1347,6 +1352,9 @@ public final class FocusBoard {
 
     /** XemsNav: a page was opened — anything but training goes across again. */
     public static void onPage(boolean training) {
+        if (!training) {
+            FocusClients.close();
+        }
         if (!training && turned) {
             orient(false);
         }
@@ -1988,6 +1996,15 @@ public final class FocusBoard {
         dot.setBackgroundDrawable(d);
         chip.addView(dot, new LinearLayout.LayoutParams(XemsUi.dp(c, 8), XemsUi.dp(c, 8)));
         if (sel) {
+            // ▾ another client on this suit (owner, 1.1.636): the menu — Demo, today's bookings, everyone, search
+            TextView more = XemsUi.text(c, "▾", 17, lit && !XemsUi.dark ? XemsUi.ON_ACCENT : XemsUi.TEXT, true);
+            more.setGravity(Gravity.CENTER);
+            more.setContentDescription(AiText.t("Друг клиент", "Another client"));
+            more.setOnClickListener(new ClientMenuClick(chip));
+            XemsUi.pressable(more);
+            LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(XemsUi.dp(c, 30), XemsUi.dp(c, 34));
+            ml.leftMargin = XemsUi.dp(c, 4);
+            chip.addView(more, ml);
             // the client on the board can leave the training from here (the rows' swipe menu "delete")
             TextView x = XemsUi.text(c, "✕", 14, XemsUi.MUTED, true);
             x.setGravity(Gravity.CENTER);
@@ -2000,7 +2017,9 @@ public final class FocusBoard {
             chip.setPadding(XemsUi.dp(c, 5), XemsUi.dp(c, 4), XemsUi.dp(c, 4), XemsUi.dp(c, 4));
         }
         chip.setClickable(true);
-        chip.setOnClickListener(new FocusClick(it));
+        // one client: the chip itself opens the menu (focusing it does nothing more)
+        chip.setOnClickListener(sel && clients().size() <= 1 ? (View.OnClickListener) new ClientMenuClick(chip)
+                : new FocusClick(it));
         XemsUi.pressable(chip);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 XemsUi.dp(c, 42));
@@ -2087,6 +2106,34 @@ public final class FocusBoard {
         public void onStep(int direction) {
             step(what, direction);
         }
+    }
+
+    /** ▾ on the client's chip: the client menu under it (FocusClients). */
+    static final class ClientMenuClick implements View.OnClickListener {
+        private final View anchor;
+
+        ClientMenuClick(View anchor) {
+            this.anchor = anchor;
+        }
+
+        @Override
+        public void onClick(View v) {
+            XemsUi.haptic(v);
+            FocusClients.open(anchor, current());
+        }
+    }
+
+    /** The client menu took another client on the board's suit: everything of the board is read anew. */
+    static void clientSwapped() {
+        clientsKey = "";
+        sexOf = null;
+        RATIO.clear();
+        later();
+        refresh();
+    }
+
+    static void say(String s) {
+        hint(s);
     }
 
     static final class FocusClick implements View.OnClickListener {
@@ -2264,7 +2311,14 @@ public final class FocusBoard {
     static void chipClick(int k) {
         View h = root != null ? find(root, "buwei" + (k + 1)) : null;
         if (h != null) {
-            h.performClick();
+            // 1 and 2 locked (owner, 1.1.636): one tap marks the muscle for both impulses, a 2nd tap unmarks it —
+            // no separate pick of the second impulse
+            PartPick.single = locked;
+            try {
+                h.performClick();
+            } finally {
+                PartPick.single = false;
+            }
         }
         later();
     }

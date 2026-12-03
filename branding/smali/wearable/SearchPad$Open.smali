@@ -20,19 +20,37 @@
 # instance fields
 .field private final et:Landroid/widget/EditText;
 
+.field private final fixed:I
+
 
 # direct methods
 .method constructor <init>(Landroid/widget/EditText;)V
-    .registers 2
+    .registers 3
 
     .prologue
-    .line 104
+    .line 114
+    const/4 v0, -0x1
+
+    invoke-direct {p0, p1, v0}, Lcom/isaigu/gymapp/wearable/SearchPad$Open;-><init>(Landroid/widget/EditText;I)V
+
+    .line 115
+    return-void
+.end method
+
+.method constructor <init>(Landroid/widget/EditText;I)V
+    .registers 3
+
+    .prologue
+    .line 117
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 105
+    .line 118
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/SearchPad$Open;->et:Landroid/widget/EditText;
 
-    .line 106
+    .line 119
+    iput p2, p0, Lcom/isaigu/gymapp/wearable/SearchPad$Open;->fixed:I
+
+    .line 120
     return-void
 .end method
 
@@ -42,7 +60,7 @@
     .registers 8
 
     .prologue
-    .line 111
+    .line 125
     :try_start_0
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/SearchPad$Open;->et:Landroid/widget/EditText;
 
@@ -50,7 +68,7 @@
 
     move-result-object v2
 
-    .line 112
+    .line 126
     instance-of v1, v2, Landroid/view/ViewGroup;
 
     if-eqz v1, :cond_16
@@ -69,13 +87,19 @@
 
     if-eqz v1, :cond_17
 
-    .line 121
+    .line 138
     :cond_16
     :goto_16
     return-void
 
-    .line 115
+    .line 129
     :cond_17
+    iget v1, p0, Lcom/isaigu/gymapp/wearable/SearchPad$Open;->fixed:I
+
+    .line 130
+    if-gez v1, :cond_32
+
+    .line 131
     invoke-virtual {p1}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -90,19 +114,20 @@
 
     move-result-object v1
 
-    .line 116
+    .line 132
     const-string v3, "user"
 
     invoke-virtual {v1, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_43
+    if-eqz v3, :cond_47
 
     const/4 v1, 0x0
 
-    .line 117
-    :goto_2e
+    .line 134
+    :cond_32
+    :goto_32
     new-instance v3, Lcom/isaigu/gymapp/wearable/SearchPad;
 
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/SearchPad$Open;->et:Landroid/widget/EditText;
@@ -115,41 +140,41 @@
 
     # invokes: Lcom/isaigu/gymapp/wearable/SearchPad;->show()V
     invoke-static {v3}, Lcom/isaigu/gymapp/wearable/SearchPad;->access$100(Lcom/isaigu/gymapp/wearable/SearchPad;)V
-    :try_end_3b
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_3b} :catch_3c
+    :try_end_3f
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_3f} :catch_40
 
     goto :goto_16
 
-    .line 118
-    :catch_3c
+    .line 135
+    :catch_40
     move-exception v1
 
-    .line 119
+    .line 136
     const-string v2, "SearchPad.open"
 
     invoke-static {v2, v1}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto :goto_16
 
-    .line 116
-    :cond_43
-    :try_start_43
+    .line 132
+    :cond_47
+    :try_start_47
     const-string v3, "program"
 
     invoke-virtual {v1, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-    :try_end_48
-    .catch Ljava/lang/Throwable; {:try_start_43 .. :try_end_48} :catch_3c
+    :try_end_4c
+    .catch Ljava/lang/Throwable; {:try_start_47 .. :try_end_4c} :catch_40
 
     move-result v1
 
-    if-eqz v1, :cond_4d
+    if-eqz v1, :cond_51
 
     const/4 v1, 0x1
 
-    goto :goto_2e
+    goto :goto_32
 
-    :cond_4d
+    :cond_51
     const/4 v1, 0x2
 
-    goto :goto_2e
+    goto :goto_32
 .end method

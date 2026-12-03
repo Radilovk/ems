@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 485
+    .line 502
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 486
+    .line 503
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/SearchPad$Back;->pad:Lcom/isaigu/gymapp/wearable/SearchPad;
 
-    .line 487
+    .line 504
     return-void
 .end method
 
@@ -44,25 +44,25 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 491
+    .line 508
     const/4 v1, 0x4
 
     if-ne p2, v1, :cond_10
 
-    .line 492
+    .line 509
     invoke-virtual {p3}, Landroid/view/KeyEvent;->getAction()I
 
     move-result v1
 
     if-ne v1, v0, :cond_f
 
-    .line 493
+    .line 510
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/SearchPad$Back;->pad:Lcom/isaigu/gymapp/wearable/SearchPad;
 
     # invokes: Lcom/isaigu/gymapp/wearable/SearchPad;->close()V
     invoke-static {v1}, Lcom/isaigu/gymapp/wearable/SearchPad;->access$400(Lcom/isaigu/gymapp/wearable/SearchPad;)V
 
-    .line 497
+    .line 514
     :cond_f
     :goto_f
     return v0

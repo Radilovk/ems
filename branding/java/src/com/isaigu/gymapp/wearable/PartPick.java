@@ -49,7 +49,21 @@ public final class PartPick {
             new WeakHashMap<View, android.graphics.drawable.Drawable>();
     private static final boolean[] TINTED = new boolean[N];
 
+    /**
+     * Focus board with 1 and 2 locked (owner, 1.1.636): a tap only marks / unmarks — no 2nd tap for the second impulse
+     * alone, both impulses move together. Set by FocusBoard around its own tap.
+     */
+    public static boolean single;
+
     private PartPick() {}
+
+    /** The 1 : 2 lock closed: every yellow mark turns green (both impulses). */
+    public static void allGreen() {
+        for (int i = 0; i < N; i++) {
+            YELLOW[i] = false;
+        }
+        refresh();
+    }
 
     /** The channel is marked yellow (2nd tap, or a row in the second impulse's setup): its changes go to the second impulse. */
     public static boolean isYellow(int i) {
@@ -89,7 +103,7 @@ public final class PartPick {
             frag = new WeakReference<NewTrainFragment>(f);
             DoubleImpulse.touchAll();
             List<TrainItem> items = m != null ? m.getItemList() : null;
-            if (!secondOn(items) || DoubleImpulse.anyActive()) {
+            if (single || !secondOn(items) || DoubleImpulse.anyActive()) {
                 YELLOW[i] = false;
                 return false;                                   // plain mark / unmark
             }

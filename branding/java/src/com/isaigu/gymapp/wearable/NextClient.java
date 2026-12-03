@@ -669,6 +669,50 @@ public final class NextClient {
         }
     }
 
+    /**
+     * The focus board's client menu (owner, 1.1.636): this suit takes client {@code u} — the same load as the next
+     * client's "Зареди" with its last settings (its own program when it has none). A today's appointment of the client
+     * near now counts as loaded (no question for it later). Null = done, else what to tell the trainer.
+     */
+    public static String swap(Activity a, TrainItem it, TrainUser u) {
+        try {
+            if (a == null || it == null || it.isEmpty() || it.data == null || u == null) {
+                return tr("Няма костюм за клиента.", "No suit for the client.");
+            }
+            if (it.data.start) {
+                return tr("Костюмът тренира — спри с ■ и после смени клиента.",
+                        "The suit is training — stop it with ■, then change the client.");
+            }
+            Context c = a.getApplicationContext();
+            long now = System.currentTimeMillis();
+            NextPlan.Rec rec = NextPlan.recommend(c, u, now, 0L);
+            TrainProgram p = NextPlan.program(u, rec != null ? rec.last : null, it);
+            TrainUser copy = (TrainUser) BeanUtils.cloneObject(u);
+            it.data.trainUser = copy != null ? copy : u;
+            if (p != null) {
+                it.setTrainProgram(p);
+            }
+            if (Schedule.canRead(c)) {
+                List<Schedule.Appt> near = Schedule.read(c, now - 3 * 3600000L, now + 3 * 3600000L);
+                for (int i = 0; i < near.size(); i++) {
+                    Schedule.Appt ap = near.get(i);
+                    if (ap.user != null && ap.user.id == u.id && ap.begin >= now - LATE_MS - 40 * MIN
+                            && ap.begin <= now + SOON_MS) {
+                        markDone(c, ap);
+                    }
+                }
+            }
+            invalidate();
+            refreshRows(a);
+            WearableBleDiagLog.log("next", "board swap: user " + u.id + " "
+                    + (rec != null && rec.last != null ? NextPlan.line(rec.last) : "own program"));
+            return null;
+        } catch (Throwable t) {
+            WearableBleDiagLog.log("next", "swap: " + t);
+            return tr("Клиентът не се зареди.", "Could not load the client.");
+        }
+    }
+
     /** The training list shows the new client (its adapter redraws the rows). */
     static void refreshRows(Activity a) {
         try {

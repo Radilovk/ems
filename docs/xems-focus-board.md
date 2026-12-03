@@ -31,6 +31,25 @@ Idea: the BodyTech mock-ups (landscape) — one client fills the place of the ro
   (Auto board, AI, map — `OutputOwner`; music sync is fine). Otherwise classic rows; the `◎ Фокус` pill brings it back.
 - The right panel (■ ▶ + − ⚙) stays global: picked clients (photo tap) or everyone.
 
+## 1.1.636 — another client from the name; one tap with 1 and 2 locked (owner)
+- **▾ by the client's name** (top bar, the chip on the board; one client: the whole chip) opens the client menu
+  (`ai/FocusClients`, a layer in the activity's content, a tap outside or ✕ closes): search field on top (our
+  keyboard, `SearchPad.attachUsers`), order chips А–Я · Последна · Най-редовни · Нови (the client list's own setting,
+  `xems_client_view` `sort`; its filters apply too, shown as "филтри: N"), then the list (`ClientSort.board`):
+  **Демо** always first · **ДНЕС ПО ЗАПИСВАНЕ** — today's calendar bookings in their order (⏰ 10:30; ✓ and muted
+  when already trained) · **ВСИЧКИ КЛИЕНТИ** in the chosen order. Clients in another row are left out; the one on
+  this suit is marked "✓ в костюма".
+- A tap → `NextClient.swap`: this suit takes the client with its last settings (its own program when none), as the
+  next client's "Зареди"; a booking of the client near now counts as loaded (no question later). Refused while the
+  suit trains ("спри с ■ и после смени клиента").
+- **Admin tablet only (1.1.637):** under the search "Костюм [XEMS] [X-Body]" — this suit's standard, the current one
+  preselected, one tap sets it at once (`SuitStandard.chooser`, as at the next client; a running suit gets its
+  strengths on the new channels). A locked tablet shows nothing of it.
+- **🔒 1 : 2 locked:** a tap on a muscle (chip or figure) marks it for **both** impulses, the next tap unmarks it —
+  no yellow step (`PartPick.single`, set by `FocusBoard.chipClick`); closing the lock turns every yellow mark green
+  (`PartPick.allGreen`). Unlocked: the 1st / 2nd / 3rd tap cycle as before.
+- Check: `sh tools/app-sim/run.sh -Dtest=SimFocusPick` (needs Maven / dl.google.com the first time).
+
 ## 1.1.415 — phase, rings, lock, colours
 - **Phase timeline** over the figures (`Timeline`): the cycle as one thin bar, impulse 1 (cyan) | impulse 2 (yellow) or
   pause (grey), widths = their seconds, a mark per second; the running phase fills with a glowing head, its name and

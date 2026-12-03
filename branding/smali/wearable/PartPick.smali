@@ -51,6 +51,8 @@
     .end annotation
 .end field
 
+.field public static single:Z
+
 
 # direct methods
 .method static constructor <clinit>()V
@@ -92,7 +94,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/PartPick;->TINTED:[Z
 
-    .line 255
+    .line 269
     new-array v0, v2, [I
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/PartPick;->TEXT_COLOR:[I
@@ -104,7 +106,7 @@
     .registers 1
 
     .prologue
-    .line 52
+    .line 58
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -120,6 +122,38 @@
     return-object v0
 .end method
 
+.method public static allGreen()V
+    .registers 3
+
+    .prologue
+    const/4 v1, 0x0
+
+    move v0, v1
+
+    .line 62
+    :goto_2
+    const/16 v2, 0xa
+
+    if-ge v0, v2, :cond_d
+
+    .line 63
+    sget-object v2, Lcom/isaigu/gymapp/wearable/PartPick;->YELLOW:[Z
+
+    aput-boolean v1, v2, v0
+
+    .line 62
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_2
+
+    .line 65
+    :cond_d
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/PartPick;->refresh()V
+
+    .line 66
+    return-void
+.end method
+
 .method public static click(Lcom/isaigu/gymapp/fragment/NewTrainFragment;Lcom/isaigu/gymapp/train/TrainItemManager;[ZI)Z
     .registers 10
 
@@ -128,7 +162,7 @@
 
     const/4 v1, 0x0
 
-    .line 83
+    .line 97
     if-eqz p2, :cond_d
 
     if-ltz p3, :cond_d
@@ -144,11 +178,11 @@
     :cond_d
     move v0, v1
 
-    .line 108
+    .line 122
     :goto_e
     return v0
 
-    .line 86
+    .line 100
     :cond_f
     sget-object v2, Lcom/isaigu/gymapp/wearable/PartPick;->LAST:[J
 
@@ -158,43 +192,47 @@
 
     aput-wide v4, v2, p3
 
-    .line 88
+    .line 102
     :try_start_17
     sput-object p2, Lcom/isaigu/gymapp/wearable/PartPick;->ctl:[Z
 
-    .line 89
+    .line 103
     new-instance v2, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v2, p0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     sput-object v2, Lcom/isaigu/gymapp/wearable/PartPick;->frag:Ljava/lang/ref/WeakReference;
 
-    .line 90
+    .line 104
     invoke-static {}, Lcom/isaigu/gymapp/wearable/DoubleImpulse;->touchAll()V
 
-    .line 91
-    if-eqz p1, :cond_3c
+    .line 105
+    if-eqz p1, :cond_40
 
     invoke-virtual {p1}, Lcom/isaigu/gymapp/train/TrainItemManager;->getItemList()Ljava/util/List;
 
     move-result-object v2
 
-    .line 92
+    .line 106
     :goto_29
+    sget-boolean v3, Lcom/isaigu/gymapp/wearable/PartPick;->single:Z
+
+    if-nez v3, :cond_39
+
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/PartPick;->secondOn(Ljava/util/List;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_35
+    if-eqz v2, :cond_39
 
     invoke-static {}, Lcom/isaigu/gymapp/wearable/DoubleImpulse;->anyActive()Z
 
     move-result v2
 
-    if-eqz v2, :cond_3e
+    if-eqz v2, :cond_42
 
-    .line 93
-    :cond_35
+    .line 107
+    :cond_39
     sget-object v0, Lcom/isaigu/gymapp/wearable/PartPick;->YELLOW:[Z
 
     const/4 v2, 0x0
@@ -203,42 +241,42 @@
 
     move v0, v1
 
-    .line 94
+    .line 108
     goto :goto_e
 
-    .line 91
-    :cond_3c
+    .line 105
+    :cond_40
     const/4 v2, 0x0
 
     goto :goto_29
 
-    .line 96
-    :cond_3e
+    .line 110
+    :cond_42
     aget-boolean v2, p2, p3
 
-    if-nez v2, :cond_66
+    if-nez v2, :cond_6a
 
-    .line 97
+    .line 111
     const/4 v2, 0x1
 
     aput-boolean v2, p2, p3
 
-    .line 98
+    .line 112
     sget-object v2, Lcom/isaigu/gymapp/wearable/PartPick;->YELLOW:[Z
 
     const/4 v3, 0x0
 
     aput-boolean v3, v2, p3
-    :try_end_4a
-    .catch Ljava/lang/Throwable; {:try_start_17 .. :try_end_4a} :catch_4b
+    :try_end_4e
+    .catch Ljava/lang/Throwable; {:try_start_17 .. :try_end_4e} :catch_4f
 
     goto :goto_e
 
-    .line 106
-    :catch_4b
+    .line 120
+    :catch_4f
     move-exception v0
 
-    .line 107
+    .line 121
     const-string v2, "index"
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -263,19 +301,19 @@
 
     move v0, v1
 
-    .line 108
+    .line 122
     goto :goto_e
 
-    .line 99
-    :cond_66
-    :try_start_66
+    .line 113
+    :cond_6a
+    :try_start_6a
     sget-object v2, Lcom/isaigu/gymapp/wearable/PartPick;->YELLOW:[Z
 
     aget-boolean v2, v2, p3
 
-    if-nez v2, :cond_72
+    if-nez v2, :cond_76
 
-    .line 100
+    .line 114
     sget-object v2, Lcom/isaigu/gymapp/wearable/PartPick;->YELLOW:[Z
 
     const/4 v3, 0x1
@@ -284,20 +322,20 @@
 
     goto :goto_e
 
-    .line 102
-    :cond_72
+    .line 116
+    :cond_76
     const/4 v2, 0x0
 
     aput-boolean v2, p2, p3
 
-    .line 103
+    .line 117
     sget-object v2, Lcom/isaigu/gymapp/wearable/PartPick;->YELLOW:[Z
 
     const/4 v3, 0x0
 
     aput-boolean v3, v2, p3
-    :try_end_7a
-    .catch Ljava/lang/Throwable; {:try_start_66 .. :try_end_7a} :catch_4b
+    :try_end_7e
+    .catch Ljava/lang/Throwable; {:try_start_6a .. :try_end_7e} :catch_4f
 
     goto :goto_e
 .end method
@@ -308,18 +346,18 @@
     .prologue
     const/16 v6, 0xa
 
-    .line 191
+    .line 205
     new-array v0, v6, [Landroid/view/View;
 
-    .line 193
+    .line 207
     if-nez p0, :cond_7
 
-    .line 204
+    .line 218
     :cond_6
     :goto_6
     return-object v0
 
-    .line 196
+    .line 210
     :cond_7
     :try_start_7
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -330,7 +368,7 @@
 
     move-result-object v3
 
-    .line 197
+    .line 211
     const/4 v1, 0x0
 
     move v2, v1
@@ -338,7 +376,7 @@
     :goto_11
     if-ge v2, v6, :cond_6
 
-    .line 198
+    .line 212
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -369,33 +407,33 @@
 
     move-result v1
 
-    .line 199
+    .line 213
     if-eqz v1, :cond_3e
 
     invoke-virtual {p0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v1
 
-    .line 200
+    .line 214
     :goto_38
     aput-object v1, v0, v2
     :try_end_3a
     .catch Ljava/lang/Throwable; {:try_start_7 .. :try_end_3a} :catch_40
 
-    .line 197
+    .line 211
     add-int/lit8 v1, v2, 0x1
 
     move v2, v1
 
     goto :goto_11
 
-    .line 199
+    .line 213
     :cond_3e
     const/4 v1, 0x0
 
     goto :goto_38
 
-    .line 202
+    .line 216
     :catch_40
     move-exception v1
 
@@ -406,7 +444,7 @@
     .registers 2
 
     .prologue
-    .line 66
+    .line 80
     if-ltz p0, :cond_17
 
     const/16 v0, 0xa
@@ -444,7 +482,7 @@
     .registers 2
 
     .prologue
-    .line 56
+    .line 70
     invoke-static {p0}, Lcom/isaigu/gymapp/wearable/PartPick;->isMarked(I)Z
 
     move-result v0
@@ -479,7 +517,7 @@
     .registers 2
 
     .prologue
-    .line 173
+    .line 187
     sget-object v0, Lcom/isaigu/gymapp/wearable/PartPick;->MAIN:Landroid/os/Handler;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/PartPick$Refresh;
@@ -488,7 +526,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 174
+    .line 188
     return-void
 .end method
 
@@ -509,10 +547,10 @@
 
     const/4 v2, 0x0
 
-    .line 114
+    .line 128
     if-nez p0, :cond_5
 
-    .line 125
+    .line 139
     :cond_4
     :goto_4
     return v2
@@ -520,7 +558,7 @@
     :cond_5
     move v1, v2
 
-    .line 117
+    .line 131
     :goto_6
     invoke-interface {p0}, Ljava/util/List;->size()I
 
@@ -528,14 +566,14 @@
 
     if-ge v1, v0, :cond_4
 
-    .line 118
+    .line 132
     invoke-interface {p0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/isaigu/gymapp/train/model/TrainItem;
 
-    .line 119
+    .line 133
     if-eqz v0, :cond_2c
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/train/model/TrainItem;->isEmpty()Z
@@ -548,7 +586,7 @@
 
     move-result-object v0
 
-    .line 120
+    .line 134
     :goto_1e
     if-eqz v0, :cond_2e
 
@@ -556,7 +594,7 @@
 
     move-result-object v0
 
-    .line 121
+    .line 135
     :goto_24
     if-eqz v0, :cond_30
 
@@ -564,7 +602,7 @@
 
     if-eqz v0, :cond_30
 
-    .line 122
+    .line 136
     const/4 v2, 0x1
 
     goto :goto_4
@@ -572,16 +610,16 @@
     :cond_2c
     move-object v0, v3
 
-    .line 119
+    .line 133
     goto :goto_1e
 
     :cond_2e
     move-object v0, v3
 
-    .line 120
+    .line 134
     goto :goto_24
 
-    .line 117
+    .line 131
     :cond_30
     add-int/lit8 v0, v1, 0x1
 
@@ -594,7 +632,7 @@
     .registers 2
 
     .prologue
-    .line 61
+    .line 75
     invoke-static {p0}, Lcom/isaigu/gymapp/wearable/PartPick;->isMarked(I)Z
 
     move-result v0
@@ -635,7 +673,7 @@
 
     const/4 v4, 0x0
 
-    .line 131
+    .line 145
     if-eqz p0, :cond_10
 
     :try_start_4
@@ -651,18 +689,18 @@
 
     if-eqz v0, :cond_11
 
-    .line 169
+    .line 183
     :cond_10
     :goto_10
     return-void
 
-    .line 134
+    .line 148
     :cond_11
     const/4 v1, 0x0
 
     move v3, v4
 
-    .line 135
+    .line 149
     :goto_13
     invoke-interface {p0}, Ljava/util/List;->size()I
 
@@ -672,24 +710,24 @@
 
     if-nez v1, :cond_2d
 
-    .line 136
+    .line 150
     invoke-interface {p0, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/isaigu/gymapp/train/model/TrainItem;
 
-    .line 137
+    .line 151
     if-eqz v0, :cond_93
 
     iget-object v5, v0, Lcom/isaigu/gymapp/train/model/TrainItem;->partsControl:[Z
 
     if-eqz v5, :cond_93
 
-    .line 138
+    .line 152
     iget-object v0, v0, Lcom/isaigu/gymapp/train/model/TrainItem;->partsControl:[Z
 
-    .line 135
+    .line 149
     :goto_29
     add-int/lit8 v3, v3, 0x1
 
@@ -697,19 +735,19 @@
 
     goto :goto_13
 
-    .line 141
+    .line 155
     :cond_2d
     if-eqz v1, :cond_10
 
-    .line 144
+    .line 158
     sput-object v1, Lcom/isaigu/gymapp/wearable/PartPick;->ctl:[Z
 
-    .line 145
+    .line 159
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v6
 
-    .line 146
+    .line 160
     invoke-static {p0}, Lcom/isaigu/gymapp/wearable/PartPick;->secondOn(Ljava/util/List;)Z
 
     move-result v5
@@ -718,7 +756,7 @@
 
     move v0, v4
 
-    .line 148
+    .line 162
     :goto_3b
     const/16 v4, 0xa
 
@@ -728,26 +766,26 @@
 
     if-ge v3, v4, :cond_72
 
-    .line 149
+    .line 163
     aget-boolean v4, v1, v3
 
     if-nez v4, :cond_4e
 
-    .line 150
+    .line 164
     sget-object v4, Lcom/isaigu/gymapp/wearable/PartPick;->YELLOW:[Z
 
     const/4 v8, 0x0
 
     aput-boolean v8, v4, v3
 
-    .line 148
+    .line 162
     :cond_4b
     :goto_4b
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_3b
 
-    .line 153
+    .line 167
     :cond_4e
     if-nez v5, :cond_5c
 
@@ -757,7 +795,7 @@
 
     if-eqz v4, :cond_5c
 
-    .line 154
+    .line 168
     sget-object v0, Lcom/isaigu/gymapp/wearable/PartPick;->YELLOW:[Z
 
     const/4 v4, 0x0
@@ -766,7 +804,7 @@
 
     move v0, v2
 
-    .line 157
+    .line 171
     :cond_5c
     sget-object v4, Lcom/isaigu/gymapp/wearable/PartPick;->LAST:[J
 
@@ -780,12 +818,12 @@
 
     if-ltz v4, :cond_4b
 
-    .line 158
+    .line 172
     const/4 v0, 0x0
 
     aput-boolean v0, v1, v3
 
-    .line 159
+    .line 173
     sget-object v0, Lcom/isaigu/gymapp/wearable/PartPick;->YELLOW:[Z
 
     const/4 v4, 0x0
@@ -794,25 +832,25 @@
 
     move v0, v2
 
-    .line 160
+    .line 174
     goto :goto_4b
 
-    .line 163
+    .line 177
     :cond_72
     if-eqz v0, :cond_10
 
-    .line 164
+    .line 178
     invoke-static {}, Lcom/isaigu/gymapp/wearable/PartPick;->refresh()V
     :try_end_77
     .catch Ljava/lang/Throwable; {:try_start_4 .. :try_end_77} :catch_78
 
     goto :goto_10
 
-    .line 166
+    .line 180
     :catch_78
     move-exception v0
 
-    .line 167
+    .line 181
     const-string v1, "index"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -849,15 +887,15 @@
     .prologue
     const/4 v4, 0x0
 
-    .line 214
+    .line 228
     if-nez p0, :cond_4
 
-    .line 253
+    .line 267
     :cond_3
     :goto_3
     return-void
 
-    .line 217
+    .line 231
     :cond_4
     :try_start_4
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -868,7 +906,7 @@
 
     move-result v6
 
-    .line 218
+    .line 232
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -879,13 +917,13 @@
 
     move v5, v4
 
-    .line 219
+    .line 233
     :goto_15
     const/16 v1, 0xa
 
     if-ge v5, v1, :cond_3
 
-    .line 220
+    .line 234
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -916,20 +954,20 @@
 
     move-result v1
 
-    .line 221
+    .line 235
     if-eqz v1, :cond_46
 
     invoke-virtual {p0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 222
+    .line 236
     :goto_3e
     instance-of v1, v2, Landroid/view/ViewGroup;
 
     if-nez v1, :cond_48
 
-    .line 219
+    .line 233
     :cond_42
     :goto_42
     add-int/lit8 v1, v5, 0x1
@@ -938,13 +976,13 @@
 
     goto :goto_15
 
-    .line 221
+    .line 235
     :cond_46
     const/4 v2, 0x0
 
     goto :goto_3e
 
-    .line 225
+    .line 239
     :cond_48
     move-object v0, v2
 
@@ -958,7 +996,7 @@
 
     move-result-object v3
 
-    .line 226
+    .line 240
     move-object v0, v2
 
     check-cast v0, Landroid/view/ViewGroup;
@@ -971,14 +1009,14 @@
 
     move-result-object v8
 
-    .line 227
+    .line 241
     invoke-static {v5}, Lcom/isaigu/gymapp/wearable/PartPick;->isYellow(I)Z
 
     move-result v1
 
     if-eqz v1, :cond_b2
 
-    .line 228
+    .line 242
     sget-object v1, Lcom/isaigu/gymapp/wearable/PartPick;->TINTED:[Z
 
     aget-boolean v1, v1, v5
@@ -987,7 +1025,7 @@
 
     if-nez v6, :cond_8c
 
-    .line 229
+    .line 243
     sget-object v1, Lcom/isaigu/gymapp/wearable/PartPick;->SAVED:Ljava/util/WeakHashMap;
 
     invoke-virtual {v2}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
@@ -996,10 +1034,10 @@
 
     invoke-virtual {v1, v2, v9}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 230
+    .line 244
     if-eqz v8, :cond_7c
 
-    .line 231
+    .line 245
     sget-object v1, Lcom/isaigu/gymapp/wearable/PartPick;->SAVED:Ljava/util/WeakHashMap;
 
     invoke-virtual {v8}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
@@ -1008,7 +1046,7 @@
 
     invoke-virtual {v1, v8, v9}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 233
+    .line 247
     :cond_7c
     sget-object v9, Lcom/isaigu/gymapp/wearable/PartPick;->TEXT_COLOR:[I
 
@@ -1029,7 +1067,7 @@
     :goto_8a
     aput v1, v9, v5
 
-    .line 235
+    .line 249
     :cond_8c
     sget-object v1, Lcom/isaigu/gymapp/wearable/PartPick;->TINTED:[Z
 
@@ -1037,18 +1075,18 @@
 
     aput-boolean v9, v1, v5
 
-    .line 236
+    .line 250
     invoke-static {v2, v8, v3}, Lcom/isaigu/gymapp/wearable/PartPick;->yellow(Landroid/view/View;Landroid/view/View;Landroid/view/View;)V
     :try_end_94
     .catch Ljava/lang/Throwable; {:try_start_4 .. :try_end_94} :catch_95
 
     goto :goto_42
 
-    .line 250
+    .line 264
     :catch_95
     move-exception v1
 
-    .line 251
+    .line 265
     const-string v2, "index"
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1076,10 +1114,10 @@
     :cond_b0
     move v1, v4
 
-    .line 233
+    .line 247
     goto :goto_8a
 
-    .line 237
+    .line 251
     :cond_b2
     :try_start_b2
     sget-object v1, Lcom/isaigu/gymapp/wearable/PartPick;->TINTED:[Z
@@ -1088,17 +1126,17 @@
 
     if-eqz v1, :cond_42
 
-    .line 238
+    .line 252
     sget-object v1, Lcom/isaigu/gymapp/wearable/PartPick;->TINTED:[Z
 
     const/4 v9, 0x0
 
     aput-boolean v9, v1, v5
 
-    .line 239
+    .line 253
     if-nez v6, :cond_42
 
-    .line 240
+    .line 254
     sget-object v1, Lcom/isaigu/gymapp/wearable/PartPick;->SAVED:Ljava/util/WeakHashMap;
 
     invoke-virtual {v1, v2}, Ljava/util/WeakHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1109,10 +1147,10 @@
 
     invoke-virtual {v2, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 241
+    .line 255
     if-eqz v8, :cond_d7
 
-    .line 242
+    .line 256
     sget-object v1, Lcom/isaigu/gymapp/wearable/PartPick;->SAVED:Ljava/util/WeakHashMap;
 
     invoke-virtual {v1, v8}, Ljava/util/WeakHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1123,7 +1161,7 @@
 
     invoke-virtual {v8, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 244
+    .line 258
     :cond_d7
     instance-of v1, v3, Landroid/widget/TextView;
 
@@ -1135,7 +1173,7 @@
 
     if-eqz v1, :cond_42
 
-    .line 245
+    .line 259
     check-cast v3, Landroid/widget/TextView;
 
     sget-object v1, Lcom/isaigu/gymapp/wearable/PartPick;->TEXT_COLOR:[I
@@ -1153,12 +1191,12 @@
     .registers 4
 
     .prologue
-    .line 71
+    .line 85
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v2
 
-    .line 72
+    .line 86
     const/4 v0, 0x0
 
     :goto_5
@@ -1166,21 +1204,21 @@
 
     if-ge v0, v1, :cond_10
 
-    .line 73
+    .line 87
     sget-object v1, Lcom/isaigu/gymapp/wearable/PartPick;->LAST:[J
 
     aput-wide v2, v1, v0
 
-    .line 72
+    .line 86
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_5
 
-    .line 75
+    .line 89
     :cond_10
     invoke-static {}, Lcom/isaigu/gymapp/wearable/DoubleImpulse;->touchAll()V
 
-    .line 76
+    .line 90
     return-void
 .end method
 
@@ -1190,7 +1228,7 @@
     .prologue
     const/16 v3, -0x3ef9
 
-    .line 258
+    .line 272
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1201,24 +1239,24 @@
 
     iget v0, v0, Landroid/util/DisplayMetrics;->density:F
 
-    .line 259
+    .line 273
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 260
+    .line 274
     const/high16 v2, 0x41400000    # 12.0f
 
     mul-float/2addr v2, v0
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 261
+    .line 275
     const v2, 0x33f9a825
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 262
+    .line 276
     const/high16 v2, 0x3fc00000    # 1.5f
 
     mul-float/2addr v2, v0
@@ -1229,28 +1267,28 @@
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 263
+    .line 277
     invoke-virtual {p0, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 264
+    .line 278
     if-eqz p1, :cond_48
 
-    .line 265
+    .line 279
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 266
+    .line 280
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 267
+    .line 281
     const v2, 0x55ffd54f
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 268
+    .line 282
     const/high16 v2, 0x40000000    # 2.0f
 
     mul-float/2addr v0, v2
@@ -1261,23 +1299,23 @@
 
     invoke-virtual {v1, v0, v3}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 269
+    .line 283
     invoke-virtual {p1, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 271
+    .line 285
     :cond_48
     instance-of v0, p2, Landroid/widget/TextView;
 
     if-eqz v0, :cond_53
 
-    .line 272
+    .line 286
     check-cast p2, Landroid/widget/TextView;
 
     const/16 v0, -0x4d00
 
     invoke-virtual {p2, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 274
+    .line 288
     :cond_53
     return-void
 .end method

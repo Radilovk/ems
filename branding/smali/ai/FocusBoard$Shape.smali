@@ -23,7 +23,7 @@
     .registers 1
 
     .prologue
-    .line 1362
+    .line 1370
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -35,9 +35,9 @@
     .registers 12
 
     .prologue
-    .line 1365
+    .line 1373
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->board:Landroid/view/View;
-    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2100()Landroid/view/View;
+    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2000()Landroid/view/View;
 
     move-result-object v0
 
@@ -57,20 +57,20 @@
 
     :goto_11
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->builtPortrait:Z
-    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2200()Z
+    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2100()Z
 
     move-result v1
 
     if-eq v0, v1, :cond_1a
 
-    .line 1366
+    .line 1374
     invoke-virtual {p1, p0}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
-    .line 1368
+    .line 1376
     :cond_1a
     return-void
 
-    .line 1365
+    .line 1373
     :cond_1b
     const/4 v0, 0x0
 
@@ -81,77 +81,77 @@
     .registers 3
 
     .prologue
-    .line 1373
+    .line 1381
     :try_start_0
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->board:Landroid/view/View;
-    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2100()Landroid/view/View;
+    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2000()Landroid/view/View;
 
     move-result-object v0
 
     if-eqz v0, :cond_30
 
     # invokes: Lcom/isaigu/gymapp/ai/FocusBoard;->framePortrait()Z
-    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2300()Z
+    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2200()Z
 
     move-result v0
 
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->builtPortrait:Z
-    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2200()Z
+    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2100()Z
 
     move-result v1
 
     if-eq v0, v1, :cond_30
 
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->frame:Landroid/widget/FrameLayout;
-    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2400()Landroid/widget/FrameLayout;
+    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2300()Landroid/widget/FrameLayout;
 
     move-result-object v0
 
     if-eqz v0, :cond_30
 
-    .line 1374
+    .line 1382
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->closeModeMenu()V
 
-    .line 1375
+    .line 1383
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->frame:Landroid/widget/FrameLayout;
-    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2400()Landroid/widget/FrameLayout;
+    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2300()Landroid/widget/FrameLayout;
 
     move-result-object v0
 
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->board:Landroid/view/View;
-    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2100()Landroid/view/View;
+    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2000()Landroid/view/View;
 
     move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->removeView(Landroid/view/View;)V
 
-    .line 1376
+    .line 1384
     const/4 v0, 0x0
 
     # setter for: Lcom/isaigu/gymapp/ai/FocusBoard;->board:Landroid/view/View;
-    invoke-static {v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2102(Landroid/view/View;)Landroid/view/View;
+    invoke-static {v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2002(Landroid/view/View;)Landroid/view/View;
 
-    .line 1377
+    .line 1385
     const-string v0, ""
 
     # setter for: Lcom/isaigu/gymapp/ai/FocusBoard;->clientsKey:Ljava/lang/String;
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$402(Ljava/lang/String;)Ljava/lang/String;
 
-    .line 1378
+    .line 1386
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->tick()V
     :try_end_30
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_30} :catch_31
 
-    .line 1383
+    .line 1391
     :cond_30
     :goto_30
     return-void
 
-    .line 1380
+    .line 1388
     :catch_31
     move-exception v0
 
-    .line 1381
+    .line 1389
     const-string v1, "FocusBoard.shape"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V

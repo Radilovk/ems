@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 1225
+    .line 1230
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -36,16 +36,16 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 1228
+    .line 1233
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 1229
+    .line 1234
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v1
 
     # invokes: Lcom/isaigu/gymapp/ai/FocusBoard;->wantUpright(Landroid/content/Context;)Z
-    invoke-static {v1}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$1700(Landroid/content/Context;)Z
+    invoke-static {v1}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$1600(Landroid/content/Context;)Z
 
     move-result v1
 
@@ -53,7 +53,7 @@
 
     const/4 v0, 0x1
 
-    .line 1231
+    .line 1236
     :cond_f
     :try_start_f
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -82,14 +82,14 @@
     :try_end_27
     .catch Ljava/lang/Throwable; {:try_start_f .. :try_end_27} :catch_2b
 
-    .line 1234
+    .line 1239
     :goto_27
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->tick()V
 
-    .line 1235
+    .line 1240
     return-void
 
-    .line 1232
+    .line 1237
     :catch_2b
     move-exception v0
 

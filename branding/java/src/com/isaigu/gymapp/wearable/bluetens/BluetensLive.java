@@ -1,7 +1,7 @@
 package com.isaigu.gymapp.wearable.bluetens;
 
 /**
- * "Ритъм" played live — since 1.1.615-ai only its level map is used (the beat is {@link BluetensMetro}) (owner, 2026-12-02: "terrible sync — the pad reloads a file every time"; then "no manual sync —
+ * "Ритъм" played live — since 1.1.616-ai only its level map is used (the beat is {@link BluetensGroove}) (owner, 2026-12-02: "terrible sync — the pad reloads a file every time"; then "no manual sync —
  * it must correct itself all the time, precisely, in real time"; "not one frequency for the whole rhythm"). Pure Java —
  * the offline test drives it.
  *

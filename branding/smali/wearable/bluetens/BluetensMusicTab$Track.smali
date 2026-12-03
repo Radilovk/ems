@@ -19,17 +19,21 @@
 
 .field failed:Z
 
-.field grid:[F
+.field files:[[B
 
 .field learnFail:Z
 
 .field name:Ljava/lang/String;
+
+.field score:Lcom/isaigu/gymapp/wearable/bluetens/BluetensGroove$Score;
 
 .field song:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusic$Song;
 
 .field uri:Landroid/net/Uri;
 
 .field video:Z
+
+.field waitFile:[B
 
 .field yt:Ljava/lang/String;
 

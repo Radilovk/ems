@@ -1733,7 +1733,7 @@
     .line 178
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
-    const-string v1, "XEMSYT.rate(%.4f)"
+    const-string v1, "XEMSYT.rate(%.2f)"
 
     const/4 v2, 0x1
 

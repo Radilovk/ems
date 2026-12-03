@@ -23,51 +23,51 @@
     .registers 6
 
     .prologue
-    .line 87
+    .line 79
     invoke-direct {p0, p1, p2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)V
 
-    .line 89
+    .line 81
     :try_start_3
     new-instance v0, Landroid/media/MediaPlayer;
 
     invoke-direct {v0}, Landroid/media/MediaPlayer;-><init>()V
 
-    .line 90
+    .line 82
     const/4 v1, 0x3
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setAudioStreamType(I)V
 
-    .line 91
+    .line 83
     iget-object v1, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->app:Landroid/content/Context;
 
     iget-object v2, p2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->uri:Landroid/net/Uri;
 
     invoke-virtual {v0, v1, v2}, Landroid/media/MediaPlayer;->setDataSource(Landroid/content/Context;Landroid/net/Uri;)V
 
-    .line 92
+    .line 84
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->prepare()V
 
-    .line 93
+    .line 85
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Ends;
 
     invoke-direct {v1, p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Ends;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;)V
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnCompletionListener(Landroid/media/MediaPlayer$OnCompletionListener;)V
 
-    .line 94
+    .line 86
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->mp:Landroid/media/MediaPlayer;
     :try_end_20
     .catch Ljava/lang/Throwable; {:try_start_3 .. :try_end_20} :catch_21
 
-    .line 98
+    .line 90
     :goto_20
     return-void
 
-    .line 95
+    .line 87
     :catch_21
     move-exception v0
 
-    .line 96
+    .line 88
     const-string v1, "BluetensMedia.open"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -83,7 +83,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 158
+    .line 159
     instance-of v1, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;
 
     if-eqz v1, :cond_11
@@ -100,12 +100,12 @@
 
     if-eqz v1, :cond_12
 
-    .line 166
+    .line 167
     :cond_11
     :goto_11
     return v0
 
-    .line 162
+    .line 163
     :cond_12
     :try_start_12
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->mp:Landroid/media/MediaPlayer;
@@ -118,16 +118,16 @@
     :try_end_1b
     .catch Ljava/lang/Throwable; {:try_start_12 .. :try_end_1b} :catch_1d
 
-    .line 163
+    .line 164
     const/4 v0, 0x1
 
     goto :goto_11
 
-    .line 164
+    .line 165
     :catch_1d
     move-exception v1
 
-    .line 165
+    .line 166
     const-string v2, "BluetensMedia.chain"
 
     invoke-static {v2, v1}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -139,7 +139,7 @@
     .registers 2
 
     .prologue
-    .line 133
+    .line 125
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->mp:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->getDuration()I
@@ -153,7 +153,7 @@
     .registers 2
 
     .prologue
-    .line 107
+    .line 99
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->mp:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->isPlaying()Z
@@ -162,12 +162,12 @@
 
     if-eqz v0, :cond_d
 
-    .line 108
+    .line 100
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->mp:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->pause()V
 
-    .line 110
+    .line 102
     :cond_d
     return-void
 .end method
@@ -176,7 +176,7 @@
     .registers 2
 
     .prologue
-    .line 125
+    .line 117
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->mp:Landroid/media/MediaPlayer;
 
@@ -186,15 +186,15 @@
 
     move-result v0
 
-    .line 127
+    .line 119
     :goto_6
     return v0
 
-    .line 126
+    .line 118
     :catch_7
     move-exception v0
 
-    .line 127
+    .line 119
     const/4 v0, 0x0
 
     goto :goto_6
@@ -204,7 +204,7 @@
     .registers 2
 
     .prologue
-    .line 119
+    .line 111
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->mp:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->getCurrentPosition()I
@@ -214,11 +214,101 @@
     return v0
 .end method
 
+.method presented()D
+    .registers 11
+
+    .prologue
+    const-wide/high16 v0, -0x4010000000000000L    # -1.0
+
+    .line 133
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v3, 0x17
+
+    if-ge v2, v3, :cond_9
+
+    .line 145
+    :cond_8
+    :goto_8
+    return-wide v0
+
+    .line 137
+    :cond_9
+    :try_start_9
+    iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->mp:Landroid/media/MediaPlayer;
+
+    invoke-virtual {v2}, Landroid/media/MediaPlayer;->getTimestamp()Landroid/media/MediaTimestamp;
+
+    move-result-object v2
+
+    .line 138
+    if-eqz v2, :cond_8
+
+    invoke-virtual {v2}, Landroid/media/MediaTimestamp;->getMediaClockRate()F
+
+    move-result v3
+
+    const/4 v4, 0x0
+
+    cmpg-float v3, v3, v4
+
+    if-lez v3, :cond_8
+
+    .line 141
+    invoke-virtual {v2}, Landroid/media/MediaTimestamp;->getAnchorMediaTimeUs()J
+
+    move-result-wide v4
+
+    long-to-double v4, v4
+
+    const-wide v6, 0x408f400000000000L    # 1000.0
+
+    div-double/2addr v4, v6
+
+    .line 142
+    invoke-static {}, Ljava/lang/System;->nanoTime()J
+
+    move-result-wide v6
+
+    invoke-virtual {v2}, Landroid/media/MediaTimestamp;->getAnchorSytemNanoTime()J
+
+    move-result-wide v8
+
+    sub-long/2addr v6, v8
+
+    long-to-double v6, v6
+
+    const-wide v8, 0x412e848000000000L    # 1000000.0
+
+    div-double/2addr v6, v8
+
+    invoke-virtual {v2}, Landroid/media/MediaTimestamp;->getMediaClockRate()F
+    :try_end_38
+    .catch Ljava/lang/Throwable; {:try_start_9 .. :try_end_38} :catch_3d
+
+    move-result v0
+
+    float-to-double v0, v0
+
+    mul-double/2addr v0, v6
+
+    add-double/2addr v0, v4
+
+    .line 143
+    goto :goto_8
+
+    .line 144
+    :catch_3d
+    move-exception v2
+
+    goto :goto_8
+.end method
+
 .method release()V
     .registers 2
 
     .prologue
-    .line 151
+    .line 152
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->mp:Landroid/media/MediaPlayer;
 
@@ -226,11 +316,11 @@
     :try_end_5
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_5} :catch_6
 
-    .line 154
+    .line 155
     :goto_5
     return-void
 
-    .line 152
+    .line 153
     :catch_6
     move-exception v0
 
@@ -241,78 +331,25 @@
     .registers 3
 
     .prologue
-    .line 114
+    .line 106
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->mp:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0, p1}, Landroid/media/MediaPlayer;->seekTo(I)V
 
-    .line 115
+    .line 107
     return-void
-.end method
-
-.method speed(F)V
-    .registers 4
-
-    .prologue
-    .line 138
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x17
-
-    if-lt v0, v1, :cond_c
-
-    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->playing()Z
-
-    move-result v0
-
-    if-nez v0, :cond_d
-
-    .line 146
-    :cond_c
-    :goto_c
-    return-void
-
-    .line 142
-    :cond_d
-    :try_start_d
-    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->mp:Landroid/media/MediaPlayer;
-
-    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->mp:Landroid/media/MediaPlayer;
-
-    invoke-virtual {v1}, Landroid/media/MediaPlayer;->getPlaybackParams()Landroid/media/PlaybackParams;
-
-    move-result-object v1
-
-    invoke-virtual {v1, p1}, Landroid/media/PlaybackParams;->setSpeed(F)Landroid/media/PlaybackParams;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setPlaybackParams(Landroid/media/PlaybackParams;)V
-
-    .line 143
-    iput p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->speedSet:F
-    :try_end_1e
-    .catch Ljava/lang/Throwable; {:try_start_d .. :try_end_1e} :catch_1f
-
-    goto :goto_c
-
-    .line 144
-    :catch_1f
-    move-exception v0
-
-    goto :goto_c
 .end method
 
 .method start()V
     .registers 2
 
     .prologue
-    .line 102
+    .line 94
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->mp:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->start()V
 
-    .line 103
+    .line 95
     return-void
 .end method
 
@@ -320,14 +357,14 @@
     .registers 3
 
     .prologue
-    .line 172
+    .line 173
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->track:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;->video:Z
 
     if-eqz v0, :cond_b
 
-    .line 174
+    .line 175
     :try_start_6
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->mp:Landroid/media/MediaPlayer;
 
@@ -335,12 +372,12 @@
     :try_end_b
     .catch Ljava/lang/Throwable; {:try_start_6 .. :try_end_b} :catch_c
 
-    .line 178
+    .line 179
     :cond_b
     :goto_b
     return-void
 
-    .line 175
+    .line 176
     :catch_c
     move-exception v0
 
@@ -351,7 +388,7 @@
     .registers 2
 
     .prologue
-    .line 185
+    .line 186
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->mp:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->getVideoHeight()I
@@ -365,7 +402,7 @@
     .registers 2
 
     .prologue
-    .line 181
+    .line 182
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Local;->mp:Landroid/media/MediaPlayer;
 
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->getVideoWidth()I

@@ -19,10 +19,10 @@
     .registers 3
 
     .prologue
-    .line 206
+    .line 207
     invoke-direct {p0, p1, p2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia;-><init>(Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$Track;)V
 
-    .line 207
+    .line 208
     return-void
 .end method
 
@@ -32,7 +32,7 @@
     .registers 2
 
     .prologue
-    .line 246
+    .line 242
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;->t()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     move-result-object v0
@@ -41,7 +41,7 @@
 
     move-result v0
 
-    .line 247
+    .line 243
     if-lez v0, :cond_b
 
     :goto_a
@@ -74,14 +74,14 @@
     .registers 2
 
     .prologue
-    .line 220
+    .line 221
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;->t()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     move-result-object v0
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->pause()V
 
-    .line 221
+    .line 222
     return-void
 .end method
 
@@ -89,7 +89,7 @@
     .registers 3
 
     .prologue
-    .line 241
+    .line 237
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;->t()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     move-result-object v0
@@ -115,7 +115,7 @@
     .registers 2
 
     .prologue
-    .line 236
+    .line 232
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;->t()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     move-result-object v0
@@ -131,7 +131,7 @@
     .registers 3
 
     .prologue
-    .line 257
+    .line 253
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;->t()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     move-result-object v0
@@ -151,14 +151,14 @@
     .registers 2
 
     .prologue
-    .line 252
+    .line 248
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;->t()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     move-result-object v0
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->pause()V
 
-    .line 253
+    .line 249
     return-void
 .end method
 
@@ -166,34 +166,14 @@
     .registers 3
 
     .prologue
-    .line 225
+    .line 226
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;->t()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     move-result-object v0
 
     invoke-virtual {v0, p1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->seek(I)V
 
-    .line 226
-    return-void
-.end method
-
-.method speed(F)V
-    .registers 6
-
-    .prologue
-    .line 230
-    invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;->t()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
-
-    move-result-object v0
-
-    float-to-double v2, p1
-
-    invoke-virtual {v0, v2, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->speed(D)V
-
-    .line 231
-    iput p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;->speedSet:F
-
-    .line 232
+    .line 227
     return-void
 .end method
 
@@ -203,7 +183,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 262
+    .line 258
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v2
@@ -222,12 +202,12 @@
 
     if-gez v1, :cond_13
 
-    .line 266
+    .line 262
     :cond_12
     :goto_12
     return v0
 
-    .line 265
+    .line 261
     :cond_13
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;->t()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
@@ -235,7 +215,7 @@
 
     iget v1, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->state:I
 
-    .line 266
+    .line 262
     const/4 v2, 0x4
 
     if-eq v1, v2, :cond_1f
@@ -254,14 +234,14 @@
     .registers 2
 
     .prologue
-    .line 215
+    .line 216
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;->t()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     move-result-object v0
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;->play()V
 
-    .line 216
+    .line 217
     return-void
 .end method
 
@@ -269,7 +249,7 @@
     .registers 2
 
     .prologue
-    .line 271
+    .line 267
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;->t()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;
 
     move-result-object v0
@@ -283,7 +263,7 @@
     .registers 2
 
     .prologue
-    .line 210
+    .line 211
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMedia$Tube;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->tube()Lcom/isaigu/gymapp/wearable/bluetens/BluetensTube;

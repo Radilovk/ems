@@ -111,20 +111,6 @@ public final class BluetensShell {
     }
     /** Seconds the pad says the program has run (from {@code >stat}). */
     public int tickS;
-    /**
-     * "Ритъм" metronome ({@link BluetensMetro.Clock}): the tick exactly as the pad said it, and when the {@code >stat}
-     * that brought it was sent / answered; the same for the last {@code >ssta} — monotonic ms ({@link #nowMs}).
-     */
-    public double tickExact = -1;
-    public boolean tickFraction;
-    public long statSentMs, statGotMs, sstaSentMs, sstaGotMs;
-    /** {@code >stat} several times a second while the metronome runs: not in the log. */
-    public boolean quietStat;
-    long curSentMs;
-
-    public static long nowMs() {
-        return System.nanoTime() / 1000000L;
-    }
     public boolean uploading;
     /** A running program is being replaced ({@link #swap}): a stop on the way is not the end of the session. */
     public boolean swapping;
@@ -309,19 +295,6 @@ public final class BluetensShell {
         add(new Req(OSTO, ">osto"));
     }
 
-    /** One {@code >stat} unless one is queued or on its way (the metronome's clock). */
-    public void statNow() {
-        if (cur != null && cur.kind == STAT) {
-            return;
-        }
-        for (Req r : queue) {
-            if (r.kind == STAT) {
-                return;
-            }
-        }
-        add(new Req(STAT, ">stat"));
-    }
-
     public void battery() {
         add(new Req(BAT, ">bat"));
     }
@@ -366,10 +339,7 @@ public final class BluetensShell {
         }
         cur = queue.remove(0);
         int t = ++token;
-        curSentMs = nowMs();
-        if (cur.kind == STAT && quietStat) {
-            io.send(ascii(">stat\r\n"));
-        } else if (cur.kind == STR) {
+        if (cur.kind == STR) {
             strSentAt = System.currentTimeMillis();
             if (quietStr) {
                 io.send(ascii(">str " + cur.value + "\r\n"));
@@ -624,7 +594,7 @@ public final class BluetensShell {
         if (l.length() == 0) {
             return;
         }
-        if (!(quietStr && cur != null && cur.kind == STR) && !(quietStat && cur != null && cur.kind == STAT)) {
+        if (!(quietStr && cur != null && cur.kind == STR)) {
             note("← " + (l.length() > 90 ? l.substring(0, 90) + "…" : l));
         }
         if (l.startsWith("NOTIFY ")) {
@@ -746,9 +716,6 @@ public final class BluetensShell {
                         running = true;
                         strength = 1;
                         tickS = 0;
-                        tickExact = -1;
-                        sstaSentMs = curSentMs;
-                        sstaGotMs = nowMs();
                         if (cur.swap) {
                             swapping = false;                // the queued >str brings the strength back
                             if (!was) {
@@ -848,12 +815,7 @@ public final class BluetensShell {
             String k = kv[0].trim();
             try {
                 if ("tick".equals(k)) {
-                    String v = kv[1].trim();
-                    tickExact = Double.parseDouble(v);
-                    tickFraction = v.indexOf('.') >= 0;
-                    tickS = (int) tickExact;
-                    statSentMs = curSentMs;
-                    statGotMs = nowMs();
+                    tickS = Integer.parseInt(kv[1].trim());
                 } else if ("str".equals(k)) {
                     strength = Integer.parseInt(kv[1].trim());
                 }

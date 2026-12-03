@@ -56,14 +56,6 @@ abstract class BluetensMedia {
 
     void surface(Surface s) {}
 
-    /** The speed last asked of this player (the metronome holds the music on the pad's beat; pitch kept). */
-    float speedSet = 1f;
-
-    /** Play at {@code s}× (≈ 0.9…1.1), pitch kept. Only while playing (a paused file would start). */
-    void speed(float s) {
-        speedSet = s;
-    }
-
     boolean video() {
         return track.video || track.yt.length() > 0;
     }
@@ -133,15 +125,24 @@ abstract class BluetensMedia {
             return mp.getDuration();
         }
 
-        @Override
-        void speed(float s) {
-            if (android.os.Build.VERSION.SDK_INT < 23 || !playing()) {
-                return;
+        /**
+         * Song ms being heard now, by the player's presentation clock (Android 6+: the time at which a media time is
+         * rendered — the output's own delay included); −1 if the player gives none (then position − latency).
+         */
+        double presented() {
+            if (android.os.Build.VERSION.SDK_INT < 23) {
+                return -1;
             }
             try {
-                mp.setPlaybackParams(mp.getPlaybackParams().setSpeed(s));
-                speedSet = s;
-            } catch (Throwable ignored) {
+                android.media.MediaTimestamp ts = mp.getTimestamp();
+                if (ts == null || ts.getMediaClockRate() <= 0f) {
+                    return -1;
+                }
+                double ms = ts.getAnchorMediaTimeUs() / 1000.0
+                        + (System.nanoTime() - ts.getAnchorSytemNanoTime()) / 1e6 * ts.getMediaClockRate();
+                return ms;
+            } catch (Throwable e) {
+                return -1;
             }
         }
 
@@ -225,11 +226,6 @@ abstract class BluetensMedia {
             t().seek(ms);
         }
 
-        @Override
-        void speed(float s) {
-            t().speed(s);
-            speedSet = s;
-        }
 
         @Override
         int position() {

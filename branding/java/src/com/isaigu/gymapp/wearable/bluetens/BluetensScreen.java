@@ -44,7 +44,7 @@ import java.util.Set;
  */
 public final class BluetensScreen {
     static final String PREFS = "xems_bluetens";
-    /** One pad per person (music for a group — owner, 2026-12-01); Android links ~7 BLE devices at once. */
+    /** One pad per person; Android links ~7 BLE devices at once. */
     static final int MAX_PADS = 6;
     /** Live mode swaps between two files so the one playing is never overwritten. */
     static final String LIVE_A = "XLIVA", LIVE_B = "XLIVB";
@@ -60,25 +60,13 @@ public final class BluetensScreen {
     }
 
     public static void open(Activity a) {
-        open(a, false);
-    }
-
-    /**
-     * "Ритъм" (menu / bar): music and YouTube clips felt in the body — the same pads, a page of its own
-     * ({@link BluetensMusicTab}). One Bluetens window at a time: the other kind is closed first (its pads stop).
-     */
-    public static void openMusic(Activity a) {
-        open(a, true);
-    }
-
-    static void open(Activity a, boolean music) {
         try {
             if (!allowed()) {
                 return;
             }
             Page c = current;
             if (c != null && !c.closed) {
-                if (c.a == a && !a.isFinishing() && c.musicPage == music) {
+                if (c.a == a && !a.isFinishing()) {
                     c.restore();
                     return;
                 }
@@ -87,7 +75,7 @@ public final class BluetensScreen {
                 } catch (Throwable ignored) {
                 }
             }
-            current = new Page(a, music);
+            current = new Page(a);
             current.show();
         } catch (Throwable t) {
             XemsGuard.report("BluetensScreen.open", t);
@@ -137,13 +125,7 @@ public final class BluetensScreen {
         Runnable hideWarn;
         /** What this person bears (0 = not known yet): "Всички" + and this pad's + stop there. */
         int ceiling;
-        /** Music lead-in: the strength this pad comes back to (0 = none). */
-        int rampTo;
         TextView lock;
-        /** The same pad as one compact row (the "Ритъм" page: every person in sight at once). */
-        LinearLayout prow;
-        TextView pBadge, pName, pStatus, pValue, pLock;
-        View pControl;
     }
 
     static final class Page implements BluetensScan.Listener, BluetensLink.Listener, BluetensShell.Events {
@@ -172,12 +154,6 @@ public final class BluetensScreen {
         String libFile = "";
         BluetensLok libLok;
         String libLokFile = "";
-        /** "Музика" tab: a song rendered into hits for the pads, played on the tablet in step ({@link BluetensMusicTab}). */
-        boolean musicTab;
-        /** Opened as "Ритъм": the music page's own layout ({@link BluetensMusicTab#fillPage}) instead of the tabs. */
-        final boolean musicPage;
-        LinearLayout musicBody;
-        BluetensMusicTab music;
         BluetensMini mini;
         boolean minimized;
         BluetensProgram.Step liveStep;
@@ -209,13 +185,11 @@ public final class BluetensScreen {
         TextView hint;
         TextView go;
         LinearLayout allCard;
-        TextView pause;
         View allControl;
         int goStyle = -1;
 
-        Page(Activity a, boolean musicPage) {
+        Page(Activity a) {
             this.a = a;
-            this.musicPage = musicPage;
             prefs = a.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
             program = prefs.getInt("program", BluetensPrograms.RECOVER);
             minutes = prefs.getInt("minutes", BluetensPrograms.defaultMinutes(program));
@@ -223,7 +197,6 @@ public final class BluetensScreen {
             mineId = prefs.getString("mine_id", "");
             live = prefs.getBoolean("live", false);
             libTab = prefs.getBoolean("lib", false);
-            musicTab = musicPage;
             libPart = prefs.getString("lib_part", "");
             libCat = prefs.getString("lib_cat", "");
             libFile = prefs.getString("lib_file", "");
@@ -248,9 +221,7 @@ public final class BluetensScreen {
 
         void show() {
             XemsUi.init(a);
-            s = musicPage ? XemsUi.shell(a, tr("Ритъм", "Rhythm"), tr("Музика и клипове, усетени в тялото · Bluetens",
-                    "Music and clips felt in the body · Bluetens"), 1280)
-                    : XemsUi.shell(a, "Bluetens", tr("Електростимулация с Bluetens — отделно от костюма",
+            s = XemsUi.shell(a, "Bluetens", tr("Електростимулация с Bluetens — отделно от костюма",
                     "Bluetens stimulation — apart from the suit"), 1280);
             modal();
             s.info.setVisibility(View.VISIBLE);
@@ -281,22 +252,11 @@ public final class BluetensScreen {
             empty = emptyCard();
             right.addView(empty, XemsUi.matchWrap(a, 14));
             s.body.addView(row, XemsUi.matchWrap(a, 4));
-            if (musicPage) {
-                row.setVisibility(View.GONE);                  // the tabs' layout stays for the shared parts, unseen
-                musicBody = XemsUi.vertical(a);
-                s.body.addView(musicBody, XemsUi.matchWrap(a, 0));
-            }
 
             hint = XemsUi.text(a, "", 14, XemsUi.MUTED, false);
             hint.setOnClickListener(new ShowLog(this));          // what the pads really said, one tap away
             hint.setGravity(Gravity.CENTER_VERTICAL);
             s.footer.addView(hint, new LinearLayout.LayoutParams(0, dp(56), 1f));
-            pause = XemsUi.button(a, "", XemsUi.SECONDARY);
-            pause.setOnClickListener(new Pause(this));
-            LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(dp(200), dp(56));
-            pp.leftMargin = dp(16);
-            s.footer.addView(pause, pp);
-            pause.setVisibility(View.GONE);
             go = XemsUi.button(a, "", XemsUi.PRIMARY);
             go.setOnClickListener(new Go(this));
             LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(dp(260), dp(56));
@@ -385,17 +345,13 @@ public final class BluetensScreen {
         }
 
         void fillPrograms() {
-            if (musicPage) {
-                music().fillPage(musicBody);
-                return;
-            }
             tabHolder.removeAllViews();
             LinearLayout seg = XemsUi.segmented(a, new String[] {tr("Готови", "Ready"), tr("Мои · ръчно", "Mine · manual"),
                     tr("На живо", "Live"), "Bluetens"}, tab(), new Tab(this));
             seg.setAlpha(running ? 0.4f : 1f);
             tabHolder.addView(seg);
             programList.removeAllViews();
-            minuteBox.setVisibility(musicTab || libTab || (mine && !live) ? View.GONE : View.VISIBLE);
+            minuteBox.setVisibility(libTab || (mine && !live) ? View.GONE : View.VISIBLE);
             if (libTab) {
                 fillLibrary();
                 return;
@@ -913,9 +869,6 @@ public final class BluetensScreen {
 
         /** What ▶ would run now: null when "Мои" has nothing chosen. */
         BluetensLok currentLok() {
-            if (musicTab) {
-                return music().lok();
-            }
             if (libTab) {
                 BluetensLibrary.Prog p = libProg();
                 if (p == null) {
@@ -937,17 +890,7 @@ public final class BluetensScreen {
             return p != null ? p.toLok() : null;
         }
 
-        BluetensMusicTab music() {
-            if (music == null) {
-                music = new BluetensMusicTab(this);
-            }
-            return music;
-        }
-
         String currentName() {
-            if (musicTab) {
-                return music().name();
-            }
             if (libTab) {
                 BluetensLibrary.Prog p = libProg();
                 return p != null ? p.name(bg()) : "";
@@ -1094,18 +1037,12 @@ public final class BluetensScreen {
                 uploading |= p.link.shell.uploading;
                 swapping |= p.link.shell.swapping;
             }
-            if (musicTab && !running) {
-                music().prepare();
-            }
             boolean anyRunning = false;
             for (Pad p : pads) {
                 anyRunning |= p.link.shell.running;
             }
             allCard.setVisibility(pads.size() > 1 ? View.VISIBLE : View.GONE);
             allControl.setAlpha(anyRunning ? 1f : 0.4f);
-            if (musicTab) {
-                swapping = false;                             // a song following the one before is not a change
-            }
             if (wasSwapping && !swapping && running) {
                 hintText = tr("✓ Новите стойности работят", "✓ The new values are on");
             }
@@ -1115,19 +1052,12 @@ public final class BluetensScreen {
                     : tr("Търся Bluetens…", "Looking for Bluetens…"));
 
             go.setText(running ? tr("■  Спри", "■  Stop") : tr("▶  Пусни", "▶  Start"));
-            boolean pz = musicTab && running && music != null;
-            pause.setVisibility(pz ? View.VISIBLE : View.GONE);
-            if (pz) {
-                pause.setText(music.paused ? tr("▶  Продължи", "▶  Resume") : tr("⏸  Пауза", "⏸  Pause"));
-                pause.setEnabled(music.canPause());
-                pause.setAlpha(music.canPause() ? 1f : 0.4f);
-            }
             int style = running ? XemsUi.DANGER_BTN : XemsUi.PRIMARY;
             if (style != goStyle) {
                 goStyle = style;
                 go.setBackgroundDrawable(XemsUi.button(a, "", style).getBackground());
             }
-            boolean can = running || (ready > 0 && cur != null && (!musicTab || music().ready()));
+            boolean can = running || (ready > 0 && cur != null);
             boolean busy = uploading && !swapping;           // a live change never locks ■
             go.setEnabled(can && !busy);
             go.setAlpha(can && !busy ? 1f : 0.4f);
@@ -1136,8 +1066,6 @@ public final class BluetensScreen {
                 h = tr("Прилагам новите стойности…", "Applying the new values…");
             } else if (hintText != null) {
                 h = hintText;
-            } else if (musicTab && music().hint(running) != null) {
-                h = music().hint(running);
             } else if (uploading) {
                 h = tr("Качвам програмата в устройството…", "Sending the program to the pad…");
             } else if (running && live) {
@@ -1166,48 +1094,6 @@ public final class BluetensScreen {
             }
         }
 
-        /** One person: number, name + state, 🔒, − strength + (all ≥ 52 dp). */
-        void personRow(Pad p) {
-            LinearLayout r = XemsUi.horizontal(a);
-            r.setGravity(Gravity.CENTER_VERTICAL);
-            r.setPadding(dp(12), dp(8), dp(10), dp(8));
-            r.setBackground(XemsUi.rounded(XemsUi.SURFACE, dp(16), XemsUi.STROKE, dp(1)));
-            p.pBadge = XemsUi.text(a, "", 15, XemsUi.ON_ACCENT, true);
-            p.pBadge.setGravity(Gravity.CENTER);
-            r.addView(p.pBadge, new LinearLayout.LayoutParams(dp(34), dp(34)));
-            LinearLayout texts = XemsUi.vertical(a);
-            p.pName = XemsUi.text(a, "", 16, XemsUi.TEXT, true);
-            p.pName.setSingleLine(true);
-            p.pStatus = XemsUi.text(a, "", 12, XemsUi.MUTED, false);
-            p.pStatus.setSingleLine(true);
-            texts.addView(p.pName);
-            texts.addView(p.pStatus);
-            LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            tl.leftMargin = dp(10);
-            r.addView(texts, tl);
-            p.pLock = XemsUi.chip(a, "", true, XemsUi.AMBER);
-            p.pLock.setOnClickListener(new Unlock(this, p));
-            LinearLayout.LayoutParams kl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT);
-            kl.rightMargin = dp(8);
-            r.addView(p.pLock, kl);
-            LinearLayout ctl = XemsUi.horizontal(a);
-            ctl.setGravity(Gravity.CENTER_VERTICAL);
-            TextView minus = XemsUi.iconButton(a, "−", XemsUi.CARD, XemsUi.TEXT, 52);
-            TextView plus = XemsUi.iconButton(a, "+", XemsUi.CARD, XemsUi.TEXT, 52);
-            XemsUi.repeatOnHold(minus, new Step(this, p), -1);
-            XemsUi.repeatOnHold(plus, new Step(this, p), +1);
-            p.pValue = XemsUi.text(a, "0", 34, XemsUi.TEXT, true);
-            p.pValue.setGravity(Gravity.CENTER);
-            p.pValue.setIncludeFontPadding(false);
-            ctl.addView(minus);
-            ctl.addView(p.pValue, new LinearLayout.LayoutParams(dp(68), ViewGroup.LayoutParams.WRAP_CONTENT));
-            ctl.addView(plus);
-            p.pControl = ctl;
-            r.addView(ctl);
-            p.prow = r;
-        }
-
         void renderPad(Pad p, int index) {
             BluetensLink l = p.link;
             BluetensShell sh = l.shell;
@@ -1234,19 +1120,6 @@ public final class BluetensScreen {
             p.lock.setText("🔒 " + p.ceiling);
             p.lock.setVisibility(p.ceiling > 0 ? View.VISIBLE : View.GONE);
             boolean live = sh.running && l.state == BluetensLink.READY;
-            if (p.prow != null) {
-                int tint = BluetensMusicStrip.personColor(index);
-                p.pBadge.setText(String.valueOf(index + 1));
-                p.pBadge.setBackground(XemsUi.rounded(tint, dp(17), 0, 0));
-                p.pName.setText(p.name.getText());
-                p.pStatus.setText(st + (pct >= 0 ? "  ·  ▮ " + pct + " %" : ""));
-                p.pStatus.setTextColor(col);
-                p.pValue.setText(String.valueOf(musicPage && running && music != null ? music.maxFor(p)
-                        : sh.running ? sh.strength : 0));
-                p.pLock.setText("🔒 " + p.ceiling);
-                p.pLock.setVisibility(p.ceiling > 0 ? View.VISIBLE : View.GONE);
-                p.pControl.setAlpha(live ? 1f : 0.4f);
-            }
             p.control.setAlpha(live ? 1f : 0.4f);
             p.minus.setEnabled(live);
             p.plus.setEnabled(live);
@@ -1284,7 +1157,6 @@ public final class BluetensScreen {
                 lp.leftMargin = dp(14);
             }
             padRow.addView(p.card, lp);
-            personRow(p);
             XemsUi.enter(p.card);
             if (pads.size() >= MAX_PADS && scan != null) {
                 scan.stop();
@@ -1295,9 +1167,6 @@ public final class BluetensScreen {
 
         @Override
         public void onLinkState(BluetensLink link, int state) {
-            if (state == BluetensLink.LOST && music != null) {
-                music.padLost(link.mac);
-            }
             if (link.notPad) {
                 skip.add(link.mac);
                 Pad gone = find(link);
@@ -1363,18 +1232,10 @@ public final class BluetensScreen {
 
         void go() {
             hintText = null;
-            if (running && musicTab && music != null && music.paused) {
-                music.finishPaused();                          // ■ in a pause: the pads are stopped already
-                return;
-            }
             if (running) {
                 for (Pad p : pads) {
                     p.link.shell.stop();
                 }
-                return;
-            }
-            if (musicTab) {
-                music().go();                                  // the whole playlist is on the pads already
                 return;
             }
             BluetensLok lok = currentLok();
@@ -1402,25 +1263,17 @@ public final class BluetensScreen {
             if (!sh.running) {
                 return;
             }
-            if (musicPage && music != null) {
-                music.stepMax(p, dir);                         // the music moves the strength: − / + is the person's maximum
-                return;
-            }
             if (dir > 0 && p.ceiling > 0 && sh.strength >= p.ceiling) {
                 hintText = tr("Таванът на " + p.name.getText() + " е " + p.ceiling + " — докосни 🔒, за да го махнеш.",
                         p.name.getText() + "'s limit is " + p.ceiling + " — tap 🔒 to lift it.");
                 render();
                 return;
             }
-            p.rampTo = 0;
             int v = Math.max(1, Math.min(BluetensShell.MAX_STRENGTH, sh.strength + dir));
             if (v != sh.strength) {
                 sh.strength = v;                              // shown at once; the pad confirms
                 sh.strength(v);
                 p.value.setText(String.valueOf(v));
-                if (p.pValue != null) {
-                    p.pValue.setText(String.valueOf(v));
-                }
                 if (dir < 0) {
                     p.ceiling = v;                            // lowered for this person: what they bear
                     renderPad(p, pads.indexOf(p));
@@ -1430,17 +1283,12 @@ public final class BluetensScreen {
 
         /** "Всички": one step on every running pad — up only to each one's own limit, down for everybody. */
         void stepAll(int dir) {
-            if (musicPage && running && music != null) {
-                music.stepAllMax(dir);
-                return;
-            }
             boolean capped = false;
             for (Pad p : pads) {
                 BluetensShell sh = p.link.shell;
                 if (!sh.running || p.link.state != BluetensLink.READY) {
                     continue;
                 }
-                p.rampTo = 0;
                 if (dir > 0 && p.ceiling > 0 && sh.strength >= p.ceiling) {
                     capped = true;
                     continue;
@@ -1450,9 +1298,6 @@ public final class BluetensScreen {
                     sh.strength = v;
                     sh.strength(v);
                     p.value.setText(String.valueOf(v));
-                    if (p.pValue != null) {
-                        p.pValue.setText(String.valueOf(v));
-                    }
                 }
             }
             if (capped && dir > 0) {
@@ -1469,7 +1314,7 @@ public final class BluetensScreen {
             c.setPadding(dp(20), dp(18), dp(20), dp(18));
             c.addView(XemsUi.text(a, tr("Какво казват устройствата", "What the pads say"), 18, XemsUi.TEXT, true));
             StringBuilder s = new StringBuilder();
-            s.append("XEMS · ").append(tab()).append(musicPage ? " · ритъм" : "").append('\n');
+            s.append("XEMS · ").append(tab()).append('\n');
             for (int i = 0; i < pads.size(); i++) {
                 Pad p = pads.get(i);
                 BluetensShell sh = p.link.shell;
@@ -1526,9 +1371,6 @@ public final class BluetensScreen {
                     p.link.shell.clearMemory();
                     n++;
                 }
-            }
-            if (music != null) {
-                music.retry();                                // the playlist goes on again afterwards
             }
             hintText = n == 0 ? tr("Няма свързано устройство.", "No pad linked.")
                     : tr("🧹 Чистя паметта — програмите на производителя остават.", "🧹 Clearing — the vendor's programs stay.");
@@ -1587,18 +1429,11 @@ public final class BluetensScreen {
             Pad p = find(sh);
             if (p != null) {
                 p.value.setText(String.valueOf(sh.running ? value : 0));
-                if (p.pValue != null && !(musicPage && running && music != null)) {
-                    p.pValue.setText(String.valueOf(sh.running ? value : 0));
-                }
             }
         }
 
         @Override
         public void onRunning(BluetensShell sh, boolean on) {
-            if (musicTab && music != null && music.padRunning(sh, on)) {
-                render();
-                return;
-            }
             boolean any = false;
             for (Pad p : pads) {
                 any |= p.link.shell.running;
@@ -1609,15 +1444,9 @@ public final class BluetensScreen {
                 fillPrograms();
                 fillMinutes();
                 main.postDelayed(new Tick(this), 1000);
-                if (musicTab) {
-                    music().started();
-                }
             } else if (!any && running) {
                 running = false;
                 finished = System.currentTimeMillis() - startedAt >= lengthMs - 5000;
-                if (music != null) {
-                    music.stopped();
-                }
                 fillPrograms();
                 fillMinutes();
             }
@@ -1671,9 +1500,6 @@ public final class BluetensScreen {
             }
             if (current == this) {
                 current = null;
-            }
-            if (music != null) {
-                music.close();
             }
             if (scan != null) {
                 scan.stop();
@@ -1829,21 +1655,6 @@ public final class BluetensScreen {
         @Override
         public void onClick(View view) {
             v.pickMinutes(m);
-        }
-    }
-
-    static final class Pause implements View.OnClickListener {
-        final Page v;
-
-        Pause(Page v) {
-            this.v = v;
-        }
-
-        @Override
-        public void onClick(View view) {
-            if (v.music != null) {
-                v.music.pauseOrResume();
-            }
         }
     }
 

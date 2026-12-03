@@ -45,7 +45,7 @@ public final class XemsIcon extends Drawable {
     public static final int BLUETOOTH = 20;
     /** A microphone: the voice commands. */
     public static final int MIC = 21;
-    /** A note with a pulse: music felt in the body (Bluetens "Ритъм"). */
+    /** A note with a pulse. */
     public static final int BEAT = 22;
 
     private final Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);

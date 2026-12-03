@@ -367,7 +367,8 @@ The signature procedure: 25 min, three stages, the studio's clock leads them (th
 | | | source |
 |---|---|---|
 | EMS electrodes | **16**, both sides; zones **masseter, mouth corners, cheeks, eye area**; "each area is powered for 3 seconds, followed by a 0.5-second relaxation" | silkn.eu FAQ; WhoWhatWear: "span the lower jaw, mouth, cheeks and outer-eye area. They pulse one area at a time" |
-| forehead | **no EMS electrode** in any source; the photo's 16 silver rings are 8 + 8 on the sides; the two small marks on the forehead are not among them | product photo, silkn.eu |
+| forehead | **no EMS electrode — confirmed by the official manual's Fig. A** (inner side, part 2 "Electrodes"): the forehead holds only square LEDs; the round electrodes are 8 per side — 2 beside the outer eye, 1 under the eye, 1 by the nose wing, 2 large lateral (cheek · masseter), 1 mid-cheek, 1 by the mouth corner / jaw. Generic "EMS LED masks" (other brands) do carry forehead pads — not this one | [user manual FAC06, Fig. A](https://data.silkn.com/m/30583c31e4ea058b/original/LED-EMS-Face-Mask-UM.pdf), product photo |
+| LEDs | 60 LED lights on the mask (243 bulbs in all) + 3 blue on the remote | manual, technical data |
 | EMS levels | 8 (L1–L8), a higher level starts ~1.5 s after the press | user manual |
 | EMS Hz / µs / mA | **not published** anywhere — only the scope gives them (§13 item 1) | — |
 | LED modes | F1 633 + 660 + 830 + 1072 nm · 31.4–53.4 mW/cm² · 18.8–32 J/cm²; F2 605 + 660 + 830 + 1072 · 26.9–46.3 mW/cm²; F3 633 + 660 · 41.6 mW/cm²; F4 blue 463 nm (on the remote) · 55 mW/cm² | silkn.eu specs |

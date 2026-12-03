@@ -46,6 +46,8 @@ public final class VrTelemetryReceiver implements Runnable {
     private final DatagramPacket stxp = new DatagramPacket(stx, stx.length);
     private volatile VrControlSink control;
     private volatile VrZoneSink zones;
+    private volatile VrViewSink views;
+    private volatile VrPoseSink poses;
 
     private volatile boolean running;
     private volatile DatagramSocket socket;
@@ -92,6 +94,27 @@ public final class VrTelemetryReceiver implements Runnable {
 
     public void setControl(VrControlSink c) {
         control = c;
+    }
+
+    /** The game's VIEW for the trainer (XEMS Studio coach.gd); optional. */
+    public void setViewSink(VrViewSink v) {
+        views = v;
+    }
+
+    /** The layer's head + hands (any patched game); optional. */
+    public void setPoseSink(VrPoseSink p) {
+        poses = p;
+    }
+
+    /** One datagram to the game (the trainer's CMD) — any thread but the main one. */
+    public void sendRaw(byte[] data, InetAddress to, int toPort) {
+        DatagramSocket s = socket;
+        if (s == null || !running || to == null) return;
+        try {
+            s.send(new DatagramPacket(data, data.length, to, toPort));
+        } catch (Exception e) {
+            if (running) Log.w(TAG, "send cmd", e);
+        }
     }
 
     public synchronized void start() throws SocketException {
@@ -204,6 +227,14 @@ public final class VrTelemetryReceiver implements Runnable {
             }
             return;
         }
+        if (type == VrWire.T_VIEW) {
+            // The game's own socket too: only from the headset the layer is paired with.
+            VrViewSink v = views;
+            if (len >= VrWire.LEN_VIEW && v != null && peerUp && from.equals(peerAddr)) {
+                v.onVrView(VrView.parse(rxb, t3 / 1000000L), from, fromPort);
+            }
+            return;
+        }
         boolean fromPeer = peerUp && session == peerSession && fromPort == peerPort && from.equals(peerAddr);
         if (!fromPeer) {
             // Only a HELLO opens a session (it carries the app name); anything else from a stranger is ignored.
@@ -235,6 +266,11 @@ public final class VrTelemetryReceiver implements Runnable {
                 if (len < VrWire.LEN_HAPTIC || !inOrder(seq)) return;
                 onHaptic(seq, tNs, t3);
                 return;
+            case VrWire.T_POSE: {
+                VrPoseSink ps = poses;
+                if (len >= VrWire.LEN_POSE && ps != null) ps.onVrPose(VrPose.parse(rxb, t3 / 1000000L), from, fromPort);
+                return;
+            }
             case VrWire.T_ZHIT:
                 if (len < VrWire.LEN_ZHIT || !inOrder(seq)) return;
                 onZoneHit(seq, tNs, t3);

@@ -599,7 +599,43 @@ public final class ScaleSim {
             ok("athletic owner: healthy weight above the BMI-22 one", c.target > 77.7);
             eq("muscle control 0 for an athletic man", c.muscle, 0, 0.001);
             java.util.List<ScaleDetail.Metric> ms = ScaleDetail.metrics(e, true, 40, 175, true);
-            ok("analysis: 13 tiles in 4 groups", ms.size() == 13);
+            StringBuilder nk = new StringBuilder("  vendor extras:");
+            java.util.Set<String> keys = new java.util.HashSet<String>();
+            for (ScaleDetail.Metric x : ms) {
+                keys.add(x.key);
+                if (java.util.Arrays.asList("ecw", "bal", "dci", "obes", "score").contains(x.key)) {
+                    nk.append(" ").append(x.key).append(" ").append(x.text()).append(x.unit).append(" (")
+                            .append(x.subBg).append(") [").append(ScaleDetail.statusBg(x.status)).append("];");
+                }
+            }
+            System.out.println(nk);
+            ok("analysis: 20 tiles in 4 groups (+ ECW, ICW, balance, daily kcal, weight vs standard, score)", ms.size() == 20
+                    && keys.containsAll(java.util.Arrays.asList("ecw", "bal", "dci", "obes", "score")));
+            double ecw = ScaleDetail.ecwPct(e);
+            ok("ECW/TBW of a healthy reading inside 34–41 %", ecw > 34 && ecw < 41);
+            org.json.JSONObject sw = new org.json.JSONObject(e.toString());
+            org.json.JSONArray z1 = sw.getJSONArray("z100");
+            for (int i = 1; i < 5; i++) {
+                z1.put(i, z1.getDouble(i) * 1.04);   // swelling: ρ up 4 %
+            }
+            ok("ECW rises with ρ (swelling)", ScaleDetail.ecwPct(sw) > ecw + 0.8);
+            sw.put("f1", 1);
+            ok("ECW only from two real frequencies", Double.isNaN(ScaleDetail.ecwPct(sw)));
+            for (ScaleDetail.Metric x : ms) {
+                if (x.key.equals("obes")) {
+                    ok("athletic owner: obesity degree > 110 % is not an alarm (fat normal)", x.value > 110
+                            && x.status == ScaleDetail.S_STD);
+                }
+            }
+            try {   // Unique Health's sheet of the owner's PS577 weigh-in, 02.12.2026 20:05 (male 40, 175 cm, 81.85 kg)
+                org.json.JSONObject uh = new org.json.JSONObject().put("w", 81.85);
+                eq("obesity degree = Unique Health 121 %", ScaleDetail.obesity(uh, true, 175), 121, 0.6);
+                eq("standard weight = their ideal 67.4 kg", ScaleBody.stdWeight(175, true), 67.4, 0.05);
+                eq("their BMR 1992 = Katch–McArdle on their FFM 75.1", 370 + 21.6 * 75.1, 1992, 1);
+            } catch (org.json.JSONException x) {
+                ok("UH " + x, false);
+            }
+            ok("body score 0–100", ScaleDetail.score(e, true, 40, 175) >= 0 && ScaleDetail.score(e, true, 40, 175) <= 100);
             boolean match = true;
             for (ScaleDetail.Metric x : ms) {
                 if (x.norm != null && x.status == ScaleDetail.S_NONE && !Double.isNaN(x.value)) {
@@ -1121,7 +1157,391 @@ public final class ScaleSim {
         ok("name F123 is not a scale", !ScaleLink.looksLikeScale("F123"));
     }
 
+    /** Lefu Torre (Webber PS577 / CF577): the vendor demo's encoded words, the obfuscation, FFF3 frames. */
+    static void lefu() {
+        // PPBluetoothKit demo Calculate8Activity defaults → Bh25DecodeImpedance (x86_64 lib, by hand) in Ω×10
+        long[] enc = {14200484L, 545066830L, 851983L, 553539492L, 837002708L};       // z20 T LA RA LL RL
+        long[] enc100 = {1075846655L, 1349413202L, 1346232012L, 537449894L, 1088032976L};
+        int[] want100 = {190, 3153, 2948, 2188, 2202};
+        int[] want20 = {232, 3558, 3343, 2420, 2419};
+        for (int i = 0; i < 5; i++) {
+            eq("L decode z20 " + i, ScaleLefu.decode(enc[i]), want20[i], 0);
+        }
+        for (int i = 0; i < 5; i++) {
+            eq("L decode z100 " + i, ScaleLefu.decode(enc100[i]), want100[i], 0);
+        }
+        boolean round = true;
+        for (int ohm = 5; ohm < 9000; ohm += 37) {
+            for (int rnd = 0; rnd < 0x10000; rnd += 4093) {
+                round &= ScaleLefu.decode(ScaleLefu.encode(ohm, rnd)) == ohm;
+            }
+        }
+        ok("L encode/decode round trip", round);
+        eq("L time", hex(ScaleLefu.time(1790000000123L, 2 * 3600000)), "0406" + "803bb16a" + "02" + "01");
+        eq("L time west, half hour", hex(ScaleLefu.time(1790000000000L, -(3 * 3600000 + 1800000))),
+                "0406" + "7834b16a" + "83" + "01");
+        lefuAuth();
+        lefuReal();
+        lefuMemory();
+        healthyAim();
+        explain();
+        ok("L generic names are not Lefu", !ScaleLefu.looksLike("SmartScale") && !ScaleLefu.looksLike("Body Pro")
+                && !ScaleLefu.looksLike("Balance Pro") && !ScaleLefu.looksLike("OnPoint") && !ScaleLefu.looksLike("IF_B7")
+                && !ScaleLefu.looksLike("Body Fat Scale") && !ScaleLefu.looksLike("FG2001ULB"));
+        // the calibration from the advert, as Lefu's DeviceFilterHelper: manufacturer data's last byte, bits 4-3
+        eq("L variant 00", ScaleLefu.variant(hex("02 01 06 0a ff c0 ff 11 22 33 44 55 66 01")), 1, 0);
+        eq("L variant 01", ScaleLefu.variant(hex("02 01 06 0a ff c0 ff 11 22 33 44 55 66 09")), 5, 0);
+        eq("L variant other", ScaleLefu.variant(hex("02 01 06 0a ff c0 ff 11 22 33 44 55 66 18")), 0, 0);
+        eq("L variant none", ScaleLefu.variant(hex("02 01 06 05 09 43 46 35 37")), 0, 0);
+        ok("L names", ScaleLefu.looksLike("CF577") && ScaleLefu.looksLike("LEFU-CF577") && ScaleLefu.looksLike("Webber PS577")
+                && ScaleLefu.looksLike("Liora") && ScaleLefu.looksLike("CF636_BG") && !ScaleLefu.looksLike("XEMS suit")
+                && !ScaleLefu.looksLike("Klausberg KB-7853"));
+        // a weigh-in: live, settled, three impedance frames, complete
+        double[] z20 = {21.6, 352.0, 331.5, 241.0, 238.8}, z100 = {19.4, 312.2, 294.0, 218.0, 216.5};
+        ScaleLefu.Reader r = new ScaleLefu.Reader();
+        ok("L live", r.add(hex("11 00 00 00 a4 1f 00 00 00 00 00 00 00 00 00 00")) == ScaleLefu.Reader.LIVE && !r.stable);
+        eq("L live kg", r.kg, 81.0, 1e-9);
+        ok("L settled", r.add(hex("11 00 05 00 b2 1f 00 00 00 00 00 00 00 00 00 00")) == ScaleLefu.Reader.LIVE && r.stable);
+        ok("L arms", r.add(lefuZ(0x03, z20[2], z100[2], z20[1], z100[1])) == ScaleLefu.Reader.IMPEDANCE);
+        ok("L trunk + right leg", r.add(lefuZ(0x0C, z20[0], z100[0], z20[4], z100[4])) == ScaleLefu.Reader.IMPEDANCE);
+        ok("L left leg", r.add(lefuZ(0x10, z20[3], z100[3], 0, 0)) == ScaleLefu.Reader.IMPEDANCE && r.complete8());
+        ok("L complete", r.add(hex("11 00 a5 80 b2 1f 00 48 00 00 00 00 00 00 00 00")) == ScaleLefu.Reader.DONE);
+        ScaleProtocol.Reading m = r.reading();
+        eq("L kg", m.weightKg, 81.14, 1e-9);
+        for (int i = 0; i < 5; i++) {
+            eq("L z20 " + i, m.z20[i], z20[i], 1e-9);
+            eq("L z100 " + i, m.z100[i], z100[i], 1e-9);
+        }
+        ScaleBody b = ScaleBody.of(m, true, 43, 180);
+        ScaleBody p1 = ScaleBody.of(reading(81.14, Double.NaN, z20, z100), true, 43, 180);
+        ok("L → the same analysis as the P1 (" + (b == null ? "null" : b.fatKg + " kg fat") + ")", b != null
+                && b.fatKg == p1.fatKg && b.muscleKg == p1.muscleKg);
+        // the vendor's body model (BH270, libbh2BodyComposition.so) — checked against a separate Python port
+        int[] tr = ScaleLefu.trim(new int[] {3343, 3558, 232, 2419, 2420}, 0);
+        ok("L CF577 trim " + java.util.Arrays.toString(tr), java.util.Arrays.equals(tr, new int[] {3020, 3209, 235, 2263, 2275}));
+        int[] tr100 = ScaleLefu.trim(new int[] {2948, 3153, 190, 2202, 2188}, 6);
+        ok("L CF577 trim 100 " + java.util.Arrays.toString(tr100), java.util.Arrays.equals(tr100, new int[] {2704, 2887, 180, 2025, 2026}));
+        eq("L BH270 water", ScaleLefu.tbw(m, 180), 46.2, 1e-9);
+        eq("L BH270 fat %", ScaleLefu.fatPct(m, 180), 100 * (81.14 - 46.2 / 0.733) / 81.14, 1e-9);
+        ok("L BH270 refuses a bad trunk", Double.isNaN(ScaleLefu.tbw(reading(81.14, Double.NaN,
+                new double[] {200, 355.8, 334.3, 242, 241.9}, z100), 180)));
+        ok("L flagged", m.lefu == 1 && m.bpm == 72);
+        r.product = 5;
+        ScaleProtocol.Reading m5 = r.reading();
+        r.product = 1;
+        int[] t5 = ScaleLefu.trim(new int[] {3343, 3558, 232, 2419, 2420}, 0, 5);
+        ok("L CF577_2 trim differs " + java.util.Arrays.toString(t5), m5.lefu == 5 && t5[0] != tr[0]);
+        double w5 = ScaleLefu.tbw(m5, 180);
+        ok("L CF577_2 water " + w5 + " kg (product 1: 46.2)", Math.abs(w5 - 46.2) < 1.5 && w5 != 46.2);
+        double sun = ScaleModel.fatPct(reading(81.14, Double.NaN, z20, z100), true, 43, 180);
+        double lf = ScaleModel.fatPct(m, true, 43, 180);
+        System.out.println("   L model fat: P1 path " + Math.round(sun * 10) / 10.0 + " %, Lefu (Sun + BH270) "
+                + Math.round(lf * 10) / 10.0 + " %, BH270 alone " + Math.round(ScaleLefu.fatPct(m, 180) * 10) / 10.0 + " %");
+        ok("L model = Sun + BH270, both sexes", Math.abs(ScaleModel.fatPct(m, false, 43, 180)
+                - ScaleModel.fatPct(reading(81.14, Double.NaN, z20, z100), false, 43, 180) / 2
+                - ScaleLefu.fatPct(m, 180) / 2) < 0.05 && !Double.isNaN(lf));
+        try {
+            org.json.JSONObject st = ScaleModel.entry(m, true, 43, 180, 1700000000000L, new ScaleModel.State());
+            ScaleProtocol.Reading back = ScaleModel.reading(st);
+            ok("L stored: lf + hr survive", st.optInt("lf") == 1 && st.optInt("hr") == 72 && back.lefu == 1 && back.bpm == 72);
+            st.put("hc", 180);
+            boolean al = false, hr = false;
+            for (ScaleDetail.Metric x : ScaleDetail.metrics(st, true, 43, 180, true)) {
+                al |= x.key.equals("almi") && x.value > 5 && x.value < 13 && x.status >= 0;
+                hr |= x.key.equals("hr") && x.value == 72 && x.status == ScaleDetail.S_STD;
+            }
+            ok("L tiles: limb muscle index + heart rate", al && hr);
+        } catch (org.json.JSONException e) {
+            ok("L stored " + e, false);
+        }
+        ScaleLefu.Reader f = new ScaleLefu.Reader();
+        f.add(lefuZ(0x03, z20[2], z100[2], z20[1], z100[1]));
+        ok("L failed segment", f.add(hex("16 00 00 00 08")) == ScaleLefu.Reader.FAILED);
+        f.add(hex("11 00 35 80 b2 1f 00 00 00 00 00 00 00 00 00 00"));
+        ok("L failed → weight only", f.reading().result && !f.reading().hasTrunk());
+    }
+
+    /** The handshake against a simulated unit that does what the SDK expects of it. */
+    /** The first real PS577 weigh-in (owner's log, 2026-12-02 20:48): weight frames are type 01, impedances type 02. */
+    /** Owner 2026-12-03: 42 y, 175 cm, 82.3 kg, 13.8 % fat, athletic — the page said "fat +2.6 kg". */
+    static void healthyAim() {
+        try {
+            org.json.JSONObject m = new org.json.JSONObject();
+            m.put("w", 82.3);
+            m.put("fatKg", 82.3 * 0.138);
+            m.put("lean", 82.3 * 0.862);
+            ScaleDetail.Control c = ScaleDetail.control(m, true, 42, 175);
+            eq("aim: healthy fat → no fat to gain", c.fat, 0, 0.05);
+            eq("aim: healthy body → weight on target", c.total, 0, 0.05);
+            m.put("fatKg", 82.3 * 0.08);
+            m.put("lean", 82.3 * 0.92);
+            c = ScaleDetail.control(m, true, 42, 175);
+            ok("aim: 8 % (under 11) → gain only to the lower edge, " + c.fat, c.fat > 0 && c.fat < 3.5);
+            m.put("fatKg", 82.3 * 0.28);
+            m.put("lean", 82.3 * 0.72);
+            c = ScaleDetail.control(m, true, 42, 175);
+            ok("aim: 28 % → lose, " + c.fat, c.fat < -8);
+        } catch (Exception e) {
+            ok("aim: " + e, false);
+        }
+    }
+
+    /** The weigh-in read back from the unit's memory (1.1.629-ai): users → one user's history → the fresh record. */
+    static void lefuMemory() {
+        long now = 1796000000000L;
+        ScaleLefu.Pull p = new ScaleLefu.Pull(now, 7200000, 82.45);
+        java.util.List<byte[]> o = p.start();
+        eq("L mem: asks the users", ScaleLink.hexAll(o.get(0)), "05 02 05 00");
+        byte[] id = new byte[64];
+        byte[] name = "Xbody".getBytes();
+        System.arraycopy(name, 0, id, 0, name.length);
+        byte[] list = new byte[2 + 1 + 64];
+        list[2] = 1;
+        System.arraycopy(id, 0, list, 3, 64);
+        eq("L mem: list data waits", p.add(list), ScaleLefu.Pull.WAIT, 0);
+        eq("L mem: list end → first user", p.add(hex("05 02 05 00")), ScaleLefu.Pull.SEND, 0);
+        eq("L mem: one user", p.users.size(), 1, 0);
+        eq("L mem: list confirmed", ScaleLink.hexAll(p.out.get(0)), "05 02 05 01");
+        eq("L mem: history start", ScaleLink.hexAll(p.out.get(1)), "02 03 07 40 00");
+        eq("L mem: id sent", p.add(hex("02 02 07 00")), ScaleLefu.Pull.SEND, 0);
+        eq("L mem: id frame", p.out.get(0).length, 66, 0);
+        eq("L mem: id end", ScaleLink.hexAll(p.out.get(1)), "02 01 08");
+        p.add(hex("02 02 08 00"));
+        eq("L mem: read", ScaleLink.hexAll(p.out.get(0)), "02 01 09");
+        // two records: an old one (yesterday) and this weigh-in (40 s ago)
+        int[] z20 = {126, 2690, 2501, 2223, 2292}, z100 = {62, 2354, 2172, 1972, 2042};
+        byte[] batch = new byte[64 + 48 * 2];
+        System.arraycopy(id, 0, batch, 0, 64);
+        put(batch, 64, now / 1000 - 86400, 8150, z20, z100);
+        int[] y20 = {130, 2700, 2510, 2230, 2300}, y100 = {64, 2360, 2180, 1980, 2050};
+        put(batch, 64 + 48, now / 1000 - 40, 8245, y20, y100);
+        for (int i = 0; i * 100 < batch.length; i++) {      // in 100-byte pieces, the second one sent twice
+            int n = Math.min(100, batch.length - i * 100);
+            byte[] f = new byte[2 + n];
+            f[1] = (byte) i;
+            System.arraycopy(batch, i * 100, f, 2, n);
+            p.add(f);
+            if (i == 1) {
+                p.add(f);
+            }
+        }
+        eq("L mem: end of the user → done", p.add(hex("02 02 0a 01")), ScaleLefu.Pull.DONE, 0);
+        eq("L mem: end answered", ScaleLink.hexAll(p.out.get(0)), "02 02 0a 00");
+        eq("L mem: two records", p.records, 2, 0);
+        ok("L mem: this weigh-in found", p.best != null);
+        eq("L mem: its trunk 20 kHz", p.best.z20[ScaleProtocol.TRUNK], 130, 0);
+        eq("L mem: its right arm 100 kHz", p.best.z100[ScaleProtocol.RIGHT_ARM], 2180, 0);
+        eq("L mem: its left leg 20 kHz", p.best.z20[ScaleProtocol.LEFT_LEG], 2230, 0);
+        eq("L mem: its weight", p.best.kg, 82.45, 0.001);
+        ScaleLefu.Reader r = new ScaleLefu.Reader();
+        r.kg = 82.45;
+        r.take(p.best);
+        ok("L mem: reading carries the segments", r.reading().z20[ScaleProtocol.TRUNK] > 0);
+        // only an old record → nothing
+        ScaleLefu.Pull q = new ScaleLefu.Pull(now, 0, 82.45);
+        q.start();
+        q.add(list);
+        q.add(hex("05 02 05 00"));
+        q.add(hex("02 02 07 00"));
+        q.add(hex("02 02 08 00"));
+        byte[] old = new byte[64 + 48];
+        put(old, 64, now / 1000 - 3600, 8245, z20, z100);
+        byte[] f = new byte[2 + old.length];
+        System.arraycopy(old, 0, f, 2, old.length);
+        q.add(f);
+        q.add(hex("02 02 0a 01"));
+        ok("L mem: an hour-old record is not this weigh-in", q.best == null);
+        // no users on the unit → done at once
+        ScaleLefu.Pull e = new ScaleLefu.Pull(now, 0, 82);
+        e.start();
+        e.add(new byte[] {0, 0, 0});
+        eq("L mem: no users → done", e.add(hex("05 02 05 00")), ScaleLefu.Pull.DONE, 0);
+        // a replay is caught by the signature
+        ScaleLefu.Reader a = new ScaleLefu.Reader(), b = new ScaleLefu.Reader();
+        a.take(p.best);
+        b.take(p.best);
+        eq("L mem: same impedances → same signature", a.signature(), b.signature());
+    }
+
+    static void put(byte[] b, int at, long time, int kg100, int[] z20, int[] z100) {
+        for (int i = 0; i < 4; i++) {
+            b[at + i] = (byte) (time >> (8 * i));
+        }
+        b[at + 4] = (byte) kg100;
+        b[at + 5] = (byte) (kg100 >> 8);
+        b[at + 6] = 80;
+        b[at + 7] = 0;
+        int[] seg = {ScaleProtocol.RIGHT_ARM, ScaleProtocol.LEFT_ARM, ScaleProtocol.TRUNK, ScaleProtocol.RIGHT_LEG,
+                ScaleProtocol.LEFT_LEG};
+        for (int k = 0; k < 5; k++) {
+            long w20 = ScaleLefu.encode(z20[seg[k]], 0x5A3 + k), w100 = ScaleLefu.encode(z100[seg[k]], 0x2C7 + k);
+            for (int i = 0; i < 4; i++) {
+                b[at + 8 + k * 8 + i] = (byte) (w20 >> (8 * i));
+                b[at + 12 + k * 8 + i] = (byte) (w100 >> (8 * i));
+            }
+        }
+    }
+
+    static void lefuReal() {
+        ScaleLefu.Reader r = new ScaleLefu.Reader();
+        r.product = 5;
+        String[] fr = {
+            "01 0d 01 00 0d 20 00 00 00 00 00 00 00 00 00", "01 0d 01 00 f9 1f 00 00 00 00 00 00 00 00 00",
+            "01 0d 05 00 f9 1f 00 00 00 00 00 00 00 00 00", "01 0d 15 00 f9 1f 00 00 00 00 00 00 00 00 00",
+            "02 12 03 00 67 01 ea 00 64 bc 7d 40 2e 69 f0 21 e6 2a 39 10",
+            "02 12 0c 00 fb dd 65 60 ce 31 92 00 97 fc a1 01 5c 3a 99 10",
+            "02 0a 10 00 dc f4 2a 70 b1 4c 69 40", "01 0d 65 00 f9 1f 00 00 00 14 06 03 64 00 00",
+            "01 0d a5 00 f9 1f 00 55 00 14 06 03 64 00 00"};
+        int last = 0;
+        for (String f : fr) {
+            last = r.add(hex(f));
+        }
+        eq("L real: weight kg", (int) Math.round(r.kg * 100), 8185, 0);
+        ok("L real: five segments", r.complete8());
+        eq("L real: heart rate", r.bpm, 85, 0);
+        eq("L real: trunk 20 kHz", r.z20[ScaleProtocol.TRUNK], 126, 0);
+        eq("L real: right arm 20 kHz", r.z20[ScaleProtocol.RIGHT_ARM], 2501, 0);
+        eq("L real: left leg 100 kHz", r.z100[ScaleProtocol.LEFT_LEG], 1972, 0);
+        eq("L real: complete frame → done", r.add(hex("01 0d a5 80 f9 1f 00 55 00 14 06 03 64 00 00")),
+                ScaleLefu.Reader.DONE, 0);
+        ok("L real: last state " + last, last == ScaleLefu.Reader.LIVE || last == ScaleLefu.Reader.NONE);
+        // the same body on Unique Health's sheet (owner, male 40, 175 cm, 81.85 kg): TBW 55.0 kg, fat 9.9–11.1 %
+        ScaleProtocol.Reading m = r.reading();
+        eq("L real: BH270 water = Unique Health 55.0 kg", ScaleLefu.tbw(m, 175), 55.0, 0.15);
+        java.util.List<Double> lr = new java.util.ArrayList<Double>();
+        for (int i : new int[] {ScaleProtocol.LEFT_ARM, ScaleProtocol.RIGHT_ARM, ScaleProtocol.LEFT_LEG,
+                ScaleProtocol.RIGHT_LEG}) {
+            lr.add(m.z100[i] / m.z20[i]);
+        }
+        ok("L real: limbs' ρ 0.85–0.90 (decode right) " + lr, java.util.Collections.min(lr) > 0.85
+                && java.util.Collections.max(lr) < 0.90);
+        try {
+            org.json.JSONObject e = ScaleModel.entry(m, true, 40, 175, 1764700000000L, new ScaleModel.State());
+            ScaleDetail.Zone[] z = ScaleDetail.zones(e, true, 175);
+            ok("L real: fat sits in the trunk, not the arms (figure)", z[ScaleProtocol.TRUNK].fatStatus == ScaleDetail.S_HIGH
+                    && z[ScaleProtocol.LEFT_ARM].fatStatus == ScaleDetail.S_GOOD
+                    && z[ScaleProtocol.RIGHT_ARM].fatStatus == ScaleDetail.S_GOOD
+                    && z[ScaleProtocol.TRUNK].fatPct > z[ScaleProtocol.LEFT_LEG].fatPct);
+            boolean alarm = false;
+            for (ScaleDetail.Row x : ScaleDetail.rows(e, true, 40, 175)) {
+                alarm |= (x.key.equals("bmi") || x.key.equals("obes") || x.key.equals("w"))
+                        && x.status != ScaleDetail.S_STD;
+                alarm |= x.bg.contains("затлъст");
+            }
+            ok("L real: normal fat → no overweight / obesity anywhere (BMI 26.7 by muscle)", !alarm);
+        } catch (org.json.JSONException x) {
+            ok("L real entry " + x, false);
+        }
+    }
+
+    /** Explanations per value: water retention found where it sits, against the client's own baseline. */
+    static void explain() {
+        double[] z20 = {12.6, 269.0, 250.1, 222.3, 229.2}, z100 = {6.2, 235.4, 217.2, 197.2, 204.2};
+        try {
+            long t0 = 1764662400000L;   // mornings, same hour
+            org.json.JSONArray h = new org.json.JSONArray();
+            ScaleModel.State st = new ScaleModel.State();
+            for (int d = 0; d < 3; d++) {
+                h.put(ScaleModel.entry(reading(81.8, Double.NaN, z20, z100), true, 40, 175, t0 + d * 86400000L, st));
+            }
+            double[] legs = z100.clone();
+            legs[ScaleProtocol.LEFT_LEG] *= 1.035;
+            legs[ScaleProtocol.RIGHT_LEG] *= 1.035;
+            h.put(ScaleModel.entry(reading(81.9, Double.NaN, z20, legs), true, 40, 175, t0 + 3 * 86400000L, st));
+            String e = ScaleExplain.plain(ScaleExplain.of("ecw", h, 3, true, 40, 175, true));
+            ok("explain: legs only → gravity / standing", e.contains("само в краката"));
+            double[] all = z100.clone();
+            for (int i = 0; i < 5; i++) {
+                all[i] *= 1.035;
+            }
+            h.put(ScaleModel.entry(reading(82.6, Double.NaN, z20, all), true, 40, 175, t0 + 4 * 86400000L, st));
+            e = ScaleExplain.plain(ScaleExplain.of("ecw", h, 4, true, 40, 175, true));
+            ok("explain: whole body → salt, sleep, illness; inflammation not diagnosed",
+                    e.contains("цялото тяло") && e.contains("не може да каже"));
+            double[] arm = z100.clone();
+            arm[ScaleProtocol.RIGHT_ARM] *= 1.04;
+            h.put(ScaleModel.entry(reading(81.8, Double.NaN, z20, arm), true, 40, 175, t0 + 5 * 86400000L, st));
+            e = ScaleExplain.plain(ScaleExplain.of("icw", h, 5, true, 40, 175, true));
+            ok("explain: one arm → local (load, knock, inflammation)", e.contains("локално") && e.contains("дясната ръка"));
+            String[] keys = {"fat", "subc", "visc", "muscle", "skel", "lean", "almi", "bal", "water", "prot", "bone",
+                "w", "bmi", "obes", "bmr", "dci", "page", "score", "hr"};
+            boolean all9 = true;
+            for (String k : keys) {
+                all9 &= !ScaleExplain.of(k, h, 5, true, 40, 175, true).isEmpty()
+                        && !ScaleExplain.of(k, h, 5, true, 40, 175, false).isEmpty();
+            }
+            ok("explain: every value has a personal text (bg + en)", all9);
+        } catch (Exception x) {
+            ok("explain " + x, false);
+        }
+    }
+
+    static void lefuAuth() {
+        String mac = "88:4A:18:80:31:49";
+        byte[] raw = new byte[40];
+        new java.util.Random(7).nextBytes(raw);
+        eq("L base64 = java.util.Base64", ScaleLefu.b64(raw), java.util.Base64.getEncoder().encodeToString(raw));
+        ok("L base64 back", java.util.Arrays.equals(ScaleLefu.unb64(ScaleLefu.b64(raw)), raw));
+        String key = ScaleLefu.key(mac);
+        ok("L key = MD5(MAC) hex", key.length() == 32 && key.equals(key.toLowerCase()));
+        eq("L needs auth bit 5", ScaleLefu.needsAuth(hex("02 01 06 0a ff c0 ff 11 22 33 44 55 66 21")), 1, 0);
+        eq("L no auth", ScaleLefu.needsAuth(hex("02 01 06 0a ff c0 ff 11 22 33 44 55 66 01")), 0, 0);
+        eq("L auth unknown", ScaleLefu.needsAuth(hex("02 01 06")), -1, 0);
+        ScaleLefu.Auth a = new ScaleLefu.Auth(mac, "0123456789abcde");
+        // the unit: reassemble C0, decrypt, answer C1 with its token
+        String c0 = join(a.start(), 0xC0);
+        String got = ScaleLefu.decrypt(c0, key);
+        eq("L unit reads C0", got, "0123456789abcde");
+        java.util.List<byte[]> c1 = ScaleLefu.packets(ScaleLefu.encrypt("unit-token-42xx", key), 0xC1);
+        ok("L C1 is several packets ≤ 20 B", c1.size() >= 2 && c1.get(0).length <= 20);
+        int r = ScaleLefu.Auth.WAIT;
+        for (byte[] p : c1) {
+            r = a.add(p);
+        }
+        ok("L C1 → send C2", r == ScaleLefu.Auth.SEND && a.out != null);
+        eq("L unit reads C2", ScaleLefu.decrypt(join(a.out, 0xC2), key), "0123456789abcde_unit-token-42xx");
+        boolean xor = true;
+        for (byte[] p : a.out) {
+            byte x = 0;
+            for (int i = 0; i < p.length - 1; i++) {
+                x ^= p[i];
+            }
+            xor &= x == p[p.length - 1] && (p[0] & 0xFF) == 0xC2 && (p[3] & 0xFF) == ScaleLefu.bytesOf(ScaleLefu.encrypt(
+                    "0123456789abcde_unit-token-42xx", key)).length;
+        }
+        ok("L packet head / total / XOR", xor);
+        eq("L C3 accepted", a.add(hex("c3 01 00 01 00 c3")), ScaleLefu.Auth.OK, 0);
+        eq("L C3 refused", a.add(hex("c3 01 00 01 01 c2")), ScaleLefu.Auth.REFUSED, 0);
+    }
+
+    static String join(java.util.List<byte[]> ps, int head) {
+        StringBuilder b = new StringBuilder();
+        for (byte[] p : ps) {
+            if ((p[0] & 0xFF) == head) {
+                b.append(ScaleLefu.hexOf(p, 4, p.length - 1));
+            }
+        }
+        return b.toString();
+    }
+
+    static byte[] lefuZ(int mask, double a20, double a100, double b20, double b100) {
+        byte[] f = new byte[20];
+        f[0] = 0x02;
+        f[1] = 0x12;
+        f[2] = (byte) mask;
+        f[3] = 0x05;
+        double[] v = {a20, a100, b20, b100};
+        for (int i = 0; i < 4; i++) {
+            long w = ScaleLefu.encode((int) Math.round(v[i] * 10), 0x5A3C + i * 977);
+            for (int k = 0; k < 4; k++) {
+                f[4 + i * 4 + k] = (byte) (w >> (8 * k));
+            }
+        }
+        return f;
+    }
+
     public static void main(String[] a) throws Exception {
+        lefu();
         xsCommands();
         xs();
         senssun();

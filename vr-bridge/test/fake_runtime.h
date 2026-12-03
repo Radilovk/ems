@@ -54,12 +54,39 @@ XRAPI_ATTR XrResult XRAPI_CALL rtEnumBound(XrSession, const XrBoundSourcesForAct
     if (cap >= 2) { out[0] = kLeftHaptic; out[1] = kRightHaptic; }
     return XR_SUCCESS;
 }
+// The trainer's picture: two eyes around (0, 1.6, -0.2), the left controller low-left, the right one high-right.
+const XrSpace kStage = reinterpret_cast<XrSpace>(uintptr_t(0x4004));
+const XrSpace kGripL = reinterpret_cast<XrSpace>(uintptr_t(0x5001));
+const XrSpace kGripR = reinterpret_cast<XrSpace>(uintptr_t(0x5002));
+XRAPI_ATTR XrResult XRAPI_CALL rtLocateViews(XrSession, const XrViewLocateInfo*, XrViewState* vs, uint32_t cap,
+                                             uint32_t* n, XrView* v) {
+    *n = 2;
+    vs->viewStateFlags = XR_VIEW_STATE_POSITION_VALID_BIT | XR_VIEW_STATE_ORIENTATION_VALID_BIT;
+    for (uint32_t i = 0; i < 2 && i < cap; ++i) {
+        v[i].pose.orientation = {0, 0, 0, 1};
+        v[i].pose.position = {i ? 0.032f : -0.032f, 1.6f, -0.2f};
+    }
+    return XR_SUCCESS;
+}
+XRAPI_ATTR XrResult XRAPI_CALL rtLocateSpace(XrSpace s, XrSpace, XrTime, XrSpaceLocation* l) {
+    l->locationFlags = XR_SPACE_LOCATION_POSITION_VALID_BIT | XR_SPACE_LOCATION_ORIENTATION_VALID_BIT;
+    l->pose.orientation = {0, 0, 0, 1};
+    l->pose.position = s == kGripL ? XrVector3f{-0.2f, 1.3f, -0.4f} : XrVector3f{0.25f, 1.35f, -0.45f};
+    return XR_SUCCESS;
+}
+XRAPI_ATTR XrResult XRAPI_CALL rtCreateActionSpace(XrSession, const XrActionSpaceCreateInfo* i, XrSpace* s) {
+    *s = i->subactionPath == kLeft ? kGripL : kGripR;
+    return XR_SUCCESS;
+}
+XRAPI_ATTR XrResult XRAPI_CALL rtDestroySpace(XrSpace) { return XR_SUCCESS; }
 XRAPI_ATTR XrResult XRAPI_CALL rtGipa(XrInstance, const char* n, PFN_xrVoidFunction* f) {
 #define R(name, fn) if (!strcmp(n, name)) { *f = reinterpret_cast<PFN_xrVoidFunction>(fn); return XR_SUCCESS; }
     R("xrDestroyInstance", rtDestroyInstance) R("xrApplyHapticFeedback", rtApply)
     R("xrStopHapticFeedback", rtStop) R("xrPollEvent", rtPoll) R("xrDestroyAction", rtDestroyAction)
     R("xrStringToPath", rtStringToPath) R("xrPathToString", rtPathToString)
     R("xrEnumerateBoundSourcesForAction", rtEnumBound)
+    R("xrLocateViews", rtLocateViews) R("xrLocateSpace", rtLocateSpace)
+    R("xrCreateActionSpace", rtCreateActionSpace) R("xrDestroySpace", rtDestroySpace)
 #undef R
     *f = nullptr;
     return XR_ERROR_FUNCTION_UNSUPPORTED;

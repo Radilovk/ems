@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 939
+    .line 948
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -38,7 +38,7 @@
 
     const/4 v1, 0x0
 
-    .line 942
+    .line 951
     const/4 v0, 0x4
 
     if-eq p2, v0, :cond_f
@@ -53,7 +53,7 @@
 
     if-ne v0, v3, :cond_47
 
-    .line 943
+    .line 952
     :cond_f
     invoke-virtual {p1}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
 
@@ -73,7 +73,7 @@
 
     move-result-object v0
 
-    .line 944
+    .line 953
     :goto_21
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
@@ -81,17 +81,17 @@
 
     if-lez v3, :cond_45
 
-    .line 945
+    .line 954
     sget v3, Lcom/isaigu/gymapp/ai/AiWizard;->page:I
 
     const/4 v4, 0x3
 
     if-ge v3, v4, :cond_3a
 
-    .line 946
+    .line 955
     sput-object v0, Lcom/isaigu/gymapp/ai/AiTrain;->draft:Ljava/lang/String;
 
-    .line 947
+    .line 956
     invoke-virtual {p1}, Landroid/widget/TextView;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -100,23 +100,23 @@
 
     move v0, v2
 
-    .line 955
+    .line 964
     :goto_36
     return v0
 
-    .line 943
+    .line 952
     :cond_37
     const-string v0, ""
 
     goto :goto_21
 
-    .line 950
+    .line 959
     :cond_3a
     const-string v3, ""
 
     sput-object v3, Lcom/isaigu/gymapp/ai/AiTrain;->draft:Ljava/lang/String;
 
-    .line 951
+    .line 960
     invoke-virtual {p1}, Landroid/widget/TextView;->getContext()Landroid/content/Context;
 
     move-result-object v3
@@ -126,12 +126,12 @@
     :cond_45
     move v0, v2
 
-    .line 953
+    .line 962
     goto :goto_36
 
     :cond_47
     move v0, v1
 
-    .line 955
+    .line 964
     goto :goto_36
 .end method

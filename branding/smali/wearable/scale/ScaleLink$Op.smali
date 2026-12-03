@@ -15,7 +15,11 @@
 
 
 # static fields
+.field static final AUTH:I = 0x6
+
 .field static final DESC:I = 0x1
+
+.field static final MTU:I = 0x5
 
 .field static final READY:I = 0x4
 
@@ -25,6 +29,8 @@
 
 
 # instance fields
+.field ch:Landroid/bluetooth/BluetoothGattCharacteristic;
+
 .field final data:[B
 
 .field final desc:Landroid/bluetooth/BluetoothGattDescriptor;
@@ -37,18 +43,18 @@
     .registers 4
 
     .prologue
-    .line 958
+    .line 1368
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 959
+    .line 1369
     iput p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->kind:I
 
-    .line 960
+    .line 1370
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->desc:Landroid/bluetooth/BluetoothGattDescriptor;
 
-    .line 961
+    .line 1371
     iput-object p3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Op;->data:[B
 
-    .line 962
+    .line 1372
     return-void
 .end method

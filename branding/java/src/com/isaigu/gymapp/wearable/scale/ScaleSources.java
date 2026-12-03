@@ -150,6 +150,42 @@ public final class ScaleSources {
                         + "висцерални мазнини.",
                 "The sensor maker's algorithm (iComon WLA25): segmental analysis, bone mass and visceral fat.",
                 "iComon WLA25", "алгоритъм на производителя", "manufacturer's algorithm", 0, ""));
+        s.add(new Source(T_VENDOR, "Кантар Lefu (Webber PS577): вода и безмазнена маса",
+                "Lefu scale (Webber PS577): water and fat-free mass",
+                "При кантар Lefu процентът мазнини е средното от Sun 2003 и уравнението на производителя му (BH270) "
+                        + "върху импедансите, калибрирани с коефициентите на самия уред.",
+                "On a Lefu scale the fat percentage is the mean of Sun 2003 and its maker's equation (BH270) over "
+                        + "the impedances calibrated with the device's own factors.",
+                "BestHealth BH270 · Lefu CF577 калибриране", "алгоритъм на производителя", "manufacturer's algorithm",
+                0, ""));
+        s.add(new Source(T_STANDARD, "Индекс на мускулите на крайниците", "Limb muscle index",
+                "Мускулите на ръцете и краката на м² ръст; под 7,0 (мъже) / 5,5 (жени) — признак за саркопения.",
+                "Arm and leg muscle per m² of height; below 7.0 (men) / 5.5 (women) signals sarcopenia.",
+                "Cruz-Jentoft AJ et al. Age Ageing 2019;48:16–31 (EWGSOP2)", "европейски консенсус",
+                "European consensus", 0, "10.1093/ageing/afy169"));
+        s.add(new Source(T_STUDY, "Извънклетъчна вода", "Extracellular water",
+                "Делът на водата извън клетките от двете честоти на тока (теория на Hanai): извънклетъчната вода се "
+                        + "оценява от ниската, общата — от високата честота. Отправна точка 38 % при обичайното "
+                        + "съотношение на импедансите; нормата 36–39 % е тази на InBody.",
+                "The share of water outside the cells from the two frequencies (Hanai's theory): extracellular water "
+                        + "from the low, total water from the high frequency. Anchored at 38 % for the usual impedance "
+                        + "ratio; the 36–39 % normal range is InBody's.",
+                "De Lorenzo A et al. J Appl Physiol 1997;82:1542–58", "обзор", "review", 0,
+                "10.1152/jappl.1997.82.5.1542"));
+        s.add(new Source(T_STANDARD, "Дневни калории", "Daily calories",
+                "Базовият метаболизъм × 1,55 — коефициентът на физическа активност за умерено активен живот.",
+                "Basal metabolic rate × 1.55 — the physical activity level of a moderately active life.",
+                "FAO/WHO/UNU. Human energy requirements, 2004", "международна норма", "international standard", 0,
+                ""));
+        s.add(new Source(T_VENDOR, "Степен на затлъстяване, баланс, оценка на тялото",
+                "Obesity degree, balance, body score",
+                "Показателите от листа на InBody 270 (който повтаря и кантарът Lefu): теглото спрямо стандартното, "
+                        + "разликата ляво/дясно и горе/долу в мускулите, оценка от 80 точки ± килограмите мазнини и "
+                        + "мускули спрямо нормата. Изчисляват се от нашите стойности, не от уравненията на производителя.",
+                "The values of the InBody 270 sheet (which the Lefu scale repeats): weight against the standard, the "
+                        + "left/right and upper/lower muscle difference, a score of 80 points ± the kg of fat and muscle "
+                        + "against the norm. Computed from our own values, not the vendor's equations.",
+                "InBody 270 result sheet", "лист на производителя", "manufacturer's sheet", 0, ""));
         s.add(new Source(T_VENDOR, "Норми на костите и подкожните мазнини", "Bone and subcutaneous ranges",
                 "Референтни таблици за костна маса и подкожни мазнини.",
                 "Reference tables for bone mass and subcutaneous fat.",

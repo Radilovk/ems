@@ -60,8 +60,15 @@ public final class ScaleScreen {
     static final int T_MUSCLE = 0, T_FAT = 1;
 
     public static void open(Activity a, TrainUser u) {
+        open(a, u, null);
+    }
+
+    /** {@code after} runs when the page is closed (the guest's AI intake takes the weigh-in then). */
+    public static void open(Activity a, TrainUser u, Runnable after) {
         try {
-            new Page(a, u).show();
+            Page p = new Page(a, u);
+            p.after = after;
+            p.show();
         } catch (Throwable t) {
             XemsGuard.report("ScaleScreen.open", t);
         }
@@ -150,6 +157,8 @@ public final class ScaleScreen {
         int range = 0;
         JSONArray hist = new JSONArray();
         int at = -1;
+
+        Runnable after;
 
         Page(Activity a, TrainUser u) {
             this.a = a;
@@ -662,8 +671,8 @@ public final class ScaleScreen {
                             "BMI only relates weight to height and does not tell muscle from fat. The build is rated "
                                     + "from body composition.");
                     bars.add(ScaleInsight.bmiNorm(m != null ? m.optDouble("bmi", Double.NaN) : Double.NaN, names(
-                            new String[] {"много нисък", "нисък", "норма", "наднормено тегло", "затлъстяване"},
-                            new String[] {"very low", "low", "normal", "above", "obese"})));
+                            new String[] {"много нисък", "нисък", "норма", "висок ИТМ", "много висок ИТМ"},
+                            new String[] {"very low", "low", "normal", "high BMI", "very high BMI"})));
                 } else if ("ready".equals(key)) {
                     title = tr("Готовност за тренировка", "Training readiness");
                     text = tr("Състоянието на тъканите спрямо личната база на клиента. При непълно възстановяване "
@@ -1962,8 +1971,8 @@ public final class ScaleScreen {
          * wins (XemsClientSync no longer takes the profile's weight over a newer weigh-in).
          */
         void cardWeight(double kg) {
-            if (!(kg >= 20 && kg <= 250) || u == null) {
-                return;
+            if (!(kg >= 20 && kg <= 250) || u == null || u.id <= 0) {
+                return;           // a guest has no card
             }
             float w = Math.round(kg * 10) / 10f;
             if (Math.abs(u.weight - w) < 0.05f) {
@@ -2149,8 +2158,8 @@ public final class ScaleScreen {
             v.find.setVisibility(View.VISIBLE);
             if (v.link.savedSilent()) {
                 // the saved scale says nothing: it sleeps until someone stands on it, or the phone holds it
-                v.say(tr("Кантарът мълчи — стъпете на него. Ако Fitdays е отворен на телефон, затворете го.",
-                        "The scale is silent — step on it. If Fitdays is open on a phone, close it."), XemsUi.AMBER);
+                v.say(tr("Кантарът мълчи — стъпете на него. Ако Fitdays или Unique Health е отворен на телефон, затворете го.",
+                        "The scale is silent — step on it. If Fitdays or Unique Health is open on a phone, close it."), XemsUi.AMBER);
             }
             ScaleLink.log("not found in 10 s: " + v.link.adverts() + " adverts, " + v.link.nearby().size()
                     + " devices near");
@@ -2664,6 +2673,13 @@ public final class ScaleScreen {
                 }
             }
             Dens.end(v.a);
+            if (v.after != null) {
+                try {
+                    v.after.run();
+                } catch (Throwable t) {
+                    XemsGuard.report("ScaleScreen.after", t);
+                }
+            }
         }
     }
 

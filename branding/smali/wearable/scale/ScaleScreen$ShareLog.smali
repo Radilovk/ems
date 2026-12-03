@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 2097
+    .line 2106
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2098
+    .line 2107
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$ShareLog;->a:Landroid/app/Activity;
 
-    .line 2099
+    .line 2108
     return-void
 .end method
 
@@ -42,15 +42,15 @@
     .registers 8
 
     .prologue
-    .line 2103
+    .line 2112
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 2104
+    .line 2113
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$ShareLog;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/WearableBleDiagLog;->init(Landroid/content/Context;)V
 
-    .line 2105
+    .line 2114
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$ShareLog;->a:Landroid/app/Activity;
 
     const-string v1, "wearable-ble.log"
@@ -61,7 +61,7 @@
 
     move-result-object v0
 
-    .line 2106
+    .line 2115
     if-eqz v0, :cond_1d
 
     const-string v1, "[scale]"
@@ -72,26 +72,26 @@
 
     if-nez v1, :cond_21
 
-    .line 2107
+    .line 2116
     :cond_1d
     invoke-static {}, Lcom/isaigu/gymapp/wearable/WearableBleDiagLog;->getRecentText()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 2109
+    .line 2118
     :cond_21
     if-nez v0, :cond_25
 
-    .line 2110
+    .line 2119
     const-string v0, ""
 
-    .line 2112
+    .line 2121
     :cond_25
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 2113
+    .line 2122
     const-string v2, "\n"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -107,7 +107,7 @@
 
     aget-object v4, v2, v0
 
-    .line 2114
+    .line 2123
     const-string v5, "scale"
 
     invoke-virtual {v4, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -116,7 +116,7 @@
 
     if-eqz v5, :cond_47
 
-    .line 2115
+    .line 2124
     invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
@@ -125,13 +125,13 @@
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 2113
+    .line 2122
     :cond_47
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_32
 
-    .line 2118
+    .line 2127
     :cond_4a
     new-instance v2, Landroid/content/Intent;
 
@@ -139,19 +139,19 @@
 
     invoke-direct {v2, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 2119
+    .line 2128
     const-string v0, "text/plain"
 
     invoke-virtual {v2, v0}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 2120
+    .line 2129
     const-string v0, "android.intent.extra.SUBJECT"
 
     const-string v3, "XEMS scale log"
 
     invoke-virtual {v2, v0, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 2121
+    .line 2130
     const-string v3, "android.intent.extra.TEXT"
 
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->length()I
@@ -167,7 +167,7 @@
     :goto_69
     invoke-virtual {v2, v3, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 2124
+    .line 2133
     :try_start_6c
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$ShareLog;->a:Landroid/app/Activity;
 
@@ -187,13 +187,13 @@
     :try_end_7d
     .catch Ljava/lang/Throwable; {:try_start_6c .. :try_end_7d} :catch_88
 
-    .line 2128
+    .line 2137
     :goto_7d
     const/4 v0, 0x1
 
     return v0
 
-    .line 2122
+    .line 2131
     :cond_7f
     const-string v0, "\u041d\u044f\u043c\u0430 \u0437\u0430\u043f\u0438\u0441 \u043e\u0442 \u043a\u0430\u043d\u0442\u0430\u0440\u0430"
 
@@ -205,7 +205,7 @@
 
     goto :goto_69
 
-    .line 2126
+    .line 2135
     :catch_88
     move-exception v0
 

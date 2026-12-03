@@ -200,6 +200,12 @@ published as the rolling release **`xems-studio-latest`** (`xems-studio.apk`, fu
 committed). The tablet's XEMS VR Launcher → 🎮 Каталог → XEMS Studio downloads it (`catalog.json` source `url`,
 fetched again only when it changed), installs it on the headset and adds the haptic bridge → the suit.
 
+## The trainer's pult (`scripts/game/coach.gd`, 1.1.615-ai)
+The game sends the tablet a VIEW 15× a second (head, look, hands, the next things flying, state) and does the
+trainer's commands: centre, pause / go on, start, finish, level ±, a message in front of the eyes, "come here" (a gold
+ring + beam on the floor), skip / show the explanation, next song / room. Wire and screens: `docs/xems-vr-coach.md`.
+Test: `sh scripts/vr-coach/run.sh`. Preview: `--say=<text>`, `--mark=<x cm>,<z cm>`.
+
 ## Build / preview
 ```
 ANDROID_HOME=<sdk with platform 34 + build-tools 34> bash vr-workout/build.sh     # → vr-workout/xems-studio.apk

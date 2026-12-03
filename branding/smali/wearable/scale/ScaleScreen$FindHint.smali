@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 2137
+    .line 2146
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2138
+    .line 2147
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$FindHint;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
-    .line 2139
+    .line 2148
     iput p2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$FindHint;->token:I
 
-    .line 2140
+    .line 2149
     return-void
 .end method
 
@@ -47,7 +47,7 @@
     .registers 5
 
     .prologue
-    .line 2144
+    .line 2153
     iget v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$FindHint;->token:I
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$FindHint;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
@@ -86,12 +86,12 @@
 
     if-lez v0, :cond_26
 
-    .line 2157
+    .line 2166
     :cond_25
     :goto_25
     return-void
 
-    .line 2148
+    .line 2157
     :cond_26
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$FindHint;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
@@ -107,7 +107,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2149
+    .line 2158
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$FindHint;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->find:Landroid/widget/TextView;
@@ -116,7 +116,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 2150
+    .line 2159
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$FindHint;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->link:Lcom/isaigu/gymapp/wearable/scale/ScaleLink;
@@ -127,12 +127,12 @@
 
     if-eqz v0, :cond_56
 
-    .line 2152
+    .line 2161
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$FindHint;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
-    const-string v1, "\u041a\u0430\u043d\u0442\u0430\u0440\u044a\u0442 \u043c\u044a\u043b\u0447\u0438 \u2014 \u0441\u0442\u044a\u043f\u0435\u0442\u0435 \u043d\u0430 \u043d\u0435\u0433\u043e. \u0410\u043a\u043e Fitdays \u0435 \u043e\u0442\u0432\u043e\u0440\u0435\u043d \u043d\u0430 \u0442\u0435\u043b\u0435\u0444\u043e\u043d, \u0437\u0430\u0442\u0432\u043e\u0440\u0435\u0442\u0435 \u0433\u043e."
+    const-string v1, "\u041a\u0430\u043d\u0442\u0430\u0440\u044a\u0442 \u043c\u044a\u043b\u0447\u0438 \u2014 \u0441\u0442\u044a\u043f\u0435\u0442\u0435 \u043d\u0430 \u043d\u0435\u0433\u043e. \u0410\u043a\u043e Fitdays \u0438\u043b\u0438 Unique Health \u0435 \u043e\u0442\u0432\u043e\u0440\u0435\u043d \u043d\u0430 \u0442\u0435\u043b\u0435\u0444\u043e\u043d, \u0437\u0430\u0442\u0432\u043e\u0440\u0435\u0442\u0435 \u0433\u043e."
 
-    const-string v2, "The scale is silent \u2014 step on it. If Fitdays is open on a phone, close it."
+    const-string v2, "The scale is silent \u2014 step on it. If Fitdays or Unique Health is open on a phone, close it."
 
     invoke-static {v1, v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -142,7 +142,7 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->say(Ljava/lang/String;I)V
 
-    .line 2155
+    .line 2164
     :cond_56
     new-instance v0, Ljava/lang/StringBuilder;
 

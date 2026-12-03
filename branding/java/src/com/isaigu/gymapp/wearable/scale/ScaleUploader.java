@@ -30,6 +30,9 @@ public final class ScaleUploader {
 
     /** Send what is not on the server yet (a background thread). */
     public static void schedule(Context c, long userId, boolean male, int age, int heightCm) {
+        if (userId <= 0) {
+            return;           // a guest's weigh-in stays on the tablet, for the session only
+        }
         synchronized (RUNNING) {
             if (!RUNNING.add(userId)) {
                 return;

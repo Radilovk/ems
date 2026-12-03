@@ -42,6 +42,7 @@ var fx: Fx
 var avatar: Avatar
 var menu: Menu
 var tablet: TabletLink               # the line to the XEMS tablet: the impulse dock and the "Костюм" page
+var coach: Coach                     # the trainer on the tablet: sees the client (VIEW), guides them (CMD)
 var dock: WristDock
 var music_import: MusicImport      # the player adds own songs from the menu
 var food_fx: FoodFx                  # the chef: what food does when it is hit or eaten …
@@ -77,7 +78,7 @@ var skip := false
 var last_kind := -1
 var legs_live := false               # the tracked legs answered in the try-out (Quest 3 estimates them)
 var paused := false
-var pause_reason := ""               # menu · hands
+var pause_reason := ""               # menu · hands · coach (the trainer, from the tablet)
 var _pause_bt := 0.0
 var _no_hands_t := 0.0
 var _found_t := 0.0                  # seconds since a hand came back (resume after a moment)
@@ -120,6 +121,10 @@ func start(stage_node: Node3D, a: Dictionary) -> void:
 	stage.add_child(avatar)
 	tablet = TabletLink.new()
 	add_child(tablet)
+	coach = Coach.new()
+	add_child(coach)
+	coach.setup(self)
+	tablet.coach = coach
 	dock = WristDock.new()
 	dock.tablet = tablet
 	stage.add_child(dock)
@@ -314,7 +319,7 @@ func _show_menu(page: String) -> void:
 ## The menu button (left ☰ or right B): pause and open the menu; again: back to the game.
 func toggle_menu() -> void:
 	if menu.visible:
-		if paused and pause_reason == "menu":
+		if paused and pause_reason in ["menu", "coach"]:
 			_resume()
 		elif st == St.MENU and menu.page != "home":
 			menu.show_page("home")

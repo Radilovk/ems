@@ -53,7 +53,17 @@ public final class VrPanel {
 
     private VrPanel() {}
 
+    /** The "VR" tile: the trainer's pult while the game sends its picture, else these settings. */
     public static void open(Activity a) {
+        if (a != null && VrCoach.linked()) {
+            VrCoachScreen.open(a);
+            return;
+        }
+        openSettings(a);
+    }
+
+    /** These settings (also from the pult's "⚙ VR хаптика"). */
+    public static void openSettings(Activity a) {
         if (a == null) {
             return;
         }
@@ -128,6 +138,9 @@ public final class VrPanel {
         s.body.addView(cols, XemsUi.matchWrap(a, 4));
         fillFeel();
 
+        TextView coach = XemsUi.button(a, tr("🎮 Пулт VR", "🎮 VR coach"), XemsUi.SECONDARY);
+        coach.setOnClickListener(new Click(Click.COACH));
+        s.footer.addView(coach);
         reset = XemsUi.button(a, tr("По подразбиране", "Defaults"), XemsUi.GHOST);
         reset.setOnClickListener(new Click(Click.RESET));
         s.footer.addView(reset);
@@ -393,6 +406,7 @@ public final class VrPanel {
         static final int DONE = 0;
         static final int RESET = 1;
         static final int INFO = 2;
+        static final int COACH = 3;
         private final int what;
 
         Click(int what) {
@@ -410,6 +424,11 @@ public final class VrPanel {
                 } else if (what == RESET) {
                     VrSettings.reset(v.getContext());
                     fillFeel();
+                } else if (what == COACH) {
+                    if (shell != null) {
+                        shell.dialog.dismiss();
+                    }
+                    VrCoachScreen.open(activity);
                 } else {
                     XemsModuleInfo.show(activity, XemsModuleInfo.VR, null);
                 }

@@ -23,6 +23,14 @@ public final class ScaleStore {
         return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
+    /** Everything kept for one id (the guest's temporary weigh-in, ai/AiGuestScale): measurements, typed weight, height. */
+    public static void forget(Context c, long userId) {
+        if (c != null) {
+            prefs(c).edit().remove("m" + userId).remove("wm" + userId).remove("h" + userId)
+                    .remove(ScaleUploader.SENT + userId).remove(ScaleUploader.DELETED + userId).apply();
+        }
+    }
+
     public static JSONArray list(Context c, long userId) {
         try {
             return new JSONArray(prefs(c).getString("m" + userId, "[]"));
@@ -119,6 +127,12 @@ public final class ScaleStore {
         }
         if (r.single) {
             o.put("f1", 1);
+        }
+        if (r.lefu > 0) {
+            o.put("lf", r.lefu);
+        }
+        if (r.bpm > 0) {
+            o.put("hr", r.bpm);
         }
         if (b != null) {
             o.put("fat", b.fatPct);
@@ -254,5 +268,19 @@ public final class ScaleStore {
 
     public static void setMac(Context c, String mac) {
         prefs(c).edit().putString("mac", mac != null ? mac : "").apply();
+    }
+
+    /** The saved scale's protocol ('A', 'B', 'S', 'L', 'X'; 0 = not known yet) and Lefu calibration product. */
+    public static char kind(Context c) {
+        String k = prefs(c).getString("kind", "");
+        return k.length() == 1 ? k.charAt(0) : 0;
+    }
+
+    public static void setKind(Context c, char kind, int lefuProduct) {
+        prefs(c).edit().putString("kind", String.valueOf(kind)).putInt("lfp", lefuProduct).apply();
+    }
+
+    public static int lefuProduct(Context c) {
+        return prefs(c).getInt("lfp", 1);
     }
 }

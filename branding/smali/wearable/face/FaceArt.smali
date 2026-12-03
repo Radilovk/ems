@@ -155,84 +155,84 @@
 
     const/4 v3, 0x2
 
-    .line 126
+    .line 130
     new-array v0, v3, [F
 
     fill-array-data v0, :array_e4
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->ZM_O:[F
 
-    .line 127
+    .line 131
     new-array v0, v3, [F
 
     fill-array-data v0, :array_ec
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->ZM_I:[F
 
-    .line 129
+    .line 133
     new-array v0, v3, [F
 
     fill-array-data v0, :array_f4
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->NL_O:[F
 
-    .line 130
+    .line 134
     new-array v0, v3, [F
 
     fill-array-data v0, :array_fc
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->NL_I:[F
 
-    .line 132
+    .line 136
     new-array v0, v3, [F
 
     fill-array-data v0, :array_104
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->LC_O:[F
 
-    .line 133
+    .line 137
     new-array v0, v3, [F
 
     fill-array-data v0, :array_10c
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->LC_I:[F
 
-    .line 135
+    .line 139
     new-array v0, v3, [F
 
     fill-array-data v0, :array_114
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MOUTH:[F
 
-    .line 137
+    .line 141
     new-array v0, v3, [F
 
     fill-array-data v0, :array_11c
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->CANTHUS:[F
 
-    .line 139
+    .line 143
     new-array v0, v3, [F
 
     fill-array-data v0, :array_124
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->EYE:[F
 
-    .line 142
+    .line 146
     new-array v0, v3, [F
 
     fill-array-data v0, :array_12c
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->TRUNK:[F
 
-    .line 143
+    .line 147
     new-array v0, v3, [F
 
     fill-array-data v0, :array_134
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->NECK:[F
 
-    .line 148
+    .line 152
     new-array v0, v3, [F
 
     fill-array-data v0, :array_13c
@@ -251,7 +251,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MENTAL:[F
 
-    .line 149
+    .line 153
     new-array v0, v5, [[F
 
     sget-object v1, Lcom/isaigu/gymapp/wearable/face/FaceArt;->SUPRAORBITAL:[F
@@ -268,7 +268,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->FORAMINA:[[F
 
-    .line 152
+    .line 156
     new-array v0, v3, [F
 
     fill-array-data v0, :array_154
@@ -281,7 +281,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MASS_LOW:[F
 
-    .line 154
+    .line 158
     new-array v0, v3, [F
 
     fill-array-data v0, :array_164
@@ -294,14 +294,14 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->NODE_JAW:[F
 
-    .line 267
+    .line 271
     new-array v0, v3, [F
 
     fill-array-data v0, :array_174
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MASK_C:[F
 
-    .line 307
+    .line 312
     new-array v0, v6, [[F
 
     new-array v1, v3, [F
@@ -362,7 +362,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MASK_EMS_PTS:[[F
 
-    .line 313
+    .line 318
     new-array v0, v6, [I
 
     fill-array-data v0, :array_1bc
@@ -371,7 +371,7 @@
 
     return-void
 
-    .line 126
+    .line 130
     nop
 
     :array_e4
@@ -380,77 +380,77 @@
         0x442c8000    # 690.0f
     .end array-data
 
-    .line 127
+    .line 131
     :array_ec
     .array-data 4
         0x44348000    # 722.0f
         0x44568000    # 858.0f
     .end array-data
 
-    .line 129
+    .line 133
     :array_f4
     .array-data 4
         0x442f0000    # 700.0f
         0x442c8000    # 690.0f
     .end array-data
 
-    .line 130
+    .line 134
     :array_fc
     .array-data 4
         0x44298000    # 678.0f
         0x44528000    # 842.0f
     .end array-data
 
-    .line 132
+    .line 136
     :array_104
     .array-data 4
         0x44510000    # 836.0f
         0x445e0000    # 888.0f
     .end array-data
 
-    .line 133
+    .line 137
     :array_10c
     .array-data 4
         0x44330000    # 716.0f
         0x44610000    # 900.0f
     .end array-data
 
-    .line 135
+    .line 139
     :array_114
     .array-data 4
         0x44318000    # 710.0f
         0x445a0000    # 872.0f
     .end array-data
 
-    .line 137
+    .line 141
     :array_11c
     .array-data 4
         0x44520000    # 840.0f
         0x44098000    # 550.0f
     .end array-data
 
-    .line 139
+    .line 143
     :array_124
     .array-data 4
         0x443e0000    # 760.0f
         0x440d8000    # 566.0f
     .end array-data
 
-    .line 142
+    .line 146
     :array_12c
     .array-data 4
         0x445d0000    # 884.0f
         0x44320000    # 712.0f
     .end array-data
 
-    .line 143
+    .line 147
     :array_134
     .array-data 4
         0x443b0000    # 748.0f
         0x44920000    # 1168.0f
     .end array-data
 
-    .line 148
+    .line 152
     :array_13c
     .array-data 4
         0x443d4000    # 757.0f
@@ -469,7 +469,7 @@
         0x44764000    # 985.0f
     .end array-data
 
-    .line 152
+    .line 156
     :array_154
     .array-data 4
         0x44548000    # 850.0f
@@ -482,7 +482,7 @@
         0x4464c000    # 915.0f
     .end array-data
 
-    .line 154
+    .line 158
     :array_164
     .array-data 4
         0x445a0000    # 872.0f
@@ -495,14 +495,14 @@
         0x44714000    # 965.0f
     .end array-data
 
-    .line 267
+    .line 271
     :array_174
     .array-data 4
         0x44160000    # 600.0f
         0x442f0000    # 700.0f
     .end array-data
 
-    .line 307
+    .line 312
     :array_17c
     .array-data 4
         0x44598000    # 870.0f
@@ -551,7 +551,7 @@
         0x446c0000    # 944.0f
     .end array-data
 
-    .line 313
+    .line 318
     :array_1bc
     .array-data 4
         0x0
@@ -569,7 +569,7 @@
     .registers 1
 
     .prologue
-    .line 121
+    .line 125
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -583,7 +583,7 @@
 
     const/4 v2, 0x0
 
-    .line 184
+    .line 188
     invoke-static {p1}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->sideOf(I)I
 
     move-result v0
@@ -644,20 +644,20 @@
 
     const/4 v7, 0x1
 
-    .line 538
+    .line 564
     iget-boolean v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->sensory:Z
 
     if-eqz v0, :cond_13e
 
     move v0, v1
 
-    .line 539
+    .line 565
     :goto_c
     const/high16 v2, 0x41380000    # 11.5f
 
     mul-float v4, v2, v0
 
-    .line 540
+    .line 566
     const/16 v2, 0x15
 
     new-array v2, v2, [F
@@ -784,12 +784,12 @@
 
     aput v5, v2, v3
 
-    .line 542
+    .line 568
     new-instance v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     invoke-direct {v3, v10, v2, v7}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 543
+    .line 569
     const v2, 0x3e6147ae    # 0.22f
 
     const v5, 0x3eb33333    # 0.35f
@@ -800,10 +800,10 @@
 
     iput v2, v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 544
+    .line 570
     invoke-interface {p0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 545
+    .line 571
     const/4 v2, 0x0
 
     move v3, v2
@@ -813,7 +813,7 @@
 
     if-ge v3, v2, :cond_144
 
-    .line 546
+    .line 572
     const/16 v2, 0x12
 
     new-array v2, v2, [F
@@ -920,14 +920,14 @@
 
     aput v6, v2, v5
 
-    .line 547
+    .line 573
     if-ne v3, v7, :cond_10d
 
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->mirror([F)[F
 
     move-result-object v2
 
-    .line 548
+    .line 574
     :cond_10d
     iget-object v5, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->level:[F
 
@@ -939,30 +939,30 @@
 
     if-lez v5, :cond_128
 
-    .line 549
+    .line 575
     new-instance v5, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     const/16 v6, 0x8
 
     invoke-direct {v5, v6, v2, v7}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 550
+    .line 576
     iget-object v6, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->level:[F
 
     aget v6, v6, v8
 
     iput v6, v5, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 551
+    .line 577
     invoke-interface {p0, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 553
+    .line 579
     :cond_128
     new-instance v5, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     invoke-direct {v5, v10, v2, v7}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 554
+    .line 580
     const v2, 0x3ee66666    # 0.45f
 
     const/high16 v6, 0x3f000000    # 0.5f
@@ -973,17 +973,17 @@
 
     iput v2, v5, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 555
+    .line 581
     invoke-interface {p0, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 545
+    .line 571
     add-int/lit8 v2, v3, 0x1
 
     move v3, v2
 
     goto/16 :goto_9e
 
-    .line 538
+    .line 564
     :cond_13e
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->level:[F
 
@@ -991,7 +991,7 @@
 
     goto/16 :goto_c
 
-    .line 557
+    .line 583
     :cond_144
     return-void
 .end method
@@ -1000,7 +1000,7 @@
     .registers 4
 
     .prologue
-    .line 639
+    .line 665
     invoke-static {p0, p1, p2, p2}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->ellipse(FFFF)[F
 
     move-result-object v0
@@ -1023,12 +1023,12 @@
     .end annotation
 
     .prologue
-    .line 223
+    .line 227
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 224
+    .line 228
     iget v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->light:F
 
     const/4 v2, 0x0
@@ -1037,25 +1037,25 @@
 
     if-lez v1, :cond_f
 
-    .line 225
+    .line 229
     invoke-static {v0, p0}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->mask(Ljava/util/List;Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;)V
 
-    .line 227
+    .line 231
     :cond_f
     iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->nogo:Z
 
     if-eqz v1, :cond_16
 
-    .line 228
+    .line 232
     invoke-static {v0, p0}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->nogo(Ljava/util/List;Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;)V
 
-    .line 230
+    .line 234
     :cond_16
     iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->muscle:Z
 
     if-eqz v1, :cond_a3
 
-    .line 231
+    .line 235
     const/4 v2, 0x0
 
     :goto_1b
@@ -1063,24 +1063,24 @@
 
     if-ge v2, v1, :cond_6d
 
-    .line 232
+    .line 236
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->on:[Z
 
     aget-boolean v1, v1, v2
 
     if-nez v1, :cond_28
 
-    .line 231
+    .line 235
     :goto_25
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_1b
 
-    .line 235
+    .line 239
     :cond_28
     packed-switch v2, :pswitch_data_ba
 
-    .line 244
+    .line 248
     sget-object v3, Lcom/isaigu/gymapp/wearable/face/FaceArt;->ZM_O:[F
 
     sget-object v4, Lcom/isaigu/gymapp/wearable/face/FaceArt;->ZM_I:[F
@@ -1095,19 +1095,19 @@
 
     goto :goto_25
 
-    .line 236
+    .line 240
     :pswitch_3a
     invoke-static {v0, p0}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->forehead(Ljava/util/List;Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;)V
 
     goto :goto_25
 
-    .line 237
+    .line 241
     :pswitch_3e
     invoke-static {v0, p0}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->chin(Ljava/util/List;Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;)V
 
     goto :goto_25
 
-    .line 239
+    .line 243
     :pswitch_42
     sget-object v3, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MASS_TOP:[F
 
@@ -1123,7 +1123,7 @@
 
     goto :goto_25
 
-    .line 241
+    .line 245
     :pswitch_4f
     sget-object v3, Lcom/isaigu/gymapp/wearable/face/FaceArt;->NL_O:[F
 
@@ -1139,7 +1139,7 @@
 
     goto :goto_25
 
-    .line 243
+    .line 247
     :pswitch_5e
     sget-object v3, Lcom/isaigu/gymapp/wearable/face/FaceArt;->LC_O:[F
 
@@ -1155,7 +1155,7 @@
 
     goto :goto_25
 
-    .line 247
+    .line 251
     :cond_6d
     const/4 v1, 0x0
 
@@ -1166,14 +1166,14 @@
 
     if-ge v3, v1, :cond_a3
 
-    .line 248
+    .line 252
     const/4 v1, 0x1
 
     if-ne v3, v1, :cond_91
 
     const/4 v1, 0x0
 
-    .line 249
+    .line 253
     :goto_76
     iget-boolean v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->drain:Z
 
@@ -1198,11 +1198,11 @@
 
     if-eqz v2, :cond_95
 
-    .line 250
+    .line 254
     :cond_8a
     invoke-static {v0, p0, v3}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->flow(Ljava/util/List;Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;I)V
 
-    .line 247
+    .line 251
     :cond_8d
     :goto_8d
     add-int/lit8 v1, v3, 0x1
@@ -1211,19 +1211,19 @@
 
     goto :goto_6f
 
-    .line 248
+    .line 252
     :cond_91
     const/4 v1, 0x1
 
     goto :goto_76
 
-    .line 249
+    .line 253
     :cond_93
     const/4 v2, 0x3
 
     goto :goto_86
 
-    .line 251
+    .line 255
     :cond_95
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->on:[Z
 
@@ -1235,18 +1235,18 @@
 
     if-nez v2, :cond_8d
 
-    .line 252
+    .line 256
     invoke-static {v0, p0, v3, v1}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->lift(Ljava/util/List;Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;II)V
 
     goto :goto_8d
 
-    .line 256
+    .line 260
     :cond_a3
     iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->pads:Z
 
     if-eqz v1, :cond_b8
 
-    .line 257
+    .line 261
     const/4 v1, 0x0
 
     :goto_a8
@@ -1254,27 +1254,27 @@
 
     if-ge v1, v2, :cond_b8
 
-    .line 258
+    .line 262
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->on:[Z
 
     aget-boolean v2, v2, v1
 
     if-eqz v2, :cond_b5
 
-    .line 259
+    .line 263
     invoke-static {v0, p0, v1}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->pad2(Ljava/util/List;Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;I)V
 
-    .line 257
+    .line 261
     :cond_b5
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_a8
 
-    .line 263
+    .line 267
     :cond_b8
     return-object v0
 
-    .line 235
+    .line 239
     nop
 
     :pswitch_data_ba
@@ -1296,10 +1296,10 @@
     .prologue
     const/high16 v4, 0x40000000    # 2.0f
 
-    .line 643
+    .line 669
     const v0, 0x3f0d6388    # 0.5523f
 
-    .line 644
+    .line 670
     const/16 v1, 0x20
 
     new-array v1, v1, [F
@@ -1512,7 +1512,7 @@
     .end annotation
 
     .prologue
-    .line 472
+    .line 498
     const/4 v2, 0x1
 
     move/from16 v0, p2
@@ -1523,7 +1523,7 @@
 
     move v4, v2
 
-    .line 473
+    .line 499
     :goto_7
     const/4 v2, 0x1
 
@@ -1535,7 +1535,7 @@
 
     move v3, v2
 
-    .line 474
+    .line 500
     :goto_e
     const/4 v2, 0x1
 
@@ -1545,7 +1545,7 @@
 
     const/4 v2, 0x4
 
-    .line 475
+    .line 501
     :goto_14
     move-object/from16 v0, p1
 
@@ -1573,7 +1573,7 @@
 
     move-result v6
 
-    .line 476
+    .line 502
     sget-object v2, Lcom/isaigu/gymapp/wearable/face/FaceArt;->ZM_O:[F
 
     sget-object v3, Lcom/isaigu/gymapp/wearable/face/FaceArt;->ZM_I:[F
@@ -1584,7 +1584,7 @@
 
     move-result-object v7
 
-    .line 477
+    .line 503
     const/4 v2, 0x2
 
     new-array v8, v2, [[F
@@ -1601,7 +1601,7 @@
 
     aput-object v3, v8, v2
 
-    .line 478
+    .line 504
     const/4 v2, 0x0
 
     move v5, v2
@@ -1611,14 +1611,14 @@
 
     if-ge v5, v2, :cond_133
 
-    .line 479
+    .line 505
     invoke-virtual {v7}, [F->clone()Ljava/lang/Object;
 
     move-result-object v2
 
     check-cast v2, [F
 
-    .line 480
+    .line 506
     aget-object v3, v8, v5
 
     invoke-virtual {v3}, [F->clone()Ljava/lang/Object;
@@ -1627,10 +1627,10 @@
 
     check-cast v3, [F
 
-    .line 481
+    .line 507
     if-nez p2, :cond_6e
 
-    .line 482
+    .line 508
     const/4 v4, 0x0
 
     const/4 v9, 0x0
@@ -1643,7 +1643,7 @@
 
     aput v9, v2, v4
 
-    .line 483
+    .line 509
     const/4 v4, 0x0
 
     const/4 v9, 0x0
@@ -1656,7 +1656,7 @@
 
     aput v9, v3, v4
 
-    .line 485
+    .line 511
     :cond_6e
     new-instance v4, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
@@ -1714,12 +1714,12 @@
 
     invoke-direct {v4, v9, v10, v11}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 486
+    .line 512
     const/4 v9, 0x1
 
     iput-boolean v9, v4, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->dashed:Z
 
-    .line 487
+    .line 513
     const v9, 0x3eb33333    # 0.35f
 
     const v10, 0x3ecccccd    # 0.4f
@@ -1730,17 +1730,17 @@
 
     iput v9, v4, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 488
+    .line 514
     const v9, 0x3f19999a    # 0.6f
 
     iput v9, v4, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->width:F
 
-    .line 489
+    .line 515
     move-object/from16 v0, p0
 
     invoke-interface {v0, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 490
+    .line 516
     new-instance v4, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     const/16 v9, 0x12
@@ -1763,7 +1763,7 @@
 
     invoke-direct {v4, v9, v10, v11}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 491
+    .line 517
     const/high16 v9, 0x3f000000    # 0.5f
 
     const/high16 v10, 0x3f000000    # 0.5f
@@ -1774,12 +1774,12 @@
 
     iput v9, v4, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 492
+    .line 518
     move-object/from16 v0, p0
 
     invoke-interface {v0, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 493
+    .line 519
     const/4 v4, 0x0
 
     :goto_d4
@@ -1787,7 +1787,7 @@
 
     if-ge v4, v9, :cond_12e
 
-    .line 494
+    .line 520
     move-object/from16 v0, p1
 
     iget v9, v0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->t:F
@@ -1814,12 +1814,12 @@
 
     move-result v9
 
-    .line 495
+    .line 521
     invoke-static {v2, v3, v9}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->lerp([F[FF)[F
 
     move-result-object v10
 
-    .line 496
+    .line 522
     new-instance v11, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     const/16 v12, 0xe
@@ -1842,7 +1842,7 @@
 
     invoke-direct {v11, v12, v10, v13}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 497
+    .line 523
     const v10, 0x3eb33333    # 0.35f
 
     const v12, 0x3f266666    # 0.65f
@@ -1867,17 +1867,17 @@
 
     iput v9, v11, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 498
+    .line 524
     move-object/from16 v0, p0
 
     invoke-interface {v0, v11}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 493
+    .line 519
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_d4
 
-    .line 472
+    .line 498
     :cond_123
     const/4 v2, 0x1
 
@@ -1885,7 +1885,7 @@
 
     goto/16 :goto_7
 
-    .line 473
+    .line 499
     :cond_127
     const/4 v2, 0x3
 
@@ -1893,13 +1893,13 @@
 
     goto/16 :goto_e
 
-    .line 474
+    .line 500
     :cond_12b
     const/4 v2, 0x5
 
     goto/16 :goto_14
 
-    .line 478
+    .line 504
     :cond_12e
     add-int/lit8 v2, v5, 0x1
 
@@ -1907,7 +1907,7 @@
 
     goto/16 :goto_47
 
-    .line 501
+    .line 527
     :cond_133
     return-void
 .end method
@@ -1937,41 +1937,41 @@
 
     const/4 v10, 0x1
 
-    .line 505
+    .line 531
     iget-object v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->level:[F
 
     aget v2, v1, v7
 
-    .line 506
+    .line 532
     const/16 v1, 0x23
 
     new-array v1, v1, [F
 
     fill-array-data v1, :array_104
 
-    .line 508
+    .line 534
     const v3, 0x3ca3d70a    # 0.02f
 
     cmpl-float v3, v2, v3
 
     if-lez v3, :cond_28
 
-    .line 509
+    .line 535
     new-instance v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     invoke-direct {v3, v7, v1, v10}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 510
+    .line 536
     const v4, 0x3eb33333    # 0.35f
 
     mul-float/2addr v4, v2
 
     iput v4, v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 511
+    .line 537
     invoke-interface {p0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 513
+    .line 539
     :cond_28
     new-instance v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
@@ -1979,7 +1979,7 @@
 
     invoke-direct {v3, v4, v1, v10}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 514
+    .line 540
     const v1, 0x3e3851ec    # 0.18f
 
     const v4, 0x3df5c28f    # 0.12f
@@ -1990,23 +1990,23 @@
 
     iput v1, v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 515
+    .line 541
     invoke-interface {p0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 516
+    .line 542
     const/4 v1, -0x3
 
     :goto_3c
     if-gt v1, v8, :cond_a2
 
-    .line 517
+    .line 543
     mul-int/lit8 v3, v1, 0x34
 
     add-int/lit16 v3, v3, 0x258
 
     int-to-float v3, v3
 
-    .line 518
+    .line 544
     const/16 v4, 0xa
 
     new-array v4, v4, [F
@@ -2089,14 +2089,14 @@
 
     aput v5, v4, v3
 
-    .line 519
+    .line 545
     new-instance v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     const/4 v5, 0x7
 
     invoke-direct {v3, v5, v4, v0}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 520
+    .line 546
     const v4, 0x3e99999a    # 0.3f
 
     const v5, 0x3e4ccccd    # 0.2f
@@ -2107,32 +2107,32 @@
 
     iput v4, v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 521
+    .line 547
     const v4, 0x3f333333    # 0.7f
 
     iput v4, v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->width:F
 
-    .line 522
+    .line 548
     invoke-interface {p0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 516
+    .line 542
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_3c
 
-    .line 524
+    .line 550
     :cond_a2
     cmpl-float v1, v2, v11
 
     if-lez v1, :cond_102
 
-    .line 525
+    .line 551
     :goto_a6
     const/16 v1, 0xa
 
     if-ge v0, v1, :cond_102
 
-    .line 526
+    .line 552
     iget v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->t:F
 
     const v3, 0x3fd9999a    # 1.7f
@@ -2151,7 +2151,7 @@
 
     move-result v1
 
-    .line 527
+    .line 553
     const/high16 v3, 0x43d70000    # 430.0f
 
     int-to-float v4, v0
@@ -2174,7 +2174,7 @@
 
     add-float/2addr v3, v4
 
-    .line 528
+    .line 554
     const/high16 v4, 0x43960000    # 300.0f
 
     int-to-float v5, v0
@@ -2199,7 +2199,7 @@
 
     add-float/2addr v4, v5
 
-    .line 529
+    .line 555
     new-instance v5, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     const/16 v6, 0xe
@@ -2212,7 +2212,7 @@
 
     invoke-direct {v5, v6, v3, v10}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 530
+    .line 556
     float-to-double v6, v1
 
     const-wide v8, 0x400921fb54442d18L    # Math.PI
@@ -2229,19 +2229,19 @@
 
     iput v1, v5, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 531
+    .line 557
     invoke-interface {p0, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 525
+    .line 551
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_a6
 
-    .line 534
+    .line 560
     :cond_102
     return-void
 
-    .line 506
+    .line 532
     nop
 
     :array_104
@@ -2288,7 +2288,7 @@
     .registers 3
 
     .prologue
-    .line 692
+    .line 718
     float-to-double v0, p0
 
     invoke-static {v0, v1}, Ljava/lang/Math;->floor(D)D
@@ -2310,7 +2310,7 @@
 
     const/4 v1, 0x0
 
-    .line 375
+    .line 401
     sget-object v2, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MASK_C:[F
 
     aget v2, v2, v1
@@ -2347,7 +2347,7 @@
 
     float-to-double v4, v4
 
-    .line 376
+    .line 402
     mul-double v6, v2, v2
 
     mul-double/2addr v2, v6
@@ -2381,7 +2381,7 @@
 
     const/4 v4, 0x0
 
-    .line 180
+    .line 184
     const/4 v0, 0x2
 
     new-array v0, v0, [F
@@ -2440,12 +2440,12 @@
 
     const/4 v6, 0x0
 
-    .line 450
+    .line 476
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->level:[F
 
     aget v2, v0, p3
 
-    .line 451
+    .line 477
     const v0, 0x3dcccccd    # 0.1f
 
     cmpg-float v0, v2, v0
@@ -2458,12 +2458,12 @@
 
     if-eqz v0, :cond_19
 
-    .line 468
+    .line 494
     :cond_18
     :goto_18
     return-void
 
-    .line 454
+    .line 480
     :cond_19
     sget-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MOUTH:[F
 
@@ -2485,7 +2485,7 @@
 
     add-float/2addr v0, v1
 
-    .line 455
+    .line 481
     sget-object v1, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MOUTH:[F
 
     aget v1, v1, v7
@@ -2506,7 +2506,7 @@
 
     add-float/2addr v1, v3
 
-    .line 456
+    .line 482
     new-instance v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     const/16 v4, 0x11
@@ -2526,27 +2526,27 @@
 
     invoke-direct {v3, v4, v0, v7}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 457
+    .line 483
     iput v2, v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 458
+    .line 484
     invoke-interface {p0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 459
+    .line 485
     const/16 v0, 0xa
 
     new-array v0, v0, [F
 
     fill-array-data v0, :array_84
 
-    .line 460
+    .line 486
     const/16 v1, 0x9
 
     new-array v1, v1, [F
 
     fill-array-data v1, :array_9c
 
-    .line 461
+    .line 487
     new-instance v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     if-nez p2, :cond_67
@@ -2558,16 +2558,16 @@
     :cond_67
     invoke-direct {v3, v8, v0, v6}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 462
+    .line 488
     iput v2, v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 463
+    .line 489
     iput-boolean v7, v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->dashed:Z
 
-    .line 464
+    .line 490
     invoke-interface {p0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 465
+    .line 491
     new-instance v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     if-nez p2, :cond_82
@@ -2579,10 +2579,10 @@
     :goto_79
     invoke-direct {v3, v8, v0, v6}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 466
+    .line 492
     iput v2, v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 467
+    .line 493
     invoke-interface {p0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_18
@@ -2590,10 +2590,10 @@
     :cond_82
     move-object v0, v1
 
-    .line 465
+    .line 491
     goto :goto_79
 
-    .line 459
+    .line 485
     :array_84
     .array-data 4
         0x0
@@ -2608,7 +2608,7 @@
         0x44398000    # 742.0f
     .end array-data
 
-    .line 460
+    .line 486
     :array_9c
     .array-data 4
         0x0
@@ -2648,7 +2648,7 @@
 
     const/4 v8, 0x1
 
-    .line 275
+    .line 279
     const/high16 v0, 0x3f400000    # 0.75f
 
     const/high16 v1, 0x3e800000    # 0.25f
@@ -2671,7 +2671,7 @@
 
     add-float/2addr v0, v1
 
-    .line 276
+    .line 280
     new-instance v1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     invoke-static {}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->maskOutline()[F
@@ -2680,7 +2680,7 @@
 
     invoke-direct {v1, v10, v2, v8}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 277
+    .line 281
     const v2, 0x3e23d70a    # 0.16f
 
     iget v3, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->light:F
@@ -2691,10 +2691,10 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 278
+    .line 282
     invoke-interface {p0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 279
+    .line 283
     new-instance v0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     invoke-static {}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->maskOutline()[F
@@ -2703,25 +2703,25 @@
 
     invoke-direct {v0, v10, v1, v9}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 280
+    .line 284
     iget v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->light:F
 
     mul-float/2addr v1, v11
 
     iput v1, v0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 281
+    .line 285
     const v1, 0x3f99999a    # 1.2f
 
     iput v1, v0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->width:F
 
-    .line 282
+    .line 286
     invoke-interface {p0, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 283
+    .line 287
     const/high16 v2, 0x42100000    # 36.0f
 
-    .line 284
+    .line 288
     sget-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MASK_C:[F
 
     aget v0, v0, v8
@@ -2749,7 +2749,7 @@
 
     if-gez v1, :cond_ba
 
-    .line 285
+    .line 289
     sget-object v1, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MASK_C:[F
 
     aget v1, v1, v9
@@ -2773,7 +2773,7 @@
 
     if-gez v3, :cond_b8
 
-    .line 286
+    .line 290
     const v3, 0x3f666666    # 0.9f
 
     invoke-static {v1, v0, v3}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->inMask(FFF)Z
@@ -2788,14 +2788,14 @@
 
     if-eqz v3, :cond_84
 
-    .line 285
+    .line 289
     :cond_82
     :goto_82
     add-float/2addr v1, v2
 
     goto :goto_68
 
-    .line 289
+    .line 293
     :cond_84
     const/high16 v3, 0x41b00000    # 22.0f
 
@@ -2805,7 +2805,7 @@
 
     if-nez v3, :cond_82
 
-    .line 292
+    .line 296
     new-instance v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     const/high16 v4, 0x40900000    # 4.5f
@@ -2816,7 +2816,7 @@
 
     invoke-direct {v3, v10, v4, v8}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 293
+    .line 297
     iget v4, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->light:F
 
     const v5, 0x3eb33333    # 0.35f
@@ -2853,27 +2853,72 @@
 
     iput v4, v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 294
+    .line 298
     invoke-interface {p0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_82
 
-    .line 284
+    .line 288
     :cond_b8
     add-float/2addr v0, v2
 
     goto :goto_51
 
-    .line 297
+    .line 301
     :cond_ba
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->maskEms(Ljava/util/List;Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;)V
 
-    .line 298
+    .line 302
     return-void
 .end method
 
+.method public static maskContact(I)[F
+    .registers 7
+
+    .prologue
+    const/4 v5, 0x1
+
+    const/4 v4, 0x0
+
+    .line 367
+    sget-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MASK_EMS_PTS:[[F
+
+    rem-int/lit8 v1, p0, 0x8
+
+    aget-object v1, v0, v1
+
+    .line 368
+    const/4 v0, 0x2
+
+    new-array v2, v0, [F
+
+    const/16 v0, 0x8
+
+    if-ge p0, v0, :cond_18
+
+    aget v0, v1, v4
+
+    :goto_11
+    aput v0, v2, v4
+
+    aget v0, v1, v5
+
+    aput v0, v2, v5
+
+    return-object v2
+
+    :cond_18
+    const/high16 v0, 0x44960000    # 1200.0f
+
+    aget v3, v1, v4
+
+    sub-float/2addr v0, v3
+
+    goto :goto_11
+.end method
+
 .method private static maskEms(Ljava/util/List;Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;)V
-    .registers 13
+    .registers 16
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -2887,32 +2932,32 @@
     .end annotation
 
     .prologue
-    const/4 v5, 0x1
+    const/high16 v6, 0x3f800000    # 1.0f
 
-    const/high16 v3, 0x3f800000    # 1.0f
+    const/4 v4, 0x1
 
     const/4 v1, 0x0
 
-    .line 327
-    move v6, v1
+    .line 332
+    move v9, v1
 
     :goto_5
     const/4 v0, 0x2
 
-    if-ge v6, v0, :cond_73
+    if-ge v9, v0, :cond_d3
 
     move v0, v1
 
-    .line 328
+    .line 333
     :goto_9
     sget-object v2, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MASK_EMS_PTS:[[F
 
     array-length v2, v2
 
-    if-ge v0, v2, :cond_6f
+    if-ge v0, v2, :cond_ce
 
-    .line 329
-    if-nez v6, :cond_5d
+    .line 334
+    if-nez v9, :cond_3e
 
     sget-object v2, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MASK_EMS_PTS:[[F
 
@@ -2920,134 +2965,267 @@
 
     aget v2, v2, v1
 
-    .line 330
-    :goto_16
-    sget-object v4, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MASK_EMS_PTS:[[F
-
-    aget-object v4, v4, v0
-
-    aget v7, v4, v5
-
-    .line 331
-    iget v4, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->maskZone:I
-
-    sget-object v8, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MASK_EMS_ZONE:[I
-
-    aget v8, v8, v0
-
-    if-ne v4, v8, :cond_67
-
-    move v4, v5
-
-    .line 332
-    :goto_25
-    if-eqz v4, :cond_3b
-
-    .line 333
-    new-instance v8, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
-
-    const/16 v9, 0x8
-
-    const/high16 v10, 0x41a00000    # 20.0f
-
-    invoke-static {v2, v7, v10}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->circle(FFF)[F
-
-    move-result-object v10
-
-    invoke-direct {v8, v9, v10, v1}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
-
-    .line 334
-    iget v9, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->light:F
-
-    iput v9, v8, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
-
     .line 335
-    invoke-interface {p0, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    :goto_16
+    sget-object v3, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MASK_EMS_PTS:[[F
+
+    aget-object v3, v3, v0
+
+    aget v10, v3, v4
+
+    .line 336
+    mul-int/lit8 v3, v9, 0x8
+
+    add-int v11, v3, v0
 
     .line 337
-    :cond_3b
-    new-instance v8, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
+    iget v3, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->maskZone:I
 
-    const/16 v9, 0x14
+    sget-object v5, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MASK_EMS_ZONE:[I
 
-    const/high16 v10, 0x41500000    # 13.0f
+    aget v5, v5, v0
 
-    invoke-static {v2, v7, v10}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->circle(FFF)[F
+    if-ne v3, v5, :cond_48
 
-    move-result-object v2
-
-    invoke-direct {v8, v9, v2, v1}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
-
-    .line 338
-    iget v7, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->light:F
-
-    if-eqz v4, :cond_69
-
-    move v2, v3
-
-    :goto_4d
-    mul-float/2addr v2, v7
-
-    iput v2, v8, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
+    move v3, v4
 
     .line 339
-    if-eqz v4, :cond_6d
+    :goto_29
+    iget-object v5, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->maskMark:[I
 
-    const v2, 0x3fcccccd    # 1.6f
-
-    :goto_55
-    iput v2, v8, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->width:F
+    if-eqz v5, :cond_4c
 
     .line 340
-    invoke-interface {p0, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    iget-object v12, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->maskMark:[I
 
-    .line 328
-    add-int/lit8 v0, v0, 0x1
+    array-length v13, v12
 
-    goto :goto_9
+    move v8, v1
 
-    .line 329
-    :cond_5d
+    move v7, v1
+
+    :goto_32
+    if-ge v8, v13, :cond_4d
+
+    aget v5, v12, v8
+
+    .line 341
+    if-ne v5, v11, :cond_4a
+
+    move v5, v4
+
+    :goto_39
+    or-int/2addr v7, v5
+
+    .line 340
+    add-int/lit8 v5, v8, 0x1
+
+    move v8, v5
+
+    goto :goto_32
+
+    .line 334
+    :cond_3e
     const/high16 v2, 0x44960000    # 1200.0f
 
-    sget-object v4, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MASK_EMS_PTS:[[F
+    sget-object v3, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MASK_EMS_PTS:[[F
 
-    aget-object v4, v4, v0
+    aget-object v3, v3, v0
 
-    aget v4, v4, v1
+    aget v3, v3, v1
 
-    sub-float/2addr v2, v4
+    sub-float/2addr v2, v3
 
     goto :goto_16
 
+    :cond_48
+    move v3, v1
+
+    .line 337
+    goto :goto_29
+
+    :cond_4a
+    move v5, v1
+
+    .line 341
+    goto :goto_39
+
+    :cond_4c
+    move v7, v1
+
+    .line 344
+    :cond_4d
+    if-nez v3, :cond_51
+
+    if-eqz v7, :cond_67
+
+    .line 345
+    :cond_51
+    new-instance v8, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
+
+    const/16 v12, 0x8
+
+    if-eqz v7, :cond_bd
+
+    const/high16 v5, 0x41f00000    # 30.0f
+
+    :goto_59
+    invoke-static {v2, v10, v5}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->circle(FFF)[F
+
+    move-result-object v5
+
+    invoke-direct {v8, v12, v5, v1}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
+
+    .line 346
+    iget v5, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->light:F
+
+    iput v5, v8, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
+
+    .line 347
+    invoke-interface {p0, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 349
     :cond_67
-    move v4, v1
+    new-instance v8, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
-    .line 331
-    goto :goto_25
+    const/16 v5, 0x14
 
-    .line 338
-    :cond_69
-    const v2, 0x3f333333    # 0.7f
+    const/high16 v12, 0x41500000    # 13.0f
 
-    goto :goto_4d
+    invoke-static {v2, v10, v12}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->circle(FFF)[F
 
-    :cond_6d
-    move v2, v3
+    move-result-object v12
 
-    .line 339
-    goto :goto_55
+    invoke-direct {v8, v5, v12, v1}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 327
-    :cond_6f
-    add-int/lit8 v0, v6, 0x1
+    .line 350
+    iget-object v5, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->maskKnown:[Z
 
-    move v6, v0
+    if-eqz v5, :cond_7e
 
-    goto :goto_5
+    iget-object v5, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->maskKnown:[Z
 
-    .line 343
-    :cond_73
+    aget-boolean v5, v5, v11
+
+    if-eqz v5, :cond_c0
+
+    :cond_7e
+    move v5, v4
+
+    .line 351
+    :goto_7f
+    iget v12, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->light:F
+
+    if-nez v3, :cond_85
+
+    if-eqz v7, :cond_c2
+
+    :cond_85
+    move v5, v6
+
+    :goto_86
+    mul-float/2addr v5, v12
+
+    iput v5, v8, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
+
+    .line 352
+    if-nez v3, :cond_8d
+
+    if-eqz v7, :cond_cc
+
+    :cond_8d
+    const v3, 0x3fcccccd    # 1.6f
+
+    :goto_90
+    iput v3, v8, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->width:F
+
+    .line 353
+    invoke-interface {p0, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 354
+    if-eqz v7, :cond_b9
+
+    .line 356
+    new-instance v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
+
+    const/16 v5, 0xa
+
+    const/high16 v7, 0x41d00000    # 26.0f
+
+    invoke-static {v2, v10, v7}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->circle(FFF)[F
+
+    move-result-object v7
+
+    invoke-direct {v3, v5, v7, v4}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
+
+    .line 357
+    iput v6, v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
+
+    .line 358
+    invoke-interface {p0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 359
+    new-instance v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
+
+    const/16 v5, 0xc
+
+    add-int/lit8 v7, v11, 0x1
+
+    invoke-static {v7}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-direct {v3, v5, v7, v2, v10}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(ILjava/lang/String;FF)V
+
+    invoke-interface {p0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 333
+    :cond_b9
+    add-int/lit8 v0, v0, 0x1
+
+    goto/16 :goto_9
+
+    .line 345
+    :cond_bd
+    const/high16 v5, 0x41a00000    # 20.0f
+
+    goto :goto_59
+
+    :cond_c0
+    move v5, v1
+
+    .line 350
+    goto :goto_7f
+
+    .line 351
+    :cond_c2
+    if-eqz v5, :cond_c8
+
+    const v5, 0x3f333333    # 0.7f
+
+    goto :goto_86
+
+    :cond_c8
+    const v5, 0x3e99999a    # 0.3f
+
+    goto :goto_86
+
+    :cond_cc
+    move v3, v6
+
+    .line 352
+    goto :goto_90
+
+    .line 332
+    :cond_ce
+    add-int/lit8 v0, v9, 0x1
+
+    move v9, v0
+
+    goto/16 :goto_5
+
+    .line 363
+    :cond_d3
     return-void
 .end method
 
@@ -3059,21 +3237,21 @@
 
     const-wide v14, 0x3fe5555555555555L    # 0.6666666666666666
 
-    .line 360
+    .line 386
     const/16 v3, 0x48
 
-    .line 361
+    .line 387
     const/16 v0, 0xd9
 
     new-array v4, v0, [F
 
     move v1, v2
 
-    .line 362
+    .line 388
     :goto_d
     if-ge v1, v3, :cond_6d
 
-    .line 363
+    .line 389
     const-wide v6, 0x401921fb54442d18L    # 6.283185307179586
 
     int-to-double v8, v1
@@ -3084,7 +3262,7 @@
 
     div-double/2addr v6, v8
 
-    .line 364
+    .line 390
     invoke-static {v6, v7}, Ljava/lang/Math;->cos(D)D
 
     move-result-wide v8
@@ -3093,7 +3271,7 @@
 
     move-result-wide v6
 
-    .line 365
+    .line 391
     mul-int/lit8 v5, v1, 0x3
 
     if-nez v1, :cond_6a
@@ -3103,7 +3281,7 @@
     :goto_25
     aput v0, v4, v5
 
-    .line 366
+    .line 392
     mul-int/lit8 v0, v1, 0x3
 
     add-int/lit8 v0, v0, 0x1
@@ -3136,7 +3314,7 @@
 
     aput v5, v4, v0
 
-    .line 367
+    .line 393
     mul-int/lit8 v0, v1, 0x3
 
     add-int/lit8 v0, v0, 0x2
@@ -3171,20 +3349,20 @@
 
     aput v5, v4, v0
 
-    .line 362
+    .line 388
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0
 
     goto :goto_d
 
-    .line 365
+    .line 391
     :cond_6a
     const/high16 v0, 0x3f800000    # 1.0f
 
     goto :goto_25
 
-    .line 369
+    .line 395
     :cond_6d
     const/16 v0, 0xd8
 
@@ -3192,7 +3370,7 @@
 
     aput v1, v4, v0
 
-    .line 370
+    .line 396
     return-object v4
 .end method
 
@@ -3202,10 +3380,10 @@
     .prologue
     const-wide/16 v6, 0x4
 
-    .line 320
+    .line 325
     const-wide/16 v0, 0xdac
 
-    .line 321
+    .line 326
     mul-long v2, v0, v6
 
     rem-long v2, p0, v2
@@ -3218,7 +3396,7 @@
 
     rem-long/2addr v2, v4
 
-    .line 322
+    .line 327
     rem-long v4, v2, v0
 
     const-wide/16 v6, 0xbb8
@@ -3246,7 +3424,7 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 678
+    .line 704
     invoke-virtual {p0}, [F->clone()Ljava/lang/Object;
 
     move-result-object v0
@@ -3255,16 +3433,16 @@
 
     move v1, v2
 
-    .line 680
+    .line 706
     :goto_8
     array-length v3, v0
 
     if-ge v1, v3, :cond_41
 
-    .line 681
+    .line 707
     aget v3, v0, v1
 
-    .line 682
+    .line 708
     const/4 v4, 0x0
 
     cmpl-float v4, v3, v4
@@ -3283,11 +3461,11 @@
     :goto_19
     move v4, v2
 
-    .line 683
+    .line 709
     :goto_1a
     if-ge v4, v3, :cond_3b
 
-    .line 684
+    .line 710
     add-int/lit8 v5, v1, 0x1
 
     mul-int/lit8 v6, v4, 0x2
@@ -3308,12 +3486,12 @@
 
     aput v6, v0, v5
 
-    .line 683
+    .line 709
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_1a
 
-    .line 682
+    .line 708
     :cond_31
     const/high16 v4, 0x40000000    # 2.0f
 
@@ -3330,7 +3508,7 @@
 
     goto :goto_19
 
-    .line 686
+    .line 712
     :cond_3b
     mul-int/lit8 v3, v3, 0x2
 
@@ -3338,10 +3516,10 @@
 
     add-int/2addr v1, v3
 
-    .line 687
+    .line 713
     goto :goto_8
 
-    .line 688
+    .line 714
     :cond_41
     return-object v0
 .end method
@@ -3350,7 +3528,7 @@
     .registers 2
 
     .prologue
-    .line 168
+    .line 172
     const/high16 v0, 0x44960000    # 1200.0f
 
     sub-float/2addr v0, p0
@@ -3366,7 +3544,7 @@
 
     const/4 v2, 0x0
 
-    .line 347
+    .line 373
     sget-object v5, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MASK_EMS_PTS:[[F
 
     array-length v6, v5
@@ -3380,18 +3558,18 @@
 
     move v3, v2
 
-    .line 348
+    .line 374
     :goto_b
     const/4 v0, 0x2
 
     if-ge v3, v0, :cond_33
 
-    .line 349
+    .line 375
     if-nez v3, :cond_29
 
     aget v0, v7, v2
 
-    .line 350
+    .line 376
     :goto_12
     sub-float v8, p0, v0
 
@@ -3419,11 +3597,11 @@
 
     move v0, v1
 
-    .line 355
+    .line 381
     :goto_28
     return v0
 
-    .line 349
+    .line 375
     :cond_29
     const/high16 v0, 0x44960000    # 1200.0f
 
@@ -3433,7 +3611,7 @@
 
     goto :goto_12
 
-    .line 348
+    .line 374
     :cond_2f
     add-int/lit8 v0, v3, 0x1
 
@@ -3441,7 +3619,7 @@
 
     goto :goto_b
 
-    .line 347
+    .line 373
     :cond_33
     add-int/lit8 v0, v4, 0x1
 
@@ -3452,7 +3630,7 @@
     :cond_37
     move v0, v2
 
-    .line 355
+    .line 381
     goto :goto_28
 .end method
 
@@ -3471,7 +3649,7 @@
     .end annotation
 
     .prologue
-    .line 593
+    .line 619
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->on:[Z
 
     const/4 v1, 0x0
@@ -3515,7 +3693,7 @@
     :cond_24
     const/4 v0, 0x1
 
-    .line 594
+    .line 620
     :goto_25
     iget-object v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->on:[Z
 
@@ -3568,7 +3746,7 @@
     :cond_4f
     const/4 v1, 0x1
 
-    .line 595
+    .line 621
     :goto_50
     const/4 v2, 0x0
 
@@ -3579,10 +3757,10 @@
 
     if-ge v4, v2, :cond_10c
 
-    .line 596
+    .line 622
     if-eqz v0, :cond_82
 
-    .line 597
+    .line 623
     new-instance v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     const/16 v5, 0x9
@@ -3618,24 +3796,24 @@
 
     invoke-direct {v3, v5, v2, v6}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 598
+    .line 624
     const/4 v2, 0x1
 
     iput-boolean v2, v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->dashed:Z
 
-    .line 599
+    .line 625
     const v2, 0x3f4ccccd    # 0.8f
 
     iput v2, v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 600
+    .line 626
     invoke-interface {p0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 602
+    .line 628
     :cond_82
     if-eqz v1, :cond_9b
 
-    .line 603
+    .line 629
     if-nez v4, :cond_f7
 
     sget-object v2, Lcom/isaigu/gymapp/wearable/face/FaceArt;->TRUNK:[F
@@ -3661,7 +3839,7 @@
 
     invoke-interface {p0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 605
+    .line 631
     :cond_9b
     if-nez v4, :cond_fd
 
@@ -3688,7 +3866,7 @@
 
     invoke-interface {p0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 606
+    .line 632
     sget-object v5, Lcom/isaigu/gymapp/wearable/face/FaceArt;->FORAMINA:[[F
 
     array-length v6, v5
@@ -3702,7 +3880,7 @@
 
     aget-object v7, v5, v3
 
-    .line 608
+    .line 634
     new-instance v8, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     const/16 v9, 0x9
@@ -3732,44 +3910,44 @@
 
     invoke-direct {v8, v9, v2, v7}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 609
+    .line 635
     const/4 v2, 0x1
 
     iput-boolean v2, v8, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->dashed:Z
 
-    .line 610
+    .line 636
     const v2, 0x3f19999a    # 0.6f
 
     iput v2, v8, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 611
+    .line 637
     const v2, 0x3f4ccccd    # 0.8f
 
     iput v2, v8, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->width:F
 
-    .line 612
+    .line 638
     invoke-interface {p0, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 606
+    .line 632
     add-int/lit8 v2, v3, 0x1
 
     move v3, v2
 
     goto :goto_b7
 
-    .line 593
+    .line 619
     :cond_ea
     const/4 v0, 0x0
 
     goto/16 :goto_25
 
-    .line 594
+    .line 620
     :cond_ed
     const/4 v1, 0x0
 
     goto/16 :goto_50
 
-    .line 597
+    .line 623
     :cond_f0
     sget-object v2, Lcom/isaigu/gymapp/wearable/face/FaceArt;->EYE:[F
 
@@ -3779,7 +3957,7 @@
 
     goto/16 :goto_66
 
-    .line 603
+    .line 629
     :cond_f7
     sget-object v2, Lcom/isaigu/gymapp/wearable/face/FaceArt;->TRUNK:[F
 
@@ -3789,7 +3967,7 @@
 
     goto :goto_8f
 
-    .line 605
+    .line 631
     :cond_fd
     sget-object v2, Lcom/isaigu/gymapp/wearable/face/FaceArt;->NECK:[F
 
@@ -3799,7 +3977,7 @@
 
     goto :goto_a6
 
-    .line 608
+    .line 634
     :cond_103
     const/4 v2, 0x0
 
@@ -3807,7 +3985,7 @@
 
     goto :goto_c8
 
-    .line 595
+    .line 621
     :cond_107
     add-int/lit8 v2, v4, 0x1
 
@@ -3815,7 +3993,7 @@
 
     goto/16 :goto_52
 
-    .line 615
+    .line 641
     :cond_10c
     return-void
 .end method
@@ -3826,87 +4004,87 @@
     .prologue
     const/4 v5, 0x0
 
-    .line 619
+    .line 645
     const v0, 0x419a8f5c    # 19.32f
 
-    .line 620
+    .line 646
     const v1, 0x3f350481    # 0.7071f
 
     mul-float/2addr v1, v0
 
-    .line 621
+    .line 647
     invoke-static {p0, p1, v0}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->circle(FFF)[F
 
     move-result-object v0
 
-    .line 622
+    .line 648
     array-length v2, v0
 
     add-int/lit8 v2, v2, 0x6
 
     new-array v2, v2, [F
 
-    .line 623
+    .line 649
     array-length v3, v0
 
     invoke-static {v0, v5, v2, v5, v3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 624
+    .line 650
     array-length v0, v0
 
-    .line 625
+    .line 651
     const/4 v3, 0x0
 
     aput v3, v2, v0
 
-    .line 626
+    .line 652
     add-int/lit8 v3, v0, 0x1
 
     sub-float v4, p0, v1
 
     aput v4, v2, v3
 
-    .line 627
+    .line 653
     add-int/lit8 v3, v0, 0x2
 
     add-float v4, p1, v1
 
     aput v4, v2, v3
 
-    .line 628
+    .line 654
     add-int/lit8 v3, v0, 0x3
 
     const/high16 v4, 0x3f800000    # 1.0f
 
     aput v4, v2, v3
 
-    .line 629
+    .line 655
     add-int/lit8 v3, v0, 0x4
 
     add-float v4, p0, v1
 
     aput v4, v2, v3
 
-    .line 630
+    .line 656
     add-int/lit8 v0, v0, 0x5
 
     sub-float v1, p1, v1
 
     aput v1, v2, v0
 
-    .line 631
+    .line 657
     new-instance v0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     const/16 v1, 0x9
 
     invoke-direct {v0, v1, v2, v5}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 632
+    .line 658
     const v1, 0x3fb33333    # 1.4f
 
     iput v1, v0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->width:F
 
-    .line 633
+    .line 659
     return-object v0
 .end method
 
@@ -3920,14 +4098,14 @@
 
     const/4 v2, 0x0
 
-    .line 381
+    .line 407
     sub-float v0, p0, v6
 
     invoke-static {v0}, Ljava/lang/Math;->abs(F)F
 
     move-result v3
 
-    .line 382
+    .line 408
     sget-object v0, Lcom/isaigu/gymapp/wearable/face/FaceArt;->EYE:[F
 
     aget v0, v0, v2
@@ -3944,7 +4122,7 @@
 
     div-float/2addr v0, v4
 
-    .line 383
+    .line 409
     sget-object v4, Lcom/isaigu/gymapp/wearable/face/FaceArt;->EYE:[F
 
     aget v4, v4, v1
@@ -3955,7 +4133,7 @@
 
     div-float/2addr v4, v5
 
-    .line 384
+    .line 410
     mul-float/2addr v0, v0
 
     mul-float/2addr v4, v4
@@ -3970,7 +4148,7 @@
 
     move v4, v1
 
-    .line 385
+    .line 411
     :goto_2b
     const/high16 v0, 0x42400000    # 48.0f
 
@@ -3990,7 +4168,7 @@
 
     move v0, v1
 
-    .line 386
+    .line 412
     :goto_3c
     sget-object v5, Lcom/isaigu/gymapp/wearable/face/FaceArt;->MOUTH:[F
 
@@ -4028,7 +4206,7 @@
 
     move v3, v1
 
-    .line 387
+    .line 413
     :goto_5d
     if-nez v4, :cond_63
 
@@ -4045,19 +4223,19 @@
     :cond_65
     move v4, v2
 
-    .line 384
+    .line 410
     goto :goto_2b
 
     :cond_67
     move v0, v2
 
-    .line 385
+    .line 411
     goto :goto_3c
 
     :cond_69
     move v3, v2
 
-    .line 386
+    .line 412
     goto :goto_5d
 .end method
 
@@ -4076,7 +4254,7 @@
     .end annotation
 
     .prologue
-    .line 563
+    .line 589
     move-object/from16 v0, p1
 
     iget-boolean v2, v0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->placing:Z
@@ -4115,32 +4293,32 @@
 
     move v8, v2
 
-    .line 564
+    .line 590
     :goto_20
     invoke-static/range {p2 .. p2}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->pads(I)[[F
 
     move-result-object v10
 
-    .line 565
+    .line 591
     invoke-static/range {p2 .. p2}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->padAngle(I)F
 
     move-result v7
 
-    .line 566
+    .line 592
     move-object/from16 v0, p1
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->level:[F
 
     aget v11, v2, p2
 
-    .line 567
+    .line 593
     move-object/from16 v0, p1
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->dim:[Z
 
     aget-boolean v12, v2, p2
 
-    .line 568
+    .line 594
     const/4 v2, 0x0
 
     move v9, v2
@@ -4150,10 +4328,10 @@
 
     if-ge v9, v2, :cond_11b
 
-    .line 569
+    .line 595
     aget-object v13, v10, v9
 
-    .line 570
+    .line 596
     const v2, 0x3d4ccccd    # 0.05f
 
     cmpl-float v2, v11, v2
@@ -4162,7 +4340,7 @@
 
     if-nez v12, :cond_80
 
-    .line 571
+    .line 597
     move-object/from16 v0, p1
 
     iget v2, v0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->t:F
@@ -4183,7 +4361,7 @@
 
     move-result v2
 
-    .line 572
+    .line 598
     new-instance v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     const/16 v4, 0xf
@@ -4218,7 +4396,7 @@
 
     invoke-direct {v3, v4, v5, v6}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 573
+    .line 599
     const/high16 v4, 0x3f800000    # 1.0f
 
     sub-float v2, v4, v2
@@ -4227,12 +4405,12 @@
 
     iput v2, v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 574
+    .line 600
     move-object/from16 v0, p0
 
     invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 576
+    .line 602
     :cond_80
     const/4 v2, 0x0
 
@@ -4264,7 +4442,7 @@
 
     move-result-object v3
 
-    .line 577
+    .line 603
     new-instance v4, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     const/16 v2, 0xa
@@ -4273,7 +4451,7 @@
 
     invoke-direct {v4, v2, v3, v5}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 578
+    .line 604
     if-eqz v12, :cond_fd
 
     const v2, 0x3e4ccccd    # 0.2f
@@ -4283,12 +4461,12 @@
 
     iput v2, v4, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 579
+    .line 605
     move-object/from16 v0, p0
 
     invoke-interface {v0, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 580
+    .line 606
     new-instance v4, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     const/16 v2, 0xb
@@ -4297,7 +4475,7 @@
 
     invoke-direct {v4, v2, v3, v5}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 581
+    .line 607
     if-eqz v12, :cond_10b
 
     const v2, 0x3e99999a    # 0.3f
@@ -4307,19 +4485,19 @@
 
     iput v2, v4, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 582
+    .line 608
     move-object/from16 v0, p1
 
     iget-boolean v2, v0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->outline:Z
 
     iput-boolean v2, v4, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->dashed:Z
 
-    .line 583
+    .line 609
     move-object/from16 v0, p0
 
     invoke-interface {v0, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 584
+    .line 610
     move-object/from16 v0, p1
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->label:[Ljava/lang/String;
@@ -4328,7 +4506,7 @@
 
     if-eqz v2, :cond_f3
 
-    .line 585
+    .line 611
     new-instance v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     const/16 v2, 0xc
@@ -4349,7 +4527,7 @@
 
     invoke-direct {v3, v2, v4, v5, v6}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(ILjava/lang/String;FF)V
 
-    .line 586
+    .line 612
     if-eqz v12, :cond_118
 
     const v2, 0x3ecccccd    # 0.4f
@@ -4357,12 +4535,12 @@
     :goto_ec
     iput v2, v3, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 587
+    .line 613
     move-object/from16 v0, p0
 
     invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 568
+    .line 594
     :cond_f3
     add-int/lit8 v2, v9, 0x1
 
@@ -4370,7 +4548,7 @@
 
     goto/16 :goto_36
 
-    .line 563
+    .line 589
     :cond_f8
     const/high16 v2, 0x3f800000    # 1.0f
 
@@ -4378,7 +4556,7 @@
 
     goto/16 :goto_20
 
-    .line 578
+    .line 604
     :cond_fd
     move-object/from16 v0, p1
 
@@ -4395,7 +4573,7 @@
 
     goto :goto_a9
 
-    .line 581
+    .line 607
     :cond_10b
     move-object/from16 v0, p1
 
@@ -4412,13 +4590,13 @@
 
     goto :goto_be
 
-    .line 586
+    .line 612
     :cond_118
     const/high16 v2, 0x3f800000    # 1.0f
 
     goto :goto_ec
 
-    .line 590
+    .line 616
     :cond_11b
     return-void
 .end method
@@ -4431,12 +4609,12 @@
 
     const/4 v4, 0x0
 
-    .line 213
+    .line 217
     invoke-static {p0}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->pads(I)[[F
 
     move-result-object v0
 
-    .line 214
+    .line 218
     const/16 v1, 0x8
 
     if-eq p0, v1, :cond_e
@@ -4445,11 +4623,11 @@
 
     if-ne p0, v1, :cond_10
 
-    .line 215
+    .line 219
     :cond_e
     const/4 v0, 0x0
 
-    .line 217
+    .line 221
     :goto_f
     return v0
 
@@ -4497,7 +4675,7 @@
     .prologue
     const v1, 0x3f4ccccd    # 0.8f
 
-    .line 164
+    .line 168
     if-eqz p0, :cond_5
 
     :cond_5
@@ -4512,7 +4690,7 @@
     .registers 3
 
     .prologue
-    .line 160
+    .line 164
     if-eqz p0, :cond_9
 
     const v0, 0x3f19999a    # 0.6f
@@ -4540,10 +4718,10 @@
 
     const/4 v2, 0x2
 
-    .line 189
+    .line 193
     packed-switch p0, :pswitch_data_a4
 
-    .line 207
+    .line 211
     new-array v0, v2, [[F
 
     sget-object v1, Lcom/isaigu/gymapp/wearable/face/FaceArt;->ZM_O:[F
@@ -4581,7 +4759,7 @@
     :goto_2a
     return-object v0
 
-    .line 192
+    .line 196
     :pswitch_2b
     new-array v0, v2, [[F
 
@@ -4599,7 +4777,7 @@
 
     goto :goto_2a
 
-    .line 194
+    .line 198
     :pswitch_3c
     new-array v0, v2, [[F
 
@@ -4617,7 +4795,7 @@
 
     goto :goto_2a
 
-    .line 197
+    .line 201
     :pswitch_4d
     new-array v0, v2, [[F
 
@@ -4643,7 +4821,7 @@
 
     goto :goto_2a
 
-    .line 201
+    .line 205
     :pswitch_66
     new-array v0, v2, [[F
 
@@ -4681,7 +4859,7 @@
 
     goto :goto_2a
 
-    .line 204
+    .line 208
     :pswitch_8a
     new-array v0, v2, [[F
 
@@ -4707,7 +4885,7 @@
 
     goto :goto_2a
 
-    .line 189
+    .line 193
     nop
 
     :pswitch_data_a4
@@ -4722,7 +4900,7 @@
         :pswitch_3c
     .end packed-switch
 
-    .line 192
+    .line 196
     :array_b8
     .array-data 4
         0x44094000    # 549.0f
@@ -4735,7 +4913,7 @@
         0x43ab0000    # 342.0f
     .end array-data
 
-    .line 194
+    .line 198
     :array_c8
     .array-data 4
         0x440a0000    # 552.0f
@@ -4748,7 +4926,7 @@
         0x44874000    # 1082.0f
     .end array-data
 
-    .line 197
+    .line 201
     :array_d8
     .array-data 4
         0x44510000    # 836.0f
@@ -4761,7 +4939,7 @@
         0x445a0000    # 872.0f
     .end array-data
 
-    .line 204
+    .line 208
     :array_e8
     .array-data 4
         0x444b8000    # 814.0f
@@ -4779,12 +4957,12 @@
     .registers 17
 
     .prologue
-    .line 653
+    .line 679
     const v0, 0x3f0d6388    # 0.5523f
 
     mul-float/2addr v0, p4
 
-    .line 654
+    .line 680
     const/16 v1, 0x2c
 
     new-array v3, v1, [F
@@ -5071,7 +5249,7 @@
 
     aput v1, v3, v0
 
-    .line 658
+    .line 684
     const/high16 v0, 0x42b40000    # 90.0f
 
     sub-float v0, p5, v0
@@ -5082,33 +5260,33 @@
 
     move-result-wide v0
 
-    .line 659
+    .line 685
     invoke-static {v0, v1}, Ljava/lang/Math;->cos(D)D
 
     move-result-wide v4
 
     double-to-float v4, v4
 
-    .line 660
+    .line 686
     invoke-static {v0, v1}, Ljava/lang/Math;->sin(D)D
 
     move-result-wide v0
 
     double-to-float v5, v0
 
-    .line 661
+    .line 687
     const/4 v0, 0x0
 
-    .line 662
+    .line 688
     :goto_10b
     array-length v1, v3
 
     if-ge v0, v1, :cond_158
 
-    .line 663
+    .line 689
     aget v1, v3, v0
 
-    .line 664
+    .line 690
     const/4 v2, 0x0
 
     cmpl-float v2, v1, v2
@@ -5124,14 +5302,14 @@
     :cond_11b
     const/4 v1, 0x1
 
-    .line 665
+    .line 691
     :goto_11c
     const/4 v2, 0x0
 
     :goto_11d
     if-ge v2, v1, :cond_152
 
-    .line 666
+    .line 692
     add-int/lit8 v6, v0, 0x1
 
     mul-int/lit8 v7, v2, 0x2
@@ -5140,7 +5318,7 @@
 
     aget v6, v3, v6
 
-    .line 667
+    .line 693
     add-int/lit8 v7, v0, 0x2
 
     mul-int/lit8 v8, v2, 0x2
@@ -5149,7 +5327,7 @@
 
     aget v7, v3, v7
 
-    .line 668
+    .line 694
     add-int/lit8 v8, v0, 0x1
 
     mul-int/lit8 v9, v2, 0x2
@@ -5166,7 +5344,7 @@
 
     aput v9, v3, v8
 
-    .line 669
+    .line 695
     add-int/lit8 v8, v0, 0x2
 
     mul-int/lit8 v9, v2, 0x2
@@ -5183,12 +5361,12 @@
 
     aput v6, v3, v8
 
-    .line 665
+    .line 691
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_11d
 
-    .line 664
+    .line 690
     :cond_148
     const/high16 v2, 0x40000000    # 2.0f
 
@@ -5205,7 +5383,7 @@
 
     goto :goto_11c
 
-    .line 671
+    .line 697
     :cond_152
     mul-int/lit8 v1, v1, 0x2
 
@@ -5213,10 +5391,10 @@
 
     add-int/2addr v0, v1
 
-    .line 672
+    .line 698
     goto :goto_10b
 
-    .line 673
+    .line 699
     :cond_158
     return-object v3
 .end method
@@ -5225,7 +5403,7 @@
     .registers 2
 
     .prologue
-    .line 173
+    .line 177
     const/16 v0, 0x8
 
     if-eq p0, v0, :cond_8
@@ -5234,11 +5412,11 @@
 
     if-ne p0, v0, :cond_a
 
-    .line 174
+    .line 178
     :cond_8
     const/4 v0, -0x1
 
-    .line 176
+    .line 180
     :goto_9
     return v0
 
@@ -5272,7 +5450,7 @@
     .end annotation
 
     .prologue
-    .line 394
+    .line 420
     move-object/from16 v0, p1
 
     iget-boolean v4, v0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->sensory:Z
@@ -5281,7 +5459,7 @@
 
     const/4 v4, 0x0
 
-    .line 395
+    .line 421
     :goto_7
     move-object/from16 v0, p1
 
@@ -5289,14 +5467,14 @@
 
     aget v6, v5, p2
 
-    .line 396
+    .line 422
     move-object/from16 v0, p1
 
     iget-object v5, v0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->dim:[Z
 
     aget-boolean v8, v5, p2
 
-    .line 397
+    .line 423
     move-object/from16 v0, p3
 
     move/from16 v1, p2
@@ -5305,7 +5483,7 @@
 
     move-result-object v9
 
-    .line 398
+    .line 424
     mul-float v5, p6, v4
 
     move-object/from16 v0, p4
@@ -5322,7 +5500,7 @@
 
     move-result-object v10
 
-    .line 399
+    .line 425
     const/4 v5, 0x0
 
     aget v5, v10, v5
@@ -5333,7 +5511,7 @@
 
     sub-float v11, v5, v7
 
-    .line 400
+    .line 426
     const/4 v5, 0x1
 
     aget v5, v10, v5
@@ -5344,7 +5522,7 @@
 
     sub-float v12, v5, v7
 
-    .line 401
+    .line 427
     mul-float v5, v11, v11
 
     mul-float v7, v12, v12
@@ -5359,15 +5537,15 @@
 
     double-to-float v5, v14
 
-    .line 402
+    .line 428
     neg-float v7, v12
 
     div-float v13, v7, v5
 
-    .line 403
+    .line 429
     div-float v14, v11, v5
 
-    .line 404
+    .line 430
     const/high16 v5, 0x3f800000    # 1.0f
 
     const v7, 0x3e99999a    # 0.3f
@@ -5378,14 +5556,14 @@
 
     mul-float v15, p5, v5
 
-    .line 405
+    .line 431
     const v5, 0x3ee66666    # 0.45f
 
     invoke-static {v9, v10, v5}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->lerp([F[FF)[F
 
     move-result-object v16
 
-    .line 406
+    .line 432
     const/16 v5, 0x20
 
     new-array v0, v5, [F
@@ -5860,14 +6038,14 @@
 
     aput v7, v17, v5
 
-    .line 414
+    .line 440
     if-eqz v8, :cond_386
 
     const v5, 0x3eb33333    # 0.35f
 
     move v7, v5
 
-    .line 415
+    .line 441
     :goto_232
     const v5, 0x3ca3d70a    # 0.02f
 
@@ -5877,7 +6055,7 @@
 
     if-nez v8, :cond_25f
 
-    .line 416
+    .line 442
     new-instance v18, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     const/16 v5, 0x8
@@ -5892,7 +6070,7 @@
 
     invoke-direct {v0, v5, v1, v2}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 417
+    .line 443
     move-object/from16 v0, p1
 
     iget-boolean v5, v0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->sensory:Z
@@ -5908,14 +6086,14 @@
 
     iput v5, v0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 418
+    .line 444
     move-object/from16 v0, p0
 
     move-object/from16 v1, v18
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 420
+    .line 446
     :cond_25f
     new-instance v5, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
@@ -5931,7 +6109,7 @@
 
     invoke-direct {v5, v0, v1, v2}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 421
+    .line 447
     const v17, 0x3eb851ec    # 0.36f
 
     const/high16 v18, 0x3f000000    # 0.5f
@@ -5946,12 +6124,12 @@
 
     iput v0, v5, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 422
+    .line 448
     move-object/from16 v0, p0
 
     invoke-interface {v0, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 423
+    .line 449
     const/4 v5, -0x2
 
     :goto_283
@@ -5961,7 +6139,7 @@
 
     if-gt v5, v0, :cond_38e
 
-    .line 424
+    .line 450
     int-to-float v0, v5
 
     move/from16 v17, v0
@@ -5972,7 +6150,7 @@
 
     mul-float v17, v17, v18
 
-    .line 425
+    .line 451
     const/16 v18, 0xa
 
     move/from16 v0, v18
@@ -6137,7 +6315,7 @@
 
     aput v17, v18, v19
 
-    .line 429
+    .line 455
     new-instance v17, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     const/16 v19, 0x7
@@ -6154,7 +6332,7 @@
 
     invoke-direct {v0, v1, v2, v3}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 430
+    .line 456
     const v18, 0x3ee66666    # 0.45f
 
     const v19, 0x3f0ccccd    # 0.55f
@@ -6171,7 +6349,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 431
+    .line 457
     const v18, 0x3f4ccccd    # 0.8f
 
     const/high16 v19, 0x3f000000    # 0.5f
@@ -6186,19 +6364,19 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->width:F
 
-    .line 432
+    .line 458
     move-object/from16 v0, p0
 
     move-object/from16 v1, v17
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 423
+    .line 449
     add-int/lit8 v5, v5, 0x1
 
     goto/16 :goto_283
 
-    .line 394
+    .line 420
     :cond_37e
     move-object/from16 v0, p1
 
@@ -6208,7 +6386,7 @@
 
     goto/16 :goto_7
 
-    .line 414
+    .line 440
     :cond_386
     const/high16 v5, 0x3f800000    # 1.0f
 
@@ -6219,10 +6397,10 @@
     :cond_38b
     move v5, v6
 
-    .line 417
+    .line 443
     goto/16 :goto_254
 
-    .line 434
+    .line 460
     :cond_38e
     const v4, 0x3d4ccccd    # 0.05f
 
@@ -6232,7 +6410,7 @@
 
     if-nez v8, :cond_42b
 
-    .line 436
+    .line 462
     move-object/from16 v0, p1
 
     iget-boolean v4, v0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->sensory:Z
@@ -6241,7 +6419,7 @@
 
     const/high16 v4, 0x3e800000    # 0.25f
 
-    .line 437
+    .line 463
     :goto_39f
     const/4 v5, 0x0
 
@@ -6250,7 +6428,7 @@
 
     if-ge v5, v7, :cond_42b
 
-    .line 438
+    .line 464
     move-object/from16 v0, p1
 
     iget v7, v0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->t:F
@@ -6279,12 +6457,12 @@
 
     move-result v7
 
-    .line 439
+    .line 465
     invoke-static {v10, v9, v7}, Lcom/isaigu/gymapp/wearable/face/FaceArt;->lerp([F[FF)[F
 
     move-result-object v8
 
-    .line 440
+    .line 466
     rem-int/lit8 v11, v5, 0x2
 
     mul-int/lit8 v11, v11, 0x2
@@ -6317,7 +6495,7 @@
 
     mul-float/2addr v11, v12
 
-    .line 441
+    .line 467
     new-instance v12, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;
 
     const/16 v16, 0xe
@@ -6358,7 +6536,7 @@
 
     invoke-direct {v12, v0, v8, v11}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;-><init>(I[FZ)V
 
-    .line 442
+    .line 468
     float-to-double v0, v7
 
     move-wide/from16 v16, v0
@@ -6379,17 +6557,17 @@
 
     iput v7, v12, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 443
+    .line 469
     move-object/from16 v0, p0
 
     invoke-interface {v0, v12}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 437
+    .line 463
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_3a0
 
-    .line 436
+    .line 462
     :cond_41d
     const v4, 0x3eb33333    # 0.35f
 
@@ -6407,7 +6585,7 @@
 
     goto/16 :goto_39f
 
-    .line 446
+    .line 472
     :cond_42b
     return-void
 .end method

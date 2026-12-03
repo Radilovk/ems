@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 1428
+    .line 1711
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1429
+    .line 1712
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Contra;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
-    .line 1430
+    .line 1713
     return-void
 .end method
 
@@ -44,7 +44,7 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 1434
+    .line 1717
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Contra;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Contra;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
@@ -58,15 +58,15 @@
     :goto_a
     iput-boolean v0, v2, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->contra:Z
 
-    .line 1435
+    .line 1718
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Contra;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->go(I)V
 
-    .line 1436
+    .line 1719
     return-void
 
-    .line 1434
+    .line 1717
     :cond_12
     const/4 v0, 0x0
 

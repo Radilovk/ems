@@ -41,33 +41,33 @@
     .prologue
     const/high16 v0, 0x3f800000    # 1.0f
 
-    .line 112
+    .line 116
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 98
+    .line 102
     iput v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 99
+    .line 103
     iput v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->width:F
 
-    .line 113
+    .line 117
     iput p1, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->role:I
 
-    .line 114
+    .line 118
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->path:[F
 
-    .line 115
+    .line 119
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->text:Ljava/lang/String;
 
-    .line 116
+    .line 120
     iput p3, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->x:F
 
-    .line 117
+    .line 121
     iput p4, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->y:F
 
-    .line 118
+    .line 122
     return-void
 .end method
 
@@ -79,35 +79,35 @@
 
     const/4 v1, 0x0
 
-    .line 103
+    .line 107
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 98
+    .line 102
     iput v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->alpha:F
 
-    .line 99
+    .line 103
     iput v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->width:F
 
-    .line 104
+    .line 108
     iput p1, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->role:I
 
-    .line 105
+    .line 109
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->path:[F
 
-    .line 106
+    .line 110
     iput-boolean p3, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->fill:Z
 
-    .line 107
+    .line 111
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->text:Ljava/lang/String;
 
-    .line 108
+    .line 112
     iput v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->x:F
 
-    .line 109
+    .line 113
     iput v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Prim;->y:F
 
-    .line 110
+    .line 114
     return-void
 .end method

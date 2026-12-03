@@ -170,6 +170,7 @@ WEARABLE_JAVA=(
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/face/FaceProgram.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/face/FaceCourse.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/face/FaceTimeline.java"
+  "${JAVA_SRC}/com/isaigu/gymapp/wearable/face/MaskMap.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/face/FaceDevice.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/face/FaceAuto.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/face/FaceView.java"

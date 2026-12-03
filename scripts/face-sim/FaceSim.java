@@ -1,5 +1,6 @@
 import com.isaigu.gymapp.wearable.face.FaceArt;
 import com.isaigu.gymapp.wearable.face.FaceProgram;
+import com.isaigu.gymapp.wearable.face.MaskMap;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -47,6 +48,7 @@ public class FaceSim {
             svg(new File(out, "blt-" + id + "-place.svg"), s, true);
         }
         mask(out);
+        maskMap(out);
         if (fails > 0) {
             System.out.println("face sim FAILED: " + fails);
             System.exit(1);
@@ -177,6 +179,111 @@ public class FaceSim {
      * Face Sculpt's light stage (docs/xems-face.md §15): the mask's LEDs sit inside its outline, never in the eye's
      * keep-out zone, the nose or the mouth, the chin pad shows under it; an SVG of the scene to look at.
      */
+    /**
+     * Stage B's map: for a hidden wiring (several plausible ones), answer the studio's questions as the multimeter
+     * would — the nets found must be exactly the wiring's, in fewer tests than all pairs; pins, undo, save/load, the
+     * channels and the plan follow.
+     */
+    static int lines(int[] wire) {
+        int n = 0;
+        for (int x : wire) {
+            n = Math.max(n, x + 1);
+        }
+        return n;
+    }
+
+    static void maskMap(File out) throws Exception {
+        int[][] wirings = {
+                // a: 4 zones × 2 poles, both sides on the same lines (8 lines: zone z → lines 2z, 2z+1)
+                {0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7},
+                // b: one channel for the whole mask (2 lines)
+                {0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
+                // c: a common return, one live line per zone, sides together (5 lines)
+                {0, 4, 1, 4, 2, 4, 3, 4, 0, 4, 1, 4, 2, 4, 3, 4},
+                // d: every electrode its own line (16 lines; each side its own)
+                {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15},
+                // e: left and right separate, 2 lines each
+                {0, 1, 0, 1, 0, 1, 0, 1, 2, 3, 2, 3, 2, 3, 2, 3}};
+        int[] wantCh = {4, 1, 4, 8, 2};
+        int[] wantStage = {2, 1, 2, 2, 1};
+        boolean[] wantJoined = {true, true, true, false, false};
+        for (int w = 0; w < wirings.length; w++) {
+            int[] wire = wirings[w];
+            MaskMap m = new MaskMap();
+            int guard = 0;
+            int[] pr;
+            while ((pr = m.pair()) != null && guard++ < 200) {
+                m.answer(wire[pr[0]] == wire[pr[1]]);
+            }
+            check(m.pair() == null, "map " + w + ": the contacts end");
+            check(m.tests() <= (lines(wire) == 16 ? 120 : 60), "map " + w + ": tests within bounds (" + m.tests() + ")");
+            // the nets are the wiring's: same net ⇔ same line
+            boolean same = true;
+            for (int a = 0; a < 16; a++) {
+                for (int b = 0; b < 16; b++) {
+                    same &= (m.netOf(a) == m.netOf(b)) == (wire[a] == wire[b]);
+                }
+            }
+            check(same, "map " + w + ": the nets match the wiring");
+            int lines = 0;
+            for (int x : wire) {
+                lines = Math.max(lines, x + 1);
+            }
+            check(m.nets() == lines, "map " + w + ": " + lines + " lines found (" + m.nets() + ")");
+            // pins: net g on pin g (USB-C A1…), the last one none
+            int g;
+            while ((g = m.pinAsk()) >= 0) {
+                m.pin(g == m.nets() - 1 ? MaskMap.NO_PIN : g);
+            }
+            check(m.done(), "map " + w + ": done after the pins");
+            check(m.pinOf(0) == 0 && m.pinOf(m.nets() - 1) == MaskMap.NO_PIN, "map " + w + ": pins kept");
+            check(m.channels().size() == wantCh[w], "map " + w + ": " + wantCh[w] + " channels (" + m.channels().size() + ")");
+            check(m.stage() == wantStage[w], "map " + w + ": stage " + wantStage[w] + " (" + m.stage() + ")");
+            check(m.sidesJoined() == wantJoined[w], "map " + w + ": sides joined = " + wantJoined[w]);
+            check(m.plan(true).startsWith(wantStage[w] == 1 ? "Етап B" : "Етап C"), "map " + w + ": the plan says the stage");
+            // saved and loaded: the same map
+            MaskMap back = MaskMap.load(m.save());
+            check(back.done() && back.report(true).equals(m.report(true)), "map " + w + ": save → load keeps it");
+            // undo walks back exactly one answer
+            String before = m.report(true);
+            m.pin(0);                                                       // done: no question, ignored
+            check(m.report(true).equals(before), "map " + w + ": an answer after the end changes nothing");
+            m.undo();
+            check(m.pinAsk() == m.nets() - 1, "map " + w + ": undo reopens the last pin");
+            m.pin(MaskMap.NO_PIN);
+            check(m.report(true).equals(before), "map " + w + ": undo + the same answer = the same map");
+            if (w == 0) {
+                System.out.println("  mask map a: " + m.tests() + " tests\n" + m.report(true).replace("\n", "\n    ") + "\n  " + m.plan(true));
+            }
+        }
+        // a shorted zone (both of its electrodes on one line) gives no channel; nothing at all → stage 0
+        MaskMap m = new MaskMap();
+        int[] pr;
+        while ((pr = m.pair()) != null) {
+            m.answer(true);
+        }
+        check(m.nets() == 1 && m.tests() == 15 && m.stage() == 0, "map: all shorted → 1 line, 15 tests, no stage");
+        check(MaskMap.load("garbage").pair() != null && MaskMap.load(null).pair() != null, "map: a bad save → a fresh map");
+        // the picture: the two probed contacts glow with their numbers; unknown ones faint
+        FaceArt.Scene s = new FaceArt.Scene();
+        s.light = 0.5f;
+        s.muscle = false;
+        s.pads = false;
+        s.maskMark = new int[]{2, 10};
+        s.maskKnown = new boolean[16];
+        s.maskKnown[0] = s.maskKnown[1] = s.maskKnown[8] = true;
+        int labels = 0;
+        for (FaceArt.Prim p : FaceArt.compose(s)) {
+            if (p.role == FaceArt.LABEL) {
+                labels++;
+                float[] c = FaceArt.maskContact(Integer.parseInt(p.text) - 1);
+                check(Math.abs(c[0] - p.x) < 1 && Math.abs(c[1] - p.y) < 1, "map picture: label " + p.text + " on its contact");
+            }
+        }
+        check(labels == 2, "map picture: two numbered contacts (" + labels + ")");
+        svg(new File(out, "mask-map.svg"), s, true);
+    }
+
     static void mask(File out) throws Exception {
         FaceArt.Scene s = scene(FaceProgram.get(FaceProgram.SCULPT), false);
         s.light = 1f;

@@ -31,6 +31,9 @@ import java.util.List;
  */
 public final class FaceStudio {
     static final int PICK = 0, PLACE = 1, STRENGTH = 2, RUN = 3, DONE = 4;
+    /** Face Sculpt stage B: the mask's wiring with a multimeter ({@link MaskMap}), from the placement step. */
+    static final int MAP = 5;
+    static final String MASK_MAP = "mask_map";
     static final String PREFS = "xems_face";
     static final long TICK_MS = 250;
 
@@ -147,6 +150,8 @@ public final class FaceStudio {
         int stageShown = -1;
         boolean soonShown;
         final int[] lastShown = new int[12];
+        /** The mask's map (stage B), saved after every answer. */
+        MaskMap map;
 
         Studio(Activity a, FaceDevice dev, int program) {
             this.a = a;
@@ -161,6 +166,7 @@ public final class FaceStudio {
                 this.program = dev.programs()[0];
             }
             dev.select(this.program);
+            map = MaskMap.load(prefs.getString(MASK_MAP, null));
         }
 
         int dp(float v) {
@@ -310,10 +316,11 @@ public final class FaceStudio {
                 case PLACE: buildPlace(); break;
                 case STRENGTH: buildStrength(); break;
                 case RUN: buildRun(); break;
+                case MAP: buildMap(); break;
                 default: buildDone(); break;
             }
             floor.removeAllViews();
-            if (st != DONE && (st != PICK || dev.programs().length <= 4)) {
+            if (st != DONE && st != MAP && (st != PICK || dev.programs().length <= 4)) {
                 floor.addView(courseCard(), XemsUi.matchWrap(a, 0));     // the course on the floor: no empty half-screen
             }
             updateCaption();
@@ -475,6 +482,9 @@ public final class FaceStudio {
                         XemsUi.matchWrap(a, 10));
             }
             right.addView(socketTable(b), XemsUi.matchWrap(a, 14));
+            if (p.id == FaceProgram.SCULPT) {
+                right.addView(mapEntry(b), XemsUi.matchWrap(a, 12));
+            }
             String why = dev.notReady(program, b);
             if (why != null) {
                 TextView w = XemsUi.text(a, why, 14, XemsUi.AMBER, true);
@@ -511,6 +521,180 @@ public final class FaceStudio {
             primary = footer(tr("✓  Не · към силата", "✓  No · to the strength"), XemsUi.PRIMARY, new Next(this, STRENGTH));
             boolean ok = !contra && (why == null || dev.channels() > 0) && (dev.kind() == FaceDevice.XEMS || dev.channels() > 0);
             enable(primary, ok);
+        }
+
+
+        // ---------------------------------------------------------------- stage B · the mask's map
+
+        /** On Face Sculpt's placement: the mask's map — not made yet / its result in one line; a tap opens it. */
+        View mapEntry(boolean b) {
+            LinearLayout card = XemsUi.horizontal(a);
+            card.setGravity(Gravity.CENTER_VERTICAL);
+            card.setPadding(dp(14), dp(10), dp(14), dp(10));
+            float r = dp(16);
+            card.setBackgroundDrawable(XemsUi.ripple(XemsUi.rounded(XemsUi.SURFACE, r, XemsUi.STROKE, dp(1)), XemsUi.ACCENT, r));
+            card.setClickable(true);
+            card.setOnClickListener(new Next(this, MAP));
+            XemsUi.pressable(card);
+            boolean done = map.done();
+            TextView mark = XemsUi.text(a, done ? "✓" : "⌁", 17, done ? XemsUi.GO_TEXT : XemsUi.ACCENT, true);
+            mark.setGravity(Gravity.CENTER);
+            mark.setBackgroundDrawable(XemsUi.rounded(XemsUi.alpha(done ? XemsUi.GO : XemsUi.ACCENT, 0x26), dp(17), 0, 0));
+            card.addView(mark, new LinearLayout.LayoutParams(dp(34), dp(34)));
+            LinearLayout t = XemsUi.vertical(a);
+            t.setPadding(dp(12), 0, dp(6), 0);
+            t.addView(XemsUi.text(a, tr("Карта на маската · етап B", "The mask's map · stage B"), 15, XemsUi.TEXT, true));
+            String sub = done ? map.plan(b)
+                    : map.started() ? tr("Започната — " + map.known() + " от 16 контакта", "Started — " + map.known() + " of 16 contacts")
+                    : tr("Веднъж, с мултицет · около 10 минути · за нашия импулс през маската",
+                    "Once, with a multimeter · about 10 minutes · for our pulse through the mask");
+            TextView st = XemsUi.text(a, sub, 13, XemsUi.MUTED, false);
+            st.setMaxLines(2);
+            st.setEllipsize(TextUtils.TruncateAt.END);
+            t.addView(st);
+            card.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            card.addView(XemsUi.text(a, "›", 22, XemsUi.MUTED, true));
+            return card;
+        }
+
+        static int firstOf(MaskMap m, int net) {
+            for (int c = 0; c < MaskMap.N; c++) {
+                if (m.netOf(c) == net) {
+                    return c;
+                }
+            }
+            return 0;
+        }
+
+        static String contactsOf(MaskMap m, int net) {
+            StringBuilder sb = new StringBuilder();
+            for (int c = 0; c < MaskMap.N; c++) {
+                if (m.netOf(c) == net) {
+                    sb.append(sb.length() > 0 ? ", " : "").append(c + 1);
+                }
+            }
+            return sb.toString();
+        }
+
+        /**
+         * The map: one question at a time, the answer one tap. Contacts → which ones beep together (the studio picks
+         * the pair, transitivity skips the rest) → per line its plug pin → the plan (stage B or C) and the map as text.
+         */
+        void buildMap() {
+            boolean b = bg();
+            right.addView(title(tr("Карта на маската", "The mask's map")));
+            TextView how = XemsUi.text(a, tr("Маската е извадена от дистанционното. Мултицетът — на ♪ (пищене). Щекерът — в платка-разклонител с надписани пинове.",
+                    "The mask unplugged from the remote. The multimeter on ♪ (continuity). The plug in a breakout board with labelled pins."),
+                    14, XemsUi.MUTED, false);
+            right.addView(how, XemsUi.matchWrap(a, 2));
+
+            // the plug: one tap, before the first answer only
+            LinearLayout plugRow = XemsUi.horizontal(a);
+            plugRow.setGravity(Gravity.CENTER_VERTICAL);
+            plugRow.addView(XemsUi.text(a, tr("Щекер", "Plug"), 14, XemsUi.TEXT, true));
+            String[] plugs = {"USB-C", "Micro-USB"};
+            for (int i = 0; i < 2; i++) {
+                TextView c = XemsUi.chip(a, plugs[i], map.plug() == i, XemsUi.ACCENT);
+                c.setOnClickListener(new MapPlug(this, i));
+                enable(c, !map.started() || map.plug() == i);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                lp.leftMargin = dp(10);
+                plugRow.addView(c, lp);
+            }
+            right.addView(plugRow, XemsUi.matchWrap(a, 12));
+
+            int[] pr = map.pair();
+            int ask = map.pinAsk();
+            String progress = tr("Контакт " + map.known() + " от 16 · " + map.tests() + " проби · " + map.nets() + " линии",
+                    "Contact " + map.known() + " of 16 · " + map.tests() + " tests · " + map.nets() + " lines");
+            if (pr != null || ask >= 0) {
+                TextView pg = XemsUi.text(a, progress, 13, XemsUi.MUTED, true);
+                right.addView(pg, XemsUi.matchWrap(a, 14));
+            }
+            if (pr != null) {
+                LinearLayout q = card(XemsUi.ACCENT);
+                q.addView(XemsUi.text(a, tr("Допри сондите до", "Put the probes on"), 15, XemsUi.MUTED, false));
+                TextView big = XemsUi.text(a, (pr[0] + 1) + "   и   " + (pr[1] + 1), 44, XemsUi.TEXT, true);
+                big.setGravity(Gravity.CENTER);
+                q.addView(big, XemsUi.matchWrap(a, 4));
+                TextView w = XemsUi.text(a, MaskMap.where(pr[0], b) + "   ↔   " + MaskMap.where(pr[1], b), 14, XemsUi.MUTED, false);
+                w.setGravity(Gravity.CENTER);
+                q.addView(w);
+                right.addView(q, XemsUi.matchWrap(a, 8));
+                LinearLayout ans = XemsUi.horizontal(a);
+                TextView yes = XemsUi.button(a, tr("♪  Пищи", "♪  Beeps"), XemsUi.PRIMARY);
+                yes.setOnClickListener(new MapAnswer(this, true));
+                TextView no = XemsUi.button(a, tr("Тихо", "Silent"), XemsUi.SECONDARY);
+                no.setOnClickListener(new MapAnswer(this, false));
+                ans.addView(yes, new LinearLayout.LayoutParams(0, dp(72), 1f));
+                LinearLayout.LayoutParams nl = new LinearLayout.LayoutParams(0, dp(72), 1f);
+                nl.leftMargin = dp(12);
+                ans.addView(no, nl);
+                right.addView(ans, XemsUi.matchWrap(a, 14));
+            } else if (ask >= 0) {
+                LinearLayout q = card(XemsUi.ACCENT);
+                q.addView(XemsUi.text(a, tr("Линия " + (ask + 1) + " · контакти " + contactsOf(map, ask),
+                        "Line " + (ask + 1) + " · contacts " + contactsOf(map, ask)), 17, XemsUi.TEXT, true));
+                TextView w = XemsUi.text(a, tr("Едната сонда на контакт " + (firstOf(map, ask) + 1) + ", с другата обиколи пиновете на щекера. Кой пищи?",
+                        "One probe on contact " + (firstOf(map, ask) + 1) + ", the other round the plug's pins. Which beeps?"),
+                        14, XemsUi.MUTED, false);
+                w.setPadding(0, dp(4), 0, dp(8));
+                q.addView(w);
+                String[] pins = map.pins();
+                int perRow = pins.length > 12 ? 12 : pins.length;
+                LinearLayout row = null;
+                for (int i = 0; i <= pins.length; i++) {
+                    if (i % perRow == 0 && i < pins.length) {
+                        row = XemsUi.horizontal(a);
+                        q.addView(row, XemsUi.matchWrap(a, 6));
+                    }
+                    boolean none = i == pins.length;
+                    TextView c = XemsUi.chip(a, none ? tr("Няма", "None") : pins[i], false, XemsUi.ACCENT);
+                    c.setGravity(Gravity.CENTER);
+                    c.setPadding(0, dp(6), 0, dp(6));
+                    c.setOnClickListener(new MapPin(this, none ? MaskMap.NO_PIN : i));
+                    if (none) {
+                        q.addView(c, XemsUi.matchWrap(a, 8));
+                    } else {
+                        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(44), 1f);
+                        lp.leftMargin = i % perRow == 0 ? 0 : dp(4);
+                        row.addView(c, lp);
+                    }
+                }
+                right.addView(q, XemsUi.matchWrap(a, 8));
+            } else {
+                int stage = map.stage();
+                LinearLayout q = card(stage == 0 ? XemsUi.AMBER : XemsUi.GO);
+                q.addView(XemsUi.text(a, map.plan(b), 17, XemsUi.TEXT, true));
+                TextView rep = XemsUi.text(a, map.report(b), 14, XemsUi.TEXT, false);
+                rep.setTypeface(Typeface.MONOSPACE);
+                rep.setPadding(0, dp(10), 0, 0);
+                q.addView(rep);
+                TextView n = XemsUi.text(a, tr(map.tests() + " проби. Картата е запазена в таблета.", map.tests() + " tests. The map is saved on the tablet."),
+                        13, XemsUi.MUTED, false);
+                n.setPadding(0, dp(8), 0, 0);
+                q.addView(n);
+                right.addView(q, XemsUi.matchWrap(a, 14));
+            }
+            ghost(tr("←  Поставяне", "←  Placement"), new Next(this, PLACE));
+            if (map.started()) {
+                ghost(map.done() ? tr("Отначало", "Start over") : tr("↶  Върни", "↶  Undo"), new MapUndo(this, map.done()));
+            }
+            primary = footer(map.done() ? tr("✓  Готово", "✓  Done") : tr("По-късно", "Later"),
+                    map.done() ? XemsUi.PRIMARY : XemsUi.SECONDARY, new Next(this, PLACE));
+            hint.setText(map.done() ? "" : tr("Пищене = свързани", "A beep = connected"));
+        }
+
+        LinearLayout card(int tint) {
+            LinearLayout q = XemsUi.vertical(a);
+            q.setPadding(dp(18), dp(14), dp(18), dp(16));
+            q.setBackgroundDrawable(XemsUi.rounded(XemsUi.alpha(tint, 0x18), dp(18), XemsUi.alpha(tint, 0x77), dp(1)));
+            return q;
+        }
+
+        void mapChanged() {
+            prefs.edit().putString(MASK_MAP, map.save()).apply();
+            go(MAP);
         }
 
         /**
@@ -1050,7 +1234,11 @@ public final class FaceStudio {
         void updateCaption() {
             boolean b = bg();
             FaceProgram p = prog();
-            if (step == PLACE) {
+            if (step == MAP) {
+                caption.setText(tr("16 контакта · 1–8 лявата страна на клиента", "16 contacts · 1–8 the client's left side"));
+                captionSub.setText(tr("Тук са като на лицето. В маската, гледана отвътре, лявата страна е отляво.",
+                        "Shown as on the face. In the mask seen from inside, the left side is on your left."));
+            } else if (step == PLACE) {
                 caption.setText(dev.kind() == FaceDevice.XEMS
                         ? tr("Всяко гнездо F — на своето място, двойката по мускула", "Each F socket on its site, the pair along the muscle")
                         : tr("Всяко устройство — на своето място", "Each pad on its site"));
@@ -1098,6 +1286,8 @@ public final class FaceStudio {
                 go(PLACE);
             } else if (step == PLACE) {
                 go(PICK);
+            } else if (step == MAP) {
+                go(PLACE);
             }
         }
 
@@ -1166,6 +1356,28 @@ public final class FaceStudio {
             s.drain = p.id == FaceProgram.DRAIN;
             s.light = 0;
             s.maskZone = -1;
+            s.maskMark = null;
+            s.maskKnown = null;
+            if (v.step == MAP) {
+                // the mask from inside: its 16 contacts, the two under the probes numbered and glowing
+                s.light = 0.5f;
+                s.muscle = false;
+                s.pads = false;
+                s.nogo = false;
+                MaskMap m = v.map;
+                int[] pr = m.pair();
+                int ask = m.pinAsk();
+                if (pr != null) {
+                    s.maskMark = pr;
+                } else if (ask >= 0) {
+                    s.maskMark = new int[]{Studio.firstOf(m, ask)};
+                }
+                s.maskKnown = new boolean[MaskMap.N];
+                for (int c = 0; c < MaskMap.N; c++) {
+                    s.maskKnown[c] = m.netOf(c) >= 0;
+                }
+                return;
+            }
             s.sensory = p.sensory;
             s.small = xems;
             s.outline = v.step == RUN || v.step == STRENGTH;
@@ -1372,6 +1584,77 @@ public final class FaceStudio {
             XemsUi.fitHeight(a, sh, 0.86f);
         } catch (Throwable t) {
             XemsGuard.report("FaceStudio.sheet", t);
+        }
+    }
+
+    static final class MapAnswer implements View.OnClickListener {
+        final Studio v;
+        final boolean beep;
+
+        MapAnswer(Studio v, boolean beep) {
+            this.v = v;
+            this.beep = beep;
+        }
+
+        @Override
+        public void onClick(View view) {
+            v.map.answer(beep);
+            v.mapChanged();
+        }
+    }
+
+    static final class MapPin implements View.OnClickListener {
+        final Studio v;
+        final int pin;
+
+        MapPin(Studio v, int pin) {
+            this.v = v;
+            this.pin = pin;
+        }
+
+        @Override
+        public void onClick(View view) {
+            v.map.pin(pin);
+            v.mapChanged();
+        }
+    }
+
+    static final class MapPlug implements View.OnClickListener {
+        final Studio v;
+        final int plug;
+
+        MapPlug(Studio v, int plug) {
+            this.v = v;
+            this.plug = plug;
+        }
+
+        @Override
+        public void onClick(View view) {
+            if (!v.map.started()) {
+                v.map.setPlug(plug);
+                v.mapChanged();
+            }
+        }
+    }
+
+    /** Back one answer; on the result: start over. */
+    static final class MapUndo implements View.OnClickListener {
+        final Studio v;
+        final boolean all;
+
+        MapUndo(Studio v, boolean all) {
+            this.v = v;
+            this.all = all;
+        }
+
+        @Override
+        public void onClick(View view) {
+            if (all) {
+                v.map.reset();
+            } else {
+                v.map.undo();
+            }
+            v.mapChanged();
         }
     }
 

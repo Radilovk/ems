@@ -27,6 +27,10 @@
 
 .field public light:F
 
+.field public maskKnown:[Z
+
+.field public maskMark:[I
+
 .field public maskZone:I
 
 .field public muscle:Z
@@ -107,7 +111,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 82
+    .line 86
     move v0, v1
 
     :goto_2
@@ -115,36 +119,36 @@
 
     if-ge v0, v2, :cond_1b
 
-    .line 83
+    .line 87
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->on:[Z
 
     aput-boolean v1, v2, v0
 
-    .line 84
+    .line 88
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->level:[F
 
     const/4 v3, 0x0
 
     aput v3, v2, v0
 
-    .line 85
+    .line 89
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->label:[Ljava/lang/String;
 
     const/4 v3, 0x0
 
     aput-object v3, v2, v0
 
-    .line 86
+    .line 90
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->dim:[Z
 
     aput-boolean v1, v2, v0
 
-    .line 82
+    .line 86
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_2
 
-    .line 88
+    .line 92
     :cond_1b
     return-void
 .end method

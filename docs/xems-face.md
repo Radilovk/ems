@@ -383,6 +383,37 @@ pairing and order are not published — the continuity test (stage B) settles th
 Note: two of the mask's own zones (the outer eye area, the masseter) are ones our own programs keep the current off (§4, §9: eye ≥ 2 cm,
 masseter sensory only). They stay — the mask is built and certified for them; the studio's card says "до приятно потрепване".
 
+## 17. Face Sculpt — stage B: the mask's map (owner, 2026-12-03; 1.1.640-ai)
+Stage B = our pulse through the mask's own electrodes: the mask's plug (it goes into the remote's charging port — USB)
+into an adapter; the LED lines pass on to the remote, the EMS lines go to Bluetens (≤ 3 channels) or, with more,
+to the XEMS face connector (stage C). What the adapter needs is the mask's wiring — not published, so the studio
+finds it with a multimeter, once:
+- **Where:** Face Sculpt → Поставяне → card "Карта на маската · етап B" (✓ + the plan once done).
+- **How:** the plug (USB-C / Micro-USB, one tap, before the first answer) → "Допри сондите до 3 и 11" + ♪ Пищи /
+  Тихо → per line, which plug pin (chips A1–A12, B1–B12 / the 5 Micro-USB pins, "Няма") → the result. The picture
+  shows the mask from inside, the two probed contacts numbered and glowing, the unknown ones faint.
+- **Fewest tests:** a contact is compared only with one contact of each line found so far (continuity is
+  transitive), its mirror's line first: 15 tests if all are one line, ≈ 36 for 8 lines, 120 only if all 16 are
+  separate. Every answer is saved (`xems_face` / `mask_map`, the answers replayed) — "↶ Върни" is exact, the map
+  survives a close.
+- **The plan (`MaskMap.channels`):** a channel = the two lines of a zone's two electrodes (a zone on one line is
+  shorted — no channel). ≤ 3 channels → stage B with that many Bluetens; more → stage C (XEMS, up to 10); 0 →
+  check again. Also: whether left and right are on separate lines (each side its own strength) or joined.
+- **Code / tests:** `wearable/face/MaskMap.java` (pure Java), `FaceStudio.buildMap` (+ `MapAnswer/MapPin/MapPlug/MapUndo`),
+  `FaceArt.Scene.maskMark/maskKnown`, `FaceArt.maskContact`; `bash scripts/face-sim/run.sh` → `maskMap()` (5 hidden
+  wirings answered as the meter would: lines, channels, stage, sides, pins, undo, save/load; the picture's labels).
+- **Next (after the map):** the adapter (USB-C breakout pass-through + taps for the EMS lines, snap leads for
+  Bluetens), then Face Sculpt's light stage drives the mask's channels with our lift (70 Hz · 100 µs 3 : 6) instead of
+  Silk'n's own EMS. Small contacts: conductive gel, and never above the strength found on the 16 × 19 mm pads.
+
+**Extra electrodes (owner: "if science backs a place with parameters we can deliver"):** the forehead is the one place
+the mask lacks. Motor stimulation of the frontalis has weak evidence only — HIFES + RF together, uncontrolled
+(Aesthetic Surg J 2025, 45(5):525); facial NMES trials stimulate the cheeks / mouth / eye area (Kavanagh 2012, Omatsu
+2024 split-face, J Cosmet Dermatol 10.1111/jocd.16403). The frontalis is the muscle that draws the forehead lines, and on
+it our Bluetens gave a periosteal ache even at 2 % (§12). So the forehead keeps the sensory "Ботокс ефект" (Bluetens,
+50 µs, pads close) — not added to Face Sculpt's light stage (the mask covers the forehead with LEDs). Revisit if a
+controlled frontalis-NMES trial appears.
+
 ## 13. Open
 1. Strength → mA for both units (0.5–1 kΩ, USB scope, 100 µs) → a hard face cap; tells whether "µs" is one phase,
    and whether Bluetens really gives 20–45 µs pulses.

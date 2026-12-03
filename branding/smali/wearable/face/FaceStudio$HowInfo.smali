@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 1350
+    .line 1562
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1351
+    .line 1563
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$HowInfo;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
-    .line 1352
+    .line 1564
     iput p2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$HowInfo;->id:I
 
-    .line 1353
+    .line 1565
     return-void
 .end method
 
@@ -47,19 +47,19 @@
     .registers 6
 
     .prologue
-    .line 1357
+    .line 1569
     iget v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$HowInfo;->id:I
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->get(I)Lcom/isaigu/gymapp/wearable/face/FaceProgram;
 
     move-result-object v0
 
-    .line 1358
+    .line 1570
     invoke-static {}, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->bg()Z
 
     move-result v1
 
-    .line 1359
+    .line 1571
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$HowInfo;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->a:Landroid/app/Activity;
@@ -74,6 +74,6 @@
 
     invoke-static {v2, v3, v0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->sheet(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1360
+    .line 1572
     return-void
 .end method

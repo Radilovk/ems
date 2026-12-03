@@ -122,7 +122,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/compile-interval-timer-java.sh` (103L, build:L113[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile interval timer + block program classes from Java to smali.
 - `scripts/compile-music-sync-java.sh` (220L, build:L103[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile BETA music-sync classes from Java to smali (avoids hand-written branch bugs).
 - `scripts/compile-softramp-java.sh` (44L, build:L83[SKIP_JAVA_RECOMPILE]) — Compile train/model/SoftRamp.java (the tablet-side ramp + the safety guard hook) to branding/smali/softramp/
-- `scripts/compile-wearable-java.sh` (336L, build:L118[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile the wearable bridge + band UI, the Smart Session and the automatic mode (ai package) from Java to smali.
+- `scripts/compile-wearable-java.sh` (337L, build:L118[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile the wearable bridge + band UI, the Smart Session and the automatic mode (ai package) from Java to smali.
 - `scripts/compile-xems-license-java.sh` (61L, build:L80[SKIP_JAVA_RECOMPILE]) — Compile XemsLicense*.java to branding/smali/widget/
 - `scripts/compile-xems-local-java.sh` (86L, build:L128[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile XemsLocal*.java to branding/smali/widget/
 - `scripts/design-apply.sh` (96L) — Sync studio → validate → apply train design → optional APK build
@@ -130,7 +130,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/exercise-line-width.py` (208L) — Even line weight for the exercise figures. Some frames of the source drawings (mostly the middle one) are traced with m…
 - `scripts/exercise-paths.py` (166L) — SVG path data → absolute M / L / C / Z only, so the app draws it with android.graphics.Path and no SVG library.
 - `scripts/face-sim/FaceExport.java` (315L) — The face procedures as one data file (docs/xems-face.md §10) — the single source the XBody panel (C++) and any other de…
-- `scripts/face-sim/FaceSim.java` (374L) — Offline test of the face studio's pure parts (docs/xems-face.md): the drawing (FaceArt → SVG, so the picture is looked …
+- `scripts/face-sim/FaceSim.java` (481L) — Offline test of the face studio's pure parts (docs/xems-face.md): the drawing (FaceArt → SVG, so the picture is looked …
 - `scripts/face-sim/check_procedures.py` (98L) — Independent check of branding/face/procedures.json (docs/xems-face.md §10) — read the way the XBody panel will read it,…
 - `scripts/face-sim/export.sh` (18L) — The face procedures as one data file (docs/xems-face.md §10): FaceProgram + the automatic mode's plans + FaceArt's
 - `scripts/face-sim/run.sh` (19L) — Offline test of the face studio's pure parts (FaceArt / FaceProgram / FaceCourse / FaceTimeline), SVGs into $1.
@@ -465,15 +465,16 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `BluetensStore.java` (78L, compile:music-sync*,wearable) — The trainer's own Bluetens programs on this tablet (prefs "xems_bluetens", key "progs": one line each).
 
 **wearable/face/** (`branding/java/src/com/isaigu/gymapp/wearable/face/`)
-- `FaceArt.java` (695L, compile:music-sync*,wearable) — The anatomy layer of the face studio (docs/xems-face.md §9) — pure Java, no Android.
+- `FaceArt.java` (721L, compile:music-sync*,wearable) — The anatomy layer of the face studio (docs/xems-face.md §9) — pure Java, no Android.
 - `FaceAuto.java` (315L, compile:music-sync*,wearable) — The XEMS suit as a face device: the automatic mode runs the face programs ({@code AutoCatalog.FACE*}: the arms channel …
 - `FaceCourse.java` (103L, compile:music-sync*,wearable) — A client's course of one face procedure — pure Java (the studio keeps the dates in prefs "xems_face", one line per clie…
 - `FaceDevice.java` (111L, compile:music-sync*,wearable) — What the face studio needs from a device (docs/xems-face.md): the XEMS suit through the automatic mode ({@link FaceAuto…
 - `FaceProgram.java` (505L, compile:music-sync*,wearable) — The face procedures as the studio sells them (docs/xems-face.md) — pure Java.
 - `FaceRing.java` (150L, compile:music-sync*,wearable) — The run's dial: the three phases as arcs (wake-up · work · let-go) with the time done filled, the time left big in the …
-- `FaceStudio.java` (1543L, compile:music-sync*,wearable) — The face studio (owner, 2026-11-06 — docs/xems-face.md): one full-screen page for the face procedures, the same for the…
+- `FaceStudio.java` (1825L, compile:music-sync*,wearable) — The face studio (owner, 2026-11-06 — docs/xems-face.md): one full-screen page for the face procedures, the same for the…
 - `FaceTimeline.java` (215L, compile:music-sync*,wearable) — Where a face procedure is at a moment — pure Java.
 - `FaceView.java` (290L, compile:music-sync*,wearable) — The face studio's picture: the owner's face image (assets/xems/face/face.webp) with the anatomy layer of {@link FaceArt…
+- `MaskMap.java` (396L, compile:music-sync*,wearable) — The Silk'n mask's wiring, found with a multimeter (Face Sculpt stage B — docs/xems-face.md §17) — pure Java.
 
 **wearable/mastogo/** (`branding/java/src/com/isaigu/gymapp/wearable/mastogo/`)
 - `MastogoLink.java` (371L, compile:music-sync*,wearable) — One MASTOGO H-024B over BLE for as long as its page is open: service FFF0, notify on FFF4, write on FFF5 (the vendor ap…
@@ -1279,7 +1280,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L106 ## Tests
   - L112 ## Not yet
 
-`docs/xems-face.md` (396L)
+`docs/xems-face.md` (428L)
   - L1 # Face — facial stimulation (owner, 2026-11-06, 1.1.500-ai)
   - L12 ## 1. Physiology the programs stand on
   - L50 ## 2. Who not (asked once, not a central block)
@@ -1305,8 +1306,9 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L319 ## 14. Aussie lift — the kilohertz current on Bluetens (owner, 2026-12-03; 1.1.638-ai)
   - L343 ## 15. Face Sculpt — stage A: Bluetens + the Silk'n LED EMS mask (owner, 2026-12-03; 1.1.639-ai)
   - L366 ## 16. The Silk'n LED EMS mask — what is known (FAC06, SILK000203; read 2026-12-03)
-  - L385 ## 13. Open
-  - L391 ## Sources
+  - L386 ## 17. Face Sculpt — stage B: the mask's map (owner, 2026-12-03; 1.1.640-ai)
+  - L417 ## 13. Open
+  - L423 ## Sources
 
 `docs/xems-focus-board.md` (192L)
   - L1 # Training screen — focus layout (1.1.412)

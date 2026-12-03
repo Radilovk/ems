@@ -77,6 +77,10 @@ public final class FaceArt {
         public float light;
         /** The mask's EMS zone working now (0 eye · 1 cheekbone · 2 masseter · 3 mouth corner), −1 = none / unknown. */
         public int maskZone = -1;
+        /** The mask's map (stage B): the contacts under the probes now (0–15, numbered on the picture), else null. */
+        public int[] maskMark;
+        /** The mask's map: contacts whose line is known already are drawn bright, the rest faint; null = all bright. */
+        public boolean[] maskKnown;
 
         public void clear() {
             for (int i = 0; i < SITES; i++) {
@@ -302,7 +306,8 @@ public final class FaceArt {
      * product photo (the 16 silver rings — scaled by the eyes' distance, mask eye line = picture eye line; the lateral ones pulled in
      * a little: the flat photo vs the face's turning side) and grouped
      * by the zones Silk'n names (masseter, mouth corners, cheeks, eye area — each 3 s, then 0.5 s off). The forehead
-     * has none. docs/xems-face.md §16.
+     * has none — the official manual's Fig. A (part 2) agrees point for point: 2 beside the outer eye, 1 under it, 1 by
+     * the nose wing, the 2 large ones on the side (cheek, masseter), 1 mid-cheek, 1 by the mouth corner. §16.
      */
     public static final float[][] MASK_EMS_PTS = {
             {870, 498}, {872, 592},          // eye area — beside the outer eye corner
@@ -328,18 +333,39 @@ public final class FaceArt {
             for (int i = 0; i < MASK_EMS_PTS.length; i++) {
                 float x = side == 0 ? MASK_EMS_PTS[i][0] : 2 * AXIS - MASK_EMS_PTS[i][0];
                 float y = MASK_EMS_PTS[i][1];
+                int contact = side * 8 + i;
                 boolean live = s.maskZone == MASK_EMS_ZONE[i];
-                if (live) {
-                    Prim g = new Prim(GLOW, circle(x, y, 20f), false);
+                boolean marked = false;
+                if (s.maskMark != null) {
+                    for (int m : s.maskMark) {
+                        marked |= m == contact;
+                    }
+                }
+                if (live || marked) {
+                    Prim g = new Prim(GLOW, circle(x, y, marked ? 30f : 20f), false);
                     g.alpha = s.light;
                     out.add(g);
                 }
                 Prim ring = new Prim(MASK_EMS, circle(x, y, 13f), false);
-                ring.alpha = s.light * (live ? 1f : 0.7f);
-                ring.width = live ? 1.6f : 1f;
+                boolean known = s.maskKnown == null || s.maskKnown[contact];
+                ring.alpha = s.light * (live || marked ? 1f : known ? 0.7f : 0.3f);
+                ring.width = live || marked ? 1.6f : 1f;
                 out.add(ring);
+                if (marked) {
+                    // the probe's contact: a disc with its number (1–16), as the studio asks for it
+                    Prim disc = new Prim(PAD, circle(x, y, 26f), true);
+                    disc.alpha = 1f;
+                    out.add(disc);
+                    out.add(new Prim(LABEL, String.valueOf(contact + 1), x, y));
+                }
             }
         }
+    }
+
+    /** The picture point of a mask contact (0–15: 0–7 the person's left, 8–15 the right). */
+    public static float[] maskContact(int contact) {
+        float[] p = MASK_EMS_PTS[contact % 8];
+        return new float[]{contact < 8 ? p[0] : 2 * AXIS - p[0], p[1]};
     }
 
     /** Within {@code r} of one of the 16 electrodes (either side). */

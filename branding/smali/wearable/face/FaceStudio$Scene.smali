@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 1152
+    .line 1342
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1153
+    .line 1343
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
-    .line 1154
+    .line 1344
     return-void
 .end method
 
@@ -40,12 +40,12 @@
     .registers 6
 
     .prologue
-    .line 1238
+    .line 1450
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->sensory:Z
 
     if-eqz v0, :cond_16
 
-    .line 1239
+    .line 1451
     iget-boolean v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->on:Z
 
     if-nez v0, :cond_10
@@ -61,17 +61,17 @@
     :cond_10
     const v0, 0x3f4ccccd    # 0.8f
 
-    .line 1241
+    .line 1453
     :goto_13
     return v0
 
-    .line 1239
+    .line 1451
     :cond_14
     const/4 v0, 0x0
 
     goto :goto_13
 
-    .line 1241
+    .line 1453
     :cond_16
     iget v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->level:F
 
@@ -82,22 +82,22 @@
     .registers 2
 
     .prologue
-    .line 1245
+    .line 1457
     new-instance v0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;
 
     invoke-direct {v0}, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;-><init>()V
 
-    .line 1246
+    .line 1458
     const/4 v1, 0x1
 
     iput-boolean v1, v0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->on:Z
 
-    .line 1247
+    .line 1459
     const v1, 0x3f4ccccd    # 0.8f
 
     iput v1, v0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->level:F
 
-    .line 1248
+    .line 1460
     return-object v0
 .end method
 
@@ -107,14 +107,14 @@
     .registers 14
 
     .prologue
-    .line 1158
+    .line 1348
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->prog()Lcom/isaigu/gymapp/wearable/face/FaceProgram;
 
     move-result-object v9
 
-    .line 1159
+    .line 1349
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
@@ -123,95 +123,247 @@
 
     move-result v0
 
-    if-nez v0, :cond_a6
+    if-nez v0, :cond_85
 
     const/4 v0, 0x1
 
-    .line 1160
+    .line 1350
     :goto_11
     invoke-virtual {p1}, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->clear()V
 
-    .line 1161
+    .line 1351
     iget v1, v9, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->hz:I
 
     iput v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->hz:I
 
-    .line 1162
+    .line 1352
     const/4 v1, 0x1
 
     iput-boolean v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->pads:Z
 
-    .line 1163
+    .line 1353
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     iget v1, v1, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->step:I
 
     const/4 v2, 0x1
 
-    if-ne v1, v2, :cond_a9
+    if-ne v1, v2, :cond_87
 
     const/4 v1, 0x1
 
     :goto_23
     iput-boolean v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->nogo:Z
 
-    .line 1164
+    .line 1354
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     iget v1, v1, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->step:I
 
     const/4 v2, 0x1
 
-    if-ne v1, v2, :cond_ac
+    if-ne v1, v2, :cond_89
 
     const/4 v1, 0x1
 
     :goto_2d
     iput-boolean v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->placing:Z
 
-    .line 1165
+    .line 1355
     const/4 v1, 0x1
 
     iput-boolean v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->muscle:Z
 
-    .line 1166
+    .line 1356
     iget v1, v9, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->id:I
 
     const/4 v2, 0x2
 
-    if-ne v1, v2, :cond_ae
+    if-ne v1, v2, :cond_8b
 
     const/4 v1, 0x1
 
     :goto_38
     iput-boolean v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->drain:Z
 
-    .line 1167
+    .line 1357
     const/4 v1, 0x0
 
     iput v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->light:F
 
-    .line 1168
+    .line 1358
     const/4 v1, -0x1
 
     iput v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->maskZone:I
 
-    .line 1169
+    .line 1359
+    const/4 v1, 0x0
+
+    iput-object v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->maskMark:[I
+
+    .line 1360
+    const/4 v1, 0x0
+
+    iput-object v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->maskKnown:[Z
+
+    .line 1361
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
+
+    iget v1, v1, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->step:I
+
+    const/4 v2, 0x5
+
+    if-ne v1, v2, :cond_9e
+
+    .line 1363
+    const/high16 v0, 0x3f000000    # 0.5f
+
+    iput v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->light:F
+
+    .line 1364
+    const/4 v0, 0x0
+
+    iput-boolean v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->muscle:Z
+
+    .line 1365
+    const/4 v0, 0x0
+
+    iput-boolean v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->pads:Z
+
+    .line 1366
+    const/4 v0, 0x0
+
+    iput-boolean v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->nogo:Z
+
+    .line 1367
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->map:Lcom/isaigu/gymapp/wearable/face/MaskMap;
+
+    .line 1368
+    invoke-virtual {v2}, Lcom/isaigu/gymapp/wearable/face/MaskMap;->pair()[I
+
+    move-result-object v0
+
+    .line 1369
+    invoke-virtual {v2}, Lcom/isaigu/gymapp/wearable/face/MaskMap;->pinAsk()I
+
+    move-result v1
+
+    .line 1370
+    if-eqz v0, :cond_8d
+
+    .line 1371
+    iput-object v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->maskMark:[I
+
+    .line 1375
+    :cond_6a
+    :goto_6a
+    const/16 v0, 0x10
+
+    new-array v0, v0, [Z
+
+    iput-object v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->maskKnown:[Z
+
+    .line 1376
+    const/4 v0, 0x0
+
+    move v1, v0
+
+    :goto_72
+    const/16 v0, 0x10
+
+    if-ge v1, v0, :cond_1e9
+
+    .line 1377
+    iget-object v3, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->maskKnown:[Z
+
+    invoke-virtual {v2, v1}, Lcom/isaigu/gymapp/wearable/face/MaskMap;->netOf(I)I
+
+    move-result v0
+
+    if-ltz v0, :cond_9c
+
+    const/4 v0, 0x1
+
+    :goto_7f
+    aput-boolean v0, v3, v1
+
+    .line 1376
+    add-int/lit8 v0, v1, 0x1
+
+    move v1, v0
+
+    goto :goto_72
+
+    .line 1349
+    :cond_85
+    const/4 v0, 0x0
+
+    goto :goto_11
+
+    .line 1353
+    :cond_87
+    const/4 v1, 0x0
+
+    goto :goto_23
+
+    .line 1354
+    :cond_89
+    const/4 v1, 0x0
+
+    goto :goto_2d
+
+    .line 1356
+    :cond_8b
+    const/4 v1, 0x0
+
+    goto :goto_38
+
+    .line 1372
+    :cond_8d
+    if-ltz v1, :cond_6a
+
+    .line 1373
+    const/4 v0, 0x1
+
+    new-array v0, v0, [I
+
+    const/4 v3, 0x0
+
+    invoke-static {v2, v1}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->firstOf(Lcom/isaigu/gymapp/wearable/face/MaskMap;I)I
+
+    move-result v1
+
+    aput v1, v0, v3
+
+    iput-object v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->maskMark:[I
+
+    goto :goto_6a
+
+    .line 1377
+    :cond_9c
+    const/4 v0, 0x0
+
+    goto :goto_7f
+
+    .line 1381
+    :cond_9e
     iget-boolean v1, v9, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->sensory:Z
 
     iput-boolean v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->sensory:Z
 
-    .line 1170
+    .line 1382
     iput-boolean v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->small:Z
 
-    .line 1171
+    .line 1383
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     iget v1, v1, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->step:I
 
     const/4 v2, 0x3
 
-    if-eq v1, v2, :cond_54
+    if-eq v1, v2, :cond_b2
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
@@ -219,16 +371,16 @@
 
     const/4 v2, 0x2
 
-    if-ne v1, v2, :cond_b0
+    if-ne v1, v2, :cond_104
 
-    :cond_54
+    :cond_b2
     const/4 v1, 0x1
 
-    :goto_55
+    :goto_b3
     iput-boolean v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->outline:Z
 
-    .line 1173
-    if-eqz v0, :cond_b2
+    .line 1385
+    if-eqz v0, :cond_106
 
     invoke-virtual {v9}, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->xemsSites()[I
 
@@ -236,22 +388,22 @@
 
     move-object v8, v1
 
-    .line 1174
-    :goto_5e
-    if-eqz v0, :cond_b8
+    .line 1386
+    :goto_bc
+    if-eqz v0, :cond_10c
 
     array-length v1, v8
 
-    .line 1175
-    :goto_61
+    .line 1387
+    :goto_bf
     const/4 v2, 0x0
 
-    :goto_62
+    :goto_c0
     array-length v3, v8
 
-    if-ge v2, v3, :cond_ca
+    if-ge v2, v3, :cond_11e
 
-    .line 1176
+    .line 1388
     iget-object v3, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->on:[Z
 
     aget v4, v8, v2
@@ -260,12 +412,12 @@
 
     aput-boolean v5, v3, v4
 
-    .line 1177
+    .line 1389
     iget-object v4, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->label:[Ljava/lang/String;
 
     aget v5, v8, v2
 
-    if-eqz v0, :cond_c1
+    if-eqz v0, :cond_115
 
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -289,23 +441,23 @@
 
     move-result-object v3
 
-    :goto_89
+    :goto_e7
     aput-object v3, v4, v5
 
-    .line 1178
+    .line 1390
     iget-object v4, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->dim:[Z
 
     aget v5, v8, v2
 
-    if-nez v0, :cond_c8
+    if-nez v0, :cond_11c
 
-    if-lt v2, v1, :cond_c8
+    if-lt v2, v1, :cond_11c
 
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     iget v3, v3, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->step:I
 
-    if-eqz v3, :cond_c8
+    if-eqz v3, :cond_11c
 
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
@@ -313,60 +465,36 @@
 
     const/4 v6, 0x1
 
-    if-eq v3, v6, :cond_c8
+    if-eq v3, v6, :cond_11c
 
     const/4 v3, 0x1
 
-    :goto_a1
+    :goto_ff
     aput-boolean v3, v4, v5
 
-    .line 1175
+    .line 1387
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_62
+    goto :goto_c0
 
-    .line 1159
-    :cond_a6
-    const/4 v0, 0x0
-
-    goto/16 :goto_11
-
-    .line 1163
-    :cond_a9
+    .line 1383
+    :cond_104
     const/4 v1, 0x0
 
-    goto/16 :goto_23
+    goto :goto_b3
 
-    .line 1164
-    :cond_ac
-    const/4 v1, 0x0
-
-    goto :goto_2d
-
-    .line 1166
-    :cond_ae
-    const/4 v1, 0x0
-
-    goto :goto_38
-
-    .line 1171
-    :cond_b0
-    const/4 v1, 0x0
-
-    goto :goto_55
-
-    .line 1173
-    :cond_b2
+    .line 1385
+    :cond_106
     invoke-virtual {v9}, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->bluetensSites()[I
 
     move-result-object v1
 
     move-object v8, v1
 
-    goto :goto_5e
+    goto :goto_bc
 
-    .line 1174
-    :cond_b8
+    .line 1386
+    :cond_10c
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
@@ -375,31 +503,31 @@
 
     move-result v1
 
-    goto :goto_61
+    goto :goto_bf
 
-    .line 1177
-    :cond_c1
+    .line 1389
+    :cond_115
     add-int/lit8 v3, v2, 0x1
 
     invoke-static {v3}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
     move-result-object v3
 
-    goto :goto_89
+    goto :goto_e7
 
-    .line 1178
-    :cond_c8
+    .line 1390
+    :cond_11c
     const/4 v3, 0x0
 
-    goto :goto_a1
+    goto :goto_ff
 
-    .line 1180
-    :cond_ca
+    .line 1392
+    :cond_11e
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     iget v0, v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->step:I
 
-    if-eqz v0, :cond_d7
+    if-eqz v0, :cond_12b
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
@@ -407,66 +535,66 @@
 
     const/4 v1, 0x4
 
-    if-ne v0, v1, :cond_18e
+    if-ne v0, v1, :cond_1e2
 
-    .line 1182
-    :cond_d7
+    .line 1394
+    :cond_12b
     const/4 v0, 0x0
 
     move v7, v0
 
-    :goto_d9
+    :goto_12d
     array-length v0, v8
 
-    if-ge v7, v0, :cond_195
+    if-ge v7, v0, :cond_1e9
 
-    .line 1184
+    .line 1396
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     iget v0, v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->step:I
 
     const/4 v1, 0x4
 
-    if-ne v0, v1, :cond_ee
+    if-ne v0, v1, :cond_142
 
-    .line 1185
+    .line 1397
     const/4 v0, 0x0
 
-    .line 1202
-    :goto_e4
+    .line 1414
+    :goto_138
     iget-object v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->level:[F
 
     aget v2, v8, v7
 
     aput v0, v1, v2
 
-    .line 1182
+    .line 1394
     add-int/lit8 v0, v7, 0x1
 
     move v7, v0
 
-    goto :goto_d9
+    goto :goto_12d
 
-    .line 1186
-    :cond_ee
+    .line 1398
+    :cond_142
     iget-boolean v0, v9, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->sensory:Z
 
-    if-eqz v0, :cond_f6
+    if-eqz v0, :cond_14a
 
-    .line 1187
+    .line 1399
     const v0, 0x3f4ccccd    # 0.8f
 
-    goto :goto_e4
+    goto :goto_138
 
-    .line 1188
-    :cond_f6
+    .line 1400
+    :cond_14a
     iget v0, v9, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->id:I
 
     const/4 v1, 0x6
 
-    if-ne v0, v1, :cond_120
+    if-ne v0, v1, :cond_174
 
-    .line 1190
+    .line 1402
     iget v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->t:F
 
     const/high16 v1, 0x447a0000    # 1000.0f
@@ -479,16 +607,16 @@
 
     const/16 v1, 0x9
 
-    if-ne v0, v1, :cond_11e
+    if-ne v0, v1, :cond_172
 
     const/16 v0, 0xbb8
 
-    :goto_109
+    :goto_15d
     int-to-long v0, v0
 
     add-long/2addr v0, v2
 
-    .line 1191
+    .line 1403
     const/4 v2, 0x3
 
     const/4 v3, 0x3
@@ -509,36 +637,36 @@
 
     mul-float/2addr v0, v1
 
-    .line 1192
-    goto :goto_e4
+    .line 1404
+    goto :goto_138
 
-    .line 1190
-    :cond_11e
+    .line 1402
+    :cond_172
     const/4 v0, 0x0
 
-    goto :goto_109
+    goto :goto_15d
 
-    .line 1192
-    :cond_120
+    .line 1404
+    :cond_174
     iget v0, v9, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->id:I
 
     const/16 v1, 0x9
 
-    if-ne v0, v1, :cond_14e
+    if-ne v0, v1, :cond_1a2
 
-    .line 1194
+    .line 1406
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     iget v0, v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->step:I
 
-    if-nez v0, :cond_14c
+    if-nez v0, :cond_1a0
 
     const v0, 0x3f333333    # 0.7f
 
-    :goto_12f
+    :goto_183
     iput v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->light:F
 
-    .line 1195
+    .line 1407
     iget v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->t:F
 
     const/high16 v1, 0x447a0000    # 1000.0f
@@ -567,23 +695,23 @@
 
     mul-float/2addr v0, v1
 
-    goto :goto_e4
+    goto :goto_138
 
-    .line 1194
-    :cond_14c
+    .line 1406
+    :cond_1a0
     const/4 v0, 0x0
 
-    goto :goto_12f
+    goto :goto_183
 
-    .line 1196
-    :cond_14e
+    .line 1408
+    :cond_1a2
     iget v0, v9, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->id:I
 
     const/4 v1, 0x2
 
-    if-ne v0, v1, :cond_172
+    if-ne v0, v1, :cond_1c6
 
-    .line 1198
+    .line 1410
     iget v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->t:F
 
     const/high16 v1, 0x447a0000    # 1000.0f
@@ -620,10 +748,10 @@
 
     mul-float/2addr v0, v1
 
-    goto/16 :goto_e4
+    goto/16 :goto_138
 
-    .line 1200
-    :cond_172
+    .line 1412
+    :cond_1c6
     iget v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->t:F
 
     const/high16 v1, 0x447a0000    # 1000.0f
@@ -652,24 +780,24 @@
 
     mul-float/2addr v0, v1
 
-    goto/16 :goto_e4
+    goto/16 :goto_138
 
-    .line 1206
-    :cond_18e
+    .line 1418
+    :cond_1e2
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     iget v0, v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->step:I
 
     const/4 v1, 0x1
 
-    if-ne v0, v1, :cond_196
+    if-ne v0, v1, :cond_1ea
 
-    .line 1234
-    :cond_195
+    .line 1446
+    :cond_1e9
     return-void
 
-    .line 1209
-    :cond_196
+    .line 1421
+    :cond_1ea
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
@@ -678,7 +806,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_204
+    if-eqz v0, :cond_258
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
@@ -688,19 +816,19 @@
 
     move-result-object v0
 
-    .line 1210
-    :goto_1a8
+    .line 1422
+    :goto_1fc
     iget v1, v0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->hz:I
 
-    if-lez v1, :cond_1b0
+    if-lez v1, :cond_204
 
-    .line 1211
+    .line 1423
     iget v1, v0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->hz:I
 
     iput v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->hz:I
 
-    .line 1213
-    :cond_1b0
+    .line 1425
+    :cond_204
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
@@ -709,14 +837,14 @@
 
     move-result v1
 
-    if-eqz v1, :cond_195
+    if-eqz v1, :cond_1e9
 
-    .line 1216
+    .line 1428
     iget v1, v9, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->id:I
 
     const/16 v2, 0x9
 
-    if-ne v1, v2, :cond_20e
+    if-ne v1, v2, :cond_262
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
@@ -724,38 +852,38 @@
 
     const/4 v2, 0x3
 
-    if-ne v1, v2, :cond_20e
+    if-ne v1, v2, :cond_262
 
-    .line 1217
+    .line 1429
     iget v1, v0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->phase:I
 
-    if-nez v1, :cond_20a
+    if-nez v1, :cond_25e
 
     const/4 v1, 0x1
 
-    :goto_1cc
+    :goto_220
     iput-boolean v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->drain:Z
 
-    .line 1218
+    .line 1430
     iget v1, v0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->phase:I
 
     const/4 v2, 0x2
 
-    if-ne v1, v2, :cond_20c
+    if-ne v1, v2, :cond_260
 
     const/high16 v1, 0x3f800000    # 1.0f
 
-    :goto_1d5
+    :goto_229
     iput v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->light:F
 
-    .line 1219
+    .line 1431
     iget v1, v0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->phase:I
 
     const/4 v2, 0x2
 
-    if-ne v1, v2, :cond_20e
+    if-ne v1, v2, :cond_262
 
-    .line 1221
+    .line 1433
     iget-wide v0, v0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;->elapsedMs:J
 
     sget-object v2, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->SCULPT_STAGES:[J
@@ -780,22 +908,22 @@
 
     iput v0, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->maskZone:I
 
-    .line 1223
+    .line 1435
     const/4 v0, 0x0
 
-    :goto_1f1
+    :goto_245
     array-length v1, v8
 
-    if-ge v0, v1, :cond_20e
+    if-ge v0, v1, :cond_262
 
-    .line 1224
+    .line 1436
     aget v1, v8, v0
 
     const/16 v2, 0x9
 
-    if-eq v1, v2, :cond_201
+    if-eq v1, v2, :cond_255
 
-    .line 1225
+    .line 1437
     iget-object v1, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->on:[Z
 
     aget v2, v8, v0
@@ -804,37 +932,37 @@
 
     aput-boolean v3, v1, v2
 
-    .line 1223
-    :cond_201
+    .line 1435
+    :cond_255
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_1f1
+    goto :goto_245
 
-    .line 1209
-    :cond_204
+    .line 1421
+    :cond_258
     new-instance v0, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;
 
     invoke-direct {v0}, Lcom/isaigu/gymapp/wearable/face/FaceTimeline$State;-><init>()V
 
-    goto :goto_1a8
+    goto :goto_1fc
 
-    .line 1217
-    :cond_20a
+    .line 1429
+    :cond_25e
     const/4 v1, 0x0
 
-    goto :goto_1cc
+    goto :goto_220
 
-    .line 1218
-    :cond_20c
+    .line 1430
+    :cond_260
     const/4 v1, 0x0
 
-    goto :goto_1d5
+    goto :goto_229
 
-    .line 1230
-    :cond_20e
+    .line 1442
+    :cond_262
     const/4 v0, 0x0
 
-    :goto_20f
+    :goto_263
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
@@ -843,9 +971,9 @@
 
     move-result v1
 
-    if-ge v0, v1, :cond_195
+    if-ge v0, v1, :cond_1e9
 
-    .line 1231
+    .line 1443
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
@@ -854,7 +982,7 @@
 
     move-result v1
 
-    .line 1232
+    .line 1444
     iget-object v2, p1, Lcom/isaigu/gymapp/wearable/face/FaceArt$Scene;->level:[F
 
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Scene;->v:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
@@ -867,28 +995,28 @@
 
     iget-boolean v4, v9, Lcom/isaigu/gymapp/wearable/face/FaceProgram;->sensory:Z
 
-    if-eqz v4, :cond_237
+    if-eqz v4, :cond_28b
 
     const/4 v4, 0x0
 
     cmpl-float v1, v1, v4
 
-    if-lez v1, :cond_23c
+    if-lez v1, :cond_290
 
     const v1, 0x3f4ccccd    # 0.8f
 
-    :cond_237
-    :goto_237
+    :cond_28b
+    :goto_28b
     aput v1, v2, v3
 
-    .line 1230
+    .line 1442
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_20f
+    goto :goto_263
 
-    .line 1232
-    :cond_23c
+    .line 1444
+    :cond_290
     const/4 v1, 0x0
 
-    goto :goto_237
+    goto :goto_28b
 .end method

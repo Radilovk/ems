@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 1258
+    .line 1470
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1259
+    .line 1471
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$ToneEnd;->g:Landroid/media/ToneGenerator;
 
-    .line 1260
+    .line 1472
     return-void
 .end method
 
@@ -42,7 +42,7 @@
     .registers 3
 
     .prologue
-    .line 1265
+    .line 1477
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$ToneEnd;->g:Landroid/media/ToneGenerator;
 
@@ -50,15 +50,15 @@
     :try_end_5
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_5} :catch_6
 
-    .line 1269
+    .line 1481
     :goto_5
     return-void
 
-    .line 1266
+    .line 1478
     :catch_6
     move-exception v0
 
-    .line 1267
+    .line 1479
     const-string v1, "FaceStudio.toneEnd"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V

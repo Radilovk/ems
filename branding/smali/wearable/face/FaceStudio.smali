@@ -18,6 +18,10 @@
         Lcom/isaigu/gymapp/wearable/face/FaceStudio$Back;,
         Lcom/isaigu/gymapp/wearable/face/FaceStudio$Next;,
         Lcom/isaigu/gymapp/wearable/face/FaceStudio$Pick;,
+        Lcom/isaigu/gymapp/wearable/face/FaceStudio$MapUndo;,
+        Lcom/isaigu/gymapp/wearable/face/FaceStudio$MapPlug;,
+        Lcom/isaigu/gymapp/wearable/face/FaceStudio$MapPin;,
+        Lcom/isaigu/gymapp/wearable/face/FaceStudio$MapAnswer;,
         Lcom/isaigu/gymapp/wearable/face/FaceStudio$HowInfo;,
         Lcom/isaigu/gymapp/wearable/face/FaceStudio$Info;,
         Lcom/isaigu/gymapp/wearable/face/FaceStudio$BackKey;,
@@ -31,6 +35,10 @@
 
 # static fields
 .field static final DONE:I = 0x4
+
+.field static final MAP:I = 0x5
+
+.field static final MASK_MAP:Ljava/lang/String; = "mask_map"
 
 .field static final PICK:I = 0x0
 
@@ -52,7 +60,7 @@
     .registers 1
 
     .prologue
-    .line 39
+    .line 42
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -82,7 +90,7 @@
     .registers 1
 
     .prologue
-    .line 106
+    .line 109
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLang;->isBg()Z
 
     move-result v0
@@ -94,20 +102,20 @@
     .registers 3
 
     .prologue
-    .line 84
+    .line 87
     sget-object v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->current:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
-    .line 85
+    .line 88
     if-eqz v0, :cond_b
 
     iget-boolean v1, v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->closed:Z
 
     if-nez v1, :cond_b
 
-    .line 86
+    .line 89
     invoke-virtual {v0, p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->reshow(Landroid/app/Activity;)V
 
-    .line 88
+    .line 91
     :cond_b
     return-void
 .end method
@@ -116,10 +124,10 @@
     .registers 3
 
     .prologue
-    .line 101
+    .line 104
     sget-object v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->current:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
-    .line 102
+    .line 105
     if-eqz v0, :cond_17
 
     iget-boolean v1, v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->closed:Z
@@ -155,10 +163,10 @@
     .registers 2
 
     .prologue
-    .line 92
+    .line 95
     sget-object v1, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->current:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
-    .line 93
+    .line 96
     if-eqz v1, :cond_18
 
     iget-boolean v0, v1, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->closed:Z
@@ -171,17 +179,17 @@
 
     if-eqz v0, :cond_18
 
-    .line 94
+    .line 97
     iget-object v0, v1, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->dev:Lcom/isaigu/gymapp/wearable/face/FaceDevice;
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/face/FaceAuto;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/face/FaceAuto;->onEnded()V
 
-    .line 95
+    .line 98
     invoke-virtual {v1}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->toDone()V
 
-    .line 97
+    .line 100
     :cond_18
     return-void
 .end method
@@ -190,21 +198,21 @@
     .registers 6
 
     .prologue
-    .line 64
+    .line 67
     :try_start_0
     sget-object v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->current:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
-    .line 65
+    .line 68
     if-eqz v0, :cond_b
 
     iget-boolean v1, v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->closed:Z
 
     if-nez v1, :cond_b
 
-    .line 66
+    .line 69
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->close()V
 
-    .line 68
+    .line 71
     :cond_b
     new-instance v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
@@ -212,27 +220,27 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->current:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
-    .line 69
+    .line 72
     sget-object v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->current:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     iput p3, v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->step:I
 
-    .line 70
+    .line 73
     sget-object v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->current:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->show()V
     :try_end_1b
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_1b} :catch_1c
 
-    .line 74
+    .line 77
     :goto_1b
     return-void
 
-    .line 71
+    .line 74
     :catch_1c
     move-exception v0
 
-    .line 72
+    .line 75
     const-string v1, "FaceStudio.open"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -244,7 +252,7 @@
     .registers 5
 
     .prologue
-    .line 49
+    .line 52
     new-instance v0, Lcom/isaigu/gymapp/wearable/face/FaceAuto;
 
     invoke-direct {v0}, Lcom/isaigu/gymapp/wearable/face/FaceAuto;-><init>()V
@@ -257,7 +265,7 @@
 
     invoke-static {p0, v0, v1, v2}, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->open(Landroid/app/Activity;Lcom/isaigu/gymapp/wearable/face/FaceDevice;II)V
 
-    .line 50
+    .line 53
     return-void
 .end method
 
@@ -267,10 +275,10 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 54
+    .line 57
     sget-object v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->current:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
-    .line 55
+    .line 58
     if-eqz v0, :cond_19
 
     iget-boolean v1, v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->closed:Z
@@ -289,14 +297,14 @@
 
     if-ne v1, v2, :cond_19
 
-    .line 56
+    .line 59
     invoke-virtual {v0, p0}, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->reshow(Landroid/app/Activity;)V
 
-    .line 60
+    .line 63
     :goto_18
     return-void
 
-    .line 59
+    .line 62
     :cond_19
     invoke-static {p0, p1, v3, v3}, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->open(Landroid/app/Activity;Lcom/isaigu/gymapp/wearable/face/FaceDevice;II)V
 
@@ -307,10 +315,10 @@
     .registers 2
 
     .prologue
-    .line 78
+    .line 81
     sget-object v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio;->current:Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;
 
-    .line 79
+    .line 82
     if-eqz v0, :cond_12
 
     iget-boolean v1, v0, Lcom/isaigu/gymapp/wearable/face/FaceStudio$Studio;->closed:Z
@@ -340,7 +348,7 @@
     .registers 7
 
     .prologue
-    .line 1366
+    .line 1578
     const/4 v0, 0x0
 
     const/16 v1, 0x280
@@ -350,7 +358,7 @@
 
     move-result-object v0
 
-    .line 1367
+    .line 1579
     const/high16 v1, 0x41700000    # 15.0f
 
     sget v2, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
@@ -361,14 +369,14 @@
 
     move-result-object v1
 
-    .line 1368
+    .line 1580
     const/4 v2, 0x0
 
     const v3, 0x3f970a3d    # 1.18f
 
     invoke-virtual {v1, v2, v3}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    .line 1369
+    .line 1581
     iget-object v2, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->body:Landroid/widget/LinearLayout;
 
     const/4 v3, 0x4
@@ -379,34 +387,34 @@
 
     invoke-virtual {v2, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1370
+    .line 1582
     iget-object v1, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->footer:Landroid/widget/LinearLayout;
 
     const/16 v2, 0x8
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 1371
+    .line 1583
     iget-object v1, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->dialog:Landroid/app/Dialog;
 
     invoke-virtual {v1}, Landroid/app/Dialog;->show()V
 
-    .line 1372
+    .line 1584
     const v1, 0x3f5c28f6    # 0.86f
 
     invoke-static {p0, v0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->fitHeight(Landroid/app/Activity;Lcom/isaigu/gymapp/widget/XemsUi$Shell;F)V
     :try_end_33
     .catch Ljava/lang/Throwable; {:try_start_3 .. :try_end_33} :catch_34
 
-    .line 1376
+    .line 1588
     :goto_33
     return-void
 
-    .line 1373
+    .line 1585
     :catch_34
     move-exception v0
 
-    .line 1374
+    .line 1586
     const-string v1, "FaceStudio.sheet"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -418,7 +426,7 @@
     .registers 3
 
     .prologue
-    .line 110
+    .line 113
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/widget/XemsLang;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -440,15 +448,15 @@
 
     const/4 v6, 0x1
 
-    .line 1126
+    .line 1316
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
 
     move-result-object v0
 
-    .line 1127
+    .line 1317
     invoke-virtual {v0, p2, p3}, Ljava/util/Calendar;->setTimeInMillis(J)V
 
-    .line 1128
+    .line 1318
     invoke-virtual {v0, v7}, Ljava/util/Calendar;->get(I)I
 
     move-result v1
@@ -461,10 +469,10 @@
 
     add-int/2addr v1, v2
 
-    .line 1129
+    .line 1319
     invoke-virtual {v0, p0, p1}, Ljava/util/Calendar;->setTimeInMillis(J)V
 
-    .line 1130
+    .line 1320
     invoke-virtual {v0, v7}, Ljava/util/Calendar;->get(I)I
 
     move-result v2
@@ -477,7 +485,7 @@
 
     add-int/2addr v2, v3
 
-    .line 1131
+    .line 1321
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -518,31 +526,31 @@
 
     move-result-object v3
 
-    .line 1132
+    .line 1322
     cmp-long v4, p0, p2
 
     if-gtz v4, :cond_59
 
-    .line 1133
+    .line 1323
     if-eqz p4, :cond_56
 
     const-string v0, "\u0434\u043d\u0435\u0441"
 
-    .line 1144
+    .line 1334
     :goto_55
     return-object v0
 
-    .line 1133
+    .line 1323
     :cond_56
     const-string v0, "today"
 
     goto :goto_55
 
-    .line 1135
+    .line 1325
     :cond_59
     if-ne v2, v1, :cond_74
 
-    .line 1136
+    .line 1326
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -571,13 +579,13 @@
 
     goto :goto_64
 
-    .line 1138
+    .line 1328
     :cond_74
     add-int/lit8 v1, v1, 0x1
 
     if-ne v2, v1, :cond_91
 
-    .line 1139
+    .line 1329
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -606,7 +614,7 @@
 
     goto :goto_81
 
-    .line 1141
+    .line 1331
     :cond_91
     const/16 v1, 0x8
 
@@ -650,7 +658,7 @@
 
     aput-object v2, v1, v8
 
-    .line 1142
+    .line 1332
     const/16 v2, 0x8
 
     new-array v2, v2, [Ljava/lang/String;
@@ -693,12 +701,12 @@
 
     aput-object v4, v2, v8
 
-    .line 1143
+    .line 1333
     invoke-virtual {v0, v8}, Ljava/util/Calendar;->get(I)I
 
     move-result v0
 
-    .line 1144
+    .line 1334
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V

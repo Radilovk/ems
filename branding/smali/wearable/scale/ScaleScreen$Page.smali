@@ -1445,9 +1445,11 @@
 
     iget-boolean v3, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->male:Z
 
-    iget v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->heightCm:I
+    iget v4, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->age:I
 
-    invoke-static {v2, v3, v4}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zones(Lorg/json/JSONObject;ZI)[Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;
+    iget v5, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->heightCm:I
+
+    invoke-static {v2, v3, v4, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zones(Lorg/json/JSONObject;ZII)[Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;
 
     move-result-object v2
 
@@ -1524,15 +1526,15 @@
     invoke-direct {v2, v0}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->draw(Landroid/graphics/Canvas;)V
-    :try_end_83
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_83} :catch_84
+    :try_end_85
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_85} :catch_86
 
     .line 1025
-    :goto_83
+    :goto_85
     return-object v0
 
     .line 1023
-    :catch_84
+    :catch_86
     move-exception v0
 
     .line 1024
@@ -1543,7 +1545,7 @@
     .line 1025
     const/4 v0, 0x0
 
-    goto :goto_83
+    goto :goto_85
 .end method
 
 .method build()V
@@ -15071,7 +15073,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_391
+    if-eqz v4, :cond_395
 
     const-string v4, "\u2014"
 
@@ -15085,7 +15087,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_39d
+    if-eqz v5, :cond_3a1
 
     sget v5, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
@@ -15151,11 +15153,15 @@
 
     move-object/from16 v0, p0
 
-    iget v5, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->heightCm:I
+    iget v5, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->age:I
+
+    move-object/from16 v0, p0
+
+    iget v7, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->heightCm:I
 
     move-object/from16 v0, p1
 
-    invoke-static {v0, v4, v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zones(Lorg/json/JSONObject;ZI)[Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;
+    invoke-static {v0, v4, v5, v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zones(Lorg/json/JSONObject;ZII)[Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;
 
     move-result-object v4
 
@@ -15278,7 +15284,7 @@
     move-result-object v8
 
     .line 892
-    if-eqz p1, :cond_3c7
+    if-eqz p1, :cond_3cb
 
     const-string v4, "fat"
 
@@ -15291,7 +15297,7 @@
     move-result-wide v4
 
     .line 893
-    :goto_154
+    :goto_158
     const/4 v6, 0x4
 
     new-array v13, v6, [[Ljava/lang/Object;
@@ -15321,11 +15327,11 @@
 
     move-result v6
 
-    if-eqz v6, :cond_3cb
+    if-eqz v6, :cond_3cf
 
     const-string v6, "\u2014"
 
-    :goto_170
+    :goto_174
     aput-object v6, v15, v16
 
     const/4 v6, 0x2
@@ -15376,7 +15382,7 @@
 
     const/4 v7, 0x1
 
-    if-eqz p1, :cond_3e8
+    if-eqz p1, :cond_3ec
 
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -15414,7 +15420,7 @@
 
     move-result-object v4
 
-    :goto_1c2
+    :goto_1c6
     aput-object v4, v6, v7
 
     const/4 v4, 0x2
@@ -15543,7 +15549,7 @@
 
     const/4 v5, 0x1
 
-    if-eqz p1, :cond_3ec
+    if-eqz p1, :cond_3f0
 
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -15575,13 +15581,13 @@
 
     move-result-object v4
 
-    :goto_25c
+    :goto_260
     aput-object v4, v7, v5
 
     const/4 v14, 0x2
 
     .line 901
-    if-eqz p1, :cond_3f0
+    if-eqz p1, :cond_3f4
 
     const-string v4, "water"
 
@@ -15595,7 +15601,7 @@
 
     move-result-wide v4
 
-    :goto_26d
+    :goto_271
     move-object/from16 v0, p0
 
     iget-boolean v15, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->male:Z
@@ -15629,7 +15635,7 @@
 
     const/4 v5, 0x1
 
-    if-eqz p1, :cond_3f4
+    if-eqz p1, :cond_3f8
 
     const-string v4, "visc"
 
@@ -15643,13 +15649,13 @@
 
     move-result-object v4
 
-    :goto_297
+    :goto_29b
     aput-object v4, v7, v5
 
     const/4 v14, 0x2
 
     .line 904
-    if-eqz p1, :cond_3f8
+    if-eqz p1, :cond_3fc
 
     const-string v4, "visc"
 
@@ -15663,7 +15669,7 @@
 
     move-result-wide v4
 
-    :goto_2a8
+    :goto_2ac
     invoke-static {v4, v5, v8}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->visceralNorm(D[Ljava/lang/String;)Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;
 
     move-result-object v4
@@ -15677,10 +15683,10 @@
 
     move v8, v4
 
-    :goto_2b2
+    :goto_2b6
     const/4 v4, 0x2
 
-    if-ge v8, v4, :cond_425
+    if-ge v8, v4, :cond_429
 
     .line 907
     move-object/from16 v0, p0
@@ -15701,10 +15707,10 @@
 
     move v7, v4
 
-    :goto_2c4
+    :goto_2c8
     const/4 v4, 0x2
 
-    if-ge v7, v4, :cond_40f
+    if-ge v7, v4, :cond_413
 
     .line 910
     mul-int/lit8 v4, v8, 0x2
@@ -15726,7 +15732,7 @@
     move-result v16
 
     .line 913
-    if-ltz v16, :cond_3fc
+    if-ltz v16, :cond_400
 
     iget-object v5, v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;->colors:[I
 
@@ -15735,7 +15741,7 @@
     move v6, v5
 
     .line 914
-    :goto_2dc
+    :goto_2e0
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->a:Landroid/app/Activity;
@@ -15835,13 +15841,13 @@
 
     iget-object v15, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->a:Landroid/app/Activity;
 
-    if-ltz v16, :cond_401
+    if-ltz v16, :cond_405
 
     iget-object v5, v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;->names:[Ljava/lang/String;
 
     aget-object v5, v5, v16
 
-    :goto_340
+    :goto_344
     const/high16 v16, 0x41800000    # 16.0f
 
     const/16 v18, 0x1
@@ -15911,11 +15917,11 @@
     invoke-direct {v5, v4, v6, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     .line 925
-    if-nez v7, :cond_405
+    if-nez v7, :cond_409
 
     const/4 v4, 0x0
 
-    :goto_385
+    :goto_389
     iput v4, v5, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
     .line 926
@@ -15928,10 +15934,10 @@
 
     move v7, v4
 
-    goto/16 :goto_2c4
+    goto/16 :goto_2c8
 
     .line 877
-    :cond_391
+    :cond_395
     iget-wide v4, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->physicalAge:D
 
     invoke-static {v4, v5}, Ljava/lang/Math;->round(D)J
@@ -15945,7 +15951,7 @@
     goto/16 :goto_96
 
     .line 878
-    :cond_39d
+    :cond_3a1
     iget-wide v14, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->physicalAge:D
 
     move-object/from16 v0, p0
@@ -15960,14 +15966,14 @@
 
     cmpg-double v5, v14, v16
 
-    if-gtz v5, :cond_3b0
+    if-gtz v5, :cond_3b4
 
     sget v5, Lcom/isaigu/gymapp/widget/XemsUi;->GO_TEXT:I
 
     goto/16 :goto_a2
 
     .line 879
-    :cond_3b0
+    :cond_3b4
     iget-wide v14, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->physicalAge:D
 
     move-object/from16 v0, p0
@@ -15982,25 +15988,25 @@
 
     cmpl-double v5, v14, v16
 
-    if-ltz v5, :cond_3c3
+    if-ltz v5, :cond_3c7
 
     sget v5, Lcom/isaigu/gymapp/widget/XemsUi;->AMBER:I
 
     goto/16 :goto_a2
 
-    :cond_3c3
+    :cond_3c7
     sget v5, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
 
     goto/16 :goto_a2
 
     .line 892
-    :cond_3c7
+    :cond_3cb
     const-wide/high16 v4, 0x7ff8000000000000L    # Double.NaN
 
-    goto/16 :goto_154
+    goto/16 :goto_158
 
     .line 894
-    :cond_3cb
+    :cond_3cf
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -16027,54 +16033,54 @@
 
     move-result-object v6
 
-    goto/16 :goto_170
+    goto/16 :goto_174
 
     .line 896
-    :cond_3e8
-    const-string v4, "\u2014"
-
-    goto/16 :goto_1c2
-
-    .line 900
     :cond_3ec
     const-string v4, "\u2014"
 
-    goto/16 :goto_25c
+    goto/16 :goto_1c6
 
-    .line 901
+    .line 900
     :cond_3f0
-    const-wide/high16 v4, 0x7ff8000000000000L    # Double.NaN
-
-    goto/16 :goto_26d
-
-    .line 903
-    :cond_3f4
     const-string v4, "\u2014"
 
-    goto/16 :goto_297
+    goto/16 :goto_260
 
-    .line 904
-    :cond_3f8
+    .line 901
+    :cond_3f4
     const-wide/high16 v4, 0x7ff8000000000000L    # Double.NaN
 
-    goto/16 :goto_2a8
+    goto/16 :goto_271
+
+    .line 903
+    :cond_3f8
+    const-string v4, "\u2014"
+
+    goto/16 :goto_29b
+
+    .line 904
+    :cond_3fc
+    const-wide/high16 v4, 0x7ff8000000000000L    # Double.NaN
+
+    goto/16 :goto_2ac
 
     .line 913
-    :cond_3fc
+    :cond_400
     sget v5, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
     move v6, v5
 
-    goto/16 :goto_2dc
+    goto/16 :goto_2e0
 
     .line 919
-    :cond_401
+    :cond_405
     const-string v5, ""
 
-    goto/16 :goto_340
+    goto/16 :goto_344
 
     .line 925
-    :cond_405
+    :cond_409
     const/high16 v4, 0x41400000    # 12.0f
 
     move-object/from16 v0, p0
@@ -16083,19 +16089,19 @@
 
     move-result v4
 
-    goto/16 :goto_385
+    goto/16 :goto_389
 
     .line 928
-    :cond_40f
+    :cond_413
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->a:Landroid/app/Activity;
 
-    if-nez v8, :cond_422
+    if-nez v8, :cond_426
 
     const/4 v4, 0x0
 
-    :goto_416
+    :goto_41a
     invoke-static {v5, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v4
@@ -16107,16 +16113,16 @@
 
     move v8, v4
 
-    goto/16 :goto_2b2
+    goto/16 :goto_2b6
 
     .line 928
-    :cond_422
+    :cond_426
     const/16 v4, 0xc
 
-    goto :goto_416
+    goto :goto_41a
 
     .line 931
-    :cond_425
+    :cond_429
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->a:Landroid/app/Activity;
@@ -16258,7 +16264,7 @@
 
     move-result v7
 
-    if-eqz v7, :cond_532
+    if-eqz v7, :cond_536
 
     .line 943
     move-object/from16 v0, p0
@@ -16280,7 +16286,7 @@
     invoke-virtual {v6, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 949
-    :goto_4c1
+    :goto_4c5
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v7, 0x0
@@ -16332,7 +16338,7 @@
 
     new-array v8, v4, [I
 
-    fill-array-data v8, :array_636
+    fill-array-data v8, :array_63a
 
     .line 956
     const/4 v4, 0x0
@@ -16368,12 +16374,12 @@
 
     move v5, v4
 
-    :goto_510
+    :goto_514
     invoke-interface {v10}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v4
 
-    if-eqz v4, :cond_521
+    if-eqz v4, :cond_525
 
     invoke-interface {v10}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -16386,10 +16392,10 @@
 
     const/4 v13, 0x2
 
-    if-lt v5, v13, :cond_570
+    if-lt v5, v13, :cond_574
 
     .line 977
-    :cond_521
+    :cond_525
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->a:Landroid/app/Activity;
@@ -16409,7 +16415,7 @@
     return-object v9
 
     .line 945
-    :cond_532
+    :cond_536
     const-string v7, "\u041c\u0430\u0437\u043d\u0438\u043d\u0438"
 
     const-string v8, "Fat"
@@ -16472,10 +16478,10 @@
 
     invoke-virtual {v6, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    goto/16 :goto_4c1
+    goto/16 :goto_4c5
 
     .line 961
-    :cond_570
+    :cond_574
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->a:Landroid/app/Activity;
@@ -16566,11 +16572,11 @@
 
     iget-object v15, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->a:Landroid/app/Activity;
 
-    if-eqz v11, :cond_62d
+    if-eqz v11, :cond_631
 
     iget-object v5, v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;->titleBg:Ljava/lang/String;
 
-    :goto_5ca
+    :goto_5ce
     const/high16 v16, 0x41880000    # 17.0f
 
     sget v17, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
@@ -16594,11 +16600,11 @@
 
     iget-object v5, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->a:Landroid/app/Activity;
 
-    if-eqz v11, :cond_630
+    if-eqz v11, :cond_634
 
     iget-object v4, v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;->textBg:Ljava/lang/String;
 
-    :goto_5e5
+    :goto_5e9
     const/high16 v15, 0x41700000    # 15.0f
 
     sget v16, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
@@ -16663,11 +16669,11 @@
 
     const/4 v4, 0x1
 
-    if-ne v6, v4, :cond_633
+    if-ne v6, v4, :cond_637
 
     const/4 v4, 0x0
 
-    :goto_623
+    :goto_627
     invoke-static {v5, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v4
@@ -16677,28 +16683,28 @@
     move v5, v6
 
     .line 976
-    goto/16 :goto_510
+    goto/16 :goto_514
 
     .line 970
-    :cond_62d
+    :cond_631
     iget-object v5, v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;->titleEn:Ljava/lang/String;
 
-    goto :goto_5ca
+    goto :goto_5ce
 
     .line 971
-    :cond_630
+    :cond_634
     iget-object v4, v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;->textEn:Ljava/lang/String;
 
-    goto :goto_5e5
+    goto :goto_5e9
 
     .line 975
-    :cond_633
+    :cond_637
     const/16 v4, 0xc
 
-    goto :goto_623
+    goto :goto_627
 
     .line 955
-    :array_636
+    :array_63a
     .array-data 4
         -0xdd3aa2
         -0xc74208
@@ -17544,11 +17550,15 @@
 
     move-object/from16 v0, p0
 
-    iget v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->heightCm:I
+    iget v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->age:I
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->heightCm:I
 
     move-object/from16 v0, p1
 
-    invoke-static {v0, v2, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zones(Lorg/json/JSONObject;ZI)[Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;
+    invoke-static {v0, v2, v3, v4}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zones(Lorg/json/JSONObject;ZII)[Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;
 
     move-result-object v13
 
@@ -17561,8 +17571,8 @@
 
     move v9, v2
 
-    :goto_198
-    if-ge v9, v15, :cond_238
+    :goto_19c
+    if-ge v9, v15, :cond_23c
 
     aget v2, v14, v9
 
@@ -17590,13 +17600,13 @@
 
     iget-object v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->a:Landroid/app/Activity;
 
-    if-eqz v10, :cond_233
+    if-eqz v10, :cond_237
 
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zoneBg(I)Ljava/lang/String;
 
     move-result-object v2
 
-    :goto_1b7
+    :goto_1bb
     const/high16 v4, 0x41700000    # 15.0f
 
     sget v5, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
@@ -17723,18 +17733,18 @@
 
     move v9, v2
 
-    goto/16 :goto_198
+    goto/16 :goto_19c
 
     .line 1078
-    :cond_233
+    :cond_237
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zoneEn(I)Ljava/lang/String;
 
     move-result-object v2
 
-    goto :goto_1b7
+    goto :goto_1bb
 
     .line 1086
-    :cond_238
+    :cond_23c
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->a:Landroid/app/Activity;

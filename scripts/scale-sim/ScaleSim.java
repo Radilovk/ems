@@ -588,11 +588,15 @@ public final class ScaleSim {
             }
             System.out.println(sb);
             ok("detail has the apps' values (≥ 19 rows)", rows.size() >= 19);
-            ScaleDetail.Zone[] zs = ScaleDetail.zones(e, true, 175);
-            double[] fd = {167.8, 95.2, 92.2, 132.7, 132.4};   // Fitdays: trunk, LA, RA, LL, RL
+            ScaleDetail.Zone[] zs = ScaleDetail.zones(e, true, 40, 175);
+            StringBuilder zb = new StringBuilder("  zones fat % of own standard (Fitdays BMI-22: 168 95 92 133 132):");
             for (int i = 0; i < 5; i++) {
-                eq("zone fat % of standard ≈ Fitdays " + i, zs[i].fatPct, fd[i], 8);
+                zb.append(" ").append(Math.round(zs[i].fatPct)).append(" ×").append(r1(zs[i].fatShare));
             }
+            System.out.println(zb + " · band " + Math.round(zs[0].fatLo) + "–" + Math.round(zs[0].fatHi));
+            ok("owner at normal fat: trunk not 'high' against his own body (Fitdays 168 %)",
+                    zs[ScaleProtocol.TRUNK].fatStatus == ScaleDetail.S_STD && zs[ScaleProtocol.TRUNK].fatPct < 120);
+            ok("zone band from Gallagher: 100 % inside, top > 130 %", zs[0].fatLo < 100 && zs[0].fatHi > 130);
             ScaleDetail.Control c = ScaleDetail.control(e, true, 40, 175);
             System.out.println("  control: healthy " + r1(c.target) + " kg · total " + r1(c.total) + " · fat "
                     + r1(c.fat) + " · muscle " + r1(c.muscle) + " (Fitdays 77.7 / −3.7 by BMI 22)");
@@ -623,13 +627,15 @@ public final class ScaleSim {
             ok("ECW only from two real frequencies", Double.isNaN(ScaleDetail.ecwPct(sw)));
             for (ScaleDetail.Metric x : ms) {
                 if (x.key.equals("obes")) {
-                    ok("athletic owner: obesity degree > 110 % is not an alarm (fat normal)", x.value > 110
-                            && x.status == ScaleDetail.S_STD);
+                    System.out.println("  obes " + Math.round(x.value) + " % · " + x.subBg);
+                    ok("athletic owner: weight ≈ his own standard (85–115 %), normal, bar agrees", x.value > 85
+                            && x.value < 115 && x.status == ScaleDetail.S_STD && x.norm != null
+                            && x.norm.sector() == 2);
                 }
             }
             try {   // Unique Health's sheet of the owner's PS577 weigh-in, 02.12.2026 20:05 (male 40, 175 cm, 81.85 kg)
                 org.json.JSONObject uh = new org.json.JSONObject().put("w", 81.85);
-                eq("obesity degree = Unique Health 121 %", ScaleDetail.obesity(uh, true, 175), 121, 0.6);
+                eq("obesity degree = Unique Health 121 %", ScaleDetail.obesity(uh, true, 40, 175), 121, 0.6);
                 eq("standard weight = their ideal 67.4 kg", ScaleBody.stdWeight(175, true), 67.4, 0.05);
                 eq("their BMR 1992 = Katch–McArdle on their FFM 75.1", 370 + 21.6 * 75.1, 1992, 1);
             } catch (org.json.JSONException x) {
@@ -1417,11 +1423,14 @@ public final class ScaleSim {
                 && java.util.Collections.max(lr) < 0.90);
         try {
             org.json.JSONObject e = ScaleModel.entry(m, true, 40, 175, 1764700000000L, new ScaleModel.State());
-            ScaleDetail.Zone[] z = ScaleDetail.zones(e, true, 175);
-            ok("L real: fat sits in the trunk, not the arms (figure)", z[ScaleProtocol.TRUNK].fatStatus == ScaleDetail.S_HIGH
-                    && z[ScaleProtocol.LEFT_ARM].fatStatus == ScaleDetail.S_GOOD
-                    && z[ScaleProtocol.RIGHT_ARM].fatStatus == ScaleDetail.S_GOOD
-                    && z[ScaleProtocol.TRUNK].fatPct > z[ScaleProtocol.LEFT_LEG].fatPct);
+            ScaleDetail.Zone[] z = ScaleDetail.zones(e, true, 40, 175);
+            System.out.println("  L real zones: trunk " + Math.round(z[0].fatPct) + " % arms " + Math.round(z[1].fatPct)
+                    + "/" + Math.round(z[2].fatPct) + " legs " + Math.round(z[3].fatPct) + "/" + Math.round(z[4].fatPct));
+            ok("L real: 14 % body fat, visceral 3 → no zone high (was trunk 157 %)",
+                    (z[ScaleProtocol.TRUNK].fatStatus == ScaleDetail.S_STD
+                    || z[ScaleProtocol.TRUNK].fatStatus == ScaleDetail.S_GOOD)
+                    && z[ScaleProtocol.LEFT_LEG].fatStatus != ScaleDetail.S_HIGH
+                    && z[ScaleProtocol.LEFT_LEG].fatStatus != ScaleDetail.S_VERY_HIGH);
             boolean alarm = false;
             for (ScaleDetail.Row x : ScaleDetail.rows(e, true, 40, 175)) {
                 alarm |= (x.key.equals("bmi") || x.key.equals("obes") || x.key.equals("w"))

@@ -324,7 +324,7 @@ public final class ScaleExplain {
                 help = new StringBuilder();
         double fat = c.v("fat"), fatKg = c.m.optDouble("fatKg", Double.NaN);
         double target = ScaleDetail.fatTarget(c.male, c.age);
-        ScaleDetail.Zone[] z = ScaleDetail.zones(c.m, c.male, c.h);
+        ScaleDetail.Zone[] z = ScaleDetail.zones(c.m, c.male, c.age, c.h);
         int top = -1;
         for (int i = 0; i < 5; i++) {
             if (!Double.isNaN(z[i].fatPct) && (top < 0 || z[i].fatPct > z[top].fatPct)) {
@@ -366,7 +366,7 @@ public final class ScaleExplain {
                             + n0(z[top].fatPct) + " %). ",
                     "Relative to each zone's norm the most fat sits in " + SEG_EN[top] + " (" + n0(z[top].fatPct)
                             + " %). "));
-            if (top == ScaleProtocol.TRUNK && z[top].fatPct > 120 && !c.high("fat")) {
+            if (top == ScaleProtocol.TRUNK && z[top].fatShare > 1.15 && !c.high("fat")) {
                 rel.append(c.t("Общо мазнините са в норма, но трупът носи повече от своя дял — " + (c.male
                                 ? "при мъжете коремът е първото място, където мазнините се трупат, и последното, "
                                 + "откъдето слизат. " : "при жените след 40 мазнините се местят към корема. "),
@@ -557,9 +557,20 @@ public final class ScaleExplain {
                 you.append(c.t("Разлика: " + signed(-ct.total, " кг") + " спрямо него. ",
                         "Difference: " + signed(-ct.total, " kg") + " from it. "));
             }
+        } else if ("obes".equals(key)) {
+            double sw = ScaleDetail.stdWeightOf(c.m, c.male, c.age, c.h), ob = c.v("obes");
+            you.append(c.t("Теглото е " + n0(ob) + " % от стандартното за вас — " + n1(sw) + " кг: вашата "
+                            + "безмастна маса плюс мазнини в средата на здравословното за пол и възраст. ",
+                    "Weight is " + n0(ob) + " % of your standard — " + n1(sw) + " kg: your lean mass plus fat at "
+                            + "the middle of the healthy range for sex and age. "));
+            you.append(c.t("Таблицата на кантарите (ИТМ " + (c.male ? "22" : "21") + ") дава "
+                            + n1(ScaleBody.stdWeight(c.h, c.male)) + " кг за всеки с този ръст — тя не знае колко "
+                            + "мускули носите, затова мускулест човек при нея винаги е „над нормата“. ",
+                    "The scales' table (BMI " + (c.male ? "22" : "21") + ") gives " + n1(ScaleBody.stdWeight(c.h,
+                            c.male)) + " kg to anyone this tall — it does not know your muscle, so a muscular "
+                            + "person is always \"over the norm\" by it. "));
         } else {
-            you.append(c.t("ИТМ " + n1(bmi) + " и тегло " + n0(c.v("obes")) + " % от стандартното за ръста. ",
-                    "BMI " + n1(bmi) + " and weight " + n0(c.v("obes")) + " % of the standard for the height. "));
+            you.append(c.t("ИТМ " + n1(bmi) + ". ", "BMI " + n1(bmi) + ". "));
             if (bmi >= 25 && fatOk) {
                 you.append(c.t("По таблицата това е „над нормата“, но мазнините ви са нормални — излишъкът е мускул. "
                                 + "Затова тук не е оцветено като проблем. ",

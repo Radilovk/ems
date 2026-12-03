@@ -284,7 +284,7 @@ public final class ScaleShare {
         h.append("<div class=card><h2>").append(esc(tr("Сегментен анализ", "Segmental analysis"))).append("</h2><table class=zt><tr><th></th><th>")
                 .append(esc(tr("Мазнини", "Fat"))).append("</th><th>").append(esc(tr("Мускулна маса", "Muscle mass")))
                 .append("</th></tr>");
-        ScaleDetail.Zone[] zs = ScaleDetail.zones(m, male, heightCm);
+        ScaleDetail.Zone[] zs = ScaleDetail.zones(m, male, age, heightCm);
         for (int seg : ScaleDetail.ORDER) {
             ScaleDetail.Zone z = zs[seg];
             h.append("<tr><td>").append(esc(bg ? ScaleDetail.zoneBg(seg) : ScaleDetail.zoneEn(seg))).append("</td>")

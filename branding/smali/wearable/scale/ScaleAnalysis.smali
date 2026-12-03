@@ -240,7 +240,7 @@
     .line 92
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->m:Lorg/json/JSONObject;
 
-    invoke-static {v0, p4, p6}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zones(Lorg/json/JSONObject;ZI)[Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;
+    invoke-static {v0, p4, p5, p6}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zones(Lorg/json/JSONObject;ZII)[Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;
 
     move-result-object v0
 
@@ -1338,7 +1338,7 @@
     .line 447
     if-eq p1, v3, :cond_56
 
-    if-ne p1, v4, :cond_195
+    if-ne p1, v4, :cond_193
 
     :cond_56
     move v0, v3
@@ -1362,7 +1362,7 @@
 
     iget-boolean v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->bg:Z
 
-    if-eqz v2, :cond_198
+    if-eqz v2, :cond_196
 
     invoke-static {p1}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zoneBg(I)Ljava/lang/String;
 
@@ -1380,7 +1380,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_19e
+    if-eqz v2, :cond_19c
 
     const-string v2, "\u2014"
 
@@ -1430,7 +1430,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_1a6
+    if-eqz v2, :cond_1a4
 
     const-string v2, "\u2014"
 
@@ -1512,11 +1512,9 @@
     .line 462
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fBar2:Lcom/isaigu/gymapp/wearable/scale/ScaleViews$NormBar;
 
-    iget-wide v8, v6, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatPct:D
-
     iget-boolean v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->bg:Z
 
-    invoke-static {v8, v9, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zoneFatNorm(DZ)Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;
+    invoke-static {v6, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zoneFatNorm(Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;Z)Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;
 
     move-result-object v1
 
@@ -1526,15 +1524,15 @@
     const-string v1, ""
 
     .line 464
-    if-eqz p1, :cond_1dd
+    if-eqz p1, :cond_1db
 
     .line 465
-    if-ne p1, v3, :cond_1c7
+    if-ne p1, v3, :cond_1c5
 
     move v0, v4
 
     .line 468
-    :goto_10e
+    :goto_10c
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->zones:[Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;
 
     aget-object v0, v2, v0
@@ -1546,7 +1544,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_1e0
+    if-nez v0, :cond_1de
 
     iget-wide v8, v6, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musKg:D
 
@@ -1554,7 +1552,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_1e0
+    if-nez v0, :cond_1de
 
     iget-wide v8, v6, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musKg:D
 
@@ -1566,7 +1564,7 @@
 
     cmpl-double v0, v8, v10
 
-    if-lez v0, :cond_1e0
+    if-lez v0, :cond_1de
 
     .line 470
     iget-wide v0, v6, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musKg:D
@@ -1625,7 +1623,7 @@
 
     cmpl-double v0, v0, v4
 
-    if-ltz v0, :cond_1d4
+    if-ltz v0, :cond_1d2
 
     const-string v0, " \u2014 \u043d\u0430\u0434 \u043d\u043e\u0440\u043c\u0430\u0442\u0430 (\u0434\u043e 6 %)."
 
@@ -1636,7 +1634,7 @@
     move-result-object v0
 
     .line 473
-    :goto_16c
+    :goto_16a
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -1646,7 +1644,7 @@
     move-result-object v0
 
     .line 478
-    :goto_174
+    :goto_172
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->fWhat:Landroid/widget/TextView;
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -1681,14 +1679,14 @@
 
     goto/16 :goto_a
 
-    :cond_195
+    :cond_193
     move v0, v1
 
     .line 447
     goto/16 :goto_57
 
     .line 449
-    :cond_198
+    :cond_196
     invoke-static {p1}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zoneEn(I)Ljava/lang/String;
 
     move-result-object v2
@@ -1696,7 +1694,7 @@
     goto/16 :goto_6e
 
     .line 450
-    :cond_19e
+    :cond_19c
     iget-wide v8, v6, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musKg:D
 
     invoke-static {v8, v9}, Lcom/isaigu/gymapp/wearable/scale/ScaleAnalysis;->one(D)Ljava/lang/String;
@@ -1706,7 +1704,7 @@
     goto/16 :goto_7d
 
     .line 453
-    :cond_1a6
+    :cond_1a4
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -1740,29 +1738,29 @@
     goto/16 :goto_af
 
     .line 465
-    :cond_1c7
-    if-ne p1, v4, :cond_1cc
+    :cond_1c5
+    if-ne p1, v4, :cond_1ca
 
     move v0, v3
 
     .line 466
-    goto/16 :goto_10e
+    goto/16 :goto_10c
 
-    :cond_1cc
-    if-ne p1, v5, :cond_1d1
+    :cond_1ca
+    if-ne p1, v5, :cond_1cf
 
     const/4 v0, 0x4
 
-    goto/16 :goto_10e
+    goto/16 :goto_10c
 
-    :cond_1d1
+    :cond_1cf
     move v0, v5
 
     .line 467
-    goto/16 :goto_10e
+    goto/16 :goto_10c
 
     .line 473
-    :cond_1d4
+    :cond_1d2
     const-string v0, " \u2014 \u0432 \u043d\u043e\u0440\u043c\u0430\u0442\u0430."
 
     const-string v1, " \u2014 within normal."
@@ -1771,18 +1769,18 @@
 
     move-result-object v0
 
-    goto :goto_16c
+    goto :goto_16a
 
     .line 476
-    :cond_1dd
+    :cond_1db
     const-string v0, ""
 
-    goto :goto_174
+    goto :goto_172
 
-    :cond_1e0
+    :cond_1de
     move-object v0, v1
 
-    goto :goto_174
+    goto :goto_172
 .end method
 
 .method footer()V

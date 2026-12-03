@@ -250,6 +250,16 @@ The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, n
   at the **middle** of the healthy fat range (16.5 % for a man of 40–59), so a lean, healthy body was told to gain
   fat. Now `fatAim`: inside the range the fat % stays as it is (gap 0 → "в норма"), below it only up to the lower
   edge, above it down to the middle as before. Test `ScaleSim.healthyAim()`.
+- **Norms against THIS body, not a BMI-22 body (1.1.631-ai).** Owner (♂ 40, 175 cm, 82 kg, 14 % fat, visceral 3):
+  "weight 122 % of a 67 kg standard" and "trunk fat 157 % — elevated". Both came from the vendors' reference body
+  (BMI 22 weight, 15 % fat, trunk share ~43 %), which puts every muscular man over the norm.
+  - `stdWeightOf` = own lean mass (≥ FFMI floor) / (1 − middle of Gallagher's healthy fat range); "Тегло спрямо
+    стандарта" = weight / it, bands = Gallagher's fat edges in the same terms (`obesityEdges`), status = bar sector
+    (no more red bar + "Норма"). BMI 22 kept in the sub-line; weight-only readings fall back to it.
+  - `zones(m, male, age, h)`: zone % = (zone's share of the segments' fat ÷ typical DXA share, Kelly 2009: ♂ trunk
+    .55 / arm .06 / leg .165, ♀ .45 / .08 / .195) × (body fat ÷ its standard). Band `fatLo/Hi/Vh` from Gallagher
+    (♂ 40–59: 63–143 %, high to 197 %). `Zone.fatShare` drives the "trunk carries more than its share" text (> 1.15).
+    Owner now: trunk 83–105 %, legs ~82–108 %, arms ~50 % (lean), weight 101 %.
 - **The log on the server (1.1.621-ai):** a scale page that closes after a link without a result (or any Lefu link)
   sends the scale's log to `POST /v1/devlog` (`ScaleLogSend`, kind `scale`) → D1 `device_log`, 14 days. Live after
   the server deploys (merge to main).

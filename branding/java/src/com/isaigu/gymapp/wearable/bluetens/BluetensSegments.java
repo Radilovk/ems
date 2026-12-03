@@ -99,12 +99,102 @@ public final class BluetensSegments {
 
     /**
      * Tablet ms to send {@code >ssta} so the boundary plays when it is heard.
-     * @param heardNow   song ms heard at {@code now}
-     * @param padHalfRtt how long a command takes to act on the pad (half its round trip)
-     * @param trimMs     the trainer's trim (+ = impulses later)
+     * @param heardNow  song ms heard at {@code now}
+     * @param padDelay  how long after the write the pad's file starts ({@link Delay}, else half its round trip)
+     * @param trimMs    a fixed shift (+ = impulses later); 0 — nothing is set by hand
      */
-    public static double sendAt(double now, double heardNow, double boundary, int padHalfRtt, int trimMs) {
-        return now + (boundary - heardNow) - PREROLL_MS - padHalfRtt + trimMs;
+    public static double sendAt(double now, double heardNow, double boundary, int padDelay, int trimMs) {
+        return now + (boundary - heardNow) - PREROLL_MS - padDelay + trimMs;
+    }
+
+    /**
+     * The pad's own start delay, measured while it plays — nobody sets it by hand (owner, 2026-12-03: "they must set
+     * themselves"). After a {@code >ssta} written at tablet ms S the file starts at S + D; the pad's {@code >stat}
+     * counts whole seconds of it, so its tick turns j at S + D + 1000·j. A {@code >stat} that acts on the pad at
+     * moment m (written + half the round trip) and says tick ≥ j means D ≤ m − S − 1000·j, else D > that. Probes
+     * placed around the expected turn ({@link #probeOffset}) close in on D; the value with the fewest contradicting
+     * probes is taken. If the tick does not follow the file's start (the probes contradict each other), it is not used.
+     */
+    public static final class Delay {
+        static final int WINDOW = 40, MIN_PROBES = 12, MAX_MS = 400;
+        final int[] x = new int[WINDOW];
+        final boolean[] passed = new boolean[WINDOW];
+        int head;
+        public int n, probes;
+        /** The current estimate (also where the next probes go), ms; its contradicting probes; usable for starts. */
+        public int ms = -1;
+        public int wrong;
+        public boolean usable;
+        /** Measured on this pad before (kept by the tablet): planned with until this session's own holds. */
+        public int seed = -1;
+
+        /** One probe: {@code atMs} = its moment − the start's write − 1000·j; {@code turned} = tick ≥ j. */
+        public void add(int atMs, boolean turned) {
+            x[head] = atMs;
+            passed[head] = turned;
+            head = (head + 1) % WINDOW;
+            n = Math.min(WINDOW, n + 1);
+            probes++;
+            solve();
+        }
+
+        void solve() {
+            int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
+            for (int i = 0; i < n; i++) {
+                lo = Math.min(lo, x[i]);
+                hi = Math.max(hi, x[i]);
+            }
+            int bestErr = Integer.MAX_VALUE, from = 0, to = 0;
+            for (int d = lo - 60; d <= hi + 60; d += 2) {
+                int e = 0;
+                for (int i = 0; i < n; i++) {
+                    if (passed[i] ? d > x[i] : d <= x[i]) {
+                        e++;
+                    }
+                }
+                if (e < bestErr) {
+                    bestErr = e;
+                    from = d;
+                    to = d;
+                } else if (e == bestErr && to == d - 2) {
+                    to = d;
+                }
+            }
+            boolean both = false, any = false, first = n > 0 && passed[0];
+            for (int i = 0; i < n; i++) {
+                any = true;
+                both |= passed[i] != first;
+            }
+            ms = (from + to) / 2;
+            wrong = bestErr;
+            // the far probes (a third of a second off the turn) must all agree: a tick that does not follow the
+            // file's start contradicts them as often as not
+            int far = 0, farWrong = 0;
+            for (int i = 0; i < n; i++) {
+                if (Math.abs(x[i] - ms) >= 150) {
+                    far++;
+                    farWrong += passed[i] == (ms <= x[i]) ? 0 : 1;
+                }
+            }
+            usable = any && both && n >= MIN_PROBES && bestErr * 100 <= 25 * n && to - from <= 80
+                    && far >= 2 && farWrong == 0 && ms >= 0 && ms <= MAX_MS;
+        }
+
+        /** The delay to plan with: the measured one once it holds, else half the round trip. */
+        public int plan(int halfRtt) {
+            return usable ? ms : seed >= 0 ? seed : halfRtt;
+        }
+
+        /** Where the probes are centred: the estimate once there are probes, else what is planned with. */
+        public int centre(int halfRtt) {
+            return n > 0 ? ms : plan(halfRtt);
+        }
+
+        /** Where the next probe goes around the expected turn (ms): close in, both sides, a little jitter. */
+        public int probeOffset() {
+            int[] o = {-45, 20, -15, 300, 45, 0, -30, -300, 30, -5};
+            return o[probes % o.length] + (probes * 7) % 9 - 4;
+        }
     }
 
     /** The strength under the person's maximum from how loud the music is (felt level 0..100): 55–100 %. */

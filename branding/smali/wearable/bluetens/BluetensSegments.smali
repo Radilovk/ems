@@ -3,6 +3,14 @@
 .source "BluetensSegments.java"
 
 
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/isaigu/gymapp/wearable/bluetens/BluetensSegments$Delay;
+    }
+.end annotation
+
+
 # static fields
 .field public static final FIRST_MS:I = 0x9c4
 
@@ -397,14 +405,14 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 112
+    .line 202
     if-gt p1, v0, :cond_4
 
-    .line 116
+    .line 206
     :goto_3
     return v0
 
-    .line 115
+    .line 205
     :cond_4
     const v1, 0x3f0ccccd    # 0.55f
 
@@ -426,7 +434,7 @@
 
     add-float/2addr v1, v2
 
-    .line 116
+    .line 206
     int-to-float v2, p1
 
     mul-float/2addr v1, v2

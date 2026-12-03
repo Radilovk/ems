@@ -292,8 +292,18 @@ pad plays on its own clock. `BluetensSegments` (pure Java, test `scripts/blueten
   `XQZ` (from 2.5 s ahead to the next boundary) is made, sent and started; a near boundary needs no bridge. A
   gapless chained item: its first segment is started at the current item's end.
 - **Strength:** the person's maximum (the music's dynamics are inside the files); paused / out of step = 1.
-- **Trim** ("Импулсът спрямо звука", ±300 ms in 10 ms) moves every next start; kept in `groove_trim`.
-- Limits: ±~15 ms start jitter (BLE), a ~100 ms dip at each start (placed in quiet), ~2.5 s to rejoin after a move.
+- **No hand trim** (owner, 2026-12-03: "they must set themselves — no manual sync"). The pad's own start delay
+  (write of `>ssta` → its file starts) is **measured while it plays** (`BluetensSegments.Delay`): the pad's `>stat`
+  tick counts whole seconds of the running file, so it turns at start + delay + 1000·j. About once a second, in the
+  quiet between starts and uploads, a silent `>stat` is placed just around the expected turn (and now and then
+  ±300 ms off it); each answer says "turned / not yet" → the delay with the fewest contradictions. Used once ≥ 12
+  probes agree and every far probe agrees (a tick that does not follow the start is then refused, and half the round
+  trip stays); kept per pad (`bt_delay_<mac>`) as the next session's starting value. Log: "♪ сам такт: файлът тръгва
+  N ms след командата". Test (`SegSim`): ±25 ms BLE noise → within ~12 ms after 30 probes.
+- The music side needs nothing: a file's clock is the player's own presentation stamp (output latency included).
+  YouTube: its time less the measured sound delay.
+- Limits: ±~15 ms start jitter (BLE), a ~100 ms dip at each start (placed in quiet), ~2.5 s to rejoin after a move;
+  the one thing not measurable from the tablet is the uplink half of a BLE round trip (taken as half of it).
 
 ## Notes
 - Legal: talking to the device for interoperability is normally allowed; copying the vendor's programs or app

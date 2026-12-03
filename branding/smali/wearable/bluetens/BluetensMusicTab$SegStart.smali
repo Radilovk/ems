@@ -34,25 +34,25 @@
     .registers 6
 
     .prologue
-    .line 2534
+    .line 2613
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2535
+    .line 2614
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$SegStart;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
-    .line 2536
+    .line 2615
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$SegStart;->p:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
 
-    .line 2537
+    .line 2616
     iput-object p3, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$SegStart;->file:Ljava/lang/String;
 
-    .line 2538
+    .line 2617
     iput p4, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$SegStart;->seg:I
 
-    .line 2539
+    .line 2618
     iput p5, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$SegStart;->tok:I
 
-    .line 2540
+    .line 2619
     return-void
 .end method
 
@@ -62,7 +62,7 @@
     .registers 6
 
     .prologue
-    .line 2544
+    .line 2623
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$SegStart;->m:Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab$SegStart;->p:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
@@ -75,6 +75,6 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensMusicTab;->segStart(Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;Ljava/lang/String;II)V
 
-    .line 2545
+    .line 2624
     return-void
 .end method

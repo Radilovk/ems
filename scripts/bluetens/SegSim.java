@@ -17,6 +17,28 @@ public class SegSim {
         }
     }
 
+    /** The tab's loop in short: a probe around each expected turn, the pad answering with its real tick. */
+    static BluetensSegments.Delay probe(int truth, boolean locked, int count) {
+        java.util.Random r = new java.util.Random(7 + truth);
+        BluetensSegments.Delay d = new BluetensSegments.Delay();
+        int half = 40;
+        long ssta = 0;
+        for (int i = 0; i < count; i++) {
+            if (i % 5 == 0) {
+                ssta += 7000;                                  // a new segment started
+            }
+            long j = 1 + i % 5;
+            long sent = ssta + d.centre(half) + d.probeOffset() - half + 1000 * j;
+            long acts = sent + half + r.nextInt(51) - 25;      // when the pad really reads it
+            long el = acts - (ssta + truth);
+            int tick = locked ? (int) Math.floor(el / 1000.0) : r.nextInt(8);
+            long rel = sent + half - ssta;
+            int jj = (int) Math.round((rel - d.centre(half)) / 1000.0);
+            d.add((int) (rel - 1000L * jj), tick >= jj);
+        }
+        return d;
+    }
+
     public static void main(String[] a) {
         int n = 60000 / 20;                                   // 60 s
         float[] db = new float[n], rh = new float[n], tn = new float[n];
@@ -94,6 +116,14 @@ public class SegSim {
         double at = BluetensSegments.sendAt(1000, 5000, 7000, 40, 0);
         check(at == 1000 + 2000 - BluetensSegments.PREROLL_MS - 40, "start sent preroll + half round trip before the boundary");
         check(BluetensSegments.sendAt(1000, 5000, 7000, 40, 30) == at + 30, "trim + = later");
+        // the pad's start delay, measured from its second tick (true delay 63 ms, half round trip 40, BLE noise ±25)
+        for (int truth : new int[] {63, 140, 15, 95, 230}) {
+            BluetensSegments.Delay d = probe(truth, true, 30);
+            check(d.usable && Math.abs(d.ms - truth) <= 12, "delay " + truth + " ms measured as " + d.ms + " after " + d.probes
+                    + " probes (" + d.wrong + " contradict)");
+        }
+        BluetensSegments.Delay bad = probe(63, false, 40);
+        check(!bad.usable, "a tick that does not follow the start is not used (" + bad.wrong + " of " + bad.n + " contradict)");
         System.out.println(fails == 0 ? "SegSim: all ok" : "SegSim: " + fails + " FAILED");
         if (fails > 0) {
             System.exit(1);

@@ -339,7 +339,7 @@ public final class ScaleSim {
         ok("weight −2.5 % in a week: water, −15 %", rw.factor == 0.85 && rw.water && rw.weight < -2);
 
         // % of normal: muscle and fat by segment, in a plausible band
-        double[][] n = ScaleInsight.ofNormal(h.optJSONObject(0), true, 170);
+        double[][] n = ScaleInsight.ofNormal(h.optJSONObject(0), true, 40, 170);
         for (int i = 0; i < 5; i++) {
             ok("muscle % of normal " + i + " = " + Math.round(n[0][i]), n[0][i] > 60 && n[0][i] < 160);
             ok("fat % of normal " + i + " = " + Math.round(n[1][i]), n[1][i] > 40 && n[1][i] < 250);
@@ -588,11 +588,15 @@ public final class ScaleSim {
             }
             System.out.println(sb);
             ok("detail has the apps' values (≥ 19 rows)", rows.size() >= 19);
-            ScaleDetail.Zone[] zs = ScaleDetail.zones(e, true, 175);
-            double[] fd = {167.8, 95.2, 92.2, 132.7, 132.4};   // Fitdays: trunk, LA, RA, LL, RL
+            ScaleDetail.Zone[] zs = ScaleDetail.zones(e, true, 40, 175);
+            StringBuilder zb = new StringBuilder("  zones fat % of own standard (Fitdays BMI-22: 168 95 92 133 132):");
             for (int i = 0; i < 5; i++) {
-                eq("zone fat % of standard ≈ Fitdays " + i, zs[i].fatPct, fd[i], 8);
+                zb.append(" ").append(Math.round(zs[i].fatPct)).append(" ×").append(r1(zs[i].fatShare));
             }
+            System.out.println(zb + " · band " + Math.round(zs[0].fatLo) + "–" + Math.round(zs[0].fatHi));
+            ok("owner at normal fat: trunk not 'high' against his own body (Fitdays 168 %)",
+                    zs[ScaleProtocol.TRUNK].fatStatus == ScaleDetail.S_STD && zs[ScaleProtocol.TRUNK].fatPct < 120);
+            ok("zone band from Gallagher: 100 % inside, top > 130 %", zs[0].fatLo < 100 && zs[0].fatHi > 130);
             ScaleDetail.Control c = ScaleDetail.control(e, true, 40, 175);
             System.out.println("  control: healthy " + r1(c.target) + " kg · total " + r1(c.total) + " · fat "
                     + r1(c.fat) + " · muscle " + r1(c.muscle) + " (Fitdays 77.7 / −3.7 by BMI 22)");
@@ -623,13 +627,15 @@ public final class ScaleSim {
             ok("ECW only from two real frequencies", Double.isNaN(ScaleDetail.ecwPct(sw)));
             for (ScaleDetail.Metric x : ms) {
                 if (x.key.equals("obes")) {
-                    ok("athletic owner: obesity degree > 110 % is not an alarm (fat normal)", x.value > 110
-                            && x.status == ScaleDetail.S_STD);
+                    System.out.println("  obes " + Math.round(x.value) + " % · " + x.subBg);
+                    ok("athletic owner: weight ≈ his own standard (85–115 %), normal, bar agrees", x.value > 85
+                            && x.value < 115 && x.status == ScaleDetail.S_STD && x.norm != null
+                            && x.norm.sector() == 2);
                 }
             }
             try {   // Unique Health's sheet of the owner's PS577 weigh-in, 02.12.2026 20:05 (male 40, 175 cm, 81.85 kg)
                 org.json.JSONObject uh = new org.json.JSONObject().put("w", 81.85);
-                eq("obesity degree = Unique Health 121 %", ScaleDetail.obesity(uh, true, 175), 121, 0.6);
+                eq("obesity degree = Unique Health 121 %", ScaleDetail.obesity(uh, true, 40, 175), 121, 0.6);
                 eq("standard weight = their ideal 67.4 kg", ScaleBody.stdWeight(175, true), 67.4, 0.05);
                 eq("their BMR 1992 = Katch–McArdle on their FFM 75.1", 370 + 21.6 * 75.1, 1992, 1);
             } catch (org.json.JSONException x) {
@@ -1417,11 +1423,14 @@ public final class ScaleSim {
                 && java.util.Collections.max(lr) < 0.90);
         try {
             org.json.JSONObject e = ScaleModel.entry(m, true, 40, 175, 1764700000000L, new ScaleModel.State());
-            ScaleDetail.Zone[] z = ScaleDetail.zones(e, true, 175);
-            ok("L real: fat sits in the trunk, not the arms (figure)", z[ScaleProtocol.TRUNK].fatStatus == ScaleDetail.S_HIGH
-                    && z[ScaleProtocol.LEFT_ARM].fatStatus == ScaleDetail.S_GOOD
-                    && z[ScaleProtocol.RIGHT_ARM].fatStatus == ScaleDetail.S_GOOD
-                    && z[ScaleProtocol.TRUNK].fatPct > z[ScaleProtocol.LEFT_LEG].fatPct);
+            ScaleDetail.Zone[] z = ScaleDetail.zones(e, true, 40, 175);
+            System.out.println("  L real zones: trunk " + Math.round(z[0].fatPct) + " % arms " + Math.round(z[1].fatPct)
+                    + "/" + Math.round(z[2].fatPct) + " legs " + Math.round(z[3].fatPct) + "/" + Math.round(z[4].fatPct));
+            ok("L real: 14 % body fat, visceral 3 → no zone high (was trunk 157 %)",
+                    (z[ScaleProtocol.TRUNK].fatStatus == ScaleDetail.S_STD
+                    || z[ScaleProtocol.TRUNK].fatStatus == ScaleDetail.S_GOOD)
+                    && z[ScaleProtocol.LEFT_LEG].fatStatus != ScaleDetail.S_HIGH
+                    && z[ScaleProtocol.LEFT_LEG].fatStatus != ScaleDetail.S_VERY_HIGH);
             boolean alarm = false;
             for (ScaleDetail.Row x : ScaleDetail.rows(e, true, 40, 175)) {
                 alarm |= (x.key.equals("bmi") || x.key.equals("obes") || x.key.equals("w"))
@@ -1540,6 +1549,135 @@ public final class ScaleSim {
         return f;
     }
 
+
+    /** The owner's real PS577 weigh-in (175 cm, 81.85 kg) — the base the population is scaled from. */
+    static ScaleProtocol.Reading ownerLefu() {
+        ScaleLefu.Reader r = new ScaleLefu.Reader();
+        r.product = 5;
+        for (String f : new String[] {"01 0d 15 00 f9 1f 00 00 00 00 00 00 00 00 00",
+                "02 12 03 00 67 01 ea 00 64 bc 7d 40 2e 69 f0 21 e6 2a 39 10",
+                "02 12 0c 00 fb dd 65 60 ce 31 92 00 97 fc a1 01 5c 3a 99 10",
+                "02 0a 10 00 dc f4 2a 70 b1 4c 69 40"}) {
+            r.add(hex(f));
+        }
+        return r.reading();
+    }
+
+    /**
+     * 1.1.633-ai, owner: "every value must have a medical / physiological logic — no strange cases for other people,
+     * ages, sexes". A population scaled from a real weigh-in (Z ∝ h² / FFM per zone; the limbs' own factor), each
+     * through the whole chain, and the rules that must hold between the values.
+     */
+    static void population() {
+        ScaleProtocol.Reading base = ownerLefu();
+        // name, male, age, h, w, FFMI, arms ×, legs ×  (× > 1 = more muscle in that zone than typical)
+        Object[][] ps = {
+            {"♂ 22 average", true, 22, 180, 76.0, 19.0, 1.0, 1.0},
+            {"♂ 45 average", true, 45, 176, 80.0, 18.8, 1.0, 1.0},
+            {"♂ 75 average", true, 75, 172, 76.0, 17.8, 0.95, 0.95},
+            {"♂ 30 athlete", true, 30, 182, 92.0, 22.5, 1.1, 1.0},
+            {"♂ 35 lean runner", true, 35, 178, 64.0, 17.6, 0.85, 1.1},
+            {"♂ 50 obese", true, 50, 175, 115.0, 20.5, 1.0, 1.0},
+            {"♂ 80 sarcopenic", true, 80, 170, 64.0, 15.8, 0.9, 0.85},
+            {"♀ 22 average", false, 22, 166, 58.0, 15.3, 1.0, 1.0},
+            {"♀ 45 average", false, 45, 164, 66.0, 15.6, 1.0, 1.0},
+            {"♀ 70 average", false, 70, 160, 66.0, 15.2, 0.95, 0.95},
+            {"♀ 28 fit", false, 28, 168, 61.0, 16.6, 1.05, 1.05},
+            {"♀ 25 thin", false, 25, 170, 50.0, 14.2, 0.95, 0.95},
+            {"♀ 55 obese", false, 55, 162, 98.0, 17.3, 1.0, 1.0},
+            {"♀ 78 sarcopenic", false, 78, 156, 50.0, 12.8, 0.9, 0.85},
+        };
+        double ffm0 = 70.8;
+        for (Object[] p : ps) {
+            String n = (String) p[0];
+            boolean male = (Boolean) p[1];
+            int age = (Integer) p[2], h = (Integer) p[3];
+            double w = (Double) p[4], ffmi = (Double) p[5], fa = (Double) p[6], fl = (Double) p[7];
+            double ffm = ffmi * h * h / 10000.0;
+            ScaleProtocol.Reading r = new ScaleProtocol.Reading();
+            r.result = true;
+            r.weightKg = w;
+            r.scaleFatPct = Double.NaN;
+            for (int i = 0; i < 5; i++) {
+                double k = (h / 175.0) * (h / 175.0) * ffm0 / ffm;
+                k /= i == ScaleProtocol.LEFT_ARM || i == ScaleProtocol.RIGHT_ARM ? fa
+                        : i == ScaleProtocol.TRUNK ? 1 : fl;
+                r.z20[i] = base.z20[i] * k;
+                r.z100[i] = base.z100[i] * k;
+            }
+            try {
+                org.json.JSONObject e = ScaleModel.entry(r, male, age, h, 1764700000000L, new ScaleModel.State());
+                java.util.Map<String, Integer> st = new java.util.HashMap<String, Integer>();
+                StringBuilder sb = new StringBuilder("  " + n + ": ");
+                for (ScaleDetail.Row x : ScaleDetail.rows(e, male, age, h)) {
+                    st.put(x.key, x.status);
+                    if (java.util.Arrays.asList("fat", "obes", "bmi", "muscle", "skel", "visc", "almi", "water", "prot", "bone",
+                            "w")
+                            .contains(x.key)) {
+                        sb.append(x.key).append(" ").append(x.value()).append(x.status >= 0
+                                ? "[" + ScaleDetail.statusBg(x.status) + "] " : " ");
+                    }
+                }
+                ScaleDetail.Zone[] z = ScaleDetail.zones(e, male, age, h);
+                sb.append("\n      zones fat");
+                for (int i : ScaleDetail.ORDER) {
+                    sb.append(" ").append(Math.round(z[i].fatPct)).append(ScaleDetail.statusBg(z[i].fatStatus)
+                            .substring(0, 2));
+                }
+                sb.append(" · muscle");
+                for (int i : ScaleDetail.ORDER) {
+                    sb.append(" ").append(Math.round(z[i].musPct)).append(ScaleDetail.statusBg(z[i].musStatus)
+                            .substring(0, 2));
+                }
+                System.out.println(sb);
+                int fs = st.containsKey("fat") ? st.get("fat") : -1;
+                boolean fatNormal = fs == ScaleDetail.S_STD || fs == ScaleDetail.S_GOOD || fs == ScaleDetail.S_LOW;
+                boolean fatHigh = fs == ScaleDetail.S_HIGH || fs == ScaleDetail.S_VERY_HIGH;
+                int zoneFatHigh = 0, musLow = 0, musGood = 0;
+                for (int i = 0; i < 5; i++) {
+                    zoneFatHigh += z[i].fatStatus == ScaleDetail.S_HIGH || z[i].fatStatus == ScaleDetail.S_VERY_HIGH
+                            ? 1 : 0;
+                    musLow += z[i].musStatus == ScaleDetail.S_LOW ? 1 : 0;
+                    musGood += z[i].musStatus == ScaleDetail.S_GOOD ? 1 : 0;
+                }
+                Integer ob = st.get("obes");
+                if (fatNormal) {
+                    ok(n + ": normal body fat → no zone fat high", zoneFatHigh == 0);
+                    ok(n + ": normal body fat → weight vs standard not high", ob != null
+                            && ob != ScaleDetail.S_HIGH && ob != ScaleDetail.S_VERY_HIGH);
+                }
+                if (fatHigh) {
+                    ok(n + ": high body fat → the trunk shows it", z[ScaleProtocol.TRUNK].fatStatus
+                            == ScaleDetail.S_HIGH || z[ScaleProtocol.TRUNK].fatStatus == ScaleDetail.S_VERY_HIGH);
+                    ok(n + ": high body fat → weight vs standard above normal", ob != null
+                            && (ob == ScaleDetail.S_HIGH || ob == ScaleDetail.S_VERY_HIGH));
+                }
+                ok(n + ": skeletal / protein / bone / water never contradict the muscle", st.get("skel").equals(
+                        st.get("muscle")) && st.get("prot").equals(st.get("muscle"))
+                        && st.get("bone").equals(st.get("muscle")) && st.get("water") == ScaleDetail.S_STD);
+                for (ScaleDetail.Metric x : ScaleDetail.metrics(e, male, age, h, true)) {
+                    if (x.norm != null && x.status >= 0 && java.util.Arrays.asList("muscle", "skel", "lean", "prot",
+                            "bone", "water", "obes").contains(x.key)) {
+                        int sec = x.norm.sector();
+                        boolean agree = x.key.equals("obes") || x.key.equals("water")
+                                ? ScaleDetail.M_BOTH[sec] == x.status : ScaleDetail.M_MORE[sec] == x.status;
+                        ok(n + ": tile " + x.key + " bar agrees with its status", agree);
+                    }
+                }
+                double lean = e.optDouble("lean"), fmi = lean / Math.pow(h / 100.0, 2);
+                if (fmi >= (male ? 18.3 : 14.9) && !n.contains("obese") && fa >= 1 && fl >= 1) {
+                    ok(n + ": normal lean (FFMI " + r1(fmi) + "), typical spread → no zone muscle low", musLow == 0);
+                }
+                if (fmi < (male ? 16.5 : 13.5)) {
+                    ok(n + ": low lean (FFMI " + r1(fmi) + ") → muscle low in the zones", musLow >= 3);
+                    ok(n + ": low lean → no zone 'excellent' muscle", musGood == 0);
+                }
+            } catch (org.json.JSONException x) {
+                ok(n + " " + x, false);
+            }
+        }
+    }
+
     public static void main(String[] a) throws Exception {
         lefu();
         xsCommands();
@@ -1557,6 +1695,7 @@ public final class ScaleSim {
         genB20();
         misc();
         insight();
+        population();
         System.out.println((fails == 0 ? "OK" : "FAILED") + " scale-sim: " + (checks - fails) + "/" + checks);
         if (fails > 0) {
             System.exit(1);

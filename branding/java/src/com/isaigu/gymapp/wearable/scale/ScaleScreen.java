@@ -691,7 +691,7 @@ public final class ScaleScreen {
                             + "измерване.",
                             "The muscle of each zone against the norm (100 %). The dashed line is the previous "
                                     + "measurement.");
-                    double[] mus = ScaleInsight.ofNormal(m, male, heightCm)[0];
+                    double[] mus = ScaleInsight.muscleOfNormal(m, male, heightCm);
                     int z = selected;
                     if (z < 0) {
                         double lo = Double.MAX_VALUE;
@@ -881,7 +881,7 @@ public final class ScaleScreen {
             top.addView(pa);
             top.addView(XemsUi.text(a, tr(" г. тяло", " y body"), 14, XemsUi.MUTED, false));
             seg.addView(top, XemsUi.matchWrap(a, 0));
-            seg.addView(zoneBoard(ScaleDetail.zones(m, male, heightCm), bg, 400), XemsUi.matchWrap(a, 8));
+            seg.addView(zoneBoard(ScaleDetail.zones(m, male, age, heightCm), bg, 400), XemsUi.matchWrap(a, 8));
             row.addView(seg);
 
             // 2. the four values that matter, the build, the way to the goal, at most two actions
@@ -1010,7 +1010,7 @@ public final class ScaleScreen {
                 LinearLayout page = XemsUi.vertical(a);
                 page.setBackgroundColor(XemsUi.BG);
                 page.setPadding(dp(10), dp(12), dp(10), dp(12));
-                page.addView(zoneBoard(ScaleDetail.zones(cur(), male, heightCm), bg, 380), XemsUi.matchWrap(a, 0));
+                page.addView(zoneBoard(ScaleDetail.zones(cur(), male, age, heightCm), bg, 380), XemsUi.matchWrap(a, 0));
                 int w = dp(460);
                 page.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
                         View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
@@ -1070,7 +1070,7 @@ public final class ScaleScreen {
             }
             LinearLayout zc = XemsUi.card(a);
             zc.addView(XemsUi.label(a, tr("Сегментен анализ · % от нормата", "Segmental analysis · % of normal")));
-            ScaleDetail.Zone[] zs = ScaleDetail.zones(m, male, heightCm);
+            ScaleDetail.Zone[] zs = ScaleDetail.zones(m, male, age, heightCm);
             for (int seg : ScaleDetail.ORDER) {
                 ScaleDetail.Zone z = zs[seg];
                 LinearLayout line = XemsUi.horizontal(a);
@@ -1397,7 +1397,7 @@ public final class ScaleScreen {
         }
 
         void radarZones(JSONObject m, JSONObject ghost, int l) {
-            radar.fatMid = ScaleInsight.fatMid(male);
+            radar.fatMid = 100;
             radar.set(l, layerValues(m, l, true), l == ScaleViews.LAYER_READY ? null : layerValues(ghost, l, true),
                     selected);
             detail.setText(detailText(m));
@@ -1463,7 +1463,7 @@ public final class ScaleScreen {
                 }
                 return v;
             }
-            return ScaleInsight.ofNormal(m, male, heightCm)[forLayer == ScaleViews.LAYER_MUSCLE ? 0 : 1];
+            return ScaleInsight.ofNormal(m, male, age, heightCm)[forLayer == ScaleViews.LAYER_MUSCLE ? 0 : 1];
         }
 
         int indexOf(JSONObject m) {
@@ -1548,7 +1548,7 @@ public final class ScaleScreen {
                         + tr("  ·  крака ", "  ·  legs ") + signedPct(legs)
                         + tr("  ·  висцерални ", "  ·  visceral ") + m.optInt("visc") + pattern;
             }
-            double[][] n = ScaleInsight.ofNormal(m, male, heightCm);
+            double[][] n = ScaleInsight.ofNormal(m, male, age, heightCm);
             ScaleInsight.Readiness r = ScaleInsight.readiness(hist, indexOf(m));
             String[] names = {tr("Торс", "Trunk"), tr("Лява ръка", "Left arm"), tr("Дясна ръка", "Right arm"),
                     tr("Ляв крак", "Left leg"), tr("Десен крак", "Right leg")};
@@ -1556,7 +1556,7 @@ public final class ScaleScreen {
             b.append("  ·  ").append(tr("мускулна маса ", "muscle mass ")).append(one(k.optDouble(selected)))
                     .append(tr(" кг (", " kg (")).append(Math.round(n[0][selected])).append(" %)");
             b.append("  ·  ").append(tr("мазнини ", "fat ")).append(one(f.optDouble(selected)))
-                    .append(tr(" кг (", " kg (")).append(Math.round(n[1][selected] * ScaleInsight.fatMid(male) / 100))
+                    .append(tr(" кг (", " kg (")).append(Math.round(n[1][selected]))
                     .append(" %)");
             if (!Double.isNaN(r.swell[selected])) {
                 b.append("  ·  ").append(tr("възстановяване ", "recovery ")).append(signedPct(r.swell[selected]));

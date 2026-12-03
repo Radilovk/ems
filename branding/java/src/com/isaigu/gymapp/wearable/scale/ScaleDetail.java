@@ -135,6 +135,35 @@ public final class ScaleDetail {
         return sector < 0 ? S_NONE : map[sector];
     }
 
+    /**
+     * Muscle by fat-free mass against THIS body's standard (ScaleInsight.leanRatio): under the FFMI floor ÷ median
+     * (≈ 90 %) low, above its mirror (≈ 110 %) excellent. FFMI alone praised every obese body ("excellent muscle"
+     * at 115 kg) — a heavier body carries more lean by nature (Webster 1984). Without lean mass: FFMI.
+     */
+    static int muscleStatus(JSONObject m, boolean male, int heightCm) {
+        double r = ScaleInsight.leanRatio(m, male, heightCm) * 100, lo = ScaleInsight.musLowEdge(male);
+        if (Double.isNaN(r)) {
+            ScaleInsight.Body b = ScaleInsight.body(m, male, heightCm);
+            return bySector(ScaleInsight.muscleNorm(b.ffmi, male, new String[] {"", "", "", "", ""}).sector(),
+                    new int[] {S_LOW, S_LOW, S_STD, S_GOOD, S_GOOD});
+        }
+        return r < lo ? S_LOW : r <= 200 - lo ? S_STD : S_GOOD;
+    }
+
+    /**
+     * Water as the hydration of the fat-free mass (TBW / FFM, 73 % — Wang 1999; 70–76 % normal): % of the weight
+     * only mirrors fat. Water derived as a fixed share of the lean reads normal by construction.
+     */
+    static int waterStatus(JSONObject m) {
+        double w = m.optDouble("w", Double.NaN), water = m.optDouble("water", Double.NaN);
+        double lean = m.optDouble("lean", Double.NaN);
+        if (Double.isNaN(water) || Double.isNaN(lean) || lean <= 0) {
+            return Double.isNaN(water) ? S_NONE : S_STD;
+        }
+        double hyd = w * water / 100 / lean * 100;
+        return hyd < 70 ? S_LOW : hyd <= 76 ? S_STD : S_HIGH;
+    }
+
     /** Bone mineral standard by weight (the scale vendors' table). */
     static double boneStd(boolean male, double w) {
         return male ? (w < 60 ? 2.5 : w < 75 ? 2.9 : 3.2) : (w < 45 ? 1.8 : w < 60 ? 2.2 : 2.5);
@@ -220,10 +249,47 @@ public final class ScaleDetail {
         return tbw * (1 - ecwPct / 100) + w * prot / 100;
     }
 
-    /** Weight as % of the standard weight (BMI 22 men / 21 women) — the "obesity degree" of the InBody sheet. */
-    public static double obesity(JSONObject m, boolean male, int heightCm) {
-        double w = m.optDouble("w", Double.NaN);
-        return heightCm < 100 ? Double.NaN : w / ScaleBody.stdWeight(heightCm, male) * 100;
+    /**
+     * The standard weight of THIS body (1.1.632-ai, owner: "122 % of a 67 kg standard for a 175 cm, 40 y man with
+     * 14 % fat?"): its own lean mass (at least the normal lean floor for the height) carrying the middle of the
+     * healthy fat range for sex and age (Gallagher 2000). Without lean mass (weight only): the BMI 22 / 21 weight.
+     */
+    public static double stdWeightOf(JSONObject m, boolean male, int age, int heightCm) {
+        if (m == null || heightCm < 100) {
+            return Double.NaN;
+        }
+        double w = m.optDouble("w", Double.NaN), lean = m.optDouble("lean", Double.NaN);
+        if (Double.isNaN(lean) && m.has("fatKg")) {
+            lean = w - m.optDouble("fatKg");
+        }
+        if (Double.isNaN(lean) || lean <= 0) {
+            return ScaleBody.stdWeight(heightCm, male);
+        }
+        return Math.max(lean, leanFloor(male, heightCm)) / (1 - fatTarget(male, age) / 100);
+    }
+
+    /** Weight as % of this body's standard weight (stdWeightOf) — the "obesity degree" of the InBody sheet. */
+    public static double obesity(JSONObject m, boolean male, int age, int heightCm) {
+        double w = m.optDouble("w", Double.NaN), sw = stdWeightOf(m, male, age, heightCm);
+        return Double.isNaN(sw) ? Double.NaN : w / sw * 100;
+    }
+
+    /**
+     * The bands of the weight vs its standard: the healthy fat range carried by the same lean mass (so 100 % = the
+     * middle, the healthy band = Gallagher's band for sex and age); BMI 22-based InBody bands without lean mass.
+     */
+    public static double[] obesityEdges(JSONObject m, boolean male, int age) {
+        if (m == null || (!m.has("lean") && !m.has("fatKg"))) {
+            return new double[] {60, 80, 90, 110, 120, 160};
+        }
+        double[] f = ScaleInsight.fatNorm(Double.NaN, male, age, new String[] {"", "", "", "", ""}).edges;
+        double mid = 1 - fatTarget(male, age) / 100;
+        return new double[] {70, 100 * mid / (1 - f[1] / 100), 100 * mid / (1 - f[2] / 100),
+                100 * mid / (1 - f[3] / 100), 100 * mid / (1 - f[4] / 100), 100 * mid / (1 - f[5] / 100)};
+    }
+
+    static int obesityStatus(double ob, double[] e) {
+        return Double.isNaN(ob) ? S_NONE : ob < e[2] ? S_LOW : ob <= e[3] ? S_STD : ob <= e[4] ? S_HIGH : S_VERY_HIGH;
     }
 
     /** The fat % in or under its normal band: weight over the standard is then muscle. */
@@ -256,9 +322,9 @@ public final class ScaleDetail {
         JSONArray k = m.optJSONArray("segMus");
         double arms = ScaleInsight.asymmetry(k, ScaleProtocol.LEFT_ARM, ScaleProtocol.RIGHT_ARM);
         double legs = ScaleInsight.asymmetry(k, ScaleProtocol.LEFT_LEG, ScaleProtocol.RIGHT_LEG);
-        double[][] n = ScaleInsight.ofNormal(m, male, heightCm);
-        double up = (n[0][ScaleProtocol.LEFT_ARM] + n[0][ScaleProtocol.RIGHT_ARM]) / 2;
-        double down = (n[0][ScaleProtocol.LEFT_LEG] + n[0][ScaleProtocol.RIGHT_LEG]) / 2;
+        double[] n = ScaleInsight.muscleOfNormal(m, male, heightCm);
+        double up = (n[ScaleProtocol.LEFT_ARM] + n[ScaleProtocol.RIGHT_ARM]) / 2;
+        double down = (n[ScaleProtocol.LEFT_LEG] + n[ScaleProtocol.RIGHT_LEG]) / 2;
         return new double[] {arms, legs, up - down};
     }
 
@@ -300,25 +366,25 @@ public final class ScaleDetail {
         out.add(new Row("fatKg", "Мазнини", "Fat mass", m.optDouble("fatKg", Double.NaN), " кг", 1, fs));
         out.add(new Row("lean", "Безмазнена маса", "Fat-free mass", lean, " кг", 1, S_NONE));
         ScaleInsight.Body b = ScaleInsight.body(m, male, heightCm);
-        int ms = bySector(ScaleInsight.muscleNorm(b.ffmi, male, n5).sector(),
-                new int[] {S_LOW, S_LOW, S_STD, S_GOOD, S_GOOD});
+        int ms = muscleStatus(m, male, heightCm);
         double muscle = m.optDouble("muscle", Double.NaN);
         out.add(new Row("muscle", "Мускулна маса", "Muscle mass", muscle, " кг", 1, ms));
         out.add(new Row("musclePct", "Мускулна маса, %", "Muscle rate", muscle / w * 100, " %", 1, ms));
         double skel = m.optDouble("skel", Double.NaN);
-        double lo = male ? 33.3 : 25.1, hi = male ? 43.5 : 36.1;
+        // skeletal %, protein, bone and water are shares of the same fat-free mass: as % of the weight they only
+        // fall with fat (an obese body read "low skeletal muscle, low water" beside "excellent muscle"). Their
+        // status follows the muscle's verdict; water is judged as the fat-free mass's hydration (1.1.633-ai)
         out.add(new Row("skel", "Скелетни мускули", "Skeletal muscle", skel, " %", 1, Double.isNaN(skel) ? S_NONE
-                : skel < lo ? S_LOW : skel <= hi ? S_STD : S_GOOD));
-        double bone = m.optDouble("bone", Double.NaN), bs = boneStd(male, w);
+                : ms));
+        double bone = m.optDouble("bone", Double.NaN);
         out.add(new Row("bone", "Костна маса", "Bone mass", bone, " кг", 1, Double.isNaN(bone) ? S_NONE
-                : bone < bs - 0.2 ? S_LOW : bone > bs + 0.2 ? S_GOOD : S_STD));
+                : ms));
         double prot = m.optDouble("prot", Double.NaN);
-        int ps = Double.isNaN(prot) ? S_NONE : prot < 16 ? S_LOW : prot <= 20 ? S_STD : S_GOOD;
+        int ps = Double.isNaN(prot) ? S_NONE : ms;
         out.add(new Row("protKg", "Белтък", "Protein", w * prot / 100, " кг", 1, ps));
         out.add(new Row("prot", "Белтък, %", "Protein rate", prot, " %", 1, ps));
         double water = m.optDouble("water", Double.NaN);
-        int wt = bySector(ScaleInsight.waterNorm(water, male, n5).sector(),
-                new int[] {S_LOW, S_LOW, S_STD, S_GOOD, S_GOOD});
+        int wt = waterStatus(m);
         out.add(new Row("waterKg", "Вода", "Body water", w * water / 100, " кг", 1, wt));
         out.add(new Row("water", "Вода, %", "Water rate", water, " %", 1, wt));
         double ecw = ecwPct(m);
@@ -342,9 +408,9 @@ public final class ScaleDetail {
         if (!Double.isNaN(bmr)) {
             out.add(new Row("dci", "Дневни калории", "Daily calories", bmr * PAL, " kcal", 0, S_NONE));
         }
-        double ob = obesity(m, male, heightCm);
-        out.add(new Row("obes", "Тегло спрямо стандарта", "Weight vs standard", ob, " %", 0, Double.isNaN(ob) ? S_NONE
-                : ob < 90 ? S_LOW : ob <= 110 || fatOk(m, male, age) ? S_STD : ob <= 120 ? S_HIGH : S_VERY_HIGH));
+        double ob = obesity(m, male, age, heightCm);
+        out.add(new Row("obes", "Тегло спрямо стандарта", "Weight vs standard", ob, " %", 0,
+                obesityStatus(ob, obesityEdges(m, male, age))));
         double bw = worst(balance(m, male, heightCm));
         if (!Double.isNaN(bw)) {
             out.add(new Row("bal", "Мускулен баланс", "Muscle balance", bw, " %", 0,
@@ -377,6 +443,10 @@ public final class ScaleDetail {
     public static final class Zone {
         public double fatKg = Double.NaN, fatPct = Double.NaN, musKg = Double.NaN, musPct = Double.NaN;
         public int fatStatus = S_NONE, musStatus = S_NONE;
+        /** The zone's share of the body's fat against the typical share (1 = typical, 1.2 = 20 % more). */
+        public double fatShare = Double.NaN;
+        /** The fat's healthy band and the "high" edge in % of the zone's standard (from Gallagher, per person). */
+        public double fatLo = 80, fatHi = 120, fatVh = 160;
         /** The muscle's normal band (% of standard): arms 80–115, trunk and legs 90–110. */
         public double musLo, musHi;
     }
@@ -386,44 +456,74 @@ public final class ScaleDetail {
             ScaleProtocol.LEFT_LEG, ScaleProtocol.RIGHT_LEG};
 
     /**
-     * By segment index: WLA25's standards — fat per zone from the standard fat mass (15 % / 23 % of the BMI 22 / 21
-     * weight; 80–160 % is standard), muscle as in ScaleInsight.ofNormal.
+     * Typical share of the body's fat per zone — the split of the segment estimator itself (ScaleBody.chain: trunk
+     * 0.5525, each arm 0.0812, each leg 0.1354 of the fat mass, normalised; the rest comes from the zone's own
+     * impedance). It is the same for both sexes, so it is the only fair 100: DXA's female split (trunk ≈ 45 %,
+     * Kelly 2009) against an estimator that always puts ≈ 56 % in the trunk read every woman's trunk "high".
+     * So a zone's fat follows the body's fat, moved by what that zone's impedance adds or takes.
      */
-    public static Zone[] zones(JSONObject m, boolean male, int heightCm) {
+    static final double[] SHARE_FAT = {0.5605, 0.0824, 0.0824, 0.1374, 0.1374};
+    /** The estimator's fat coefficients per zone (ScaleBody.chain): trunk, left arm, right arm, left leg, right leg. */
+    static final double[] FAT_COEF = {0.552545, 0.081201, 0.081201, 0.135438, 0.135438};
+
+    /**
+     * By segment index. Fat (1.1.632–633-ai, owner: "trunk fat 157 % of norm at 14 % body fat and visceral 3?"): the
+     * segment estimator gives each zone c·(body fat) + g(that zone's impedance) — a fixed share of the body's fat,
+     * the same for both sexes, moved by the zone's own reading. A zone's standard is therefore what it holds at
+     * THIS body's healthy middle of fat (lean mass carrying Gallagher's middle for sex and age), its band what it
+     * holds at Gallagher's edges. A zone is never "high" while the body's fat is normal — the scale cannot place fat
+     * finer than that; where the fat sits is told only by Zone.fatShare. The vendors measured against a BMI-22 body
+     * at 15 % fat with a ~43 % trunk share — every muscular man read "high" in the trunk. Muscle:
+     * ScaleInsight.muscleOfNormal.
+     */
+    public static Zone[] zones(JSONObject m, boolean male, int age, int heightCm) {
         Zone[] z = new Zone[5];
         for (int i = 0; i < 5; i++) {
             z[i] = new Zone();
             boolean arm = i == ScaleProtocol.LEFT_ARM || i == ScaleProtocol.RIGHT_ARM;
-            z[i].musLo = arm ? 80 : 90;
-            z[i].musHi = arm ? 115 : 110;
+            // the floor is the FFMI floor over the median (♂ 17 / 18.9, ♀ 14 / 15.4 ≈ 90 %); arms 10 points wider —
+            // their share of the muscle follows upper-body work more than the legs' and the trunk's
+            double lo = ScaleInsight.musLowEdge(male);
+            z[i].musLo = arm ? lo - 10 : lo;
+            z[i].musHi = arm ? 115 : 200 - lo;
         }
         JSONArray f = m != null ? m.optJSONArray("segFat") : null;
         JSONArray k = m != null ? m.optJSONArray("segMus") : null;
         if (f == null || k == null || heightCm < 100) {
             return z;
         }
-        double h = heightCm;
-        double bfm = ScaleBody.ceil1((male ? 0.15f : 0.23f) * ScaleBody.stdWeight(heightCm, male));
-        double armF = bfm * 0.101 + h * -0.004 + 0.331;
-        double legF = bfm * 0.215 + h * -0.005 + 0.391;
-        double trunkF = h * 0.006 + bfm * 0.389 - 0.683;
-        double[][] pct = ScaleInsight.ofNormal(m, male, heightCm);
+        double w = m.optDouble("w", Double.NaN);
+        double fatKg = m.optDouble("fatKg", w * m.optDouble("fat", Double.NaN) / 100);
+        double sw = stdWeightOf(m, male, age, heightCm), mid = fatTarget(male, age) / 100;
+        double stdFat = sw * mid, sum = 0;
         for (int i = 0; i < 5; i++) {
-            boolean arm = i == ScaleProtocol.LEFT_ARM || i == ScaleProtocol.RIGHT_ARM;
-            double std = i == ScaleProtocol.TRUNK ? trunkF : arm ? armF : legF;
+            sum += f.isNull(i) ? 0 : Math.max(0, f.optDouble(i));
+        }
+        double[] fe = ScaleInsight.fatNorm(Double.NaN, male, age, new String[] {"", "", "", "", ""}).edges;
+        double leanEff = sw * (1 - mid);
+        double[] mus = ScaleInsight.muscleOfNormal(m, male, heightCm);
+        for (int i = 0; i < 5; i++) {
             if (!f.isNull(i)) {
                 z[i].fatKg = f.optDouble(i);
-                if (std > 0) {
-                    z[i].fatPct = z[i].fatKg / std * 100;
-                    // less fat in a zone is never a warning (it painted lean arms amber on the fat figure while
-                    // a 150 % trunk stayed "standard"); over 120 % of its standard is where the excess sits
-                    z[i].fatStatus = z[i].fatPct < 80 ? S_GOOD : z[i].fatPct <= 120 ? S_STD
-                            : z[i].fatPct <= 160 ? S_HIGH : S_VERY_HIGH;
+                if (sum > 0 && fatKg > 0 && stdFat > 0) {
+                    z[i].fatShare = z[i].fatKg / sum / SHARE_FAT[i];
+                    // the estimator: zone = c·body fat + g(the zone's own impedance). The zone's standard is what it
+                    // holds at this body's healthy middle of fat, the band what it holds at Gallagher's edges
+                    double c = FAT_COEF[i], g = z[i].fatKg - c * fatKg, at = c * stdFat + g;
+                    if (at > 0.05) {
+                        z[i].fatPct = z[i].fatKg / at * 100;
+                        z[i].fatLo = (c * leanEff * fe[2] / (100 - fe[2]) + g) / at * 100;
+                        z[i].fatHi = (c * leanEff * fe[3] / (100 - fe[3]) + g) / at * 100;
+                        z[i].fatVh = (c * leanEff * fe[4] / (100 - fe[4]) + g) / at * 100;
+                        // less fat in a zone is never a warning; above the healthy band's top is excess
+                        z[i].fatStatus = z[i].fatPct < z[i].fatLo ? S_GOOD : z[i].fatPct <= z[i].fatHi ? S_STD
+                                : z[i].fatPct <= z[i].fatVh ? S_HIGH : S_VERY_HIGH;
+                    }
                 }
             }
             if (!k.isNull(i)) {
                 z[i].musKg = k.optDouble(i);
-                z[i].musPct = pct[0][i];
+                z[i].musPct = mus[i];
                 if (!Double.isNaN(z[i].musPct)) {
                     z[i].musStatus = z[i].musPct < z[i].musLo ? S_LOW : z[i].musPct <= z[i].musHi ? S_STD : S_GOOD;
                 }
@@ -519,6 +619,25 @@ public final class ScaleDetail {
         return ScaleInsight.norm(e, n.colors, n.names, v, unit, dec, n.source);
     }
 
+    /** Muscle bands in % of this body's standard (ScaleInsight.leanRatio): floor ≈ 90, its mirror ≈ 110. */
+    static double[] musPct(boolean male) {
+        double lo = ScaleInsight.musLowEdge(male);
+        return new double[] {lo - 30, lo - 15, lo, 200 - lo, 215 - lo, 240 - lo};
+    }
+
+    /**
+     * A bar in the value's own unit whose bands are a relative scale: the value sits where `at` (its % of the
+     * standard) sits in `pct` — so the bar and the status are the same verdict, shown in kg or %.
+     */
+    static ScaleInsight.Norm rel(double[] pct, double v, double at, int[] cols, String[] names, String unit,
+            int dec, String source) {
+        double[] e = new double[6];
+        for (int i = 0; i < 6; i++) {
+            e[i] = Double.isNaN(at) || at <= 0 ? Double.NaN : v * pct[i] / at;
+        }
+        return ScaleInsight.norm(e, cols, names, v, unit, dec, source);
+    }
+
     static void put(Metric m, ScaleInsight.Norm n, int[] map) {
         m.norm = n;
         int s = n.sector();
@@ -580,9 +699,26 @@ public final class ScaleDetail {
         mu.subBg = Math.round(mu.value / w * 1000) / 10.0 + " % от теглото";
         mu.subEn = Math.round(mu.value / w * 1000) / 10.0 + " % of the weight";
         mu.dir = 1;
-        put(mu, scaled(ScaleInsight.muscleNorm(Double.NaN, male, more), h2 * 0.933, mu.value, u, 1), M_MORE);
-        mu.whatBg = "Мекотъканна маса без мазнини — мускули заедно с водата в тях. Оценява се спрямо ръста.";
-        mu.whatEn = "Soft lean mass — muscle together with its water, rated for the height.";
+        double lr = ScaleInsight.leanRatio(m, male, heightCm) * 100;
+        double[] mp = musPct(male);
+        String musSrc = "Schutz 2002 (FFMI) · Webster 1984 · XEMS";
+        if (Double.isNaN(lr)) {
+            put(mu, scaled(ScaleInsight.muscleNorm(Double.NaN, male, more), h2 * 0.933, mu.value, u, 1), M_MORE);
+        } else {
+            put(mu, rel(mp, mu.value, lr, ScaleInsight.MORE, more, u, 1, musSrc), M_MORE);
+            mu.subBg += " · " + Math.round(lr) + " % от нормата за вас";
+            mu.subEn += " · " + Math.round(lr) + " % of your norm";
+        }
+        mu.whatBg = "Мекотъканна маса без мазнини — мускули заедно с водата в тях. Нормата е за ВАШИЯ ръст и тегло: "
+                + "средната безмастна маса на млади хора с този ръст (FFMI " + (male ? "18,9" : "15,4") + " кг/м², "
+                + "Schutz 2002) плюс ¼ от теглото над нея — по-тежкото тяло носи повече мускули (Webster 1984). "
+                + "Под ~" + Math.round(mp[2]) + " % е ниско, над ~" + Math.round(mp[3]) + " % — отлично. "
+                + "Сравнява се с млади хора на всяка възраст, както саркопенията (EWGSOP2).";
+        mu.whatEn = "Soft lean mass — muscle with its water. The norm is for YOUR height and weight: young adults' "
+                + "median fat-free mass for the height (FFMI " + (male ? "18.9" : "15.4") + ", Schutz 2002) plus ¼ of "
+                + "the weight above it — a heavier body carries more muscle (Webster 1984). Under ~" + Math.round(mp[2])
+                + " % is low, over ~" + Math.round(mp[3]) + " % excellent; judged against young adults at any age, "
+                + "as sarcopenia is (EWGSOP2).";
         out.add(mu);
         Metric sk = new Metric("skel", G_MUSCLE, "Скелетни мускули", "Skeletal muscle");
         sk.value = m.optDouble("skel", Double.NaN);
@@ -591,7 +727,12 @@ public final class ScaleDetail {
         sk.subEn = kg(false, w * sk.value / 100);
         sk.dir = 1;
         double[] ke = male ? new double[] {20, 28, 33.3, 43.5, 48, 60} : new double[] {15, 21, 25.1, 36.1, 40, 50};
-        put(sk, ScaleInsight.norm(ke, ScaleInsight.MORE, more, sk.value, " %", 1, "Janssen 2000 (MRI)"), M_MORE);
+        if (Double.isNaN(lr)) {
+            put(sk, ScaleInsight.norm(ke, ScaleInsight.MORE, more, sk.value, " %", 1, "Janssen 2000 (MRI)"), M_MORE);
+        } else {
+            // % of the weight falls with fat alone: the verdict is the muscle's against this body's norm
+            put(sk, rel(mp, sk.value, lr, ScaleInsight.MORE, more, " %", 1, musSrc), M_MORE);
+        }
         sk.whatBg = "Мускулите, които движат тялото и които EMS тренира. Растат при силово натоварване и достатъчно белтък.";
         sk.whatEn = "The muscles that move the body and that EMS trains. They grow with strength work and enough protein.";
         out.add(sk);
@@ -601,7 +742,11 @@ public final class ScaleDetail {
         le.subBg = "FFMI " + Math.round(b.ffmi * 10) / 10.0;
         le.subEn = le.subBg;
         le.dir = 1;
-        put(le, scaled(ScaleInsight.muscleNorm(Double.NaN, male, more), h2, le.value, u, 1), M_MORE);
+        if (Double.isNaN(lr)) {
+            put(le, scaled(ScaleInsight.muscleNorm(Double.NaN, male, more), h2, le.value, u, 1), M_MORE);
+        } else {
+            put(le, rel(mp, le.value, lr, ScaleInsight.MORE, more, u, 1, musSrc), M_MORE);
+        }
         le.whatBg = "Цялото тегло без мазнините: мускули, кости, вода и органи. Индексът спрямо ръста (FFMI) е по-точен от ИТМ.";
         le.whatEn = "All of the weight except fat: muscle, bone, water and organs. The index for the height (FFMI) is more accurate than BMI.";
         out.add(le);
@@ -651,12 +796,24 @@ public final class ScaleDetail {
         wa.subBg = kg(true, w * wa.value / 100);
         wa.subEn = kg(false, w * wa.value / 100);
         wa.dir = 1;
-        ScaleInsight.Norm wn = ScaleInsight.waterNorm(wa.value, male, both);
-        put(wa, ScaleInsight.norm(wn.edges, ScaleInsight.MORE, pick(bg, new String[] {"много ниско", "ниско",
-                "норма", "добро", "много високо"}, new String[] {"very low", "low", "normal", "good", "very high"}),
-                wa.value, " %", 1, wn.source), M_MORE);
-        wa.whatBg = "Общото количество вода в тялото. Добрата хидратация подобрява провеждането на тока.";
-        wa.whatEn = "Total body water. Good hydration improves current conduction.";
+        double lean0 = m.optDouble("lean", Double.NaN);
+        double hyd = w * wa.value / 100 / lean0 * 100;
+        if (Double.isNaN(hyd)) {
+            ScaleInsight.Norm wn = ScaleInsight.waterNorm(wa.value, male, both);
+            put(wa, ScaleInsight.norm(wn.edges, ScaleInsight.MORE, pick(bg, new String[] {"много ниско", "ниско",
+                    "норма", "добро", "много високо"}, new String[] {"very low", "low", "normal", "good",
+                    "very high"}), wa.value, " %", 1, wn.source), M_MORE);
+        } else {
+            // judged as the hydration of the fat-free mass (73 %, Wang 1999): % of the weight only mirrors fat
+            put(wa, rel(new double[] {64, 67, 70, 76, 79, 85}, wa.value, hyd, ScaleInsight.BOTH, both, " %", 1,
+                    "Wang 1999 (TBW/FFM 73 %)"), M_BOTH);
+            wa.subBg += " · " + Math.round(hyd) + " % от безмастната маса";
+            wa.subEn += " · " + Math.round(hyd) + " % of the fat-free mass";
+        }
+        wa.whatBg = "Общото количество вода в тялото. Оценява се като дял от безмастната маса (норма около 73 %, "
+                + "70–76 %): като процент от теглото тя пада само защото има повече мазнини, без да сте обезводнени.";
+        wa.whatEn = "Total body water, judged as a share of the fat-free mass (about 73 %, 70–76 %): as % of the "
+                + "weight it falls merely with more fat, without any dehydration.";
         out.add(wa);
         Metric pr = new Metric("prot", G_BUILD, "Белтък", "Protein");
         pr.value = m.optDouble("prot", Double.NaN);
@@ -664,8 +821,12 @@ public final class ScaleDetail {
         pr.subBg = kg(true, w * pr.value / 100);
         pr.subEn = kg(false, w * pr.value / 100);
         pr.dir = 1;
-        put(pr, ScaleInsight.norm(new double[] {8, 12, 16, 20, 22, 26}, ScaleInsight.MORE, more, pr.value, " %", 1,
-                "WLA25 / Fitdays"), M_MORE);
+        if (Double.isNaN(lr)) {
+            put(pr, ScaleInsight.norm(new double[] {8, 12, 16, 20, 22, 26}, ScaleInsight.MORE, more, pr.value, " %",
+                    1, "WLA25 / Fitdays"), M_MORE);
+        } else {
+            put(pr, rel(mp, pr.value, lr, ScaleInsight.MORE, more, " %", 1, musSrc), M_MORE);
+        }
         pr.whatBg = "Белтъкът в тялото — основен градивен материал на мускулите.";
         pr.whatEn = "Body protein — the main building material of muscle.";
         out.add(pr);
@@ -706,8 +867,13 @@ public final class ScaleDetail {
         bo.unit = u;
         bo.dir = 1;
         double bs = boneStd(male, w);
-        put(bo, ScaleInsight.norm(new double[] {bs - 1.4, bs - 0.7, bs - 0.2, bs + 0.2, bs + 0.9, bs + 2.2},
-                ScaleInsight.MORE, more, bo.value, u, 1, "Tanita / Fitdays"), M_MORE);
+        if (Double.isNaN(lr)) {
+            put(bo, ScaleInsight.norm(new double[] {bs - 1.4, bs - 0.7, bs - 0.2, bs + 0.2, bs + 0.9, bs + 2.2},
+                    ScaleInsight.MORE, more, bo.value, u, 1, "Tanita / Fitdays"), M_MORE);
+        } else {
+            // estimated as a fixed share of the fat-free mass — it can only follow the muscle's verdict
+            put(bo, rel(mp, bo.value, lr, ScaleInsight.MORE, more, u, 1, musSrc), M_MORE);
+        }
         bo.whatBg = "Минералното съдържание на костите, оценено от безмазнената маса.";
         bo.whatEn = "The bone mineral content, estimated from the fat-free mass.";
         out.add(bo);
@@ -764,26 +930,32 @@ public final class ScaleDetail {
                     + "To lose fat eat 300–500 kcal less, to build muscle 200–300 more.";
             out.add(dc);
         }
-        double obv = obesity(m, male, heightCm);
+        double obv = obesity(m, male, age, heightCm);
         if (!Double.isNaN(obv)) {
             Metric ob = new Metric("obes", G_BODY, "Тегло спрямо стандарта", "Weight vs standard");
             ob.value = obv;
             ob.unit = " %";
             ob.decimals = 0;
-            ob.subBg = "от стандартното тегло " + kg(true, ScaleBody.stdWeight(heightCm, male));
-            ob.subEn = "of the standard weight " + kg(false, ScaleBody.stdWeight(heightCm, male));
+            double sw = stdWeightOf(m, male, age, heightCm), bmiW = ScaleBody.stdWeight(heightCm, male);
+            boolean own = m.has("lean") || m.has("fatKg");
+            ob.subBg = "от стандартното за вас " + kg(true, sw) + (own ? " (по ИТМ " + (male ? "22" : "21") + ": "
+                    + kg(true, bmiW) + ")" : "");
+            ob.subEn = "of your standard " + kg(false, sw) + (own ? " (by BMI " + (male ? "22" : "21") + ": "
+                    + kg(false, bmiW) + ")" : "");
             ob.dir = 0;
-            put(ob, ScaleInsight.norm(new double[] {60, 80, 90, 110, 120, 160}, ScaleInsight.BOTH, both, obv, " %", 0,
-                    "InBody 270"), M_BOTH);
-            if (obv > 110 && fatOk(m, male, age)) {
-                ob.status = S_STD;    // over the standard weight by muscle, not fat: not an alarm
-                ob.subBg += " — над него от мускули";
-                ob.subEn += " — above it by muscle";
-            }
-            ob.whatBg = "(В Unique Health / InBody: „степен на затлъстяване“.) Теглото спрямо стандартното за ръста (ИТМ " + (male ? "22" : "21") + "). Като ИТМ не "
-                    + "различава мускули от мазнини — за мазнините гледайте процента мазнини.";
-            ob.whatEn = "The weight against the standard for the height (BMI " + (male ? "22" : "21") + "). Like BMI "
-                    + "it does not tell muscle from fat.";
+            double[] oe = obesityEdges(m, male, age);
+            put(ob, ScaleInsight.norm(oe, ScaleInsight.BOTH, both, obv, " %", 0, own ? "Gallagher 2000 · XEMS"
+                    : "InBody 270"), M_BOTH);
+            ob.status = obesityStatus(obv, oe);
+            ob.whatBg = "(В Unique Health / InBody: „степен на затлъстяване“.) Теглото спрямо стандартното за ВАШЕТО "
+                    + "тяло: собствената ви мускулна (безмастна) маса плюс мазнини в средата на здравословния диапазон "
+                    + "за пол и възраст. 100 % = точно там; зелената зона = здравословните мазнини. Кантарите и InBody "
+                    + "мерят спрямо ИТМ " + (male ? "22" : "21") + " (" + kg(true, bmiW) + ") — таблица, която не "
+                    + "различава мускули от мазнини и поставя всеки мускулест човек „над нормата“.";
+            ob.whatEn = "The weight against the standard for YOUR body: your own lean mass plus fat at the middle of "
+                    + "the healthy range for sex and age. 100 % = right there; the green band = healthy fat. Scales and "
+                    + "InBody use BMI " + (male ? "22" : "21") + " (" + kg(false, bmiW) + ") — a table that does not "
+                    + "tell muscle from fat and puts every muscular person \"over the norm\".";
             out.add(ob);
         }
         Metric pa = new Metric("page", G_BODY, "Възраст на тялото", "Body age");
@@ -844,18 +1016,19 @@ public final class ScaleDetail {
         return Double.NaN;
     }
 
-    /** The zone's fat (% of standard) and muscle (% of standard) on their bars. */
-    public static ScaleInsight.Norm zoneFatNorm(double pct, boolean bg) {
-        return ScaleInsight.norm(new double[] {20, 50, 80, 120, 160, 300}, ScaleInsight.LESS,
-                pick(bg, new String[] {"много ниско", "ниско", "норма", "повишено", "високо"},
-                        new String[] {"very low", "low", "standard", "elevated", "high"}), pct, " %", 0,
-                "WLA25 / Fitdays · XEMS 120 %");
+    /** The zone's fat (% of this body's zone standard) on its bar: the band from Gallagher (Zone.fatLo/Hi/Vh). */
+    public static ScaleInsight.Norm zoneFatNorm(Zone z, boolean bg) {
+        return ScaleInsight.norm(new double[] {0, z.fatLo / 2, z.fatLo, z.fatHi, z.fatVh, z.fatVh * 1.6},
+                ScaleInsight.LESS, pick(bg, new String[] {"много ниско", "ниско", "норма", "повишено", "високо"},
+                        new String[] {"very low", "low", "standard", "elevated", "high"}), z.fatPct, " %", 0,
+                "Gallagher 2000 · XEMS");
     }
 
-    public static ScaleInsight.Norm zoneMuscleNorm(double pct, boolean arm, boolean bg) {
-        double[] e = arm ? new double[] {50, 70, 80, 115, 130, 160} : new double[] {60, 80, 90, 110, 120, 150};
-        return ScaleInsight.norm(e, ScaleInsight.MORE, pick(bg, N_MORE_BG, N_MORE_EN), pct, " %", 0,
-                "WLA25 / Fitdays");
+    /** The zone's muscle (% of this body's standard) on its bar, with the zone's own band (Zone.musLo/Hi). */
+    public static ScaleInsight.Norm zoneMuscleNorm(Zone z, boolean bg) {
+        double[] e = {z.musLo - 30, z.musLo - 10, z.musLo, z.musHi, z.musHi + 15, z.musHi + 45};
+        return ScaleInsight.norm(e, ScaleInsight.MORE, pick(bg, N_MORE_BG, N_MORE_EN), z.musPct, " %", 0,
+                "Schutz 2002 (FFMI) · Webster 1984 · XEMS");
     }
 
     /** The metric that needs attention first: very high / high / low before the rest; else body fat. */

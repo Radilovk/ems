@@ -250,6 +250,39 @@ The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, n
   at the **middle** of the healthy fat range (16.5 % for a man of 40–59), so a lean, healthy body was told to gain
   fat. Now `fatAim`: inside the range the fat % stays as it is (gap 0 → "в норма"), below it only up to the lower
   edge, above it down to the middle as before. Test `ScaleSim.healthyAim()`.
+- **Norms against THIS body, not a BMI-22 body (1.1.632-ai).** Owner (♂ 40, 175 cm, 82 kg, 14 % fat, visceral 3):
+  "weight 122 % of a 67 kg standard" and "trunk fat 157 % — elevated". Both came from the vendors' reference body
+  (BMI 22 weight, 15 % fat, trunk share ~43 %), which puts every muscular man over the norm.
+  - `stdWeightOf` = own lean mass (≥ FFMI floor) / (1 − middle of Gallagher's healthy fat range); "Тегло спрямо
+    стандарта" = weight / it, bands = Gallagher's fat edges in the same terms (`obesityEdges`), status = bar sector
+    (no more red bar + "Норма"). BMI 22 kept in the sub-line; weight-only readings fall back to it.
+  - `zones(m, male, age, h)`: zone fat against this body's healthy fat (superseded in 1.1.633, see below).
+    Owner: trunk 83–105 %, weight 101 %.
+- **Every value on one physiological logic (1.1.633-ai).** Owner: "fix the zone muscle norm; no strange cases for
+  other ages and sexes — everything with medical logic". `ScaleSim.population()` runs 14 bodies (♂/♀, 22–80 y,
+  average, athlete, runner, thin, obese, sarcopenic) scaled from a real PS577 weigh-in through the whole chain
+  and checks the rules between the values: normal body fat ⇒ no zone fat high and weight vs standard not high;
+  high fat ⇒ trunk and weight show it; normal lean ⇒ no zone muscle low; low lean ⇒ ≥ 3 zones low, none
+  excellent; skeletal / protein / bone follow the muscle; water normal; every tile's bar = its status.
+  - **Muscle** (whole body and zones): `ScaleInsight.leanStd` = young median FFMI (♂ 18.9 / ♀ 15.4, Schutz 2002)
+    × h² + ¼ of the weight above that body at young mid fat (Webster 1984: excess weight ≈ ¾ fat, ¼ lean).
+    `leanRatio` = FFM ÷ it; low under FFMI floor ÷ median (`musLowEdge` ≈ 90 %), excellent above its mirror
+    (≈ 110 %). Judged against young adults at any age (EWGSOP2). Zones: (zone's share of the segments' muscle ÷
+    the share the vendor's own segment standards give at the reference body) × leanRatio (`muscleOfNormal`);
+    arms 10 points wider below. Was: FFMI alone ("excellent muscle" for a 115 kg obese man) and the vendors'
+    BMI-22 regressions.
+  - **Skeletal %, protein, bone** are fixed shares of the FFM (`ScaleBody.chain`: water 0.733, protein 0.2, bone
+    0.067 × lean) — as % of the weight they only fall with fat ("low skeletal, low water" beside "excellent
+    muscle"). Their status = the muscle's; their bars use `rel()` (the value placed at its % of the standard).
+  - **Water**: judged as TBW / FFM (73 %, 70–76 % — Wang 1999), not % of the weight.
+  - **Zone fat** (replaces the share × ratio of 1.1.632): the estimator gives each zone c·(body fat) + g(zone
+    impedance) with c the same for both sexes (trunk .5525, arm .0812, leg .1354). So the zone's standard is what
+    it holds at the body's healthy middle of fat, the band what it holds at Gallagher's edges — a zone is never
+    high while the body's fat is normal (the scale cannot place fat finer). `Zone.fatShare` (vs the estimator's
+    base split) still tells where the fat sits. DXA's female split (trunk 45 %) against an estimator that always
+    puts ≈ 56 % in the trunk read every woman's trunk "high".
+  - The fat layer / radar / card (`ofNormal(m, male, age, h)[1]`) now show the same zone fat %, not the local
+    fat % against a fixed 15 / 25.
 - **The log on the server (1.1.621-ai):** a scale page that closes after a link without a result (or any Lefu link)
   sends the scale's log to `POST /v1/devlog` (`ScaleLogSend`, kind `scale`) → D1 `device_log`, 14 days. Live after
   the server deploys (merge to main).

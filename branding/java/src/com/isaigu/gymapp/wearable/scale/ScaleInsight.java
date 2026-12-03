@@ -214,39 +214,104 @@ public final class ScaleInsight {
         return Math.min(d, 24 - d);
     }
 
-    // ================================================================ segments against normal (WLA25 standards)
+    // ================================================================ segments against normal (1.1.633-ai)
 
-    /** % of normal by segment index: [0] muscle, [1] fat. NaN where the measurement has no segments. */
-    public static double[][] ofNormal(JSONObject m, boolean male, int heightCm) {
-        double[][] out = new double[2][5];
-        for (int i = 0; i < 5; i++) {
-            out[0][i] = Double.NaN;
-            out[1][i] = Double.NaN;
+    /** Median FFMI of young adults (kg/m², Schutz, Kyle & Pichard 2002, Int J Obes 26:953; no fall with age in men). */
+    static final double FFMI_MID_M = 18.9, FFMI_MID_F = 15.4;
+    /** The lean share of weight above a lean-standard body (Webster 1984: excess weight ≈ ¾ fat, ¼ fat-free). */
+    static final double EXCESS_LEAN = 0.25;
+
+    /**
+     * The fat-free mass this body is expected to carry: the young-adult median FFMI × h² (muscle is judged against
+     * young adults, as sarcopenia is — EWGSOP2), plus ¼ of the weight above the body that lean mass makes at the
+     * young healthy middle of fat (a heavier body carries more muscle — Webster 1984). NaN under 100 cm.
+     */
+    public static double leanStd(double w, boolean male, int heightCm) {
+        if (heightCm < 100 || Double.isNaN(w)) {
+            return Double.NaN;
         }
-        JSONArray f = m != null ? m.optJSONArray("segFat") : null;
+        double base = (male ? FFMI_MID_M : FFMI_MID_F) * Math.pow(heightCm / 100.0, 2);
+        double ref = base / (1 - ScaleDetail.fatTarget(male, 30) / 100);
+        return base + EXCESS_LEAN * Math.max(0, w - ref);
+    }
+
+    /**
+     * The typical share of each zone in the segments' muscle, from the scale vendors' own segment standards (the
+     * same model that splits the measured muscle into zones, so the shares match how the zones are measured),
+     * taken at the reference body of the height (young median FFMI at the young healthy middle of fat).
+     */
+    static double[] musShare(boolean male, int heightCm) {
+        double h = heightCm, ffm = (male ? FFMI_MID_M : FFMI_MID_F) * Math.pow(h / 100, 2);
+        double w = ffm / (1 - ScaleDetail.fatTarget(male, 30) / 100);
+        double arm = w * 0.02 + ffm * 0.102 + h * -0.045 + 3.752;
+        double leg = w * 0.059 + ffm * 0.168 + h * -0.056 + 4.775;
+        double trunk = w * 0.166 + ffm * 0.485 + h * -0.16 + 13.595;
+        double sum = trunk + 2 * arm + 2 * leg;
+        double[] out = new double[5];
+        for (int i = 0; i < 5; i++) {
+            out[i] = (i == ScaleProtocol.TRUNK ? trunk : i == ScaleProtocol.LEFT_ARM || i == ScaleProtocol.RIGHT_ARM
+                    ? arm : leg) / sum;
+        }
+        return out;
+    }
+
+    /** Fat-free mass ÷ leanStd (1 = typical young adult of this height and weight); NaN without lean mass. */
+    public static double leanRatio(JSONObject m, boolean male, int heightCm) {
+        double w = m != null ? m.optDouble("w", Double.NaN) : Double.NaN;
+        double lean = m != null ? m.optDouble("lean", Double.NaN) : Double.NaN;
+        if (Double.isNaN(lean) && m != null && m.has("fatKg")) {
+            lean = w - m.optDouble("fatKg");
+        }
+        return Double.isNaN(lean) || lean <= 0 ? Double.NaN : lean / leanStd(w, male, heightCm);
+    }
+
+    /** The low edge of muscle (% of the standard): the FFMI floor over the median (♂ 17 / 18.9, ♀ 14 / 15.4). */
+    public static double musLowEdge(boolean male) {
+        return 100 * (male ? 17 : 14) / (male ? FFMI_MID_M : FFMI_MID_F);
+    }
+
+    /**
+     * Each zone's muscle as % of THIS body's standard: (the zone's share of the segments' muscle ÷ its typical
+     * share) × (fat-free mass ÷ leanStd). 100 = a typical young adult of this height and weight, at any age and for
+     * either sex; the floor (musLowEdge, ≈ 90 %) is the FFMI under which lean mass is low. NaN without segments.
+     */
+    public static double[] muscleOfNormal(JSONObject m, boolean male, int heightCm) {
+        double[] out = new double[5];
+        java.util.Arrays.fill(out, Double.NaN);
         JSONArray k = m != null ? m.optJSONArray("segMus") : null;
         double w = m != null ? m.optDouble("w", Double.NaN) : Double.NaN;
-        if (f == null || k == null || Double.isNaN(w) || heightCm < 100) {
+        if (k == null || Double.isNaN(w) || heightCm < 100) {
             return out;
         }
-        double h = heightCm;
-        float sw = ScaleBody.stdWeight(heightCm, male);
-        double ffm = ScaleBody.ceil1((male ? 0.85f : 0.77f) * sw);
-        double armMus = w * 0.02 + ffm * 0.102 + h * -0.045 + 3.752;
-        double legMus = w * 0.059 + ffm * 0.168 + h * -0.056 + 4.775;
-        double trunkMus = w * 0.166 + ffm * 0.485 + h * -0.16 + 13.595;
+        double lean = m.optDouble("lean", Double.NaN);
+        if (Double.isNaN(lean) && m.has("fatKg")) {
+            lean = w - m.optDouble("fatKg");
+        }
+        double sum = 0;
         for (int i = 0; i < 5; i++) {
-            boolean arm = i == ScaleProtocol.LEFT_ARM || i == ScaleProtocol.RIGHT_ARM;
-            boolean trunk = i == ScaleProtocol.TRUNK;
-            double sm = trunk ? trunkMus : arm ? armMus : legMus;
-            if (!k.isNull(i) && sm > 0) {
-                out[0][i] = k.optDouble(i) / sm * 100;
+            sum += k.isNull(i) ? 0 : Math.max(0, k.optDouble(i));
+        }
+        if (Double.isNaN(lean) || lean <= 0 || sum <= 0) {
+            return out;
+        }
+        double ratio = lean / leanStd(w, male, heightCm);
+        double[] share = musShare(male, heightCm);
+        for (int i = 0; i < 5; i++) {
+            if (!k.isNull(i)) {
+                out[i] = k.optDouble(i) / sum / share[i] * ratio * 100;
             }
-            // fat: the zone's own fat share (fat / (fat + muscle)) against the healthy middle for the sex
-            double fz = f.optDouble(i, Double.NaN), mz = k.optDouble(i, Double.NaN);
-            if (!Double.isNaN(fz) && !Double.isNaN(mz) && fz + mz > 0) {
-                out[1][i] = fz / (fz + mz) * 100 / fatMid(male) * 100;
-            }
+        }
+        return out;
+    }
+
+    /** % of normal by segment index: [0] muscle (muscleOfNormal), [1] fat (ScaleDetail.zones). */
+    public static double[][] ofNormal(JSONObject m, boolean male, int age, int heightCm) {
+        double[][] out = new double[2][];
+        out[0] = muscleOfNormal(m, male, heightCm);
+        out[1] = new double[5];
+        ScaleDetail.Zone[] z = ScaleDetail.zones(m, male, age, heightCm);
+        for (int i = 0; i < 5; i++) {
+            out[1][i] = z[i].fatPct;
         }
         return out;
     }
@@ -310,7 +375,7 @@ public final class ScaleInsight {
      * null without segments.
      */
     public static double[] channelMuscle(JSONObject m, boolean male, int heightCm) {
-        double[] n = ofNormal(m, male, heightCm)[0];
+        double[] n = muscleOfNormal(m, male, heightCm);
         double trunk = n[ScaleProtocol.TRUNK];
         double arms = (n[ScaleProtocol.LEFT_ARM] + n[ScaleProtocol.RIGHT_ARM]) / 2;
         double legs = (n[ScaleProtocol.LEFT_LEG] + n[ScaleProtocol.RIGHT_LEG]) / 2;
@@ -340,7 +405,7 @@ public final class ScaleInsight {
      * segment under 90 % of normal — arms → "arms", legs → "legs", trunk → "abs"; null when every zone is normal.
      */
     public static String weakFocus(JSONObject m, boolean male, int heightCm) {
-        double[] n = ofNormal(m, male, heightCm)[0];
+        double[] n = muscleOfNormal(m, male, heightCm);
         int weak = -1;
         double gap = 0;
         for (int i = 0; i < 5; i++) {
@@ -832,7 +897,7 @@ public final class ScaleInsight {
                             : "Aerobic exercise and a fat-loss program are recommended."));
         }
         // 6. the weakest zone and the balance
-        double[][] nrm = ofNormal(m, male, heightCm);
+        double[][] nrm = ofNormal(m, male, age, heightCm);
         int weak = -1;
         double lo = Double.MAX_VALUE;
         for (int i = 0; i < 5; i++) {

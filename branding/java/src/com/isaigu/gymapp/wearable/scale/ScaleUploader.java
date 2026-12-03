@@ -187,7 +187,7 @@ public final class ScaleUploader {
             o.put("segFat", seg(m.optJSONArray("segFat")));
         }
         // each zone's muscle and fat as % of its normal (the card colours the figure's zones by them)
-        double[][] on = ScaleInsight.ofNormal(m, male, heightCm);
+        double[][] on = ScaleInsight.ofNormal(m, male, age, heightCm);
         if (!Double.isNaN(on[0][0])) {
             o.put("zm", pct5(on[0]));
             o.put("zf", pct5(on[1]));

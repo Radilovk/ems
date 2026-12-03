@@ -89,7 +89,7 @@ final class ScaleAnalysis implements ScaleViews.OnSegment {
         }
         this.prev = p;
         this.ms = ScaleDetail.metrics(m, male, age, heightCm, bg);
-        this.zones = ScaleDetail.zones(m, male, heightCm);
+        this.zones = ScaleDetail.zones(m, male, age, heightCm);
     }
 
     static void open(Activity a, JSONArray hist, int at, boolean male, int age, int heightCm, String name) {
@@ -455,11 +455,11 @@ final class ScaleAnalysis implements ScaleViews.OnSegment {
         fBarTitle.setText(tr("МУСКУЛНА МАСА · % ОТ НОРМАТА", "MUSCLE MASS · % OF NORM"));
         fBarTitle.setVisibility(View.VISIBLE);
         fBar.setVisibility(View.VISIBLE);
-        fBar.set(ScaleDetail.zoneMuscleNorm(z.musPct, arm, bg));
+        fBar.set(ScaleDetail.zoneMuscleNorm(z, bg));
         fBar2Title.setText(tr("МАЗНИНИ · % ОТ НОРМАТА", "FAT · % OF NORM"));
         fBar2Title.setVisibility(View.VISIBLE);
         fBar2.setVisibility(View.VISIBLE);
-        fBar2.set(ScaleDetail.zoneFatNorm(z.fatPct, bg));
+        fBar2.set(ScaleDetail.zoneFatNorm(z, bg));
         String side = "";
         if (seg != ScaleProtocol.TRUNK) {
             int other = seg == ScaleProtocol.LEFT_ARM ? ScaleProtocol.RIGHT_ARM : seg == ScaleProtocol.RIGHT_ARM

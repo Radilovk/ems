@@ -351,6 +351,23 @@ The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, n
 - No conflict with the suits (they advertise FFF0, but the scale takes a device only by name, FFB0, XS advert or the
   saved MAC) nor with MASTOGO (needs FFF4 / FFF5). The link lives only while the scale page is open.
 
+## Test mode — hidden (1.1.634-ai, `ScaleTest`)
+Owner: "a hidden test mode where I mark the situation". **Long press on the big weight** of the scale page → on /
+off (prefs `xems_scale_test`, survives closing the page). While on:
+- every standing goes to the **test log**, never to the client's history / upload / card weight (a deliberately
+  disturbed reading would move the Kalman filter and the physiological limits). The status shows "🧪 Тест #N".
+- a record = the standing (`s`), every sweep's raw weight + z20 / z100 (`sw`), the merged reading, device
+  (`lefu5` / `icomon` / `single`), the scale's own fat %, our single-reading fat % (`fatRaw`), sex / age / height,
+  and the situation marked at that moment (`tags`): `pose` 0 arms down / 1 raised · `toilet` 0 before / 1 urine /
+  2 stool / 3 both · `clothes` 0 / 1 + `clothesKg` · `preWater` · `drinkMl` + `drinkMin` (minutes since the
+  "изпих" tap) · `thirsty` · `emsMin` (since "EMS току-що свърши") · `coldHands` / `coldFeet` · `note`.
+- "Изпрати" shares one file (header + one JSON per line) and posts it to `/v1/devlog` (kind "scale", text starts
+  `[scale-test]`, ≤ 55 000 chars a post). Up to 400 records are kept.
+- What it is for: per-condition shifts of the impedances (posture, water in the stomach vs absorbed, thirst,
+  bladder / bowel, clothes = weight only, after EMS, cold skin) → protocol rules, "not comparable" flags and the
+  state / trait split; repeated identical standings → the scale's precision and the least significant change.
+  Skin temperature lowers impedance as it rises — cold hands / feet are marked until handle sensors exist.
+
 ## Guest with the scale (1.1.624-ai)
 A guest (AI intake, no row: `AutoSession.isGuest()`) has a **⚖ Кантар** chip at the end of the sex / age / height /
 weight line (`AiWizard.client`). It opens the scale page for a temporary client (`ai/AiGuestScale`: id −7, sex / age /

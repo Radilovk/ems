@@ -75,7 +75,7 @@ public final class ScaleScreen {
     }
 
     /** Everything one open page holds. */
-    static final class Page implements ScaleLink.Listener, ScaleViews.OnSegment {
+    static final class Page implements ScaleLink.Listener, ScaleViews.OnSegment, ScaleTest.Host {
         final Activity a;
         final TrainUser u;
         final long userId;
@@ -282,6 +282,7 @@ public final class ScaleScreen {
             weightDelta.setPadding(dp(12), 0, 0, dp(9));
             top.addView(weightDelta);
             top.setOnClickListener(new CardInfo(this, "weight"));
+            top.setOnLongClickListener(new TestToggle(this));   // hidden: the test mode (ScaleTest)
             col.addView(top);
             LinearLayout line = XemsUi.horizontal(a);
             line.setGravity(Gravity.CENTER_VERTICAL);
@@ -289,6 +290,9 @@ public final class ScaleScreen {
             status.setOnLongClickListener(new ShareLog(a));
             line.addView(status, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             col.addView(line, XemsUi.matchWrap(a, 2));
+            testHolder = XemsUi.vertical(a);
+            col.addView(testHolder, XemsUi.matchWrap(a, 6));
+            testShow();
             typeChip = XemsUi.text(a, "", 16, XemsUi.TEXT, true);
             typeChip.setPadding(dp(14), dp(8), dp(14), dp(8));
             typeChip.setVisibility(View.GONE);
@@ -1839,6 +1843,10 @@ public final class ScaleScreen {
         boolean off = true;
         /** The entry this standing was saved as ("t"), 0 = not saved yet. */
         long sessionT;
+        /** Test mode (ScaleTest): the standing's key, 0 = a new standing; the marking panel's holder. */
+        long testS;
+        LinearLayout testHolder;
+        ScaleTest.Panel testPanel;
         /** The last sweep heard — the scale repeating it after a reconnect is not a new measurement. */
         ScaleProtocol.Reading lastSweep;
 
@@ -1910,6 +1918,7 @@ public final class ScaleScreen {
         void newStanding() {
             session = null;
             sessionT = 0;
+            testS = 0;
             off = false;
             stage.reset();
             showStage(true);
@@ -1949,6 +1958,7 @@ public final class ScaleScreen {
                 }
                 session = new ScaleSession(male, age, heightCm);
                 sessionT = 0;
+                testS = 0;
                 off = false;
             }
             if (session.add(r) == ScaleSession.REPEAT) {
@@ -1959,6 +1969,10 @@ public final class ScaleScreen {
                 stage.sweep(r, session);
             }
             ScaleProtocol.Reading m = session.merged();
+            if (ScaleTest.on(a)) {
+                testKeep(r, m, session.count());   // a test standing never enters the history
+                return;
+            }
             if (m != null) {
                 // the page is this client's: what is measured here is theirs — no "is this X?" (a wrong one is
                 // removed in Tracking ✕)
@@ -2034,6 +2048,50 @@ public final class ScaleScreen {
                 render(false);
                 XemsUi.enter(status);
             }
+        }
+
+        /** Test mode: the standing goes to the test log with the situation as marked; the history is left alone. */
+        void testKeep(ScaleProtocol.Reading sweep, ScaleProtocol.Reading merged, int n) {
+            if (testS <= 0) {
+                testS = System.currentTimeMillis();
+            }
+            int no = ScaleTest.record(a, testS, userId, male, age, heightCm, sweep, merged, n);
+            ScaleProtocol.Reading m = merged != null ? merged : sweep;
+            weight.setText(one(m.weightKg));
+            weight.setTextColor(XemsUi.AMBER);
+            String line = tr("🧪 Тест #", "🧪 Test #") + no + " · " + one(m.weightKg) + tr(" кг", " kg")
+                    + (n > 1 ? " · " + n + tr(" отчитания", " readings") : "") + "\n"
+                    + ScaleTest.label(ScaleTest.tags(a));
+            status.setText(line);
+            status.setTextColor(XemsUi.AMBER);
+            if (testPanel != null) {
+                testPanel.build();
+            }
+            if (staging) {
+                stage.finished(line, true);
+                stage.results.setVisibility(View.GONE);
+            }
+        }
+
+        /** Show / hide the marking panel as the mode stands. */
+        void testShow() {
+            if (testHolder == null) {
+                return;
+            }
+            testHolder.removeAllViews();
+            testPanel = null;
+            if (ScaleTest.on(a)) {
+                testPanel = new ScaleTest.Panel(a, this);
+                testHolder.addView(testPanel.root);
+                XemsUi.enter(testPanel.root);
+            }
+        }
+
+        @Override
+        public void testOff() {
+            testShow();
+            say(tr("Тестовият режим е изключен — измерванията отново влизат в историята",
+                    "Test mode off — weigh-ins go into the history again"), XemsUi.MUTED);
         }
 
         /** After the ✓: the results come in. */
@@ -2748,6 +2806,30 @@ public final class ScaleScreen {
         public void onClick(View b) {
             XemsUi.haptic(b);
             v.setRange(i);
+        }
+    }
+
+    /** Long press on the weight: the hidden test mode on / off. */
+    static final class TestToggle implements View.OnLongClickListener {
+        final Page v;
+
+        TestToggle(Page v) {
+            this.v = v;
+        }
+
+        @Override
+        public boolean onLongClick(View view) {
+            XemsUi.haptic(view);
+            boolean on = !ScaleTest.on(v.a);
+            ScaleTest.setOn(v.a, on);
+            v.testShow();
+            if (on) {
+                v.say(tr("🧪 Тестов режим — отбележете ситуацията и стъпете; нищо не влиза в историята",
+                        "🧪 Test mode — mark the situation and step on; nothing enters the history"), XemsUi.AMBER);
+            } else {
+                v.testOff();
+            }
+            return true;
         }
     }
 

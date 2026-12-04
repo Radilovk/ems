@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 574
+    .line 577
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,7 +34,7 @@
     .registers 5
 
     .prologue
-    .line 577
+    .line 580
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->refresh:Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Refresh;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$900()Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Refresh;
 
@@ -48,12 +48,12 @@
 
     if-nez v0, :cond_d
 
-    .line 586
+    .line 589
     :cond_c
     :goto_c
     return-void
 
-    .line 581
+    .line 584
     :cond_d
     :try_start_d
     # invokes: Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->refreshNow()V
@@ -61,7 +61,7 @@
     :try_end_10
     .catch Ljava/lang/Throwable; {:try_start_d .. :try_end_10} :catch_1a
 
-    .line 585
+    .line 588
     :goto_10
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->MAIN:Landroid/os/Handler;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$1000()Landroid/os/Handler;
@@ -74,11 +74,11 @@
 
     goto :goto_c
 
-    .line 582
+    .line 585
     :catch_1a
     move-exception v0
 
-    .line 583
+    .line 586
     const-string v1, "VrCoachScreen.refresh"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V

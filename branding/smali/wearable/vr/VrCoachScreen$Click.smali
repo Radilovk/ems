@@ -72,13 +72,13 @@
     .registers 2
 
     .prologue
-    .line 458
+    .line 461
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 459
+    .line 462
     iput p1, p0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;->what:I
 
-    .line 460
+    .line 463
     return-void
 .end method
 
@@ -88,26 +88,26 @@
     .registers 5
 
     .prologue
-    .line 465
+    .line 468
     :try_start_0
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 466
+    .line 469
     iget v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Click;->what:I
 
     packed-switch v0, :pswitch_data_f4
 
-    .line 540
+    .line 543
     :cond_8
     :goto_8
     # invokes: Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->refreshNow()V
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$800()V
 
-    .line 544
+    .line 547
     :goto_b
     return-void
 
-    .line 468
+    .line 471
     :pswitch_c
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->activity:Landroid/app/Activity;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$200()Landroid/app/Activity;
@@ -120,25 +120,25 @@
 
     goto :goto_8
 
-    .line 541
+    .line 544
     :catch_14
     move-exception v0
 
-    .line 542
+    .line 545
     const-string v1, "VrCoachScreen.click"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto :goto_b
 
-    .line 471
+    .line 474
     :pswitch_1b
     :try_start_1b
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->emsPlayPause()V
 
     goto :goto_8
 
-    .line 474
+    .line 477
     :pswitch_1f
     const/4 v0, 0x3
 
@@ -150,7 +150,7 @@
 
     goto :goto_8
 
-    .line 477
+    .line 480
     :pswitch_26
     const/4 v0, 0x2
 
@@ -162,7 +162,7 @@
 
     goto :goto_8
 
-    .line 480
+    .line 483
     :pswitch_2d
     const/4 v0, 0x2
 
@@ -174,7 +174,7 @@
 
     goto :goto_8
 
-    .line 483
+    .line 486
     :pswitch_34
     const/4 v0, 0x5
 
@@ -186,7 +186,7 @@
 
     goto :goto_8
 
-    .line 486
+    .line 489
     :pswitch_3b
     const/4 v0, 0x5
 
@@ -198,7 +198,7 @@
 
     goto :goto_8
 
-    .line 489
+    .line 492
     :pswitch_42
     const/4 v0, 0x4
 
@@ -210,7 +210,7 @@
 
     goto :goto_8
 
-    .line 492
+    .line 495
     :pswitch_49
     const/4 v0, 0x7
 
@@ -222,7 +222,7 @@
 
     goto :goto_8
 
-    .line 495
+    .line 498
     :pswitch_50
     const/16 v0, 0xb
 
@@ -234,7 +234,7 @@
 
     goto :goto_8
 
-    .line 498
+    .line 501
     :pswitch_58
     const/16 v0, 0x8
 
@@ -246,7 +246,7 @@
 
     goto :goto_8
 
-    .line 501
+    .line 504
     :pswitch_60
     const/16 v0, 0xa
 
@@ -258,7 +258,7 @@
 
     goto :goto_8
 
-    .line 504
+    .line 507
     :pswitch_68
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->centreTwin()Z
 
@@ -266,7 +266,7 @@
 
     if-eqz v0, :cond_7a
 
-    .line 505
+    .line 508
     const-string v0, "\u2713 \u041a\u0430\u0440\u0442\u0438\u043d\u0430\u0442\u0430 \u0435 \u0446\u0435\u043d\u0442\u0440\u0438\u0440\u0430\u043d\u0430"
 
     const-string v1, "\u2713 Picture centred"
@@ -281,7 +281,7 @@
 
     goto :goto_8
 
-    .line 506
+    .line 509
     :cond_7a
     const/4 v0, 0x1
 
@@ -295,7 +295,7 @@
 
     if-eqz v0, :cond_8
 
-    .line 507
+    .line 510
     const-string v0, "\u2713 \u0426\u0435\u043d\u0442\u0440\u0438\u0440\u0430\u043d\u043e"
 
     const-string v1, "\u2713 Centred"
@@ -310,11 +310,11 @@
 
     goto/16 :goto_8
 
-    .line 511
+    .line 514
     :pswitch_90
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrBox;->reset()V
 
-    .line 512
+    .line 515
     const-string v0, "\u2713 \u041d\u043e\u0432 \u0440\u0443\u043d\u0434"
 
     const-string v1, "\u2713 New round"
@@ -329,7 +329,7 @@
 
     goto/16 :goto_8
 
-    .line 515
+    .line 518
     :pswitch_a0
     const/4 v0, 0x1
 
@@ -339,7 +339,7 @@
 
     goto/16 :goto_8
 
-    .line 518
+    .line 521
     :pswitch_a7
     const/4 v0, 0x2
 
@@ -349,7 +349,7 @@
 
     goto/16 :goto_8
 
-    .line 521
+    .line 524
     :pswitch_ae
     const/4 v0, 0x3
 
@@ -359,7 +359,7 @@
 
     goto/16 :goto_8
 
-    .line 524
+    .line 527
     :pswitch_b5
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->activity:Landroid/app/Activity;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$200()Landroid/app/Activity;
@@ -370,7 +370,7 @@
 
     goto/16 :goto_8
 
-    .line 527
+    .line 530
     :pswitch_be
     const/16 v0, 0x9
 
@@ -400,7 +400,7 @@
 
     goto/16 :goto_8
 
-    .line 530
+    .line 533
     :pswitch_d7
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->activity:Landroid/app/Activity;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$200()Landroid/app/Activity;
@@ -411,7 +411,7 @@
 
     goto/16 :goto_8
 
-    .line 533
+    .line 536
     :pswitch_e0
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->activity:Landroid/app/Activity;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$200()Landroid/app/Activity;
@@ -422,7 +422,7 @@
 
     goto/16 :goto_8
 
-    .line 536
+    .line 539
     :pswitch_e9
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->shell:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$700()Lcom/isaigu/gymapp/widget/XemsUi$Shell;
@@ -437,7 +437,7 @@
 
     goto/16 :goto_8
 
-    .line 466
+    .line 469
     :pswitch_data_f4
     .packed-switch 0x0
         :pswitch_c

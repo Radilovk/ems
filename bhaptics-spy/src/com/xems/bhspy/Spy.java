@@ -131,6 +131,49 @@ final class Spy {
         return (t.linked() ? "свързан" : "търся таблета…") + " · изпратени удари: " + t.sent();
     }
 
+    // ---------------------------------------------------------------- the sound (SoundService)
+
+    private SoundTap sound;
+    private android.media.projection.MediaProjection projection;
+
+    synchronized void startSound(android.media.projection.MediaProjection p) {
+        stopSound();
+        TabletLink t = tablet;
+        if (t == null) return;
+        projection = p;
+        sound = new SoundTap(t, p);
+        sound.start();
+    }
+
+    synchronized void stopSound() {
+        SoundTap s = sound;
+        sound = null;
+        if (s != null) s.stop();
+        android.media.projection.MediaProjection p = projection;
+        projection = null;
+        if (p != null) {
+            try {
+                p.stop();
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    boolean soundOn() {
+        return sound != null;
+    }
+
+    String soundStatus() {
+        SoundTap s = sound;
+        if (s == null) return "спрян";
+        TabletLink t = tablet;
+        String src = s.source == SoundTap.SRC_PLAYBACK ? "звукът на играта" : s.source == SoundTap.SRC_MIC
+            ? "микрофонът (играта не даде звука си)" : "пускам…";
+        double db = s.level > 0 ? 10 * Math.log10(s.level) : -99;
+        return src + " · " + Math.round(db) + " dB · към таблета: " + (t == null ? 0 : t.audioSent)
+            + (s.error.isEmpty() ? "" : " · " + s.error);
+    }
+
     String code() {
         return code;
     }

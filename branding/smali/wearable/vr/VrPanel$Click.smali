@@ -36,13 +36,13 @@
     .registers 2
 
     .prologue
-    .line 412
+    .line 465
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 413
+    .line 466
     iput p1, p0, Lcom/isaigu/gymapp/wearable/vr/VrPanel$Click;->what:I
 
-    .line 414
+    .line 467
     return-void
 .end method
 
@@ -52,16 +52,16 @@
     .registers 5
 
     .prologue
-    .line 419
+    .line 472
     :try_start_0
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 420
+    .line 473
     iget v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrPanel$Click;->what:I
 
     if-nez v0, :cond_17
 
-    .line 421
+    .line 474
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->shell:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$300()Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
@@ -69,7 +69,7 @@
 
     if-eqz v0, :cond_16
 
-    .line 422
+    .line 475
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->shell:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$300()Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
@@ -79,12 +79,12 @@
 
     invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
 
-    .line 438
+    .line 491
     :cond_16
     :goto_16
     return-void
 
-    .line 424
+    .line 477
     :cond_17
     iget v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrPanel$Click;->what:I
 
@@ -92,14 +92,14 @@
 
     if-ne v0, v1, :cond_2e
 
-    .line 425
+    .line 478
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/vr/VrSettings;->reset(Landroid/content/Context;)V
 
-    .line 426
+    .line 479
     # invokes: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->fillFeel()V
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$900()V
     :try_end_26
@@ -107,18 +107,18 @@
 
     goto :goto_16
 
-    .line 435
+    .line 488
     :catch_27
     move-exception v0
 
-    .line 436
+    .line 489
     const-string v1, "VrPanel.click"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto :goto_16
 
-    .line 427
+    .line 480
     :cond_2e
     :try_start_2e
     iget v0, p0, Lcom/isaigu/gymapp/wearable/vr/VrPanel$Click;->what:I
@@ -127,7 +127,7 @@
 
     if-ne v0, v1, :cond_4a
 
-    .line 428
+    .line 481
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->shell:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$300()Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
@@ -135,7 +135,7 @@
 
     if-eqz v0, :cond_42
 
-    .line 429
+    .line 482
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->shell:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$300()Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
@@ -145,7 +145,7 @@
 
     invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
 
-    .line 431
+    .line 484
     :cond_42
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->activity:Landroid/app/Activity;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$800()Landroid/app/Activity;
@@ -156,7 +156,7 @@
 
     goto :goto_16
 
-    .line 433
+    .line 486
     :cond_4a
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->activity:Landroid/app/Activity;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$800()Landroid/app/Activity;

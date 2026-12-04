@@ -318,6 +318,9 @@ public final class VrCoachScreen {
                 ? tr("Ударите в играта движат силата до тавана · сега " + Math.max(0, VrDrive.liveApplied()) + "%",
                 "Hits in the game move the strength up to the ceiling · now " + Math.max(0, VrDrive.liveApplied()) + "%")
                 : tr("Таванът се мени, докато играта води силата на пуснат ред", "The ceiling changes while the game drives a running row"));
+        if (VrSound.INSTANCE.active(System.nanoTime()) && VrSettings.sound() != VrSettings.SOUND_OFF) {
+            ceilingHint.append("\n" + VrPanel.soundText());
+        }
         // boxing: the layer's pose, or (a Meta Store game, not patchable) only the zone hits of the bHaptics listener
         boolean box = v != null ? v.layer : VrBox.active() || VrBox.any();
         boxSec.setVisibility(box ? View.VISIBLE : View.GONE);

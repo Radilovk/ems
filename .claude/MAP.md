@@ -95,7 +95,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/apply-ui-theme.py` (615L, build:L53) — Apply comprehensive UI theme across all app screens.
 - `scripts/apply-version.py` (56L, build:L48) — Stamp RELEASE_VERSION (versionName / versionCode) into build/decompiled/apktool.yml — its own step since 1.1.333 (it us…
 - `scripts/apply-voice-firmware.py` (32L, NOT-IN-BUILD) — Ship the voice module's firmware inside the APK: voice/xems-voice-sense-plus-ota.zip (sh scripts/voice/build-voice.sh) …
-- `scripts/apply-vr-bridge.py` (115L, build:L122[BETA_MUSIC]) — Quest 3 haptic bridge (wearable/vr, vr-bridge/): manifest permissions for the UDP receiver's Wi-Fi locks (WAKE_LOCK → l…
+- `scripts/apply-vr-bridge.py` (116L, build:L122[BETA_MUSIC]) — Quest 3 haptic bridge (wearable/vr, vr-bridge/): manifest permissions for the UDP receiver's Wi-Fi locks (WAKE_LOCK → l…
 - `scripts/apply-wearable-bridge.py` (503L, build:L120[BETA_MUSIC]) — Notify wearable sync: config modal + floating HR dial (interval-timer style).
 - `scripts/apply-wearable-permissions.py` (90L, build:L121[BETA_MUSIC]) — At MainActivity startup ask only for what the suit needs, in one request (wearable/XemsAccess) — the vendor's own stora…
 - `scripts/apply-xems-nav.py` (91L, build:L130[BETA_MUSIC]) — XEMS navigation (v1.1.64): page tabs → ☰ menu top-left, bottom bar → module tiles.
@@ -122,7 +122,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/compile-interval-timer-java.sh` (103L, build:L113[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile interval timer + block program classes from Java to smali.
 - `scripts/compile-music-sync-java.sh` (220L, build:L103[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile BETA music-sync classes from Java to smali (avoids hand-written branch bugs).
 - `scripts/compile-softramp-java.sh` (44L, build:L83[SKIP_JAVA_RECOMPILE]) — Compile train/model/SoftRamp.java (the tablet-side ramp + the safety guard hook) to branding/smali/softramp/
-- `scripts/compile-wearable-java.sh` (336L, build:L118[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile the wearable bridge + band UI, the Smart Session and the automatic mode (ai package) from Java to smali.
+- `scripts/compile-wearable-java.sh` (338L, build:L118[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile the wearable bridge + band UI, the Smart Session and the automatic mode (ai package) from Java to smali.
 - `scripts/compile-xems-license-java.sh` (61L, build:L80[SKIP_JAVA_RECOMPILE]) — Compile XemsLicense*.java to branding/smali/widget/
 - `scripts/compile-xems-local-java.sh` (86L, build:L128[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile XemsLocal*.java to branding/smali/widget/
 - `scripts/design-apply.sh` (96L) — Sync studio → validate → apply train design → optional APK build
@@ -225,6 +225,8 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/vr-legs/legs_proto.py` (296L) — VR legs from two shin sensors (vr-workout/scripts/game/pad_legs.gd): the old model (hips under the head, thigh guessed)…
 - `scripts/vr-legs/pad_replay.py` (59L) — The VR game's leg recording (vr-workout/scripts/game/legs_log.gd) by its code: fetch, unpack, and look at what the game…
 - `scripts/vr-legs/run.sh` (27L) — The VR legs link, both ends for real where they can run (docs/xems-motion.md "VR legs"):
+- `scripts/vr-sound-sim/SoundSim.java` (144L) — The headset's sound -> the body, off-device (docs/xems-vr-sound.md): a synthetic track (kick on every beat, snare on 2 …
+- `scripts/vr-sound-sim/run.sh` (10L) — The headset's sound → the body, off-device: the listener's band analysis + the tablet's engine on a synthetic track.
 - `scripts/xbody/android/src/bg/xems/fleshka/BlockDev.java` (14L) — A disk as bytes: the SD card behind a USB reader (UsbDisk), an image file (FileDev), or either under an undo log.
 - `scripts/xbody/android/src/bg/xems/fleshka/CardUpdate.java` (163L) — The XBody unit's own SD card, updated from the phone: find its root partition (the ext one with /opt/xbody), put the mo…
 - `scripts/xbody/android/src/bg/xems/fleshka/Ext3.java` (812L) — Just enough ext2/3/4 to put the XEMS mod onto the XBody unit's own SD card from a phone — what build.py --img does with…
@@ -508,34 +510,36 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 
 **wearable/vr/** (`branding/java/src/com/isaigu/gymapp/wearable/vr/`)
 - `VrBox.java` (137L, compile:music-sync*,wearable) — The boxing round for the trainer (owner, 2026-12: "the boxing game too — we made a very good haptic sync there").
-- `VrBridge.java` (88L, compile:music-sync*,wearable) — Lifecycle of the Quest 3 haptic bridge (vr-bridge/): listening while the training screen is open (wearable/NotifyWearab…
+- `VrBridge.java` (89L, compile:music-sync*,wearable) — Lifecycle of the Quest 3 haptic bridge (vr-bridge/): listening while the training screen is open (wearable/NotifyWearab…
 - `VrClockSync.java` (61L, compile:music-sync*,wearable) — Quest ↔ tablet monotonic clock offset from PING/PONG.
 - `VrCoach.java` (327L, compile:music-sync*,wearable) — The trainer's line to the client in VR (owner, 2026-12: "the trainer sees all the time what the client does and guides …
 - `VrCoachInfo.java` (80L, compile:music-sync*,wearable) — The ⓘ of "Пулт VR": what each part does, in a few lines (kept off the pult itself).
 - `VrCoachOverlay.java` (381L, compile:music-sync*,wearable) — "Картина от очите" (owner, 2026-12: "the simplest way, over Wi-Fi, no cable"): Meta's own cast to the Meta Horizon app …
-- `VrCoachScreen.java` (607L, compile:music-sync*,wearable) — "Пулт VR" — the trainer leads a client who wears the headset and the suit (owner, 2026-12).
+- `VrCoachScreen.java` (610L, compile:music-sync*,wearable) — "Пулт VR" — the trainer leads a client who wears the headset and the suit (owner, 2026-12).
 - `VrControl.java` (125L, compile:music-sync*,wearable) — The impulse dock of XEMS Studio (owner, 2026-10: "a dock for the impulses, channels, strength"): the game's "Костюм" pa…
 - `VrControlSink.java` (16L, compile:music-sync*,wearable) — Where a game's own impulse controls leave the network layer (XEMS Studio's "Костюм" page and wrist dock, vr-workout/scr…
-- `VrDrive.java` (274L, compile:music-sync*,wearable) — The game's haptic level ({@link VrPulses}) → the XEMS controller, the way MusicSync drives it: the trainer's strength o…
+- `VrDrive.java` (303L, compile:music-sync*,wearable) — The game's haptic level ({@link VrPulses}) → the XEMS controller, the way MusicSync drives it: the trainer's strength o…
 - `VrHapticEvent.java` (56L, compile:music-sync*,wearable) — One xrApplyHapticFeedback call from the game, already time-mapped to this tablet's clock.
 - `VrHapticRouter.java` (42L, compile:music-sync*,wearable) — The one {@link VrHapticSink}: VrTelemetryReceiver → {@link VrNoiseGate} → {@link VrPulses} → {@link VrDrive} (MusicSync…
 - `VrHapticSink.java` (17L, compile:music-sync*,wearable) — Where VR telemetry leaves the network layer (implementation: {@link VrHapticRouter}).
 - `VrHitPanel.java` (204L, compile:music-sync*,wearable) — "Удар във VR" (owner, 2026-11-26): how a hit taken in the game is felt — on the XEMS suit (strength, frequency, depth) …
-- `VrHitParams.java` (24L, compile:music-sync*,wearable) — The impulse a hit taken in VR is felt with, handed to train.model.SoftRamp (no dependencies, so the ramp's compile does…
+- `VrHitParams.java` (26L, compile:music-sync*,wearable) — The impulse a hit taken in VR is felt with, handed to train.model.SoftRamp (no dependencies, so the ramp's compile does…
 - `VrHitSettings.java` (100L, compile:music-sync*,wearable) — How a hit taken in VR is felt (owner, 2026-11-26): on the XEMS suit its strength (% of the trainer's), frequency and de…
 - `VrMainCall.java` (30L, compile:music-sync*,wearable) — Main-thread hops for {@link VrDrive} (named, dx-safe: no anonymous Runnables).
 - `VrNoiseGate.java` (60L, compile:music-sync*,wearable) — Which game haptics become an impulse (owner, 1.1.397): UI clicks, hovers and background rumble are dropped, hits pass.
-- `VrPanel.java` (503L, compile:music-sync*,wearable) — VR haptics sheet (owner, 1.1.402), opened from the "VR" tile of the module bar.
+- `VrPanel.java` (570L, compile:music-sync*,wearable) — VR haptics sheet (owner, 1.1.402), opened from the "VR" tile of the module bar.
 - `VrPose.java` (73L, compile:music-sync*,wearable) — One T_POSE from the XEMS OpenXR layer (vr-bridge/quest-layer, any patched game — the boxing game too): the head and the…
 - `VrPoseSink.java` (9L, compile:music-sync*,wearable) — Where a T_POSE from the layer leaves the network layer (receiver thread): {@link VrCoach}.
 - `VrPoseTwin.java` (72L, compile:music-sync*,wearable) — A game without our own VIEW (the boxing game, any patched game): the layer's T_POSE → a {@link VrView} the twin can dra…
 - `VrPulses.java` (73L, compile:music-sync*,wearable) — The game's haptics as one level 0..1 (share of the trainer's strength): per hand, the pulse's amplitude until it ends.
-- `VrSettings.java` (152L, compile:music-sync*,wearable) — The trainer's VR settings (owner, 1.1.402): one set for the tablet, the same for every client (prefs "xems_vr").
-- `VrTelemetryReceiver.java` (421L, compile:music-sync*,wearable) — UDP gateway for the Quest 3 OpenXR haptic layer (vr-bridge/quest-layer).
+- `VrSettings.java` (184L, compile:music-sync*,wearable) — The trainer's VR settings (owner, 1.1.402): one set for the tablet, the same for every client (prefs "xems_vr").
+- `VrSound.java` (394L, compile:music-sync*,wearable) — The headset's sound → what the body feels (owner, 2026-12: "the sound in the ears and the feeling on the body as one, t…
+- `VrSoundSink.java` (7L, compile:music-sync*,wearable) — The headset's sound, one 10 ms frame (receiver thread).
+- `VrTelemetryReceiver.java` (438L, compile:music-sync*,wearable) — UDP gateway for the Quest 3 OpenXR haptic layer (vr-bridge/quest-layer).
 - `VrTwinView.java` (401L, compile:music-sync*,wearable) — The client in VR from above, live (owner, 2026-12: "I want to see all the time what the client does"): drawn from the g…
 - `VrView.java` (110L, compile:music-sync*,wearable) — One VIEW from XEMS Studio (vr-workout/scripts/game/coach.gd view_body): what the client does now, for the trainer's pic…
 - `VrViewSink.java` (9L, compile:music-sync*,wearable) — Where a VIEW leaves the network layer (receiver thread): {@link VrCoach}.
-- `VrWire.java` (87L, compile:music-sync*,wearable) — Wire constants — mirror of vr-bridge/quest-layer/src/xems_wire.h (little-endian, packed).
+- `VrWire.java` (89L, compile:music-sync*,wearable) — Wire constants — mirror of vr-bridge/quest-layer/src/xems_wire.h (little-endian, packed).
 - `VrZoneFocus.java` (46L, compile:music-sync*,wearable) — Which suit channels a zone hit still holds at a moment: per channel the time its last hit ends.
 - `VrZoneHit.java` (37L, compile:music-sync*,wearable) — One hit on a body region as a zone-aware game sent it: region ({@link VrWire#ZR_VEST_FRONT}…), levels per motor.
 - `VrZoneMap.java` (54L, compile:music-sync*,wearable) — Which suit channels a zone hit contracts (owner, 2026-11-25: "hits in the arms tighten the arms channel, hits in the be…
@@ -729,14 +733,14 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 `AGENTS.md` (5L)
   - L1 # Agents
 
-`CLAUDE.md` (114L)
+`CLAUDE.md` (115L)
   - L1 # XEMS — agent guide
   - L8 ## Token protocol — always
   - L26 ## How it fits together
   - L45 ## Invariants (breaking one = broken release)
   - L60 ## UI standard (owner's requirement — every screen, every level: tablet, band, report, card, PWA)
   - L74 ## Deeper context (read only the section you need — headings/lines are in MAP)
-  - L111 ## Keeping the map true
+  - L112 ## Keeping the map true
 
 `PORTFOLIO.md` (353L)
   - L1 # XEMS Pro — продажбено портфолио и техническа визия
@@ -845,12 +849,13 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L23 ## Train screen preview — **canonical method for UI frames**
   - L40 ## Not automatable without hardware
 
-`bhaptics-spy/README.md` (38L)
+`bhaptics-spy/README.md` (42L)
   - L1 # XEMS bHaptics listener (`com.bhaptics.player` look-alike) — personal research tool
   - L14 ## Use (the owner: install once, then only play)
-  - L22 ## Build / test
-  - L28 ## Files
-  - L33 ## Finding the tablet (1.2)
+  - L22 ## The sound (1.4)
+  - L26 ## Build / test
+  - L32 ## Files
+  - L37 ## Finding the tablet (1.2)
 
 `bodytech/HANDOFF.md` (36L)
   - L1 # Bodytech — състояние (1.1.345-ai)
@@ -1673,6 +1678,14 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L57 ## Floating pult over the cast (`VrCoachOverlay`)
   - L62 ## Tests
   - L71 ## Limits / not yet
+
+`docs/xems-vr-sound.md` (45L)
+  - L1 # The headset's sound in the suit (1.1.639-ai, listener 1.4)
+  - L7 ## Path
+  - L17 ## The feel (`VrSound`, = MusicPlayerEngine / MusicSync made live)
+  - L31 ## Trainer (VR sheet "VR хаптика")
+  - L36 ## Tests
+  - L42 ## Not known until the device
 
 `docs/xems-wiems-app.md` (559L)
   - L1 # XEMS WiEMS — light tablet app for one WiEMS unit, XEMS or bodytech suit (wiems/app, v1.21)

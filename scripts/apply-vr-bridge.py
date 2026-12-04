@@ -19,7 +19,7 @@ HORIZON = "com.oculus.twilight"                            # Meta Horizon: seen 
 VR_CLASSES = ("VrTelemetryReceiver", "VrHapticRouter", "VrDrive", "VrPulses", "VrNoiseGate", "VrZones", "VrBridge", "VrMainCall",
               "VrSettings", "VrPanel", "VrZoneRouter", "VrZoneMap", "VrZoneHit", "VrHitPanel", "VrHitSettings", "VrHitParams",
               "VrView", "VrCoach", "VrTwinView", "VrCoachScreen", "VrCoachOverlay",
-              "VrPose", "VrPoseSink", "VrPoseTwin", "VrBox")
+              "VrPose", "VrPoseSink", "VrPoseTwin", "VrBox", "VrSound", "VrSoundSink")
 CALLS = {
     "wearable/NotifyWearableBridge.smali": (
         "Lcom/isaigu/gymapp/wearable/vr/VrBridge;->attach(Landroid/content/Context;)V",
@@ -44,6 +44,7 @@ CALLS = {
     "wearable/vr/VrBridge.smali": (                 # the trainer's pult: VIEWs in, CMDs out (VrCoach)
         "Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->setViewSink(Lcom/isaigu/gymapp/wearable/vr/VrViewSink;)V",
         "Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->setPoseSink(Lcom/isaigu/gymapp/wearable/vr/VrPoseSink;)V",
+        "Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->setSoundSink(Lcom/isaigu/gymapp/wearable/vr/VrSoundSink;)V",
         "Lcom/isaigu/gymapp/wearable/vr/VrCoach;->bind(Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;Landroid/content/Context;)V",
     ),
     "wearable/vr/VrZones.smali": (

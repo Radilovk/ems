@@ -49,6 +49,8 @@ public final class VrPanel {
     private static TextView counts;
     private static TextView reset;
     private static XemsUi.Stepper floorStepper;
+    private static XemsUi.Stepper nudgeStepper;
+    private static TextView soundLine;
     private static Refresh refresh;
 
     private VrPanel() {}
@@ -229,7 +231,25 @@ public final class VrPanel {
                 "Hit parameters: strength, frequency, depth, Mastogo ›"), XemsUi.SECONDARY);
         hitBtn.setOnClickListener(new OpenHit());
         f.addView(hitBtn, XemsUi.matchWrap(a, 14));
-        f.addView(XemsUi.label(a, tr("Кои удари минават", "Which hits pass")));
+
+        // the headset's sound → the suit (VrSound): one tap, a live line, and "felt earlier / later"
+        f.addView(XemsUi.label(a, tr("🔊 Звукът от очилата в костюма", "🔊 The headset's sound in the suit")));
+        f.addView(XemsUi.segmented(a, new String[] {
+                tr("Изкл.", "Off"), tr("Ритъм", "Rhythm"), tr("Ритъм + акценти", "Rhythm + accents")},
+                VrSettings.sound(), new Pick(Pick.SOUND)));
+        LinearLayout sl = XemsUi.horizontal(a);
+        sl.setGravity(Gravity.CENTER_VERTICAL);
+        soundLine = XemsUi.text(a, "", 13, XemsUi.MUTED, false);
+        sl.addView(soundLine, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        XemsUi.Stepper ns = XemsUi.stepper(a, nudgeText(), tr("− по-рано · + по-късно", "− earlier · + later"),
+                18, new SoundStep());
+        nudgeStepper = ns;
+        LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(XemsUi.dp(a, 230), ViewGroup.LayoutParams.WRAP_CONTENT);
+        np.leftMargin = XemsUi.dp(a, 12);
+        sl.addView(ns.view, np);
+        f.addView(sl, XemsUi.matchWrap(a, 8));
+
+        f.addView(XemsUi.label(a, tr("Кои удари минават", "Which hits pass")), XemsUi.matchWrap(a, 18));
         f.addView(XemsUi.segmented(a, new String[] {
                 tr("Само силни", "Strong only"), tr("Нормално", "Normal"), tr("Всички", "All")},
                 VrSettings.sensitivity(), new Pick(Pick.SENS)));
@@ -272,6 +292,36 @@ public final class VrPanel {
             f.addView(line, XemsUi.matchWrap(a, row == 0 ? 0 : 8));
         }
         updateReset();
+    }
+
+    private static String nudgeText() {
+        int n = VrSettings.nudgeMs();
+        return n == 0 ? "0 ms" : (n > 0 ? "+" : "−") + Math.abs(n) + " ms";
+    }
+
+    /** The sound's live line: is it coming, is the beat caught, how late is the Wi-Fi. */
+    static String soundText() {
+        VrSound s = VrSound.INSTANCE;
+        long now = System.nanoTime();
+        if (VrSettings.sound() == VrSettings.SOUND_OFF) {
+            return tr("Изключено — костюмът следва само ударите на играта", "Off — the suit follows only the game's hits");
+        }
+        if (!s.active(now)) {
+            return tr("Няма звук — в очилата: XEMS слушател → „🔊 Звук към костюма“",
+                    "No sound — on the headset: XEMS listener → \"🔊 Sound to the suit\"");
+        }
+        StringBuilder b = new StringBuilder("♪ ");
+        int bpm = s.bpm();
+        b.append(bpm > 0 ? tr(bpm + " удара/мин · в такт ✓", bpm + " BPM · on the beat ✓")
+                : tr("без ясен такт — следва звука", "no clear beat — follows the sound"));
+        int lag = s.lagMs();
+        if (lag >= 0) {
+            b.append(" · Wi-Fi ").append(lag).append(" ms");
+        }
+        if (s.source() == 2) {
+            b.append(tr(" · микрофон (играта не даде звука си)", " · microphone (the game kept its sound)"));
+        }
+        return b.toString();
     }
 
     private static void updateReset() {
@@ -332,6 +382,9 @@ public final class VrPanel {
         if (lp.width != w) {
             lp.width = w;
             levelFill.setLayoutParams(lp);
+        }
+        if (soundLine != null) {
+            soundLine.setText(soundText());
         }
         counts.setText((VrDrive.isLinked()
                 ? "✓ " + VrDrive.hitsPassed() + tr(" удара минаха", " hits passed") + "   ⊘ " + VrDrive.hitsDropped()
@@ -441,6 +494,7 @@ public final class VrPanel {
     static final class Pick implements XemsUi.OnIndex {
         static final int SENS = 0;
         static final int SMOOTH = 1;
+        static final int SOUND = 2;
         private final int what;
 
         Pick(int what) {
@@ -452,6 +506,8 @@ public final class VrPanel {
             Activity a = activity;
             if (what == SENS) {
                 VrSettings.setSensitivity(a, index);
+            } else if (what == SOUND) {
+                VrSettings.setSound(a, index);
             } else {
                 VrSettings.setSmoothIndex(a, index);
             }
@@ -473,6 +529,17 @@ public final class VrPanel {
             VrSettings.setFloorPercent(activity, VrSettings.floorPercent() + 5 * direction);
             if (floorStepper != null) {
                 floorStepper.set(VrSettings.floorPercent() + "%", tr("от силата на треньора", "of the trainer's strength"));
+            }
+            updateReset();
+        }
+    }
+
+    static final class SoundStep implements XemsUi.OnStep {
+        @Override
+        public void onStep(int direction) {
+            VrSettings.setNudgeMs(activity, VrSettings.nudgeMs() + VrSettings.NUDGE_STEP * direction);
+            if (nudgeStepper != null) {
+                nudgeStepper.set(nudgeText(), tr("− по-рано · + по-късно", "− earlier · + later"));
             }
             updateReset();
         }

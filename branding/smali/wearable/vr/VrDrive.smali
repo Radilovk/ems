@@ -4,6 +4,10 @@
 
 
 # static fields
+.field private static final ACCENT_MAX_POINTS:I = 0x8
+
+.field private static final ACCENT_SHARE:F = 0.1f
+
 .field private static final MAIN:Landroid/os/Handler;
 
 .field private static final RISE_TIME_MAX_MS:I = 0x258
@@ -48,7 +52,7 @@
 
     const/4 v2, -0x1
 
-    .line 31
+    .line 33
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -59,7 +63,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->MAIN:Landroid/os/Handler;
 
-    .line 32
+    .line 34
     new-instance v0, Lcom/isaigu/gymapp/wearable/vr/VrMainCall;
 
     const/4 v1, 0x0
@@ -68,18 +72,18 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->TICK:Lcom/isaigu/gymapp/wearable/vr/VrMainCall;
 
-    .line 38
+    .line 40
     const-string v0, ""
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->app:Ljava/lang/String;
 
-    .line 39
+    .line 41
     sput v2, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->lastSent:I
 
-    .line 44
+    .line 46
     sput v2, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->savedFloor:I
 
-    .line 47
+    .line 49
     sput v2, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->liveApplied:I
 
     return-void
@@ -89,7 +93,7 @@
     .registers 1
 
     .prologue
-    .line 49
+    .line 51
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -99,7 +103,7 @@
     .registers 1
 
     .prologue
-    .line 234
+    .line 260
     sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->linked:Z
 
     if-eqz v0, :cond_7
@@ -119,7 +123,7 @@
     .registers 1
 
     .prologue
-    .line 52
+    .line 54
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->context:Landroid/content/Context;
 
     return-object v0
@@ -131,57 +135,57 @@
     .prologue
     const/4 v2, 0x1
 
-    .line 172
+    .line 189
     invoke-static {}, Lcom/isaigu/gymapp/train/utils/MasterStrengthControl;->captureCeilingFromSlider()I
 
-    .line 173
+    .line 190
     invoke-static {}, Lcom/isaigu/gymapp/train/utils/MasterStrengthControl;->getFloorPercent()I
 
     move-result v0
 
     sput v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->savedFloor:I
 
-    .line 174
+    .line 191
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrSettings;->floorPercent()I
 
     move-result v0
 
     invoke-static {v0}, Lcom/isaigu/gymapp/train/utils/MasterStrengthControl;->setFloorPercent(I)V
 
-    .line 175
+    .line 192
     invoke-static {v2}, Lcom/isaigu/gymapp/train/utils/MasterStrengthControl;->setSyncActive(Z)V
 
-    .line 176
+    .line 193
     invoke-static {}, Lcom/isaigu/gymapp/train/utils/MasterStrengthControl;->ensureMaMode()V
 
-    .line 177
+    .line 194
     invoke-static {}, Lcom/isaigu/gymapp/train/utils/MasterStrengthControl;->resetApplied()V
 
-    .line 178
+    .line 195
     const/4 v0, -0x1
 
     sput v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->lastSent:I
 
-    .line 179
+    .line 196
     const/4 v0, 0x0
 
     sput v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->slewLevel:F
 
-    .line 180
+    .line 197
     const-wide/16 v0, 0x0
 
     sput-wide v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->slewLastMs:J
 
-    .line 181
+    .line 198
     sput-boolean v2, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->driving:Z
 
-    .line 182
+    .line 199
     sput-boolean v2, Lcom/isaigu/gymapp/train/model/SoftRamp;->vrNoRamp:Z
 
-    .line 183
+    .line 200
     invoke-static {p0}, Lcom/isaigu/gymapp/wearable/vr/VrZones;->engage(Lcom/isaigu/gymapp/train/model/TrainItem;)V
 
-    .line 184
+    .line 201
     return-void
 .end method
 
@@ -189,7 +193,7 @@
     .registers 1
 
     .prologue
-    .line 259
+    .line 285
     sget v0, Lcom/isaigu/gymapp/wearable/vr/VrHapticRouter;->dropped:I
 
     return v0
@@ -199,7 +203,7 @@
     .registers 1
 
     .prologue
-    .line 255
+    .line 281
     sget v0, Lcom/isaigu/gymapp/wearable/vr/VrHapticRouter;->passed:I
 
     return v0
@@ -209,7 +213,7 @@
     .registers 1
 
     .prologue
-    .line 229
+    .line 255
     sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->driving:Z
 
     return v0
@@ -219,7 +223,7 @@
     .registers 1
 
     .prologue
-    .line 225
+    .line 251
     sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->linked:Z
 
     return v0
@@ -229,7 +233,7 @@
     .registers 1
 
     .prologue
-    .line 251
+    .line 277
     sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->linked:Z
 
     if-eqz v0, :cond_a
@@ -255,12 +259,12 @@
     .prologue
     const/4 v2, 0x1
 
-    .line 211
+    .line 237
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v4
 
-    .line 212
+    .line 238
     sget-wide v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->slewLastMs:J
 
     const-wide/16 v6, 0x0
@@ -271,11 +275,11 @@
 
     const-wide/16 v0, 0xa
 
-    .line 213
+    .line 239
     :goto_f
     sput-wide v4, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->slewLastMs:J
 
-    .line 214
+    .line 240
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrSettings;->smoothness()I
 
     move-result v3
@@ -284,7 +288,7 @@
 
     div-int/lit8 v3, v3, 0x64
 
-    .line 215
+    .line 241
     if-lez v3, :cond_4a
 
     int-to-float v4, p0
@@ -295,7 +299,7 @@
 
     if-gez v4, :cond_4a
 
-    .line 216
+    .line 242
     int-to-float v4, p0
 
     sget v5, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->slewLevel:F
@@ -324,7 +328,7 @@
 
     sput v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->slewLevel:F
 
-    .line 220
+    .line 246
     :goto_39
     sget v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->slewLevel:F
 
@@ -332,7 +336,7 @@
 
     move-result v0
 
-    .line 221
+    .line 247
     if-lez p0, :cond_44
 
     if-ge v0, v2, :cond_44
@@ -342,7 +346,7 @@
     :cond_44
     return v0
 
-    .line 212
+    .line 238
     :cond_45
     sget-wide v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->slewLastMs:J
 
@@ -350,7 +354,7 @@
 
     goto :goto_f
 
-    .line 218
+    .line 244
     :cond_4a
     int-to-float v0, p0
 
@@ -363,27 +367,27 @@
     .registers 5
 
     .prologue
-    .line 89
+    .line 91
     :try_start_0
     sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->linked:Z
 
     if-ne p0, v0, :cond_5
 
-    .line 108
+    .line 110
     :goto_4
     return-void
 
-    .line 92
+    .line 94
     :cond_5
     sput-boolean p0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->linked:Z
 
-    .line 93
+    .line 95
     if-eqz p1, :cond_64
 
     :goto_9
     sput-object p1, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->app:Ljava/lang/String;
 
-    .line 94
+    .line 96
     const-string v1, "vr"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -411,24 +415,24 @@
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/wearable/WearableBleDiagLog;->log(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 95
+    .line 97
     if-eqz p0, :cond_6a
 
-    .line 96
+    .line 98
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->MAIN:Landroid/os/Handler;
 
     sget-object v1, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->TICK:Lcom/isaigu/gymapp/wearable/vr/VrMainCall;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 97
+    .line 99
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->MAIN:Landroid/os/Handler;
 
     sget-object v1, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->TICK:Lcom/isaigu/gymapp/wearable/vr/VrMainCall;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 98
+    .line 100
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -461,38 +465,38 @@
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->toast(Ljava/lang/String;)V
 
-    .line 99
+    .line 101
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->onVrLinked()V
     :try_end_5c
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_5c} :catch_5d
 
     goto :goto_4
 
-    .line 105
+    .line 107
     :catch_5d
     move-exception v0
 
-    .line 106
+    .line 108
     const-string v1, "VrDrive.link"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto :goto_4
 
-    .line 93
+    .line 95
     :cond_64
     :try_start_64
     const-string p1, ""
 
     goto :goto_9
 
-    .line 94
+    .line 96
     :cond_67
     const-string v0, "link down "
 
     goto :goto_16
 
-    .line 101
+    .line 103
     :cond_6a
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->MAIN:Landroid/os/Handler;
 
@@ -500,10 +504,10 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 102
+    .line 104
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->release()V
 
-    .line 103
+    .line 105
     const-string v0, "VR \u0432\u0440\u044a\u0437\u043a\u0430\u0442\u0430 \u0441\u043f\u0440\u044f"
 
     const-string v1, "VR disconnected"
@@ -523,7 +527,7 @@
     .registers 1
 
     .prologue
-    .line 246
+    .line 272
     sget v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->liveApplied:I
 
     return v0
@@ -533,7 +537,7 @@
     .registers 1
 
     .prologue
-    .line 242
+    .line 268
     sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->driving:Z
 
     if-eqz v0, :cond_7
@@ -553,7 +557,7 @@
     .registers 5
 
     .prologue
-    .line 63
+    .line 65
     invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
 
     move-result-object v0
@@ -564,7 +568,7 @@
 
     if-eq v0, v1, :cond_18
 
-    .line 64
+    .line 66
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->MAIN:Landroid/os/Handler;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/vr/VrMainCall;
@@ -579,44 +583,44 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 80
+    .line 82
     :cond_17
     :goto_17
     return-void
 
-    .line 68
+    .line 70
     :cond_18
     :try_start_18
     sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->driving:Z
 
     if-eqz v0, :cond_17
 
-    .line 71
+    .line 73
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrSettings;->isPaused()Z
 
     move-result v0
 
     if-eqz v0, :cond_2d
 
-    .line 72
+    .line 74
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->release()V
     :try_end_25
     .catch Ljava/lang/Throwable; {:try_start_18 .. :try_end_25} :catch_26
 
     goto :goto_17
 
-    .line 77
+    .line 79
     :catch_26
     move-exception v0
 
-    .line 78
+    .line 80
     const-string v1, "VrDrive.settings"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto :goto_17
 
-    .line 75
+    .line 77
     :cond_2d
     :try_start_2d
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrSettings;->floorPercent()I
@@ -625,7 +629,7 @@
 
     invoke-static {v0}, Lcom/isaigu/gymapp/train/utils/MasterStrengthControl;->setFloorPercent(I)V
 
-    .line 76
+    .line 78
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrZones;->reapply()V
     :try_end_37
     .catch Ljava/lang/Throwable; {:try_start_2d .. :try_end_37} :catch_26
@@ -637,22 +641,22 @@
     .registers 2
 
     .prologue
-    .line 112
+    .line 114
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrHapticRouter;->PULSES:Lcom/isaigu/gymapp/wearable/vr/VrPulses;
 
     const/4 v1, 0x3
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/vr/VrPulses;->stop(I)V
 
-    .line 113
+    .line 115
     sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->driving:Z
 
     if-eqz v0, :cond_d
 
-    .line 114
+    .line 116
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->release()V
 
-    .line 116
+    .line 118
     :cond_d
     return-void
 .end method
@@ -661,7 +665,7 @@
     .registers 5
 
     .prologue
-    .line 84
+    .line 86
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->MAIN:Landroid/os/Handler;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/vr/VrMainCall;
@@ -672,7 +676,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 85
+    .line 87
     return-void
 .end method
 
@@ -684,68 +688,71 @@
 
     const/4 v2, 0x0
 
-    .line 188
+    .line 205
     sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->driving:Z
 
     if-nez v0, :cond_7
 
-    .line 207
+    .line 225
     :goto_6
     return-void
 
-    .line 191
+    .line 208
     :cond_7
     sput-boolean v2, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->driving:Z
 
-    .line 192
+    .line 209
+    sput v2, Lcom/isaigu/gymapp/wearable/vr/VrHitParams;->soundHz:I
+
+    .line 210
     sput-boolean v2, Lcom/isaigu/gymapp/train/model/SoftRamp;->vrNoRamp:Z
 
-    .line 193
+    .line 211
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrZones;->release()V
 
-    .line 194
+    .line 212
     sget v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->savedFloor:I
 
-    if-ltz v0, :cond_19
+    if-ltz v0, :cond_1b
 
-    .line 195
+    .line 213
     sget v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->savedFloor:I
 
     invoke-static {v0}, Lcom/isaigu/gymapp/train/utils/MasterStrengthControl;->setFloorPercent(I)V
 
-    .line 196
+    .line 214
     sput v3, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->savedFloor:I
 
-    .line 198
-    :cond_19
+    .line 216
+    :cond_1b
     sput v2, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->liveLevel:I
 
-    .line 199
+    .line 217
     sput v3, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->liveApplied:I
 
-    .line 200
+    .line 218
     invoke-static {}, Lcom/isaigu/gymapp/train/utils/MasterStrengthControl;->getCeiling()I
 
     move-result v0
 
-    .line 201
+    .line 219
     invoke-static {v2}, Lcom/isaigu/gymapp/train/utils/MasterStrengthControl;->sendImpulseLevel(I)V
 
-    .line 202
+    .line 220
     invoke-static {v2}, Lcom/isaigu/gymapp/train/utils/MasterStrengthControl;->setSyncActive(Z)V
 
-    .line 203
+    .line 221
     invoke-static {}, Lcom/isaigu/gymapp/train/utils/MasterStrengthControl;->resetApplied()V
 
-    .line 204
+    .line 222
     const/4 v1, 0x1
 
     invoke-static {v0, v1, v2}, Lcom/isaigu/gymapp/train/utils/MasterStrengthControl;->setMasterStrength(IZZ)V
 
-    .line 205
+    .line 223
     sput v3, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->lastSent:I
 
-    .line 206
+    .line 224
     const/4 v0, 0x0
 
     sput v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->slewLevel:F
@@ -757,7 +764,7 @@
     .registers 2
 
     .prologue
-    .line 56
+    .line 58
     if-eqz p0, :cond_13
 
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
@@ -767,20 +774,20 @@
     :goto_6
     sput-object v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->context:Landroid/content/Context;
 
-    .line 57
+    .line 59
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->context:Landroid/content/Context;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/vr/VrSettings;->load(Landroid/content/Context;)V
 
-    .line 58
+    .line 60
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->context:Landroid/content/Context;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/vr/VrHitSettings;->load(Landroid/content/Context;)V
 
-    .line 59
+    .line 61
     return-void
 
-    .line 56
+    .line 58
     :cond_13
     const/4 v0, 0x0
 
@@ -791,7 +798,7 @@
     .registers 1
 
     .prologue
-    .line 238
+    .line 264
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->appName()Ljava/lang/String;
 
     move-result-object v0
@@ -807,15 +814,39 @@
     .registers 3
 
     .prologue
-    .line 263
+    .line 289
+    const-string v0, "xems-bhaptics"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_11
+
+    .line 290
+    const-string v0, "\u041e\u0447\u0438\u043b\u0430\u0442\u0430 (\u0441\u043b\u0443\u0448\u0430\u0442\u0435\u043b)"
+
+    const-string v1, "Headset (listener)"
+
+    invoke-static {v0, v1}, Lcom/isaigu/gymapp/widget/XemsLang;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 293
+    :cond_10
+    :goto_10
+    return-object p0
+
+    .line 292
+    :cond_11
     const/16 v0, 0x2e
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->lastIndexOf(I)I
 
     move-result v0
 
-    .line 264
-    if-ltz v0, :cond_16
+    .line 293
+    if-ltz v0, :cond_10
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
@@ -823,7 +854,7 @@
 
     add-int/lit8 v1, v1, -0x1
 
-    if-ge v0, v1, :cond_16
+    if-ge v0, v1, :cond_10
 
     add-int/lit8 v0, v0, 0x1
 
@@ -831,53 +862,105 @@
 
     move-result-object p0
 
-    :cond_16
-    return-object p0
+    goto :goto_10
+.end method
+
+.method private static soundHz(F)I
+    .registers 4
+
+    .prologue
+    .line 229
+    invoke-static {}, Lcom/isaigu/gymapp/train/utils/MusicSync;->getHzBass()I
+
+    move-result v0
+
+    .line 230
+    invoke-static {}, Lcom/isaigu/gymapp/train/utils/MusicSync;->getHzTreble()I
+
+    move-result v1
+
+    .line 231
+    int-to-float v2, v0
+
+    sub-int v0, v1, v0
+
+    int-to-float v0, v0
+
+    mul-float/2addr v0, p0
+
+    add-float/2addr v0, v2
+
+    const/high16 v1, 0x40a00000    # 5.0f
+
+    div-float/2addr v0, v1
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v0
+
+    mul-int/lit8 v0, v0, 0x5
+
+    .line 232
+    const/4 v1, 0x5
+
+    const/16 v2, 0x78
+
+    invoke-static {v2, v0}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    invoke-static {v1, v0}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    return v0
 .end method
 
 .method private static step()V
-    .registers 10
+    .registers 12
 
     .prologue
-    const/4 v0, 0x0
+    const/4 v4, 0x0
 
     const/4 v1, 0x1
 
-    .line 131
-    invoke-static {}, Ljava/lang/System;->nanoTime()J
-
-    move-result-wide v2
-
-    .line 132
-    invoke-static {}, Lcom/isaigu/gymapp/train/utils/MasterStrengthControl;->getTarget()Lcom/isaigu/gymapp/train/model/TrainItem;
-
-    move-result-object v4
+    const/4 v2, 0x0
 
     .line 133
-    invoke-static {}, Lcom/isaigu/gymapp/train/utils/MusicSync;->isRunning()Z
+    invoke-static {}, Ljava/lang/System;->nanoTime()J
 
-    move-result v5
-
-    if-eqz v5, :cond_29
+    move-result-wide v6
 
     .line 134
-    sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->driving:Z
+    invoke-static {}, Lcom/isaigu/gymapp/train/utils/MasterStrengthControl;->getTarget()Lcom/isaigu/gymapp/train/model/TrainItem;
 
-    if-eqz v0, :cond_17
+    move-result-object v5
 
     .line 135
-    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->release()V
+    invoke-static {}, Lcom/isaigu/gymapp/train/utils/MusicSync;->isRunning()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2a
+
+    .line 136
+    sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->driving:Z
+
+    if-eqz v0, :cond_18
 
     .line 137
-    :cond_17
-    sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->yieldedToMusic:Z
-
-    if-nez v0, :cond_28
-
-    .line 138
-    sput-boolean v1, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->yieldedToMusic:Z
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->release()V
 
     .line 139
+    :cond_18
+    sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->yieldedToMusic:Z
+
+    if-nez v0, :cond_29
+
+    .line 140
+    sput-boolean v1, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->yieldedToMusic:Z
+
+    .line 141
     const-string v0, "VR \u0447\u0430\u043a\u0430 \u2014 \u043c\u0443\u0437\u0438\u043a\u0430\u0442\u0430 \u0443\u043f\u0440\u0430\u0432\u043b\u044f\u0432\u0430 \u0441\u0438\u043b\u0430\u0442\u0430"
 
     const-string v1, "VR waits \u2014 music drives the strength"
@@ -888,79 +971,121 @@
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->toast(Ljava/lang/String;)V
 
-    .line 168
-    :cond_28
-    :goto_28
+    .line 185
+    :cond_29
+    :goto_29
     return-void
 
-    .line 143
-    :cond_29
-    sput-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->yieldedToMusic:Z
-
-    .line 144
-    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrSettings;->isPaused()Z
-
-    move-result v5
-
-    if-nez v5, :cond_3d
-
-    if-eqz v4, :cond_3d
-
-    iget-object v5, v4, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
-
-    if-eqz v5, :cond_3d
-
-    iget-object v5, v4, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
-
-    iget-boolean v5, v5, Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;->start:Z
-
-    if-nez v5, :cond_45
-
     .line 145
-    :cond_3d
-    sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->driving:Z
-
-    if-eqz v0, :cond_28
+    :cond_2a
+    sput-boolean v2, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->yieldedToMusic:Z
 
     .line 146
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrSettings;->isPaused()Z
+
+    move-result v0
+
+    if-nez v0, :cond_3e
+
+    if-eqz v5, :cond_3e
+
+    iget-object v0, v5, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
+
+    if-eqz v0, :cond_3e
+
+    iget-object v0, v5, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
+
+    iget-boolean v0, v0, Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;->start:Z
+
+    if-nez v0, :cond_46
+
+    .line 147
+    :cond_3e
+    sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->driving:Z
+
+    if-eqz v0, :cond_29
+
+    .line 148
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->release()V
 
-    goto :goto_28
+    goto :goto_29
 
-    .line 150
-    :cond_45
-    sget-boolean v5, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->driving:Z
+    .line 152
+    :cond_46
+    sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->driving:Z
 
-    if-nez v5, :cond_4c
-
-    .line 151
-    invoke-static {v4}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->engage(Lcom/isaigu/gymapp/train/model/TrainItem;)V
+    if-nez v0, :cond_4d
 
     .line 153
-    :cond_4c
-    invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/vr/VrZoneRouter;->focusAt(J)I
-
-    move-result v5
-
-    invoke-static {v5}, Lcom/isaigu/gymapp/wearable/vr/VrZones;->setFocus(I)V
-
-    .line 154
-    sget-object v5, Lcom/isaigu/gymapp/wearable/vr/VrHapticRouter;->PULSES:Lcom/isaigu/gymapp/wearable/vr/VrPulses;
-
-    invoke-virtual {v5, v2, v3}, Lcom/isaigu/gymapp/wearable/vr/VrPulses;->level(J)F
-
-    move-result v2
-
-    const/high16 v3, 0x42c80000    # 100.0f
-
-    mul-float/2addr v2, v3
-
-    invoke-static {v2}, Ljava/lang/Math;->round(F)I
-
-    move-result v2
+    invoke-static {v5}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->engage(Lcom/isaigu/gymapp/train/model/TrainItem;)V
 
     .line 155
-    invoke-static {v2}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->limitRise(I)I
+    :cond_4d
+    invoke-static {v6, v7}, Lcom/isaigu/gymapp/wearable/vr/VrZoneRouter;->focusAt(J)I
+
+    move-result v0
+
+    invoke-static {v0}, Lcom/isaigu/gymapp/wearable/vr/VrZones;->setFocus(I)V
+
+    .line 156
+    sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrHapticRouter;->PULSES:Lcom/isaigu/gymapp/wearable/vr/VrPulses;
+
+    invoke-virtual {v0, v6, v7}, Lcom/isaigu/gymapp/wearable/vr/VrPulses;->level(J)F
+
+    move-result v8
+
+    .line 157
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrSettings;->sound()I
+
+    move-result v9
+
+    .line 158
+    sget-object v10, Lcom/isaigu/gymapp/wearable/vr/VrSound;->INSTANCE:Lcom/isaigu/gymapp/wearable/vr/VrSound;
+
+    .line 159
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrSettings;->nudgeMs()I
+
+    move-result v0
+
+    invoke-virtual {v10, v0}, Lcom/isaigu/gymapp/wearable/vr/VrSound;->setNudgeMs(I)V
+
+    .line 160
+    if-eqz v9, :cond_e8
+
+    invoke-virtual {v10, v6, v7}, Lcom/isaigu/gymapp/wearable/vr/VrSound;->level(J)F
+
+    move-result v0
+
+    move v3, v0
+
+    .line 161
+    :goto_6e
+    cmpl-float v0, v3, v4
+
+    if-lez v0, :cond_ea
+
+    cmpl-float v0, v3, v8
+
+    if-ltz v0, :cond_ea
+
+    move v0, v1
+
+    .line 162
+    :goto_77
+    invoke-static {v8, v3}, Ljava/lang/Math;->max(FF)F
+
+    move-result v3
+
+    const/high16 v8, 0x42c80000    # 100.0f
+
+    mul-float/2addr v3, v8
+
+    invoke-static {v3}, Ljava/lang/Math;->round(F)I
+
+    move-result v8
+
+    .line 163
+    invoke-static {v8}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->limitRise(I)I
 
     move-result v3
 
@@ -968,79 +1093,163 @@
 
     move-result v3
 
-    .line 156
-    sput v2, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->liveLevel:I
+    .line 164
+    if-eqz v0, :cond_b4
 
-    .line 157
+    const/4 v11, 0x2
+
+    if-ne v9, v11, :cond_b4
+
+    if-lez v3, :cond_b4
+
+    .line 166
+    invoke-virtual {v10, v6, v7}, Lcom/isaigu/gymapp/wearable/vr/VrSound;->accent(J)F
+
+    move-result v6
+
+    .line 167
+    cmpl-float v4, v6, v4
+
+    if-lez v4, :cond_b4
+
+    .line 168
+    const/16 v4, 0x8
+
+    invoke-static {}, Lcom/isaigu/gymapp/train/utils/MasterStrengthControl;->getCeiling()I
+
+    move-result v7
+
+    int-to-float v7, v7
+
+    const v9, 0x3dcccccd    # 0.1f
+
+    mul-float/2addr v7, v9
+
+    mul-float/2addr v6, v7
+
+    invoke-static {v6}, Ljava/lang/Math;->round(F)I
+
+    move-result v6
+
+    invoke-static {v4, v6}, Ljava/lang/Math;->min(II)I
+
+    move-result v4
+
+    .line 169
+    const/16 v6, 0x64
+
+    add-int/2addr v3, v4
+
+    invoke-static {v6, v3}, Ljava/lang/Math;->min(II)I
+
+    move-result v3
+
+    .line 172
+    :cond_b4
+    if-eqz v0, :cond_ec
+
+    invoke-virtual {v10}, Lcom/isaigu/gymapp/wearable/vr/VrSound;->tone()F
+
+    move-result v0
+
+    invoke-static {v0}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->soundHz(F)I
+
+    move-result v0
+
+    :goto_be
+    sput v0, Lcom/isaigu/gymapp/wearable/vr/VrHitParams;->soundHz:I
+
+    .line 173
+    sput v8, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->liveLevel:I
+
+    .line 174
     sput v3, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->liveApplied:I
 
-    .line 158
-    sget v2, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->lastSent:I
+    .line 175
+    sget v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->lastSent:I
 
-    if-eq v3, v2, :cond_28
+    if-eq v3, v0, :cond_29
 
-    invoke-virtual {v4}, Lcom/isaigu/gymapp/train/model/TrainItem;->isSenderBusy()Z
+    invoke-virtual {v5}, Lcom/isaigu/gymapp/train/model/TrainItem;->isSenderBusy()Z
 
-    move-result v2
+    move-result v0
 
-    if-nez v2, :cond_28
+    if-nez v0, :cond_29
 
-    .line 161
+    .line 178
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v4
 
-    .line 162
+    .line 179
     sget-wide v6, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->lastUiMs:J
 
     sub-long v6, v4, v6
 
     const-wide/16 v8, 0x50
 
-    cmp-long v2, v6, v8
+    cmp-long v0, v6, v8
 
-    if-ltz v2, :cond_85
+    if-ltz v0, :cond_dd
 
-    move v0, v1
+    move v2, v1
 
-    .line 163
-    :cond_85
-    if-eqz v0, :cond_89
+    .line 180
+    :cond_dd
+    if-eqz v2, :cond_e1
 
-    .line 164
+    .line 181
     sput-wide v4, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->lastUiMs:J
 
-    .line 166
-    :cond_89
-    invoke-static {v3, v0, v1}, Lcom/isaigu/gymapp/train/utils/MasterStrengthControl;->setMasterStrength(IZZ)V
+    .line 183
+    :cond_e1
+    invoke-static {v3, v2, v1}, Lcom/isaigu/gymapp/train/utils/MasterStrengthControl;->setMasterStrength(IZZ)V
 
-    .line 167
+    .line 184
     sput v3, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->lastSent:I
 
-    goto :goto_28
+    goto/16 :goto_29
+
+    :cond_e8
+    move v3, v4
+
+    .line 160
+    goto :goto_6e
+
+    :cond_ea
+    move v0, v2
+
+    .line 161
+    goto :goto_77
+
+    :cond_ec
+    move v0, v2
+
+    .line 172
+    goto :goto_be
 .end method
 
 .method static tick()V
     .registers 4
 
     .prologue
-    .line 119
+    .line 121
     sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->linked:Z
 
     if-nez v0, :cond_5
 
-    .line 128
+    .line 130
     :goto_4
     return-void
 
-    .line 123
+    .line 125
     :cond_5
     :try_start_5
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->step()V
     :try_end_8
     .catch Ljava/lang/Throwable; {:try_start_5 .. :try_end_8} :catch_12
 
-    .line 127
+    .line 129
     :goto_8
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->MAIN:Landroid/os/Handler;
 
@@ -1052,11 +1261,11 @@
 
     goto :goto_4
 
-    .line 124
+    .line 126
     :catch_12
     move-exception v0
 
-    .line 125
+    .line 127
     const-string v1, "VrDrive.tick"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -1068,13 +1277,13 @@
     .registers 3
 
     .prologue
-    .line 268
+    .line 297
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->context:Landroid/content/Context;
 
-    .line 269
+    .line 298
     if-eqz v0, :cond_c
 
-    .line 270
+    .line 299
     const/4 v1, 0x0
 
     invoke-static {v0, p0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
@@ -1083,7 +1292,7 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 272
+    .line 301
     :cond_c
     return-void
 .end method

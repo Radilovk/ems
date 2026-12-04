@@ -20,7 +20,7 @@ maps zones to suit channels and the Mastogo unit (docs/xems-bhaptics-research.md
    `GET /v1/vrlog/<code>/<part>` (gzip, first line `{"summary":…}`, then one JSON line per call).
 
 ## The sound (1.4)
-"🔊 Звук към костюма" on the screen: the headset's sound (playback capture, else the microphone) → 8 bands every
+Opening the app asks for the sound by itself (one system "start"); "🔊 Звук към костюма" on the screen: the headset's sound (playback capture, else the microphone) → 8 bands every
 10 ms → the tablet (T_AUDIO) → rhythm in the suit. `Bands`, `SoundTap`, `SoundService`; docs/xems-vr-sound.md.
 
 ## Build / test

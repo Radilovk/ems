@@ -5,7 +5,7 @@ hits a little stronger, within limits; take the idea of our music engine into th
 music on the Quest 3 (Meta Store / Horizon+ too): nothing in the game is patched.
 
 ## Path
-`bhaptics-spy` (the XEMS listener on the headset, already there for the bHaptics hits) → **🔊 Звук към костюма** →
+`bhaptics-spy` (the XEMS listener on the headset, already there for the bHaptics hits) → opening it asks by itself (= **🔊 Звук към костюма**) →
 Android playback capture (one system question "start"; only the sound is taken; media / game / unknown usages; a game
 may forbid it → the microphone instead, said on both screens) → `Bands` (8 band-pass biquads on the mono mix, 10 ms
 frames) → `T_AUDIO 0x09` (72 B: source, index, 8 × band power, total, peak; header time = AudioRecord's capture time)

@@ -39,11 +39,9 @@ public class MainActivity extends Activity {
         how.setTextColor(Color.rgb(170, 180, 200));
         how.setTextSize(18);
         how.setPadding(0, 12, 0, 24);
-        root.addView(how);
         info = new TextView(this);
         info.setTextColor(Color.WHITE);
         info.setTextSize(22);
-        root.addView(info);
         LinearLayout ipRow = new LinearLayout(this);
         ipRow.setPadding(0, 20, 0, 0);
         ipEdit = new EditText(this);
@@ -56,12 +54,11 @@ public class MainActivity extends Activity {
         ipSave.setText("Запиши IP");
         ipSave.setOnClickListener(new SaveIp());
         ipRow.addView(ipSave);
-        root.addView(ipRow);
         LinearLayout snd = new LinearLayout(this);
         snd.setGravity(Gravity.CENTER_VERTICAL);
         snd.setPadding(0, 28, 0, 0);
         soundBtn = new Button(this);
-        soundBtn.setTextSize(22);
+        soundBtn.setTextSize(26);
         soundBtn.setOnClickListener(new SoundToggle());
         snd.addView(soundBtn);
         soundInfo = new TextView(this);
@@ -76,6 +73,12 @@ public class MainActivity extends Activity {
         sndHow.setTextColor(Color.rgb(140, 150, 170));
         sndHow.setTextSize(15);
         root.addView(sndHow);
+        how.setText("Ударите от игри с bHaptics идват сами. Долу: връзката и записът (за проверка).");
+        how.setPadding(0, 36, 0, 8);
+        root.addView(how);
+        info.setTextSize(15);
+        root.addView(info);
+        root.addView(ipRow);
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.START);
         row.setPadding(0, 28, 0, 0);
@@ -89,6 +92,9 @@ public class MainActivity extends Activity {
         row.addView(fresh);
         root.addView(row);
         setContentView(root);
+        if (b == null && !Spy.get(this).soundOn()) {
+            soundBtn.post(new AutoSound());               // opening the app = "sound to the suit": one answer, no tap
+        }
     }
 
     @Override
@@ -132,6 +138,13 @@ public class MainActivity extends Activity {
                 return;
             }
             askCapture();
+        }
+    }
+
+    private final class AutoSound implements Runnable {
+        @Override
+        public void run() {
+            new SoundToggle().onClick(soundBtn);
         }
     }
 

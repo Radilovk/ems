@@ -1,7 +1,8 @@
 # License / client-card server (Cloudflare Worker + D1): test, apply new D1 migrations, deploy.
 # Runs on a push to main that touches the server or the card page, or by hand (Actions → Run).
 # Repository secrets: CLOUDFLARE_API_TOKEN (Workers Scripts:Edit + D1:Edit), CLOUDFLARE_ACCOUNT_ID;
-# GEMINI_API_KEY (the AI coach, /v1/ai/brief) is copied into the Worker's secret of the same name on every deploy.
+# GEMINI_API_KEY (the AI coach, /v1/ai/brief) is copied into the Worker's secret of the same name on every deploy;
+# DEEPSEEK_API (optional) → DEEPSEEK_API_KEY: the coach's backup when Gemini is overloaded (src/aibrief.js deepseekJson).
 name: server-deploy
 on:
   workflow_dispatch:
@@ -42,6 +43,14 @@ jobs:
           else echo "no GEMINI_API_KEY secret in GitHub — the AI coach answers offline"; fi
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: DeepSeek key → the Worker's secret (the coach's backup when Gemini is busy)
+        run: |
+          if [ -n "$DEEPSEEK_API_KEY" ]; then printf '%s' "$DEEPSEEK_API_KEY" | npx wrangler secret put DEEPSEEK_API_KEY
+          else echo "no DEEPSEEK_API secret in GitHub — no backup when Gemini is busy"; fi
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - name: Check

@@ -123,6 +123,8 @@ cond_remove, focus_add, today_add, contra_add, actions, on_delta, off_delta, hz_
 Prompt: one compact system text (`COACH_SYSTEM`), temperature 0, ≤ 900 output tokens, **no thinking**
 (`thinkingBudget: 0` on 2.x Flash, `thinkingLevel: minimal` on 3.x; a model that refuses it is asked again without).
 Model: the newest stable Flash the key lists (`pickModel`), or `GEMINI_MODEL`. Key: Worker secret `GEMINI_API_KEY`.
+Busy (503/429/500 after the retry and the older Flash) → **DeepSeek** answers (`deepseekJson`, deepseek-flash, the schema
+in the system text, json_object; thinking low only for careful/plan), when the Worker secret `DEEPSEEK_API_KEY` is set.
 
 ## The client's card
 A client's advice is kept on the tablet (`AiProfile.saveAdvice`, prefs `advice<id>`); the report's `cardData()` takes

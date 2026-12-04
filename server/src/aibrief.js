@@ -261,6 +261,49 @@ async function currentModel(env, fetchImpl, ts, lite = false) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/**
+ * DeepSeek — the backup when Gemini is overloaded (503 / 429 / 500 after the retry and the older Flash): the trainer
+ * gets an answer, not "no connection". OpenAI-format API (api-docs.deepseek.com, 2026-12): deepseek-flash, $0.30 in /
+ * $1.20 out per 1M tokens at peak (Mon–Fri 01–04, 06–10 UTC), half off-peak. No response schema there — the schema
+ * goes into the system text and json_object mode keeps it JSON; the validators drop anything off the closed lists, as
+ * for Gemini. Thinking off for speed; on (low) for the careful / plan tiers. Key: DEEPSEEK_API_KEY (Worker secret).
+ */
+const DEEPSEEK_API = 'https://api.deepseek.com/chat/completions';
+export async function deepseekJson(env, system, userText, schema, maxTokens, fetchImpl = fetch, think = null) {
+  const thinks = think === 'medium' || think === 'high';
+  const body = {
+    model: String(env.DEEPSEEK_MODEL || 'deepseek-flash'),
+    messages: [
+      { role: 'system', content: `${system}\n\nAnswer with one JSON object only, by this schema:\n${JSON.stringify(schema)}` },
+      { role: 'user', content: userText },
+    ],
+    response_format: { type: 'json_object' },
+    thinking: { type: thinks ? 'enabled' : 'disabled' },
+    max_tokens: maxTokens + (thinks ? 2048 : 0),
+  };
+  if (thinks) body.reasoning_effort = 'low';
+  else body.temperature = 0;
+  const res = await fetchImpl(DEEPSEEK_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${String(env.DEEPSEEK_API_KEY).trim()}` },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    lastError = `deepseek ${res.status}`;
+    throw new Error(lastError);
+  }
+  const j = await res.json();
+  const text = String(j?.choices?.[0]?.message?.content || '');
+  const u = j?.usage || {};
+  try {
+    return { model: body.model, raw: JSON.parse(text),
+      usage: { in: u.prompt_tokens, out: u.completion_tokens, think: u.completion_tokens_details?.reasoning_tokens || 0 } };
+  } catch {
+    lastError = `deepseek bad_json finish=${j?.choices?.[0]?.finish_reason} text=${JSON.stringify(text.slice(0, 120))}`;
+    throw new Error(lastError);
+  }
+}
+
 /** The last refusal from Gemini (diagnostics: ai-smoke prints it). */
 export let lastError = '';
 
@@ -318,7 +361,11 @@ export function thinkingLadder(model, level = null) {
  */
 export async function generateJson(env, system, userText, schema, maxTokens, fetchImpl = fetch, ts = Date.now(),
   lite = false, temperature = 0, forceModel = null, busyTries = 0) {
-  if (!env.GEMINI_API_KEY) throw new Error('no_key');
+  if (!env.GEMINI_API_KEY) {
+    if (!env.DEEPSEEK_API_KEY) throw new Error('no_key');
+    const r = lite && typeof lite === 'object' ? lite : {};
+    return deepseekJson(env, system, userText, schema, maxTokens, fetchImpl, r.think || null);
+  }
   // lite: true/false, or a route ({ lite, think } from airoute.js): the model tier and the thinking level
   const route = lite && typeof lite === 'object' ? lite : { lite: !!lite, think: null };
   const fast = route.fast && !route.lite && env.GEMINI_FAST_MODEL ? String(env.GEMINI_FAST_MODEL) : null;
@@ -380,6 +427,16 @@ export async function generateJson(env, system, userText, schema, maxTokens, fet
         const backup = modelCache.backup;
         if (busyTries === 1 && backup && backup !== model) {
           return generateJson(env, system, userText, schema, maxTokens, fetchImpl, ts, lite, temperature, backup, 2);
+        }
+        // Google still busy (or no older Flash): DeepSeek answers, when its key is set
+        if (env.DEEPSEEK_API_KEY) {
+          const gemErr = lastError;
+          try {
+            return await deepseekJson(env, system, userText, schema, maxTokens, fetchImpl, route.think);
+          } catch (e) {
+            lastError = `${gemErr}; ${e.message}`;
+            throw new Error(lastError);
+          }
         }
       }
       // the cheap model cannot do this (2026-11-24: "JSON mode is not enabled for this model"): the main one does

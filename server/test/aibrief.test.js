@@ -126,3 +126,43 @@ test('an overloaded model (503): once more, then an older Flash (2026-11-24 smok
   assert.equal(r.patch.note, 'ok');
   assert.deepEqual(used, ['gemini-3.8-flash', 'gemini-3.8-flash', 'gemini-2.5-flash']);
 });
+
+test('Gemini busy even on the older Flash: DeepSeek answers (when its key is set)', async () => {
+  resetModelCache();
+  const used = [];
+  let dsBody = null;
+  const fake = async (url, init) => {
+    if (url.includes('/models?')) {
+      return new Response(JSON.stringify({ models: [
+        { name: 'models/gemini-2.5-flash', supportedGenerationMethods: ['generateContent'] },
+        { name: 'models/gemini-3.8-flash', supportedGenerationMethods: ['generateContent'] },
+      ] }));
+    }
+    if (url.includes('api.deepseek.com')) {
+      used.push('deepseek');
+      dsBody = JSON.parse(init.body);
+      return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ note: 'ds' }) }, finish_reason: 'stop' }],
+        usage: { prompt_tokens: 10, completion_tokens: 5 } }));
+    }
+    used.push(url.match(/models\/([^:]+):/)[1]);
+    return new Response(JSON.stringify({ error: { message: 'high demand' } }), { status: 503 });
+  };
+  const r = await brief({ GEMINI_API_KEY: 'k', DEEPSEEK_API_KEY: 'd', AI_RETRY_MS: 0 }, { text: 'x' }, fake, 1000);
+  assert.equal(r.patch.note, 'ds');
+  assert.deepEqual(used, ['gemini-3.8-flash', 'gemini-3.8-flash', 'gemini-2.5-flash', 'deepseek']);
+  assert.equal(dsBody.model, 'deepseek-flash');
+  assert.deepEqual(dsBody.response_format, { type: 'json_object' });
+  assert.match(dsBody.messages[0].content, /JSON object/);
+});
+
+test('without a DeepSeek key, Gemini busy stays an error (the tablet keeps what it has)', async () => {
+  resetModelCache();
+  const fake = async (url) => {
+    if (url.includes('/models?')) {
+      return new Response(JSON.stringify({ models: [{ name: 'models/gemini-3.8-flash', supportedGenerationMethods: ['generateContent'] }] }));
+    }
+    assert.ok(!url.includes('deepseek'));
+    return new Response(JSON.stringify({ error: { message: 'high demand' } }), { status: 503 });
+  };
+  await assert.rejects(brief({ GEMINI_API_KEY: 'k', AI_RETRY_MS: 0 }, { text: 'x' }, fake, 1000));
+});

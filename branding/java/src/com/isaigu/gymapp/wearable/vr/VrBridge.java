@@ -46,6 +46,7 @@ public final class VrBridge {
             VrCoach coach = new VrCoach();
             r.setViewSink(coach);                       // the trainer's pult: the game's VIEW in, CMDs out
             r.setPoseSink(coach);                       // any patched game (boxing): head + hands, the cue buzz
+            r.setSoundSink(VrSound.INSTANCE);           // the headset's sound (the listener) → rhythm on the body
             r.start();
             receiver = r;
             VrCoach.bind(r, context);

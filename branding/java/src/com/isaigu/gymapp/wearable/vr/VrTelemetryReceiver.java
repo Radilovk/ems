@@ -48,6 +48,7 @@ public final class VrTelemetryReceiver implements Runnable {
     private volatile VrZoneSink zones;
     private volatile VrViewSink views;
     private volatile VrPoseSink poses;
+    private volatile VrSoundSink sounds;
 
     private volatile boolean running;
     private volatile DatagramSocket socket;
@@ -104,6 +105,11 @@ public final class VrTelemetryReceiver implements Runnable {
     /** The layer's head + hands (any patched game); optional. */
     public void setPoseSink(VrPoseSink p) {
         poses = p;
+    }
+
+    /** The headset's sound, 8 bands every 10 ms (the bHaptics listener's SoundTap). */
+    public void setSoundSink(VrSoundSink s) {
+        sounds = s;
     }
 
     /** One datagram to the game (the trainer's CMD) — any thread but the main one. */
@@ -269,6 +275,17 @@ public final class VrTelemetryReceiver implements Runnable {
             case VrWire.T_POSE: {
                 VrPoseSink ps = poses;
                 if (len >= VrWire.LEN_POSE && ps != null) ps.onVrPose(VrPose.parse(rxb, t3 / 1000000L), from, fromPort);
+                return;
+            }
+            case VrWire.T_AUDIO: {
+                VrSoundSink ss = sounds;
+                if (len < VrWire.LEN_AUDIO || ss == null) return;
+                float[] bands = new float[8];
+                for (int i = 0; i < 8; i++) bands[i] = rxb.getFloat(32 + i * 4);
+                // capture time on the tablet's clock; before the clock settles, assume ~15 ms on the way
+                long capNs = clock.synced() ? clock.toTablet(tNs) : t3 - 15000000L;
+                ss.onVrSound(capNs, t3, rx[24] & 0xFF, rxb.getInt(28) & 0xFFFFFFFFL, bands, rxb.getFloat(64),
+                        rxb.getFloat(68));
                 return;
             }
             case VrWire.T_ZHIT:

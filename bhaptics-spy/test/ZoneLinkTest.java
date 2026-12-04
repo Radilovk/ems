@@ -34,6 +34,20 @@ public class ZoneLinkTest {
         public void onVrZoneHit(VrZoneHit h) { hits.add(h); }
     }
 
+    static final class Sound implements com.isaigu.gymapp.wearable.vr.VrSoundSink {
+        final CopyOnWriteArrayList<float[]> got = new CopyOnWriteArrayList<float[]>();
+        volatile long cap, arrive, index;
+        volatile int src;
+        public void onVrSound(long c, long a, int s, long i, float[] b, float total, float peak) {
+            cap = c; arrive = a; src = s; index = i;
+            float[] v = new float[10];
+            System.arraycopy(b, 0, v, 0, 8);
+            v[8] = total;
+            v[9] = peak;
+            got.add(v);
+        }
+    }
+
     static int[] lit(int total, int... idx) {
         int[] l = new int[total];
         for (int i : idx) l[i] = 100;
@@ -46,6 +60,8 @@ public class ZoneLinkTest {
         Zones z = new Zones();
         VrTelemetryReceiver rx = new VrTelemetryReceiver(null, sink, port, 1000);
         rx.setZoneSink(z);
+        Sound snd = new Sound();
+        rx.setSoundSink(snd);
         rx.start();
         TabletLink link = new TabletLink(InetAddress.getByName("127.0.0.1"), port);
         link.start();
@@ -75,6 +91,20 @@ public class ZoneLinkTest {
         ok(VrZoneMap.channels(VrWire.ZR_HEAD, lit(6, 0, 1)) == 0, "head: no suit channel");
         ok(VrZoneMap.channels(VrWire.ZR_FOREARM_R, new int[20]) == 0, "nothing lit → nothing");
         ok(VrZoneMap.taken(VrWire.ZR_HEAD) && !VrZoneMap.taken(VrWire.ZR_HAND_L), "own punches are not hits taken");
+
+        // the sound: 10 ms of bands, the capture moment carried over
+        float[] bands = {0.1f, 0.2f, 0.05f, 0.01f, 0.002f, 0.001f, 0.0005f, 0.0001f};
+        long cap = System.nanoTime();
+        link.audio(cap, 7, 1, bands, 0.3f, 0.9f);
+        until = System.currentTimeMillis() + 2000;
+        while (snd.got.isEmpty() && System.currentTimeMillis() < until) Thread.sleep(10);
+        ok(snd.got.size() == 1, "one sound frame arrived");
+        if (!snd.got.isEmpty()) {
+            float[] v = snd.got.get(0);
+            ok(v[1] == 0.2f && v[7] == 0.0001f && v[8] == 0.3f && v[9] == 0.9f && snd.index == 7 && snd.src == 1,
+                "bands, total, peak, index, source decoded");
+            ok(Math.abs(snd.cap - cap) < 20000000L && snd.arrive >= snd.cap - 20000000L, "capture time on the tablet clock");
+        }
 
         link.stop();
         rx.stop();

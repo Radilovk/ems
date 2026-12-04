@@ -62,6 +62,8 @@
 
 .field public static final HF_PCM:I = 0x8
 
+.field public static final LEN_AUDIO:I = 0x48
+
 .field public static final LEN_BUZZ:I = 0x24
 
 .field public static final LEN_CMD:I = 0x64
@@ -103,6 +105,8 @@
 .field public static final ST_PAUSED:I = 0x4
 
 .field public static final T_ACK:I = 0x81
+
+.field public static final T_AUDIO:I = 0x9
 
 .field public static final T_BUZZ:I = 0x85
 

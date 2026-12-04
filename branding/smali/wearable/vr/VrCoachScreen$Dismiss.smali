@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 592
+    .line 595
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 593
+    .line 596
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Dismiss;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
-    .line 594
+    .line 597
     return-void
 .end method
 
@@ -44,7 +44,7 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 598
+    .line 601
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->shell:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$700()Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
@@ -54,23 +54,23 @@
 
     if-ne v0, v1, :cond_15
 
-    .line 599
+    .line 602
     # setter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->shell:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$702(Lcom/isaigu/gymapp/widget/XemsUi$Shell;)Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
-    .line 600
+    .line 603
     # setter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->refresh:Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Refresh;
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$902(Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Refresh;)Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen$Refresh;
 
-    .line 601
+    .line 604
     # setter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->twin:Lcom/isaigu/gymapp/wearable/vr/VrTwinView;
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$602(Lcom/isaigu/gymapp/wearable/vr/VrTwinView;)Lcom/isaigu/gymapp/wearable/vr/VrTwinView;
 
-    .line 602
+    .line 605
     # setter for: Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->boxSec:Landroid/widget/LinearLayout;
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->access$1102(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
 
-    .line 604
+    .line 607
     :cond_15
     return-void
 .end method

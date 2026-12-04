@@ -16,6 +16,9 @@ import android.widget.TextView;
 public class MainActivity extends Activity {
     private TextView info;
     private EditText ipEdit;
+    private Button soundBtn;
+    private TextView soundInfo;
+    private static final int REQ_MIC = 11, REQ_CAPTURE = 12;
     private final Handler h = new Handler(Looper.getMainLooper());
     private final Runnable tick = new Tick();
 
@@ -54,6 +57,25 @@ public class MainActivity extends Activity {
         ipSave.setOnClickListener(new SaveIp());
         ipRow.addView(ipSave);
         root.addView(ipRow);
+        LinearLayout snd = new LinearLayout(this);
+        snd.setGravity(Gravity.CENTER_VERTICAL);
+        snd.setPadding(0, 28, 0, 0);
+        soundBtn = new Button(this);
+        soundBtn.setTextSize(22);
+        soundBtn.setOnClickListener(new SoundToggle());
+        snd.addView(soundBtn);
+        soundInfo = new TextView(this);
+        soundInfo.setTextColor(Color.rgb(170, 220, 180));
+        soundInfo.setTextSize(18);
+        soundInfo.setPadding(24, 0, 0, 0);
+        snd.addView(soundInfo);
+        root.addView(snd);
+        TextView sndHow = new TextView(this);
+        sndHow.setText("Звукът от очилата води костюма в ритъма (всяка игра, музика). На въпроса за запис избери „Започни“"
+            + " — записва се само звукът, картината не се ползва.");
+        sndHow.setTextColor(Color.rgb(140, 150, 170));
+        sndHow.setTextSize(15);
+        root.addView(sndHow);
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.START);
         row.setPadding(0, 28, 0, 0);
@@ -86,10 +108,59 @@ public class MainActivity extends Activity {
         @Override
         public void run() {
             Spy s = Spy.get(MainActivity.this);
+            boolean on = s.soundOn();
+            soundBtn.setText(on ? "■ Спри звука" : "🔊 Звук към костюма");
+            soundInfo.setText(on ? s.soundStatus() : "");
             info.setText("Състояние: " + s.status() + "\nТаблет: " + s.tabletStatus() + "\n" + s.tabletDiag() + "\nОбаждания: " + s.calls() + "\nОт: " + s.callers()
                 + "\nКод на записа: " + s.code());
-            h.postDelayed(this, 1000);
+            h.postDelayed(this, 500);
         }
+    }
+
+    /** Microphone permission (playback capture needs it too) → the system's capture question → the service. */
+    private final class SoundToggle implements View.OnClickListener {
+        @Override
+        public void onClick(View v) {
+            if (Spy.get(MainActivity.this).soundOn()) {
+                startService(new android.content.Intent(MainActivity.this, SoundService.class)
+                    .putExtra(SoundService.STOP, true));
+                return;
+            }
+            if (android.os.Build.VERSION.SDK_INT >= 23 && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[] {android.Manifest.permission.RECORD_AUDIO}, REQ_MIC);
+                return;
+            }
+            askCapture();
+        }
+    }
+
+    void askCapture() {
+        try {
+            android.media.projection.MediaProjectionManager m = (android.media.projection.MediaProjectionManager)
+                getSystemService(MEDIA_PROJECTION_SERVICE);
+            startActivityForResult(m.createScreenCaptureIntent(), REQ_CAPTURE);
+        } catch (Throwable t) {
+            startSound(0, null);                       // no capture on this system: the microphone
+        }
+    }
+
+    void startSound(int code, android.content.Intent data) {
+        android.content.Intent i = new android.content.Intent(this, SoundService.class)
+            .putExtra(SoundService.EXTRA_CODE, code).putExtra(SoundService.EXTRA_DATA, data);
+        if (android.os.Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
+        if (req == REQ_MIC && res.length > 0 && res[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            askCapture();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int req, int code, android.content.Intent data) {
+        if (req == REQ_CAPTURE) startSound(code, data);   // "no" → the microphone
     }
 
     private final class SaveIp implements View.OnClickListener {

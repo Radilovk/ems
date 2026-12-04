@@ -20,6 +20,7 @@ public final class VrWire {
     public static final int T_VIEW = 0x07;   // the game's view for the trainer (XEMS Studio coach.gd), 15 Hz -> VrView
     public static final int T_CMD = 0x84;
     public static final int T_POSE = 0x08;   // the layer's head + hands, any game (VrPose), 15 Hz
+    public static final int T_AUDIO = 0x09;  // the headset's sound, 8 bands per 10 ms (bhaptics-spy SoundTap → VrSound)
     public static final int T_BUZZ = 0x85;   // the trainer's cue to the layer: a controller vibrates    // the trainer's command to the game (VrCoach), repeated until a VIEW acks it
 
     public static final int HAND_UNKNOWN = 0;
@@ -45,6 +46,7 @@ public final class VrWire {
     public static final int LEN_ZHIT = 64;   // + region u8, flags u8, durationMs u16, count u8, res u8, res u16, levels[32] u8 0..100
     public static final int LEN_VIEW = 168;  // layout: VrView
     public static final int LEN_POSE = 80;   // layout: VrPose
+    public static final int LEN_AUDIO = 72;  // + source u8, bands u8, frame ms u16, index u32, 8 × f32, total f32, peak f32
     public static final int LEN_BUZZ = 36;   // + hand u8, count u8, pulseMs u16, gapMs u16, res u16, amplitude f32
     public static final int LEN_CMD = 100;   // + op u8, arg u8, res u16, id u32, value i32, textLen u8, text[63] UTF-8
     public static final int LEN_CTRL = 32;   // + op u8, arg u8, res u16, value i32

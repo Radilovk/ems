@@ -19,6 +19,10 @@ maps zones to suit channels and the Mastogo unit (docs/xems-bhaptics-research.md
 4. The reader (Claude): `curl https://license.biocode-bg.com/v1/vrlog/recent` → codes of the last 24 h →
    `GET /v1/vrlog/<code>/<part>` (gzip, first line `{"summary":…}`, then one JSON line per call).
 
+## The sound (1.4)
+"🔊 Звук към костюма" on the screen: the headset's sound (playback capture, else the microphone) → 8 bands every
+10 ms → the tablet (T_AUDIO) → rhythm in the suit. `Bands`, `SoundTap`, `SoundService`; docs/xems-vr-sound.md.
+
 ## Build / test
 `bash scripts/setup-android-toolchain.sh` (once) → `bash bhaptics-spy/build.sh` → `bhaptics-spy/build/xems-bhaptics-spy.apk`.
 `bash bhaptics-spy/run-test.sh` — host test (decoding, masking, thinning, packing) and `check-table.py`, which compares

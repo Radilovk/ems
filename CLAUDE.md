@@ -38,7 +38,7 @@ Agent-facing files are in English on purpose (≈2–3× fewer tokens than Cyril
 - Patch scripts find anchors in vendor smali (`*_MARKER`, `OLD`/`NEW` constants) — outline shows them as `const`.
 - Tests without device: `bash scripts/ble-sim/run*.sh`, `bash scripts/ai-sim/run.sh`, `bash scripts/ai-sim/run-auto.sh`, `bash scripts/music-sim/run.sh`, `bash scripts/bluetens/run.sh`, `bash scripts/mastogo/run.sh`, `bash wiems/xems/run.sh`, `sh wiems/app/test/run.sh`, `bash scripts/fit-sim/run.sh`, `bash scripts/part-sim/run.sh`, `python3 scripts/voice-sim/run.py`, `sh scripts/voice-sim/run-gate.sh`, `sh scripts/voice-sim/run-dfu.sh`, `sh scripts/motion-sim/run.sh`, `sh scripts/motion-sim/run-dfu.sh`,
   `cd band-app && bash scripts/test-band.sh`, `cd server && npm test`, `python3 scripts/ui-map.py --check`,
-  `sh scripts/xbody/test.sh`, `sh scripts/xbody/test-panel.sh`, `bash scripts/face-sim/run.sh`, `sh scripts/vr-coach/run.sh`.
+  `sh scripts/xbody/test.sh`, `sh scripts/xbody/test-panel.sh`, `bash scripts/face-sim/run.sh`, `sh scripts/vr-coach/run.sh`, `sh scripts/vr-sound-sim/run.sh`.
 - **The whole app off-device: `sh tools/app-sim/run.sh`** (real APK on Robolectric, simulated suit, voice, app clock;
   screenshots + view trees + blink detector) — run it before shipping UI / AI / voice changes (`docs/xems-app-sim.md`).
 
@@ -105,6 +105,7 @@ Agent-facing files are in English on purpose (≈2–3× fewer tokens than Cyril
 | Motion module: 5 XIAO IMUs (wrists, shanks, T1) → pose, angles, reps; own app `motion/dist/xems-motion.apk` (`sh scripts/build-motion-app.sh`, bump `motion/app/VERSION`), not in xems27.apk | `docs/xems-motion.md` |
 | Quest 3 VR haptics → suit (OpenXR layer, UDP, manual mode, zones off) | `vr-bridge/README.md` |
 | VR coach: trainer's pult — the client live from above (game VIEW / layer pose in boxing), commands into the game, 📳 cue, round stats, Meta cast + floating pult | `docs/xems-vr-coach.md` |
+| The headset's sound → the suit (any game / music): listener capture → 8 bands → VrSound (beat prediction, accents, Hz by tone) | `docs/xems-vr-sound.md` |
 | License server | `server/CLAUDE.md`, `docs/xems-license-api.md`, `docs/xems-server-spec.md` |
 | XBody EMS unit OS (i.MX53 Yocto, Qt app), our mod → USB stick / SD image; XEMS panel + XIAO BLE bridge | `xbody/CLAUDE.md`, `docs/xbody-os.md`, `docs/xbody-xems-panel.md`, `docs/xbody-protocol.md` |
 

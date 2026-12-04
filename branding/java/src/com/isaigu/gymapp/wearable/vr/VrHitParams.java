@@ -10,10 +10,12 @@ public final class VrHitParams {
     static volatile int hz;
     static volatile int width;
     static volatile long untilNs;
+    /** The headset's sound drives (VrSound): the impulse frequency by its tone, 0 = none. */
+    static volatile int soundHz;
 
-    /** Frequency to send now, 0 = the row's own. */
+    /** Frequency to send now, 0 = the row's own: a hit's own, else the sound's tone. */
     public static int hzNow() {
-        return System.nanoTime() < untilNs ? hz : 0;
+        return System.nanoTime() < untilNs ? hz : soundHz;
     }
 
     /** Depth (pulse width, µs) to send now, 0 = the row's own. */

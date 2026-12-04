@@ -115,6 +115,8 @@ WEARABLE_JAVA=(
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/vr/VrPoseSink.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/vr/VrPoseTwin.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/vr/VrBox.java"
+  "${JAVA_SRC}/com/isaigu/gymapp/wearable/vr/VrSound.java"
+  "${JAVA_SRC}/com/isaigu/gymapp/wearable/vr/VrSoundSink.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/vr/VrCoach.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/vr/VrTwinView.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/vr/VrCoachScreen.java"

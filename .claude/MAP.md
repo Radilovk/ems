@@ -958,7 +958,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L54 ## Languages (1.1.160-ai)
   - L60 ## One training, shown at the end (1.1.162-ai)
 
-`docs/xbody-go-research.md` (113L)
+`docs/xbody-go-research.md` (125L)
   - L1 # XBody Go — how the Bluetooth battery unit (Actiwear G2) drives the suit, and what to look for
   - L8 ## 1. The system
   - L23 ## 2. Electrical envelope (the numbers we expect inside the frames)
@@ -970,6 +970,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L88 ## Unit in hand (owner's Actiwear G2, 2026-12-05)
   - L92 ## Direct-BLE route (no tablet, no root, no USB) — chosen path
   - L104 ## 2026-12-05: Actiwear G2 NOT visible to a BLE scanner (nRF Connect) with the tablet off
+  - L114 ## 2026-12-05: not Bluetooth at all — Wi-Fi hypothesis (strong)
 
 `docs/xbody-go.md` (32L)
   - L1 # XBody Go (Actiwear G2, Windows tablet) — what is known, plan

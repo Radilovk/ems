@@ -110,3 +110,15 @@ ambiguous; owner's "BLE" was an assumption.)
 Next: Classic discovery via Android Settings → Bluetooth → pair new device (name "Actiwear"/"XBODY"/"ARG2…", PIN
 0000/1234), then a Serial Bluetooth Terminal (SPP) to read frames. If not discoverable, the unit is bonded-only and
 needs a pairing-mode trigger. Confirm the unit's power button / LED first.
+
+## 2026-12-05: not Bluetooth at all — Wi-Fi hypothesis (strong)
+Actiwear G2 powers on (button), LED blinks blue, but it is invisible to BOTH a BLE scan (nRF Connect) AND Classic
+Bluetooth discovery. A Surface tablet has only two radios: Wi-Fi + Bluetooth. Bluetooth is ruled out → the link is
+**Wi-Fi**. This matches FDA K221200 (2023), which stated the Actiwear G2 talks to the tablet over **Wi-Fi** (the
+owner's "BLE" was an assumption; K242926's "BT/BLE" is ambiguous). Blinking blue ≈ SoftAP up, waiting for the tablet.
+Best of all it fits Newave's own design: Newave already used a **TCP socket** internally (`emsc-tcpseriald`,
+TCP:1235) bridged to serial. Wireless Actiwear most likely = **unit raises a Wi-Fi AP, tablet opens a TCP socket and
+streams the same `pc_emse` frames**. 
+Next: phone Wi-Fi scan for an SSID like Actiwear/XBODY/ARG2/serial; note open vs secured. If found: join the AP,
+then from Termux find the unit's IP (gateway) and open TCP port (try 1235), and — since the frame format is already
+known from Newave — driving it directly from Android (TCP) may be possible, no tablet needed.

@@ -122,3 +122,31 @@ streams the same `pc_emse` frames**.
 Next: phone Wi-Fi scan for an SSID like Actiwear/XBODY/ARG2/serial; note open vs secured. If found: join the AP,
 then from Termux find the unit's IP (gateway) and open TCP port (try 1235), and — since the frame format is already
 known from Newave — driving it directly from Android (TCP) may be possible, no tablet needed.
+
+## 2026-12-05: thorough source research — CORRECTION and conclusions
+Authoritative sources checked: FDA K242926/K221200/K190038, FCC (fccid.io/fcc.report/fcc.gov), Bluetooth SIG,
+EU RED declarations. Results:
+- **Control link IS Bluetooth/BLE** (not Wi-Fi). FDA K242926: "Wireless connectivity (BT/BLE) between tablet and
+  Actiwear G2 unit"; radio per config: **BT/BLE 5 / 5.1 / 5.3**. Wi-Fi 6/6E is the *tablet's* cloud link. The owner
+  was right; the earlier Wi-Fi hypothesis is WITHDRAWN.
+- **No public FCC ID, no Bluetooth SIG listing, no SDK, no internal photos, no protocol.** EU-made, pre-certified
+  module (FCC ID, if any, is on the module). The protocol is NOT obtainable from the web.
+- **Why invisible to phone scans (normal BT, not an error):** bonded peripheral → directed advertising + LE Privacy
+  (BLE) or page-scan-only (Classic); pairing is via **NFC**, so no button pairing-mode → a foreign phone cannot
+  discover/pair it. Blinking blue = searching for its bonded tablet.
+
+### The only two ways to get the protocol (both need the tablet)
+A. Decompile the Windows app "Actiwave Personal Trainer" 5.2.67 (static: UUIDs, frames).
+B. Windows' own Bluetooth packet logging during a real session (btvs.exe / Feedback Hub BT scenario → btsnoop),
+   then decode with `wiems/pklg_att.py`. No nRF, no foreign phone needed.
+
+### Getting into Windows with {phone + cable, no keyboard, no flash, no root} — NOT possible
+Non-rooted Android cannot be a USB or BT HID keyboard (HID gadget needs root; stock Android exposes no BT-HID
+peripheral role). Phone-over-USB = MTP only; cannot break the kiosk. Minimal unlocks: a bootable Linux USB (UEFI
+already allows USB boot + Secure Boot can be set to 3rd-party CA → boot Linux, copy the app offline — cleanest), OR a
+cheap USB-HID (Pico/keyboard) to send Ctrl+Alt+Del. Blocker so far = writing the USB (phone OTG didn't work); make it
+on the Android tablet or any PC (Rufus), or fix the OTG adapter.
+
+### Android control app
+Feasible as "one more suit" in XEMS (pattern bodytech/, wiems/) ONCE the protocol is known. The NFC pairing/bond is
+the likely blocker for an Android client connecting to the unit — must be understood from the capture/decompile.

@@ -180,3 +180,15 @@ Chosen plan (gives both remote access and the live protocol, no blind guessing):
    live BT (HCI) to the Actiwear = frames + pairing. Decode with `wiems/pklg_att.py`.
 Fallback/alt: craft a `.xbody`-style update (Fedora payload: enable sshd + root pw + copy app to USB) using the known
 Newave format — try if the live USB is impractical; confirm the app's Software Update screen behaviour first.
+
+## 2026-12-05: device disk is LUKS-encrypted, TPM-sealed to Secure Boot (recovery note)
+Macrorit (WinPE) showed Disk0 (Toshiba 256G NVMe, GPT Healthy): EFI (FAT32) + 1GB ext3 (/boot) + 236.9GB
+"Not Formatted" → the big root is **LUKS-encrypted** (WinPE can't read it; ext would've been labelled like the ext3
+/boot). Auto-unlock is TPM-sealed to the Secure Boot state (PCR7). Changing Secure Boot "Microsoft only" → "3rd party"
+broke the unlock → boot hangs behind the XBODY splash waiting for a passphrase. **Fix: revert Secure Boot to
+"Microsoft only"** (touch, UEFI) → PCR7 restored → auto-unlock works → boots.
+Implications for the real task: a Linux live USB CANNOT read the root without the LUKS passphrase; offline extraction
+of the app is blocked unless we have it. Cleaner routes to the app/protocol: (a) boot the device normally and get a
+shell on the running (decrypted) system — needs a keyboard + GRUB edit or creds; (b) craft the vendor USB update
+(runs as root on the decrypted system). The app binary lives on the encrypted root, reachable only once the system
+itself has unlocked it.

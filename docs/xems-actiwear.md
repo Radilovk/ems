@@ -18,15 +18,16 @@ charger 12 V 1.5 A. Its Windows tablet died → the pack can't be used. Goal: dr
 
 No public protocol, firmware, teardown or FCC test report with internals was found.
 
-## How to get the protocol (in order of cost)
-1. **The dead tablet's disk.** The XBody Windows program (most likely .NET → decompiles to readable code, the same
-   way `xbody_control` gave `docs/xbody-protocol.md`) holds the whole Wi-Fi protocol, the pairing and the pack's
-   limits. Needed: the program folder (Program Files / ProgramData / AppData of the XBody user) + its config.
-2. **Radio look at the pack** (phone, no tools): Wi-Fi scan with the pack on (own access point? SSID, security),
-   BLE scan with nRF Connect (setup / pairing over BLE?).
-3. **The pack's board** (4 screws): photo of the Wi-Fi module / MCU. An ESP32-class module can often be read over
-   UART (firmware → protocol) unless flash encryption is on.
-4. A working XBody tablet anywhere (studio, dealer) → capture its Wi-Fi traffic with the pack = golden frames.
+## How to get the protocol (owner 2026-12-05: the dead tablet ran Fedora Linux with XBody's own software; its disk is out of scope)
+Likely topology: the tablet was the Wi-Fi access point and the pack a **client** (station) — then the pack shows no
+network in a scan; it only *looks for* the tablet's network.
+1. **Phone check (free):** pack on → Wi-Fi list incl. hidden networks (an analyzer app shows a BSSID with no name),
+   BLE scan with nRF Connect. Something appears → the pack is the AP / pairs over BLE.
+2. **The pack's board** (4 screws, photo of both sides): the Wi-Fi chip / MCU. ESP32-class → flash read over UART
+   (USB-UART adapter) gives SSID, password and the protocol in one go, unless flash encryption is on.
+3. **Wi-Fi sniffer** (XIAO ESP32-S3 / C6, promiscuous mode, firmware by us): the pack's MAC (vendor → chip),
+   channel, and the network name it probes for. Then a hotspot with that name: an open network or a known
+   password → the pack joins our tablet and its traffic is the protocol. WPA2 with an unknown password → step 2.
 
 ## Plan once frames are known
 - `ActiwearProto` (frames, golden tests from the capture / decompile) + `ActiwearBridge` (socket, keep-alive, battery)

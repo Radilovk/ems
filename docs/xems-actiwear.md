@@ -39,6 +39,26 @@ network in a scan; it only *looks for* the tablet's network.
 - Antenna: **Laird FlexPIFA 001-0016, 2.4 & 5.5 GHz** → the radio is dual band; the network may be on 5 GHz
   (sniffer: XIAO ESP32-C5). A Laird/Ezurio antenna hints at a Laird/Ezurio Wi-Fi module (its FCC ID names the chip).
 
+## AR-MA = Variscite DART-6UL-5G SoM (owner's photo 2026-12-05) — the pack runs Linux
+The main board is a **Variscite DART-6UL-5G** module (marking `DART-6UL-5G V2.0`), SoC **NXP i.MX6UL**
+(`MCIMX6...`), with a Wi-Fi/BT module + the Laird FlexPIFA. This is an off-the-shelf Linux SoM (Yocto/Debian,
+U-Boot). So the pack is a small Linux computer, like the XBody unit (i.MX53) — the Wi-Fi link is almost certainly
+**a normal IP service the XBody tablet software talks to**, not a raw radio protocol.
+
+### What this opens (best → hardest)
+1. **Console over UART** (AR-GE edge pads TX/RX/G, 3.3 V, likely 115200): U-Boot + the Linux boot log name the
+   board, the rootfs, the Wi-Fi setup (`wpa_supplicant.conf` = the tablet's SSID/pass) and the XBody service
+   (systemd unit / port). Read-only to start; this alone may give the whole protocol and the network.
+2. **DART-6UL boots from eMMC**; Variscite's recovery (U-Boot `ums` / fastboot, or an SD boot) can dump the rootfs
+   over USB → the XBody program on the pack, its config and the listening port, offline.
+3. With the SSID/pass from step 1, our tablet makes that network; the pack joins and we read the service
+   (nmap the pack, then speak to its port). The sniffer (ESP32-C5) is now only a fallback for the SSID.
+
+### Likely shape of the driver
+The tablet is the client, the pack the server on its own IP (DHCP on the tablet's AP). `ActiwearBridge` = a TCP/UDP
+(or HTTP/WebSocket) client in `branding/java/src/…`, frames and limits from the console/rootfs findings; same row
+plumbing as WiEMS. Android reaches it over Wi-Fi once joined to the pack's network; no BLE at all.
+
 ## Plan once frames are known
 - `ActiwearProto` (frames, golden tests from the capture / decompile) + `ActiwearBridge` (socket, keep-alive, battery)
   in `branding/java/src/…`, handed a row like WiEMS (`BtBridge` path); limits from this table and

@@ -1,4 +1,4 @@
-# XBody Go — how the Bluetooth battery unit (Actiwear G2) drives the suit, and what to look for
+# XBody Go — how the wireless battery unit (Actiwear G2) drives the suit, and what to look for
 
 Purpose: before any capture, know the target. This is the profile of the data we expect, built from the FDA 510(k)
 filings (K221200, K242926, K190038), the XBody accessory pages, and — the biggest head start — the **already
@@ -192,3 +192,25 @@ of the app is blocked unless we have it. Cleaner routes to the app/protocol: (a)
 shell on the running (decrypted) system — needs a keyboard + GRUB edit or creds; (b) craft the vendor USB update
 (runs as root on the decrypted system). The app binary lives on the encrypted root, reachable only once the system
 itself has unlocked it.
+
+## 2026-12-05 (VERIFIED from primary source): control link is Wi-Fi, NFC only pairs — the "Bluetooth" conclusion is WRONG
+Extracted the actual FDA 510(k) PDF text with `pdftotext` (not a search engine). Verbatim findings:
+- **K221200:** "XBody Actiwear G2 communicates with the tablets **via Wi-Fi**." Two clients train wirelessly at once;
+  up to six with XBody Pro. "Due to the subject device's **wi-fi capability**, it was ... tested for ... wireless
+  coexistence (ANSI/AAMI TIR69, IEEE/ANSI C63.27)."
+- **K242926 / K221200 "Wireless type" row:** **Wi-Fi: IEEE 802.11a/b/g/n/ac/ax** AND **Bluetooth 5.0** — the unit has
+  a combo radio, but the FDA names **Wi-Fi** as the tablet↔Actiwear link. Tablet radio: Wi-Fi 6/6E + BT/BLE 5/5.1/5.3.
+- **NFC = pairing only** (XBody's own accessories pages: "one touch NFC links an Actiwear to any Actiwave / XBody GO /
+  PRO").
+So the earlier entry "Control link IS Bluetooth/BLE" (citing a "BT/BLE between tablet and Actiwear" phrase that is NOT
+in the extracted text) is **WITHDRAWN**. Correct model: **NFC tap pairs → control + status run over Wi-Fi**, almost
+certainly a TCP/UDP socket carrying the known `pc_emse`-style frames (cf. Newave's internal `emsc-tcpseriald` TCP:1235).
+This cleanly explains the nRF/Bluetooth silence: control was **never on BLE**.
+**Revised capture plan (Wi-Fi, not btmon/HCI):** find the Actiwear's SSID (likely its own SoftAP) or the shared net;
+get the unit's IP + open TCP/UDP port; sniff/replay the frames. Separately, read the unit's **NFC tag with an Android
+phone** (NFC Tools) to see exactly what the tap transfers (SSID/PSK? IP? bond/handshake?). The Android control app is a
+natural fit — a phone does Wi-Fi + NFC natively and could even do the tap-pair the real tablet does.
+**Tablet-recovery status (correction):** the Secure-Boot note above was too optimistic — reverting to "Microsoft only"
+did NOT restore boot (the Fedora shim needs the 3rd-party CA; "None" reaches the XBODY splash but auto-unlock stays
+broken, likely PCR mismatch and/or TPM lockout). Recovery is unresolved and needs the **LUKS passphrase (held by XBody)**
++ a USB keyboard. Important: **the tablet is NOT required** for the Android-app protocol work above.

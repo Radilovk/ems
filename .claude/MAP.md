@@ -958,8 +958,8 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L54 ## Languages (1.1.160-ai)
   - L60 ## One training, shown at the end (1.1.162-ai)
 
-`docs/xbody-go-research.md` (195L)
-  - L1 # XBody Go — how the Bluetooth battery unit (Actiwear G2) drives the suit, and what to look for
+`docs/xbody-go-research.md` (217L)
+  - L1 # XBody Go — how the wireless battery unit (Actiwear G2) drives the suit, and what to look for
   - L8 ## 1. The system
   - L23 ## 2. Electrical envelope (the numbers we expect inside the frames)
   - L35 ## 3. The data model we already own (the head start)
@@ -978,6 +978,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L154 ## 2026-12-05: MAJOR correction — the tablet runs Fedora Linux, not Windows
   - L169 ## 2026-12-05: update-package route + SSH-enable plan
   - L184 ## 2026-12-05: device disk is LUKS-encrypted, TPM-sealed to Secure Boot (recovery note)
+  - L196 ## 2026-12-05 (VERIFIED from primary source): control link is Wi-Fi, NFC only pairs — the "Bluetooth" conclusion is WRONG
 
 `docs/xbody-go.md` (32L)
   - L1 # XBody Go (Actiwear G2, Windows tablet) — what is known, plan

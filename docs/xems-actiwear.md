@@ -21,11 +21,11 @@ No public protocol, firmware, teardown or FCC test report with internals was fou
 ## How to get the protocol (owner 2026-12-05: the dead tablet ran Fedora Linux with XBody's own software; its disk is out of scope)
 Likely topology: the tablet was the Wi-Fi access point and the pack a **client** (station) — then the pack shows no
 network in a scan; it only *looks for* the tablet's network.
-1. **Phone check (free):** pack on → Wi-Fi list incl. hidden networks (an analyzer app shows a BSSID with no name),
+1. **Phone check (free) — done 2026-12-05: no network, no hidden BSSID, no BLE ⇒ the pack is a Wi-Fi client.** pack on → Wi-Fi list incl. hidden networks (an analyzer app shows a BSSID with no name),
    BLE scan with nRF Connect. Something appears → the pack is the AP / pairs over BLE.
 2. **The pack's board** (4 screws, photo of both sides): the Wi-Fi chip / MCU. ESP32-class → flash read over UART
    (USB-UART adapter) gives SSID, password and the protocol in one go, unless flash encryption is on.
-3. **Wi-Fi sniffer** (XIAO ESP32-S3 / C6, promiscuous mode, firmware by us): the pack's MAC (vendor → chip),
+3. **Wi-Fi sniffer** (`actiwear/sniffer/sniffer.ino`, `sh scripts/actiwear/build-sniffer.sh [c5|c6|s3]`; XIAO ESP32-C5 = 2.4 + 5 GHz, S3 / C6 = 2.4 only; listen only): the pack's MAC (vendor → chip),
    channel, and the network name it probes for. Then a hotspot with that name: an open network or a known
    password → the pack joins our tablet and its traffic is the protocol. WPA2 with an unknown password → step 2.
 

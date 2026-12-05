@@ -84,3 +84,19 @@ When we get a BLE HCI log (preferred) or the app binary, pull these in order:
 
 With 1–8 known, the Android driver is "one more suit" in XEMS (pattern: `bodytech/`, `wiems/`), with a simulator
 first (`scripts/ble-sim`) and the same one training screen.
+
+## Unit in hand (owner's Actiwear G2, 2026-12-05)
+Label: XBody ACTIWEAR G2, Made in Hungary. Battery Li-ion 3.7V 3.4Ah **×4** (confirms 4-cell pack).
+Charger 12V 1.5A (18W max). REF **A33.022**, SN **ARG2-23-0208**, XBody Hungary Kft., 2023.
+
+## Direct-BLE route (no tablet, no root, no USB) — chosen path
+Actiwear G2 is a BLE peripheral; the phone connects to it directly with **nRF Connect for Mobile** and dumps the
+GATT. This gives target-profile item 1 (service/characteristic UUIDs) with nothing but the phone. Combined with the
+already-known Newave payload (`docs/xbody-protocol.md`: uems[10], Hz, width, master, durations), the write
+characteristic may let us reconstruct control experimentally.
+Preconditions: unit powered/advertising, and **not currently connected to the tablet** (BLE peripherals usually
+accept one central — close/disconnect the app on the tablet first).
+To capture: nRF Connect → Scan (note name + advertised UUIDs + MAC) → Connect → expand every service →
+record each characteristic's UUID + properties (READ/WRITE/WRITE-NO-RESP/NOTIFY) + descriptors (CCCD = notify).
+Read the READ chars (Device Information 0x180A: model/fw/serial; Battery 0x180F/0x2A19). Export nRF Connect log.
+Safety: enumerate/read freely; do trial WRITES only with the unit off a body and the suit not on anyone.

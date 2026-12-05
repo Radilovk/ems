@@ -48,6 +48,17 @@ Wi-Fi (nl80211 / wpa_supplicant), 2.4 **and** 5 GHz. This is an off-the-shelf Li
 U-Boot). So the pack is a small Linux computer, like the XBody unit (i.MX53) — the Wi-Fi link is almost certainly
 **a normal IP service the XBody tablet software talks to**, not a raw radio protocol.
 
+### Pairing is NFC tap, not Wi-Fi search (owner's read 2026-12-05)
+The pack is paired by **tapping it to the tablet (NFC)**, not by the tablet hunting for its network — which is why a
+Wi-Fi/BLE scan shows nothing. Almost certainly **Wi-Fi handover over NFC**: the tap hands the pack the tablet's
+hotspot SSID + password (NDEF Wi-Fi Simple Config), then EMS control runs over Wi-Fi. (AR-LE carries the tap area;
+the NFC coil/antenna is near the top face.) This dissolves the "unknown SSID" problem: **our Android tablet has NFC**,
+so it can provision the pack with *our* hotspot by the same tap — no sniffer, no guessing, no extra hardware.
+
+Immediate zero-hardware probe: Android + an NFC reader app (e.g. "NFC Tools"), NFC on, tap the phone around the
+pack's top face. If a tag/record reads, its NDEF shows the handover format (and maybe the stored creds). Then the
+only thing left to capture is the Wi-Fi control protocol — easy once the pack is on our hotspot (Wireshark on a PC).
+
 ### Why this is the easy case
 Variscite is a standard SoM with **public docs** (dev.variscite.com), public Yocto BSP, U-Boot source and a known
 default image (console login usually `root`, often no password). So the pack is a normal embedded Linux box; the only

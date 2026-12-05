@@ -165,3 +165,18 @@ Extraction paths (Linux):
   exact frames + pairing/bond, no extra hardware. No-keyboard route: **SSH from the laptop** into the Fedora tablet
   (Newave Linux ran sshd); then btmon + scp the app. This is the real "remote access."
 Open Qs: confirm Fedora; can reach a shell/desktop; is the tablet on the common Wi-Fi (SSH target).
+
+## 2026-12-05: update-package route + SSH-enable plan
+The device offers a USB "Software Update" (owner). We already own the SIBLING (Newave) update mechanism
+(`docs/xbody-xems-panel.md`): Admin→Software Update scans a `*.xbody` file, filename-md5 check, openssl aes-128-cbc
+with a fixed vendor password, extract over `/`; plus a boot path running `/updater.sh` as ROOT. Same Qt family → the
+Actiwave 5.x/Fedora format is likely similar but UNCONFIRMED (filename pattern, password, root behaviour, payload
+must be Fedora/x86+systemd). A wrong-format package is simply rejected (harmless), but not guaranteed to work.
+Chosen plan (gives both remote access and the live protocol, no blind guessing):
+1. Linux live USB (NOT WinPE — ext4), boot via UEFI.
+2. Mount the Fedora ext4; enable sshd + set a root password (or drop authorized_keys) offline — small, reversible.
+3. Reboot → normal XBody kiosk, but sshd now up. Device is on the common LAN.
+4. SSH from the laptop → copy the app (confirm exact update format from the binary) and run `btmon` to capture the
+   live BT (HCI) to the Actiwear = frames + pairing. Decode with `wiems/pklg_att.py`.
+Fallback/alt: craft a `.xbody`-style update (Fedora payload: enable sshd + root pw + copy app to USB) using the known
+Newave format — try if the live USB is impractical; confirm the app's Software Update screen behaviour first.

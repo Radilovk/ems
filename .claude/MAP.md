@@ -733,14 +733,14 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 `AGENTS.md` (5L)
   - L1 # Agents
 
-`CLAUDE.md` (115L)
+`CLAUDE.md` (116L)
   - L1 # XEMS — agent guide
   - L8 ## Token protocol — always
   - L26 ## How it fits together
   - L45 ## Invariants (breaking one = broken release)
   - L60 ## UI standard (owner's requirement — every screen, every level: tablet, band, report, card, PWA)
   - L74 ## Deeper context (read only the section you need — headings/lines are in MAP)
-  - L112 ## Keeping the map true
+  - L113 ## Keeping the map true
 
 `PORTFOLIO.md` (353L)
   - L1 # XEMS Pro — продажбено портфолио и техническа визия
@@ -1028,6 +1028,12 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L428 ## Files
   - L440 ## Build / test
   - L456 ## First test on the unit (when the XIAO arrives)
+
+`docs/xems-actiwear.md` (37L)
+  - L1 # XBody Actiwear G2 in XEMS (research, 2026-12-05 — protocol not decoded yet)
+  - L7 ## What is public (FDA 510(k) K221200 2023, K242926 2025 — XBody Go USA / Pro USA)
+  - L21 ## How to get the protocol (in order of cost)
+  - L31 ## Plan once frames are known
 
 `docs/xems-ai-brief.md` (51L)
   - L1 # AI brief — words over the planner (owner, 1.1.534)

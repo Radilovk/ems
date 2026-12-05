@@ -97,6 +97,7 @@ Agent-facing files are in English on purpose (≈2–3× fewer tokens than Cyril
 | Body-composition scale (Lescale P1, direct BLE, WLA25) | `docs/xems-scale.md` |
 | Pulse / strength control | `docs/xems-pulse-control.md`, `docs/xems-part-strength.md` |
 | EMS physiology (frequency, fatigue model, recovery, energy, rest between sessions) — before touching any of it | `docs/xems-ems-physiology.md` |
+| XBody Actiwear G2 wireless pack (Wi-Fi, FDA data, how to get the protocol) | `docs/xems-actiwear.md` |
 | WiEMS unit (WiemsPro): protocol from captures, XEMS driver + XBody panel, `.pklg` decoder | `docs/xems-wiems.md`, `wiems/PROTOCOL.md`, `wiems/README.md` |
 | WiEMS light tablet app (8" Lenovo, XBody screen, own APK `wiems/dist/xems-wiems.apk`) | `docs/xems-wiems-app.md` |
 | Bluetens TENS pads: BLE text shell (FFE0/FFE1), .lok programs, XEMS module plan | `docs/xems-bluetens.md` |

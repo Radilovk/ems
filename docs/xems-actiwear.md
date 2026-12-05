@@ -29,6 +29,16 @@ network in a scan; it only *looks for* the tablet's network.
    channel, and the network name it probes for. Then a hotspot with that name: an open network or a known
    password → the pack joins our tablet and its traffic is the protocol. WPA2 with an unknown password → step 2.
 
+## Inside the pack (owner's photos 2026-12-05)
+- Stack of boards: **AR-GE** (top, S/N ARGE 16946502): the output stage — 6 identical boosters (100 µF EZK cap +
+  WE 100 inductor each) → 6 output channels, suit pads O_01…O_33 / E_02…E_34. Edge test pads **TX, RX, G, V,
+  DA, CL, BT, RS/3E** = UART + SWD (DA = SWDIO, CL = SWCLK) + boot → a debug port of an MCU.
+- **AR-LE v1.3** (in the lid): RGB ring (12 LEDs), haptic motor, I2C (SDA/SCL), TAP INT (tap sensor), cable "TO AR-MA".
+- **AR-BU** (BU-0025): the button.
+- **AR-MA** = the main board (MCU + Wi-Fi) — under AR-GE, not photographed yet.
+- Antenna: **Laird FlexPIFA 001-0016, 2.4 & 5.5 GHz** → the radio is dual band; the network may be on 5 GHz
+  (sniffer: XIAO ESP32-C5). A Laird/Ezurio antenna hints at a Laird/Ezurio Wi-Fi module (its FCC ID names the chip).
+
 ## Plan once frames are known
 - `ActiwearProto` (frames, golden tests from the capture / decompile) + `ActiwearBridge` (socket, keep-alive, battery)
   in `branding/java/src/…`, handed a row like WiEMS (`BtBridge` path); limits from this table and

@@ -59,6 +59,34 @@ Immediate zero-hardware probe: Android + an NFC reader app (e.g. "NFC Tools"), N
 pack's top face. If a tag/record reads, its NDEF shows the handover format (and maybe the stored creds). Then the
 only thing left to capture is the Wi-Fi control protocol — easy once the pack is on our hotspot (Wireshark on a PC).
 
+## Main line: own the device (owner's direction 2026-12-05) — not reverse XBody's protocol
+Two end-states, both free the pack from XBody entirely. Do NOT buy a Wi-Fi/BT module for the pack: its radio works
+and is soldered on the SoM; the radio was never the blocker. The blocker is **one-time entry into the Linux**.
+
+**Path A — keep the pack whole, take over its Linux (first choice).**
+Get a shell once, install our own daemon that drives the stimulator over XBody's existing hardware path, expose our
+own protocol over the pack's existing Wi-Fi. Reuses the expensive output stage and the radio; least physical work.
+Same pattern as the XBody-machine mod (`xbody/`, i.MX53 → our code at boot). Once root, we read how XBody drives the
+output directly (its binary, the internal bus), so A also yields everything Path B needs.
+- Entry, best → surest: (1) zero-hardware — get the pack onto our hotspot, then SSH in if open with known Variscite
+  creds; (2) **USB-TTL serial on AR-GE TX/RX/G, 3.3 V, 115200** — the sure way in if SSH is closed (~10 лв adapter).
+- Then: a systemd service of ours + a small TCP/WS protocol; `ActiwearBridge` in the app talks to it.
+
+**Path B — replace the brain, keep the muscle (full independence, later).**
+Our own controller (**ESP32: has Wi-Fi + BT**) drives the AR-GE output board directly; the DART Linux drops out.
+Needs the internal **AR-MA ↔ AR-GE** protocol (the TX/RX edge pads — UART, like XBody's `pc_emse`). Path A teaches us
+that protocol, so B becomes easy after A. This is the correct variant of "our own module to connect freely."
+
+Decision: **A first** (cheaper, lower risk, and the research step toward B).
+
+### Control device (the app side), given the owner's hardware
+- **NFC is only needed now, for the diagnostic read** (is there a tag? what NDEF?). Use the **Huawei P60 Pro** (NFC +
+  Android). iPhone 16 Pro Max can only auto-read an NDEF tag held near it — fine as a quick reader, poor as the
+  controller (iOS locks the hotspot SSID and app Wi-Fi control).
+- **The final product needs no NFC at runtime:** once we own the pack (A/B) we bake in a fixed hotspot SSID/pass, so
+  the control tablet only has to host that hotspot + run the app. So the **Lenovo Tab** (likely no NFC — check
+  Settings) is fine as the in-studio control screen. Target **Android** (hotspot + our app); not iPhone.
+
 ### Why this is the easy case
 Variscite is a standard SoM with **public docs** (dev.variscite.com), public Yocto BSP, U-Boot source and a known
 default image (console login usually `root`, often no password). So the pack is a normal embedded Linux box; the only

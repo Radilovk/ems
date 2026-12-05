@@ -1030,17 +1030,19 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L440 ## Build / test
   - L456 ## First test on the unit (when the XIAO arrives)
 
-`docs/xems-actiwear.md` (87L)
+`docs/xems-actiwear.md` (115L)
   - L1 # XBody Actiwear G2 in XEMS (research, 2026-12-05 — protocol not decoded yet)
   - L7 ## What is public (FDA 510(k) K221200 2023, K242926 2025 — XBody Go USA / Pro USA)
   - L21 ## How to get the protocol (owner 2026-12-05: the dead tablet ran Fedora Linux with XBody's own software; its disk is out of scope)
   - L32 ## Inside the pack (owner's photos 2026-12-05)
   - L42 ## AR-MA = Variscite DART-6UL-5G SoM (owner's photo 2026-12-05) — the pack runs Linux
   - L51 ### Pairing is NFC tap, not Wi-Fi search (owner's read 2026-12-05)
-  - L62 ### Why this is the easy case
-  - L67 ### What this opens (best → hardest)
-  - L76 ### Likely shape of the driver
-  - L81 ## Plan once frames are known
+  - L62 ## Main line: own the device (owner's direction 2026-12-05) — not reverse XBody's protocol
+  - L82 ### Control device (the app side), given the owner's hardware
+  - L90 ### Why this is the easy case
+  - L95 ### What this opens (best → hardest)
+  - L104 ### Likely shape of the driver
+  - L109 ## Plan once frames are known
 
 `docs/xems-ai-brief.md` (51L)
   - L1 # AI brief — words over the planner (owner, 1.1.534)

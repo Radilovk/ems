@@ -958,7 +958,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L54 ## Languages (1.1.160-ai)
   - L60 ## One training, shown at the end (1.1.162-ai)
 
-`docs/xbody-go-research.md` (153L)
+`docs/xbody-go-research.md` (168L)
   - L1 # XBody Go — how the Bluetooth battery unit (Actiwear G2) drives the suit, and what to look for
   - L8 ## 1. The system
   - L23 ## 2. Electrical envelope (the numbers we expect inside the frames)
@@ -975,6 +975,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L138 ### The only two ways to get the protocol (both need the tablet)
   - L143 ### Getting into Windows with {phone + cable, no keyboard, no flash, no root} — NOT possible
   - L150 ### Android control app
+  - L154 ## 2026-12-05: MAJOR correction — the tablet runs Fedora Linux, not Windows
 
 `docs/xbody-go.md` (32L)
   - L1 # XBody Go (Actiwear G2, Windows tablet) — what is known, plan

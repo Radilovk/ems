@@ -150,3 +150,18 @@ on the Android tablet or any PC (Rufus), or fix the OTG adapter.
 ### Android control app
 Feasible as "one more suit" in XEMS (pattern bodytech/, wiems/) ONCE the protocol is known. The NFC pairing/bond is
 the likely blocker for an Android client connecting to the unit — must be understood from the capture/decompile.
+
+## 2026-12-05: MAJOR correction — the tablet runs Fedora Linux, not Windows
+Owner reports: booting "Fedora" also launches the XBody app → the device actually runs **Fedora Linux**, and
+"Actiwave Personal Trainer" 5.x is a **Linux (Qt) application** — consistent with XBody's whole stack (Newave was
+Qt on Linux too). The "Windows kiosk" framing was WRONG. (Windows Boot Manager exists in UEFI but the live system
+is Fedora + XBody.)
+Consequence: **Hiren's/WinPE cannot read the app** — it lives on an **ext4** partition, which WinPE can't mount.
+That is why it's "invisible in Windows": it isn't on Windows at all.
+Extraction paths (Linux):
+- Binary: boot a **Linux** live USB (not WinPE), mount the Fedora ext4, copy the XBody app dir (likely under /opt,
+  cf. Newave's /opt/xbody) → analyze (UUIDs, frames).
+- BEST — live protocol: on the running Fedora, `btmon` (BlueZ) logs all HCI traffic to the Actiwear over BT →
+  exact frames + pairing/bond, no extra hardware. No-keyboard route: **SSH from the laptop** into the Fedora tablet
+  (Newave Linux ran sshd); then btmon + scp the app. This is the real "remote access."
+Open Qs: confirm Fedora; can reach a shell/desktop; is the tablet on the common Wi-Fi (SSH target).

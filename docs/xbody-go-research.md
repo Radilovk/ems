@@ -100,3 +100,13 @@ To capture: nRF Connect → Scan (note name + advertised UUIDs + MAC) → Connec
 record each characteristic's UUID + properties (READ/WRITE/WRITE-NO-RESP/NOTIFY) + descriptors (CCCD = notify).
 Read the READ chars (Device Information 0x180A: model/fw/serial; Battery 0x180F/0x2A19). Export nRF Connect log.
 Safety: enumerate/read freely; do trial WRITES only with the unit off a body and the suit not on anyone.
+
+## 2026-12-05: Actiwear G2 NOT visible to a BLE scanner (nRF Connect) with the tablet off
+Strong signal expected (unit in hand) but nothing shows. Leading hypothesis: the link is **Bluetooth Classic
+(SPP / RFCOMM)**, not BLE — which a BLE-only scanner cannot see. This fits the history: Newave drove the suit over a
+**serial cable**; the wireless Actiwear most naturally replaces that cable with **Bluetooth serial (SPP)**, likely
+carrying the same `pc_emse` frames / `'S'+hex+CRC16` framing (`docs/xbody-protocol.md`). (FDA wording "BT/BLE" is
+ambiguous; owner's "BLE" was an assumption.)
+Next: Classic discovery via Android Settings → Bluetooth → pair new device (name "Actiwear"/"XBODY"/"ARG2…", PIN
+0000/1234), then a Serial Bluetooth Terminal (SPP) to read frames. If not discoverable, the unit is bonded-only and
+needs a pairing-mode trigger. Confirm the unit's power button / LED first.

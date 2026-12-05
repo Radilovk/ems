@@ -41,9 +41,17 @@ network in a scan; it only *looks for* the tablet's network.
 
 ## AR-MA = Variscite DART-6UL-5G SoM (owner's photo 2026-12-05) — the pack runs Linux
 The main board is a **Variscite DART-6UL-5G** module (marking `DART-6UL-5G V2.0`), SoC **NXP i.MX6UL**
-(`MCIMX6...`), with a Wi-Fi/BT module + the Laird FlexPIFA. This is an off-the-shelf Linux SoM (Yocto/Debian,
+(`MCIMX6...`), **V2.02**, eMMC + LPDDR2 on-module. Wi-Fi/BT = Variscite **VSM-6UL-A61B**
+(sticker `F8DC7A68EE00` = the module MAC, OUI F8:DC:7A Variscite; connector J5 → the Laird FlexPIFA). Dual band +
+the 5.5 GHz antenna ⇒ the **Sterling-LWB5** option (Cypress CYW43xx, `brcmfmac` driver) — standard mainline-Linux
+Wi-Fi (nl80211 / wpa_supplicant), 2.4 **and** 5 GHz. This is an off-the-shelf Linux SoM (Yocto/Debian,
 U-Boot). So the pack is a small Linux computer, like the XBody unit (i.MX53) — the Wi-Fi link is almost certainly
 **a normal IP service the XBody tablet software talks to**, not a raw radio protocol.
+
+### Why this is the easy case
+Variscite is a standard SoM with **public docs** (dev.variscite.com), public Yocto BSP, U-Boot source and a known
+default image (console login usually `root`, often no password). So the pack is a normal embedded Linux box; the only
+unknown is XBody's own service on top. Nothing here is locked like a phone.
 
 ### What this opens (best → hardest)
 1. **Console over UART** (AR-GE edge pads TX/RX/G, 3.3 V, likely 115200): U-Boot + the Linux boot log name the

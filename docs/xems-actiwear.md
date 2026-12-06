@@ -90,6 +90,17 @@ BT" is expected. The only ways in stay: recreate the AP it wants (need SSID/pass
 Last zero-hardware test before the serial port: attach the suit + hold the button to start a session, then scan —
 in case the radio only comes up while training.
 
+## BIG PIVOT 2026-12-06: the tablet is NOT dead — it boots Fedora Linux
+Owner attached a USB keyboard and pressed Esc at the Plymouth splash: the tablet boots. Screen shows a Fedora-style
+boot (Plymouth), disk **Toshiba KBG40ZPZ256G** (256 GB), and **"Starting Cryptography Setup … luks-…adb1-41ca-…"** —
+so the **root is LUKS-encrypted** (that is why reading the disk in another machine looked "unreadable", not a fault).
+The dead-tablet-disk was declared out of scope earlier **on the belief it was dead**; it boots, so it is back as the
+**richest source**: it holds the whole XBody control software AND the Standalone-mode hotspot SSID+password the packs
+join. If we reach a shell / the running system, we get the creds and the protocol in one place — no pack serial console
+needed. Open questions to resolve with the owner: does it boot all the way (to the XBody app / a login / a desktop) or
+stop at a LUKS passphrase prompt; is the touchscreen the thing that "broke" (keyboard attached); is the LUKS volume
+auto-unlocked (keyfile/TPM) or does it ask for a passphrase the owner may not have.
+
 ## Main line: own the device (owner's direction 2026-12-05) — not reverse XBody's protocol
 Two end-states, both free the pack from XBody entirely. Do NOT buy a Wi-Fi/BT module for the pack: its radio works
 and is soldered on the SoM; the radio was never the blocker. The blocker is **one-time entry into the Linux**.

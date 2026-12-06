@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 425
+    .line 500
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 426
+    .line 501
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Dismiss;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
-    .line 427
+    .line 502
     return-void
 .end method
 
@@ -42,11 +42,11 @@
     .registers 3
 
     .prologue
-    .line 431
+    .line 506
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Dismiss;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/BtAusTest;->stop()V
 
-    .line 432
+    .line 507
     return-void
 .end method

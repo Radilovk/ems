@@ -21,10 +21,12 @@ import com.isaigu.gymapp.widget.XemsUi;
  * it. The owner only raises the strength and changes the depth; the rest is fixed to the Australian current:
  * a kHz sine carrier (pulse = half its period) in bursts at 50 per second.
  * <ul>
- * <li><b>Depth</b> = the burst length, 1–4 ms (T2 of the suit's cycle, T4 = 20 ms − burst): more ms = more charge
- * per burst, the contraction reaches deeper. 2 ms is the comfort optimum, 4 ms the most force (Ward).</li>
- * <li><b>Carrier</b> 1 / 2 / 4 kHz: 1 kHz the strongest contraction for the feel, 4 kHz the softest, most superficial
- * (pulse 500 / 250 / 125 µs).</li>
+ * <li><b>Depth</b> = the burst length, 1–10 ms (T2 of the suit's cycle, T4 = 20 ms − burst): more ms = more charge
+ * per burst, the contraction reaches deeper. 2–4 ms the Australian current (Ward), 10 ms the Russian (1.1.641: the
+ * owner felt 4 ms sine as a light superficial prickle).</li>
+ * <li><b>Carrier</b> 500 Hz / 1 / 2.5 / 4 kHz (pulse 1000 / 500 / 200 / 125 µs) and 85 Hz = the plain impulse on the
+ * same channel, to compare: if it contracts and the kHz bursts at the same strength do not, the suit is the limit.</li>
+ * <li><b>Waveform</b> square (default, more charge) or sine.</li>
  * </ul>
  * Every start and every change of depth or carrier begins again from 0 and rises to the set strength over
  * {@link #RAMP_MS} — no jump on the face. Held like {@link BtTest}: renewed every {@link #TICK_MS}, the suit stops by
@@ -34,24 +36,31 @@ import com.isaigu.gymapp.widget.XemsUi;
 public final class BtAusTest {
     static final int BURST_RATE = 50;
     static final int PERIOD_MS = 1000 / BURST_RATE;
-    static final int[] CARRIERS = {1000, 2000, 4000};
-    static final int DEPTH_MIN = 1, DEPTH_MAX = 4;
+    /** 85 = the plain impulse (85 Hz · 360 µs, no bursts) on the same channel, to compare. */
+    static final int PLAIN = 85;
+    static final int[] CARRIERS = {PLAIN, 500, 1000, 2500, 4000};
+    /** Burst lengths, ms: 2–4 the Australian current, 10 the Russian (50 % of the 20 ms period). */
+    static final int[] DEPTHS = {1, 2, 3, 4, 6, 8, 10};
     static final long RAMP_MS = 1500, TICK_MS = 200;
     static final int[] LEVELS = {1, 3, 5, 8, 12, 16, 20, 25, 30};
     static final String PREFS = "xems_bodytech", LOG = "aus_face_log";
     static final int LOG_MAX = 40;
 
-    /** Recommended starting points: name, carrier Hz, depth ms. */
-    static final String[] PRESET_NAMES = {"Начало · най-меко", "Лице · меко", "Aussie · комфорт", "Aussie · сила"};
-    static final int[][] PRESETS = {{4000, 2}, {2000, 2}, {1000, 2}, {1000, 4}};
+    /** Recommended points: name, carrier Hz, depth ms, waveform. */
+    static final String[] PRESET_NAMES = {"Сравнение · обикновен", "Aussie · комфорт", "Aussie · сила", "Руски ток",
+            "Дълбоко · 500 Hz", "Меко · 4 kHz"};
+    static final int[][] PRESETS = {{PLAIN, 0, BtAus.SQUARE}, {1000, 2, BtAus.SINE}, {1000, 4, BtAus.SQUARE},
+            {2500, 10, BtAus.SQUARE}, {500, 4, BtAus.SQUARE}, {4000, 4, BtAus.SQUARE}};
 
     final Activity a;
     final String mac;
     final XemsUi.Shell sh;
     final Handler handler = new Handler(Looper.getMainLooper());
     final SharedPreferences prefs;
-    int carrier = 4000;
-    int depth = 2;
+    int carrier = 1000;
+    int depth = 4;
+    /** Square gives more charge than sine at the same strength (owner 1.1.640: sine 4 ms felt weak). */
+    int wave = BtAus.SQUARE;
     int level = 1;
     /** The channel running now (0 = none). */
     int running;
@@ -85,11 +94,31 @@ public final class BtAusTest {
     }
 
     static int us(int carrier) {
-        return Math.min(500, 500000 / carrier);
+        return carrier == PLAIN ? 360 : Math.min(BtTranslator.TEST_US_MAX, 500000 / carrier);
+    }
+
+    static String hz(int carrier) {
+        return carrier >= 1000 ? (carrier % 1000 == 0 ? String.valueOf(carrier / 1000) : String.valueOf(carrier / 1000f)) + " kHz"
+                : carrier + " Hz";
+    }
+
+    String waveName() {
+        return wave == BtAus.SINE ? "синус" : "правоъгълен";
     }
 
     String params() {
-        return (carrier / 1000) + " kHz · пакет " + depth + " ms × " + BURST_RATE + "/s · " + us(carrier) + " µs синус";
+        if (carrier == PLAIN) return "обикновен импулс 85 Hz · 360 µs · " + waveName();
+        return hz(carrier) + " · пакет " + depth + " ms × " + BURST_RATE + "/s · " + us(carrier) + " µs " + waveName();
+    }
+
+    /**
+     * Charge per second against the plain impulse (85 Hz · 360 µs), from the parameters only (the suit reports no
+     * current): pulses per burst × width × bursts per second; a sine carries ≈ 0.64 of a square's.
+     */
+    double charge() {
+        double plain = 85.0 * 360;
+        double q = carrier == PLAIN ? plain : Math.max(1, depth * carrier / 1000.0) * us(carrier) * BURST_RATE;
+        return q * (wave == BtAus.SINE ? 0.64 : 1.0) / plain;
     }
 
     // ---------------------------------------------------------------- the page (landscape: channels | controls)
@@ -131,7 +160,8 @@ public final class BtAusTest {
         two.addView(str, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         LinearLayout dep = XemsUi.vertical(a);
         dep.addView(XemsUi.label(a, "Дълбочина"));
-        dep.addView(XemsUi.stepper(a, depth + " ms", "пакет", 30, new Depth(this)).view);
+        dep.addView(XemsUi.stepper(a, carrier == PLAIN ? "—" : depth + " ms", carrier == PLAIN ? "без пакети" : "пакет", 30,
+                new Depth(this)).view);
         two.addView(dep, XemsUi.weight(1f, 12, a));
         right.addView(two);
 
@@ -146,23 +176,42 @@ public final class BtAusTest {
 
         right.addView(XemsUi.label(a, "Носеща честота"), XemsUi.matchWrap(a, 14));
         LinearLayout cr = XemsUi.horizontal(a);
-        String[] cn = {"1 kHz · най-силно", "2 kHz", "4 kHz · най-меко"};
+        String[] cn = {"85 Hz\nобикновен", "500 Hz\nнай-дълбоко", "1 kHz\nAussie", "2,5 kHz\nруски", "4 kHz\nнай-меко"};
         for (int i = 0; i < CARRIERS.length; i++) {
             TextView c = XemsUi.chip(a, cn[i], CARRIERS[i] == carrier, XemsUi.ACCENT);
+            c.setPadding(XemsUi.dp(a, 4), XemsUi.dp(a, 8), XemsUi.dp(a, 4), XemsUi.dp(a, 8));
             c.setOnClickListener(new Carrier(this, CARRIERS[i]));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            if (i > 0) lp.leftMargin = XemsUi.dp(a, 8);
+            if (i > 0) lp.leftMargin = XemsUi.dp(a, 6);
             cr.addView(c, lp);
         }
         right.addView(cr, XemsUi.matchWrap(a, 6));
 
+        right.addView(XemsUi.label(a, "Форма"), XemsUi.matchWrap(a, 14));
+        LinearLayout wr = XemsUi.horizontal(a);
+        String[] wn = {"Правоъгълен · повече заряд", "Синус · по-меко"};
+        int[] wv = {BtAus.SQUARE, BtAus.SINE};
+        for (int i = 0; i < 2; i++) {
+            TextView c = XemsUi.chip(a, wn[i], wave == wv[i], XemsUi.ACCENT);
+            c.setOnClickListener(new Wave(this, wv[i]));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            if (i > 0) lp.leftMargin = XemsUi.dp(a, 8);
+            wr.addView(c, lp);
+        }
+        right.addView(wr, XemsUi.matchWrap(a, 6));
+        TextView q = XemsUi.text(a, String.format(java.util.Locale.US, "Заряд ≈ ×%.1f спрямо обикновения импулс (по параметрите)",
+                charge()), 13, XemsUi.TEXT, true);
+        q.setPadding(0, XemsUi.dp(a, 8), 0, 0);
+        right.addView(q);
+
         right.addView(XemsUi.label(a, "Препоръчани"), XemsUi.matchWrap(a, 14));
-        for (int r = 0; r < 2; r++) {
+        for (int r = 0; r < 3; r++) {
             LinearLayout pr = XemsUi.horizontal(a);
             for (int k = 0; k < 2; k++) {
                 int i = r * 2 + k;
-                boolean sel = PRESETS[i][0] == carrier && PRESETS[i][1] == depth;
-                TextView c = XemsUi.chip(a, PRESET_NAMES[i] + "\n" + (PRESETS[i][0] / 1000) + " kHz · " + PRESETS[i][1] + " ms",
+                boolean sel = PRESETS[i][0] == carrier && (carrier == PLAIN || PRESETS[i][1] == depth) && PRESETS[i][2] == wave;
+                TextView c = XemsUi.chip(a, PRESET_NAMES[i] + "\n" + hz(PRESETS[i][0])
+                                + (PRESETS[i][0] == PLAIN ? " · 360 µs" : " · " + PRESETS[i][1] + " ms"),
                         sel, XemsUi.GO_TEXT);
                 c.setOnClickListener(new Preset(this, i));
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
@@ -171,8 +220,11 @@ public final class BtAusTest {
             }
             right.addView(pr, XemsUi.matchWrap(a, r == 0 ? 6 : 8));
         }
-        TextView why = XemsUi.text(a, "Дълбочина = дължина на пакета: повече ms — по-силно и по-дълбоко съкращение. "
-                + "Започни от „Начало“ и ниска сила. При смяна силата тръгва пак от 0 и се качва за 1,5 s.",
+        TextView why = XemsUi.text(a, "Дълбочина = дължина на пакета: повече ms — повече заряд, по-дълбоко съкращение "
+                + "(2–4 ms австралийски, 10 ms руски). Боцкане без съкращение = лош контакт: сух метал допира кожата в "
+                + "няколко точки и токът се събира в тях — навлажни кожата или тънък слой гел. „Сравнение“ пуска "
+                + "обикновения импулс на същия канал: ако той свива, а Aussie при същата сила не — границата е в костюма. "
+                + "При смяна силата тръгва пак от 0 и се качва за 1,5 s.",
                 12, XemsUi.HINT, false);
         why.setPadding(0, XemsUi.dp(a, 10), 0, 0);
         right.addView(why);
@@ -240,8 +292,8 @@ public final class BtAusTest {
     /** "C3 ARM  1 kHz · 2 ms · до 14 %" at the top of the log. */
     void note() {
         if (peak <= 0) return;
-        String line = "C" + running + " " + BtSettings.name(running) + "  " + (carrier / 1000) + " kHz · " + depth
-                + " ms · до " + peak + " %";
+        String line = "C" + running + " " + BtSettings.name(running) + "  " + hz(carrier)
+                + (carrier == PLAIN ? "" : " · " + depth + " ms") + " · " + waveName() + " · до " + peak + " %";
         String old = prefs.getString(LOG, "");
         String[] rows = old.length() == 0 ? new String[0] : old.split("\n");
         StringBuilder sb = new StringBuilder(line);
@@ -264,8 +316,9 @@ public final class BtAusTest {
         public void run() {
             if (!live || t.running == 0) return;
             int pct = t.shown();
-            String r = BtBridge.test(t.mac, t.running, pct, t.carrier, us(t.carrier), BtAus.SINE,
-                    t.depth, PERIOD_MS - t.depth, 1, true);
+            boolean plain = t.carrier == PLAIN;
+            String r = BtBridge.test(t.mac, t.running, pct, t.carrier, us(t.carrier), t.wave,
+                    plain ? 0 : t.depth, plain ? 0 : PERIOD_MS - t.depth, 1, true);
             if ("ok".equals(r)) {
                 t.peak = Math.max(t.peak, pct);
                 t.showStatus();
@@ -348,7 +401,10 @@ public final class BtAusTest {
 
         @Override
         public void onStep(int dir) {
-            int d = Math.max(DEPTH_MIN, Math.min(DEPTH_MAX, t.depth + dir));
+            if (t.carrier == PLAIN) return;
+            int i = 0;
+            while (i < DEPTHS.length - 1 && DEPTHS[i] < t.depth) i++;
+            int d = DEPTHS[Math.max(0, Math.min(DEPTHS.length - 1, i + dir))];
             if (d == t.depth) return;
             t.depth = d;
             t.changed();
@@ -373,6 +429,24 @@ public final class BtAusTest {
         }
     }
 
+    static final class Wave implements View.OnClickListener {
+        final BtAusTest t;
+        final int w;
+
+        Wave(BtAusTest t, int w) {
+            this.t = t;
+            this.w = w;
+        }
+
+        @Override
+        public void onClick(View v) {
+            XemsUi.haptic(v);
+            if (w == t.wave) return;
+            t.wave = w;
+            t.changed();
+        }
+    }
+
     static final class Preset implements View.OnClickListener {
         final BtAusTest t;
         final int i;
@@ -386,7 +460,8 @@ public final class BtAusTest {
         public void onClick(View v) {
             XemsUi.haptic(v);
             t.carrier = PRESETS[i][0];
-            t.depth = PRESETS[i][1];
+            if (PRESETS[i][1] > 0) t.depth = PRESETS[i][1];
+            t.wave = PRESETS[i][2];
             t.changed();
         }
     }

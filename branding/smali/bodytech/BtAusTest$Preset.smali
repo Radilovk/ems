@@ -28,29 +28,31 @@
     .registers 3
 
     .prologue
-    .line 380
+    .line 454
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 381
+    .line 455
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Preset;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
-    .line 382
+    .line 456
     iput p2, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Preset;->i:I
 
-    .line 383
+    .line 457
     return-void
 .end method
 
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 5
+    .registers 6
 
     .prologue
-    .line 387
+    const/4 v3, 0x1
+
+    .line 461
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 388
+    .line 462
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Preset;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
     sget-object v1, Lcom/isaigu/gymapp/bodytech/BtAusTest;->PRESETS:[[I
@@ -65,7 +67,17 @@
 
     iput v1, v0, Lcom/isaigu/gymapp/bodytech/BtAusTest;->carrier:I
 
-    .line 389
+    .line 463
+    sget-object v0, Lcom/isaigu/gymapp/bodytech/BtAusTest;->PRESETS:[[I
+
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Preset;->i:I
+
+    aget-object v0, v0, v1
+
+    aget v0, v0, v3
+
+    if-lez v0, :cond_27
+
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Preset;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
     sget-object v1, Lcom/isaigu/gymapp/bodytech/BtAusTest;->PRESETS:[[I
@@ -74,17 +86,31 @@
 
     aget-object v1, v1, v2
 
-    const/4 v2, 0x1
-
-    aget v1, v1, v2
+    aget v1, v1, v3
 
     iput v1, v0, Lcom/isaigu/gymapp/bodytech/BtAusTest;->depth:I
 
-    .line 390
+    .line 464
+    :cond_27
+    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Preset;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
+
+    sget-object v1, Lcom/isaigu/gymapp/bodytech/BtAusTest;->PRESETS:[[I
+
+    iget v2, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Preset;->i:I
+
+    aget-object v1, v1, v2
+
+    const/4 v2, 0x2
+
+    aget v1, v1, v2
+
+    iput v1, v0, Lcom/isaigu/gymapp/bodytech/BtAusTest;->wave:I
+
+    .line 465
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Preset;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/BtAusTest;->changed()V
 
-    .line 391
+    .line 466
     return-void
 .end method

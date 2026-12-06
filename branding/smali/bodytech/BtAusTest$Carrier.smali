@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 362
+    .line 418
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 363
+    .line 419
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Carrier;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
-    .line 364
+    .line 420
     iput p2, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Carrier;->hz:I
 
-    .line 365
+    .line 421
     return-void
 .end method
 
@@ -47,10 +47,10 @@
     .registers 4
 
     .prologue
-    .line 369
+    .line 425
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 370
+    .line 426
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Carrier;->hz:I
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Carrier;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
@@ -59,11 +59,11 @@
 
     if-ne v0, v1, :cond_c
 
-    .line 373
+    .line 429
     :goto_b
     return-void
 
-    .line 371
+    .line 427
     :cond_c
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Carrier;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
@@ -71,7 +71,7 @@
 
     iput v1, v0, Lcom/isaigu/gymapp/bodytech/BtAusTest;->carrier:I
 
-    .line 372
+    .line 428
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Carrier;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/BtAusTest;->changed()V

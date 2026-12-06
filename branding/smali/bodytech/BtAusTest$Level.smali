@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 311
+    .line 364
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 312
+    .line 365
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Level;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
-    .line 313
+    .line 366
     return-void
 .end method
 
@@ -44,7 +44,7 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 317
+    .line 370
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Level;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
     iget v0, v0, Lcom/isaigu/gymapp/bodytech/BtAusTest;->level:I
@@ -55,7 +55,7 @@
 
     move v0, v1
 
-    .line 318
+    .line 371
     :goto_a
     if-gez p1, :cond_1c
 
@@ -75,7 +75,7 @@
 
     move-result v0
 
-    .line 319
+    .line 372
     :cond_1c
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Level;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
@@ -99,15 +99,15 @@
 
     iput v0, v2, Lcom/isaigu/gymapp/bodytech/BtAusTest;->level:I
 
-    .line 320
+    .line 373
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Level;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/BtAusTest;->render()V
 
-    .line 321
+    .line 374
     return-void
 
-    .line 317
+    .line 370
     :cond_36
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Level;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 

@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 397
+    .line 472
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 398
+    .line 473
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Stop;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
-    .line 399
+    .line 474
     return-void
 .end method
 
@@ -42,19 +42,19 @@
     .registers 3
 
     .prologue
-    .line 403
+    .line 478
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 404
+    .line 479
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Stop;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/BtAusTest;->stop()V
 
-    .line 405
+    .line 480
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Stop;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/BtAusTest;->render()V
 
-    .line 406
+    .line 481
     return-void
 .end method

@@ -48,16 +48,26 @@ Wi-Fi (nl80211 / wpa_supplicant), 2.4 **and** 5 GHz. This is an off-the-shelf Li
 U-Boot). So the pack is a small Linux computer, like the XBody unit (i.MX53) — the Wi-Fi link is almost certainly
 **a normal IP service the XBody tablet software talks to**, not a raw radio protocol.
 
-### Pairing is NFC tap, not Wi-Fi search (owner's read 2026-12-05)
-The pack is paired by **tapping it to the tablet (NFC)**, not by the tablet hunting for its network — which is why a
-Wi-Fi/BLE scan shows nothing. Almost certainly **Wi-Fi handover over NFC**: the tap hands the pack the tablet's
-hotspot SSID + password (NDEF Wi-Fi Simple Config), then EMS control runs over Wi-Fi. (AR-LE carries the tap area;
-the NFC coil/antenna is near the top face.) This dissolves the "unknown SSID" problem: **our Android tablet has NFC**,
-so it can provision the pack with *our* hotspot by the same tap — no sniffer, no guessing, no extra hardware.
+### NFC = identity tag only (owner read it 2026-12-06)
+Tapping a phone to the pack reads a **passive NFC tag**: NfcA / **MIFARE Ultralight C**, NDEF, UID
+04:1F:66:D2:C5:5B:81, one Text record = **the pack's serial** ("AR-19-0666"), 17 of 137 B used, writable. So NFC is
+**identification** — the tablet taps to learn *which* pack it is — **not** Wi-Fi-credential handover. It carries no
+SSID/pass; it does not unlock the link. (Do not write to the tag; it is the pack's identity.) The connection itself
+is still Wi-Fi. Our own app can likewise read this serial to pick the pack — a UX nicety, not the blocker.
 
-Immediate zero-hardware probe: Android + an NFC reader app (e.g. "NFC Tools"), NFC on, tap the phone around the
-pack's top face. If a tag/record reads, its NDEF shows the handover format (and maybe the stored creds). Then the
-only thing left to capture is the Wi-Fi control protocol — easy once the pack is on our hotspot (Wireshark on a PC).
+### Two units (owner)
+- **Gen-1 "BODY ACTIWEAR"** (red, 2019, SN **AR-19-0666**): powers on with the 12 V charger, NFC tag reads. ← the
+  working one; make it the dev target.
+- **"ACTIWEAR G2"** (black, 2023, SN ARG2-23-0208): NFC does not read. Set aside for now.
+- **Open question:** which unit has the Variscite DART-6UL board photographed above — the red gen-1 or the G2? The
+  path A/B analysis assumes DART internals; confirm the *working* red unit's board before committing.
+
+### Why a scan shows nothing (not a fault)
+A Wi-Fi **client** never appears in a scan — only access points do. If the pack joins the tablet's hotspot, it stays
+silent and invisible by design, however long you scan. BT not set discoverable is invisible too. So "I see no Wi-Fi /
+BT" is expected. The only ways in stay: recreate the AP it wants (need SSID/pass), or the UART console (path A).
+Last zero-hardware test before the serial port: attach the suit + hold the button to start a session, then scan —
+in case the radio only comes up while training.
 
 ## Main line: own the device (owner's direction 2026-12-05) — not reverse XBody's protocol
 Two end-states, both free the pack from XBody entirely. Do NOT buy a Wi-Fi/BT module for the pack: its radio works

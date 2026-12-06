@@ -346,6 +346,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `BtAus.java` (353L, compile:music-sync*) — "Модулация" (owner, 1.1.372 / 1.1.375): the passive procedures of a bodytech suit — the templates, their phases and the…
 - `BtAusRun.java` (278L, compile:music-sync*) — Runs one "Модулация" procedure ({@link BtAus}) on a bodytech suit, phase after phase: every {@link #TICK_MS} it works o…
 - `BtAusScreen.java` (635L, compile:music-sync*) — "Модулация" (owner, 1.1.372; was "Австралийски ток"): one passive procedure of the 1–2 kHz current (atrophy, passive li…
+- `BtAusTest.java` (435L, compile:music-sync*) — Aussie test on a bodytech suit for the face (owner, 2026-12-06 — docs/xems-face.md §18): the simplest feel test.
 - `BtBeep.java` (106L, compile:music-sync*) — Sound signals of a bodytech suit, from the tablet (owner; 1.1.360 scheme): start = one long HIGH tone, pause = one long…
 - `BtBridge.java` (921L, compile:music-sync*) — A bodytech suit (EMSFIT 5.1 hardware, service FE50) driven from the stock XEMS training row.
 - `BtFull.java` (271L, compile:music-sync*) — The row's gear on a bodytech suit → "Пълни параметри": every channel's own strength, Hz, width and waveform, separately…
@@ -354,7 +355,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `BtProto.java` (167L, compile:music-sync*) — Bodytech (EMSFIT 5.1, com.emsfit.way8) suit protocol (copy of bodytech/probe Proto without logging) — every encoding mi…
 - `BtSettings.java` (653L, compile:music-sync*) — The owner's bodytech setup, one per tablet (SharedPreferences "xems_bodytech").
 - `BtSettingsSection.java` (469L, compile:music-sync*) — Settings → "Костюм bodytech": the eight channels of a bodytech suit, each with the XEMS channel (one of ten) that drive…
-- `BtTest.java` (174L, compile:music-sync*) — Feel a channel in Settings → Костюм bodytech: hold ▶ on a channel and the plain EMS impulse (85 Hz, 360 µs) runs on it …
+- `BtTest.java` (193L, compile:music-sync*) — Feel a channel in Settings → Костюм bodytech: hold ▶ on a channel and the plain EMS impulse (85 Hz, 360 µs) runs on it …
 - `BtTranslator.java` (881L, compile:music-sync*) — XEMS suit commands → bodytech frames (bodytech/PROTOCOL.md) for ONE suit.
 - `DeviceAlias.java` (140L, compile:music-sync*) — Own names for the suits in the device list (owner, 1.1.353): long-press a row (or tap its "i") → a name of one's own.
 - `SuitStandard.java` (411L, compile:music-sync*) — The suit's channel standard, per suit (owner, 1.1.421 / 1.1.422): XEMS (the stock wiring) or X-Body.
@@ -471,7 +472,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `FaceDevice.java` (111L, compile:music-sync*,wearable) — What the face studio needs from a device (docs/xems-face.md): the XEMS suit through the automatic mode ({@link FaceAuto…
 - `FaceProgram.java` (505L, compile:music-sync*,wearable) — The face procedures as the studio sells them (docs/xems-face.md) — pure Java.
 - `FaceRing.java` (150L, compile:music-sync*,wearable) — The run's dial: the three phases as arcs (wake-up · work · let-go) with the time done filled, the time left big in the …
-- `FaceStudio.java` (1825L, compile:music-sync*,wearable) — The face studio (owner, 2026-11-06 — docs/xems-face.md): one full-screen page for the face procedures, the same for the…
+- `FaceStudio.java` (1826L, compile:music-sync*,wearable) — The face studio (owner, 2026-11-06 — docs/xems-face.md): one full-screen page for the face procedures, the same for the…
 - `FaceTimeline.java` (215L, compile:music-sync*,wearable) — Where a face procedure is at a moment — pure Java.
 - `FaceView.java` (290L, compile:music-sync*,wearable) — The face studio's picture: the owner's face image (assets/xems/face/face.webp) with the anatomy layer of {@link FaceArt…
 - `MaskMap.java` (396L, compile:music-sync*,wearable) — The Silk'n mask's wiring, found with a multimeter (Face Sculpt stage B — docs/xems-face.md §17) — pure Java.
@@ -1280,7 +1281,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L106 ## Tests
   - L112 ## Not yet
 
-`docs/xems-face.md` (428L)
+`docs/xems-face.md` (451L)
   - L1 # Face — facial stimulation (owner, 2026-11-06, 1.1.500-ai)
   - L12 ## 1. Physiology the programs stand on
   - L50 ## 2. Who not (asked once, not a central block)
@@ -1307,8 +1308,9 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L343 ## 15. Face Sculpt — stage A: Bluetens + the Silk'n LED EMS mask (owner, 2026-12-03; 1.1.639-ai)
   - L366 ## 16. The Silk'n LED EMS mask — what is known (FAC06, SILK000203; read 2026-12-03)
   - L386 ## 17. Face Sculpt — stage B: the mask's map (owner, 2026-12-03; 1.1.640-ai)
-  - L417 ## 13. Open
-  - L423 ## Sources
+  - L417 ## 18. Aussie on the bodytech suit — the face feel test (owner, 2026-12-06; 1.1.641-ai)
+  - L440 ## 13. Open
+  - L446 ## Sources
 
 `docs/xems-focus-board.md` (192L)
   - L1 # Training screen — focus layout (1.1.412)

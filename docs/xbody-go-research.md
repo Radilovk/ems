@@ -253,3 +253,31 @@ speaks the control protocol (expected `pc_emse`-style frames over TCP/UDP; port 
 **AP SSID+PSK** (from Create Backup / Diagnostics, or the Standalone-AP settings screen) and the **wire protocol**
 (from Diagnostics logs, or a Wi-Fi capture once on the network). Likely a **fixed XBody default PSK** (Actiwear has no
 other way to learn it; NFC carries only identity).
+
+## 2026-12-06: exports obtained but openssl-encrypted; Standalone-AP UI shows no PSK — hit the vendor lock
+Owner exported via Admin → Import/Export to USB (unencrypted route assumption was WRONG): all three are
+`openssl enc -salt` blobs (`Salted__` magic), **vendor password unknown**:
+- `ExportedDatabase.*.xbody` (6.2 MB), `DeviceDiagnostics.*.xbody` (**89 MB**), `TrainingVideos.*.xbody` (1.7 KB).
+- Tried the Newave password `Árvíztűrőtükörfúrógép9081` + 28 variants (utf-8 / latin-1 / ű,ő→u,o folds; md5 & sha256
+  KDF; aes-128 & -256-cbc) → **none** give valid PKCS7 pad + a known magic. The Actiwave export key ≠ Newave key.
+- **Standalone-AP settings screen shows ONLY a channel selector** (+ the live 2.4GHz monitor) — no SSID/PSK field. So
+  the AP PSK is not exposed in the UI; it is internal to the app.
+- No public Actiwave binary/installer/update file exists online (updates pushed only by XBody / XBody Online portal).
+Conclusion: AP PSK + wire protocol + export password are ALL inside the Actiwave binary on the LUKS disk; the running
+app is the only thing that holds them in the clear. Remaining routes, by cleanliness (owner must not risk re-bricking
+the just-recovered tablet — no disk surgery):
+1. **SSH into the running tablet** — XBody Linux stack runs sshd (cf. `docs/xbody-os.md` S09sshd); needs the tablet on
+   a reachable LAN + a login credential (unknown).
+2. **Live Wi-Fi capture** (laptop, monitor mode) of a real session — decryptable only once the WPA PSK is known.
+3. **Root-exec USB "update"** (`updater.sh` as root, per `docs/xbody-xems-panel.md`) — needs the Actiwave update
+   filename pattern + password (unknown; Newave's didn't fit the exports). Chicken-and-egg with the binary.
+4. **Ask XBody for an Android integration / API/SDK** — the clean, legitimate owner route; possibly fastest.
+Open questions to pick a route: tablet on the studio Wi-Fi? a laptop (Win/Linux) available? any device login password
+known (not the Admin PIN)?
+**Import Database / Restore Backup are NOT a way around this** (owner asked): they read the same openssl `.xbody`
+format, so a crafted file must be encrypted with the vendor key we lack → rejected. Import DB loads only data, not code.
+All file routes (update/import/restore) are gated by the same unknown vendor password → a **shell is the master key**:
+it yields the binary (→ vendor password → then the file routes open), the config (→ AP PSK) and live tcpdump. Shell
+without the vendor password: (a) **SSH** (needs a login credential), or (b) **keyboard + one-time GRUB cmdline edit**
+`init=/bin/bash` → root shell with the TPM-decrypted root mounted, copy binary+config to USB, reboot (no persistent
+change; only risk if GRUB is locked or the kernel cmdline is in the LUKS-sealing PCRs — unknown, so confirm first).

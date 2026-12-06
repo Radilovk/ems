@@ -958,7 +958,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L54 ## Languages (1.1.160-ai)
   - L60 ## One training, shown at the end (1.1.162-ai)
 
-`docs/xbody-go-research.md` (256L)
+`docs/xbody-go-research.md` (284L)
   - L1 # XBody Go — how the wireless battery unit (Actiwear G2) drives the suit, and what to look for
   - L8 ## 1. The system
   - L23 ## 2. Electrical envelope (the numbers we expect inside the frames)
@@ -982,6 +982,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L218 ## 2026-12-06: tablet recovered + live Admin-menu recon (owner's photos) — the real architecture + a clean extraction route
   - L238 ### CLEAN EXTRACTION ROUTE (no LUKS, no passphrase, no live USB, no risk) — the app's own Import/Export
   - L250 ### Android app = the Standalone-AP role
+  - L257 ## 2026-12-06: exports obtained but openssl-encrypted; Standalone-AP UI shows no PSK — hit the vendor lock
 
 `docs/xbody-go.md` (32L)
   - L1 # XBody Go (Actiwear G2, Windows tablet) — what is known, plan

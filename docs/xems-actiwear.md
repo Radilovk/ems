@@ -97,9 +97,19 @@ so the **root is LUKS-encrypted** (that is why reading the disk in another machi
 The dead-tablet-disk was declared out of scope earlier **on the belief it was dead**; it boots, so it is back as the
 **richest source**: it holds the whole XBody control software AND the Standalone-mode hotspot SSID+password the packs
 join. If we reach a shell / the running system, we get the creds and the protocol in one place — no pack serial console
-needed. Open questions to resolve with the owner: does it boot all the way (to the XBody app / a login / a desktop) or
-stop at a LUKS passphrase prompt; is the touchscreen the thing that "broke" (keyboard attached); is the LUKS volume
-auto-unlocked (keyfile/TPM) or does it ask for a passphrase the owner may not have.
+needed. **2026-12-06 update — the tablet is in a LUKS boot loop (clevis):** the full boot log ends with
+`systemd-shutdown: Waiting for process: rngd, clevis-luks-ask` then reboots. **Clevis** auto-unlocks the LUKS disk
+(TPM2 and/or a **Tang** network server, NBDE); when it can't unlock it falls back to `clevis-luks-ask` (passphrase
+prompt), gets none, and the box **reboots in a loop** — it never mounts the rootfs. This is almost certainly a
+**deliberate XBody lock**: the tablet only boots when it can reach its unlock (TPM intact / Tang server reachable).
+Cut off, it bricks. So the disk is **not** a quick win: without the LUKS passphrase or the original Tang/TPM, it stays
+sealed. Only lead worth a look: boot a **Linux live USB** and `cryptsetup luksDump` the disk — the header lists the
+clevis binding (a **Tang URL** we might recreate if it's a local address, or TPM = dead end) and any passphrase keyslot.
+
+**Therefore the pack, not the tablet, is the path.** The G2's embedded Linux must boot headless with no server, so its
+eMMC is almost certainly **unencrypted**; its `wpa_supplicant.conf` holds the **same hotspot SSID+password** the pack
+used to join the tablet — exactly what we need — plus the control side. UART console on the open G2 gives all of it and
+sidesteps the tablet's encryption entirely.
 
 ## Main line: own the device (owner's direction 2026-12-05) — not reverse XBody's protocol
 Two end-states, both free the pack from XBody entirely. Do NOT buy a Wi-Fi/BT module for the pack: its radio works

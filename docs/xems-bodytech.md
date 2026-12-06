@@ -407,3 +407,17 @@ raises the strength and changes the depth.
 - Not measured: the suit's real current (no feedback); the feel decides. Next, from the log: the face programs'
   Aussie variant on bodytech (carrier, depth, strength cap per site).
 
+
+**1.1.641-ai — owner: "weak, does not get through the skin, only a light superficial prickle at 4 ms".**
+- Depth now 1, 2, 3, 4, 6, 8, 10 ms (10 ms = the Russian current, 50 % of the 20 ms period).
+- Carriers 500 Hz (pulse 1000 µs, deepest) / 1 kHz / 2.5 kHz (Russian) / 4 kHz, plus **85 Hz = the plain impulse**
+  (360 µs, no bursts) on the same channel and electrodes — the comparison: if it contracts and the kHz bursts at the
+  same strength do not, the limit is the suit's output at kHz, not the face.
+- Waveform: square (default now — ≈ 1/0.64 the charge of a sine at the same strength) or sine.
+- The page shows the charge per second against the plain impulse, from the parameters only (pulses per burst × width
+  × 50 / s, sine × 0.64): 1 kHz · 4 ms square ≈ ×3.3, sine ≈ ×2.1; Russian 2.5 kHz · 10 ms ≈ ×8.2; 500 Hz · 4 ms ≈ ×3.3.
+- Presets: Сравнение (85 Hz) · Aussie комфорт (1 kHz · 2 ms · sine) · Aussie сила (1 kHz · 4 ms · square) · Руски
+  (2.5 kHz · 10 ms) · Дълбоко (500 Hz · 4 ms) · Меко (4 kHz · 4 ms).
+- Why a prickle without a contraction: dry metal touches the skin at a few points — the current crowds there (high
+  local density → the sensory nerves fire first) long before the muscle under it gets enough. The kHz carrier lowers
+  the skin's own (capacitive) impedance, not the contact's. Wet skin or a thin gel spreads it.

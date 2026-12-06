@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 328
+    .line 381
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 329
+    .line 382
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$LevelPick;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
-    .line 330
+    .line 383
     iput p2, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$LevelPick;->v:I
 
-    .line 331
+    .line 384
     return-void
 .end method
 
@@ -47,10 +47,10 @@
     .registers 10
 
     .prologue
-    .line 335
+    .line 388
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 336
+    .line 389
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$LevelPick;->v:I
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$LevelPick;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
@@ -91,7 +91,7 @@
 
     iput-wide v2, v0, Lcom/isaigu/gymapp/bodytech/BtAusTest;->rampFrom:J
 
-    .line 337
+    .line 390
     :cond_26
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$LevelPick;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
@@ -99,11 +99,11 @@
 
     iput v1, v0, Lcom/isaigu/gymapp/bodytech/BtAusTest;->level:I
 
-    .line 338
+    .line 391
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$LevelPick;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/BtAusTest;->render()V
 
-    .line 339
+    .line 392
     return-void
 .end method

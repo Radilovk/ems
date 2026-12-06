@@ -26,62 +26,103 @@
     .registers 2
 
     .prologue
-    .line 345
+    .line 398
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 346
+    .line 399
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Depth;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
-    .line 347
+    .line 400
     return-void
 .end method
 
 
 # virtual methods
 .method public onStep(I)V
-    .registers 5
+    .registers 6
 
     .prologue
-    .line 351
-    const/4 v0, 0x1
+    const/4 v1, 0x0
 
-    const/4 v1, 0x4
+    .line 404
+    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Depth;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
-    iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Depth;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
+    iget v0, v0, Lcom/isaigu/gymapp/bodytech/BtAusTest;->carrier:I
 
-    iget v2, v2, Lcom/isaigu/gymapp/bodytech/BtAusTest;->depth:I
+    const/16 v2, 0x55
 
-    add-int/2addr v2, p1
+    if-ne v0, v2, :cond_a
 
-    invoke-static {v1, v2}, Ljava/lang/Math;->min(II)I
+    .line 411
+    :cond_9
+    :goto_9
+    return-void
 
-    move-result v1
+    :cond_a
+    move v0, v1
 
-    invoke-static {v0, v1}, Ljava/lang/Math;->max(II)I
+    .line 406
+    :goto_b
+    sget-object v2, Lcom/isaigu/gymapp/bodytech/BtAusTest;->DEPTHS:[I
+
+    array-length v2, v2
+
+    add-int/lit8 v2, v2, -0x1
+
+    if-ge v0, v2, :cond_1f
+
+    sget-object v2, Lcom/isaigu/gymapp/bodytech/BtAusTest;->DEPTHS:[I
+
+    aget v2, v2, v0
+
+    iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Depth;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
+
+    iget v3, v3, Lcom/isaigu/gymapp/bodytech/BtAusTest;->depth:I
+
+    if-ge v2, v3, :cond_1f
+
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_b
+
+    .line 407
+    :cond_1f
+    sget-object v2, Lcom/isaigu/gymapp/bodytech/BtAusTest;->DEPTHS:[I
+
+    sget-object v3, Lcom/isaigu/gymapp/bodytech/BtAusTest;->DEPTHS:[I
+
+    array-length v3, v3
+
+    add-int/lit8 v3, v3, -0x1
+
+    add-int/2addr v0, p1
+
+    invoke-static {v3, v0}, Ljava/lang/Math;->min(II)I
 
     move-result v0
 
-    .line 352
+    invoke-static {v1, v0}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    aget v0, v2, v0
+
+    .line 408
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Depth;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
     iget v1, v1, Lcom/isaigu/gymapp/bodytech/BtAusTest;->depth:I
 
-    if-ne v0, v1, :cond_16
+    if-eq v0, v1, :cond_9
 
-    .line 355
-    :goto_15
-    return-void
-
-    .line 353
-    :cond_16
+    .line 409
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Depth;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
     iput v0, v1, Lcom/isaigu/gymapp/bodytech/BtAusTest;->depth:I
 
-    .line 354
+    .line 410
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Depth;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/BtAusTest;->changed()V
 
-    goto :goto_15
+    goto :goto_9
 .end method

@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 412
+    .line 487
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 413
+    .line 488
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Close;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
-    .line 414
+    .line 489
     return-void
 .end method
 
@@ -42,7 +42,7 @@
     .registers 3
 
     .prologue
-    .line 418
+    .line 493
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusTest$Close;->t:Lcom/isaigu/gymapp/bodytech/BtAusTest;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/BtAusTest;->sh:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
@@ -51,6 +51,6 @@
 
     invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
 
-    .line 419
+    .line 494
     return-void
 .end method

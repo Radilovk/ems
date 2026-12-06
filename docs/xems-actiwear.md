@@ -64,6 +64,25 @@ is still Wi-Fi. Our own app can likewise read this serial to pick the pack — a
   and **deploy on the red working unit over Wi-Fi** (same XBody Actiwear software family). Only open the red if the G2
   will not boot. Gen-1 (2019) internals/protocol may differ from the G2 (2023) — confirm once we can read one.
 
+### Confirmed network architecture (XBody support KB, read 2026-12-06)
+XBody's own troubleshooting articles settle it:
+- **The tablet is the Wi-Fi access point.** "Check that the **tablet creates an access point**, which shows as an icon
+  in the top-right corner." The **Actiwear packs are clients** that join it.
+- **Standalone Mode** (one tablet, no XPoint): the **tablet itself** is the AP — our case (single tablet, now dead).
+- **Studio Mode** (several tablets): all tablets + packs join an **XPoint Router**; the router's **Network ID** is typed
+  into the tablet. Pick the least-crowded channel in Administrator/Network mode.
+- **NFC single touch** links an Actiwear to a GO/PRO tablet ("connect and synchronize … with nothing more than a
+  single touch using NFC"). The tag is passive Ultralight C holding only the serial (not I2C-wired to the MCU), so NFC
+  is the tablet **identifying** the pack; the Wi-Fi creds are not carried on it.
+- Up to 6 packs per PRO (2 per GO); ~50 m range; dual-band radio.
+
+**So the one and only thing missing to connect is the AP's SSID + password that the pack is configured to join**
+(stored in the pack's `wpa_supplicant.conf`). In Standalone mode that is very likely a **fixed XBody default** baked
+into every tablet's hotspot, so any paired pack joins it. Get those two strings and an Android tablet recreates the
+hotspot → the pack joins → we implement/sniff the control protocol. No phone can extract a stored WPA password from a
+silent client; the definitive, cheap way is the **UART console on the already-open G2** (path A). An ESP32 sniffer
+would give only the SSID (from probe requests), still not the password — so serial is the better single buy.
+
 ### Why a scan shows nothing (not a fault)
 A Wi-Fi **client** never appears in a scan — only access points do. If the pack joins the tablet's hotspot, it stays
 silent and invisible by design, however long you scan. BT not set discoverable is invisible too. So "I see no Wi-Fi /

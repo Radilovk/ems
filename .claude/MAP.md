@@ -1030,7 +1030,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L440 ## Build / test
   - L456 ## First test on the unit (when the XIAO arrives)
 
-`docs/xems-actiwear.md` (127L)
+`docs/xems-actiwear.md` (146L)
   - L1 # XBody Actiwear G2 in XEMS (research, 2026-12-05 — protocol not decoded yet)
   - L7 ## What is public (FDA 510(k) K221200 2023, K242926 2025 — XBody Go USA / Pro USA)
   - L21 ## How to get the protocol (owner 2026-12-05: the dead tablet ran Fedora Linux with XBody's own software; its disk is out of scope)
@@ -1038,13 +1038,14 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L42 ## AR-MA = Variscite DART-6UL-5G SoM (owner's photo 2026-12-05) — the pack runs Linux
   - L51 ### NFC = identity tag only (owner read it 2026-12-06)
   - L58 ### Two units (owner)
-  - L67 ### Why a scan shows nothing (not a fault)
-  - L74 ## Main line: own the device (owner's direction 2026-12-05) — not reverse XBody's protocol
-  - L94 ### Control device (the app side), given the owner's hardware
-  - L102 ### Why this is the easy case
-  - L107 ### What this opens (best → hardest)
-  - L116 ### Likely shape of the driver
-  - L121 ## Plan once frames are known
+  - L67 ### Confirmed network architecture (XBody support KB, read 2026-12-06)
+  - L86 ### Why a scan shows nothing (not a fault)
+  - L93 ## Main line: own the device (owner's direction 2026-12-05) — not reverse XBody's protocol
+  - L113 ### Control device (the app side), given the owner's hardware
+  - L121 ### Why this is the easy case
+  - L126 ### What this opens (best → hardest)
+  - L135 ### Likely shape of the driver
+  - L140 ## Plan once frames are known
 
 `docs/xems-ai-brief.md` (51L)
   - L1 # AI brief — words over the planner (owner, 1.1.534)

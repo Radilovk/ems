@@ -1030,7 +1030,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L440 ## Build / test
   - L456 ## First test on the unit (when the XIAO arrives)
 
-`docs/xems-actiwear.md` (167L)
+`docs/xems-actiwear.md` (177L)
   - L1 # XBody Actiwear G2 in XEMS (research, 2026-12-05 — protocol not decoded yet)
   - L7 ## What is public (FDA 510(k) K221200 2023, K242926 2025 — XBody Go USA / Pro USA)
   - L21 ## How to get the protocol (owner 2026-12-05: the dead tablet ran Fedora Linux with XBody's own software; its disk is out of scope)
@@ -1041,12 +1041,12 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L67 ### Confirmed network architecture (XBody support KB, read 2026-12-06)
   - L86 ### Why a scan shows nothing (not a fault)
   - L93 ## BIG PIVOT 2026-12-06: the tablet is NOT dead — it boots Fedora Linux
-  - L114 ## Main line: own the device (owner's direction 2026-12-05) — not reverse XBody's protocol
-  - L134 ### Control device (the app side), given the owner's hardware
-  - L142 ### Why this is the easy case
-  - L147 ### What this opens (best → hardest)
-  - L156 ### Likely shape of the driver
-  - L161 ## Plan once frames are known
+  - L124 ## Main line: own the device (owner's direction 2026-12-05) — not reverse XBody's protocol
+  - L144 ### Control device (the app side), given the owner's hardware
+  - L152 ### Why this is the easy case
+  - L157 ### What this opens (best → hardest)
+  - L166 ### Likely shape of the driver
+  - L171 ## Plan once frames are known
 
 `docs/xems-ai-brief.md` (51L)
   - L1 # AI brief — words over the planner (owner, 1.1.534)

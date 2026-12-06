@@ -106,6 +106,16 @@ Cut off, it bricks. So the disk is **not** a quick win: without the LUKS passphr
 sealed. Only lead worth a look: boot a **Linux live USB** and `cryptsetup luksDump` the disk — the header lists the
 clevis binding (a **Tang URL** we might recreate if it's a local address, or TPM = dead end) and any passphrase keyslot.
 
+**2026-12-06, owner: it always auto-unlocked OFFLINE, never asked a password ⇒ TPM2 pin, not Tang.** The LUKS key is
+sealed in the tablet's TPM and released only when the measured-boot state (PCRs) matches what it was sealed to. It
+boot-loops now because **that state changed** — most commonly the UEFI settings were reset (dead CMOS/backup battery →
+Secure Boot flips, date wrong) or a firmware update moved the PCRs. The data is intact and the TPM still holds the key;
+it just refuses because the fingerprint changed. **Free recovery to try first:** enter UEFI/BIOS (keyboard is
+attached), check the clock (wrong = battery died → settings reset) and **Secure Boot** state, and **restore the
+original state** (usually re-enable Secure Boot, TPM on, original boot order); reboot → clevis-tpm2 may release again.
+If PCRs can't be matched and there is no passphrase keyslot the owner knows, the disk stays sealed (TPM key is not
+extractable). No network server exists to recreate (not Tang).
+
 **Therefore the pack, not the tablet, is the path.** The G2's embedded Linux must boot headless with no server, so its
 eMMC is almost certainly **unencrypted**; its `wpa_supplicant.conf` holds the **same hotspot SSID+password** the pack
 used to join the tablet — exactly what we need — plus the control side. UART console on the open G2 gives all of it and

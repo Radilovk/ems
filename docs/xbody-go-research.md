@@ -296,3 +296,15 @@ but the owner can't catch the GRUB menu yet (Esc caught plymouth = too late; mus
 the kernel). Fallback = **Fedora Live USB** (owner has one): boot it, then `clevis luks unlock -d <nvme luks part>`
 (works only if the live boot's PCRs still match the seal), `vgchange -ay xbodylvm`, mount `ActiwaveGo`, copy
 `/opt/...` (Actiwave binary) + network config (AP PSK) + find the export/openssl password in the binary.
+
+## 2026-12-06: crypto-shortcut avenues exhausted — exports are correctly-implemented strong AES
+Ruled out every non-binary route to the export contents:
+- Password guessing: 528k+ combos (Hungarian pangram base + all 0000-9999 + words, 3 encodings, md5/sha256 EVP_BytesToKey,
+  AES-128/256) + PBKDF2 (sha1/sha256, several iter counts) on brand/pangram candidates → **no hit**. Actiwave's key is a
+  different constant, unrelated to Newave's `Árvíztűrőtükörfúrógép9081`.
+- Weakness test on the real files (TrainingVideos, ExportedDatabase 6MB, DeviceDiagnostics 90MB): ciphertext length ÷16,
+  **zero repeated 16-byte blocks** (388165/388165 and 5.6M/5.6M unique), entropy ~7.9-7.96/8, **all salts distinct** →
+  proper `openssl enc` AES-CBC, per-file random salt. No ECB, no IV/keystream reuse → **known-plaintext / new-client diff
+  cannot recover the key** (AES resists it). Shortcut avenue closed; the password lives only in the Actiwave binary.
+Only remaining path: extract the binary (Live Fedora + `clevis luks unlock` of the LUKS `ed034a04…`, then mount
+`xbodylvm-ActiwaveGo`), find the openssl password + the Wi-Fi protocol + AP PSK inside it.

@@ -214,3 +214,42 @@ natural fit — a phone does Wi-Fi + NFC natively and could even do the tap-pair
 did NOT restore boot (the Fedora shim needs the 3rd-party CA; "None" reaches the XBODY splash but auto-unlock stays
 broken, likely PCR mismatch and/or TPM lockout). Recovery is unresolved and needs the **LUKS passphrase (held by XBody)**
 + a USB keyboard. Important: **the tablet is NOT required** for the Android-app protocol work above.
+
+## 2026-12-06: tablet recovered + live Admin-menu recon (owner's photos) — the real architecture + a clean extraction route
+The tablet booted again (auto-unlock worked after the overnight/off period) and the owner walked the **Administration
+Menu** (PIN-gated, owner has it). Confirmed facts, from the running system:
+- **This control unit = Microsoft Surface Pro 7** (Hardware ID `MS_SP7_071802304753`, Factory ID `SF-H-22-0025`),
+  software type **"Actiwave" v5.2.67 (2026.09.09)**, Qt on Fedora. (An earlier unit's photo showed `MS_SGO2` = Surface
+  Go 2 — so XBody ships the Actiwave software on whatever Surface.)
+- Admin menu tiles: Studio Management, Virtual Trainer, Import/Export, Software Update, Settings, Suit Types,
+  **Network Mode**, Restrictions, Device Info, Change PIN.
+- **Two network modes** (Network Mode → XBody Point Configuration):
+  1. **Point** — the tablet joins an external **XBody Point router box**: you power the Point, type its **Network ID**
+     (seen: `0X28C-0W91I-TP9Q1-FHRD4`, a 4×5 grouped code) with the on-screen keyboard, press **Connect**. With no
+     Point box powered it shows "Connecting… / Signal quality: No signal".
+  2. **Standalone AP** — the **tablet itself is the access point**. This is the `XB0dyP01nt?` SSID we saw (WPA, 2.4GHz
+     **channel 3**, settable; config has country + "preset router configurations"). Actiwears join THIS.
+  "Wireless devices": in Studio mode, registered Actiwears list on the left, unregistered on the right; register with a
+  green arrow, remove with red. So an Actiwear is **registered by identity** (its NFC id, e.g. `AR-19-0666`) into the
+  network — the NFC tap just adds the unit to the list; the Wi-Fi join uses the AP's single PSK.
+- **NFC tag on the Actiwear = plain MIFARE Ultralight C**, UID `04:1F:66:D2:C5:5B:81`, one NDEF **Text** record
+  `AR-19-0666` (unit identity only — NO Wi-Fi credentials). Confirms NFC = identity/registration, not provisioning.
+
+### CLEAN EXTRACTION ROUTE (no LUKS, no passphrase, no live USB, no risk) — the app's own Import/Export
+Admin → **Import / Export Menu** writes **unencrypted files to a FAT32 USB stick** (receive-only; no image flashing):
+- **Create Backup** = "backup of the current state of the machine" → most likely carries the **network/AP config incl.
+  the Standalone-AP SSID+PSK** and system settings. (Restore Backup OVERWRITES — never use it.)
+- **Export Diagnostics** = logs/config when "any error occurs" → likely the **comms (IPs, ports, frames), AP config,
+  versions** = the protocol goldmine.
+- **Export Training Plans** = the programs/impulse maps → the **EMS parameter model** (maps to `pc_emse` fields).
+- **Export Database** = trainers/clients/etc. → **skip (client PII), not needed.** Also Export Statistics, Import
+  XBeat Programs, Import/Export Database/Plans.
+This bypasses the encrypted disk entirely: the app decrypts itself at runtime and hands us plaintext exports. **This is
+the route to pursue**, not offline disk reading.
+
+### Android app = the Standalone-AP role
+Android recreates the `XB0dyP01nt?` AP (same SSID + PSK) so the Actiwears join Android instead of the tablet, then
+speaks the control protocol (expected `pc_emse`-style frames over TCP/UDP; port TBD, try 1235). Still needed: the
+**AP SSID+PSK** (from Create Backup / Diagnostics, or the Standalone-AP settings screen) and the **wire protocol**
+(from Diagnostics logs, or a Wi-Fi capture once on the network). Likely a **fixed XBody default PSK** (Actiwear has no
+other way to learn it; NFC carries only identity).

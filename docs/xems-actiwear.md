@@ -59,8 +59,10 @@ is still Wi-Fi. Our own app can likewise read this serial to pick the pack — a
 - **Gen-1 "BODY ACTIWEAR"** (red, 2019, SN **AR-19-0666**): powers on with the 12 V charger, NFC tag reads. ← the
   working one; make it the dev target.
 - **"ACTIWEAR G2"** (black, 2023, SN ARG2-23-0208): NFC does not read. Set aside for now.
-- **Open question:** which unit has the Variscite DART-6UL board photographed above — the red gen-1 or the G2? The
-  path A/B analysis assumes DART internals; confirm the *working* red unit's board before committing.
+- **The DART-6UL board above is the G2's** (owner opened the G2; the red gen-1 is untouched). So treat the **opened
+  G2 as the sacrificial research unit** (serial console, path A — it is already apart, no risk to the working one),
+  and **deploy on the red working unit over Wi-Fi** (same XBody Actiwear software family). Only open the red if the G2
+  will not boot. Gen-1 (2019) internals/protocol may differ from the G2 (2023) — confirm once we can read one.
 
 ### Why a scan shows nothing (not a fault)
 A Wi-Fi **client** never appears in a scan — only access points do. If the pack joins the tablet's hotspot, it stays

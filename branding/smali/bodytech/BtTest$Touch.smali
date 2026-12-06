@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 91
+    .line 110
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 92
+    .line 111
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtTest$Touch;->t:Lcom/isaigu/gymapp/bodytech/BtTest;
 
-    .line 93
+    .line 112
     iput p2, p0, Lcom/isaigu/gymapp/bodytech/BtTest$Touch;->ch:I
 
-    .line 94
+    .line 113
     return-void
 .end method
 
@@ -49,26 +49,26 @@
     .prologue
     const/4 v4, 0x1
 
-    .line 98
+    .line 117
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
-    .line 99
+    .line 118
     if-nez v0, :cond_27
 
-    .line 100
+    .line 119
     invoke-virtual {p1, v4}, Landroid/view/View;->setPressed(Z)V
 
-    .line 101
+    .line 120
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 102
+    .line 121
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTest$Touch;->t:Lcom/isaigu/gymapp/bodytech/BtTest;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/BtTest;->stop()V
 
-    .line 103
+    .line 122
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTest$Touch;->t:Lcom/isaigu/gymapp/bodytech/BtTest;
 
     new-instance v1, Lcom/isaigu/gymapp/bodytech/BtTest$Hold;
@@ -81,19 +81,19 @@
 
     iput-object v1, v0, Lcom/isaigu/gymapp/bodytech/BtTest;->hold:Lcom/isaigu/gymapp/bodytech/BtTest$Hold;
 
-    .line 104
+    .line 123
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTest$Touch;->t:Lcom/isaigu/gymapp/bodytech/BtTest;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/BtTest;->hold:Lcom/isaigu/gymapp/bodytech/BtTest$Hold;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/BtTest$Hold;->run()V
 
-    .line 109
+    .line 128
     :cond_26
     :goto_26
     return v4
 
-    .line 105
+    .line 124
     :cond_27
     if-eq v0, v4, :cond_2c
 
@@ -101,13 +101,13 @@
 
     if-ne v0, v1, :cond_26
 
-    .line 106
+    .line 125
     :cond_2c
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setPressed(Z)V
 
-    .line 107
+    .line 126
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTest$Touch;->t:Lcom/isaigu/gymapp/bodytech/BtTest;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/BtTest;->stop()V

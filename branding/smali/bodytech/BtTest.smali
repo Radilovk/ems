@@ -8,6 +8,7 @@
     value = {
         Lcom/isaigu/gymapp/bodytech/BtTest$Lvl;,
         Lcom/isaigu/gymapp/bodytech/BtTest$Preset;,
+        Lcom/isaigu/gymapp/bodytech/BtTest$AusOpen;,
         Lcom/isaigu/gymapp/bodytech/BtTest$Touch;,
         Lcom/isaigu/gymapp/bodytech/BtTest$Hold;
     }
@@ -379,6 +380,35 @@
     invoke-virtual {v4, v6, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 65
+    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTest;->a:Landroid/app/Activity;
+
+    const-string v1, "Aussie \u0442\u0435\u0441\u0442 \u00b7 \u043b\u0438\u0446\u0435  \u2192"
+
+    const/4 v2, 0x2
+
+    invoke-static {v0, v1, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->button(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    .line 66
+    new-instance v1, Lcom/isaigu/gymapp/bodytech/BtTest$AusOpen;
+
+    invoke-direct {v1, p0}, Lcom/isaigu/gymapp/bodytech/BtTest$AusOpen;-><init>(Lcom/isaigu/gymapp/bodytech/BtTest;)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 67
+    iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtTest;->a:Landroid/app/Activity;
+
+    const/16 v2, 0xa
+
+    invoke-static {v1, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v1
+
+    invoke-virtual {v4, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 68
     return-object v4
 .end method
 
@@ -386,14 +416,14 @@
     .registers 4
 
     .prologue
-    .line 74
+    .line 93
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTest;->sh:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->subtitle:Landroid/widget/TextView;
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 75
+    .line 94
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTest;->sh:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->subtitle:Landroid/widget/TextView;
@@ -402,7 +432,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 76
+    .line 95
     return-void
 .end method
 
@@ -412,29 +442,29 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 79
+    .line 98
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTest;->hold:Lcom/isaigu/gymapp/bodytech/BtTest$Hold;
 
     if-eqz v0, :cond_13
 
-    .line 80
+    .line 99
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTest;->hold:Lcom/isaigu/gymapp/bodytech/BtTest$Hold;
 
     iput-boolean v1, v0, Lcom/isaigu/gymapp/bodytech/BtTest$Hold;->live:Z
 
-    .line 81
+    .line 100
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTest;->handler:Landroid/os/Handler;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtTest;->hold:Lcom/isaigu/gymapp/bodytech/BtTest$Hold;
 
     invoke-virtual {v0, v2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 82
+    .line 101
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTest;->hold:Lcom/isaigu/gymapp/bodytech/BtTest$Hold;
 
-    .line 84
+    .line 103
     :cond_13
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTest;->mac:Ljava/lang/String;
 
@@ -456,7 +486,7 @@
 
     invoke-static/range {v0 .. v9}, Lcom/isaigu/gymapp/bodytech/BtBridge;->test(Ljava/lang/String;IIIIIIIIZ)Ljava/lang/String;
 
-    .line 85
+    .line 104
     return-void
 .end method
 
@@ -464,7 +494,7 @@
     .registers 3
 
     .prologue
-    .line 70
+    .line 89
     new-instance v0, Lcom/isaigu/gymapp/bodytech/BtTest$Touch;
 
     invoke-direct {v0, p0, p1}, Lcom/isaigu/gymapp/bodytech/BtTest$Touch;-><init>(Lcom/isaigu/gymapp/bodytech/BtTest;I)V

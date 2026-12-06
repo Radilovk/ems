@@ -384,3 +384,26 @@ closed), so the drop comes from the radio or from the suit.
   closed it, 22 = the tablet, 34 = link-layer timeout), how long the link was up, ms since the last ACK and the last
   SYNC, the queue, whether outputs were on, refused writes. A refused write is logged too.
 - Not verified on a suit. Next step depends on the status the log shows.
+## Aussie face test — the feel test on one channel (owner, 2026-12-06; 1.1.640-ai)
+Owner: the bodytech unit is to make the Australian current for the face procedures; first a plain feel test with
+metal electrodes (no skin-impedance layer): channels the owner picks, **one at a time, never two together**, he only
+raises the strength and changes the depth.
+- **Where:** Settings → Костюм bodytech → "Aussie тест · лице →" (`bodytech/BtAusTest`). The suit is connected from
+  the training screen, no training running (the same rule as the channel test).
+- **One channel:** a tap on C1–C8 runs that one only (a running one stops first); a tap again or ■ stops it;
+  closing the page stops it. Held like the channel test: renewed every 200 ms, the suit stops itself 1.5 s after
+  the last renewal.
+- **Fixed — the Australian current:** sine carrier, pulse = half its period, bursts at 50 / s (T2 = depth, T4 =
+  20 ms − depth on the suit's own cycle, `BtBridge.test` → `BtTranslator.programOn`).
+- **The owner's two controls:** Сила (1–99 %, chips 1…30 %) and Дълбочина = burst length 1–4 ms (more ms = more
+  charge per burst = a deeper, stronger contraction). Carrier chips 1 kHz (most force) / 2 kHz / 4 kHz (softest,
+  most superficial) — pulse 500 / 250 / 125 µs.
+- **Recommended (chips):** Начало 4 kHz · 2 ms → Лице 2 kHz · 2 ms → Aussie комфорт 1 kHz · 2 ms (Ward: the comfort
+  optimum) → Aussie сила 1 kHz · 4 ms (Ward: the most torque).
+- **No jump on the face:** every start and every change of depth or carrier ramps the strength again from 0 over
+  1.5 s; a level chip above the current level ramps from where it is.
+- **Log:** each run → "C3 ARM  1 kHz · 2 ms · до 14 %" at the top of a list on the page (`xems_bodytech` /
+  `aus_face_log`, 40 rows) — what was tried and the highest strength reached.
+- Not measured: the suit's real current (no feedback); the feel decides. Next, from the log: the face programs'
+  Aussie variant on bodytech (carrier, depth, strength cap per site).
+

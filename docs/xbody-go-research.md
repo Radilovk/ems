@@ -281,3 +281,18 @@ it yields the binary (→ vendor password → then the file routes open), the co
 without the vendor password: (a) **SSH** (needs a login credential), or (b) **keyboard + one-time GRUB cmdline edit**
 `init=/bin/bash` → root shell with the TPM-decrypted root mounted, copy binary+config to USB, reboot (no persistent
 change; only risk if GRUB is locked or the kernel cmdline is in the LUKS-sealing PCRs — unknown, so confirm first).
+
+## 2026-12-06: boot-log recon (owner escaped plymouth) — Clevis+TPM, LVM layout known; GRUB not yet caught
+Verbose systemd boot (owner pressed Esc, caught plymouth not GRUB) revealed the real storage stack:
+- LUKS volume `luks-ed034a04-adb1-41ca-a784-50c5ce0526e1` auto-unlocked via **Clevis** ("Forward Password Requests to
+  Clevis" in the initrd) = TPM-sealed, as expected. Plymouth device label: "RUSHIDN MEMORY SF-H-22-0025".
+- Decrypted → **LVM VG `xbodylvm`**, LVs **`ActiwaveGo`** (root, `/dev/mapper/xbodylvm-ActiwaveGo`) + `SWAP`. Plus
+  `/boot` and `/boot/efi`.
+- Built from a **Fedora "live image" respin** (LSB/SYSV "Init script for live image"); full Fedora: NetworkManager +
+  wpa_supplicant, avahi, CUPS, **Docker** ("Docker Application Container Engine"), libvirt/virtualization. (Check if the
+  Actiwave app runs in a Docker container once we have a shell.)
+Shell routes given this: the GRUB `init=/bin/bash` edit still works (clevis unlock runs in initrd regardless of `init=`),
+but the owner can't catch the GRUB menu yet (Esc caught plymouth = too late; must hold Esc/Shift from power-on, before
+the kernel). Fallback = **Fedora Live USB** (owner has one): boot it, then `clevis luks unlock -d <nvme luks part>`
+(works only if the live boot's PCRs still match the seal), `vgchange -ay xbodylvm`, mount `ActiwaveGo`, copy
+`/opt/...` (Actiwave binary) + network config (AP PSK) + find the export/openssl password in the binary.

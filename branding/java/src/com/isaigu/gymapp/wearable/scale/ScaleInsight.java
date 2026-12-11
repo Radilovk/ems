@@ -514,13 +514,11 @@ public final class ScaleInsight {
                     + sm.optDouble(ScaleProtocol.LEFT_LEG, 0) + sm.optDouble(ScaleProtocol.RIGHT_LEG, 0)) / h2;
         }
         int pa = m.optInt("pa", 0);
-        if (pa >= 18) {
-            b.ageFromMuscle = pa - YEARS_PER_SD * zMuscle(b.almi, male, pa);
-            b.ageFromFat = pa + YEARS_PER_SD * zFat(b.fmi, male, pa);
-        }
         b.restHr = m.optDouble("rhr", Double.NaN);
-        if (pa >= 18 && !Double.isNaN(b.restHr)) {
-            b.ageFromHeart = pa + YEARS_PER_SD * zHeart(b.restHr, male, pa);
+        if (pa >= 18) {
+            b.ageFromMuscle = muscleAge(b.almi, male, pa);
+            b.ageFromFat = fatAge(b.fmi, male, pa);
+            b.ageFromHeart = heartAge(b.restHr, male, pa);
         }
         double shown = m.optDouble("pag", Double.NaN);
         b.physicalAge = !Double.isNaN(shown) ? shown : physicalAge(b.almi, b.fmi, b.restHr, male, pa);
@@ -535,42 +533,114 @@ public final class ScaleInsight {
     }
 
     /**
-     * Physical age from one weigh-in: where the client stands among people of their own (passport) age, said in
-     * years. z = the client's ALMI and FMI against the median and spread of their age group (DXA, 3 327 adults,
-     * Imboden 2017: ALMI by quartiles, FMI on a log scale — it is skewed), muscle up and fat down count young,
-     * half each; {@link #YEARS_PER_SD} years per standard deviation, at most {@link #AGE_SPAN}. NaN without a
-     * passport age (18+) or fat.
-     * <p>Not the inverse of the medians by age (until 1.1.300-ai): they are almost flat — women's ALMI falls
-     * 0.01 kg/m² a year while people of one age differ by ~1 kg/m² — so 0.1 kg/m² of measuring noise became years.
-     * Against the spread of one's own age group the same noise is ~0.1 SD → a few months.
+     * Body age (1.1.642-ai, owner: "the body age is not computed right"): the age at which people typically have
+     * this body — not the client's rank among people of their own age. Until 1.1.641 it was passport − 4 y × z
+     * against the own age group (peer spread): a body typical of 45 read 27.6 at a passport of 25 and 64 at 65,
+     * and obesity at 35 (FMI 13) added only +1.9 y, because the peers' spread is wide and the peers are themselves
+     * overweight. Now each part is turned into years by how fast that part changes with age:
+     * <ul>
+     * <li><b>Fat</b> ({@link #fatAge}) — the inverse of the median FMI by age (Imboden 2017 DXA), where it climbs
+     * faster than {@link #FAT_RATE}; elsewhere (the plateau after 45–55, past 75) at that rate — the medians'
+     * average climb from 25 to 55 (men ln(8.7/5.0)/30, women ln(11.3/6.6)/30 ≈ 1.8 % a year).</li>
+     * <li><b>Muscle</b> ({@link #muscleAge}) — ALMI against the median of the passport age, at
+     * {@link #MUSCLE_RATE} a year: the longitudinal loss of muscle (Mitchell 2012: 0.4–1 %/y, faster with age).
+     * The cross-sectional medians fall only 0.1–0.3 %/y (survivors), so inverting them turned noise into decades.</li>
+     * <li><b>Heart</b> ({@link #heartAge}) — the resting pulse's z against sex and age, 4 y per SD (no age curve:
+     * the resting pulse barely moves with age, it marks fitness).</li>
+     * </ul>
+     * Combined: fat and muscle 0.4 each, heart 0.2 (re-weighted to what was measured), then softly bounded to
+     * ±{@link #AGE_SPAN} years of the passport ({@code span · tanh(Δ / span)}) and never under 18.
+     * NaN without a passport age (18+) or fat.
      */
     public static double physicalAge(double almi, double fmi, boolean male, int passport) {
         return physicalAge(almi, fmi, Double.NaN, male, passport);
     }
 
-    /**
-     * With the heart: the client's typical resting HR against their sex and age (NHANES 1999–2008, 35 302 adults
-     * without HR-changing illness or medicine; a lower pulse counts young — 10 bpm ≈ 1 SD, and +10 bpm carries
-     * +9 % all-cause mortality, Zhang 2016) as a third part: muscle, fat and heart a third each. NaN HR → muscle
-     * and fat half each, as before.
-     */
+    /** With the resting heart rate (NaN = not measured). */
     public static double physicalAge(double almi, double fmi, double restHr, boolean male, int passport) {
         if (passport < 18 || Double.isNaN(fmi) || fmi <= 0) {
             return Double.NaN;
         }
-        double sum = -zFat(fmi, male, passport);
-        int n = 1;
-        double za = zMuscle(almi, male, passport);
-        if (!Double.isNaN(za)) {
-            sum += za;
-            n++;
+        double[] ages = {fatAge(fmi, male, passport), muscleAge(almi, male, passport),
+                heartAge(restHr, male, passport)};
+        double[] w = {W_FAT, W_MUSCLE, W_HEART};
+        double sum = 0, ws = 0;
+        for (int i = 0; i < 3; i++) {
+            if (!Double.isNaN(ages[i])) {
+                sum += w[i] * (ages[i] - passport);
+                ws += w[i];
+            }
         }
-        double zh = zHeart(restHr, male, passport);
-        if (!Double.isNaN(zh)) {
-            sum -= zh;
-            n++;
+        double d = sum / ws;
+        return Math.max(MIN_AGE, passport + AGE_SPAN * Math.tanh(d / AGE_SPAN));
+    }
+
+    /** The age whose median FMI this is (see {@link #physicalAge}); unbounded. NaN without FMI. */
+    public static double fatAge(double fmi, boolean male, int passport) {
+        if (Double.isNaN(fmi) || fmi <= 0) {
+            return Double.NaN;
         }
-        return passport - Math.max(-AGE_SPAN, Math.min(AGE_SPAN, YEARS_PER_SD * sum / n));
+        return onCurve(Math.log(fmi), male ? FMI_M_P50 : FMI_F_P50, passport, FAT_RATE, 1);
+    }
+
+    /** The age at which a typical body would have lost down to this ALMI; unbounded. NaN without ALMI. */
+    public static double muscleAge(double almi, boolean male, int passport) {
+        if (Double.isNaN(almi) || almi <= 0) {
+            return Double.NaN;
+        }
+        return onCurve(Math.log(almi), male ? ALMI_M_P50 : ALMI_F_P50, passport, MUSCLE_RATE, -1);
+    }
+
+    /** The resting pulse in years: passport + 4 y per SD above the median for sex and age. NaN without a pulse. */
+    public static double heartAge(double restHr, boolean male, int passport) {
+        double z = zHeart(restHr, male, passport);
+        return Double.isNaN(z) ? Double.NaN : passport + HEART_YEARS_PER_SD * z;
+    }
+
+    /**
+     * The age at which the reference curve reaches {@code logV}. The curve: the log medians by decade, each
+     * decade's slope (in the ageing direction {@code sign}: +1 rises with age, −1 falls) at least {@code floor}
+     * per year; below 25 the first decade's slope, past 75 the floor. Anchored at the passport's own median, so a
+     * median body is its passport age, and the years come from the ageing rate, not from the peers' spread.
+     */
+    static double onCurve(double logV, double[] med, int passport, double floor, int sign) {
+        int n = AGES.length;
+        double[] s = new double[n + 1];
+        for (int i = 1; i < n; i++) {
+            s[i] = Math.max(floor, sign * (Math.log(med[i]) - Math.log(med[i - 1])) / (AGES[i] - AGES[i - 1]));
+        }
+        s[0] = s[1];
+        s[n] = floor;
+        double target = g(passport, s) + sign * (logV - Math.log(atAge(med, passport)));
+        // invert g (piecewise linear, rising)
+        double g0 = g(AGES[0], s);
+        if (target <= g0) {
+            return AGES[0] + (target - g0) / s[0];
+        }
+        for (int i = 1; i < n; i++) {
+            double gi = g(AGES[i], s);
+            if (target <= gi) {
+                return AGES[i - 1] + (target - g(AGES[i - 1], s)) / s[i];
+            }
+        }
+        return AGES[n - 1] + (target - g(AGES[n - 1], s)) / s[n];
+    }
+
+    /** The integral of the slopes from 25 to {@code a} (negative below 25). */
+    static double g(double a, double[] s) {
+        int n = AGES.length;
+        if (a <= AGES[0]) {
+            return (a - AGES[0]) * s[0];
+        }
+        double sum = 0;
+        for (int i = 1; i < n; i++) {
+            double hi = Math.min(a, AGES[i]);
+            sum += (hi - AGES[i - 1]) * s[i];
+            if (a <= AGES[i]) {
+                return sum;
+            }
+        }
+        return sum + (a - AGES[n - 1]) * s[n];
     }
 
     /** Resting HR's z against sex and age (quartiles by NHANES age group); NaN outside 35–120 bpm. */
@@ -640,10 +710,16 @@ public final class ScaleInsight {
             FMI_F_P75 = {8.2, 11.9, 12.8, 14.4, 14.3, 12.8};
     /** Interquartile range of a normal distribution in SDs. */
     static final double IQR_SD = 1.349;
-    /** Years per SD (2 SD — the top or bottom ~2 % of one's age group — reaches the 8-year limit). */
-    static final double YEARS_PER_SD = 4;
-    /** Physical age stays within this many years of the passport. */
-    static final double AGE_SPAN = 8;
+    /** Fat: the medians' average climb 25 → 55 in log FMI per year (men 0.0184, women 0.0179). */
+    static final double FAT_RATE = 0.018;
+    /** Muscle: the longitudinal loss of limb muscle per year (Mitchell 2012: 0.4–1 %/y; ~10 % per decade). */
+    static final double MUSCLE_RATE = 0.01;
+    /** The resting pulse: years per SD of one's sex and age. */
+    static final double HEART_YEARS_PER_SD = 4;
+    static final double W_FAT = 0.4, W_MUSCLE = 0.4, W_HEART = 0.2;
+    /** Body age stays softly within this many years of the passport (span · tanh). */
+    static final double AGE_SPAN = 15;
+    static final double MIN_AGE = 18;
 
     // ================================================================ norms: a 5-sector scale per value
 

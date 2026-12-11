@@ -578,6 +578,25 @@ itself, not a measured split.
 training — what the pros enforce; the scale cannot tell a meal on the scale from fat.
 Step-ons agree when whole-body R ≤ 3 % and fat ≤ 1.5 points apart (was 2).
 
+## Body age = the age of a typical body like this (1.1.642-ai)
+Owner: "the body age is not computed right — the way it compares the data". Measured on the 1.1.301 formula
+(passport − 4 y × z against the own age group): a body typical of 45 read **27.6** at a passport of 25 and **64** at
+65 (it only followed the passport); obesity at 35 (FMI 13, median muscle) added **+1.9 y** (the peers' spread is wide
+and the peers are overweight); 4 y/SD was not from data; and the 2-year hold froze it near the passport.
+**Now** (`ScaleInsight.physicalAge`, `fatAge`, `muscleAge`, `heartAge`, `onCurve`): each part becomes years by how
+fast it changes with age, anchored at the passport's own median (a median body = its passport):
+- **fat** — the inverse of the median FMI curve (Imboden 2017), each decade's log-slope at least `FAT_RATE` 1.8 %/y
+  (the medians' average climb 25 → 55, both sexes); past the plateau (45–55+) and 75 at that rate;
+- **muscle** — ALMI against the passport's median at `MUSCLE_RATE` 1 %/y (longitudinal loss, Mitchell 2012,
+  Front Physiol 3:260); the cross-sectional medians fall only 0.1–0.3 %/y (survivors) and are not inverted;
+- **heart** — resting pulse z × 4 y (no age curve: it barely moves with age);
+- weights 0.4 / 0.4 / 0.2 (re-weighted to what was measured), then `15 · tanh(Δ / 15)` around the passport, ≥ 18.
+Held until it moves ≥ 1 year (`AGE_LSC`, was 2), never within 12 h. `VERSION` 7 → histories rebuilt.
+Sim: body typical of 45 → 35.4 at 25, 62.2 at 65 (fat plateaus after 55, so an older body is judged mostly by
+muscle); man 35, FMI 13 → 47.5; owner's P1 report → 24 (fat 23, muscle 24; Fitdays 29 from BMI, passport 31).
+The explanation (ⓘ) now lists the part ages: "По мазнините: … По мускулите: … По пулса: …".
+The vendor's `ScaleBody.bodyAge` (fat-% bands, stored `bage`) is kept only as the WLA25 replica; it is not shown.
+
 ## Owner's Fitdays report = test vector (1.1.288-ai)
 Lescale P1, 02.10.2026, male 31, 175 cm, 81.4 kg; Z20 / Z100 (Ω) trunk 17.3 / 15.7, LA 252.0 / 215.5, RA 234.0 /
 199.5, LL 221.0 / 190.0, RL 232.0 / 200.0 — the P1 sends a **trunk** pair. With Fitdays' body fat (17.8 %) our

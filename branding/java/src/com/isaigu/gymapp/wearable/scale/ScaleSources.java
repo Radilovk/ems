@@ -101,10 +101,16 @@ public final class ScaleSources {
                 "NHANES 1999–2004 · DXA · национална извадка на САЩ", "NHANES 1999–2004 · DXA · US national sample", 0,
                 "10.1371/journal.pone.0007038"));
         s.add(new Source(T_STUDY, "Възраст на тялото", "Body age",
-                "Мускулите на ръцете и краката и мазнините спрямо хората на твоята възраст (медиана и разсейване) — изразено в години.",
-                "Arm + leg muscle and fat against people of the client's own age (median and spread) — said in years.",
+                "Средните мазнини и мускули на ръцете и краката по възраст — на колко години хората обикновено имат такова тяло.",
+                "Median fat and arm + leg muscle by age — at what age people usually have such a body.",
                 "Imboden MT, Welch WA, Swartz AM et al. PLoS One 2017;12(4):e0175110 и e0176161",
                 "3 327 възрастни · DXA", "3,327 adults · DXA", 3327, "10.1371/journal.pone.0175110"));
+        s.add(new Source(T_STUDY, "Загуба на мускули с възрастта", "Muscle loss with age",
+                "Колко мускули губи тялото на година (около 1 %) — така разликата в мускулите става години.",
+                "How much muscle the body loses a year (about 1 %) — how a muscle difference becomes years.",
+                "Mitchell WK, Williams J, Atherton P et al. Front Physiol 2012;3:260",
+                "преглед на надлъжните изследвания", "a review of the longitudinal studies", 0,
+                "10.3389/fphys.2012.00260"));
         s.add(new Source(T_STUDY, "Пулс в покой — норма", "Resting pulse — norms",
                 "Пулсът в покой по пол и възраст (квартили) — третата част на възрастта на тялото, когато е измерен.",
                 "Resting pulse by sex and age (quartiles) — the third part of body age when measured.",

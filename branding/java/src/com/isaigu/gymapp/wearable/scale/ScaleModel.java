@@ -28,13 +28,13 @@ import org.json.JSONObject;
  *       ≤ 0.14 kg/√day, one reading counts ±1 kg, a reading 3 σ off counts less. Two steps a minute apart →
  *       their average; a real change shows within days. A weight jump the body cannot make restarts it.</li>
  *   <li><b>Traits are never one step-on</b> (v3) — the limbs' share of the lean (→ ALMI) has its own filter, and
- *       physical age comes from the smoothed values and is held until it moves by 2 years, never within 12 h:
+ *       physical age comes from the smoothed values and is held until it moves by 1 year, never within 12 h:
  *       inverting the age medians (women's ALMI falls 0.01 kg/m² a year) turns 0.1 kg/m² of noise into years.</li>
  * </ul>
  */
 public final class ScaleModel {
     /** Stored measurements carry "v" = this; older ones are rebuilt from their raw impedances. */
-    public static final int VERSION = 6;
+    public static final int VERSION = 7;
     /** Segment sum → hand-to-foot resistance (owner's report: Sun 2003 = WLA25 17.0 % for him). */
     static final double GEO = 0.8736;
     /** Without a usable trunk reading (generation A): the trunk ≈ this share of arm + leg. */
@@ -56,7 +56,7 @@ public final class ScaleModel {
      * Physical age is held until it moves by this much (years) — the least change the measurement can tell from
      * noise — and never within this many hours of the last change: a body does not age in an afternoon.
      */
-    static final double AGE_LSC = 2.0, AGE_HOLD_H = 12;
+    static final double AGE_LSC = 1.0, AGE_HOLD_H = 12;
     /**
      * What the body can really change between two weigh-ins, as shares of the (measured) weight: fat % moves by at
      * most ALLOW points for hydration / food / contact plus TISSUE_DAY points a day (≈ 0.12 kg of fat a day at

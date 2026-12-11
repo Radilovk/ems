@@ -384,25 +384,41 @@ public final class ScaleSim {
         ok("heavy woman = obese", hw.fatCls == 3);
         // very lean (below essential fat)
         ok("very lean", ScaleInsight.body(comp(60, 12, 42), false, 165).type == ScaleInsight.T_VERY_LEAN);
-        // physical age follows the body against its own age group (passport 40 in comp)
+        // body age = the age at which people usually have this body (1.1.642): years from the ageing rates
         double young = ScaleInsight.body(comp(75, 14, 50), true, 175).physicalAge;
         double older = ScaleInsight.body(comp(75, 26, 41), true, 175).physicalAge;
         ok("physical age: fitter body younger (" + Math.round(young) + " < " + Math.round(older) + ")",
-                young + 4 < older);
-        ok("physical age within 8 y", young >= 32 - 1e-9 && older <= 48 + 1e-9);
-        // the age group's own medians = the passport age; a quartile of muscle ≈ 2.7 years younger
+                young + 8 < older);
+        ok("physical age within 15 y", young >= 25 - 1e-9 && older <= 55 + 1e-9);
         eq("medians → passport", ScaleInsight.physicalAge(8.7, 8.0, true, 45), 45, 1e-9);
         eq("woman medians → passport", ScaleInsight.physicalAge(6.65, 10.5, false, 50), 50, 0.01);
-        eq("P75 muscle, median fat → −1.5 y", ScaleInsight.physicalAge(9.2, 8.0, true, 45), 45 - 2 * 0.5 / (0.9 / 1.349), 0.01);
         ok("no passport → no physical age", Double.isNaN(ScaleInsight.physicalAge(8.7, 8.0, true, 0)));
-        // the noise of one step-on (ALMI ±0.12, FMI ±0.25) moves it by well under a year
+        // the owner's complaint: the same body must not just follow the passport
+        double b25 = ScaleInsight.physicalAge(8.7, 8.0, true, 25), b65 = ScaleInsight.physicalAge(8.7, 8.0, true, 65);
+        System.out.println("  body typical of 45: at passport 25 → " + r1(b25) + ", at 65 → " + r1(b65));
+        ok("a 45-body at 25 reads clearly older (" + r1(b25) + ")", b25 > 35);
+        ok("a 45-body at 65 reads younger (" + r1(b65) + ")", b65 < 64);  // fat plateaus after 55: 8.0 is near the 65-median
+        eq("fat part of a 45-median at 25 ≈ 45", ScaleInsight.fatAge(8.0, true, 25), 45, 2.5);
+        // fat matters: obesity at 35 (FMI 13), median muscle → many years, not +2
+        double ob = ScaleInsight.physicalAge(9.1, 13, true, 35);
+        System.out.println("  man 35, FMI 13, median muscle → " + r1(ob));
+        ok("obese 35 → 44+ (" + r1(ob) + ")", ob >= 44);
+        double lean35 = ScaleInsight.physicalAge(9.1, 4.0, true, 35);
+        ok("lean 35 → younger (" + r1(lean35) + ")", lean35 < 31);
+        ok("weak muscle → older", ScaleInsight.physicalAge(7.8, 6.8, true, 35) > 39);
+        ok("never under 18", ScaleInsight.physicalAge(12, 2, true, 20) >= 18);
+        ok("monotone in fat", ScaleInsight.physicalAge(9.1, 7, true, 40) < ScaleInsight.physicalAge(9.1, 8, true, 40));
+        ok("monotone in muscle", ScaleInsight.physicalAge(9.5, 7, true, 40) < ScaleInsight.physicalAge(9.0, 7, true, 40));
+        ok("older passport, fat past the plateau still counts",
+                ScaleInsight.physicalAge(8.5, 12, true, 65) > ScaleInsight.physicalAge(8.5, 8.5, true, 65) + 4);
+        // the noise of one step-on (ALMI ±0.12, FMI ±0.25) — the stored age is from the smoothed values and held
         double d = Math.abs(ScaleInsight.physicalAge(6.66, 9.95, false, 40) - ScaleInsight.physicalAge(6.54, 9.7, false, 40));
-        ok("step-on noise < 0.6 y (" + r1(d) + ")", d < 0.6);
-        // the heart: median resting HR for sex + age changes nothing; 10 bpm lower ≈ 1 SD → ~1.3 y younger as a third
+        ok("step-on noise < 2 y (" + r1(d) + ")", d < 2);
+        // the heart: median resting HR for sex + age changes nothing; 10 bpm lower ≈ 1 SD → younger
         eq("median heart = body alone", ScaleInsight.physicalAge(8.7, 8.0, 68, true, 45), 45, 0.05);
         double fitHeart = ScaleInsight.physicalAge(8.7, 8.0, 58, true, 45);
-        ok("pulse 58 at 45 → younger (" + r1(fitHeart) + ")", fitHeart < 44 && fitHeart > 42);
-        ok("pulse 85 → older", ScaleInsight.physicalAge(8.7, 8.0, 85, true, 45) > 46.5);
+        ok("pulse 58 at 45 → younger (" + r1(fitHeart) + ")", fitHeart < 44.5 && fitHeart > 42);
+        ok("pulse 85 → older", ScaleInsight.physicalAge(8.7, 8.0, 85, true, 45) > 46);
         ok("woman's norm is higher (74 at 30 = median)",
                 Math.abs(ScaleInsight.physicalAge(6.85, 8.1, 74, false, 30) - ScaleInsight.physicalAge(6.85, 8.1, false, 30)) < 0.3);
         ok("implausible pulse ignored", ScaleInsight.physicalAge(8.7, 8.0, 150, true, 45) == 45);
@@ -578,7 +594,7 @@ public final class ScaleSim {
                     0.11);
             ScaleInsight.Body pb = ScaleInsight.body(v2.getJSONObject(1), true, 175);
             System.out.println("  owner physical age " + Math.round(pb.physicalAge) + " (passport 40)");
-            ok("physical age within 8 y of the passport", Math.abs(pb.physicalAge - 40) <= 8.001);
+            ok("physical age within 15 y of the passport", Math.abs(pb.physicalAge - 40) <= 15.001);
             org.json.JSONObject e = v2.getJSONObject(1);
             java.util.List<ScaleDetail.Row> rows = ScaleDetail.rows(e, true, 40, 175);
             StringBuilder sb = new StringBuilder("  detail:");

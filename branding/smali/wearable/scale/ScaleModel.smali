@@ -14,7 +14,7 @@
 # static fields
 .field static final AGE_HOLD_H:D = 12.0
 
-.field static final AGE_LSC:D = 2.0
+.field static final AGE_LSC:D = 1.0
 
 .field static final ALLOW:D = 0.5
 
@@ -40,7 +40,7 @@
 
 .field static final TRUNK_SHARE:D = 0.037
 
-.field public static final VERSION:I = 0x6
+.field public static final VERSION:I = 0x7
 
 
 # direct methods
@@ -409,7 +409,7 @@
     .line 358
     const-string v4, "v"
 
-    const/4 v6, 0x6
+    const/4 v6, 0x7
 
     invoke-virtual {v5, v4, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
@@ -1797,7 +1797,7 @@
 
     move-result v3
 
-    const/4 v4, 0x6
+    const/4 v4, 0x7
 
     if-lt v3, v4, :cond_37
 
@@ -1886,7 +1886,7 @@
 
     move-result v3
 
-    const/4 v4, 0x6
+    const/4 v4, 0x7
 
     if-lt v3, v4, :cond_91
 
@@ -2495,7 +2495,7 @@
 
     move-result-wide v2
 
-    const-wide/high16 v6, 0x4000000000000000L    # 2.0
+    const-wide/high16 v6, 0x3ff0000000000000L    # 1.0
 
     cmpg-double v2, v2, v6
 

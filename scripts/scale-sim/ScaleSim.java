@@ -1496,6 +1496,9 @@ public final class ScaleSim {
                         && !ScaleExplain.of(k, h, 5, true, 40, 175, false).isEmpty();
             }
             ok("explain: every value has a personal text (bg + en)", all9);
+            String pg = ScaleExplain.plain(ScaleExplain.of("page", h, 5, true, 40, 175, true));
+            System.out.println("  explain page: " + pg.replace('\n', ' ').substring(0, Math.min(260, pg.length())));
+            ok("explain: body age lists its parts", pg.contains("По мазнините") && pg.contains("По мускулите"));
         } catch (Exception x) {
             ok("explain " + x, false);
         }

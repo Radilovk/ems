@@ -384,25 +384,41 @@ public final class ScaleSim {
         ok("heavy woman = obese", hw.fatCls == 3);
         // very lean (below essential fat)
         ok("very lean", ScaleInsight.body(comp(60, 12, 42), false, 165).type == ScaleInsight.T_VERY_LEAN);
-        // physical age follows the body against its own age group (passport 40 in comp)
+        // body age = the age at which people usually have this body (1.1.642): years from the ageing rates
         double young = ScaleInsight.body(comp(75, 14, 50), true, 175).physicalAge;
         double older = ScaleInsight.body(comp(75, 26, 41), true, 175).physicalAge;
         ok("physical age: fitter body younger (" + Math.round(young) + " < " + Math.round(older) + ")",
-                young + 4 < older);
-        ok("physical age within 8 y", young >= 32 - 1e-9 && older <= 48 + 1e-9);
-        // the age group's own medians = the passport age; a quartile of muscle ≈ 2.7 years younger
+                young + 8 < older);
+        ok("physical age within 15 y", young >= 25 - 1e-9 && older <= 55 + 1e-9);
         eq("medians → passport", ScaleInsight.physicalAge(8.7, 8.0, true, 45), 45, 1e-9);
         eq("woman medians → passport", ScaleInsight.physicalAge(6.65, 10.5, false, 50), 50, 0.01);
-        eq("P75 muscle, median fat → −1.5 y", ScaleInsight.physicalAge(9.2, 8.0, true, 45), 45 - 2 * 0.5 / (0.9 / 1.349), 0.01);
         ok("no passport → no physical age", Double.isNaN(ScaleInsight.physicalAge(8.7, 8.0, true, 0)));
-        // the noise of one step-on (ALMI ±0.12, FMI ±0.25) moves it by well under a year
+        // the owner's complaint: the same body must not just follow the passport
+        double b25 = ScaleInsight.physicalAge(8.7, 8.0, true, 25), b65 = ScaleInsight.physicalAge(8.7, 8.0, true, 65);
+        System.out.println("  body typical of 45: at passport 25 → " + r1(b25) + ", at 65 → " + r1(b65));
+        ok("a 45-body at 25 reads clearly older (" + r1(b25) + ")", b25 > 35);
+        ok("a 45-body at 65 reads younger (" + r1(b65) + ")", b65 < 64);  // fat plateaus after 55: 8.0 is near the 65-median
+        eq("fat part of a 45-median at 25 ≈ 45", ScaleInsight.fatAge(8.0, true, 25), 45, 2.5);
+        // fat matters: obesity at 35 (FMI 13), median muscle → many years, not +2
+        double ob = ScaleInsight.physicalAge(9.1, 13, true, 35);
+        System.out.println("  man 35, FMI 13, median muscle → " + r1(ob));
+        ok("obese 35 → 44+ (" + r1(ob) + ")", ob >= 44);
+        double lean35 = ScaleInsight.physicalAge(9.1, 4.0, true, 35);
+        ok("lean 35 → younger (" + r1(lean35) + ")", lean35 < 31);
+        ok("weak muscle → older", ScaleInsight.physicalAge(7.8, 6.8, true, 35) > 39);
+        ok("never under 18", ScaleInsight.physicalAge(12, 2, true, 20) >= 18);
+        ok("monotone in fat", ScaleInsight.physicalAge(9.1, 7, true, 40) < ScaleInsight.physicalAge(9.1, 8, true, 40));
+        ok("monotone in muscle", ScaleInsight.physicalAge(9.5, 7, true, 40) < ScaleInsight.physicalAge(9.0, 7, true, 40));
+        ok("older passport, fat past the plateau still counts",
+                ScaleInsight.physicalAge(8.5, 12, true, 65) > ScaleInsight.physicalAge(8.5, 8.5, true, 65) + 4);
+        // the noise of one step-on (ALMI ±0.12, FMI ±0.25) — the stored age is from the smoothed values and held
         double d = Math.abs(ScaleInsight.physicalAge(6.66, 9.95, false, 40) - ScaleInsight.physicalAge(6.54, 9.7, false, 40));
-        ok("step-on noise < 0.6 y (" + r1(d) + ")", d < 0.6);
-        // the heart: median resting HR for sex + age changes nothing; 10 bpm lower ≈ 1 SD → ~1.3 y younger as a third
+        ok("step-on noise < 2 y (" + r1(d) + ")", d < 2);
+        // the heart: median resting HR for sex + age changes nothing; 10 bpm lower ≈ 1 SD → younger
         eq("median heart = body alone", ScaleInsight.physicalAge(8.7, 8.0, 68, true, 45), 45, 0.05);
         double fitHeart = ScaleInsight.physicalAge(8.7, 8.0, 58, true, 45);
-        ok("pulse 58 at 45 → younger (" + r1(fitHeart) + ")", fitHeart < 44 && fitHeart > 42);
-        ok("pulse 85 → older", ScaleInsight.physicalAge(8.7, 8.0, 85, true, 45) > 46.5);
+        ok("pulse 58 at 45 → younger (" + r1(fitHeart) + ")", fitHeart < 44.5 && fitHeart > 42);
+        ok("pulse 85 → older", ScaleInsight.physicalAge(8.7, 8.0, 85, true, 45) > 46);
         ok("woman's norm is higher (74 at 30 = median)",
                 Math.abs(ScaleInsight.physicalAge(6.85, 8.1, 74, false, 30) - ScaleInsight.physicalAge(6.85, 8.1, false, 30)) < 0.3);
         ok("implausible pulse ignored", ScaleInsight.physicalAge(8.7, 8.0, 150, true, 45) == 45);
@@ -578,7 +594,7 @@ public final class ScaleSim {
                     0.11);
             ScaleInsight.Body pb = ScaleInsight.body(v2.getJSONObject(1), true, 175);
             System.out.println("  owner physical age " + Math.round(pb.physicalAge) + " (passport 40)");
-            ok("physical age within 8 y of the passport", Math.abs(pb.physicalAge - 40) <= 8.001);
+            ok("physical age within 15 y of the passport", Math.abs(pb.physicalAge - 40) <= 15.001);
             org.json.JSONObject e = v2.getJSONObject(1);
             java.util.List<ScaleDetail.Row> rows = ScaleDetail.rows(e, true, 40, 175);
             StringBuilder sb = new StringBuilder("  detail:");
@@ -777,7 +793,7 @@ public final class ScaleSim {
         String[] n5 = {"a", "b", "c", "d", "e"};
         eq("P1 fat 17.8 % = norm sector", ScaleInsight.fatNorm(17.8, true, 31, n5).sector(), 2, 0);
         eq("P1 FFMI = athletic sector", ScaleInsight.muscleNorm(t.ffmi, true, n5).sector(), 3, 0);
-        eq("P1 water = norm", ScaleInsight.waterNorm(b.waterPct, true, n5).sector(), 2, 0);
+        eq("P1 water = norm", ScaleInsight.waterNorm(m, true, n5).sector(), 2, 0);
         eq("P1 BMI 26.6 = above (weight only)", ScaleInsight.bmiNorm(26.6, n5).sector(), 3, 0);
         eq("P1 visceral 4 = norm", ScaleInsight.visceralNorm(4, n5).sector(), 2, 0);
         eq("woman 41 % at 45 = obese", ScaleInsight.fatNorm(41, false, 45, n5).sector(), 4, 0);
@@ -827,9 +843,10 @@ public final class ScaleSim {
             w.append(x.titleBg).append('|');
         }
         ok("woman: obese + kg to normal (" + w + ")", w.indexOf("Високи мазнини: −") >= 0);
-        // 88 kg at 41 %, the norm's edge 34 %: the weight falls with the fat → (36.08 − 29.92) / 0.66 = 9.3 kg
-        ok("woman: kg to normal counts the weight falling too (9.3, not 6.2)", w.indexOf("−9.3 кг") >= 0);
-        ok("woman: water", w.indexOf("Хидратация под нормата") >= 0);
+        // 88 kg at 41 %, the norm's edge at 45 (Gallagher's equation, BMI 25) 34.1 %: the weight falls with the fat →
+        // (36.08 − 30.04) / 0.659 = 9.2 kg (not F − p·W = 6.0)
+        ok("woman: kg to normal counts the weight falling too (9.2, not 6.0)", w.indexOf("−9.2 кг") >= 0);
+        ok("woman: water % low from fat alone is not 'dehydrated'", w.indexOf("Хидратация") < 0);
         ok("woman: visceral", w.indexOf("Висцерални мазнини: 12") >= 0);
         ok("woman: baseline hint", w.indexOf("Измерване преди всяка") >= 0);
     }
@@ -1480,6 +1497,9 @@ public final class ScaleSim {
                         && !ScaleExplain.of(k, h, 5, true, 40, 175, false).isEmpty();
             }
             ok("explain: every value has a personal text (bg + en)", all9);
+            String pg = ScaleExplain.plain(ScaleExplain.of("page", h, 5, true, 40, 175, true));
+            System.out.println("  explain page: " + pg.replace('\n', ' ').substring(0, Math.min(260, pg.length())));
+            ok("explain: body age lists its parts", pg.contains("По мазнините") && pg.contains("По мускулите"));
         } catch (Exception x) {
             ok("explain " + x, false);
         }
@@ -1654,13 +1674,16 @@ public final class ScaleSim {
                 }
                 ok(n + ": skeletal / protein / bone / water never contradict the muscle", st.get("skel").equals(
                         st.get("muscle")) && st.get("prot").equals(st.get("muscle"))
-                        && st.get("bone").equals(st.get("muscle")) && st.get("water") == ScaleDetail.S_STD);
+                        && st.get("bone") == ScaleDetail.S_NONE && (st.get("water") == ScaleDetail.S_STD
+                        || st.get("water") == ScaleDetail.S_NONE));
                 for (ScaleDetail.Metric x : ScaleDetail.metrics(e, male, age, h, true)) {
                     if (x.norm != null && x.status >= 0 && java.util.Arrays.asList("muscle", "skel", "lean", "prot",
                             "bone", "water", "obes").contains(x.key)) {
                         int sec = x.norm.sector();
-                        boolean agree = x.key.equals("obes") || x.key.equals("water")
-                                ? ScaleDetail.M_BOTH[sec] == x.status : ScaleDetail.M_MORE[sec] == x.status;
+                        boolean agree = x.key.equals("water") ? new int[] {ScaleDetail.S_GOOD, ScaleDetail.S_GOOD,
+                                ScaleDetail.S_STD, ScaleDetail.S_HIGH, ScaleDetail.S_VERY_HIGH}[sec] == x.status
+                                : x.key.equals("obes") ? ScaleDetail.M_BOTH[sec] == x.status
+                                : ScaleDetail.M_MORE[sec] == x.status;
                         ok(n + ": tile " + x.key + " bar agrees with its status", agree);
                     }
                 }
@@ -1676,6 +1699,88 @@ public final class ScaleSim {
                 ok(n + " " + x, false);
             }
         }
+    }
+
+    /** The principles by sex, age and input (1.1.643-ai). */
+    static void audit643() throws Exception {
+        String[] n5 = {"a", "b", "c", "d", "e"};
+        double[] z20 = {17.3, 252.0, 234.0, 221.0, 232.0}, z100 = {15.7, 215.5, 199.5, 190.0, 200.0};
+        // 1. visceral: the same fat, a woman ≈ half the man's grade before 45, ¾ after 55
+        ScaleProtocol.Reading r = reading(70, Double.NaN, z20, z100);
+        ScaleBody vm = ScaleBody.withFat(r, true, 35, 165, 35), vf = ScaleBody.withFat(r, false, 35, 165, 35),
+                vo = ScaleBody.withFat(r, false, 60, 165, 35);
+        System.out.println("  visceral at 70 kg / 35 %: man " + vm.visceral + ", woman 35 " + vf.visceral + ", woman 60 "
+                + vo.visceral);
+        ok("visceral: a woman of 35 with 35 % is not 'high' (" + vf.visceral + ")", vf.visceral < 10);
+        ok("visceral: woman ≈ half the man's", Math.abs(vf.visceral - vm.visceral * 0.5) <= 1);
+        ok("visceral: after menopause more", vo.visceral > vf.visceral);
+        eq("visceral factor 50", ScaleBody.visceralSex(false, 50), 0.625, 1e-9);
+        // 2. water: judged by the measured split
+        org.json.JSONObject wm = new org.json.JSONObject();
+        wm.put("water", 50.0);
+        org.json.JSONArray a20 = new org.json.JSONArray(), a100 = new org.json.JSONArray();
+        for (int i = 0; i < 5; i++) {
+            a20.put(z20[i]);
+            a100.put(z100[i]);
+        }
+        wm.put("z20", a20);
+        wm.put("z100", a100);
+        double ecw = ScaleDetail.ecwPct(wm);
+        ScaleInsight.Norm wn = ScaleInsight.waterNorm(wm, true, n5);
+        ok("water: typical split → balanced (ECW " + r1(ecw) + ")", wn.sector() == 2 && ecw >= 36 && ecw <= 39);
+        org.json.JSONObject wx = new org.json.JSONObject(wm.toString());
+        org.json.JSONArray hi100 = new org.json.JSONArray();
+        for (int i = 0; i < 5; i++) {
+            hi100.put(z20[i] * 0.97);
+        }
+        wx.put("z100", hi100);
+        ok("water: swelling → raised (" + r1(ScaleDetail.ecwPct(wx)) + ")", ScaleInsight.waterNorm(wx, true, n5).sector() >= 3);
+        wx.put("f1", 1);
+        ok("water: one frequency → no verdict", ScaleInsight.waterNorm(wx, true, n5).sector() < 0);
+        // 3. subcutaneous follows the fat's verdict (65-year-old man at 24 %: fat normal → subc normal)
+        org.json.JSONObject sm = comp(80, 24, 40);
+        sm.put("subc", (24 * -0.0002 + 0.72) * 24);
+        int fatSt = -1, subSt = -2;
+        for (ScaleDetail.Row x : ScaleDetail.rows(sm, true, 65, 175)) {
+            if (x.key.equals("fat")) fatSt = x.status;
+            if (x.key.equals("subc")) subSt = x.status;
+        }
+        ok("subc = fat's verdict (65 y man, 24 %)", fatSt == subSt && fatSt == ScaleDetail.S_STD);
+        for (ScaleDetail.Metric x : ScaleDetail.metrics(sm, true, 65, 175, true)) {
+            if (x.key.equals("subc")) ok("subc tile = fat's verdict", x.status == ScaleDetail.S_STD);
+        }
+        // 4. Gallagher by equation: the table to ±0.6, no jump on a birthday
+        eq("Gallagher ♂30 BMI 25", ScaleInsight.gallagher(true, 30, 25), 20, 0.6);
+        eq("Gallagher ♂50 BMI 30", ScaleInsight.gallagher(true, 50, 30), 28, 0.6);
+        eq("Gallagher ♀70 BMI 18.5", ScaleInsight.gallagher(false, 70, 18.5), 24, 0.6);
+        eq("Gallagher ♀30 BMI 30", ScaleInsight.gallagher(false, 30, 30), 39, 0.6);
+        double j = ScaleInsight.fatNorm(21, true, 40, n5).edges[3] - ScaleInsight.fatNorm(21, true, 39, n5).edges[3];
+        ok("fat norm: no jump on the 40th birthday (" + r1(j) + ")", j > 0 && j < 0.2);
+        // 6. under 18: values, no verdicts
+        org.json.JSONObject km = comp(60, 30, 40);
+        boolean none = true;
+        for (ScaleDetail.Row x : ScaleDetail.rows(km, false, 15, 165)) none &= x.status == ScaleDetail.S_NONE;
+        ok("under 18: no verdicts in the report", none);
+        boolean noBars = true;
+        for (ScaleDetail.Metric x : ScaleDetail.metrics(km, false, 15, 165, true)) noBars &= x.norm == null;
+        ok("under 18: no bars in the analysis", noBars);
+        ok("under 18: fat not placed", ScaleInsight.fatNorm(30, false, 15, n5).sector() < 0);
+        ok("under 18: no healthy-weight target", Double.isNaN(ScaleDetail.control(km, false, 15, 165).target));
+        org.json.JSONArray kh = new org.json.JSONArray();
+        kh.put(km);
+        boolean noBody = true;
+        for (ScaleInsight.Advice x : ScaleInsight.advice(kh, 0, false, 15, 165)) noBody &= x.kind != ScaleInsight.K_BODY;
+        ok("under 18: no body advice", noBody);
+        ok("adult 18", ScaleInsight.fatNorm(30, false, 18, n5).sector() >= 0);
+        // 7. men: a lean-rich body is judged by the impedance, not by its weight
+        ScaleProtocol.Reading heavy = reading(95, Double.NaN, z20, z100);
+        double res = ScaleModel.r50(z20, z100);
+        double sun = 100 * (95 - ScaleModel.ffmSun(true, 180, 95, res)) / 95;
+        double ffmi = ScaleModel.ffmSun(true, 180, 95, res) / (1.8 * 1.8);
+        double got = ScaleModel.fatPct(heavy, true, 35, 180);
+        System.out.println("  man 180 cm / 95 kg, FFMI " + r1(ffmi) + ": Sun " + r1(sun) + " %, WLA25 "
+                + r1(ScaleBody.of(heavy, true, 35, 180).fatPct) + " %, model " + r1(got) + " %");
+        ok("muscular man: model = Sun (FFMI ≥ 21)", ffmi < 21 || Math.abs(got - sun) < 1e-9);
     }
 
     public static void main(String[] a) throws Exception {
@@ -1696,6 +1801,7 @@ public final class ScaleSim {
         misc();
         insight();
         population();
+        audit643();
         System.out.println((fails == 0 ? "OK" : "FAILED") + " scale-sim: " + (checks - fails) + "/" + checks);
         if (fails > 0) {
             System.exit(1);

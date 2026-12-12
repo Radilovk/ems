@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 2871
+    .line 2870
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2872
+    .line 2871
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$ExportMenu;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
-    .line 2873
+    .line 2872
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$ExportMenu;->name:Ljava/lang/String;
 
-    .line 2874
+    .line 2873
     return-void
 .end method
 
@@ -47,20 +47,20 @@
     .registers 15
 
     .prologue
-    .line 2878
+    .line 2877
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 2879
+    .line 2878
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$ExportMenu;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
     iget-object v5, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->a:Landroid/app/Activity;
 
-    .line 2880
+    .line 2879
     invoke-static {v5}, Lcom/isaigu/gymapp/widget/XemsUi;->card(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v6
 
-    .line 2881
+    .line 2880
     const-string v0, "\u0418\u0437\u043f\u0440\u0430\u0442\u0438 \u043d\u0430 \u043a\u043b\u0438\u0435\u043d\u0442\u0430"
 
     const-string v1, "Send to the client"
@@ -81,7 +81,7 @@
 
     invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 2882
+    .line 2881
     const-string v0, "\u041f\u043e\u0434\u0440\u0435\u0434\u0435\u043d\u043e \u0438\u0437\u043f\u0440\u0430\u0432\u0435\u043d\u043e \u2014 \u0437\u0430 \u0442\u0435\u043b\u0435\u0444\u043e\u043d."
 
     const-string v1, "Laid out upright \u2014 for a phone."
@@ -100,7 +100,7 @@
 
     move-result-object v0
 
-    .line 2884
+    .line 2883
     const/4 v1, 0x2
 
     invoke-static {v5, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -109,7 +109,7 @@
 
     invoke-virtual {v6, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2885
+    .line 2884
     const/4 v0, 0x2
 
     new-array v7, v0, [[Ljava/lang/String;
@@ -166,7 +166,7 @@
 
     aput-object v1, v7, v0
 
-    .line 2886
+    .line 2885
     array-length v8, v7
 
     const/4 v0, 0x0
@@ -178,17 +178,17 @@
 
     aget-object v9, v7, v4
 
-    .line 2887
+    .line 2886
     invoke-static {v5}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v10
 
-    .line 2888
+    .line 2887
     const/16 v0, 0x10
 
     invoke-virtual {v10, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 2889
+    .line 2888
     const/4 v0, 0x0
 
     aget-object v0, v9, v0
@@ -207,7 +207,7 @@
 
     const/high16 v2, 0x42f00000    # 120.0f
 
-    .line 2890
+    .line 2889
     invoke-static {v5, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v2
@@ -216,10 +216,10 @@
 
     invoke-direct {v1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 2889
+    .line 2888
     invoke-virtual {v10, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2891
+    .line 2890
     const/4 v0, 0x0
 
     move v3, v0
@@ -229,7 +229,7 @@
 
     if-ge v3, v0, :cond_fb
 
-    .line 2892
+    .line 2891
     const/4 v0, 0x1
 
     if-ne v3, v0, :cond_e2
@@ -238,7 +238,7 @@
 
     move v2, v0
 
-    .line 2893
+    .line 2892
     :goto_9c
     if-eqz v2, :cond_e5
 
@@ -252,19 +252,19 @@
 
     move-object v1, v0
 
-    .line 2894
+    .line 2893
     :goto_a7
     if-eqz v2, :cond_ef
 
     const/4 v0, 0x2
 
-    .line 2893
+    .line 2892
     :goto_aa
     invoke-static {v5, v1, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->button(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
 
     move-result-object v1
 
-    .line 2895
+    .line 2894
     const-string v0, "img"
 
     const/4 v11, 0x1
@@ -288,7 +288,7 @@
     :goto_c2
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 2897
+    .line 2896
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, 0x0
@@ -303,7 +303,7 @@
 
     invoke-direct {v0, v2, v11, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 2898
+    .line 2897
     const/high16 v2, 0x41000000    # 8.0f
 
     invoke-static {v5, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -312,17 +312,17 @@
 
     iput v2, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 2899
+    .line 2898
     invoke-virtual {v10, v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2891
+    .line 2890
     add-int/lit8 v0, v3, 0x1
 
     move v3, v0
 
     goto :goto_94
 
-    .line 2892
+    .line 2891
     :cond_e2
     const/4 v0, 0x0
 
@@ -330,7 +330,7 @@
 
     goto :goto_9c
 
-    .line 2893
+    .line 2892
     :cond_e5
     const-string v0, "\u041a\u0440\u0430\u0442\u044a\u043a"
 
@@ -344,13 +344,13 @@
 
     goto :goto_a7
 
-    .line 2894
+    .line 2893
     :cond_ef
     const/4 v0, 0x0
 
     goto :goto_aa
 
-    .line 2896
+    .line 2895
     :cond_f1
     new-instance v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$ShareHtml;
 
@@ -362,7 +362,7 @@
 
     goto :goto_c2
 
-    .line 2901
+    .line 2900
     :cond_fb
     const/16 v0, 0xc
 
@@ -372,14 +372,14 @@
 
     invoke-virtual {v6, v10, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2886
+    .line 2885
     add-int/lit8 v0, v4, 0x1
 
     move v4, v0
 
     goto/16 :goto_6a
 
-    .line 2903
+    .line 2902
     :cond_109
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$ExportMenu;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
@@ -395,6 +395,6 @@
 
     iput-object v1, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->exportPop:Landroid/widget/PopupWindow;
 
-    .line 2904
+    .line 2903
     return-void
 .end method

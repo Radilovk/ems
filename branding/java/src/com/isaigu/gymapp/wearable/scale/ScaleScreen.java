@@ -647,18 +647,18 @@ public final class ScaleScreen {
                             + "Скелетната мускулатура е в „Анализ“.",
                             "Soft lean mass — muscle together with its water, rated for the height. Skeletal muscle "
                                     + "is in \"Analysis\".");
-                    bars.add(ScaleInsight.muscleNorm(b.ffmi, male, names(
+                    bars.add(ScaleInsight.forAge(ScaleInsight.muscleNorm(b.ffmi, male, names(
                             new String[] {"много ниска", "ниска", "норма", "атлетична", "много висока"},
-                            new String[] {"very low", "low", "normal", "athletic", "very high"})));
+                            new String[] {"very low", "low", "normal", "athletic", "very high"})), age));
                 } else if ("water".equals(key)) {
                     title = tr("Вода", "Water");
-                    text = tr("Делът на водата в теглото. Ниската хидратация влошава провеждането на тока — "
-                            + "препоръчва се вода преди тренировката.",
-                            "The share of water in the weight. Low hydration impairs current conduction — water before "
-                                    + "the session is advised.");
-                    bars.add(ScaleInsight.waterNorm(m != null ? m.optDouble("water", Double.NaN) : Double.NaN, male,
-                            names(new String[] {"много ниско", "ниско", "норма", "високо", "много високо"},
-                                    new String[] {"very low", "low", "normal", "high", "very high"})));
+                    text = tr("Делът на водата в теглото. Оценката е по разпределението ѝ: колко е извън клетките "
+                            + "(норма до 39 %) — при повече има подуване или задръжка. Процентът от теглото пада "
+                            + "просто с повече мазнини, без тялото да е обезводнено.",
+                            "The share of water in the weight. It is judged by how it splits: how much is outside the "
+                                    + "cells (normal up to 39 %) — more means swelling or retention. The % of the "
+                                    + "weight falls merely with more fat, without dehydration.");
+                    bars.add(ScaleInsight.forAge(ScaleInsight.waterNorm(m, male, names(ScaleInsight.WATER_BG, ScaleInsight.WATER_EN)), age));
                 } else if ("age".equals(key)) {
                     title = tr("Възраст на тялото", "Body age");
                     text = tr("Възрастта, на която съответстват мускулатурата и мазнините, според референтни DXA данни. "
@@ -674,9 +674,9 @@ public final class ScaleScreen {
                             + "телосложението се базира на състава на тялото.",
                             "BMI only relates weight to height and does not tell muscle from fat. The build is rated "
                                     + "from body composition.");
-                    bars.add(ScaleInsight.bmiNorm(m != null ? m.optDouble("bmi", Double.NaN) : Double.NaN, names(
+                    bars.add(ScaleInsight.forAge(ScaleInsight.bmiNorm(m != null ? m.optDouble("bmi", Double.NaN) : Double.NaN, names(
                             new String[] {"много нисък", "нисък", "норма", "висок ИТМ", "много висок ИТМ"},
-                            new String[] {"very low", "low", "normal", "high BMI", "very high BMI"})));
+                            new String[] {"very low", "low", "normal", "high BMI", "very high BMI"})), age));
                 } else if ("ready".equals(key)) {
                     title = tr("Готовност за тренировка", "Training readiness");
                     text = tr("Състоянието на тъканите спрямо личната база на клиента. При непълно възстановяване "
@@ -710,24 +710,24 @@ public final class ScaleScreen {
                         String[] zn = {tr("Торс", "Trunk"), tr("Лява ръка", "Left arm"), tr("Дясна ръка", "Right arm"),
                                 tr("Ляв крак", "Left leg"), tr("Десен крак", "Right leg")};
                         barTitles.add(zn[z] + (selected < 0 ? tr(" · най-слаба зона", " · weakest zone") : ""));
-                        bars.add(ScaleInsight.zoneNorm(mus[z], names(
+                        bars.add(ScaleInsight.forAge(ScaleInsight.zoneNorm(mus[z], names(
                                 new String[] {"много ниска", "ниска", "норма", "над нормата", "много висока"},
-                                new String[] {"very low", "low", "normal", "above", "very high"})));
+                                new String[] {"very low", "low", "normal", "above", "very high"})), age));
                     }
                 } else if ("body".equals(key)) {
                     title = tr("Телосложение", "Build");
                     text = tr("Мускулна маса и мазнини, оценени поотделно спрямо ръста.",
                             "Muscle mass and fat, each rated for the height.");
                     barTitles.add(tr("Мускулна маса", "Muscle mass"));
-                    bars.add(ScaleInsight.muscleNorm(b.ffmi, male, names(
+                    bars.add(ScaleInsight.forAge(ScaleInsight.muscleNorm(b.ffmi, male, names(
                             new String[] {"много ниска", "ниска", "норма", "атлетична", "много висока"},
-                            new String[] {"very low", "low", "normal", "athletic", "very high"})));
+                            new String[] {"very low", "low", "normal", "athletic", "very high"})), age));
                     barTitles.add(tr("Мазнини", "Fat"));
                     bars.add(ScaleInsight.fatNorm(fat, male, age, names(FAT_N, FAT_E)));
                     barTitles.add(tr("Висцерални мазнини", "Visceral fat"));
-                    bars.add(ScaleInsight.visceralNorm(m != null ? m.optDouble("visc", Double.NaN) : Double.NaN,
+                    bars.add(ScaleInsight.forAge(ScaleInsight.visceralNorm(m != null ? m.optDouble("visc", Double.NaN) : Double.NaN,
                             names(new String[] {"много ниски", "ниски", "норма", "високи", "много високи"},
-                                    new String[] {"very low", "low", "normal", "high", "very high"})));
+                                    new String[] {"very low", "low", "normal", "high", "very high"})), age));
                 } else if ("reach".equals(key)) {
                     title = tr("Проводимост по канали", "Conductivity per channel");
                     text = tr("Подкожните мазнини намаляват тока, който достига до мускула. Стойностите са спрямо "
@@ -751,9 +751,9 @@ public final class ScaleScreen {
                     if (metric == M_FAT) {
                         bars.add(ScaleInsight.fatNorm(fat, male, age, names(FAT_N, FAT_E)));
                     } else if (metric == M_MUSCLE) {
-                        bars.add(ScaleInsight.muscleNorm(b.ffmi, male, names(
+                        bars.add(ScaleInsight.forAge(ScaleInsight.muscleNorm(b.ffmi, male, names(
                                 new String[] {"много ниска", "ниска", "норма", "атлетична", "много висока"},
-                                new String[] {"very low", "low", "normal", "athletic", "very high"})));
+                                new String[] {"very low", "low", "normal", "athletic", "very high"})), age));
                     } else if (metric == M_AGE) {
                         bars.add(ScaleInsight.ageNorm(b.physicalAge, age, names(
                                 new String[] {"много по-ниска", "по-ниска", "отговаря", "по-висока", "много по-висока"},
@@ -898,15 +898,14 @@ public final class ScaleScreen {
                     {tr("Мазнини", "Body fat"), Double.isNaN(fatV) ? "—" : one(fatV) + " %",
                             ScaleInsight.fatNorm(fatV, male, age, fatN)},
                     {tr("Мускулна маса", "Muscle mass"), m != null ? one(m.optDouble("muscle")) + tr(" кг", " kg") : "—",
-                            ScaleInsight.muscleNorm(b.ffmi, male, names(
+                            ScaleInsight.forAge(ScaleInsight.muscleNorm(b.ffmi, male, names(
                             new String[] {"много ниска", "ниска", "норма", "атлетична", "много висока"},
-                            new String[] {"very low", "low", "normal", "athletic", "very high"}))},
+                            new String[] {"very low", "low", "normal", "athletic", "very high"})), age)},
                     {tr("Вода", "Water"), m != null ? one(m.optDouble("water")) + " %" : "—",
-                            ScaleInsight.waterNorm(m != null ? m.optDouble("water", Double.NaN) : Double.NaN,
-                            male, five)},
+                            ScaleInsight.forAge(ScaleInsight.waterNorm(m, male, names(ScaleInsight.WATER_BG, ScaleInsight.WATER_EN)), age)},
                     {tr("Висцерални мазнини", "Visceral fat"), m != null ? String.valueOf(m.optInt("visc")) : "—",
-                            ScaleInsight.visceralNorm(m != null ? m.optDouble("visc", Double.NaN) : Double.NaN,
-                            five)}};
+                            ScaleInsight.forAge(ScaleInsight.visceralNorm(m != null ? m.optDouble("visc", Double.NaN) : Double.NaN,
+                            five), age)}};
             for (int r = 0; r < 2; r++) {
                 LinearLayout line = XemsUi.horizontal(a);
                 line.setGravity(Gravity.TOP);

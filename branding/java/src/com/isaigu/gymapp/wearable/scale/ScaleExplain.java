@@ -85,6 +85,13 @@ public final class ScaleExplain {
         return String.valueOf(Math.round(v * 10) / 10.0);
     }
 
+    /** One part of body age in years, bounded as the whole is (span · tanh) so a part never reads absurd. */
+    static String partAge(double years, int passport) {
+        double d = years - passport;
+        return String.valueOf(Math.round(Math.max(ScaleInsight.MIN_AGE,
+                passport + ScaleInsight.AGE_SPAN * Math.tanh(d / ScaleInsight.AGE_SPAN))));
+    }
+
     static String n0(double v) {
         return String.valueOf(Math.round(v));
     }
@@ -616,14 +623,21 @@ public final class ScaleExplain {
             double pa = c.b.physicalAge;
             you.append(c.t("Тялото ви отговаря на " + n0(pa) + " г. при реални " + c.age + ". ",
                     "Your body matches " + n0(pa) + " at an actual " + c.age + ". "));
-            you.append(c.t("Смята се от мускулите (" + (c.st("muscle") == ScaleDetail.S_GOOD ? "над средното — подмладява"
-                            : c.low("muscle") ? "под нормата — състарява" : "в нормата") + "), мазнините ("
-                            + (c.high("fat") ? "над нормата — състаряват" : "в нормата или под нея")
-                            + ")" + (Double.isNaN(c.b.restHr) ? "" : " и пулса в покой") + ". ",
-                    "It comes from muscle (" + (c.st("muscle") == ScaleDetail.S_GOOD ? "above average — younger"
-                            : c.low("muscle") ? "below the norm — older" : "normal") + "), fat ("
-                            + (c.high("fat") ? "above the norm — older" : "normal or under") + ")"
-                            + (Double.isNaN(c.b.restHr) ? "" : " and resting heart rate") + ". "));
+            ScaleInsight.Body pb = c.b;
+            you.append(c.t("Това е възрастта, на която хората обикновено имат такова тяло. ",
+                    "That is the age at which people usually have such a body. "));
+            if (!Double.isNaN(pb.ageFromFat)) {
+                you.append(c.t("По мазнините: " + partAge(pb.ageFromFat, c.age) + ". ",
+                        "By fat: " + partAge(pb.ageFromFat, c.age) + ". "));
+            }
+            if (!Double.isNaN(pb.ageFromMuscle)) {
+                you.append(c.t("По мускулите на ръцете и краката: " + partAge(pb.ageFromMuscle, c.age) + ". ",
+                        "By arm and leg muscle: " + partAge(pb.ageFromMuscle, c.age) + ". "));
+            }
+            if (!Double.isNaN(pb.ageFromHeart)) {
+                you.append(c.t("По пулса в покой: " + partAge(pb.ageFromHeart, c.age) + ". ",
+                        "By resting pulse: " + partAge(pb.ageFromHeart, c.age) + ". "));
+            }
         } else {
             ScaleDetail.Control ct = ScaleDetail.control(c.m, c.male, c.age, c.h);
             you.append(c.t("Оценката е " + n0(c.v("score")) + " от 100. Започва от 80; ",

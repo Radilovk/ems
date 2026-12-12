@@ -838,9 +838,7 @@
     .line 182
     const-string v2, "nw"
 
-    const-wide/high16 v4, 0x7ff8000000000000L    # Double.NaN
-
-    invoke-static {v4, v5, p2, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->waterNorm(DZ[Ljava/lang/String;)Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;
+    invoke-static {v0, p2, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->waterNorm(Lorg/json/JSONObject;Z[Ljava/lang/String;)Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;
 
     move-result-object v1
 
@@ -857,7 +855,7 @@
 
     move-result-object v1
 
-    if-eqz v1, :cond_10a
+    if-eqz v1, :cond_108
 
     .line 184
     const-string v1, "segMus"
@@ -875,14 +873,14 @@
     invoke-virtual {v3, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     .line 186
-    :cond_10a
+    :cond_108
     const-string v1, "segFat"
 
     invoke-virtual {v0, v1}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object v1
 
-    if-eqz v1, :cond_121
+    if-eqz v1, :cond_11f
 
     .line 187
     const-string v1, "segFat"
@@ -900,7 +898,7 @@
     invoke-virtual {v3, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     .line 190
-    :cond_121
+    :cond_11f
     invoke-static {v0, p2, p3, p4}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->ofNormal(Lorg/json/JSONObject;ZII)[[D
 
     move-result-object v0
@@ -918,7 +916,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_149
+    if-nez v1, :cond_147
 
     .line 192
     const-string v1, "zm"
@@ -947,7 +945,7 @@
     invoke-virtual {v3, v1, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     .line 195
-    :cond_149
+    :cond_147
     return-object v3
 .end method
 

@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 2231
+    .line 2230
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2232
+    .line 2231
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Find;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
-    .line 2233
+    .line 2232
     return-void
 .end method
 
@@ -44,32 +44,32 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 2237
+    .line 2236
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 2238
+    .line 2237
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Find;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->a:Landroid/app/Activity;
 
-    .line 2239
+    .line 2238
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Find;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->link:Lcom/isaigu/gymapp/wearable/scale/ScaleLink;
 
     if-nez v1, :cond_f
 
-    .line 2278
+    .line 2277
     :goto_e
     return-void
 
-    .line 2242
+    .line 2241
     :cond_f
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->locationState(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 2243
+    .line 2242
     const-string v3, "no permission"
 
     invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -84,7 +84,7 @@
 
     if-lt v3, v4, :cond_33
 
-    .line 2244
+    .line 2243
     const/4 v1, 0x2
 
     new-array v1, v1, [Ljava/lang/String;
@@ -105,7 +105,7 @@
 
     goto :goto_e
 
-    .line 2248
+    .line 2247
     :cond_33
     const-string v3, "switched off"
 
@@ -115,7 +115,7 @@
 
     if-eqz v1, :cond_48
 
-    .line 2250
+    .line 2249
     :try_start_3b
     new-instance v1, Landroid/content/Intent;
 
@@ -129,13 +129,13 @@
 
     goto :goto_e
 
-    .line 2252
+    .line 2251
     :catch_46
     move-exception v0
 
     goto :goto_e
 
-    .line 2256
+    .line 2255
     :cond_48
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Find;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
@@ -145,12 +145,12 @@
 
     move-result-object v5
 
-    .line 2257
+    .line 2256
     new-instance v6, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v6, v0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    .line 2258
+    .line 2257
     const-string v0, "\u041a\u043e\u0439 \u0435 \u043a\u0430\u043d\u0442\u0430\u0440\u044a\u0442?"
 
     const-string v1, "Which one is the scale?"
@@ -161,14 +161,14 @@
 
     invoke-virtual {v6, v0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
-    .line 2259
+    .line 2258
     invoke-interface {v5}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
 
     if-eqz v0, :cond_92
 
-    .line 2260
+    .line 2259
     const-string v0, "\u0422\u0430\u0431\u043b\u0435\u0442\u044a\u0442 \u043d\u0435 \u0447\u0443\u0432\u0430 \u043d\u0438\u0449\u043e \u043f\u043e Bluetooth. \u0421\u0442\u044a\u043f\u0435\u0442\u0435 \u043d\u0430 \u043a\u0430\u043d\u0442\u0430\u0440\u0430, \u0437\u0430 \u0434\u0430 \u0441\u0435 \u0441\u044a\u0431\u0443\u0434\u0438, \u0438 \u043d\u0430\u0442\u0438\u0441\u043d\u0435\u0442\u0435 \u201e\u041e\u0431\u043d\u043e\u0432\u0438\u201c."
 
     const-string v1, "The tablet hears nothing over Bluetooth. Step on the scale to wake it, then tap Refresh."
@@ -179,7 +179,7 @@
 
     invoke-virtual {v6, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
-    .line 2275
+    .line 2274
     :goto_71
     const-string v0, "\u041e\u0431\u043d\u043e\u0432\u0438"
 
@@ -195,7 +195,7 @@
 
     invoke-virtual {v6, v0, v1}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
-    .line 2276
+    .line 2275
     const-string v0, "\u0417\u0430\u0442\u0432\u043e\u0440\u0438"
 
     const-string v1, "Close"
@@ -208,12 +208,12 @@
 
     invoke-virtual {v6, v0, v1}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
-    .line 2277
+    .line 2276
     invoke-virtual {v6}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     goto/16 :goto_e
 
-    .line 2263
+    .line 2262
     :cond_92
     invoke-interface {v5}, Ljava/util/List;->size()I
 
@@ -221,7 +221,7 @@
 
     new-array v7, v0, [Ljava/lang/String;
 
-    .line 2264
+    .line 2263
     invoke-interface {v5}, Ljava/util/List;->size()I
 
     move-result v0
@@ -230,25 +230,25 @@
 
     move v1, v2
 
-    .line 2265
+    .line 2264
     :goto_9f
     array-length v0, v7
 
     if-ge v1, v0, :cond_127
 
-    .line 2266
+    .line 2265
     invoke-interface {v5, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Seen;
 
-    .line 2267
+    .line 2266
     iget-object v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Seen;->mac:Ljava/lang/String;
 
     aput-object v3, v8, v1
 
-    .line 2268
+    .line 2267
     iget v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Seen;->rssi:I
 
     const/16 v4, -0x3c
@@ -263,7 +263,7 @@
 
     move-result-object v3
 
-    .line 2270
+    .line 2269
     :goto_ba
     new-instance v9, Ljava/lang/StringBuilder;
 
@@ -311,7 +311,7 @@
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Seen;->mac:Ljava/lang/String;
 
-    .line 2271
+    .line 2270
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -336,14 +336,14 @@
 
     aput-object v0, v7, v1
 
-    .line 2265
+    .line 2264
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0
 
     goto :goto_9f
 
-    .line 2268
+    .line 2267
     :cond_103
     iget v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$Seen;->rssi:I
 
@@ -351,7 +351,7 @@
 
     if-le v3, v4, :cond_112
 
-    .line 2269
+    .line 2268
     const-string v3, "\u0431\u043b\u0438\u0437\u043e"
 
     const-string v4, "close"
@@ -373,7 +373,7 @@
 
     goto :goto_ba
 
-    .line 2270
+    .line 2269
     :cond_11b
     const-string v4, ""
 
@@ -390,7 +390,7 @@
 
     goto :goto_cf
 
-    .line 2273
+    .line 2272
     :cond_127
     new-instance v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Picked;
 

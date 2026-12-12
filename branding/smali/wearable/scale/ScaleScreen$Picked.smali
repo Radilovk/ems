@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 2285
+    .line 2284
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2286
+    .line 2285
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Picked;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
-    .line 2287
+    .line 2286
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Picked;->macs:[Ljava/lang/String;
 
-    .line 2288
+    .line 2287
     return-void
 .end method
 
@@ -47,7 +47,7 @@
     .registers 6
 
     .prologue
-    .line 2292
+    .line 2291
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Picked;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->link:Lcom/isaigu/gymapp/wearable/scale/ScaleLink;
@@ -62,7 +62,7 @@
 
     if-ge p2, v0, :cond_35
 
-    .line 2293
+    .line 2292
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Picked;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->link:Lcom/isaigu/gymapp/wearable/scale/ScaleLink;
@@ -73,7 +73,7 @@
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->pick(Ljava/lang/String;)V
 
-    .line 2294
+    .line 2293
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Picked;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->find:Landroid/widget/TextView;
@@ -82,7 +82,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 2295
+    .line 2294
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Picked;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->a:Landroid/app/Activity;
@@ -101,10 +101,10 @@
 
     move-result-object v0
 
-    .line 2296
+    .line 2295
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 2298
+    .line 2297
     :cond_35
     return-void
 .end method

@@ -514,13 +514,11 @@ public final class ScaleInsight {
                     + sm.optDouble(ScaleProtocol.LEFT_LEG, 0) + sm.optDouble(ScaleProtocol.RIGHT_LEG, 0)) / h2;
         }
         int pa = m.optInt("pa", 0);
-        if (pa >= 18) {
-            b.ageFromMuscle = pa - YEARS_PER_SD * zMuscle(b.almi, male, pa);
-            b.ageFromFat = pa + YEARS_PER_SD * zFat(b.fmi, male, pa);
-        }
         b.restHr = m.optDouble("rhr", Double.NaN);
-        if (pa >= 18 && !Double.isNaN(b.restHr)) {
-            b.ageFromHeart = pa + YEARS_PER_SD * zHeart(b.restHr, male, pa);
+        if (pa >= 18) {
+            b.ageFromMuscle = muscleAge(b.almi, male, pa);
+            b.ageFromFat = fatAge(b.fmi, male, pa);
+            b.ageFromHeart = heartAge(b.restHr, male, pa);
         }
         double shown = m.optDouble("pag", Double.NaN);
         b.physicalAge = !Double.isNaN(shown) ? shown : physicalAge(b.almi, b.fmi, b.restHr, male, pa);
@@ -535,42 +533,114 @@ public final class ScaleInsight {
     }
 
     /**
-     * Physical age from one weigh-in: where the client stands among people of their own (passport) age, said in
-     * years. z = the client's ALMI and FMI against the median and spread of their age group (DXA, 3 327 adults,
-     * Imboden 2017: ALMI by quartiles, FMI on a log scale — it is skewed), muscle up and fat down count young,
-     * half each; {@link #YEARS_PER_SD} years per standard deviation, at most {@link #AGE_SPAN}. NaN without a
-     * passport age (18+) or fat.
-     * <p>Not the inverse of the medians by age (until 1.1.300-ai): they are almost flat — women's ALMI falls
-     * 0.01 kg/m² a year while people of one age differ by ~1 kg/m² — so 0.1 kg/m² of measuring noise became years.
-     * Against the spread of one's own age group the same noise is ~0.1 SD → a few months.
+     * Body age (1.1.642-ai, owner: "the body age is not computed right"): the age at which people typically have
+     * this body — not the client's rank among people of their own age. Until 1.1.641 it was passport − 4 y × z
+     * against the own age group (peer spread): a body typical of 45 read 27.6 at a passport of 25 and 64 at 65,
+     * and obesity at 35 (FMI 13) added only +1.9 y, because the peers' spread is wide and the peers are themselves
+     * overweight. Now each part is turned into years by how fast that part changes with age:
+     * <ul>
+     * <li><b>Fat</b> ({@link #fatAge}) — the inverse of the median FMI by age (Imboden 2017 DXA), where it climbs
+     * faster than {@link #FAT_RATE}; elsewhere (the plateau after 45–55, past 75) at that rate — the medians'
+     * average climb from 25 to 55 (men ln(8.7/5.0)/30, women ln(11.3/6.6)/30 ≈ 1.8 % a year).</li>
+     * <li><b>Muscle</b> ({@link #muscleAge}) — ALMI against the median of the passport age, at
+     * {@link #MUSCLE_RATE} a year: the longitudinal loss of muscle (Mitchell 2012: 0.4–1 %/y, faster with age).
+     * The cross-sectional medians fall only 0.1–0.3 %/y (survivors), so inverting them turned noise into decades.</li>
+     * <li><b>Heart</b> ({@link #heartAge}) — the resting pulse's z against sex and age, 4 y per SD (no age curve:
+     * the resting pulse barely moves with age, it marks fitness).</li>
+     * </ul>
+     * Combined: fat and muscle 0.4 each, heart 0.2 (re-weighted to what was measured), then softly bounded to
+     * ±{@link #AGE_SPAN} years of the passport ({@code span · tanh(Δ / span)}) and never under 18.
+     * NaN without a passport age (18+) or fat.
      */
     public static double physicalAge(double almi, double fmi, boolean male, int passport) {
         return physicalAge(almi, fmi, Double.NaN, male, passport);
     }
 
-    /**
-     * With the heart: the client's typical resting HR against their sex and age (NHANES 1999–2008, 35 302 adults
-     * without HR-changing illness or medicine; a lower pulse counts young — 10 bpm ≈ 1 SD, and +10 bpm carries
-     * +9 % all-cause mortality, Zhang 2016) as a third part: muscle, fat and heart a third each. NaN HR → muscle
-     * and fat half each, as before.
-     */
+    /** With the resting heart rate (NaN = not measured). */
     public static double physicalAge(double almi, double fmi, double restHr, boolean male, int passport) {
         if (passport < 18 || Double.isNaN(fmi) || fmi <= 0) {
             return Double.NaN;
         }
-        double sum = -zFat(fmi, male, passport);
-        int n = 1;
-        double za = zMuscle(almi, male, passport);
-        if (!Double.isNaN(za)) {
-            sum += za;
-            n++;
+        double[] ages = {fatAge(fmi, male, passport), muscleAge(almi, male, passport),
+                heartAge(restHr, male, passport)};
+        double[] w = {W_FAT, W_MUSCLE, W_HEART};
+        double sum = 0, ws = 0;
+        for (int i = 0; i < 3; i++) {
+            if (!Double.isNaN(ages[i])) {
+                sum += w[i] * (ages[i] - passport);
+                ws += w[i];
+            }
         }
-        double zh = zHeart(restHr, male, passport);
-        if (!Double.isNaN(zh)) {
-            sum -= zh;
-            n++;
+        double d = sum / ws;
+        return Math.max(MIN_AGE, passport + AGE_SPAN * Math.tanh(d / AGE_SPAN));
+    }
+
+    /** The age whose median FMI this is (see {@link #physicalAge}); unbounded. NaN without FMI. */
+    public static double fatAge(double fmi, boolean male, int passport) {
+        if (Double.isNaN(fmi) || fmi <= 0) {
+            return Double.NaN;
         }
-        return passport - Math.max(-AGE_SPAN, Math.min(AGE_SPAN, YEARS_PER_SD * sum / n));
+        return onCurve(Math.log(fmi), male ? FMI_M_P50 : FMI_F_P50, passport, FAT_RATE, 1);
+    }
+
+    /** The age at which a typical body would have lost down to this ALMI; unbounded. NaN without ALMI. */
+    public static double muscleAge(double almi, boolean male, int passport) {
+        if (Double.isNaN(almi) || almi <= 0) {
+            return Double.NaN;
+        }
+        return onCurve(Math.log(almi), male ? ALMI_M_P50 : ALMI_F_P50, passport, MUSCLE_RATE, -1);
+    }
+
+    /** The resting pulse in years: passport + 4 y per SD above the median for sex and age. NaN without a pulse. */
+    public static double heartAge(double restHr, boolean male, int passport) {
+        double z = zHeart(restHr, male, passport);
+        return Double.isNaN(z) ? Double.NaN : passport + HEART_YEARS_PER_SD * z;
+    }
+
+    /**
+     * The age at which the reference curve reaches {@code logV}. The curve: the log medians by decade, each
+     * decade's slope (in the ageing direction {@code sign}: +1 rises with age, −1 falls) at least {@code floor}
+     * per year; below 25 the first decade's slope, past 75 the floor. Anchored at the passport's own median, so a
+     * median body is its passport age, and the years come from the ageing rate, not from the peers' spread.
+     */
+    static double onCurve(double logV, double[] med, int passport, double floor, int sign) {
+        int n = AGES.length;
+        double[] s = new double[n + 1];
+        for (int i = 1; i < n; i++) {
+            s[i] = Math.max(floor, sign * (Math.log(med[i]) - Math.log(med[i - 1])) / (AGES[i] - AGES[i - 1]));
+        }
+        s[0] = s[1];
+        s[n] = floor;
+        double target = g(passport, s) + sign * (logV - Math.log(atAge(med, passport)));
+        // invert g (piecewise linear, rising)
+        double g0 = g(AGES[0], s);
+        if (target <= g0) {
+            return AGES[0] + (target - g0) / s[0];
+        }
+        for (int i = 1; i < n; i++) {
+            double gi = g(AGES[i], s);
+            if (target <= gi) {
+                return AGES[i - 1] + (target - g(AGES[i - 1], s)) / s[i];
+            }
+        }
+        return AGES[n - 1] + (target - g(AGES[n - 1], s)) / s[n];
+    }
+
+    /** The integral of the slopes from 25 to {@code a} (negative below 25). */
+    static double g(double a, double[] s) {
+        int n = AGES.length;
+        if (a <= AGES[0]) {
+            return (a - AGES[0]) * s[0];
+        }
+        double sum = 0;
+        for (int i = 1; i < n; i++) {
+            double hi = Math.min(a, AGES[i]);
+            sum += (hi - AGES[i - 1]) * s[i];
+            if (a <= AGES[i]) {
+                return sum;
+            }
+        }
+        return sum + (a - AGES[n - 1]) * s[n];
     }
 
     /** Resting HR's z against sex and age (quartiles by NHANES age group); NaN outside 35–120 bpm. */
@@ -640,10 +710,16 @@ public final class ScaleInsight {
             FMI_F_P75 = {8.2, 11.9, 12.8, 14.4, 14.3, 12.8};
     /** Interquartile range of a normal distribution in SDs. */
     static final double IQR_SD = 1.349;
-    /** Years per SD (2 SD — the top or bottom ~2 % of one's age group — reaches the 8-year limit). */
-    static final double YEARS_PER_SD = 4;
-    /** Physical age stays within this many years of the passport. */
-    static final double AGE_SPAN = 8;
+    /** Fat: the medians' average climb 25 → 55 in log FMI per year (men 0.0184, women 0.0179). */
+    static final double FAT_RATE = 0.018;
+    /** Muscle: the longitudinal loss of limb muscle per year (Mitchell 2012: 0.4–1 %/y; ~10 % per decade). */
+    static final double MUSCLE_RATE = 0.01;
+    /** The resting pulse: years per SD of one's sex and age. */
+    static final double HEART_YEARS_PER_SD = 4;
+    static final double W_FAT = 0.4, W_MUSCLE = 0.4, W_HEART = 0.2;
+    /** Body age stays softly within this many years of the passport (span · tanh). */
+    static final double AGE_SPAN = 15;
+    static final double MIN_AGE = 18;
 
     // ================================================================ norms: a 5-sector scale per value
 
@@ -697,20 +773,40 @@ public final class ScaleInsight {
     }
 
     /**
-     * Body fat % by sex and age: the healthy range (Gallagher et al. 2000, Am J Clin Nutr 72:694 — from DXA and
-     * four-compartment models, by BMI 18.5–25 equivalence) in the middle; below it lean down to essential fat
-     * (men 5 %, women 12 %); above it "overweight", then "obese".
+     * Body fat % by sex and age: the healthy range of Gallagher et al. 2000 (Am J Clin Nutr 72:694 — DXA and
+     * four-compartment models), from their own equation, so the norm moves smoothly with age (1.1.643-ai: the
+     * 20–39 / 40–59 / 60–79 table jumped 3 points on the 40th and 60th birthday):
+     * %BF = 64.5 − 848/BMI + 0.079·age − 16.4·sex + 0.05·sex·age + 39.0·sex/BMI (sex 1 = man), at BMI 18.5 (lean
+     * edge), 25 (overweight) and 30 (obese) — the table's values to ±0.5 point. Age clamped to the study's 20–79.
+     * Below the healthy range lean down to essential fat (men 5 %, women 12 %). Under 18 the adult norm does not
+     * apply: the value is not placed (no verdict, {@link #adult}); the edges stay for drawing.
      */
     public static Norm fatNorm(double fatPct, boolean male, int age, String[] names) {
-        double[] e;
-        if (male) {
-            e = age < 40 ? new double[] {0, 5, 8, 20, 25, 40} : age < 60 ? new double[] {0, 5, 11, 22, 28, 42}
-                    : new double[] {0, 5, 13, 25, 30, 44};
-        } else {
-            e = age < 40 ? new double[] {0, 12, 21, 33, 39, 50} : age < 60 ? new double[] {0, 12, 23, 34, 40, 52}
-                    : new double[] {0, 12, 24, 36, 42, 54};
+        double lo = gallagher(male, age, 18.5), mid = gallagher(male, age, 25), hi = gallagher(male, age, 30);
+        double[] e = {0, male ? 5 : 12, lo, mid, hi, hi + (male ? 14.5 : 11.5)};
+        return norm(e, LESS, names, adult(age) ? fatPct : Double.NaN, " %", 1, "Gallagher 2000 · AJCN");
+    }
+
+    /** Gallagher 2000's body fat % at this BMI, sex and age (white adults; age 20–79). */
+    static double gallagher(boolean male, int age, double bmi) {
+        double a = Math.max(20, Math.min(79, age)), s = male ? 1 : 0;
+        return 64.5 - 848 / bmi + 0.079 * a - 16.4 * s + 0.05 * s * a + 39.0 * s / bmi;
+    }
+
+    /**
+     * The adult norms (Gallagher 20+, Janssen 18+, WHO BMI, FFMI, EWGSOP2, the vendors' tables) hold from 18: a
+     * younger client's values are shown without a verdict (1.1.643-ai). An unknown age (≤ 0) counts as adult.
+     */
+    public static boolean adult(int age) {
+        return age <= 0 || age >= 18;
+    }
+
+    /** The same norm without the client's place on it when the adult norms do not apply (under 18). */
+    public static Norm forAge(Norm n, int age) {
+        if (!adult(age)) {
+            n.value = Double.NaN;
         }
-        return norm(e, LESS, names, fatPct, " %", 1, "Gallagher 2000 · AJCN");
+        return n;
     }
 
     /**
@@ -723,11 +819,38 @@ public final class ScaleInsight {
         return norm(e, MORE, names, ffmi, "", 1, "FFMI · Schutz 2002 · Kelly 2009 (NHANES)");
     }
 
-    /** Body water % of the weight: men 50–65, women 45–60 (adult reference ranges of BIA / dilution). */
-    public static Norm waterNorm(double waterPct, boolean male, String[] names) {
-        double[] e = male ? new double[] {35, 45, 50, 65, 70, 80} : new double[] {30, 40, 45, 60, 65, 75};
-        return norm(e, BOTH, names, waterPct, " %", 1, "BIA reference ranges");
+    /**
+     * Water (1.1.643-ai). Its amount is 0.733 × the fat-free mass (Wang 1999), so as % of the weight it only
+     * mirrors fat, and as a share of the lean it is 73 % by construction — neither can say "dehydrated". What the
+     * scale does measure about water is how it splits: the extracellular share from the two frequencies
+     * ({@link ScaleDetail#ecwPct}, InBody's normal 36–39 %). So the bar is in water % of the weight and the client's
+     * place on it is the extracellular share's: up to 39 % in balance, above it fluid outside the cells (swelling
+     * after a hard session, retention, or cells that lost water). One frequency: no split → no verdict.
+     */
+    public static Norm waterNorm(JSONObject m, boolean male, String[] names) {
+        double water = m != null ? m.optDouble("water", Double.NaN) : Double.NaN;
+        double ecw = ScaleDetail.ecwPct(m);
+        String[] nm = names;
+        if (Double.isNaN(water) || Double.isNaN(ecw)) {
+            double[] e = male ? new double[] {35, 45, 50, 65, 70, 80} : new double[] {30, 40, 45, 60, 65, 75};
+            return norm(e, WATER, nm, Double.NaN, " %", 1, "Wang 1999 · без разделяне на водата");
+        }
+        // the bar in water % of the weight, banded so that the value sits where its extracellular share sits
+        double[] f = new double[6];
+        for (int i = 0; i < 6; i++) {
+            f[i] = water * ECW_EDGES[i] / ecw;
+        }
+        return norm(f, WATER, nm, water, " %", 1, "Hanai · InBody 36–39 % извънклетъчна");
     }
+
+    /** The water bar's words: the extracellular share's sectors. */
+    public static final String[] WATER_BG = {"отлично", "добре", "в баланс", "задържане", "подуване"};
+    public static final String[] WATER_EN = {"excellent", "good", "balanced", "retention", "swelling"};
+
+    /** The extracellular share's bands (%): very well · well · balanced · raised · high. */
+    static final double[] ECW_EDGES = {33, 35, 36, 39, 40, 43};
+    /** Water: a low extracellular share is fine (well-hydrated cells); raised / high is fluid outside the cells. */
+    static final int[] WATER = {0xFF10B981, 0xFF22C55E, 0xFF22C55E, 0xFFF59E0B, 0xFFEF4444};
 
     /** Physical age against the passport: ±3 years is "as the age", younger is good, older is not. */
     public static Norm ageNorm(double physical, int passport, String[] names) {
@@ -844,13 +967,17 @@ public final class ScaleInsight {
                     "Тялото е възстановено след последната тренировка.", "Ready for full intensity",
                     "The body has recovered from the last session."));
         }
-        // 2. water
-        Norm wn = waterNorm(m.optDouble("water", Double.NaN), male, n5);
-        if (wn.sector() >= 0 && wn.sector() <= 1) {
-            out.add(new Advice(1, K_HABIT, TONE_WARN, "Хидратация под нормата",
-                    "Вода " + f1(wn.value) + " %. Препоръчват се 0,5 л вода един час преди тренировката.",
-                    "Hydration below normal",
-                    "Water " + f1(wn.value) + " %. 0.5 l of water an hour before the session is advised."));
+        // 2. water: fluid outside the cells (the measured split, waterNorm) — not "% of the weight", which only
+        // mirrors fat (an obese body was told "hydration below normal")
+        Norm wn = waterNorm(m, male, n5);
+        if (wn.sector() >= 3) {
+            double ecw = ScaleDetail.ecwPct(m);
+            out.add(new Advice(1, K_TODAY, TONE_WARN, "Повече вода извън клетките",
+                    "Извънклетъчната вода е " + f1(ecw) + " % (норма до 39 %): подуване след тежка тренировка, "
+                            + "задръжка на течности или клетки, загубили вода. Вода преди тренировката и по-лек старт.",
+                    "More water outside the cells",
+                    "Extracellular water is " + f1(ecw) + " % (normal up to 39 %): swelling after a hard session, "
+                            + "fluid retention or cells that lost water. Water before the session and an easier start."));
         }
         // 3. fat
         Norm fn = fatNorm(fat, male, age, n5);
@@ -973,6 +1100,14 @@ public final class ScaleInsight {
                         "Препоръчват се повече белтък и силова програма; при отслабване — по-умерен дефицит.",
                         "Muscle mass: −" + f1(-dm) + " kg", "More protein and a strength program; when losing "
                                 + "weight, a more moderate deficit."));
+            }
+        }
+        if (!adult(age)) {
+            // under 18 the body verdicts rest on adult norms: keep only today's (readiness, water split)
+            for (java.util.Iterator<Advice> it = out.iterator(); it.hasNext(); ) {
+                if (it.next().kind == K_BODY) {
+                    it.remove();
+                }
             }
         }
         Collections.sort(out, new ByPrio());

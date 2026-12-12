@@ -113,34 +113,34 @@
 
     const-wide/high16 v6, 0x4038000000000000L    # 24.0
 
-    .line 216
+    .line 231
     const/16 v4, 0xa
 
     if-ge p0, v4, :cond_b
 
-    .line 226
+    .line 241
     :goto_a
     return p0
 
-    .line 220
+    .line 235
     :cond_b
     if-eqz p3, :cond_48
 
-    .line 221
+    .line 236
     const-wide/high16 v4, 0x402c000000000000L    # 14.0
 
     cmpg-double v4, p1, v4
 
     if-gez v4, :cond_15
 
-    .line 226
+    .line 241
     :cond_13
     :goto_13
     add-int/2addr p0, v0
 
     goto :goto_a
 
-    .line 221
+    .line 236
     :cond_15
     const-wide/high16 v4, 0x4033000000000000L    # 19.0
 
@@ -210,7 +210,7 @@
 
     goto :goto_13
 
-    .line 223
+    .line 238
     :cond_48
     cmpg-double v4, p1, v6
 
@@ -270,7 +270,7 @@
 
     goto :goto_13
 
-    .line 224
+    .line 239
     :cond_77
     const-wide v0, 0x4046800000000000L    # 45.0
 
@@ -584,12 +584,12 @@
 
     cmpl-double v4, v4, v14
 
-    if-lez v4, :cond_493
+    if-lez v4, :cond_49c
 
     .line 148
     cmpg-double v4, v6, v8
 
-    if-gtz v4, :cond_3fe
+    if-gtz v4, :cond_407
 
     .line 149
     const/4 v4, 0x2
@@ -617,7 +617,7 @@
 
     cmpg-double v6, v6, v14
 
-    if-gtz v6, :cond_3fb
+    if-gtz v6, :cond_404
 
     :goto_ce
     add-double/2addr v4, v8
@@ -634,12 +634,12 @@
 
     cmpl-double v6, v6, v14
 
-    if-lez v6, :cond_490
+    if-lez v6, :cond_499
 
     .line 157
     cmpg-double v6, v10, v12
 
-    if-gtz v6, :cond_41f
+    if-gtz v6, :cond_428
 
     .line 158
     const/4 v6, 0x4
@@ -667,7 +667,7 @@
 
     cmpg-double v10, v10, v14
 
-    if-gtz v10, :cond_41c
+    if-gtz v10, :cond_425
 
     :goto_f6
     add-double v10, v6, v12
@@ -680,7 +680,7 @@
 
     cmpg-double v12, v4, v12
 
-    if-gez v12, :cond_48c
+    if-gez v12, :cond_495
 
     const/4 v4, 0x2
 
@@ -708,7 +708,7 @@
 
     cmpg-double v4, v8, v4
 
-    if-gez v4, :cond_488
+    if-gez v4, :cond_491
 
     const/4 v4, 0x1
 
@@ -736,7 +736,7 @@
 
     cmpg-double v4, v10, v4
 
-    if-gez v4, :cond_484
+    if-gez v4, :cond_48d
 
     const/4 v4, 0x4
 
@@ -764,7 +764,7 @@
 
     cmpg-double v4, v6, v4
 
-    if-gez v4, :cond_481
+    if-gez v4, :cond_48a
 
     const/4 v4, 0x3
 
@@ -906,7 +906,7 @@
 
     cmpg-double v14, v12, v14
 
-    if-gez v14, :cond_47d
+    if-gez v14, :cond_486
 
     const/4 v12, 0x2
 
@@ -934,7 +934,7 @@
 
     cmpg-double v12, v10, v12
 
-    if-gez v12, :cond_47a
+    if-gez v12, :cond_483
 
     const/4 v10, 0x1
 
@@ -962,7 +962,7 @@
 
     cmpg-double v10, v8, v10
 
-    if-gez v10, :cond_477
+    if-gez v10, :cond_480
 
     const/4 v8, 0x4
 
@@ -1016,7 +1016,7 @@
 
     move-result v8
 
-    if-nez v8, :cond_43b
+    if-nez v8, :cond_444
 
     .line 179
     const-wide v8, 0x3fb1912556d19dedL    # 0.068621
@@ -1204,6 +1204,16 @@
 
     add-double/2addr v4, v6
 
+    move/from16 v0, p14
+
+    move/from16 v1, p13
+
+    invoke-static {v0, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleBody;->visceralSex(ZI)D
+
+    move-result-wide v6
+
+    mul-double/2addr v4, v6
+
     double-to-int v4, v4
 
     .line 201
@@ -1385,13 +1395,13 @@
     return-object p0
 
     .line 150
-    :cond_3fb
+    :cond_404
     neg-double v4, v4
 
     goto/16 :goto_ce
 
     .line 152
-    :cond_3fe
+    :cond_407
     const/4 v4, 0x1
 
     aget-wide v4, p1, v4
@@ -1417,28 +1427,28 @@
 
     cmpg-double v8, v8, v14
 
-    if-gtz v8, :cond_41a
+    if-gtz v8, :cond_423
 
-    :goto_415
+    :goto_41e
     add-double v8, v4, v6
 
     move-wide v4, v6
 
     goto/16 :goto_cf
 
-    :cond_41a
+    :cond_423
     neg-double v4, v4
 
-    goto :goto_415
+    goto :goto_41e
 
     .line 159
-    :cond_41c
+    :cond_425
     neg-double v6, v6
 
     goto/16 :goto_f6
 
     .line 161
-    :cond_41f
+    :cond_428
     const/4 v6, 0x3
 
     aget-wide v6, p1, v6
@@ -1464,20 +1474,20 @@
 
     cmpg-double v12, v12, v14
 
-    if-gtz v12, :cond_439
+    if-gtz v12, :cond_442
 
-    :goto_436
+    :goto_43f
     add-double/2addr v6, v10
 
     goto/16 :goto_f9
 
-    :cond_439
+    :cond_442
     neg-double v6, v6
 
-    goto :goto_436
+    goto :goto_43f
 
     .line 185
-    :cond_43b
+    :cond_444
     const-wide v8, 0x3fb999999999999aL    # 0.1
 
     const-wide v10, 0x3fe1ae72da122fadL    # 0.552545
@@ -1521,47 +1531,47 @@
 
     goto/16 :goto_2e1
 
-    :cond_477
+    :cond_480
     move-wide v12, v8
 
     goto/16 :goto_252
 
-    :cond_47a
+    :cond_483
     move-wide v14, v10
 
     goto/16 :goto_235
 
-    :cond_47d
+    :cond_486
     move-wide/from16 v16, v12
 
     goto/16 :goto_218
 
-    :cond_481
+    :cond_48a
     move-wide v4, v6
 
     goto/16 :goto_16f
 
-    :cond_484
+    :cond_48d
     move-wide/from16 v18, v10
 
     goto/16 :goto_153
 
-    :cond_488
+    :cond_491
     move-wide/from16 v20, v8
 
     goto/16 :goto_135
 
-    :cond_48c
+    :cond_495
     move-wide/from16 v22, v4
 
     goto/16 :goto_117
 
-    :cond_490
+    :cond_499
     move-wide v6, v12
 
     goto/16 :goto_f9
 
-    :cond_493
+    :cond_49c
     move-wide v4, v6
 
     goto/16 :goto_cf
@@ -2128,6 +2138,56 @@
     goto :goto_4
 .end method
 
+.method static visceralSex(ZI)D
+    .registers 10
+
+    .prologue
+    .line 223
+    if-eqz p0, :cond_5
+
+    .line 224
+    const-wide/high16 v0, 0x3ff0000000000000L    # 1.0
+
+    .line 227
+    :goto_4
+    return-wide v0
+
+    .line 226
+    :cond_5
+    const/16 v0, 0x2d
+
+    const/16 v1, 0x37
+
+    invoke-static {v1, p1}, Ljava/lang/Math;->min(II)I
+
+    move-result v1
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    int-to-double v0, v0
+
+    .line 227
+    const-wide/high16 v2, 0x3fe0000000000000L    # 0.5
+
+    const-wide/high16 v4, 0x3fd0000000000000L    # 0.25
+
+    const-wide v6, 0x4046800000000000L    # 45.0
+
+    sub-double/2addr v0, v6
+
+    mul-double/2addr v0, v4
+
+    const-wide/high16 v4, 0x4024000000000000L    # 10.0
+
+    div-double/2addr v0, v4
+
+    add-double/2addr v0, v2
+
+    goto :goto_4
+.end method
+
 .method public static withFat(Lcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;ZIID)Lcom/isaigu/gymapp/wearable/scale/ScaleBody;
     .registers 24
 
@@ -2307,7 +2367,7 @@
     .registers 5
 
     .prologue
-    .line 231
+    .line 246
     iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleBody;->weightKg:D
 
     iget-wide v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleBody;->skeletalPct:D

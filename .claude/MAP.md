@@ -109,7 +109,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/ble-sim/snoop_decode.py` (306L) — Decode a Xiaomi Band 9/10 session (Bluetooth Classic / SPP) from an Android btsnoop_hci.log.
 - `scripts/ble-sim/spp_band.py` (391L) — Xiaomi Band 9/10 simulator over Bluetooth Classic (SPP) — written for the XEMS test, independent of the Java client. By…
 - `scripts/ble-sim/test_snoop_decode.py` (77L) — Offline test for snoop_decode.py: builds a btsnoop log (v2 auth + encrypted workout-like command, ACL split in two frag…
-- `scripts/bluetens/BluetensSim.java` (768L) — Offline test of the Bluetens module (no Android, no pad): the real BluetensShell talks to a simulated pad that answers …
+- `scripts/bluetens/BluetensSim.java` (853L) — Offline test of the Bluetens module (no Android, no pad): the real BluetensShell talks to a simulated pad that answers …
 - `scripts/bluetens/import-vendor.py` (137L) — Bluetens programs → branding/bluetens/programs.json (shipped as assets/xems/bluetens.json by apply-exercise-assets.py).
 - `scripts/bluetens/lok.py` (243L) — Bluetens .lok program format — parse, build, time estimate (reference for a future Java port).
 - `scripts/bluetens/run.sh` (17L) — Offline test of the Bluetens module: the real BluetensShell / BluetensLok / BluetensPrograms / BluetensProgram
@@ -458,13 +458,13 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `BluetensFace.java` (325L, compile:music-sync*,wearable) — The Bluetens pads as a face device (docs/xems-face.md §9): up to three devices, each on its own site of the procedure (…
 - `BluetensLibrary.java` (231L, compile:music-sync*,wearable) — The Bluetens app's programs inside XEMS (owner, 2026-10-14: "every program of the native Bluetens app, by body part — n…
 - `BluetensLink.java` (396L, compile:music-sync*,wearable) — One Bluetens pad over BLE for as long as the Bluetens screen is open: connect, notify on FFE1, then hand the bytes to {…
-- `BluetensLok.java` (276L, compile:music-sync*,wearable) — The Bluetens program file (.lok) — pure Java, the same grammar and serialisation as the vendor app (see docs/xems-bluet…
+- `BluetensLok.java` (302L, compile:music-sync*,wearable) — The Bluetens program file (.lok) — pure Java, the same grammar and serialisation as the vendor app (see docs/xems-bluet…
 - `BluetensMini.java` (282L, compile:music-sync*,wearable) — The Bluetens window folded to a pill that floats over XEMS (owner, 2026-10-14: "minimised, Bluetens keeps working; XEMS…
 - `BluetensProgram.java` (272L, compile:music-sync*,wearable) — A Bluetens program the trainer makes (owner, 2026-10-13: "I want control over the parameters, with programs I create — …
 - `BluetensPrograms.java` (385L, compile:music-sync*,wearable) — XEMS's own programs for the Bluetens pads — built here, never copied from the vendor (docs/xems-bluetens.md).
 - `BluetensScan.java` (99L, compile:music-sync*,wearable) — Finds Bluetens pads while the screen is open ({@link BluetensAdvert} tells a pad); results on the main thread.
-- `BluetensScreen.java` (2111L, compile:music-sync*,wearable) — The Bluetens page (dock → "Bluetens"): a tool of its own, apart from the suit and its training — owner, 2026-10-13.
-- `BluetensShell.java` (967L, compile:music-sync*,wearable) — The conversation with one Bluetens pad — pure Java, no Android (the BLE link only moves bytes; the offline test drives …
+- `BluetensScreen.java` (2203L, compile:music-sync*,wearable) — The Bluetens page (dock → "Bluetens"): a tool of its own, apart from the suit and its training — owner, 2026-10-13.
+- `BluetensShell.java` (975L, compile:music-sync*,wearable) — The conversation with one Bluetens pad — pure Java, no Android (the BLE link only moves bytes; the offline test drives …
 - `BluetensStore.java` (78L, compile:music-sync*,wearable) — The trainer's own Bluetens programs on this tablet (prefs "xems_bluetens", key "progs": one line each).
 
 **wearable/face/** (`branding/java/src/com/isaigu/gymapp/wearable/face/`)
@@ -1169,7 +1169,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L94 ### In VR the ramp is out (owner, 2026-11-26, 1.1.582-ai)
   - L99 ## 1.1.583-ai — "Удар във VR": the hit's own settings (owner, 2026-11-26)
 
-`docs/xems-bluetens.md` (157L)
+`docs/xems-bluetens.md` (172L)
   - L1 # Bluetens — protocol and the XEMS module plan
   - L7 ## Device
   - L13 ## Transport
@@ -1178,7 +1178,8 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L49 ## Unsolicited lines
   - L53 ## In XEMS (1.1.431-ai) — a page of its own, apart from the suit (owner, 2026-10-13)
   - L139 ## Music on the pads — removed (1.1.635-ai)
-  - L153 ## Notes
+  - L153 ## The full session time, never the pad's (1.1.645-ai)
+  - L168 ## Notes
 
 `docs/xems-bodytech.md` (424L)
   - L1 # Bodytech suit in XEMS — plain training (1.1.351-ai)

@@ -25,6 +25,8 @@
 
 .field hideWarn:Ljava/lang/Runnable;
 
+.field lastStrength:I
+
 .field link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
 .field lock:Landroid/widget/TextView;
@@ -34,6 +36,8 @@
 .field name:Landroid/widget/TextView;
 
 .field plus:Landroid/widget/TextView;
+
+.field resuming:Z
 
 .field status:Landroid/widget/TextView;
 
@@ -47,7 +51,7 @@
     .registers 1
 
     .prologue
-    .line 114
+    .line 118
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

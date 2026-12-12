@@ -112,6 +112,9 @@ public final class BluetensShell {
     public boolean uploading;
     /** A running program is being replaced ({@link #swap}): a stop on the way is not the end of the session. */
     public boolean swapping;
+    /** The last stop came from the pad itself ({@code NOTIFY stop}: its file ended), not from ■ or an error. */
+    public boolean endedByPad;
+    long runSince;
 
     final List<Req> queue = new ArrayList<Req>();
     Req cur;
@@ -707,6 +710,8 @@ public final class BluetensShell {
                         }
                         boolean was = running;
                         running = true;
+                        endedByPad = false;
+                        runSince = System.currentTimeMillis();
                         strength = 1;
                         tickS = 0;
                         if (cur.swap) {
@@ -768,6 +773,9 @@ public final class BluetensShell {
             } catch (NumberFormatException ignored) {
             }
         } else if ("stop".equals(k)) {
+            endedByPad = true;                               // the file ran out on the pad (not ■, not a failure)
+            note("■ падът спря сам след " + (System.currentTimeMillis() - runSince) / 1000 + " s (файл " + runningFile
+                    + ")");
             setStopped();
             ev.onNotice(this, NOTICE_STOP);
         } else if ("noload".equals(k)) {

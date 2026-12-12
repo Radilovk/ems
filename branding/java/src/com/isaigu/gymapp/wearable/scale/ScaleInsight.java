@@ -773,20 +773,40 @@ public final class ScaleInsight {
     }
 
     /**
-     * Body fat % by sex and age: the healthy range (Gallagher et al. 2000, Am J Clin Nutr 72:694 — from DXA and
-     * four-compartment models, by BMI 18.5–25 equivalence) in the middle; below it lean down to essential fat
-     * (men 5 %, women 12 %); above it "overweight", then "obese".
+     * Body fat % by sex and age: the healthy range of Gallagher et al. 2000 (Am J Clin Nutr 72:694 — DXA and
+     * four-compartment models), from their own equation, so the norm moves smoothly with age (1.1.643-ai: the
+     * 20–39 / 40–59 / 60–79 table jumped 3 points on the 40th and 60th birthday):
+     * %BF = 64.5 − 848/BMI + 0.079·age − 16.4·sex + 0.05·sex·age + 39.0·sex/BMI (sex 1 = man), at BMI 18.5 (lean
+     * edge), 25 (overweight) and 30 (obese) — the table's values to ±0.5 point. Age clamped to the study's 20–79.
+     * Below the healthy range lean down to essential fat (men 5 %, women 12 %). Under 18 the adult norm does not
+     * apply: the value is not placed (no verdict, {@link #adult}); the edges stay for drawing.
      */
     public static Norm fatNorm(double fatPct, boolean male, int age, String[] names) {
-        double[] e;
-        if (male) {
-            e = age < 40 ? new double[] {0, 5, 8, 20, 25, 40} : age < 60 ? new double[] {0, 5, 11, 22, 28, 42}
-                    : new double[] {0, 5, 13, 25, 30, 44};
-        } else {
-            e = age < 40 ? new double[] {0, 12, 21, 33, 39, 50} : age < 60 ? new double[] {0, 12, 23, 34, 40, 52}
-                    : new double[] {0, 12, 24, 36, 42, 54};
+        double lo = gallagher(male, age, 18.5), mid = gallagher(male, age, 25), hi = gallagher(male, age, 30);
+        double[] e = {0, male ? 5 : 12, lo, mid, hi, hi + (male ? 14.5 : 11.5)};
+        return norm(e, LESS, names, adult(age) ? fatPct : Double.NaN, " %", 1, "Gallagher 2000 · AJCN");
+    }
+
+    /** Gallagher 2000's body fat % at this BMI, sex and age (white adults; age 20–79). */
+    static double gallagher(boolean male, int age, double bmi) {
+        double a = Math.max(20, Math.min(79, age)), s = male ? 1 : 0;
+        return 64.5 - 848 / bmi + 0.079 * a - 16.4 * s + 0.05 * s * a + 39.0 * s / bmi;
+    }
+
+    /**
+     * The adult norms (Gallagher 20+, Janssen 18+, WHO BMI, FFMI, EWGSOP2, the vendors' tables) hold from 18: a
+     * younger client's values are shown without a verdict (1.1.643-ai). An unknown age (≤ 0) counts as adult.
+     */
+    public static boolean adult(int age) {
+        return age <= 0 || age >= 18;
+    }
+
+    /** The same norm without the client's place on it when the adult norms do not apply (under 18). */
+    public static Norm forAge(Norm n, int age) {
+        if (!adult(age)) {
+            n.value = Double.NaN;
         }
-        return norm(e, LESS, names, fatPct, " %", 1, "Gallagher 2000 · AJCN");
+        return n;
     }
 
     /**
@@ -799,11 +819,38 @@ public final class ScaleInsight {
         return norm(e, MORE, names, ffmi, "", 1, "FFMI · Schutz 2002 · Kelly 2009 (NHANES)");
     }
 
-    /** Body water % of the weight: men 50–65, women 45–60 (adult reference ranges of BIA / dilution). */
-    public static Norm waterNorm(double waterPct, boolean male, String[] names) {
-        double[] e = male ? new double[] {35, 45, 50, 65, 70, 80} : new double[] {30, 40, 45, 60, 65, 75};
-        return norm(e, BOTH, names, waterPct, " %", 1, "BIA reference ranges");
+    /**
+     * Water (1.1.643-ai). Its amount is 0.733 × the fat-free mass (Wang 1999), so as % of the weight it only
+     * mirrors fat, and as a share of the lean it is 73 % by construction — neither can say "dehydrated". What the
+     * scale does measure about water is how it splits: the extracellular share from the two frequencies
+     * ({@link ScaleDetail#ecwPct}, InBody's normal 36–39 %). So the bar is in water % of the weight and the client's
+     * place on it is the extracellular share's: up to 39 % in balance, above it fluid outside the cells (swelling
+     * after a hard session, retention, or cells that lost water). One frequency: no split → no verdict.
+     */
+    public static Norm waterNorm(JSONObject m, boolean male, String[] names) {
+        double water = m != null ? m.optDouble("water", Double.NaN) : Double.NaN;
+        double ecw = ScaleDetail.ecwPct(m);
+        String[] nm = names;
+        if (Double.isNaN(water) || Double.isNaN(ecw)) {
+            double[] e = male ? new double[] {35, 45, 50, 65, 70, 80} : new double[] {30, 40, 45, 60, 65, 75};
+            return norm(e, WATER, nm, Double.NaN, " %", 1, "Wang 1999 · без разделяне на водата");
+        }
+        // the bar in water % of the weight, banded so that the value sits where its extracellular share sits
+        double[] f = new double[6];
+        for (int i = 0; i < 6; i++) {
+            f[i] = water * ECW_EDGES[i] / ecw;
+        }
+        return norm(f, WATER, nm, water, " %", 1, "Hanai · InBody 36–39 % извънклетъчна");
     }
+
+    /** The water bar's words: the extracellular share's sectors. */
+    public static final String[] WATER_BG = {"отлично", "добре", "в баланс", "задържане", "подуване"};
+    public static final String[] WATER_EN = {"excellent", "good", "balanced", "retention", "swelling"};
+
+    /** The extracellular share's bands (%): very well · well · balanced · raised · high. */
+    static final double[] ECW_EDGES = {33, 35, 36, 39, 40, 43};
+    /** Water: a low extracellular share is fine (well-hydrated cells); raised / high is fluid outside the cells. */
+    static final int[] WATER = {0xFF10B981, 0xFF22C55E, 0xFF22C55E, 0xFFF59E0B, 0xFFEF4444};
 
     /** Physical age against the passport: ±3 years is "as the age", younger is good, older is not. */
     public static Norm ageNorm(double physical, int passport, String[] names) {
@@ -920,13 +967,17 @@ public final class ScaleInsight {
                     "Тялото е възстановено след последната тренировка.", "Ready for full intensity",
                     "The body has recovered from the last session."));
         }
-        // 2. water
-        Norm wn = waterNorm(m.optDouble("water", Double.NaN), male, n5);
-        if (wn.sector() >= 0 && wn.sector() <= 1) {
-            out.add(new Advice(1, K_HABIT, TONE_WARN, "Хидратация под нормата",
-                    "Вода " + f1(wn.value) + " %. Препоръчват се 0,5 л вода един час преди тренировката.",
-                    "Hydration below normal",
-                    "Water " + f1(wn.value) + " %. 0.5 l of water an hour before the session is advised."));
+        // 2. water: fluid outside the cells (the measured split, waterNorm) — not "% of the weight", which only
+        // mirrors fat (an obese body was told "hydration below normal")
+        Norm wn = waterNorm(m, male, n5);
+        if (wn.sector() >= 3) {
+            double ecw = ScaleDetail.ecwPct(m);
+            out.add(new Advice(1, K_TODAY, TONE_WARN, "Повече вода извън клетките",
+                    "Извънклетъчната вода е " + f1(ecw) + " % (норма до 39 %): подуване след тежка тренировка, "
+                            + "задръжка на течности или клетки, загубили вода. Вода преди тренировката и по-лек старт.",
+                    "More water outside the cells",
+                    "Extracellular water is " + f1(ecw) + " % (normal up to 39 %): swelling after a hard session, "
+                            + "fluid retention or cells that lost water. Water before the session and an easier start."));
         }
         // 3. fat
         Norm fn = fatNorm(fat, male, age, n5);
@@ -1049,6 +1100,14 @@ public final class ScaleInsight {
                         "Препоръчват се повече белтък и силова програма; при отслабване — по-умерен дефицит.",
                         "Muscle mass: −" + f1(-dm) + " kg", "More protein and a strength program; when losing "
                                 + "weight, a more moderate deficit."));
+            }
+        }
+        if (!adult(age)) {
+            // under 18 the body verdicts rest on adult norms: keep only today's (readiness, water split)
+            for (java.util.Iterator<Advice> it = out.iterator(); it.hasNext(); ) {
+                if (it.next().kind == K_BODY) {
+                    it.remove();
+                }
             }
         }
         Collections.sort(out, new ByPrio());

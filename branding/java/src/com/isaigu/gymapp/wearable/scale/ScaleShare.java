@@ -215,10 +215,11 @@ public final class ScaleShare {
         String[] mus = bg ? new String[] {"много ниска", "ниска", "норма", "атлетична", "много висока"}
                 : new String[] {"very low", "low", "normal", "athletic", "very high"};
         h.append(bar(tr("Мазнини", "Body fat"), ScaleInsight.fatNorm(m.optDouble("fat", Double.NaN), male, age, fatN)));
-        h.append(bar(tr("Мускулна маса", "Muscle mass"), ScaleInsight.muscleNorm(b.ffmi, male, mus)));
-        h.append(bar(tr("Вода", "Water"), ScaleInsight.waterNorm(m.optDouble("water", Double.NaN), male, five)));
-        h.append(bar(tr("Висцерални мазнини", "Visceral fat"), ScaleInsight.visceralNorm(m.optDouble("visc", Double.NaN),
-                five)));
+        h.append(bar(tr("Мускулна маса", "Muscle mass"), ScaleInsight.forAge(ScaleInsight.muscleNorm(b.ffmi, male, mus), age)));
+        h.append(bar(tr("Вода", "Water"), ScaleInsight.forAge(ScaleInsight.waterNorm(m, male,
+                bg ? ScaleInsight.WATER_BG : ScaleInsight.WATER_EN), age)));
+        h.append(bar(tr("Висцерални мазнини", "Visceral fat"), ScaleInsight.forAge(ScaleInsight.visceralNorm(m.optDouble("visc", Double.NaN),
+                five), age)));
         h.append("</div></div>");
         if (full) {
             // what the weight is made of, then every value as a tile (tap = what it means)

@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 2146
+    .line 2145
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2147
+    .line 2146
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Start;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
-    .line 2148
+    .line 2147
     return-void
 .end method
 
@@ -42,7 +42,7 @@
     .registers 3
 
     .prologue
-    .line 2153
+    .line 2152
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Start;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
@@ -50,15 +50,15 @@
     :try_end_5
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_5} :catch_6
 
-    .line 2157
+    .line 2156
     :goto_5
     return-void
 
-    .line 2154
+    .line 2153
     :catch_6
     move-exception v0
 
-    .line 2155
+    .line 2154
     const-string v1, "ScaleScreen.start"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V

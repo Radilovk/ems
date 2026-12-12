@@ -173,7 +173,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/remove-ramp.py` (458L, build:L90) — Remove ramp UI and always send zero ramp bytes to the device.
 - `scripts/reorder-muscles.py` (84L, build:L49) — Reorder muscle group columns in train UI layouts (visual only, IDs unchanged).
 - `scripts/repo-map.py` (329L) — Token-cheap navigation for agents: generated repo map + per-file outline.
-- `scripts/scale-sim/ScaleSim.java` (1724L) — Offline test of the scale protocol and body composition against real captures published by the two MIT projects (sacoma…
+- `scripts/scale-sim/ScaleSim.java` (1811L) — Offline test of the scale protocol and body composition against real captures published by the two MIT projects (sacoma…
 - `scripts/scale-sim/run.sh` (14L) — Offline test of the body-composition scale (wearable/scale: protocol A + B, WLA25 body composition) on the JVM,
 - `scripts/serve-branding.sh` (15L) — Local web server for branding YAML maps and DEVELOPMENT.md reference.
 - `scripts/setup-android-toolchain.sh` (57L) — Java → smali toolchain without the Google Android SDK (cloud sessions: dl.google.com is blocked).
@@ -489,20 +489,20 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 **wearable/scale/** (`branding/java/src/com/isaigu/gymapp/wearable/scale/`)
 - `RestHrStore.java` (84L, compile:music-sync*,wearable) — The client's resting heart rate as it was measured on this tablet (prefs "xems_heart", key r&lt;userId&gt; = JSON array…
 - `ScaleAnalysis.java` (639L, compile:music-sync*,wearable) — "Анализ" — every value of a weigh-in, explorable (Fitdays' list of values is the checklist, not the design): <ul> <li><…
-- `ScaleBody.java` (234L, compile:music-sync*,wearable) — Body composition from one scale measurement — iCOMON's WLA25, the algorithm Fitdays uses for these scales, so the numbe…
-- `ScaleDetail.java` (1051L, compile:music-sync*,wearable) — The full report of one weigh-in, as the fitness apps list it — every value with its status word — plus the five zones a…
+- `ScaleBody.java` (249L, compile:music-sync*,wearable) — Body composition from one scale measurement — iCOMON's WLA25, the algorithm Fitdays uses for these scales, so the numbe…
+- `ScaleDetail.java` (1052L, compile:music-sync*,wearable) — The full report of one weigh-in, as the fitness apps list it — every value with its status word — plus the five zones a…
 - `ScaleExplain.java` (708L, compile:music-sync*,wearable) — What one value of a weigh-in means for THIS person — said for a wide audience, from the number itself, the other values…
-- `ScaleInsight.java` (1069L, compile:music-sync*,wearable) — What the scale's measurements mean for EMS — pure Java (docs/xems-scale.md "EMS use", docs/xems-ems-physiology.md §6): …
+- `ScaleInsight.java` (1128L, compile:music-sync*,wearable) — What the scale's measurements mean for EMS — pure Java (docs/xems-scale.md "EMS use", docs/xems-ems-physiology.md §6): …
 - `ScaleLefu.java` (744L, compile:music-sync*,wearable) — The Lefu 8-electrode scales ("Torre" protocol of Lefu's PPBluetoothKit; Unique Health app, package {@code com.lefu.xin}…
 - `ScaleLink.java` (1612L, compile:music-sync*,wearable) — The body-composition scale, straight over BLE (no Fitdays, no cloud), for as long as the page is open: find the scale w…
 - `ScaleLogSend.java` (89L, compile:music-sync*,wearable) — The scale's connection log to our server (POST /v1/devlog, kind "scale") when a scale page closes after a link that gav…
-- `ScaleModel.java` (458L, compile:music-sync*,wearable) — XEMS body model over the scale's impedances: sex-aware, and steady from one weigh-in to the next.
+- `ScaleModel.java` (466L, compile:music-sync*,wearable) — XEMS body model over the scale's impedances: sex-aware, and steady from one weigh-in to the next.
 - `ScaleProtocol.java` (408L, compile:music-sync*,wearable) — The ICOMON body-composition scale (Lepulse Lescale P1, Fitdays app) over BLE service FFB0, plaintext — pure Java, no ra…
-- `ScaleScreen.java` (2986L, compile:music-sync*,wearable) — The scale page of one client (client row → scale icon) — a full-screen work surface, landscape, two views behind one sw…
+- `ScaleScreen.java` (2985L, compile:music-sync*,wearable) — The scale page of one client (client row → scale icon) — a full-screen work surface, landscape, two views behind one sw…
 - `ScaleSenssun.java` (672L, compile:music-sync*,wearable) — The Senssun / MovingLife scale family (Senssun "Fat", IF_xx; Klausberg KB-7853 and the other scales sold for the Moving…
 - `ScaleSession.java` (207L, compile:music-sync*,wearable) — One measuring session = one time on the scale.
-- `ScaleShare.java` (483L, compile:music-sync*,wearable) — Sharing the scale's result from the summary: as an image (the sheet as it is on the screen, PNG) or as one HTML file th…
-- `ScaleSources.java` (546L, compile:music-sync*,wearable) — "Научна основа" — where every number of the scale module comes from, said plainly: each source with what we take from i…
+- `ScaleShare.java` (484L, compile:music-sync*,wearable) — Sharing the scale's result from the summary: as an image (the sheet as it is on the screen, PNG) or as one HTML file th…
+- `ScaleSources.java` (563L, compile:music-sync*,wearable) — "Научна основа" — where every number of the scale module comes from, said plainly: each source with what we take from i…
 - `ScaleStage.java` (768L, compile:music-sync*,wearable) — The measuring stage — what the client sees from "step on" to "done", one standing, no step-off: <ul> <li><b>Left</b> — …
 - `ScaleStore.java` (287L, compile:music-sync*,wearable) — The client's scale measurements on this tablet (prefs "xems_scale", key m&lt;userId&gt; = JSON array, oldest first, at …
 - `ScaleTest.java` (657L, compile:music-sync*,wearable) — The hidden test mode of the scale page (1.1.634-ai, owner: "a hidden test mode where I mark the situation — before / af…
@@ -1514,14 +1514,14 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L8 ## The rules
   - L28 ## Where
 
-`docs/xems-scale-audit.md` (62L)
+`docs/xems-scale-audit.md` (70L)
   - L1 # Одит на модула „Кантар“ (1.1.301-ai)
   - L11 ## 1. Процес на мерене (причините за оплакванията)
   - L24 ## 2. Формули
-  - L44 ## 3. UI / UX
-  - L57 ## 4. Какво да се провери на първото истинско мерене
+  - L52 ## 3. UI / UX
+  - L65 ## 4. Какво да се провери на първото истинско мерене
 
-`docs/xems-scale.md` (815L)
+`docs/xems-scale.md` (841L)
   - L1 # Body-composition scale (Lepulse Lescale P1) — direct BLE, no Fitdays
   - L47 ## Code (`branding/java/src/com/isaigu/gymapp/wearable/scale/`, compile:wearable)
   - L66 ## Senssun / MovingLife scales — Klausberg KB-7853 (1.1.306–307-ai, `ScaleSenssun`)
@@ -1544,17 +1544,18 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L522 ## State vs trait — why physical age jumped (1.1.300-ai)
   - L536 ## One session must be enough — per-value stability (1.1.301-ai)
   - L581 ## Body age = the age of a typical body like this (1.1.642-ai)
-  - L600 ## Owner's Fitdays report = test vector (1.1.288-ai)
-  - L607 ## Figures (1.1.288-ai)
-  - L612 ## Measuring — the stage and the session (1.1.301-ai, owner: "why does it make me step off?")
-  - L644 ## Scientific basis — "Научна основа" (1.1.298-ai, `ScaleSources`)
-  - L657 ## Result page (`ScaleScreen`) — two views
-  - L754 ## What the hardware is
-  - L765 ## Two verified open-source decoders (both MIT — portable to Java)
-  - L786 ## Measuring protocol (owner: no suit, thin clothes)
-  - L794 ## Validation path
-  - L799 ## Gemini / LLM
-  - L804 ## Licences of the ported code
+  - L600 ## Principles by sex, age and input (1.1.643-ai)
+  - L626 ## Owner's Fitdays report = test vector (1.1.288-ai)
+  - L633 ## Figures (1.1.288-ai)
+  - L638 ## Measuring — the stage and the session (1.1.301-ai, owner: "why does it make me step off?")
+  - L670 ## Scientific basis — "Научна основа" (1.1.298-ai, `ScaleSources`)
+  - L683 ## Result page (`ScaleScreen`) — two views
+  - L780 ## What the hardware is
+  - L791 ## Two verified open-source decoders (both MIT — portable to Java)
+  - L812 ## Measuring protocol (owner: no suit, thin clothes)
+  - L820 ## Validation path
+  - L825 ## Gemini / LLM
+  - L830 ## Licences of the ported code
 
 `docs/xems-server-spec.md` (287L)
   - L1 # XEMS сървър — задание за доразработка (лицензи, функции, обновяване)

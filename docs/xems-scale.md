@@ -597,6 +597,32 @@ muscle); man 35, FMI 13 → 47.5; owner's P1 report → 24 (fat 23, muscle 24; F
 The explanation (ⓘ) now lists the part ages: "По мазнините: … По мускулите: … По пулса: …".
 The vendor's `ScaleBody.bodyAge` (fat-% bands, stored `bage`) is kept only as the WLA25 replica; it is not shown.
 
+## Principles by sex, age and input (1.1.643-ai)
+Owner: "check every value — is any computed on a wrong principle, by sex, by age, by the input?" Found and fixed:
+1. **Visceral** — WLA25 feeds the grade with fat kg alone (no sex, no age): a woman 70 kg / 35 % read 10 "high", a
+   man 90 kg / 25 % 8 "normal". At the same total fat women carry ~½ the visceral fat of men (Lemieux 1993, CT),
+   after menopause ~½ again more (Toth 2000). `ScaleBody.visceralSex`: × 1 men, × 0.5 women ≤ 45 → × 0.75 at 55+
+   [D: the vendor grade taken as male-calibrated]. Sim: 70 kg / 35 % → man 10, woman 35 → 5, woman 60 → 7.
+2. **Water** — 0.733 × lean (Wang 1999), so its status ("hydration" = water / lean) was "normal" by construction,
+   and the summary's advice "hydration below normal" fired on % of the weight (= fat). Now the verdict is the
+   measured split: `ScaleInsight.waterNorm(m, …)` — a bar in water % banded so the value sits where its
+   extracellular share sits (36–39 % balanced, > 39 % retention / swelling; words `WATER_BG`); one frequency → no
+   verdict. Advice: "Повече вода извън клетките" only at ECW > 39 %.
+3. **Subcutaneous** — the vendor's fixed function of the fat % (≈ 0.72 ×) had its own sex-only bands (no age):
+   a man of 65 at 24 % read fat "normal", subcutaneous "high". Its status is now the fat's; the tile's bands are
+   the fat's Gallagher edges through the same function.
+4. **Fat norm** — Gallagher's 20–39 / 40–59 / 60–79 table jumped 3 points on the 40th / 60th birthday (and with it
+   the healthy weight, weight vs standard, zones, score). Now Gallagher's own equation
+   (64.5 − 848/BMI + 0.079·age − 16.4·sex + 0.05·sex·age + 39.0·sex/BMI) at BMI 18.5 / 25 / 30, age 20–79 —
+   the table to ±0.5 point, smooth.
+5. **Bone** — no BIA scale measures it (6.7 % of the lean): "Костна маса (оценка)", no bar, no verdict.
+6. **Under 18** — the adult norms (Gallagher 20+, Janssen 18+, WHO BMI, FFMI, EWGSOP2) do not apply: values only
+   (`ScaleInsight.adult`, `forAge`; no bars, no verdicts, no healthy-weight target, no body advice).
+7. **Men's fat** — the mean of Sun and WLA25, whose BMI term reads muscular men fatter: WLA25's weight ½ up to
+   FFMI 19 (by Sun's lean), fading to 0 at 21. Owner's vector unchanged (GEO makes Sun = WLA25 there).
+Correct as they were: Sun 2003 (sex), Janssen (sex, age), BMR / muscle from the lean, FFMI / FMI / ALMI by sex
+against young adults (EWGSOP2), healthy weight from the own lean, ECW, body type. `VERSION` 8 → histories rebuilt.
+
 ## Owner's Fitdays report = test vector (1.1.288-ai)
 Lescale P1, 02.10.2026, male 31, 175 cm, 81.4 kg; Z20 / Z100 (Ω) trunk 17.3 / 15.7, LA 252.0 / 215.5, RA 234.0 /
 199.5, LL 221.0 / 190.0, RL 232.0 / 200.0 — the P1 sends a **trunk** pair. With Fitdays' body fat (17.8 %) our

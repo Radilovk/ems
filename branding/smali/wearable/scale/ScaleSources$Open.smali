@@ -28,13 +28,13 @@
     .registers 2
 
     .prologue
-    .line 468
+    .line 485
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 469
+    .line 486
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleSources$Open;->a:Landroid/app/Activity;
 
-    .line 470
+    .line 487
     return-void
 .end method
 
@@ -44,15 +44,15 @@
     .registers 3
 
     .prologue
-    .line 474
+    .line 491
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 475
+    .line 492
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleSources$Open;->pop:Landroid/widget/PopupWindow;
 
     if-eqz v0, :cond_c
 
-    .line 477
+    .line 494
     :try_start_7
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleSources$Open;->pop:Landroid/widget/PopupWindow;
 
@@ -60,17 +60,17 @@
     :try_end_c
     .catch Ljava/lang/Throwable; {:try_start_7 .. :try_end_c} :catch_12
 
-    .line 481
+    .line 498
     :cond_c
     :goto_c
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleSources$Open;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleSources;->open(Landroid/app/Activity;)V
 
-    .line 482
+    .line 499
     return-void
 
-    .line 478
+    .line 495
     :catch_12
     move-exception v0
 

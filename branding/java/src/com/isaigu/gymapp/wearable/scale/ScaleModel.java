@@ -34,7 +34,7 @@ import org.json.JSONObject;
  */
 public final class ScaleModel {
     /** Stored measurements carry "v" = this; older ones are rebuilt from their raw impedances. */
-    public static final int VERSION = 7;
+    public static final int VERSION = 8;
     /** Segment sum → hand-to-foot resistance (owner's report: Sun 2003 = WLA25 17.0 % for him). */
     static final double GEO = 0.8736;
     /** Without a usable trunk reading (generation A): the trunk ≈ this share of arm + leg. */
@@ -160,7 +160,15 @@ public final class ScaleModel {
         if (v.fatFromScale) {
             return (sun + v.fatPct) / 2;
         }
-        return male ? (sun + v.fatPct) / 2 : sun;
+        if (!male) {
+            return sun;
+        }
+        // WLA25's regression has a BMI term (+10 kg at the same impedances → +9 % fat), so it reads muscular men
+        // fatter; it has no sex term either. Men: half WLA25 up to FFMI 19 (by Sun's lean), none from FFMI 21 —
+        // a heavy, lean-rich body is judged by the impedance, not by its weight (1.1.643-ai)
+        double ffmi = ffmSun(male, heightCm, w, res) / Math.pow(heightCm / 100.0, 2);
+        double k = 0.5 * clamp((21 - ffmi) / 2, 0, 1);
+        return (1 - k) * sun + k * v.fatPct;
     }
 
     /**

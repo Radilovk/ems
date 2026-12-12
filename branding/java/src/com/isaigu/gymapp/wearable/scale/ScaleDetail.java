@@ -56,7 +56,7 @@ public final class ScaleDetail {
         public final String key, bg, en, unit;
         public final double value;
         public final int decimals;
-        public final int status;
+        public int status;
         /** A text value (body type) instead of the number. */
         public String textBg, textEn;
 
@@ -118,7 +118,7 @@ public final class ScaleDetail {
 
     public static Control control(JSONObject m, boolean male, int age, int heightCm) {
         Control c = new Control();
-        if (m == null || !m.has("lean") || heightCm < 100) {
+        if (m == null || !m.has("lean") || heightCm < 100 || !ScaleInsight.adult(age)) {
             return c;
         }
         double w = m.optDouble("w"), lean = m.optDouble("lean"), fat = m.optDouble("fatKg", w - lean);
@@ -151,22 +151,13 @@ public final class ScaleDetail {
     }
 
     /**
-     * Water as the hydration of the fat-free mass (TBW / FFM, 73 % — Wang 1999; 70–76 % normal): % of the weight
-     * only mirrors fat. Water derived as a fixed share of the lean reads normal by construction.
+     * Water's status = the measured split (ScaleInsight.waterNorm, 1.1.643-ai): the extracellular share above 39 %
+     * is fluid outside the cells; the amount itself (0.733 × lean) read "normal" by construction. One frequency:
+     * no verdict.
      */
     static int waterStatus(JSONObject m) {
-        double w = m.optDouble("w", Double.NaN), water = m.optDouble("water", Double.NaN);
-        double lean = m.optDouble("lean", Double.NaN);
-        if (Double.isNaN(water) || Double.isNaN(lean) || lean <= 0) {
-            return Double.isNaN(water) ? S_NONE : S_STD;
-        }
-        double hyd = w * water / 100 / lean * 100;
-        return hyd < 70 ? S_LOW : hyd <= 76 ? S_STD : S_HIGH;
-    }
-
-    /** Bone mineral standard by weight (the scale vendors' table). */
-    static double boneStd(boolean male, double w) {
-        return male ? (w < 60 ? 2.5 : w < 75 ? 2.9 : 3.2) : (w < 45 ? 1.8 : w < 60 ? 2.2 : 2.5);
+        double ecw = ecwPct(m);
+        return Double.isNaN(ecw) || !m.has("water") ? S_NONE : ecw <= 39 ? S_STD : ecw <= 40 ? S_HIGH : S_VERY_HIGH;
     }
 
     /** Mifflin–St Jeor resting energy for the weight, height and age. */
@@ -377,8 +368,8 @@ public final class ScaleDetail {
         out.add(new Row("skel", "Скелетни мускули", "Skeletal muscle", skel, " %", 1, Double.isNaN(skel) ? S_NONE
                 : ms));
         double bone = m.optDouble("bone", Double.NaN);
-        out.add(new Row("bone", "Костна маса", "Bone mass", bone, " кг", 1, Double.isNaN(bone) ? S_NONE
-                : ms));
+        // bone is not measured by any BIA scale: a fixed share of the lean (6.7 %) — an estimate, no verdict
+        out.add(new Row("bone", "Костна маса (оценка)", "Bone mass (estimate)", bone, " кг", 1, S_NONE));
         double prot = m.optDouble("prot", Double.NaN);
         int ps = Double.isNaN(prot) ? S_NONE : ms;
         out.add(new Row("protKg", "Белтък", "Protein", w * prot / 100, " кг", 1, ps));
@@ -396,9 +387,9 @@ public final class ScaleDetail {
             out.add(new Row("bcm", "Клетъчна маса", "Body cell mass", cellMass(m, ecw), " кг", 1, S_NONE));
         }
         double subc = m.optDouble("subc", Double.NaN);
-        double slo = male ? 8.6 : 18.5, shi = male ? 16.7 : 26.7;
+        // a fixed function of the fat % (≈ 0.72 ×): its verdict is the fat's, by sex and age (1.1.643-ai)
         out.add(new Row("subc", "Подкожни мазнини", "Subcutaneous fat", subc, " %", 1, Double.isNaN(subc) ? S_NONE
-                : subc < slo ? S_LOW : subc <= shi ? S_STD : S_HIGH));
+                : fs));
         int visc = m.optInt("visc", -1);
         out.add(new Row("visc", "Висцерални мазнини", "Visceral fat", visc < 0 ? Double.NaN : visc, "", 0,
                 visc < 0 ? S_NONE : visc < 10 ? S_STD : visc < 15 ? S_HIGH : S_VERY_HIGH));
@@ -436,6 +427,12 @@ public final class ScaleDetail {
         t.textBg = typeBg(b);
         t.textEn = typeEn(b);
         out.add(t);
+        if (!ScaleInsight.adult(age)) {
+            // under 18 the adult norms do not apply: the values without a verdict
+            for (Row r : out) {
+                r.status = S_NONE;
+            }
+        }
         return out;
     }
 
@@ -677,9 +674,14 @@ public final class ScaleDetail {
         sc.value = m.optDouble("subc", Double.NaN);
         sc.unit = " %";
         sc.dir = -1;
-        double[] se = male ? new double[] {0, 5, 8.6, 16.7, 22, 35} : new double[] {0, 12, 18.5, 26.7, 32, 45};
+        // the subcutaneous share is the vendor's fixed function of the fat % → its bands are the fat's (by sex
+        // and age, Gallagher) passed through the same function, so both always say the same (1.1.643-ai)
+        double[] fe = ScaleInsight.fatNorm(Double.NaN, male, age, N_FAT_BG).edges, se = new double[6];
+        for (int i = 0; i < 6; i++) {
+            se[i] = (fe[i] * -0.0002 + 0.72) * fe[i];
+        }
         put(sc, ScaleInsight.norm(se, ScaleInsight.LESS, pick(bg, N_FAT_BG, N_FAT_EN), sc.value, " %", 1,
-                "WLA25 / Fitdays"), M_FATS);
+                "WLA25 · Gallagher 2000"), M_FATS);
         sc.whatBg = "Мазнините под кожата. Повече подкожни мазнини изискват по-висока сила на тока.";
         sc.whatEn = "Fat under the skin. More of it needs a higher current strength.";
         out.add(sc);
@@ -796,24 +798,19 @@ public final class ScaleDetail {
         wa.subBg = kg(true, w * wa.value / 100);
         wa.subEn = kg(false, w * wa.value / 100);
         wa.dir = 1;
-        double lean0 = m.optDouble("lean", Double.NaN);
-        double hyd = w * wa.value / 100 / lean0 * 100;
-        if (Double.isNaN(hyd)) {
-            ScaleInsight.Norm wn = ScaleInsight.waterNorm(wa.value, male, both);
-            put(wa, ScaleInsight.norm(wn.edges, ScaleInsight.MORE, pick(bg, new String[] {"много ниско", "ниско",
-                    "норма", "добро", "много високо"}, new String[] {"very low", "low", "normal", "good",
-                    "very high"}), wa.value, " %", 1, wn.source), M_MORE);
+        ScaleInsight.Norm wn = ScaleInsight.waterNorm(m, male, pick(bg, ScaleInsight.WATER_BG, ScaleInsight.WATER_EN));
+        if (Double.isNaN(wn.value)) {
+            wa.norm = wn;
+            wa.status = S_NONE;
         } else {
-            // judged as the hydration of the fat-free mass (73 %, Wang 1999): % of the weight only mirrors fat
-            put(wa, rel(new double[] {64, 67, 70, 76, 79, 85}, wa.value, hyd, ScaleInsight.BOTH, both, " %", 1,
-                    "Wang 1999 (TBW/FFM 73 %)"), M_BOTH);
-            wa.subBg += " · " + Math.round(hyd) + " % от безмастната маса";
-            wa.subEn += " · " + Math.round(hyd) + " % of the fat-free mass";
+            put(wa, wn, new int[] {S_GOOD, S_GOOD, S_STD, S_HIGH, S_VERY_HIGH});
         }
-        wa.whatBg = "Общото количество вода в тялото. Оценява се като дял от безмастната маса (норма около 73 %, "
-                + "70–76 %): като процент от теглото тя пада само защото има повече мазнини, без да сте обезводнени.";
-        wa.whatEn = "Total body water, judged as a share of the fat-free mass (about 73 %, 70–76 %): as % of the "
-                + "weight it falls merely with more fat, without any dehydration.";
+        wa.whatBg = "Общото количество вода в тялото — около 73 % от безмазнената маса. Като процент от теглото пада "
+                + "само защото има повече мазнини, без да сте обезводнени. Оценката е по измереното разпределение: "
+                + "колко от водата е извън клетките (норма до 39 %).";
+        wa.whatEn = "Total body water — about 73 % of the fat-free mass. As % of the weight it falls merely with more "
+                + "fat, without dehydration. It is judged by the measured split: how much of it is outside the cells "
+                + "(normal up to 39 %).";
         out.add(wa);
         Metric pr = new Metric("prot", G_BUILD, "Белтък", "Protein");
         pr.value = m.optDouble("prot", Double.NaN);
@@ -866,16 +863,11 @@ public final class ScaleDetail {
         bo.value = m.optDouble("bone", Double.NaN);
         bo.unit = u;
         bo.dir = 1;
-        double bs = boneStd(male, w);
-        if (Double.isNaN(lr)) {
-            put(bo, ScaleInsight.norm(new double[] {bs - 1.4, bs - 0.7, bs - 0.2, bs + 0.2, bs + 0.9, bs + 2.2},
-                    ScaleInsight.MORE, more, bo.value, u, 1, "Tanita / Fitdays"), M_MORE);
-        } else {
-            // estimated as a fixed share of the fat-free mass — it can only follow the muscle's verdict
-            put(bo, rel(mp, bo.value, lr, ScaleInsight.MORE, more, u, 1, musSrc), M_MORE);
-        }
-        bo.whatBg = "Минералното съдържание на костите, оценено от безмазнената маса.";
-        bo.whatEn = "The bone mineral content, estimated from the fat-free mass.";
+        // not measured by BIA (a fixed 6.7 % of the lean): shown as an estimate, without a bar or a verdict
+        bo.whatBg = "Минералното съдържание на костите — оценка (около 6,7 % от безмазнената маса). Кантарът не мери "
+                + "костите, затова няма оценка „ниско / норма“; за плътност на костите — DXA.";
+        bo.whatEn = "The bone mineral content — an estimate (about 6.7 % of the fat-free mass). The scale does not "
+                + "measure bone, so there is no low / normal verdict; for bone density — DXA.";
         out.add(bo);
 
         // body and energy
@@ -1002,6 +994,15 @@ public final class ScaleDetail {
             so.whatEn = "One number: 80 points, minus one per kg of fat over the healthy amount and per kg of missing "
                     + "lean mass, plus one per kg of lean mass over the norm (up to 20).";
             out.add(so);
+        }
+        if (!ScaleInsight.adult(age)) {
+            // under 18 the adult norms do not apply: the values without a bar or a verdict
+            for (Metric x : out) {
+                x.norm = null;
+                x.status = S_NONE;
+                x.whatBg = "Под 18 години нормите за възрастни не важат — стойността е без оценка. " + x.whatBg;
+                x.whatEn = "Under 18 the adult norms do not apply — the value has no verdict. " + x.whatEn;
+            }
         }
         return out;
     }

@@ -46,6 +46,10 @@ public final class BluetensScreen {
     static final String PREFS = "xems_bluetens";
     /** One pad per person; Android links ~7 BLE devices at once. */
     static final int MAX_PADS = 6;
+    /** A pad that stops by itself with more than this left is started again (less: the session simply ends). */
+    static final long RESUME_MIN_MS = 10000;
+    static final int RESUME_MAX = 12;
+    static final long RESUME_WAIT_MS = 15000;
     /** Live mode swaps between two files so the one playing is never overwritten. */
     static final String LIVE_A = "XLIVA", LIVE_B = "XLIVB";
 
@@ -126,6 +130,10 @@ public final class BluetensScreen {
         /** What this person bears (0 = not known yet): "Всички" + and this pad's + stop there. */
         int ceiling;
         TextView lock;
+        /** Its file ran out before the session's time: started again, waiting for the pad to say it runs. */
+        boolean resuming;
+        /** The strength it last ran at (a restart begins at 1 and is brought straight back here). */
+        int lastStrength;
     }
 
     static final class Page implements BluetensScan.Listener, BluetensLink.Listener, BluetensShell.Events {
@@ -171,6 +179,11 @@ public final class BluetensScreen {
         long startedAt;
         long lengthMs;
         boolean finished;
+        /** What ▶ sent, and whether the trainer ended it (■): a pad that stops by itself before the time is up
+         *  is started again — the session's minutes count, not the pad's (docs/xems-bluetens.md). */
+        String goFile;
+        boolean userStop;
+        int resumes;
         String hintText;
 
         LinearLayout programList;
@@ -322,6 +335,7 @@ public final class BluetensScreen {
         /** ■ on the pill: every pad stops (the window stays folded, showing it stopped). */
         void stopAll() {
             hintText = null;
+            userStop = true;
             for (Pad p : pads) {
                 if (p.link.shell.running) {
                     p.link.shell.stop();
@@ -1233,6 +1247,7 @@ public final class BluetensScreen {
         void go() {
             hintText = null;
             if (running) {
+                userStop = true;
                 for (Pad p : pads) {
                     p.link.shell.stop();
                 }
@@ -1250,7 +1265,11 @@ public final class BluetensScreen {
                     : BluetensPrograms.fileName(program, minutes);
             lengthMs = (long) lok.ms();
             finished = false;
+            goFile = file;
+            userStop = false;
+            resumes = 0;
             for (Pad p : pads) {
+                p.resuming = false;
                 if (p.link.state == BluetensLink.READY) {
                     p.link.shell.start(file, content);
                 }
@@ -1413,6 +1432,14 @@ public final class BluetensScreen {
             if (closed || !running) {
                 return;
             }
+            if (resumes > 0 && !userStop && System.currentTimeMillis() - startedAt >= lengthMs) {
+                userStop = true;                              // a restarted file is longer than what was left: end on time
+                for (Pad p : pads) {
+                    if (p.link.shell.running) {
+                        p.link.shell.stop();
+                    }
+                }
+            }
             render();
             main.postDelayed(new Tick(this), 1000);
         }
@@ -1429,14 +1456,59 @@ public final class BluetensScreen {
             Pad p = find(sh);
             if (p != null) {
                 p.value.setText(String.valueOf(sh.running ? value : 0));
+                if (sh.running && value > 0) {
+                    p.lastStrength = value;
+                }
+            }
+        }
+
+        /** A pad's file ended before the session's time (its own stop, not ■): start it again at the same strength. */
+        boolean resume(BluetensShell sh) {
+            Pad p = find(sh);
+            if (p == null || closed || !running || userStop || !sh.endedByPad || p.link.state != BluetensLink.READY) {
+                return false;
+            }
+            long left = lengthMs - (System.currentTimeMillis() - startedAt);
+            String file = sh.runningFile != null ? sh.runningFile : goFile;
+            if (left < RESUME_MIN_MS || resumes >= RESUME_MAX || file == null) {
+                return false;
+            }
+            resumes++;
+            sh.note("↻ спря " + left / 1000 + " s преди края на сесията — пускам " + file + " отново на сила "
+                    + Math.max(1, p.lastStrength));
+            p.resuming = true;
+            hintText = tr(p.name.getText() + " спря преди края — пуснах го отново на " + Math.max(1, p.lastStrength) + ".",
+                    p.name.getText() + " stopped before the end — started it again at " + Math.max(1, p.lastStrength) + ".");
+            sh.play(file, Math.max(1, p.lastStrength));
+            main.postDelayed(new ResumeTimeout(this, p), RESUME_WAIT_MS);
+            return true;
+        }
+
+        /** A restart the pad did not take: that pad counts as stopped. */
+        void resumeGaveUp(Pad p) {
+            if (p.resuming && !p.link.shell.running) {
+                p.resuming = false;
+                settle();
             }
         }
 
         @Override
         public void onRunning(BluetensShell sh, boolean on) {
+            Pad me = find(sh);
+            if (on && me != null) {
+                me.resuming = false;
+            } else if (!on && !sh.running && resume(sh)) {
+                render();
+                return;
+            }
+            settle();
+        }
+
+        /** The page runs while any pad runs (or is being started again). */
+        void settle() {
             boolean any = false;
             for (Pad p : pads) {
-                any |= p.link.shell.running;
+                any |= p.link.shell.running || p.resuming;
             }
             if (any && !running) {
                 running = true;
@@ -1480,6 +1552,11 @@ public final class BluetensScreen {
 
         @Override
         public void onFailed(BluetensShell sh, String what) {
+            Pad me = find(sh);
+            if ("ssta".equals(what) && me != null && me.resuming) {
+                me.resuming = false;
+                settle();
+            }
             if ("full".equals(what)) {
                 hintText = tr("Паметта на устройството е пълна и не се освободи — докосни тук за подробности.",
                         "The pad's memory is full — tap here for details.");
@@ -1801,6 +1878,21 @@ public final class BluetensScreen {
         @Override
         public void run() {
             v.tick();
+        }
+    }
+
+    static final class ResumeTimeout implements Runnable {
+        final Page v;
+        final Pad p;
+
+        ResumeTimeout(Page v, Pad p) {
+            this.v = v;
+            this.p = p;
+        }
+
+        @Override
+        public void run() {
+            v.resumeGaveUp(p);
         }
     }
 

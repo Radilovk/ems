@@ -709,6 +709,90 @@ public final class BluetensSim {
         }
     }
 
+    /** 1.1.645: the pad's own stop before the time (C past what its firmware counts) — ranges kept, and a restart. */
+    static void ranges645() {
+        // a long even train is split into C ≤ 1800 with the same pulses and the same time
+        int[][] cases = {{1, 0, 600, 60000}, {1, 0, 1000, 120000}, {3, 0, 500, 4001}, {1, 3000, 500, 5000},
+                {1, 0, 50, 36000}, {1, 0, 80, 1800}, {1, 0, 80, 1801}};
+        for (int[] c : cases) {
+            BluetensLok lok = new BluetensLok();
+            BluetensLok.Section s = lok.section(1);
+            BluetensLok.block(s, c[0], c[1], 250, c[2], c[3]);
+            BluetensLok back = BluetensLok.parse(lok.build());
+            long pulses = 0;
+            int pauses = 0;
+            for (BluetensLok.Block b : back.sections.get(0).blocks) {
+                check(b.cluster <= BluetensLok.MAX_CLUSTER && b.repeat <= 36000, "split C " + b.cluster + " R " + b.repeat);
+                pulses += (long) b.cluster * b.repeat;
+                pauses += b.interval > 0 ? b.repeat : 0;
+            }
+            check(pulses == (long) c[0] * c[3], "pulses kept " + pulses + " / " + (long) c[0] * c[3]);
+            check(pauses == (c[1] > 0 ? c[0] : 0), "the pause only after the whole train (" + pauses + ")");
+            double want = (10000.0 / c[2] * c[3] + c[1]) * c[0];
+            check(Math.abs(back.ms() - want) < 1, "time kept " + back.ms() + " / " + want);
+        }
+        // every program we can send stays inside what the vendor's own 219 programs use
+        List<BluetensLok> all = new ArrayList<BluetensLok>();
+        for (int p : BluetensPrograms.ALL) {
+            for (int m : BluetensPrograms.MINUTES) {
+                all.add(BluetensPrograms.build(p, m));
+            }
+        }
+        int[] hzs = {1, 2, 5, 8, 10, 30, 50, 80, 100, 120};
+        int[] bursts = {0, 2, 4};
+        for (int hz : hzs) {
+            for (int burst : bursts) {
+                for (int sec : new int[] {600, 1200, 1800, BluetensProgram.SEC_MAX}) {
+                    BluetensProgram p = live(hz, burst);
+                    p.steps.get(0).seconds = sec;
+                    BluetensProgram.Step w = new BluetensProgram.Step();
+                    w.seconds = sec; w.hz = hz; w.us = 250; w.workS = 6; w.restS = 6; w.burstMs = burst;
+                    p.steps.add(w);
+                    all.add(p.toLok());
+                }
+            }
+        }
+        int worstC = 0, worstR = 0, worstS = 0;
+        for (BluetensLok lok : all) {
+            BluetensLok back = BluetensLok.parse(lok.build());
+            check(Math.abs(back.ms() - lok.ms()) < 1, "round trip");
+            for (BluetensLok.Section s : back.sections) {
+                worstS = Math.max(worstS, s.repeat);
+                for (BluetensLok.Block b : s.blocks) {
+                    worstC = Math.max(worstC, b.cluster);
+                    worstR = Math.max(worstR, b.repeat);
+                }
+            }
+        }
+        check(worstC <= 1800 && worstR <= 36000 && worstS <= 27481,
+                "inside the vendor's ranges: C " + worstC + " R " + worstR + " section R " + worstS);
+        BluetensProgram p = live(10, 0);
+        p.steps.get(0).seconds = 1200;
+        check(Math.abs(BluetensLok.parse(p.toLok().build()).ms() - 1200000) < 1, "10 Hz · 20 min still 20 min");
+
+        // the pad's own stop is told apart from ■, and a restart brings the strength back
+        Pad pad = new Pad();
+        Ev ev = new Ev();
+        BluetensShell sh = new BluetensShell(pad, ev, true);
+        pad.shell = sh;
+        sh.start("XMINE", BluetensShell.ascii(live(5, 0).toLok().build()));
+        advance(2000);
+        sh.strength(18);
+        advance(500);
+        check(ev.running && !sh.endedByPad, "running, not ended");
+        pad.running = null;
+        pad.answer("NOTIFY stop");
+        advance(100);
+        check(!sh.running && sh.endedByPad && ev.stops == 1, "the pad's own stop is marked");
+        sh.play("XMINE", 18);
+        advance(2000);
+        check(sh.running && !sh.endedByPad && "XMINE".equals(pad.running) && pad.strength == 18,
+                "restarted at 18: " + pad.running + " " + pad.strength);
+        sh.stop();
+        advance(1000);
+        check(!sh.running && !sh.endedByPad, "■ is not the pad's own stop");
+    }
+
     /** The Bluetens library shipped in XEMS (branding/bluetens/programs.json): every program reads, every part has some. */
     static void library(File repo) throws Exception {
         File f = new File(repo, "branding/bluetens/programs.json");
@@ -757,6 +841,7 @@ public final class BluetensSim {
         programs(out);
         manual(out);
         aussie(out);
+        ranges645();
         library(new File(System.getProperty("repo", ".")));
         if (fails > 0) {
             System.out.println(fails + " FAILED");

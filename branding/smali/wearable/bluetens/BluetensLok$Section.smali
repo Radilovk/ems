@@ -36,15 +36,15 @@
     .registers 2
 
     .prologue
-    .line 43
+    .line 45
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 44
+    .line 46
     const/4 v0, 0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->repeat:I
 
-    .line 46
+    .line 48
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
@@ -60,10 +60,10 @@
     .registers 6
 
     .prologue
-    .line 49
+    .line 51
     const-wide/16 v0, 0x0
 
-    .line 50
+    .line 52
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->blocks:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -85,7 +85,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;
 
-    .line 51
+    .line 53
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Block;->ms()D
 
     move-result-wide v0
@@ -94,10 +94,10 @@
 
     move-wide v2, v0
 
-    .line 52
+    .line 54
     goto :goto_9
 
-    .line 53
+    .line 55
     :cond_1c
     iget v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLok$Section;->interval:I
 

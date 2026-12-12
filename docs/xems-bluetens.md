@@ -150,6 +150,21 @@ re-anchored on the sound (untested on a pad). The pad has no live stream; precis
 it plays on its own clock. Kept from that work: the shell fixes from the device tests above (write retry, stuck-pad
 recovery, memory full → `>ls` / `>rm` of our files — now also the old music files `XM..`, `XQ0–2`, `XQZ`).
 
+## The full session time, never the pad's (1.1.645-ai)
+Owner: with our own programs the pads stopped by themselves after some minutes, before the 20 (or whatever was set).
+- **Cause (from the code; a pad log will confirm):** a continuous step was one block of `C = Hz × seconds` pulses —
+  50 Hz · 20 min = 60000, 100 Hz · 20 min = 120000. None of the vendor's 219 programs passes C 1800 (their long runs
+  repeat with R, up to 36000), so the firmware's pulse counter most likely wraps: 120000 → 54464 pulses ≈ 9 min.
+  The ready programs (small C, repeated sections) were not affected; Live and Mine were.
+- **Ranges:** `BluetensLok.block` splits any `C > MAX_CLUSTER` (1800) into repeats of C ≤ 1800 with the same pulses,
+  the same time and the pause only after the whole train. BluetensSim `ranges645` checks every program we can build
+  (ready × minutes, live / mine at 1–120 Hz, bursts, up to 60 min) stays at C ≤ 1800, R ≤ 36000, section R ≤ 27481.
+- **Safety net:** `NOTIFY stop` sets `BluetensShell.endedByPad`. If a pad ends that way with more than 10 s of the
+  session left and the trainer did not press ■, the page starts the same file again at the strength it ran at
+  (`play`), shows a line about it, and ends the session on time (`tick` stops the pads at the session's length).
+  At most 12 restarts; a restart the pad does not take within 15 s counts as stopped. The pad log (tap the hint)
+  shows "■ падът спря сам след N s" and "↻ … пускам … отново" — send it if a pad still stops early.
+
 ## Notes
 - Legal: talking to the device for interoperability is normally allowed; copying the vendor's programs or app
   code is not. The owner decided (2026-10-14) to ship the Bluetens app's program files and catalog in XEMS

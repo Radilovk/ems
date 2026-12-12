@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 2815
+    .line 2818
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2816
+    .line 2819
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$TestToggle;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
-    .line 2817
+    .line 2820
     return-void
 .end method
 
@@ -44,10 +44,10 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 2821
+    .line 2824
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 2822
+    .line 2825
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$TestToggle;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->a:Landroid/app/Activity;
@@ -60,7 +60,7 @@
 
     move v0, v1
 
-    .line 2823
+    .line 2826
     :goto_f
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$TestToggle;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
@@ -68,15 +68,15 @@
 
     invoke-static {v2, v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleTest;->setOn(Landroid/content/Context;Z)V
 
-    .line 2824
+    .line 2827
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$TestToggle;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
     invoke-virtual {v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->testShow()V
 
-    .line 2825
+    .line 2828
     if-eqz v0, :cond_2f
 
-    .line 2826
+    .line 2829
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$TestToggle;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
     const-string v2, "\ud83e\uddea \u0422\u0435\u0441\u0442\u043e\u0432 \u0440\u0435\u0436\u0438\u043c \u2014 \u043e\u0442\u0431\u0435\u043b\u0435\u0436\u0435\u0442\u0435 \u0441\u0438\u0442\u0443\u0430\u0446\u0438\u044f\u0442\u0430 \u0438 \u0441\u0442\u044a\u043f\u0435\u0442\u0435; \u043d\u0438\u0449\u043e \u043d\u0435 \u0432\u043b\u0438\u0437\u0430 \u0432 \u0438\u0441\u0442\u043e\u0440\u0438\u044f\u0442\u0430"
@@ -91,17 +91,17 @@
 
     invoke-virtual {v0, v2, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->say(Ljava/lang/String;I)V
 
-    .line 2831
+    .line 2834
     :goto_2c
     return v1
 
-    .line 2822
+    .line 2825
     :cond_2d
     const/4 v0, 0x0
 
     goto :goto_f
 
-    .line 2829
+    .line 2832
     :cond_2f
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$TestToggle;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 

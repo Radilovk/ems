@@ -49,10 +49,10 @@
 
     const-wide/high16 v0, 0x7ff8000000000000L    # Double.NaN
 
-    .line 440
+    .line 443
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 441
+    .line 444
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatKg:D
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatPct:D
@@ -61,15 +61,15 @@
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musPct:D
 
-    .line 442
+    .line 445
     iput v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatStatus:I
 
     iput v2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->musStatus:I
 
-    .line 444
+    .line 447
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatShare:D
 
-    .line 446
+    .line 449
     const-wide/high16 v0, 0x4054000000000000L    # 80.0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;->fatLo:D

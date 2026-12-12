@@ -283,4 +283,94 @@ public final class ScaleStore {
     public static int lefuProduct(Context c) {
         return prefs(c).getInt("lfp", 1);
     }
+
+    // ================================================================ the scales this tablet knows (1.1.644-ai)
+
+    /** At most this many scales are remembered (a studio with a P1 and a PS577, a spare). */
+    static final int KNOWN_MAX = 4;
+
+    /**
+     * The scales this tablet has measured with, newest first: [{mac, kind, lfp, name, t}]. Before 1.1.644 one
+     * MAC was kept ("mac", "kind", "lfp"): it is read as the first known scale.
+     */
+    public static JSONArray known(Context c) {
+        JSONArray a;
+        try {
+            a = new JSONArray(prefs(c).getString("known", "[]"));
+        } catch (Throwable t) {
+            a = new JSONArray();
+        }
+        String mac = mac(c);
+        if (a.length() == 0 && mac.length() > 0) {
+            try {
+                JSONObject o = new JSONObject();
+                o.put("mac", mac);
+                o.put("kind", String.valueOf(kind(c) == 0 ? ' ' : kind(c)).trim());
+                o.put("lfp", lefuProduct(c));
+                a.put(o);
+            } catch (Throwable ignored) {
+            }
+        }
+        return a;
+    }
+
+    /** The known scale with this address, or null. */
+    public static JSONObject knownOf(Context c, String mac) {
+        if (mac == null) {
+            return null;
+        }
+        JSONArray a = known(c);
+        for (int i = 0; i < a.length(); i++) {
+            JSONObject o = a.optJSONObject(i);
+            if (o != null && mac.equalsIgnoreCase(o.optString("mac"))) {
+                return o;
+            }
+        }
+        return null;
+    }
+
+    /** Its protocol ('A', 'B', 'S', 'L'; 0 = not known). */
+    public static char knownKind(Context c, String mac) {
+        JSONObject o = knownOf(c, mac);
+        String k = o != null ? o.optString("kind", "") : "";
+        return k.length() == 1 ? k.charAt(0) : 0;
+    }
+
+    /** The newest known scale's name ("" when none or unnamed). */
+    public static String knownName(Context c) {
+        JSONArray a = known(c);
+        JSONObject o = a.length() > 0 ? a.optJSONObject(0) : null;
+        return o != null ? o.optString("name", "") : "";
+    }
+
+    /**
+     * A scale gave a result on this tablet: it goes first in the known list (and is the saved scale), so the next
+     * scale page listens for it before anything else.
+     */
+    public static void remember(Context c, String mac, char kind, int lefuProduct, String name) {
+        if (mac == null || mac.length() == 0) {
+            return;
+        }
+        JSONArray a = known(c), out = new JSONArray();
+        try {
+            JSONObject o = new JSONObject();
+            o.put("mac", mac.toUpperCase(java.util.Locale.ROOT));
+            o.put("kind", kind == 0 ? "" : String.valueOf(kind));
+            o.put("lfp", lefuProduct);
+            JSONObject old = knownOf(c, mac);
+            o.put("name", name != null && name.length() > 0 ? name : old != null ? old.optString("name", "") : "");
+            o.put("t", System.currentTimeMillis());
+            out.put(o);
+            for (int i = 0; i < a.length() && out.length() < KNOWN_MAX; i++) {
+                JSONObject x = a.optJSONObject(i);
+                if (x != null && !mac.equalsIgnoreCase(x.optString("mac"))) {
+                    out.put(x);
+                }
+            }
+        } catch (Throwable ignored) {
+            return;
+        }
+        prefs(c).edit().putString("known", out.toString()).putString("mac", mac)
+                .putString("kind", kind == 0 ? "" : String.valueOf(kind)).putInt("lfp", lefuProduct).apply();
+    }
 }

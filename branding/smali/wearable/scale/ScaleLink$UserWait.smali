@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 1001
+    .line 1088
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1002
+    .line 1089
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$UserWait;->link:Lcom/isaigu/gymapp/wearable/scale/ScaleLink;
 
-    .line 1003
+    .line 1090
     iput p2, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$UserWait;->token:I
 
-    .line 1004
+    .line 1091
     return-void
 .end method
 
@@ -47,13 +47,13 @@
     .registers 3
 
     .prologue
-    .line 1008
+    .line 1095
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$UserWait;->link:Lcom/isaigu/gymapp/wearable/scale/ScaleLink;
 
     iget v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleLink$UserWait;->token:I
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleLink;->userWait(I)V
 
-    .line 1009
+    .line 1096
     return-void
 .end method

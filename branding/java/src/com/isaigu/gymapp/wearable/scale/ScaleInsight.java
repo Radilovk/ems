@@ -121,8 +121,9 @@ public final class ScaleInsight {
         for (int i = at - 1; i >= 0 && same.size() < BASE_MAX; i--) {
             JSONObject o = hist.optJSONObject(i);
             // the same kind of scale only: one frequency's spread ρ is not a measurement, and two scales differ
+            // (the P1 and the PS577 read ρ ~2 % apart on the same body — a false "swelling" on a change of scale)
             if (o != null && t - o.optLong("t") >= BASE_GAP_MS && o.optJSONArray("z20") != null
-                    && o.optInt("f1") == m.optInt("f1")) {
+                    && ScaleModel.device(o) == ScaleModel.device(m)) {
                 if (all.size() < BASE_MAX) {
                     all.add(o);
                 }

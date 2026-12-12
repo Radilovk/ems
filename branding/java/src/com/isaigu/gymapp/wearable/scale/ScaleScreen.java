@@ -1877,7 +1877,9 @@ public final class ScaleScreen {
                     if (session != null) {
                         off = true;       // the scale slept: whoever steps on next is a new measurement
                     }
-                    say(tr("Готов за измерване", "Ready to measure"), XemsUi.TEXT);
+                    String kn = ScaleStore.knownName(a);
+                    say(kn.length() > 0 ? tr("Готов за измерване · " + kn, "Ready to measure · " + kn)
+                            : tr("Готов за измерване", "Ready to measure"), XemsUi.TEXT);
                     break;
                 case ScaleLink.CONNECTING:
                     if (off && session != null && !staging) {
@@ -2252,6 +2254,7 @@ public final class ScaleScreen {
                 }
                 return;
             }
+            v.link.widen();     // the list needs the wide search (only the known scales are heard before it)
             java.util.List<ScaleLink.Seen> near = v.link.nearby();
             android.app.AlertDialog.Builder d = new android.app.AlertDialog.Builder(a);
             d.setTitle(tr("Кой е кантарът?", "Which one is the scale?"));

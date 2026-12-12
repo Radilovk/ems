@@ -623,6 +623,29 @@ Owner: "check every value — is any computed on a wrong principle, by sex, by a
 Correct as they were: Sun 2003 (sex), Janssen (sex, age), BMR / muscle from the lean, FFMI / FMI / ALMI by sex
 against young adults (EWGSOP2), healthy weight from the own lean, ECW, body type. `VERSION` 8 → histories rebuilt.
 
+## Each scale in its own terms; the known scale first (1.1.644-ai)
+Owner: "the calculations must take the scale and its frequencies into account — the Webber PS577 (Liora) and the
+P1 Lepulse are both two-frequency; and a tablet should listen for the scale it found before, not search all".
+- **PS577 → P1 terms** (`ScaleModel.harmonised`): every P1-calibrated part (GEO for Sun, the WLA25 chain, the ECW
+  anchor) read the PS577's native impedances. The owner on both (P1 02.10, 81.4 kg; PS577 02.12, 81.85 kg): limbs
+  Σ z20 939 / 970.6 Ω, Σ z100 805 / 854 Ω, trunk z20 17.3 / 12.6 Ω, and the PS577's trunk 100 kHz ρ 0.49 (no tissue).
+  Mapped per frequency (`LF_LIMB20`, `LF_LIMB100`, `LF_TRUNK20`), trunk z100 = trunk z20 × the P1's trunk ρ 0.9075.
+  BH270 keeps the native values. Result: owner P1 17.0 % / PS577 17.3 % (was 13.5 % — BH270 alone 8.2 %); ECW
+  37.3 / 37.3 %. [D] one person two months apart — refine with same-day pairs (hidden test mode).
+- **Vendor equations by one rule** (`ScaleModel.fatPct`): Sun 2003 is the base on every scale; WLA25 (P1 gen B) and
+  BH270 (PS577) have no sex term and a weight / BMI term → only for men, ½ up to FFMI 19, none from 21; women Sun
+  only. A scale's own fat computed with sex + age (P1 gen A, Senssun) stays averaged with Sun. One frequency: Sun.
+- **Kinds kept apart:** entries carry `dev` (`L` PS577 / Lefu, `1` one frequency, `I` P1); a change of kind restarts
+  the Kalman filter (an offset between scales is not a change of the body); readiness takes its baseline only
+  from the same kind (the P1 and the PS577 read limb ρ ~2 % apart); "Промяна" says when the previous weigh-in
+  was on another scale. `VERSION` 9.
+- **Known scales first** (`ScaleStore.known` / `remember`, `ScaleLink.startKnownScan`): every scale that gives a
+  result goes first in the tablet's list (≤ 4, with protocol and Lefu calibration). The page then listens for the
+  known scales only — a hardware scan filtered by address, so nothing else is even heard — for 20 s
+  (`KNOWN_ONLY_MS`), then searches wide; "Избери кантара" widens at once. A known scale connects at any signal and
+  keeps its protocol; an unknown one only from close (−70 dBm). An unknown protocol (gen X) is no longer saved.
+  The status line names it: "Готов за измерване · <name>".
+
 ## Owner's Fitdays report = test vector (1.1.288-ai)
 Lescale P1, 02.10.2026, male 31, 175 cm, 81.4 kg; Z20 / Z100 (Ω) trunk 17.3 / 15.7, LA 252.0 / 215.5, RA 234.0 /
 199.5, LL 221.0 / 190.0, RL 232.0 / 200.0 — the P1 sends a **trunk** pair. With Fitdays' body fat (17.8 %) our

@@ -687,6 +687,10 @@ public final class ScaleExplain {
                         + signed(d, unit) + ". ",
                 "Against the previous weigh-in (" + (days == 0 ? "the same day" : days + " days ago") + "): "
                         + signed(d, unit) + ". "));
+        if (ScaleModel.device(c.m) != ScaleModel.device(c.prev)) {
+            s.append(c.t("Предишното измерване е на друг кантар — част от разликата може да идва от кантара. ",
+                    "The previous weigh-in was on another scale — part of the difference may come from the scale. "));
+        }
         if (("fat".equals(key) || "muscle".equals(key) || "lean".equals(key)) && days < 7 && Math.abs(d) >= 0.5) {
             s.append(c.t("За дни мазнини и мускули не се менят толкова — това е вода (храна, сол, тренировка, час на "
                             + "деня). Истинската промяна личи след 3–4 седмици.",

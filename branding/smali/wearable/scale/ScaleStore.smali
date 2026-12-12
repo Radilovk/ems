@@ -8,6 +8,8 @@
 
 .field static final KEEP:I = 0x78
 
+.field static final KNOWN_MAX:I = 0x4
+
 .field static final PREFS:Ljava/lang/String; = "xems_scale"
 
 
@@ -749,6 +751,301 @@
     return v0
 .end method
 
+.method public static known(Landroid/content/Context;)Lorg/json/JSONArray;
+    .registers 5
+
+    .prologue
+    .line 299
+    :try_start_0
+    new-instance v0, Lorg/json/JSONArray;
+
+    invoke-static {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object v1
+
+    const-string v2, "known"
+
+    const-string v3, "[]"
+
+    invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V
+    :try_end_11
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_11} :catch_4d
+
+    .line 303
+    :goto_11
+    invoke-static {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleStore;->mac(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 304
+    invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
+
+    move-result v2
+
+    if-nez v2, :cond_4c
+
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
+
+    move-result v2
+
+    if-lez v2, :cond_4c
+
+    .line 306
+    :try_start_21
+    new-instance v2, Lorg/json/JSONObject;
+
+    invoke-direct {v2}, Lorg/json/JSONObject;-><init>()V
+
+    .line 307
+    const-string v3, "mac"
+
+    invoke-virtual {v2, v3, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 308
+    const-string v3, "kind"
+
+    invoke-static {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleStore;->kind(Landroid/content/Context;)C
+
+    move-result v1
+
+    if-nez v1, :cond_54
+
+    const/16 v1, 0x20
+
+    :goto_35
+    invoke-static {v1}, Ljava/lang/String;->valueOf(C)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v2, v3, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 309
+    const-string v1, "lfp"
+
+    invoke-static {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleStore;->lefuProduct(Landroid/content/Context;)I
+
+    move-result v3
+
+    invoke-virtual {v2, v1, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+
+    .line 310
+    invoke-virtual {v0, v2}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+    :try_end_4c
+    .catch Ljava/lang/Throwable; {:try_start_21 .. :try_end_4c} :catch_59
+
+    .line 314
+    :cond_4c
+    :goto_4c
+    return-object v0
+
+    .line 300
+    :catch_4d
+    move-exception v0
+
+    .line 301
+    new-instance v0, Lorg/json/JSONArray;
+
+    invoke-direct {v0}, Lorg/json/JSONArray;-><init>()V
+
+    goto :goto_11
+
+    .line 308
+    :cond_54
+    :try_start_54
+    invoke-static {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleStore;->kind(Landroid/content/Context;)C
+    :try_end_57
+    .catch Ljava/lang/Throwable; {:try_start_54 .. :try_end_57} :catch_59
+
+    move-result v1
+
+    goto :goto_35
+
+    .line 311
+    :catch_59
+    move-exception v1
+
+    goto :goto_4c
+.end method
+
+.method public static knownKind(Landroid/content/Context;Ljava/lang/String;)C
+    .registers 6
+
+    .prologue
+    const/4 v1, 0x0
+
+    .line 334
+    invoke-static {p0, p1}, Lcom/isaigu/gymapp/wearable/scale/ScaleStore;->knownOf(Landroid/content/Context;Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object v0
+
+    .line 335
+    if-eqz v0, :cond_1b
+
+    const-string v2, "kind"
+
+    const-string v3, ""
+
+    invoke-virtual {v0, v2, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 336
+    :goto_f
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v2
+
+    const/4 v3, 0x1
+
+    if-ne v2, v3, :cond_1e
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->charAt(I)C
+
+    move-result v0
+
+    :goto_1a
+    return v0
+
+    .line 335
+    :cond_1b
+    const-string v0, ""
+
+    goto :goto_f
+
+    :cond_1e
+    move v0, v1
+
+    .line 336
+    goto :goto_1a
+.end method
+
+.method public static knownName(Landroid/content/Context;)Ljava/lang/String;
+    .registers 4
+
+    .prologue
+    .line 341
+    invoke-static {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleStore;->known(Landroid/content/Context;)Lorg/json/JSONArray;
+
+    move-result-object v0
+
+    .line 342
+    invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
+
+    move-result v1
+
+    if-lez v1, :cond_1a
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v0
+
+    .line 343
+    :goto_f
+    if-eqz v0, :cond_1c
+
+    const-string v1, "name"
+
+    const-string v2, ""
+
+    invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    :goto_19
+    return-object v0
+
+    .line 342
+    :cond_1a
+    const/4 v0, 0x0
+
+    goto :goto_f
+
+    .line 343
+    :cond_1c
+    const-string v0, ""
+
+    goto :goto_19
+.end method
+
+.method public static knownOf(Landroid/content/Context;Ljava/lang/String;)Lorg/json/JSONObject;
+    .registers 7
+
+    .prologue
+    const/4 v1, 0x0
+
+    .line 319
+    if-nez p1, :cond_5
+
+    move-object v0, v1
+
+    .line 329
+    :goto_4
+    return-object v0
+
+    .line 322
+    :cond_5
+    invoke-static {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleStore;->known(Landroid/content/Context;)Lorg/json/JSONArray;
+
+    move-result-object v3
+
+    .line 323
+    const/4 v0, 0x0
+
+    :goto_a
+    invoke-virtual {v3}, Lorg/json/JSONArray;->length()I
+
+    move-result v2
+
+    if-ge v0, v2, :cond_27
+
+    .line 324
+    invoke-virtual {v3, v0}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v2
+
+    .line 325
+    if-eqz v2, :cond_24
+
+    const-string v4, "mac"
+
+    invoke-virtual {v2, v4}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {p1, v4}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_24
+
+    move-object v0, v2
+
+    .line 326
+    goto :goto_4
+
+    .line 323
+    :cond_24
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_a
+
+    :cond_27
+    move-object v0, v1
+
+    .line 329
+    goto :goto_4
+.end method
+
 .method public static latest(Landroid/content/Context;J)Lorg/json/JSONObject;
     .registers 6
 
@@ -1039,6 +1336,235 @@
     move-object v0, v1
 
     goto :goto_43
+.end method
+
+.method public static remember(Landroid/content/Context;Ljava/lang/String;CILjava/lang/String;)V
+    .registers 12
+
+    .prologue
+    .line 351
+    if-eqz p1, :cond_8
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    .line 375
+    :cond_8
+    :goto_8
+    return-void
+
+    .line 354
+    :cond_9
+    invoke-static {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleStore;->known(Landroid/content/Context;)Lorg/json/JSONArray;
+
+    move-result-object v1
+
+    new-instance v2, Lorg/json/JSONArray;
+
+    invoke-direct {v2}, Lorg/json/JSONArray;-><init>()V
+
+    .line 356
+    :try_start_12
+    new-instance v3, Lorg/json/JSONObject;
+
+    invoke-direct {v3}, Lorg/json/JSONObject;-><init>()V
+
+    .line 357
+    const-string v0, "mac"
+
+    sget-object v4, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {p1, v4}, Ljava/lang/String;->toUpperCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v3, v0, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 358
+    const-string v4, "kind"
+
+    if-nez p2, :cond_73
+
+    const-string v0, ""
+
+    :goto_28
+    invoke-virtual {v3, v4, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 359
+    const-string v0, "lfp"
+
+    invoke-virtual {v3, v0, p3}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+
+    .line 360
+    invoke-static {p0, p1}, Lcom/isaigu/gymapp/wearable/scale/ScaleStore;->knownOf(Landroid/content/Context;Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object v0
+
+    .line 361
+    const-string v4, "name"
+
+    if-eqz p4, :cond_78
+
+    invoke-virtual {p4}, Ljava/lang/String;->length()I
+
+    move-result v5
+
+    if-lez v5, :cond_78
+
+    :goto_3e
+    invoke-virtual {v3, v4, p4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 362
+    const-string v0, "t"
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v4
+
+    invoke-virtual {v3, v0, v4, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 363
+    invoke-virtual {v2, v3}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+
+    .line 364
+    const/4 v0, 0x0
+
+    :goto_4e
+    invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
+
+    move-result v3
+
+    if-ge v0, v3, :cond_86
+
+    invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
+
+    move-result v3
+
+    const/4 v4, 0x4
+
+    if-ge v3, v4, :cond_86
+
+    .line 365
+    invoke-virtual {v1, v0}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v3
+
+    .line 366
+    if-eqz v3, :cond_70
+
+    const-string v4, "mac"
+
+    invoke-virtual {v3, v4}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {p1, v4}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_70
+
+    .line 367
+    invoke-virtual {v2, v3}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+
+    .line 364
+    :cond_70
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_4e
+
+    .line 358
+    :cond_73
+    invoke-static {p2}, Ljava/lang/String;->valueOf(C)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_28
+
+    .line 361
+    :cond_78
+    if-eqz v0, :cond_83
+
+    const-string v5, "name"
+
+    const-string v6, ""
+
+    invoke-virtual {v0, v5, v6}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p4
+
+    goto :goto_3e
+
+    :cond_83
+    const-string p4, ""
+    :try_end_85
+    .catch Ljava/lang/Throwable; {:try_start_12 .. :try_end_85} :catch_b8
+
+    goto :goto_3e
+
+    .line 373
+    :cond_86
+    invoke-static {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v1, "known"
+
+    invoke-virtual {v2}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v1, "mac"
+
+    invoke-interface {v0, v1, p1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    const-string v2, "kind"
+
+    .line 374
+    if-nez p2, :cond_b3
+
+    const-string v0, ""
+
+    :goto_a4
+    invoke-interface {v1, v2, v0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v1, "lfp"
+
+    invoke-interface {v0, v1, p3}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    goto/16 :goto_8
+
+    :cond_b3
+    invoke-static {p2}, Ljava/lang/String;->valueOf(C)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_a4
+
+    .line 370
+    :catch_b8
+    move-exception v0
+
+    goto/16 :goto_8
 .end method
 
 .method public static save(Landroid/content/Context;JLcom/isaigu/gymapp/wearable/scale/ScaleProtocol$Reading;ZII)Lorg/json/JSONObject;

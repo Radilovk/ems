@@ -1260,9 +1260,11 @@ public final class ScaleSim {
         double lf = ScaleModel.fatPct(m, true, 43, 180);
         System.out.println("   L model fat: P1 path " + Math.round(sun * 10) / 10.0 + " %, Lefu (Sun + BH270) "
                 + Math.round(lf * 10) / 10.0 + " %, BH270 alone " + Math.round(ScaleLefu.fatPct(m, 180) * 10) / 10.0 + " %");
-        ok("L model = Sun + BH270, both sexes", Math.abs(ScaleModel.fatPct(m, false, 43, 180)
-                - ScaleModel.fatPct(reading(81.14, Double.NaN, z20, z100), false, 43, 180) / 2
-                - ScaleLefu.fatPct(m, 180) / 2) < 0.05 && !Double.isNaN(lf));
+        // 1.1.644: BH270 (no sex term) counts only for men below FFMI 21; women = Sun on the P1-mapped reading
+        ScaleProtocol.Reading hm = ScaleModel.harmonised(m);
+        hm.lefu = 0;
+        ok("L woman = Sun on the mapped reading", Math.abs(ScaleModel.fatPct(m, false, 43, 180)
+                - ScaleModel.fatPct(hm, false, 43, 180)) < 1e-9 && !Double.isNaN(lf));
         try {
             org.json.JSONObject st = ScaleModel.entry(m, true, 43, 180, 1700000000000L, new ScaleModel.State());
             ScaleProtocol.Reading back = ScaleModel.reading(st);
@@ -1701,6 +1703,45 @@ public final class ScaleSim {
         }
     }
 
+    /** Each scale in its own terms (1.1.644-ai): the PS577 mapped into the P1's, kinds kept apart. */
+    static void devices644() throws Exception {
+        double[] p20 = {17.3, 252.0, 234.0, 221.0, 232.0}, p100 = {15.7, 215.5, 199.5, 190.0, 200.0};
+        double[] l20 = {12.6, 269.0, 250.1, 222.3, 229.2}, l100 = {6.2, 235.4, 217.2, 197.2, 204.2};
+        ScaleProtocol.Reading p1 = reading(81.4, Double.NaN, p20, p100);
+        ScaleProtocol.Reading lf = reading(81.85, Double.NaN, l20, l100);
+        lf.lefu = 5;
+        double fp = ScaleModel.fatPct(p1, true, 40, 175), fl = ScaleModel.fatPct(lf, true, 40, 175);
+        System.out.println("  owner on two scales: P1 " + r1(fp) + " %, PS577 " + r1(fl) + " % (BH270 alone "
+                + r1(ScaleLefu.fatPct(lf, 175)) + " %)");
+        ok("owner: the PS577 agrees with the P1 within 1 point", Math.abs(fp - fl) < 1);
+        ScaleProtocol.Reading h = ScaleModel.harmonised(lf);
+        eq("PS577 trunk ρ mapped to the P1's", h.z100[0] / h.z20[0], 15.7 / 17.3, 1e-9);
+        ok("P1 reading untouched", ScaleModel.harmonised(p1) == p1);
+        ok("BH270 keeps the native trunk", Math.abs(ScaleLefu.fatPct(lf, 175) - 8.2) < 0.3);
+        // ECW: the same body reads the same share on both
+        org.json.JSONObject ep = ScaleModel.entry(p1, true, 40, 175, 1764662400000L, new ScaleModel.State());
+        org.json.JSONObject el = ScaleModel.entry(lf, true, 40, 175, 1764662400000L, new ScaleModel.State());
+        System.out.println("  ECW: P1 " + r1(ScaleDetail.ecwPct(ep)) + " %, PS577 " + r1(ScaleDetail.ecwPct(el)) + " %");
+        ok("ECW within 1 point across the scales", Math.abs(ScaleDetail.ecwPct(ep) - ScaleDetail.ecwPct(el)) < 1);
+        eq("kind stored", el.getString("dev").charAt(0), 'L', 0);
+        // a change of scale restarts the filter (no smoothing across two devices)
+        ScaleModel.State st = new ScaleModel.State();
+        long t = 1764662400000L;
+        ScaleModel.entry(p1, true, 40, 175, t, st);
+        ScaleModel.entry(p1, true, 40, 175, t + 86400000L, st);
+        ok("same scale: smoothing goes on", !st.restarted);
+        ScaleModel.entry(lf, true, 40, 175, t + 2 * 86400000L, st);
+        ok("another scale: the filter restarts", st.restarted && st.dev == 'L');
+        // readiness: the PS577's baseline only from PS577 weigh-ins
+        org.json.JSONArray hist = new org.json.JSONArray();
+        ScaleModel.State s2 = new ScaleModel.State();
+        for (int d = 0; d < 3; d++) {
+            hist.put(ScaleModel.entry(p1, true, 40, 175, t + d * 86400000L, s2));
+        }
+        hist.put(ScaleModel.entry(lf, true, 40, 175, t + 3 * 86400000L, s2));
+        ok("readiness: no baseline from the other scale", ScaleInsight.readiness(hist, 3).base == 0);
+    }
+
     /** The principles by sex, age and input (1.1.643-ai). */
     static void audit643() throws Exception {
         String[] n5 = {"a", "b", "c", "d", "e"};
@@ -1802,6 +1843,7 @@ public final class ScaleSim {
         insight();
         population();
         audit643();
+        devices644();
         System.out.println((fails == 0 ? "OK" : "FAILED") + " scale-sim: " + (checks - fails) + "/" + checks);
         if (fails > 0) {
             System.exit(1);

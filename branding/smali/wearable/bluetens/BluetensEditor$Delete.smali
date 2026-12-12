@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 373
+    .line 374
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 374
+    .line 375
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Delete;->e:Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;
 
-    .line 375
+    .line 376
     return-void
 .end method
 
@@ -42,11 +42,11 @@
     .registers 3
 
     .prologue
-    .line 379
+    .line 380
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Delete;->e:Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->delete()V
 
-    .line 380
+    .line 381
     return-void
 .end method

@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 359
+    .line 360
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 360
+    .line 361
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$RemoveStep;->e:Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;
 
-    .line 361
+    .line 362
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$RemoveStep;->c:Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;
 
-    .line 362
+    .line 363
     return-void
 .end method
 
@@ -47,13 +47,13 @@
     .registers 4
 
     .prologue
-    .line 366
+    .line 367
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$RemoveStep;->e:Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$RemoveStep;->c:Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->removeStep(Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;)V
 
-    .line 367
+    .line 368
     return-void
 .end method

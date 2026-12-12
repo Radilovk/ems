@@ -793,6 +793,43 @@ public final class BluetensSim {
         check(!sh.running && !sh.endedByPad, "■ is not the pad's own stop");
     }
 
+    /** 1.1.646: "⚡ Максимална мощност" on the Australian current — the pad's own ceiling, stored, and safe. */
+    static void fullPower646() {
+        BluetensProgram p = live(50, 4);
+        BluetensProgram.Step st = p.steps.get(0);
+        st.us = 400;
+        BluetensProgram.safe(st);
+        check(st.us == BluetensProgram.BURST_US_MAX && !st.max, "not max: width held at 250 (" + st.us + ")");
+        st.max = true;
+        st.us = 400;
+        st.burstMs = 10;
+        BluetensProgram.safe(st);
+        check(st.us == 400 && st.burstMs == 10, "max: 400 µs and 10 ms bursts (" + st.us + " / " + st.burstMs + ")");
+        check(!st.continuous() && st.workS > 0 && st.restS > 0, "max keeps the impulse / pause at 50/s");
+        st.burstMs = 30;
+        st.us = 900;
+        BluetensProgram.safe(st);
+        check(st.burstMs == 10 && st.us == 400, "max has a ceiling too");
+        BluetensProgram d = BluetensProgram.decode(p.encode());
+        check(d != null && d.steps.get(0).max && d.steps.get(0).burstMs == 10, "max stored: " + p.encode());
+        BluetensProgram old = BluetensProgram.decode("x\tn\t600,50,200,4,6,0,0,4");
+        check(old != null && !old.steps.get(0).max, "old lines: not max");
+        BluetensLok back = BluetensLok.parse(p.toLok().build());
+        for (BluetensLok.Section s : back.sections) {
+            for (BluetensLok.Block b : s.blocks) {
+                check(b.impulse <= 400 && b.freq10 <= 12000, "max block in the pad's range");
+                if (b.freq10 == 10000) {
+                    check(b.cluster <= 10 && 2 * b.impulse < 1000, "biphasic 2 × " + b.impulse + " µs fits 1 ms");
+                }
+            }
+        }
+        BluetensProgram.Step plain = new BluetensProgram.Step();
+        plain.max = true;
+        plain.burstMs = 0;
+        BluetensProgram.safe(plain);
+        check(!plain.max, "max only on the Australian current");
+    }
+
     /** The Bluetens library shipped in XEMS (branding/bluetens/programs.json): every program reads, every part has some. */
     static void library(File repo) throws Exception {
         File f = new File(repo, "branding/bluetens/programs.json");
@@ -842,6 +879,7 @@ public final class BluetensSim {
         manual(out);
         aussie(out);
         ranges645();
+        fullPower646();
         library(new File(System.getProperty("repo", ".")));
         if (fails > 0) {
             System.out.println(fails + " FAILED");

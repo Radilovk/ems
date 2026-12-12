@@ -655,6 +655,22 @@ public final class BluetensScreen {
             LinearLayout kind = XemsUi.segmented(a, new String[] {tr("Импулси", "Pulses"),
                     tr("Австралийски ток", "Australian current")}, liveStep.aussie() ? 1 : 0, new LiveKind(this));
             programList.addView(kind, XemsUi.matchWrap(a, 2));
+            if (liveStep.aussie()) {
+                TextView mx = XemsUi.chip(a, liveStep.max ? tr("⚡ Максимална мощност ✓", "⚡ Full power ✓")
+                        : tr("⚡ Максимална мощност", "⚡ Full power"), liveStep.max, XemsUi.AMBER);
+                mx.setOnClickListener(new LiveMax(this));
+                LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT);
+                mp.topMargin = dp(8);
+                programList.addView(mx, mp);
+                if (liveStep.max) {
+                    programList.addView(XemsUi.text(a, tr("1 kHz · " + BluetensProgram.MAX_US_FULL
+                            + " µs (таванът на устройството) · пакети до " + BluetensProgram.BURST_MAX_MS_FULL
+                            + " мс. Силата вдигай постепенно.", "1 kHz · " + BluetensProgram.MAX_US_FULL
+                            + " µs (the pad's ceiling) · bursts up to " + BluetensProgram.BURST_MAX_MS_FULL
+                            + " ms. Raise the strength gradually."), 12, XemsUi.AMBER, false), XemsUi.matchWrap(a, 4));
+                }
+            }
             LinearLayout cols = XemsUi.horizontal(a);
             LinearLayout left = XemsUi.vertical(a);
             LinearLayout right = XemsUi.vertical(a);
@@ -719,6 +735,25 @@ public final class BluetensScreen {
                 liveStep.us = Math.min(liveStep.us, BluetensProgram.BURST_US_MAX);
             } else {
                 liveStep.burstMs = 0;
+                liveStep.max = false;
+            }
+            liveChanged();
+            fillPrograms();
+        }
+
+        /** "⚡ Максимална мощност": the pad's full width and a 4 ms burst at 50/s; off — back inside the usual ranges. */
+        void liveMax() {
+            if (!liveStep.aussie()) {
+                return;
+            }
+            liveStep.max = !liveStep.max;
+            if (liveStep.max) {
+                liveStep.us = BluetensProgram.MAX_US_FULL;
+                liveStep.burstMs = Math.max(4, liveStep.burstMs);
+                liveStep.hz = 50;
+            } else {
+                liveStep.us = Math.min(liveStep.us, BluetensProgram.BURST_US_MAX);
+                liveStep.burstMs = Math.min(liveStep.burstMs, BluetensProgram.BURST_MAX_MS);
             }
             liveChanged();
             fillPrograms();
@@ -737,7 +772,8 @@ public final class BluetensScreen {
                     st.us = Math.max(50, Math.min(400, st.us + dir * 10));
                     break;
                 case L_BURST:
-                    st.burstMs = Math.max(1, Math.min(BluetensProgram.BURST_MAX_MS, st.burstMs + dir));
+                    st.burstMs = Math.max(1, Math.min(st.max ? BluetensProgram.BURST_MAX_MS_FULL : BluetensProgram.BURST_MAX_MS,
+                            st.burstMs + dir));
                     break;
                 case L_WORK:
                     st.workS = Math.max(0, Math.min(BluetensProgram.WORK_MAX, st.workS + dir));
@@ -1934,6 +1970,20 @@ public final class BluetensScreen {
         @Override
         public void onDismiss(DialogInterface d) {
             v.dismissed();
+        }
+    }
+
+    static final class LiveMax implements View.OnClickListener {
+        final Page v;
+
+        LiveMax(Page v) {
+            this.v = v;
+        }
+
+        @Override
+        public void onClick(View view) {
+            XemsUi.haptic(view);
+            v.liveMax();
         }
     }
 

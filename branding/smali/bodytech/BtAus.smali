@@ -30,6 +30,12 @@
 
 .field private static final LEGS_GLUTES:[I
 
+.field public static final MAX_BURST_HZ:I = 0x32
+
+.field public static final MAX_BURST_MS:I = 0x4
+
+.field public static final MAX_CARRIER:I = 0x3e8
+
 .field public static final PASSIVE:I = 0x1
 
 .field public static final RAMP_DOWN:I = 0x2
@@ -1190,7 +1196,7 @@
     .prologue
     const-wide/high16 v4, 0x4000000000000000L    # 2.0
 
-    .line 347
+    .line 358
     if-le p1, p0, :cond_6
 
     if-gtz p2, :cond_8
@@ -1198,11 +1204,11 @@
     :cond_6
     int-to-double v0, p0
 
-    .line 350
+    .line 361
     :goto_7
     return-wide v0
 
-    .line 348
+    .line 359
     :cond_8
     int-to-double v0, p2
 
@@ -1212,7 +1218,7 @@
 
     div-double/2addr v0, v2
 
-    .line 349
+    .line 360
     const-wide/high16 v2, 0x3fe0000000000000L    # 0.5
 
     cmpg-double v2, v0, v2
@@ -1221,7 +1227,7 @@
 
     mul-double/2addr v0, v4
 
-    .line 350
+    .line 361
     :goto_14
     int-to-double v2, p0
 
@@ -1235,7 +1241,7 @@
 
     goto :goto_7
 
-    .line 349
+    .line 360
     :cond_1b
     const-wide/high16 v2, 0x3ff0000000000000L    # 1.0
 
@@ -1360,18 +1366,35 @@
     goto :goto_11
 .end method
 
+.method public static gainFor(IZ)I
+    .registers 3
+
+    .prologue
+    const/16 v0, 0x64
+
+    .line 306
+    if-eqz p1, :cond_7
+
+    if-ge p0, v0, :cond_7
+
+    move p0, v0
+
+    :cond_7
+    return p0
+.end method
+
 .method public static ifcB(II)I
     .registers 10
 
     .prologue
     const/4 v0, 0x1
 
-    .line 339
+    .line 350
     invoke-static {p0}, Lcom/isaigu/gymapp/bodytech/BtAus;->realHz(I)D
 
     move-result-wide v2
 
-    .line 340
+    .line 351
     const-wide v4, 0x412e848000000000L    # 1000000.0
 
     int-to-double v6, p1
@@ -1386,10 +1409,10 @@
 
     long-to-int v1, v2
 
-    .line 341
+    .line 352
     if-ge v1, v0, :cond_1b
 
-    .line 342
+    .line 353
     :goto_15
     const v1, 0xf4240
 
@@ -1407,16 +1430,16 @@
     .registers 16
 
     .prologue
-    .line 319
-    .line 320
+    .line 330
+    .line 331
     const-wide v0, 0x41cdcd6500000000L    # 1.0E9
 
-    .line 321
+    .line 332
     const v2, 0xf4240
 
     div-int v9, v2, p0
 
-    .line 322
+    .line 333
     int-to-double v2, v9
 
     const-wide v4, 0x3fe6666666666666L    # 0.7
@@ -1442,12 +1465,12 @@
 
     if-gt v8, v2, :cond_5c
 
-    .line 323
+    .line 334
     const/16 v2, 0x64
 
     if-ge v8, v2, :cond_27
 
-    .line 322
+    .line 333
     :cond_23
     :goto_23
     add-int/lit8 v2, v8, 0x1
@@ -1456,25 +1479,25 @@
 
     goto :goto_15
 
-    .line 324
+    .line 335
     :cond_27
     const v2, 0xf4240
 
     div-int v7, v2, v8
 
-    .line 325
+    .line 336
     const-wide v2, 0x412e848000000000L    # 1000000.0
 
     int-to-double v10, v8
 
     div-double/2addr v2, v10
 
-    .line 326
+    .line 337
     invoke-static {v7, p1}, Lcom/isaigu/gymapp/bodytech/BtAus;->ifcB(II)I
 
     move-result v5
 
-    .line 327
+    .line 338
     invoke-static {v5}, Lcom/isaigu/gymapp/bodytech/BtAus;->realHz(I)D
 
     move-result-wide v10
@@ -1507,7 +1530,7 @@
 
     add-double/2addr v2, v10
 
-    .line 328
+    .line 339
     cmpg-double v10, v2, v0
 
     if-gez v10, :cond_23
@@ -1518,10 +1541,10 @@
 
     move v6, v7
 
-    .line 331
+    .line 342
     goto :goto_23
 
-    .line 334
+    .line 345
     :cond_5c
     const/4 v0, 0x2
 
@@ -1602,7 +1625,7 @@
 
     const/4 v1, 0x1
 
-    .line 300
+    .line 311
     int-to-float v2, p0
 
     mul-float/2addr v2, p1
@@ -1619,7 +1642,7 @@
 
     move-result v2
 
-    .line 301
+    .line 312
     const/4 v3, 0x0
 
     cmpl-float v3, p1, v3
@@ -1632,7 +1655,7 @@
 
     if-lez p2, :cond_21
 
-    .line 302
+    .line 313
     :goto_19
     if-gez v1, :cond_1d
 
@@ -1773,7 +1796,7 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 309
+    .line 320
     const v1, 0xf4240
 
     if-ge p0, v0, :cond_7
@@ -1783,7 +1806,7 @@
     :cond_7
     div-int v0, v1, p0
 
-    .line 310
+    .line 321
     const-wide v2, 0x412e848000000000L    # 1000000.0
 
     int-to-double v0, v0

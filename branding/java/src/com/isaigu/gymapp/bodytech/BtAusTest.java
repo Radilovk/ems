@@ -42,12 +42,12 @@ public final class BtAusTest {
     /** Burst lengths, ms: 2–4 the Australian current, 10 the Russian (50 % of the 20 ms period). */
     static final int[] DEPTHS = {1, 2, 3, 4, 6, 8, 10};
     static final long RAMP_MS = 1500, TICK_MS = 200;
-    static final int[] LEVELS = {1, 3, 5, 8, 12, 16, 20, 25, 30};
+    static final int[] LEVELS = {1, 3, 5, 8, 12, 16, 20, 25, 30, 40, 60};
     static final String PREFS = "xems_bodytech", LOG = "aus_face_log";
     static final int LOG_MAX = 40;
 
     /** Recommended points: name, carrier Hz, depth ms, waveform. */
-    static final String[] PRESET_NAMES = {"Сравнение · обикновен", "Aussie · комфорт", "Aussie · сила", "Руски ток",
+    static final String[] PRESET_NAMES = {"Сравнение · обикновен", "Aussie · комфорт", "⚡ Aussie · максимум", "Руски ток",
             "Дълбоко · 500 Hz", "Меко · 4 kHz"};
     static final int[][] PRESETS = {{PLAIN, 0, BtAus.SQUARE}, {1000, 2, BtAus.SINE}, {1000, 4, BtAus.SQUARE},
             {2500, 10, BtAus.SQUARE}, {500, 4, BtAus.SQUARE}, {4000, 4, BtAus.SQUARE}};

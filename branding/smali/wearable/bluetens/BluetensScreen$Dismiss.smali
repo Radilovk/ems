@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 1818
+    .line 1854
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1819
+    .line 1855
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Dismiss;->d:Landroid/app/Dialog;
 
-    .line 1820
+    .line 1856
     return-void
 .end method
 
@@ -42,11 +42,11 @@
     .registers 3
 
     .prologue
-    .line 1824
+    .line 1860
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Dismiss;->d:Landroid/app/Dialog;
 
     invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
 
-    .line 1825
+    .line 1861
     return-void
 .end method

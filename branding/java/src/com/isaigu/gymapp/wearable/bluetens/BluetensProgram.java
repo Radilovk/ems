@@ -21,6 +21,12 @@ public final class BluetensProgram {
      * step's {@link Step#hz} is then the burst rate, {@link Step#burstMs} the burst length.
      */
     public static final int CARRIER_HZ = 1000, BURST_MAX_MS = 5, BURST_US_MAX = 250;
+    /**
+     * "⚡ Максимум" (owner, 1.1.646): the pad's own ceiling — width up to its 400 µs (a biphasic 2 × 400 µs still fits
+     * the 1 ms carrier period) and bursts up to 10 ms (the Russian kind's 50 % at 50/s). The strength stays the
+     * trainer's (1..60), the pauses the fatigue model's.
+     */
+    public static final int MAX_US_FULL = BluetensLok.MAX_IMPULSE, BURST_MAX_MS_FULL = 10;
 
     public String id = "";
     public String name = "";
@@ -42,6 +48,8 @@ public final class BluetensProgram {
         public int riseMs;
         /** Australian current: burst length in ms at {@link #CARRIER_HZ} (0 = ordinary pulses). */
         public int burstMs;
+        /** "⚡ Максимум" on an Australian step: the pad's full width and longer bursts. */
+        public boolean max;
 
         public Step copy() {
             Step s = new Step();
@@ -53,6 +61,7 @@ public final class BluetensProgram {
             s.restHz = restHz;
             s.riseMs = riseMs;
             s.burstMs = burstMs;
+            s.max = max;
             return s;
         }
 
@@ -94,7 +103,10 @@ public final class BluetensProgram {
         s.seconds = Math.max(SEC_MIN, Math.min(SEC_MAX, s.seconds));
         s.riseMs = Math.max(0, Math.min(RISE_MAX_MS, s.riseMs));
         s.restHz = Math.max(0, Math.min(SafeLimits.PAUSE_HZ_MAX, s.restHz));
-        s.burstMs = Math.max(0, Math.min(BURST_MAX_MS, s.burstMs));
+        s.burstMs = Math.max(0, Math.min(s.max ? BURST_MAX_MS_FULL : BURST_MAX_MS, s.burstMs));
+        if (s.burstMs == 0) {
+            s.max = false;
+        }
         boolean tet = s.hz >= SafeLimits.TETANIC_HZ;
         if (s.continuous() && tet) {
             bg.append("От ").append(SafeLimits.TETANIC_HZ).append(" Hz нагоре — само импулс с пауза");
@@ -120,10 +132,11 @@ public final class BluetensProgram {
             // a burst must end before the next one starts (burst rate 1..120 Hz × ≤ 5 ms always fits), and at a 1 ms
             // carrier period the pulses stay short — the vendor's own 1200 Hz program uses 100 µs
             s.hz = Math.min(s.hz, 1000 / (s.burstMs + 1));
-            if (s.us > BURST_US_MAX) {
-                s.us = BURST_US_MAX;
-                bg.append(bg.length() > 0 ? "; " : "").append("Австралийски ток — до ").append(BURST_US_MAX).append(" µs");
-                en.append(en.length() > 0 ? "; " : "").append("Australian current — up to ").append(BURST_US_MAX).append(" µs");
+            int cap = s.max ? MAX_US_FULL : BURST_US_MAX;
+            if (s.us > cap) {
+                s.us = cap;
+                bg.append(bg.length() > 0 ? "; " : "").append("Австралийски ток — до ").append(cap).append(" µs");
+                en.append(en.length() > 0 ? "; " : "").append("Australian current — up to ").append(cap).append(" µs");
             }
         }
         return new String[] {bg.toString(), en.toString()};
@@ -226,6 +239,9 @@ public final class BluetensProgram {
                     .append(',').append(s.restS).append(',').append(s.restHz).append(',').append(s.riseMs);
             if (s.burstMs > 0) {
                 b.append(',').append(s.burstMs);
+                if (s.max) {
+                    b.append(",1");
+                }
             }
         }
         return b.toString();
@@ -258,6 +274,7 @@ public final class BluetensProgram {
                 s.restHz = Integer.parseInt(n[5]);
                 s.riseMs = Integer.parseInt(n[6]);
                 s.burstMs = n.length > 7 ? Integer.parseInt(n[7]) : 0;
+                s.max = n.length > 8 && "1".equals(n[8]) && s.burstMs > 0;
                 out.steps.add(s);
             } catch (NumberFormatException ignored) {
             }

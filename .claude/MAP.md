@@ -109,7 +109,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/ble-sim/snoop_decode.py` (306L) — Decode a Xiaomi Band 9/10 session (Bluetooth Classic / SPP) from an Android btsnoop_hci.log.
 - `scripts/ble-sim/spp_band.py` (391L) — Xiaomi Band 9/10 simulator over Bluetooth Classic (SPP) — written for the XEMS test, independent of the Java client. By…
 - `scripts/ble-sim/test_snoop_decode.py` (77L) — Offline test for snoop_decode.py: builds a btsnoop log (v2 auth + encrypted workout-like command, ACL split in two frag…
-- `scripts/bluetens/BluetensSim.java` (853L) — Offline test of the Bluetens module (no Android, no pad): the real BluetensShell talks to a simulated pad that answers …
+- `scripts/bluetens/BluetensSim.java` (891L) — Offline test of the Bluetens module (no Android, no pad): the real BluetensShell talks to a simulated pad that answers …
 - `scripts/bluetens/import-vendor.py` (137L) — Bluetens programs → branding/bluetens/programs.json (shipped as assets/xems/bluetens.json by apply-exercise-assets.py).
 - `scripts/bluetens/lok.py` (243L) — Bluetens .lok program format — parse, build, time estimate (reference for a future Java port).
 - `scripts/bluetens/run.sh` (17L) — Offline test of the Bluetens module: the real BluetensShell / BluetensLok / BluetensPrograms / BluetensProgram
@@ -345,9 +345,9 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `WorkoutsUi.java` (1728L, compile:music-sync*,wearable) — "Тренировки" (main menu): ready maps and the studio's own.
 
 **bodytech/** (`branding/java/src/com/isaigu/gymapp/bodytech/`)
-- `BtAus.java` (353L, compile:music-sync*) — "Модулация" (owner, 1.1.372 / 1.1.375): the passive procedures of a bodytech suit — the templates, their phases and the…
-- `BtAusRun.java` (278L, compile:music-sync*) — Runs one "Модулация" procedure ({@link BtAus}) on a bodytech suit, phase after phase: every {@link #TICK_MS} it works o…
-- `BtAusScreen.java` (635L, compile:music-sync*) — "Модулация" (owner, 1.1.372; was "Австралийски ток"): one passive procedure of the 1–2 kHz current (atrophy, passive li…
+- `BtAus.java` (364L, compile:music-sync*) — "Модулация" (owner, 1.1.372 / 1.1.375): the passive procedures of a bodytech suit — the templates, their phases and the…
+- `BtAusRun.java` (297L, compile:music-sync*) — Runs one "Модулация" procedure ({@link BtAus}) on a bodytech suit, phase after phase: every {@link #TICK_MS} it works o…
+- `BtAusScreen.java` (648L, compile:music-sync*) — "Модулация" (owner, 1.1.372; was "Австралийски ток"): one passive procedure of the 1–2 kHz current (atrophy, passive li…
 - `BtAusTest.java` (510L, compile:music-sync*) — Aussie test on a bodytech suit for the face (owner, 2026-12-06 — docs/xems-bodytech.md, "Aussie face test"): the simple…
 - `BtBeep.java` (106L, compile:music-sync*) — Sound signals of a bodytech suit, from the tablet (owner; 1.1.360 scheme): start = one long HIGH tone, pause = one long…
 - `BtBridge.java` (921L, compile:music-sync*) — A bodytech suit (EMSFIT 5.1 hardware, service FE50) driven from the stock XEMS training row.
@@ -454,16 +454,16 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 **wearable/bluetens/** (`branding/java/src/com/isaigu/gymapp/wearable/bluetens/`)
 - `BluetensAdvert.java` (90L, compile:music-sync*,wearable) — Tells a Bluetens pad by its advert the way the vendor app does (docs/xems-bluetens.md) — pure Java: manufacturer data t…
 - `BluetensDocStart.java` (62L, compile:music-sync*,wearable) — A script into every page of one origin <b>before the page's own code</b> — what androidx.webkit's {@code WebViewCompat.…
-- `BluetensEditor.java` (427L, compile:music-sync*,wearable) — The manual module of the Bluetens page: the trainer sets every parameter and keeps the result as a program of their own…
+- `BluetensEditor.java` (428L, compile:music-sync*,wearable) — The manual module of the Bluetens page: the trainer sets every parameter and keeps the result as a program of their own…
 - `BluetensFace.java` (325L, compile:music-sync*,wearable) — The Bluetens pads as a face device (docs/xems-face.md §9): up to three devices, each on its own site of the procedure (…
 - `BluetensLibrary.java` (231L, compile:music-sync*,wearable) — The Bluetens app's programs inside XEMS (owner, 2026-10-14: "every program of the native Bluetens app, by body part — n…
 - `BluetensLink.java` (396L, compile:music-sync*,wearable) — One Bluetens pad over BLE for as long as the Bluetens screen is open: connect, notify on FFE1, then hand the bytes to {…
 - `BluetensLok.java` (302L, compile:music-sync*,wearable) — The Bluetens program file (.lok) — pure Java, the same grammar and serialisation as the vendor app (see docs/xems-bluet…
 - `BluetensMini.java` (282L, compile:music-sync*,wearable) — The Bluetens window folded to a pill that floats over XEMS (owner, 2026-10-14: "minimised, Bluetens keeps working; XEMS…
-- `BluetensProgram.java` (272L, compile:music-sync*,wearable) — A Bluetens program the trainer makes (owner, 2026-10-13: "I want control over the parameters, with programs I create — …
+- `BluetensProgram.java` (289L, compile:music-sync*,wearable) — A Bluetens program the trainer makes (owner, 2026-10-13: "I want control over the parameters, with programs I create — …
 - `BluetensPrograms.java` (385L, compile:music-sync*,wearable) — XEMS's own programs for the Bluetens pads — built here, never copied from the vendor (docs/xems-bluetens.md).
 - `BluetensScan.java` (99L, compile:music-sync*,wearable) — Finds Bluetens pads while the screen is open ({@link BluetensAdvert} tells a pad); results on the main thread.
-- `BluetensScreen.java` (2203L, compile:music-sync*,wearable) — The Bluetens page (dock → "Bluetens"): a tool of its own, apart from the suit and its training — owner, 2026-10-13.
+- `BluetensScreen.java` (2253L, compile:music-sync*,wearable) — The Bluetens page (dock → "Bluetens"): a tool of its own, apart from the suit and its training — owner, 2026-10-13.
 - `BluetensShell.java` (975L, compile:music-sync*,wearable) — The conversation with one Bluetens pad — pure Java, no Android (the BLE link only moves bytes; the offline test drives …
 - `BluetensStore.java` (78L, compile:music-sync*,wearable) — The trainer's own Bluetens programs on this tablet (prefs "xems_bluetens", key "progs": one line each).
 
@@ -1169,7 +1169,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L94 ### In VR the ramp is out (owner, 2026-11-26, 1.1.582-ai)
   - L99 ## 1.1.583-ai — "Удар във VR": the hit's own settings (owner, 2026-11-26)
 
-`docs/xems-bluetens.md` (172L)
+`docs/xems-bluetens.md` (182L)
   - L1 # Bluetens — protocol and the XEMS module plan
   - L7 ## Device
   - L13 ## Transport
@@ -1179,9 +1179,10 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L53 ## In XEMS (1.1.431-ai) — a page of its own, apart from the suit (owner, 2026-10-13)
   - L139 ## Music on the pads — removed (1.1.635-ai)
   - L153 ## The full session time, never the pad's (1.1.645-ai)
-  - L168 ## Notes
+  - L168 ## Full power on the Australian current (owner, 1.1.646-ai)
+  - L178 ## Notes
 
-`docs/xems-bodytech.md` (424L)
+`docs/xems-bodytech.md` (426L)
   - L1 # Bodytech suit in XEMS — plain training (1.1.351-ai)
   - L11 ## How it works
   - L33 ## Translation (XEMS → bodytech)
@@ -1356,15 +1357,16 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L129 ## Limits — what is NOT in the protocol
   - L138 ## In XEMS (1.1.464-ai) — menu → "Mastogo", unlocked tablet only (owner, 2026-10-27: "both 1 and 2")
 
-`docs/xems-modulation.md` (109L)
+`docs/xems-modulation.md` (116L)
   - L1 # «Модулация» on a bodytech suit (1.1.375 phases; 1.1.372 name; was "Австралийски ток", 1.1.362)
-  - L19 ## What the current is on this suit
-  - L30 ## Phase kinds (`BtAus.adapt / motor / pump / sensory / tingle`)
-  - L42 ## Procedures (all passive; starting values; every value is changed per phase on the screen)
-  - L60 ## The owner's BODYTECH spec against this suit (review, 1.1.375)
-  - L88 ## Interferential (IFC)
-  - L95 ## Left out on purpose
-  - L103 ## Safety
+  - L19 ## ⚡ Максимум (owner, 1.1.646-ai)
+  - L26 ## What the current is on this suit
+  - L37 ## Phase kinds (`BtAus.adapt / motor / pump / sensory / tingle`)
+  - L49 ## Procedures (all passive; starting values; every value is changed per phase on the screen)
+  - L67 ## The owner's BODYTECH spec against this suit (review, 1.1.375)
+  - L95 ## Interferential (IFC)
+  - L102 ## Left out on purpose
+  - L110 ## Safety
 
 `docs/xems-motion.md` (848L)
   - L1 # XEMS Motion — body pose from five XIAO nRF52840 Sense sensors

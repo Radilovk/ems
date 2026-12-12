@@ -295,6 +295,17 @@ public final class BtAus {
         return new Pos(REST, (int) Math.ceil(cycle - c), 0f);
     }
 
+    /**
+     * "⚡ Максимум" (owner, 1.1.646): Ward's most torque — 1 kHz carrier (500 µs, half the period), bursts 4 ms at
+     * 50/s; square (≈ 1/0.64 the charge of a sine at the same strength).
+     */
+    public static final int MAX_CARRIER = 1000, MAX_BURST_HZ = 50, MAX_BURST_MS = 4;
+
+    /** The channel's gain; with "⚡ Максимум" never below 100 % (a channel turned down can still reach 99 %). */
+    public static int gainFor(int chGainPct, boolean max) {
+        return max && chGainPct < 100 ? 100 : chGainPct;
+    }
+
     /** Strength % of a channel: base level × factor × the channel's gain (0..150 %), 0..99. */
     public static int pct(int level, float factor, int chGainPct) {
         int v = Math.round(level * factor * chGainPct / 100f);

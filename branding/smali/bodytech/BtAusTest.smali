@@ -111,7 +111,7 @@
     sput-object v0, Lcom/isaigu/gymapp/bodytech/BtAusTest;->DEPTHS:[I
 
     .line 45
-    const/16 v0, 0x9
+    const/16 v0, 0xb
 
     new-array v0, v0, [I
 
@@ -132,7 +132,7 @@
 
     aput-object v1, v0, v6
 
-    const-string v1, "Aussie \u00b7 \u0441\u0438\u043b\u0430"
+    const-string v1, "\u26a1 Aussie \u00b7 \u043c\u0430\u043a\u0441\u0438\u043c\u0443\u043c"
 
     aput-object v1, v0, v7
 
@@ -159,25 +159,25 @@
 
     new-array v1, v3, [I
 
-    fill-array-data v1, :array_a2
+    fill-array-data v1, :array_a6
 
     aput-object v1, v0, v5
 
     new-array v1, v3, [I
 
-    fill-array-data v1, :array_ac
+    fill-array-data v1, :array_b0
 
     aput-object v1, v0, v6
 
     new-array v1, v3, [I
 
-    fill-array-data v1, :array_b6
+    fill-array-data v1, :array_ba
 
     aput-object v1, v0, v7
 
     new-array v1, v3, [I
 
-    fill-array-data v1, :array_c0
+    fill-array-data v1, :array_c4
 
     aput-object v1, v0, v3
 
@@ -185,13 +185,13 @@
 
     new-array v2, v3, [I
 
-    fill-array-data v2, :array_ca
+    fill-array-data v2, :array_ce
 
     aput-object v2, v0, v1
 
     new-array v1, v3, [I
 
-    fill-array-data v1, :array_d4
+    fill-array-data v1, :array_d8
 
     aput-object v1, v0, v4
 
@@ -233,45 +233,47 @@
         0x14
         0x19
         0x1e
+        0x28
+        0x3c
     .end array-data
 
     .line 52
-    :array_a2
+    :array_a6
     .array-data 4
         0x55
         0x0
         0x0
     .end array-data
 
-    :array_ac
+    :array_b0
     .array-data 4
         0x3e8
         0x2
         0x1
     .end array-data
 
-    :array_b6
+    :array_ba
     .array-data 4
         0x3e8
         0x4
         0x0
     .end array-data
 
-    :array_c0
+    :array_c4
     .array-data 4
         0x9c4
         0xa
         0x0
     .end array-data
 
-    :array_ca
+    :array_ce
     .array-data 4
         0x1f4
         0x4
         0x0
     .end array-data
 
-    :array_d4
+    :array_d8
     .array-data 4
         0xfa0
         0x4

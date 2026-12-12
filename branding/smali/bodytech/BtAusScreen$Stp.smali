@@ -42,16 +42,16 @@
     .registers 3
 
     .prologue
-    .line 581
+    .line 594
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 582
+    .line 595
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtAusScreen$Stp;->s:Lcom/isaigu/gymapp/bodytech/BtAusScreen;
 
-    .line 583
+    .line 596
     iput p2, p0, Lcom/isaigu/gymapp/bodytech/BtAusScreen$Stp;->what:I
 
-    .line 584
+    .line 597
     return-void
 .end method
 
@@ -71,12 +71,12 @@
 
     const/4 v2, 0x1
 
-    .line 588
+    .line 601
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusScreen$Stp;->s:Lcom/isaigu/gymapp/bodytech/BtAusScreen;
 
     iget-object v5, v0, Lcom/isaigu/gymapp/bodytech/BtAusScreen;->run:Lcom/isaigu/gymapp/bodytech/BtAusRun;
 
-    .line 590
+    .line 603
     iget v0, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->state:I
 
     if-eqz v0, :cond_47
@@ -87,28 +87,28 @@
 
     iget v0, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->cur:I
 
-    .line 591
+    .line 604
     :goto_14
     invoke-virtual {v5, v0}, Lcom/isaigu/gymapp/bodytech/BtAusRun;->ph(I)Lcom/isaigu/gymapp/bodytech/BtAus$Ph;
 
     move-result-object v6
 
-    .line 592
+    .line 605
     iget v7, p0, Lcom/isaigu/gymapp/bodytech/BtAusScreen$Stp;->what:I
 
     if-nez v7, :cond_52
 
-    .line 593
+    .line 606
     iget-object v6, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->level:[I
 
     aget v6, v6, v0
 
-    .line 594
+    .line 607
     if-ge v6, v1, :cond_4a
 
     move v1, v2
 
-    .line 595
+    .line 608
     :goto_23
     if-gez p1, :cond_2d
 
@@ -120,7 +120,7 @@
 
     move-result v1
 
-    .line 596
+    .line 609
     :cond_2d
     iget-object v3, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->level:[I
 
@@ -140,27 +140,27 @@
 
     aput v1, v3, v0
 
-    .line 597
+    .line 610
     iget v0, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->state:I
 
     if-eqz v0, :cond_77
 
-    .line 598
+    .line 611
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusScreen$Stp;->s:Lcom/isaigu/gymapp/bodytech/BtAusScreen;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/BtAusScreen;->live()V
 
-    .line 632
+    .line 645
     :goto_46
     return-void
 
-    .line 590
+    .line 603
     :cond_47
     iget v0, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->sel:I
 
     goto :goto_14
 
-    .line 594
+    .line 607
     :cond_4a
     const/16 v1, 0x28
 
@@ -175,23 +175,23 @@
 
     goto :goto_23
 
-    .line 601
+    .line 614
     :cond_52
     iget v7, p0, Lcom/isaigu/gymapp/bodytech/BtAusScreen$Stp;->what:I
 
     if-ne v7, v2, :cond_7f
 
-    .line 602
+    .line 615
     iget-object v4, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->minutes:[I
 
     aget v4, v4, v0
 
-    .line 603
+    .line 616
     if-ge v4, v1, :cond_7d
 
     move v1, v2
 
-    .line 604
+    .line 617
     :goto_5d
     if-gez p1, :cond_67
 
@@ -203,7 +203,7 @@
 
     move-result v1
 
-    .line 605
+    .line 618
     :cond_67
     iget-object v3, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->minutes:[I
 
@@ -223,7 +223,7 @@
 
     aput v1, v3, v0
 
-    .line 631
+    .line 644
     :cond_77
     :goto_77
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtAusScreen$Stp;->s:Lcom/isaigu/gymapp/bodytech/BtAusScreen;
@@ -235,26 +235,26 @@
     :cond_7d
     move v1, v3
 
-    .line 603
+    .line 616
     goto :goto_5d
 
-    .line 606
+    .line 619
     :cond_7f
     iget v7, p0, Lcom/isaigu/gymapp/bodytech/BtAusScreen$Stp;->what:I
 
     if-ne v7, v4, :cond_c3
 
-    .line 607
+    .line 620
     iget-object v7, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->offS:[I
 
     aget v7, v7, v0
 
     if-nez v7, :cond_a5
 
-    .line 608
+    .line 621
     if-lez p1, :cond_77
 
-    .line 609
+    .line 622
     iget-object v2, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->onS:[I
 
     iget v3, v6, Lcom/isaigu/gymapp/bodytech/BtAus$Ph;->onS:I
@@ -266,7 +266,7 @@
     :cond_93
     aput v1, v2, v0
 
-    .line 610
+    .line 623
     iget-object v2, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->offS:[I
 
     iget v1, v6, Lcom/isaigu/gymapp/bodytech/BtAus$Ph;->offS:I
@@ -287,7 +287,7 @@
 
     goto :goto_9d
 
-    .line 613
+    .line 626
     :cond_a5
     iget-object v6, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->onS:[I
 
@@ -297,7 +297,7 @@
 
     move v1, v2
 
-    .line 614
+    .line 627
     :goto_ac
     iget-object v2, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->onS:[I
 
@@ -326,10 +326,10 @@
     :cond_c1
     move v1, v3
 
-    .line 613
+    .line 626
     goto :goto_ac
 
-    .line 616
+    .line 629
     :cond_c3
     iget v4, p0, Lcom/isaigu/gymapp/bodytech/BtAusScreen$Stp;->what:I
 
@@ -337,17 +337,17 @@
 
     if-ne v4, v7, :cond_109
 
-    .line 617
+    .line 630
     iget-object v4, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->offS:[I
 
     aget v4, v4, v0
 
     if-nez v4, :cond_eb
 
-    .line 618
+    .line 631
     if-lez p1, :cond_77
 
-    .line 619
+    .line 632
     iget-object v3, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->onS:[I
 
     iget-object v2, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->onS:[I
@@ -363,7 +363,7 @@
     :goto_dc
     aput v2, v3, v0
 
-    .line 620
+    .line 633
     iget-object v2, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->offS:[I
 
     iget v3, v6, Lcom/isaigu/gymapp/bodytech/BtAus$Ph;->offS:I
@@ -380,10 +380,10 @@
     :cond_e9
     move v2, v1
 
-    .line 619
+    .line 632
     goto :goto_dc
 
-    .line 623
+    .line 636
     :cond_eb
     iget-object v4, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->offS:[I
 
@@ -391,7 +391,7 @@
 
     if-ge v4, v1, :cond_107
 
-    .line 624
+    .line 637
     :goto_f1
     iget-object v1, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->offS:[I
 
@@ -420,10 +420,10 @@
     :cond_107
     move v2, v3
 
-    .line 623
+    .line 636
     goto :goto_f1
 
-    .line 626
+    .line 639
     :cond_109
     iget v1, p0, Lcom/isaigu/gymapp/bodytech/BtAusScreen$Stp;->what:I
 
@@ -431,7 +431,7 @@
 
     if-ne v1, v4, :cond_130
 
-    .line 627
+    .line 640
     iget-object v1, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->burstHz:[I
 
     aget v1, v1, v0
@@ -468,7 +468,7 @@
 
     goto/16 :goto_77
 
-    .line 629
+    .line 642
     :cond_130
     iget-object v1, v5, Lcom/isaigu/gymapp/bodytech/BtAusRun;->rampS:[I
 

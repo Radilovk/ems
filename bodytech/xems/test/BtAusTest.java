@@ -27,6 +27,13 @@ public class BtAusTest {
         eq("burst longer than the period", "0/0", BtAus.burst(500, 4)[0] + "/" + BtAus.burst(500, 4)[1]);
         eq("width at 1 kHz", 500, BtAus.widthFor(1000, 500));
         eq("width at 2 kHz is half the period", 250, BtAus.widthFor(2000, 500));
+        // "⚡ Максимум" (1.1.646): Ward's most torque, the suit's full width, a channel turned down still reaches 99 %
+        eq("max carrier width", 500, BtAus.widthFor(BtAus.MAX_CARRIER, 9999));
+        eq("max burst 4/16", "4/16", BtAus.burst(BtAus.MAX_BURST_HZ, BtAus.MAX_BURST_MS)[0] + "/"
+                + BtAus.burst(BtAus.MAX_BURST_HZ, BtAus.MAX_BURST_MS)[1]);
+        eq("max: a 60 % channel at level 99", 99, BtAus.pct(99, 1f, BtAus.gainFor(60, true)));
+        eq("not max: a 60 % channel at level 99", 59, BtAus.pct(99, 1f, BtAus.gainFor(60, false)));
+        eq("max keeps a boost", 150, BtAus.gainFor(150, true));
 
         // every procedure is sane: passive, phases that fit the suit
         for (BtAus.T t : BtAus.ALL) {

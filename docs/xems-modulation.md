@@ -16,6 +16,13 @@ Suit side: `BtTranslator.programOn` (several channels at once, own strength and 
 burst) ← `BtBridge.program`; it is held like a test (renewed every tick, off 1.5 s after the last renewal, refused
 while a real training runs, the training state is restored when it ends).
 
+## ⚡ Максимум (owner, 1.1.646-ai)
+On every kHz phase (not IFC, not the plain-pulse phases) a chip after the level chips: **⚡ Максимум**. On: carrier
+1 kHz (500 µs, half the period), square waveform (≈ 1/0.64 the charge of a sine), bursts 4 ms × 50/s (Ward's most
+torque), and no channel below 100 % gain (`BtAus.gainFor`), so every channel can reach the suit's 99 %. Off: the
+template's carrier / waveform / bursts. The level is still the trainer's (soft start and ramps unchanged); the level
+chips now go to 70 % (the stepper to 99 %). Tested in `bodytech/xems/test/BtAusTest.java`.
+
 ## What the current is on this suit
 | Literature | On the suit |
 |---|---|

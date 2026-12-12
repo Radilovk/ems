@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 1803
+    .line 1839
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1804
+    .line 1840
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$ClearMemory;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
-    .line 1805
+    .line 1841
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$ClearMemory;->d:Landroid/app/Dialog;
 
-    .line 1806
+    .line 1842
     return-void
 .end method
 
@@ -47,16 +47,16 @@
     .registers 3
 
     .prologue
-    .line 1810
+    .line 1846
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$ClearMemory;->d:Landroid/app/Dialog;
 
     invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
 
-    .line 1811
+    .line 1847
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$ClearMemory;->v:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->clearMemory()V
 
-    .line 1812
+    .line 1848
     return-void
 .end method

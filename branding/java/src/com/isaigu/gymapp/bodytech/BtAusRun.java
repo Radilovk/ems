@@ -23,6 +23,8 @@ final class BtAusRun implements Runnable {
     BtAus.T t;
     int n;
     int[] level, minutes, onS, offS, rampS, burstHz, burstMs, wave, carrier;
+    /** "⚡ Максимум" on phase i (owner, 1.1.646): the strongest Australian current the suit gives. */
+    boolean[] max;
     final boolean[] chans = new boolean[BtSettings.CHANNELS + 1];
     /** The phase the setup screen edits. */
     int sel;
@@ -58,6 +60,7 @@ final class BtAusRun implements Runnable {
         burstMs = new int[n];
         wave = new int[n];
         carrier = new int[n];
+        max = new boolean[n];
         for (int i = 0; i < n; i++) {
             BtAus.Ph p = x.ph[i];
             level[i] = p.level;
@@ -250,7 +253,7 @@ final class BtAusRun implements Runnable {
         int any = 0;
         for (int ch = 1; ch <= BtSettings.CHANNELS; ch++) {
             if (!chans[ch] || hzs[ch] <= 0) continue;
-            pcts[ch] = BtAus.pct(level[i], f, BtSettings.chGain(ch));
+            pcts[ch] = BtAus.pct(level[i], f, BtAus.gainFor(BtSettings.chGain(ch), max[i]));
             any += pcts[ch];
         }
         if (any == 0) {
@@ -273,5 +276,21 @@ final class BtAusRun implements Runnable {
         }
         ui.run();
         handler.postDelayed(this, TICK_MS);
+    }
+
+    /** "⚡ Максимум" is offered on a kHz phase (the Australian / Russian kind), not on plain pulses or IFC. */
+    boolean canMax(int i) {
+        return i >= 0 && i < n && !ph(i).ifc && t.ph[i].carrier >= 1000;
+    }
+
+    /** On: {@link BtAus#MAX_CARRIER}, square, bursts 4 ms × 50/s, no channel below 100 %. Off: the template's own. */
+    void setMax(int i, boolean on) {
+        if (!canMax(i)) return;
+        max[i] = on;
+        BtAus.Ph p = t.ph[i];
+        carrier[i] = on ? BtAus.MAX_CARRIER : p.carrier;
+        wave[i] = on ? BtAus.SQUARE : p.wave;
+        burstHz[i] = on ? BtAus.MAX_BURST_HZ : p.burstHz;
+        burstMs[i] = on ? BtAus.MAX_BURST_MS : p.burstMs;
     }
 }

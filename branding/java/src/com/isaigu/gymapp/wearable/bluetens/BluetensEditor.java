@@ -225,7 +225,8 @@ public final class BluetensEditor {
                     st.restHz = Math.max(0, Math.min(10, st.restHz + dir));
                     break;
                 case F_BURST:
-                    st.burstMs = Math.max(0, Math.min(BluetensProgram.BURST_MAX_MS, st.burstMs + dir));
+                    st.burstMs = Math.max(0, Math.min(st.max ? BluetensProgram.BURST_MAX_MS_FULL : BluetensProgram.BURST_MAX_MS,
+                            st.burstMs + dir));
                     break;
                 default:
                     st.riseMs = Math.max(0, Math.min(BluetensProgram.RISE_MAX_MS, st.riseMs + dir * 100));

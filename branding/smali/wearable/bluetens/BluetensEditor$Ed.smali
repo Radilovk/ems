@@ -112,7 +112,7 @@
     .registers 5
 
     .prologue
-    .line 274
+    .line 275
     if-eqz p1, :cond_25
 
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;->step:Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram$Step;
@@ -123,7 +123,7 @@
 
     move-object v1, v0
 
-    .line 276
+    .line 277
     :goto_9
     if-eqz p1, :cond_50
 
@@ -139,7 +139,7 @@
 
     add-int/lit8 v0, v0, 0x1
 
-    .line 277
+    .line 278
     :goto_17
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->prog:Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram;
 
@@ -147,16 +147,16 @@
 
     invoke-interface {v2, v0, v1}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
-    .line 278
+    .line 279
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->fill()V
 
-    .line 279
+    .line 280
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->save()V
 
-    .line 280
+    .line 281
     return-void
 
-    .line 275
+    .line 276
     :cond_25
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->prog:Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram;
 
@@ -205,7 +205,7 @@
 
     goto :goto_9
 
-    .line 276
+    .line 277
     :cond_50
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->prog:Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram;
 
@@ -654,9 +654,9 @@
 
     const/16 v2, 0x1e
 
-    const/16 v1, 0xa
-
     const/4 v7, 0x1
+
+    const/16 v1, 0xa
 
     const/4 v6, 0x0
 
@@ -664,9 +664,9 @@
     iget-object v3, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;->step:Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram$Step;
 
     .line 203
-    packed-switch p2, :pswitch_data_d0
+    packed-switch p2, :pswitch_data_d4
 
-    .line 231
+    .line 232
     :pswitch_d
     const/16 v0, 0x7d0
 
@@ -686,14 +686,14 @@
 
     iput v0, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram$Step;->riseMs:I
 
-    .line 234
+    .line 235
     :cond_1e
     :goto_1e
     invoke-static {v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram;->safe(Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram$Step;)[Ljava/lang/String;
 
     move-result-object v0
 
-    .line 235
+    .line 236
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->cards:Ljava/util/List;
 
     invoke-interface {v1, p1}, Ljava/util/List;->indexOf(Ljava/lang/Object;)I
@@ -704,20 +704,20 @@
 
     move-result v2
 
-    if-eqz v2, :cond_cb
+    if-eqz v2, :cond_d0
 
     aget-object v0, v0, v6
 
     :goto_30
     invoke-virtual {p0, p1, v1, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->render(Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;ILjava/lang/String;)V
 
-    .line 236
+    .line 237
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->subtitle()V
 
-    .line 237
+    .line 238
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->save()V
 
-    .line 238
+    .line 239
     return-void
 
     .line 205
@@ -894,13 +894,16 @@
 
     .line 228
     :pswitch_bb
-    const/4 v0, 0x5
+    iget-boolean v0, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram$Step;->max:Z
 
-    iget v1, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram$Step;->burstMs:I
+    if-eqz v0, :cond_ce
 
-    add-int/2addr v1, p3
+    :goto_bf
+    iget v0, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram$Step;->burstMs:I
 
-    invoke-static {v0, v1}, Ljava/lang/Math;->min(II)I
+    add-int/2addr v0, p3
+
+    invoke-static {v1, v0}, Ljava/lang/Math;->min(II)I
 
     move-result v0
 
@@ -912,16 +915,19 @@
 
     goto/16 :goto_1e
 
-    .line 235
-    :cond_cb
+    :cond_ce
+    const/4 v1, 0x5
+
+    goto :goto_bf
+
+    .line 236
+    :cond_d0
     aget-object v0, v0, v7
 
     goto/16 :goto_30
 
     .line 203
-    nop
-
-    :pswitch_data_d0
+    :pswitch_data_d4
     .packed-switch 0x0
         :pswitch_3a
         :pswitch_58
@@ -938,15 +944,15 @@
     .registers 3
 
     .prologue
-    .line 314
+    .line 315
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->deleted:Z
 
     if-nez v0, :cond_7
 
-    .line 315
+    .line 316
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->save()V
 
-    .line 317
+    .line 318
     :cond_7
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->listener:Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Listener;
 
@@ -959,10 +965,10 @@
     :goto_e
     invoke-interface {v1, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Listener;->onClosed(Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram;)V
 
-    .line 318
+    .line 319
     return-void
 
-    .line 317
+    .line 318
     :cond_12
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->prog:Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram;
 
@@ -975,15 +981,15 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 294
+    .line 295
     iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->deleteArmed:Z
 
     if-nez v0, :cond_21
 
-    .line 295
+    .line 296
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->deleteArmed:Z
 
-    .line 296
+    .line 297
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->delete:Landroid/widget/TextView;
 
     const-string v1, "\u0421\u0438\u0433\u0443\u0440\u0435\u043d \u043b\u0438 \u0441\u0438? \u0418\u0437\u0442\u0440\u0438\u0439"
@@ -996,7 +1002,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 297
+    .line 298
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->main:Landroid/os/Handler;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Disarm;
@@ -1007,15 +1013,15 @@
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 303
+    .line 304
     :goto_20
     return-void
 
-    .line 300
+    .line 301
     :cond_21
     iput-boolean v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->deleted:Z
 
-    .line 301
+    .line 302
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->a:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->prog:Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram;
@@ -1024,7 +1030,7 @@
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensStore;->delete(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 302
+    .line 303
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->dialog:Landroid/app/Dialog;
@@ -1209,7 +1215,7 @@
     .registers 5
 
     .prologue
-    .line 283
+    .line 284
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->prog:Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram;->steps:Ljava/util/List;
@@ -1222,7 +1228,7 @@
 
     if-gt v0, v1, :cond_1f
 
-    .line 284
+    .line 285
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;->note:Landroid/widget/TextView;
 
     const-string v1, "\u041f\u0440\u043e\u0433\u0440\u0430\u043c\u0430\u0442\u0430 \u0438\u043c\u0430 \u043f\u043e\u043d\u0435 \u0435\u0434\u043d\u0430 \u0441\u0442\u044a\u043f\u043a\u0430."
@@ -1235,18 +1241,18 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 285
+    .line 286
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;->note:Landroid/widget/TextView;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 291
+    .line 292
     :goto_1e
     return-void
 
-    .line 288
+    .line 289
     :cond_1f
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->prog:Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram;
 
@@ -1256,10 +1262,10 @@
 
     invoke-interface {v0, v1}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
 
-    .line 289
+    .line 290
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->fill()V
 
-    .line 290
+    .line 291
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->save()V
 
     goto :goto_1e
@@ -1273,15 +1279,15 @@
 
     const/4 v8, 0x0
 
-    .line 243
+    .line 244
     iget-object v3, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;->step:Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram$Step;
 
-    .line 244
+    .line 245
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLang;->isBg()Z
 
     move-result v4
 
-    .line 245
+    .line 246
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;->title:Landroid/widget/TextView;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1312,7 +1318,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 246
+    .line 247
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;->time:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
     iget v1, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram$Step;->seconds:I
@@ -1331,7 +1337,7 @@
 
     invoke-virtual {v0, v1, v5}, Lcom/isaigu/gymapp/widget/XemsUi$Stepper;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 247
+    .line 248
     iget-object v1, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;->hz:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
     iget v0, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram$Step;->hz:I
@@ -1357,7 +1363,7 @@
     :goto_52
     invoke-virtual {v1, v5, v0}, Lcom/isaigu/gymapp/widget/XemsUi$Stepper;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 248
+    .line 249
     iget-object v5, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;->burst:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
     invoke-virtual {v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram$Step;->aussie()Z
@@ -1374,7 +1380,7 @@
 
     move-result-object v0
 
-    .line 249
+    .line 250
     :goto_65
     invoke-virtual {v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram$Step;->aussie()Z
 
@@ -1420,11 +1426,11 @@
 
     move-result-object v1
 
-    .line 248
+    .line 249
     :goto_92
     invoke-virtual {v5, v0, v1}, Lcom/isaigu/gymapp/widget/XemsUi$Stepper;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 251
+    .line 252
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;->us:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
     iget v1, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram$Step;->us:I
@@ -1437,7 +1443,7 @@
 
     invoke-virtual {v0, v1, v5}, Lcom/isaigu/gymapp/widget/XemsUi$Stepper;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 252
+    .line 253
     iget-object v5, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;->work:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
     invoke-virtual {v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram$Step;->continuous()Z
@@ -1454,7 +1460,7 @@
 
     move-result-object v0
 
-    .line 253
+    .line 254
     :goto_b2
     invoke-virtual {v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram$Step;->continuous()Z
 
@@ -1470,11 +1476,11 @@
 
     move-result-object v1
 
-    .line 252
+    .line 253
     :goto_c0
     invoke-virtual {v5, v0, v1}, Lcom/isaigu/gymapp/widget/XemsUi$Stepper;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 254
+    .line 255
     iget-object v1, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;->restBox:Landroid/widget/LinearLayout;
 
     invoke-virtual {v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram$Step;->continuous()Z
@@ -1488,7 +1494,7 @@
     :goto_ce
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setAlpha(F)V
 
-    .line 255
+    .line 256
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;->rest:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1515,7 +1521,7 @@
 
     invoke-virtual {v0, v1, v5}, Lcom/isaigu/gymapp/widget/XemsUi$Stepper;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 256
+    .line 257
     iget-object v1, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;->restHz:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
     iget v0, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram$Step;->restHz:I
@@ -1535,7 +1541,7 @@
 
     invoke-virtual {v1, v0, v5}, Lcom/isaigu/gymapp/widget/XemsUi$Stepper;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 257
+    .line 258
     iget-object v1, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;->rise:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
@@ -1577,7 +1583,7 @@
 
     invoke-virtual {v1, v0, v2}, Lcom/isaigu/gymapp/widget/XemsUi$Stepper;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 258
+    .line 259
     if-eqz p3, :cond_1a3
 
     invoke-virtual {p3}, Ljava/lang/String;->length()I
@@ -1586,7 +1592,7 @@
 
     if-lez v0, :cond_1a3
 
-    .line 259
+    .line 260
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;->note:Landroid/widget/TextView;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1609,23 +1615,23 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 260
+    .line 261
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;->note:Landroid/widget/TextView;
 
     invoke-virtual {v0, v8}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 264
+    .line 265
     :cond_14b
     :goto_14b
     return-void
 
-    .line 247
+    .line 248
     :cond_14c
     const-string v0, "Hz"
 
     goto/16 :goto_52
 
-    .line 248
+    .line 249
     :cond_150
     const-string v0, "\u043e\u0431\u0438\u043a\u043d\u043e\u0432\u0435\u043d"
 
@@ -1637,7 +1643,7 @@
 
     goto/16 :goto_65
 
-    .line 250
+    .line 251
     :cond_15a
     const-string v1, "\u0435\u0434\u0438\u043d\u0438\u0447\u043d\u0438 \u0438\u043c\u043f\u0443\u043b\u0441\u0438"
 
@@ -1649,7 +1655,7 @@
 
     goto/16 :goto_92
 
-    .line 252
+    .line 253
     :cond_164
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -1673,7 +1679,7 @@
 
     goto/16 :goto_b2
 
-    .line 253
+    .line 254
     :cond_17b
     const-string v1, "\u043f\u043e\u0441\u043b\u0435 \u043f\u0430\u0443\u0437\u0430"
 
@@ -1685,13 +1691,13 @@
 
     goto/16 :goto_c0
 
-    .line 254
+    .line 255
     :cond_185
     const/high16 v0, 0x3f800000    # 1.0f
 
     goto/16 :goto_ce
 
-    .line 256
+    .line 257
     :cond_189
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -1718,14 +1724,14 @@
     :cond_1a0
     move v0, v2
 
-    .line 257
+    .line 258
     goto/16 :goto_11d
 
-    .line 261
+    .line 262
     :cond_1a3
     if-eqz p3, :cond_14b
 
-    .line 262
+    .line 263
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Card;->note:Landroid/widget/TextView;
 
     const/16 v1, 0x8
@@ -1739,7 +1745,7 @@
     .registers 3
 
     .prologue
-    .line 306
+    .line 307
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->name:Landroid/widget/EditText;
 
     invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -1762,7 +1768,7 @@
 
     move-result-object v0
 
-    .line 307
+    .line 308
     :goto_16
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
@@ -1770,12 +1776,12 @@
 
     if-lez v1, :cond_20
 
-    .line 308
+    .line 309
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->prog:Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram;
 
     iput-object v0, v1, Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram;->name:Ljava/lang/String;
 
-    .line 310
+    .line 311
     :cond_20
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->a:Landroid/app/Activity;
 
@@ -1783,10 +1789,10 @@
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensStore;->save(Landroid/content/Context;Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram;)V
 
-    .line 311
+    .line 312
     return-void
 
-    .line 306
+    .line 307
     :cond_28
     const-string v0, ""
 
@@ -2231,7 +2237,7 @@
     .prologue
     const/4 v4, 0x1
 
-    .line 267
+    .line 268
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->subtitle:Landroid/widget/TextView;
@@ -2240,7 +2246,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 268
+    .line 269
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     iget-object v2, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->subtitle:Landroid/widget/TextView;
@@ -2293,7 +2299,7 @@
 
     move-result-object v3
 
-    .line 269
+    .line 270
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor$Ed;->prog:Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensProgram;->steps:Ljava/util/List;
@@ -2332,7 +2338,7 @@
 
     const-string v3, " \u00b7 saved as you go"
 
-    .line 270
+    .line 271
     invoke-static {v1, v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensEditor;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -2345,13 +2351,13 @@
 
     move-result-object v0
 
-    .line 268
+    .line 269
     invoke-virtual {v2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 271
+    .line 272
     return-void
 
-    .line 269
+    .line 270
     :cond_72
     const-string v0, " \u0441\u0442\u044a\u043f\u043a\u0438"
 

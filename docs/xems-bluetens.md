@@ -165,6 +165,16 @@ Owner: with our own programs the pads stopped by themselves after some minutes, 
   At most 12 restarts; a restart the pad does not take within 15 s counts as stopped. The pad log (tap the hint)
   shows "■ падът спря сам след N s" and "↻ … пускам … отново" — send it if a pad still stops early.
 
+## Full power on the Australian current (owner, 1.1.646-ai)
+- "На живо" → Австралийски ток → **⚡ Максимална мощност** (one tap; again = off). On: width 400 µs (the pad's own
+  `MAX_IMPULSE`; a biphasic 2 × 400 µs still fits the 1 ms carrier period), bursts 4 ms at 50/s, and the burst
+  stepper goes to 10 ms (Russian 50 %). Off: back to ≤ 250 µs / ≤ 5 ms. Charge per second ≈ ×1.6 at the same
+  strength (400 / 250 µs), more with longer bursts.
+- Not changed: the strength (1..60, the trainer raises it), the impulse / pause from the fatigue model, the 1 kHz
+  carrier (the pad's ceiling is 1200 Hz).
+- `Step.max`, stored as a 9th number (`,1` after the burst ms); older lines read as off. "Запази като моя програма"
+  keeps it; the editor's burst stepper follows it. BluetensSim `fullPower646`.
+
 ## Notes
 - Legal: talking to the device for interoperability is normally allowed; copying the vendor's programs or app
   code is not. The owner decided (2026-10-14) to ship the Bluetens app's program files and catalog in XEMS

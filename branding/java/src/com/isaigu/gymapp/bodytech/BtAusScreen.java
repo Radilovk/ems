@@ -19,7 +19,7 @@ import com.isaigu.gymapp.widget.XemsUi;
  * into the training program. Docs: docs/xems-modulation.md.
  */
 public final class BtAusScreen {
-    static final int[] LEVELS = {1, 3, 5, 10, 20, 30, 50};
+    static final int[] LEVELS = {1, 3, 5, 10, 20, 30, 50, 70};
     static final int[] BURST_HZ = {0, 10, 50, 100};
     static final String CONTRA = "Не се пуска при: пейсмейкър, дефибрилатор или друг имплантиран уред; бременност (корем, "
             + "кръст); активно онкологично заболяване; неуправлявана епилепсия; тромбоза, тежки артериални "
@@ -173,7 +173,18 @@ public final class BtAusScreen {
             c.setOnClickListener(new Do(this, Do.LEVEL, LEVELS[k]));
             XemsUi.addChip(a, lh[0], c);
         }
+        if (run.canMax(i)) {
+            // owner, 1.1.646: the most the suit gives in the Australian current — one tap, the strength still the trainer's
+            TextView mx = XemsUi.chip(a, run.max[i] ? "⚡ Максимум ✓" : "⚡ Максимум", run.max[i], XemsUi.AMBER);
+            mx.setOnClickListener(new Do(this, Do.MAX, 0));
+            XemsUi.addChip(a, lh[0], mx);
+        }
         right.addView(ls, XemsUi.matchWrap(a, 6));
+        if (run.max[i]) {
+            TextView mn = XemsUi.text(a, "Максимум: 1 kHz · 500 µs · правоъгълна · пакети 4 ms × 50/s · каналите без"
+                    + " намаление (до 99 %). Вдигай нивото постепенно.", 12, XemsUi.AMBER, false);
+            right.addView(mn, XemsUi.matchWrap(a, 2));
+        }
 
         TextView mt = XemsUi.text(a, more ? "▴ По-малко" : "▾ Още параметри", 13, XemsUi.MUTED, true);
         mt.setPadding(0, XemsUi.dp(a, 10), 0, XemsUi.dp(a, 6));
@@ -518,7 +529,7 @@ public final class BtAusScreen {
     /** A tap on a protocol, a zone, a chip or a button. */
     static final class Do implements View.OnClickListener {
         static final int PHASE = 0, SKIP = 11, CHAN = 1, LEVEL = 2, MORE = 3, BURST = 4, WAVE = 5, START = 6, PAUSE = 7, STOP = 8,
-                INFO = 9, CONTRA = 10;
+                INFO = 9, CONTRA = 10, MAX = 12;
         final BtAusScreen s;
         final int what, arg;
 
@@ -550,6 +561,8 @@ public final class BtAusScreen {
                 if (arg > 0) r.burstMs[i] = Math.min(r.burstMs[i], 1000 / arg - 1);
             } else if (what == WAVE) {
                 r.wave[i] = arg;
+            } else if (what == MAX) {
+                r.setMax(i, !r.max[i]);
             } else if (what == START) {
                 r.start();
                 s.render();

@@ -413,6 +413,8 @@ raises the strength and changes the depth.
 - Carriers 500 Hz (pulse 1000 µs, deepest) / 1 kHz / 2.5 kHz (Russian) / 4 kHz, plus **85 Hz = the plain impulse**
   (360 µs, no bursts) on the same channel and electrodes — the comparison: if it contracts and the kHz bursts at the
   same strength do not, the limit is the suit's output at kHz, not the face.
+- 1.1.646-ai: the preset "Aussie · сила" is now **"⚡ Aussie · максимум"** (1 kHz · 4 ms · square, 500 µs); the level
+  chips go to 60 % (the stepper to 99 %).
 - Waveform: square (default now — ≈ 1/0.64 the charge of a sine at the same strength) or sine.
 - The page shows the charge per second against the plain impulse, from the parameters only (pulses per burst × width
   × 50 / s, sine × 0.64): 1 kHz · 4 ms square ≈ ×3.3, sine ≈ ×2.1; Russian 2.5 kHz · 10 ms ≈ ×8.2; 500 Hz · 4 ms ≈ ×3.3.

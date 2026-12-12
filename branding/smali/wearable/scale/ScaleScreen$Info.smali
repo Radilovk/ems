@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 2746
+    .line 2749
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2747
+    .line 2750
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Info;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
-    .line 2748
+    .line 2751
     return-void
 .end method
 
@@ -42,11 +42,11 @@
     .registers 3
 
     .prologue
-    .line 2752
+    .line 2755
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Info;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
     invoke-virtual {v0, p1}, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;->showInfo(Landroid/view/View;)V
 
-    .line 2753
+    .line 2756
     return-void
 .end method

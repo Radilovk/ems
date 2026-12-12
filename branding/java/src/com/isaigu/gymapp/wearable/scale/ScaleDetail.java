@@ -221,6 +221,9 @@ public final class ScaleDetail {
             s100 += y;
         }
         double rho = s100 / s20;
+        if (m.optInt("lf", 0) > 0) {
+            rho *= ScaleModel.LF_LIMB100 / ScaleModel.LF_LIMB20;      // the PS577's limbs in P1 terms (anchor 0.88)
+        }
         if (rho < 0.6 || rho >= 1) {
             return Double.NaN;
         }

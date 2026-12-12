@@ -192,7 +192,7 @@
 
     const/4 v3, 0x3
 
-    .line 330
+    .line 331
     const/16 v0, 0xa
 
     new-array v0, v0, [[D
@@ -269,14 +269,14 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->CH_SEG:[[D
 
-    .line 665
+    .line 666
     new-array v0, v3, [D
 
     fill-array-data v0, :array_2ca
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->RHR_AGES:[D
 
-    .line 666
+    .line 667
     new-array v0, v3, [D
 
     fill-array-data v0, :array_2da
@@ -295,7 +295,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->RHR_M_P75:[D
 
-    .line 667
+    .line 668
     new-array v0, v3, [D
 
     fill-array-data v0, :array_30a
@@ -314,14 +314,14 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->RHR_F_P75:[D
 
-    .line 702
+    .line 703
     new-array v0, v4, [D
 
     fill-array-data v0, :array_33a
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->AGES:[D
 
-    .line 703
+    .line 704
     new-array v0, v4, [D
 
     fill-array-data v0, :array_356
@@ -334,14 +334,14 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->ALMI_M_P50:[D
 
-    .line 704
+    .line 705
     new-array v0, v4, [D
 
     fill-array-data v0, :array_38e
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->ALMI_M_P75:[D
 
-    .line 705
+    .line 706
     new-array v0, v4, [D
 
     fill-array-data v0, :array_3aa
@@ -354,14 +354,14 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->ALMI_F_P50:[D
 
-    .line 706
+    .line 707
     new-array v0, v4, [D
 
     fill-array-data v0, :array_3e2
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->ALMI_F_P75:[D
 
-    .line 707
+    .line 708
     new-array v0, v4, [D
 
     fill-array-data v0, :array_3fe
@@ -374,14 +374,14 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->FMI_M_P50:[D
 
-    .line 708
+    .line 709
     new-array v0, v4, [D
 
     fill-array-data v0, :array_436
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->FMI_M_P75:[D
 
-    .line 709
+    .line 710
     new-array v0, v4, [D
 
     fill-array-data v0, :array_452
@@ -394,35 +394,35 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->FMI_F_P50:[D
 
-    .line 710
+    .line 711
     new-array v0, v4, [D
 
     fill-array-data v0, :array_48a
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->FMI_F_P75:[D
 
-    .line 757
+    .line 758
     new-array v0, v5, [I
 
     fill-array-data v0, :array_4a6
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->BOTH:[I
 
-    .line 759
+    .line 760
     new-array v0, v5, [I
 
     fill-array-data v0, :array_4b4
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->MORE:[I
 
-    .line 761
+    .line 762
     new-array v0, v5, [I
 
     fill-array-data v0, :array_4c2
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->LESS:[I
 
-    .line 847
+    .line 848
     new-array v0, v5, [Ljava/lang/String;
 
     const-string v1, "\u043e\u0442\u043b\u0438\u0447\u043d\u043e"
@@ -451,7 +451,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->WATER_BG:[Ljava/lang/String;
 
-    .line 848
+    .line 849
     new-array v0, v5, [Ljava/lang/String;
 
     const-string v1, "excellent"
@@ -480,21 +480,21 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->WATER_EN:[Ljava/lang/String;
 
-    .line 851
+    .line 852
     new-array v0, v4, [D
 
     fill-array-data v0, :array_4d0
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->ECW_EDGES:[D
 
-    .line 853
+    .line 854
     new-array v0, v5, [I
 
     fill-array-data v0, :array_4ec
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->WATER:[I
 
-    .line 909
+    .line 910
     new-array v0, v5, [Ljava/lang/String;
 
     const-string v1, "\u0442\u043e\u0440\u0441\u0430"
@@ -523,7 +523,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->SEG_BG:[Ljava/lang/String;
 
-    .line 910
+    .line 911
     new-array v0, v5, [Ljava/lang/String;
 
     const-string v1, "the trunk"
@@ -552,7 +552,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->SEG_EN:[Ljava/lang/String;
 
-    .line 912
+    .line 913
     new-array v0, v5, [Ljava/lang/String;
 
     const-string v1, "\u0442\u043e\u0440\u0441"
@@ -581,7 +581,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->SEG_N:[Ljava/lang/String;
 
-    .line 913
+    .line 914
     const/16 v0, 0xa
 
     new-array v0, v0, [Ljava/lang/String;
@@ -638,7 +638,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->CH_N:[Ljava/lang/String;
 
-    .line 915
+    .line 916
     const/16 v0, 0xa
 
     new-array v0, v0, [Ljava/lang/String;
@@ -695,7 +695,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->CH_BG:[Ljava/lang/String;
 
-    .line 917
+    .line 918
     const/16 v0, 0xa
 
     new-array v0, v0, [Ljava/lang/String;
@@ -754,7 +754,7 @@
 
     return-void
 
-    .line 330
+    .line 331
     nop
 
     :array_22a
@@ -827,7 +827,7 @@
         0x3ff0000000000000L    # 1.0
     .end array-data
 
-    .line 665
+    .line 666
     :array_2ca
     .array-data 8
         0x403e000000000000L    # 30.0
@@ -835,7 +835,7 @@
         0x4051800000000000L    # 70.0
     .end array-data
 
-    .line 666
+    .line 667
     :array_2da
     .array-data 8
         0x404e800000000000L    # 61.0
@@ -857,7 +857,7 @@
         0x4052c00000000000L    # 75.0
     .end array-data
 
-    .line 667
+    .line 668
     :array_30a
     .array-data 8
         0x4050800000000000L    # 66.0
@@ -879,7 +879,7 @@
         0x4053800000000000L    # 78.0
     .end array-data
 
-    .line 702
+    .line 703
     :array_33a
     .array-data 8
         0x4039000000000000L    # 25.0
@@ -890,7 +890,7 @@
         0x4052c00000000000L    # 75.0
     .end array-data
 
-    .line 703
+    .line 704
     :array_356
     .array-data 8
         0x4021333333333333L    # 8.6
@@ -911,7 +911,7 @@
         0x4020000000000000L    # 8.0
     .end array-data
 
-    .line 704
+    .line 705
     :array_38e
     .array-data 8
         0x4024666666666666L    # 10.2
@@ -922,7 +922,7 @@
         0x402099999999999aL    # 8.3
     .end array-data
 
-    .line 705
+    .line 706
     :array_3aa
     .array-data 8
         0x401999999999999aL    # 6.4
@@ -943,7 +943,7 @@
         0x4019333333333333L    # 6.3
     .end array-data
 
-    .line 706
+    .line 707
     :array_3e2
     .array-data 8
         0x401d99999999999aL    # 7.4
@@ -954,7 +954,7 @@
         0x401acccccccccccdL    # 6.7
     .end array-data
 
-    .line 707
+    .line 708
     :array_3fe
     .array-data 8
         0x400999999999999aL    # 3.2
@@ -975,7 +975,7 @@
         0x401f99999999999aL    # 7.9
     .end array-data
 
-    .line 708
+    .line 709
     :array_436
     .array-data 8
         0x401c666666666666L    # 7.1
@@ -986,7 +986,7 @@
         0x4023333333333333L    # 9.6
     .end array-data
 
-    .line 709
+    .line 710
     :array_452
     .array-data 8
         0x4014000000000000L    # 5.0
@@ -1007,7 +1007,7 @@
         0x4025000000000000L    # 10.5
     .end array-data
 
-    .line 710
+    .line 711
     :array_48a
     .array-data 8
         0x4020666666666666L    # 8.2
@@ -1018,7 +1018,7 @@
         0x402999999999999aL    # 12.8
     .end array-data
 
-    .line 757
+    .line 758
     :array_4a6
     .array-data 4
         -0x10bbbc
@@ -1028,7 +1028,7 @@
         -0x10bbbc
     .end array-data
 
-    .line 759
+    .line 760
     :array_4b4
     .array-data 4
         -0x10bbbc
@@ -1038,7 +1038,7 @@
         -0xf9492c
     .end array-data
 
-    .line 761
+    .line 762
     :array_4c2
     .array-data 4
         -0xc74208
@@ -1048,7 +1048,7 @@
         -0x10bbbc
     .end array-data
 
-    .line 851
+    .line 852
     :array_4d0
     .array-data 8
         0x4040800000000000L    # 33.0
@@ -1059,7 +1059,7 @@
         0x4045800000000000L    # 43.0
     .end array-data
 
-    .line 853
+    .line 854
     :array_4ec
     .array-data 4
         -0xef467f
@@ -1084,7 +1084,7 @@
     .registers 2
 
     .prologue
-    .line 801
+    .line 802
     if-lez p0, :cond_6
 
     const/16 v0, 0x12
@@ -1118,12 +1118,12 @@
     .end annotation
 
     .prologue
-    .line 929
+    .line 930
     new-instance v14, Ljava/util/ArrayList;
 
     invoke-direct {v14}, Ljava/util/ArrayList;-><init>()V
 
-    .line 930
+    .line 931
     if-eqz p0, :cond_2b
 
     invoke-virtual/range {p0 .. p1}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
@@ -1132,7 +1132,7 @@
 
     move-object v15, v4
 
-    .line 931
+    .line 932
     :goto_c
     if-eqz v15, :cond_16
 
@@ -1144,7 +1144,7 @@
 
     if-nez v4, :cond_2e
 
-    .line 932
+    .line 933
     :cond_16
     new-instance v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;
 
@@ -1168,11 +1168,11 @@
 
     move-object v4, v14
 
-    .line 1114
+    .line 1115
     :goto_2a
     return-object v4
 
-    .line 930
+    .line 931
     :cond_2b
     const/4 v4, 0x0
 
@@ -1180,7 +1180,7 @@
 
     goto :goto_c
 
-    .line 937
+    .line 938
     :cond_2e
     const/4 v4, 0x5
 
@@ -1216,21 +1216,21 @@
 
     aput-object v5, v12, v4
 
-    .line 938
+    .line 939
     const-string v4, "w"
 
     invoke-virtual {v15, v4}, Lorg/json/JSONObject;->optDouble(Ljava/lang/String;)D
 
     move-result-wide v16
 
-    .line 939
+    .line 940
     const-string v4, "fat"
 
     invoke-virtual {v15, v4}, Lorg/json/JSONObject;->optDouble(Ljava/lang/String;)D
 
     move-result-wide v18
 
-    .line 940
+    .line 941
     move/from16 v0, p2
 
     move/from16 v1, p4
@@ -1239,19 +1239,19 @@
 
     move-result-object v13
 
-    .line 942
+    .line 943
     invoke-static/range {p0 .. p1}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->readiness(Lorg/json/JSONArray;I)Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;
 
     move-result-object v20
 
-    .line 943
+    .line 944
     invoke-virtual/range {v20 .. v20}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->known()Z
 
     move-result v4
 
     if-nez v4, :cond_25c
 
-    .line 944
+    .line 945
     new-instance v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;
 
     const/4 v5, 0x3
@@ -1272,7 +1272,7 @@
 
     invoke-interface {v14, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 972
+    .line 973
     :goto_7b
     move/from16 v0, p2
 
@@ -1280,7 +1280,7 @@
 
     move-result-object v4
 
-    .line 973
+    .line 974
     invoke-virtual {v4}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;->sector()I
 
     move-result v4
@@ -1289,12 +1289,12 @@
 
     if-lt v4, v5, :cond_db
 
-    .line 974
+    .line 975
     invoke-static {v15}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->ecwPct(Lorg/json/JSONObject;)D
 
     move-result-wide v20
 
-    .line 975
+    .line 976
     new-instance v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;
 
     const/4 v5, 0x1
@@ -1315,7 +1315,7 @@
 
     move-result-object v9
 
-    .line 976
+    .line 977
     invoke-static/range {v20 .. v21}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->f1(D)Ljava/lang/String;
 
     move-result-object v10
@@ -1348,7 +1348,7 @@
 
     move-result-object v11
 
-    .line 979
+    .line 980
     invoke-static/range {v20 .. v21}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->f1(D)Ljava/lang/String;
 
     move-result-object v20
@@ -1373,10 +1373,10 @@
 
     invoke-direct/range {v4 .. v11}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;-><init>(IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 975
+    .line 976
     invoke-interface {v14, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 983
+    .line 984
     :cond_db
     move-wide/from16 v0, v18
 
@@ -1388,19 +1388,19 @@
 
     move-result-object v4
 
-    .line 984
+    .line 985
     invoke-virtual {v4}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;->sector()I
 
     move-result v20
 
-    .line 985
+    .line 986
     const/4 v5, 0x3
 
     move/from16 v0, v20
 
     if-lt v0, v5, :cond_3e8
 
-    .line 988
+    .line 989
     iget-object v4, v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;->edges:[D
 
     const/4 v5, 0x3
@@ -1411,7 +1411,7 @@
 
     div-double/2addr v4, v6
 
-    .line 989
+    .line 990
     const-wide/16 v6, 0x0
 
     const-string v8, "fatKg"
@@ -1440,7 +1440,7 @@
 
     move-result-wide v18
 
-    .line 990
+    .line 991
     new-instance v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;
 
     const/4 v5, 0x1
@@ -1460,7 +1460,7 @@
 
     invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 991
+    .line 992
     const/4 v8, 0x4
 
     move/from16 v0, v20
@@ -1504,7 +1504,7 @@
 
     invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 993
+    .line 994
     const/4 v10, 0x4
 
     move/from16 v0, v20
@@ -1546,10 +1546,10 @@
 
     invoke-direct/range {v4 .. v11}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;-><init>(IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 990
+    .line 991
     invoke-interface {v14, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1002
+    .line 1003
     :cond_175
     :goto_175
     iget-wide v4, v13, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->ffmi:D
@@ -1560,19 +1560,19 @@
 
     move-result-object v4
 
-    .line 1003
+    .line 1004
     invoke-virtual {v4}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;->sector()I
 
     move-result v4
 
-    .line 1004
+    .line 1005
     if-ltz v4, :cond_3ff
 
     const/4 v5, 0x1
 
     if-gt v4, v5, :cond_3ff
 
-    .line 1005
+    .line 1006
     new-instance v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;
 
     const/4 v5, 0x1
@@ -1597,7 +1597,7 @@
 
     mul-double v10, v10, v16
 
-    .line 1006
+    .line 1007
     invoke-static {v10, v11}, Ljava/lang/Math;->round(D)J
 
     move-result-wide v10
@@ -1632,7 +1632,7 @@
 
     mul-double v12, v12, v16
 
-    .line 1008
+    .line 1009
     invoke-static {v12, v13}, Ljava/lang/Math;->round(D)J
 
     move-result-wide v12
@@ -1653,10 +1653,10 @@
 
     invoke-direct/range {v4 .. v11}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;-><init>(IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1005
+    .line 1006
     invoke-interface {v14, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1018
+    .line 1019
     :cond_1dd
     :goto_1dd
     const-string v4, "visc"
@@ -1667,12 +1667,12 @@
 
     move-result v11
 
-    .line 1019
+    .line 1020
     const/16 v4, 0xa
 
     if-lt v11, v4, :cond_229
 
-    .line 1020
+    .line 1021
     new-instance v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;
 
     const/4 v5, 0x1
@@ -1704,14 +1704,14 @@
 
     move-result-object v8
 
-    .line 1021
+    .line 1022
     const/16 v9, 0xf
 
     if-lt v11, v9, :cond_469
 
     const-string v9, "\u041f\u0440\u0435\u043f\u043e\u0440\u044a\u0447\u0432\u0430 \u0441\u0435 \u043a\u043e\u043d\u0441\u0443\u043b\u0442\u0430\u0446\u0438\u044f \u0441 \u043b\u0435\u043a\u0430\u0440 \u0438 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0430 \u0437\u0430 \u043e\u0442\u0441\u043b\u0430\u0431\u0432\u0430\u043d\u0435."
 
-    .line 1022
+    .line 1023
     :goto_20a
     new-instance v10, Ljava/lang/StringBuilder;
 
@@ -1731,21 +1731,21 @@
 
     move-result-object v10
 
-    .line 1023
+    .line 1024
     const/16 v12, 0xf
 
     if-lt v11, v12, :cond_46d
 
     const-string v11, "A doctor\'s advice and a fat-loss program are recommended."
 
-    .line 1024
+    .line 1025
     :goto_223
     invoke-direct/range {v4 .. v11}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;-><init>(IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1020
+    .line 1021
     invoke-interface {v14, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1027
+    .line 1028
     :cond_229
     move/from16 v0, p2
 
@@ -1757,13 +1757,13 @@
 
     move-result-object v8
 
-    .line 1028
+    .line 1029
     const/4 v10, -0x1
 
-    .line 1029
+    .line 1030
     const-wide v12, 0x7fefffffffffffffL    # Double.MAX_VALUE
 
-    .line 1030
+    .line 1031
     const/4 v7, 0x0
 
     :goto_23a
@@ -1771,7 +1771,7 @@
 
     if-ge v7, v4, :cond_471
 
-    .line 1031
+    .line 1032
     const/4 v4, 0x0
 
     aget-object v4, v8, v4
@@ -1794,7 +1794,7 @@
 
     if-gez v4, :cond_843
 
-    .line 1032
+    .line 1033
     const/4 v4, 0x0
 
     aget-object v4, v8, v4
@@ -1803,7 +1803,7 @@
 
     move v6, v7
 
-    .line 1030
+    .line 1031
     :goto_257
     add-int/lit8 v7, v7, 0x1
 
@@ -1813,7 +1813,7 @@
 
     goto :goto_23a
 
-    .line 948
+    .line 949
     :cond_25c
     move-object/from16 v0, v20
 
@@ -1825,7 +1825,7 @@
 
     if-gez v4, :cond_3c8
 
-    .line 949
+    .line 950
     const-wide/high16 v4, 0x3ff0000000000000L    # 1.0
 
     move-object/from16 v0, v20
@@ -1844,7 +1844,7 @@
 
     long-to-int v10, v4
 
-    .line 950
+    .line 951
     move-object/from16 v0, v20
 
     iget-boolean v4, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->water:Z
@@ -1861,7 +1861,7 @@
 
     move v11, v4
 
-    .line 951
+    .line 952
     :goto_283
     new-instance v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;
 
@@ -1906,7 +1906,7 @@
 
     move-result-object v8
 
-    .line 952
+    .line 953
     if-eqz v11, :cond_330
 
     new-instance v9, Ljava/lang/StringBuilder;
@@ -1949,7 +1949,7 @@
 
     move-result-object v9
 
-    .line 957
+    .line 958
     :goto_2d9
     new-instance v21, Ljava/lang/StringBuilder;
 
@@ -1979,7 +1979,7 @@
 
     move-result-object v10
 
-    .line 959
+    .line 960
     if-eqz v11, :cond_37c
 
     new-instance v11, Ljava/lang/StringBuilder;
@@ -2022,16 +2022,16 @@
 
     move-result-object v11
 
-    .line 964
+    .line 965
     :goto_321
     invoke-direct/range {v4 .. v11}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;-><init>(IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 951
+    .line 952
     invoke-interface {v14, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto/16 :goto_7b
 
-    .line 950
+    .line 951
     :cond_329
     const/4 v4, 0x0
 
@@ -2039,13 +2039,13 @@
 
     goto/16 :goto_283
 
-    .line 951
+    .line 952
     :cond_32d
     const/4 v7, 0x2
 
     goto/16 :goto_295
 
-    .line 954
+    .line 955
     :cond_330
     move-object/from16 v0, v20
 
@@ -2071,7 +2071,7 @@
 
     if-gtz v9, :cond_378
 
-    .line 955
+    .line 956
     new-instance v9, Ljava/lang/StringBuilder;
 
     invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
@@ -2120,13 +2120,13 @@
 
     goto/16 :goto_2d9
 
-    .line 957
+    .line 958
     :cond_378
     const-string v9, "\u041f\u043e\u043d\u0438\u0436\u0435\u043d\u0430 \u0445\u0438\u0434\u0440\u0430\u0442\u0430\u0446\u0438\u044f. \u041f\u0440\u0435\u043f\u043e\u0440\u044a\u0447\u0432\u0430 \u0441\u0435 \u0432\u043e\u0434\u0430 \u043f\u0440\u0435\u0434\u0438 \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430\u0442\u0430."
 
     goto/16 :goto_2d9
 
-    .line 961
+    .line 962
     :cond_37c
     move-object/from16 v0, v20
 
@@ -2152,7 +2152,7 @@
 
     if-gtz v11, :cond_3c4
 
-    .line 962
+    .line 963
     new-instance v11, Ljava/lang/StringBuilder;
 
     invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
@@ -2201,13 +2201,13 @@
 
     goto/16 :goto_321
 
-    .line 964
+    .line 965
     :cond_3c4
     const-string v11, "Low hydration. Water before the session is advised."
 
     goto/16 :goto_321
 
-    .line 966
+    .line 967
     :cond_3c8
     new-instance v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;
 
@@ -2231,29 +2231,29 @@
 
     goto/16 :goto_7b
 
-    .line 990
+    .line 991
     :cond_3dd
     const/4 v7, 0x2
 
     goto/16 :goto_11b
 
-    .line 991
+    .line 992
     :cond_3e0
     const-string v8, "\u041f\u043e\u0432\u0438\u0448\u0435\u043d\u0438 \u043c\u0430\u0437\u043d\u0438\u043d\u0438"
 
     goto/16 :goto_127
 
-    .line 993
+    .line 994
     :cond_3e4
     const-string v10, "Elevated body fat"
 
     goto/16 :goto_151
 
-    .line 996
+    .line 997
     :cond_3e8
     if-nez v20, :cond_175
 
-    .line 997
+    .line 998
     new-instance v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;
 
     const/4 v5, 0x1
@@ -2276,7 +2276,7 @@
 
     goto/16 :goto_175
 
-    .line 1010
+    .line 1011
     :cond_3ff
     const/4 v5, 0x3
 
@@ -2288,7 +2288,7 @@
 
     if-gt v0, v4, :cond_1dd
 
-    .line 1011
+    .line 1012
     new-instance v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;
 
     const/4 v5, 0x4
@@ -2303,7 +2303,7 @@
 
     invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1012
+    .line 1013
     const-string v9, "bmi"
 
     const-wide/16 v12, 0x0
@@ -2341,7 +2341,7 @@
 
     invoke-direct {v12}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1014
+    .line 1015
     const-string v11, "bmi"
 
     const-wide/16 v16, 0x0
@@ -2377,42 +2377,42 @@
 
     invoke-direct/range {v4 .. v11}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;-><init>(IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1011
+    .line 1012
     invoke-interface {v14, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto/16 :goto_1dd
 
-    .line 1012
+    .line 1013
     :cond_460
     const-string v9, ""
 
     goto :goto_423
 
-    .line 1014
+    .line 1015
     :cond_463
     const-string v11, ""
 
     goto :goto_44a
 
-    .line 1020
+    .line 1021
     :cond_466
     const/4 v7, 0x2
 
     goto/16 :goto_1f1
 
-    .line 1022
+    .line 1023
     :cond_469
     const-string v9, "\u041f\u0440\u0435\u043f\u043e\u0440\u044a\u0447\u0432\u0430\u0442 \u0441\u0435 \u0430\u0435\u0440\u043e\u0431\u043d\u043e \u043d\u0430\u0442\u043e\u0432\u0430\u0440\u0432\u0430\u043d\u0435 \u0438 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0430 \u0437\u0430 \u043e\u0442\u0441\u043b\u0430\u0431\u0432\u0430\u043d\u0435."
 
     goto/16 :goto_20a
 
-    .line 1024
+    .line 1025
     :cond_46d
     const-string v11, "Aerobic exercise and a fat-loss program are recommended."
 
     goto/16 :goto_223
 
-    .line 1036
+    .line 1037
     :cond_471
     if-ltz v10, :cond_4f5
 
@@ -2422,7 +2422,7 @@
 
     if-gez v4, :cond_4f5
 
-    .line 1037
+    .line 1038
     new-instance v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;
 
     const/4 v5, 0x2
@@ -2463,7 +2463,7 @@
 
     move-result-object v9
 
-    .line 1038
+    .line 1039
     invoke-static {v12, v13}, Ljava/lang/Math;->round(D)J
 
     move-result-wide v16
@@ -2520,7 +2520,7 @@
 
     move-result-object v11
 
-    .line 1039
+    .line 1040
     invoke-static {v12, v13}, Ljava/lang/Math;->round(D)J
 
     move-result-wide v12
@@ -2541,10 +2541,10 @@
 
     invoke-direct/range {v4 .. v11}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;-><init>(IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1037
+    .line 1038
     invoke-interface {v14, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1042
+    .line 1043
     :cond_4f5
     const-string v4, "segMus"
 
@@ -2552,7 +2552,7 @@
 
     move-result-object v6
 
-    .line 1043
+    .line 1044
     const/4 v4, 0x1
 
     const/4 v5, 0x2
@@ -2561,7 +2561,7 @@
 
     move-result-wide v4
 
-    .line 1044
+    .line 1045
     const/4 v7, 0x3
 
     const/4 v8, 0x4
@@ -2570,7 +2570,7 @@
 
     move-result-wide v6
 
-    .line 1045
+    .line 1046
     invoke-static {v4, v5}, Ljava/lang/Math;->abs(D)D
 
     move-result-wide v8
@@ -2585,7 +2585,7 @@
 
     move-wide v10, v4
 
-    .line 1046
+    .line 1047
     :goto_514
     invoke-static {v10, v11}, Ljava/lang/Double;->isNaN(D)Z
 
@@ -2603,7 +2603,7 @@
 
     if-ltz v8, :cond_5c3
 
-    .line 1047
+    .line 1048
     invoke-static {v4, v5}, Ljava/lang/Math;->abs(D)D
 
     move-result-wide v4
@@ -2620,7 +2620,7 @@
 
     move v13, v4
 
-    .line 1048
+    .line 1049
     :goto_532
     const-wide/16 v4, 0x0
 
@@ -2632,7 +2632,7 @@
 
     move v12, v4
 
-    .line 1049
+    .line 1050
     :goto_53a
     new-instance v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;
 
@@ -2680,14 +2680,14 @@
 
     invoke-direct/range {v16 .. v16}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1050
+    .line 1051
     if-eqz v13, :cond_5e7
 
     if-eqz v12, :cond_5e4
 
     const-string v9, "\u0414\u044f\u0441\u043d\u0430\u0442\u0430 \u0440\u044a\u043a\u0430 \u0435 \u043f\u043e-\u0441\u043b\u0430\u0431\u0430."
 
-    .line 1051
+    .line 1052
     :goto_56d
     move-object/from16 v0, v16
 
@@ -2717,7 +2717,7 @@
 
     move-result-object v16
 
-    .line 1053
+    .line 1054
     invoke-static {v10, v11}, Ljava/lang/Math;->abs(D)D
 
     move-result-wide v10
@@ -2746,7 +2746,7 @@
 
     invoke-direct/range {v16 .. v16}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1054
+    .line 1055
     if-eqz v13, :cond_5f3
 
     if-eqz v12, :cond_5f0
@@ -2772,22 +2772,22 @@
 
     invoke-direct/range {v4 .. v11}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;-><init>(IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1049
+    .line 1050
     invoke-interface {v14, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1058
+    .line 1059
     :cond_5c3
     invoke-static {v15}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->channelFat(Lorg/json/JSONObject;)[D
 
     move-result-object v11
 
-    .line 1059
+    .line 1060
     if-eqz v11, :cond_6b9
 
-    .line 1060
+    .line 1061
     const-wide/16 v6, 0x0
 
-    .line 1061
+    .line 1062
     array-length v5, v11
 
     const/4 v4, 0x0
@@ -2797,14 +2797,14 @@
 
     aget-wide v8, v11, v4
 
-    .line 1062
+    .line 1063
     invoke-static {v8, v9}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->reachFactor(D)D
 
     move-result-wide v8
 
     add-double/2addr v6, v8
 
-    .line 1061
+    .line 1062
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_5cd
@@ -2812,10 +2812,10 @@
     :cond_5d9
     move-wide v10, v6
 
-    .line 1045
+    .line 1046
     goto/16 :goto_514
 
-    .line 1047
+    .line 1048
     :cond_5dc
     const/4 v4, 0x0
 
@@ -2823,7 +2823,7 @@
 
     goto/16 :goto_532
 
-    .line 1048
+    .line 1049
     :cond_5e0
     const/4 v4, 0x0
 
@@ -2831,13 +2831,13 @@
 
     goto/16 :goto_53a
 
-    .line 1050
+    .line 1051
     :cond_5e4
     const-string v9, "\u041b\u044f\u0432\u0430\u0442\u0430 \u0440\u044a\u043a\u0430 \u0435 \u043f\u043e-\u0441\u043b\u0430\u0431\u0430."
 
     goto :goto_56d
 
-    .line 1051
+    .line 1052
     :cond_5e7
     if-eqz v12, :cond_5ec
 
@@ -2850,7 +2850,7 @@
 
     goto/16 :goto_56d
 
-    .line 1054
+    .line 1055
     :cond_5f0
     const-string v11, "The left arm"
 
@@ -2868,7 +2868,7 @@
 
     goto :goto_5ad
 
-    .line 1064
+    .line 1065
     :cond_5fb
     array-length v4, v11
 
@@ -2876,13 +2876,13 @@
 
     div-double v12, v6, v4
 
-    .line 1065
+    .line 1066
     const/4 v5, -0x1
 
-    .line 1066
+    .line 1067
     const-wide/high16 v6, 0x3ff0000000000000L    # 1.0
 
-    .line 1067
+    .line 1068
     const/4 v4, 0x0
 
     move v10, v5
@@ -2892,7 +2892,7 @@
 
     if-ge v4, v5, :cond_618
 
-    .line 1068
+    .line 1069
     aget-wide v8, v11, v4
 
     invoke-static {v8, v9}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->reachFactor(D)D
@@ -2901,7 +2901,7 @@
 
     div-double/2addr v8, v12
 
-    .line 1069
+    .line 1070
     cmpg-double v5, v8, v6
 
     if-gez v5, :cond_840
@@ -2910,7 +2910,7 @@
 
     move v5, v4
 
-    .line 1067
+    .line 1068
     :goto_614
     add-int/lit8 v4, v4, 0x1
 
@@ -2918,7 +2918,7 @@
 
     goto :goto_604
 
-    .line 1074
+    .line 1075
     :cond_618
     if-ltz v10, :cond_6b9
 
@@ -2928,7 +2928,7 @@
 
     if-gez v4, :cond_6b9
 
-    .line 1075
+    .line 1076
     const-wide/high16 v4, 0x3ff0000000000000L    # 1.0
 
     sub-double/2addr v4, v6
@@ -2943,7 +2943,7 @@
 
     long-to-int v11, v4
 
-    .line 1076
+    .line 1077
     new-instance v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;
 
     const/4 v5, 0x2
@@ -3080,7 +3080,7 @@
 
     invoke-interface {v14, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1083
+    .line 1084
     :cond_6b9
     if-lez p1, :cond_78c
 
@@ -3092,7 +3092,7 @@
 
     move-result-object v4
 
-    .line 1084
+    .line 1085
     :goto_6c2
     if-eqz v4, :cond_76d
 
@@ -3112,7 +3112,7 @@
 
     if-eqz v5, :cond_76d
 
-    .line 1085
+    .line 1086
     const-string v5, "muscle"
 
     invoke-virtual {v15, v5}, Lorg/json/JSONObject;->optDouble(Ljava/lang/String;)D
@@ -3127,7 +3127,7 @@
 
     sub-double v12, v6, v8
 
-    .line 1086
+    .line 1087
     const-string v5, "fatKg"
 
     invoke-virtual {v15, v5}, Lorg/json/JSONObject;->optDouble(Ljava/lang/String;)D
@@ -3142,7 +3142,7 @@
 
     sub-double v16, v6, v4
 
-    .line 1087
+    .line 1088
     const-wide v4, 0x3fc999999999999aL    # 0.2
 
     cmpl-double v4, v12, v4
@@ -3155,7 +3155,7 @@
 
     if-gtz v4, :cond_78f
 
-    .line 1088
+    .line 1089
     new-instance v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;
 
     const/4 v5, 0x4
@@ -3176,7 +3176,7 @@
 
     move-result-object v9
 
-    .line 1089
+    .line 1090
     invoke-static {v12, v13}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->f1(D)Ljava/lang/String;
 
     move-result-object v10
@@ -3225,7 +3225,7 @@
 
     move-result-object v11
 
-    .line 1090
+    .line 1091
     invoke-static {v12, v13}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->f1(D)Ljava/lang/String;
 
     move-result-object v12
@@ -3264,10 +3264,10 @@
 
     invoke-direct/range {v4 .. v11}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;-><init>(IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1088
+    .line 1089
     invoke-interface {v14, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1105
+    .line 1106
     :cond_76d
     :goto_76d
     invoke-static/range {p3 .. p3}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->adult(I)Z
@@ -3276,7 +3276,7 @@
 
     if-nez v4, :cond_835
 
-    .line 1107
+    .line 1108
     invoke-interface {v14}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v5
@@ -3289,7 +3289,7 @@
 
     if-eqz v4, :cond_835
 
-    .line 1108
+    .line 1109
     invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v4
@@ -3302,18 +3302,18 @@
 
     if-ne v4, v6, :cond_777
 
-    .line 1109
+    .line 1110
     invoke-interface {v5}, Ljava/util/Iterator;->remove()V
 
     goto :goto_777
 
-    .line 1083
+    .line 1084
     :cond_78c
     const/4 v4, 0x0
 
     goto/16 :goto_6c2
 
-    .line 1092
+    .line 1093
     :cond_78f
     const-wide/high16 v4, 0x3ff0000000000000L    # 1.0
 
@@ -3321,7 +3321,7 @@
 
     if-ltz v4, :cond_7df
 
-    .line 1093
+    .line 1094
     new-instance v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;
 
     const/4 v5, 0x1
@@ -3370,7 +3370,7 @@
 
     move-result-object v10
 
-    .line 1096
+    .line 1097
     invoke-static/range {v16 .. v17}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->f1(D)Ljava/lang/String;
 
     move-result-object v11
@@ -3393,12 +3393,12 @@
 
     invoke-direct/range {v4 .. v11}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;-><init>(IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1093
+    .line 1094
     invoke-interface {v14, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_76d
 
-    .line 1098
+    .line 1099
     :cond_7df
     const-wide v4, -0x4016666666666666L    # -0.8
 
@@ -3406,7 +3406,7 @@
 
     if-gtz v4, :cond_76d
 
-    .line 1099
+    .line 1100
     new-instance v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;
 
     const/4 v5, 0x1
@@ -3459,7 +3459,7 @@
 
     neg-double v12, v12
 
-    .line 1101
+    .line 1102
     invoke-static {v12, v13}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->f1(D)Ljava/lang/String;
 
     move-result-object v11
@@ -3482,12 +3482,12 @@
 
     invoke-direct/range {v4 .. v11}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Advice;-><init>(IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1099
+    .line 1100
     invoke-interface {v14, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto/16 :goto_76d
 
-    .line 1113
+    .line 1114
     :cond_835
     new-instance v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$ByPrio;
 
@@ -3497,7 +3497,7 @@
 
     move-object v4, v14
 
-    .line 1114
+    .line 1115
     goto/16 :goto_2a
 
     :cond_840
@@ -3517,10 +3517,10 @@
     .registers 14
 
     .prologue
-    .line 857
+    .line 858
     int-to-double v2, p2
 
-    .line 858
+    .line 859
     const/4 v0, 0x6
 
     new-array v1, v0, [D
@@ -3573,7 +3573,7 @@
 
     aput-wide v2, v1, v0
 
-    .line 859
+    .line 860
     const/4 v0, 0x5
 
     new-array v2, v0, [I
@@ -3614,7 +3614,7 @@
     .prologue
     const-wide/high16 v0, 0x7ff8000000000000L    # Double.NaN
 
-    .line 429
+    .line 430
     if-eqz p0, :cond_10
 
     invoke-virtual {p0, p1}, Lorg/json/JSONArray;->isNull(I)Z
@@ -3629,12 +3629,12 @@
 
     if-eqz v2, :cond_11
 
-    .line 433
+    .line 434
     :cond_10
     :goto_10
     return-wide v0
 
-    .line 432
+    .line 433
     :cond_11
     invoke-virtual {p0, p1}, Lorg/json/JSONArray;->optDouble(I)D
 
@@ -3644,7 +3644,7 @@
 
     move-result-wide v4
 
-    .line 433
+    .line 434
     add-double v6, v2, v4
 
     const-wide/16 v8, 0x0
@@ -3674,7 +3674,7 @@
     .registers 10
 
     .prologue
-    .line 688
+    .line 689
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->AGES:[D
 
     const/4 v1, 0x0
@@ -3701,7 +3701,7 @@
 
     move-result-wide v2
 
-    .line 689
+    .line 690
     const/4 v0, 0x1
 
     :goto_18
@@ -3711,7 +3711,7 @@
 
     if-ge v0, v1, :cond_4a
 
-    .line 690
+    .line 691
     sget-object v1, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->AGES:[D
 
     aget-wide v4, v1, v0
@@ -3720,7 +3720,7 @@
 
     if-gtz v1, :cond_47
 
-    .line 691
+    .line 692
     sget-object v1, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->AGES:[D
 
     add-int/lit8 v4, v0, -0x1
@@ -3743,7 +3743,7 @@
 
     div-double/2addr v2, v4
 
-    .line 692
+    .line 693
     add-int/lit8 v1, v0, -0x1
 
     aget-wide v4, p0, v1
@@ -3760,17 +3760,17 @@
 
     add-double/2addr v0, v4
 
-    .line 695
+    .line 696
     :goto_46
     return-wide v0
 
-    .line 689
+    .line 690
     :cond_47
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_18
 
-    .line 695
+    .line 696
     :cond_4a
     array-length v0, p0
 
@@ -3785,14 +3785,14 @@
     .registers 13
 
     .prologue
-    .line 870
+    .line 871
     const/4 v0, 0x6
 
     new-array v1, v0, [D
 
     fill-array-data v1, :array_14
 
-    .line 871
+    .line 872
     sget-object v2, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->BOTH:[I
 
     const-string v6, ""
@@ -3811,7 +3811,7 @@
 
     return-object v0
 
-    .line 870
+    .line 871
     :array_14
     .array-data 8
         0x4028000000000000L    # 12.0
@@ -3827,12 +3827,12 @@
     .registers 19
 
     .prologue
-    .line 480
+    .line 481
     new-instance v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;
 
     invoke-direct {v10}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;-><init>()V
 
-    .line 481
+    .line 482
     if-eqz p0, :cond_17
 
     const-string v2, "fat"
@@ -3854,11 +3854,11 @@
     :cond_17
     move-object v2, v10
 
-    .line 532
+    .line 533
     :goto_18
     return-object v2
 
-    .line 484
+    .line 485
     :cond_19
     move/from16 v0, p2
 
@@ -3874,7 +3874,7 @@
 
     move-result-wide v4
 
-    .line 485
+    .line 486
     const-string v2, "w"
 
     move-object/from16 v0, p0
@@ -3883,7 +3883,7 @@
 
     move-result-wide v2
 
-    .line 486
+    .line 487
     const-string v6, "fat"
 
     move-object/from16 v0, p0
@@ -3892,7 +3892,7 @@
 
     move-result-wide v6
 
-    .line 487
+    .line 488
     const-string v8, "fatKg"
 
     mul-double v12, v2, v6
@@ -3907,7 +3907,7 @@
 
     move-result-wide v8
 
-    .line 488
+    .line 489
     const-string v11, "lean"
 
     sub-double v12, v2, v8
@@ -3918,17 +3918,17 @@
 
     move-result-wide v12
 
-    .line 489
+    .line 490
     div-double v14, v12, v4
 
     iput-wide v14, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->ffmi:D
 
-    .line 490
+    .line 491
     div-double/2addr v8, v4
 
     iput-wide v8, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->fmi:D
 
-    .line 491
+    .line 492
     const-string v8, "skel"
 
     const-wide/high16 v14, 0x7ff8000000000000L    # Double.NaN
@@ -3939,7 +3939,7 @@
 
     move-result-wide v8
 
-    .line 492
+    .line 493
     invoke-static {v8, v9}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v11
@@ -3951,10 +3951,10 @@
     :goto_65
     iput-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->smi:D
 
-    .line 493
+    .line 494
     if-eqz p1, :cond_167
 
-    .line 494
+    .line 495
     iget-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->ffmi:D
 
     const-wide/high16 v8, 0x4031000000000000L    # 17.0
@@ -3968,7 +3968,7 @@
     :goto_72
     iput v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->muscleCls:I
 
-    .line 495
+    .line 496
     const-wide/high16 v2, 0x4018000000000000L    # 6.0
 
     cmpg-double v2, v6, v2
@@ -3980,18 +3980,18 @@
     :goto_7b
     iput v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->fatCls:I
 
-    .line 500
+    .line 501
     :goto_7d
     iget v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->fatCls:I
 
     if-nez v2, :cond_1ac
 
-    .line 501
+    .line 502
     const/4 v2, 0x6
 
     iput v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->type:I
 
-    .line 507
+    .line 508
     :goto_84
     const-string v2, "segMus"
 
@@ -4001,7 +4001,7 @@
 
     move-result-object v2
 
-    .line 508
+    .line 509
     const-string v3, "ash"
 
     const-wide/high16 v6, 0x7ff8000000000000L    # Double.NaN
@@ -4012,7 +4012,7 @@
 
     move-result-wide v6
 
-    .line 509
+    .line 510
     invoke-static {v6, v7}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v3
@@ -4025,14 +4025,14 @@
 
     if-lez v3, :cond_1d5
 
-    .line 511
+    .line 512
     mul-double v2, v6, v12
 
     div-double/2addr v2, v4
 
     iput-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->almi:D
 
-    .line 516
+    .line 517
     :cond_a7
     :goto_a7
     const-string v2, "pa"
@@ -4045,7 +4045,7 @@
 
     move-result v9
 
-    .line 517
+    .line 518
     const-string v2, "rhr"
 
     const-wide/high16 v4, 0x7ff8000000000000L    # Double.NaN
@@ -4058,12 +4058,12 @@
 
     iput-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->restHr:D
 
-    .line 518
+    .line 519
     const/16 v2, 0x12
 
     if-lt v9, v2, :cond_de
 
-    .line 519
+    .line 520
     iget-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->almi:D
 
     move/from16 v0, p1
@@ -4074,7 +4074,7 @@
 
     iput-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->ageFromMuscle:D
 
-    .line 520
+    .line 521
     iget-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->fmi:D
 
     move/from16 v0, p1
@@ -4085,7 +4085,7 @@
 
     iput-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->ageFromFat:D
 
-    .line 521
+    .line 522
     iget-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->restHr:D
 
     move/from16 v0, p1
@@ -4096,7 +4096,7 @@
 
     iput-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->ageFromHeart:D
 
-    .line 523
+    .line 524
     :cond_de
     const-string v2, "pag"
 
@@ -4108,7 +4108,7 @@
 
     move-result-wide v2
 
-    .line 524
+    .line 525
     invoke-static {v2, v3}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v4
@@ -4118,7 +4118,7 @@
     :goto_ee
     iput-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->physicalAge:D
 
-    .line 525
+    .line 526
     const-string v2, "segFat"
 
     move-object/from16 v0, p0
@@ -4127,10 +4127,10 @@
 
     move-result-object v2
 
-    .line 526
+    .line 527
     if-eqz v2, :cond_12b
 
-    .line 527
+    .line 528
     const/4 v3, 0x3
 
     const-wide/16 v4, 0x0
@@ -4149,7 +4149,7 @@
 
     add-double/2addr v4, v6
 
-    .line 528
+    .line 529
     const/4 v3, 0x0
 
     const-wide/16 v6, 0x0
@@ -4174,14 +4174,14 @@
 
     const-wide/16 v8, 0x0
 
-    .line 529
+    .line 530
     invoke-virtual {v2, v3, v8, v9}, Lorg/json/JSONArray;->optDouble(ID)D
 
     move-result-wide v2
 
     add-double/2addr v2, v6
 
-    .line 530
+    .line 531
     const-wide/16 v6, 0x0
 
     cmpl-double v6, v2, v6
@@ -4196,10 +4196,10 @@
     :cond_12b
     move-object v2, v10
 
-    .line 532
+    .line 533
     goto/16 :goto_18
 
-    .line 492
+    .line 493
     :cond_12e
     mul-double/2addr v2, v8
 
@@ -4211,7 +4211,7 @@
 
     goto/16 :goto_65
 
-    .line 494
+    .line 495
     :cond_135
     iget-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->ffmi:D
 
@@ -4243,7 +4243,7 @@
 
     goto/16 :goto_72
 
-    .line 495
+    .line 496
     :cond_14e
     iget-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->fmi:D
 
@@ -4275,7 +4275,7 @@
 
     goto/16 :goto_7b
 
-    .line 497
+    .line 498
     :cond_167
     iget-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->ffmi:D
 
@@ -4290,7 +4290,7 @@
     :goto_170
     iput v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->muscleCls:I
 
-    .line 498
+    .line 499
     const-wide/high16 v2, 0x402c000000000000L    # 14.0
 
     cmpg-double v2, v6, v2
@@ -4304,7 +4304,7 @@
 
     goto/16 :goto_7d
 
-    .line 497
+    .line 498
     :cond_17d
     iget-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->ffmi:D
 
@@ -4336,7 +4336,7 @@
 
     goto :goto_170
 
-    .line 498
+    .line 499
     :cond_196
     iget-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->fmi:D
 
@@ -4368,7 +4368,7 @@
 
     goto :goto_179
 
-    .line 502
+    .line 503
     :cond_1ac
     iget v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->fatCls:I
 
@@ -4376,7 +4376,7 @@
 
     if-ne v2, v3, :cond_1c3
 
-    .line 503
+    .line 504
     iget v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->muscleCls:I
 
     const/4 v3, 0x2
@@ -4404,7 +4404,7 @@
 
     goto :goto_1b7
 
-    .line 505
+    .line 506
     :cond_1c3
     iget v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->muscleCls:I
 
@@ -4433,11 +4433,11 @@
 
     goto :goto_1c9
 
-    .line 512
+    .line 513
     :cond_1d5
     if-eqz v2, :cond_a7
 
-    .line 513
+    .line 514
     const/4 v3, 0x1
 
     const-wide/16 v6, 0x0
@@ -4460,7 +4460,7 @@
 
     const-wide/16 v8, 0x0
 
-    .line 514
+    .line 515
     invoke-virtual {v2, v3, v8, v9}, Lorg/json/JSONArray;->optDouble(ID)D
 
     move-result-wide v8
@@ -4483,7 +4483,7 @@
 
     goto/16 :goto_a7
 
-    .line 524
+    .line 525
     :cond_1fb
     iget-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Body;->almi:D
 
@@ -4499,7 +4499,7 @@
 
     goto/16 :goto_ee
 
-    .line 530
+    .line 531
     :cond_209
     const-wide/high16 v2, 0x7ff8000000000000L    # Double.NaN
 
@@ -4510,7 +4510,7 @@
     .registers 27
 
     .prologue
-    .line 336
+    .line 337
     if-eqz p0, :cond_31
 
     const-string v4, "segFat"
@@ -4523,7 +4523,7 @@
 
     move-object/from16 v17, v4
 
-    .line 337
+    .line 338
     :goto_c
     if-eqz p0, :cond_35
 
@@ -4537,7 +4537,7 @@
 
     move-object/from16 v16, v4
 
-    .line 338
+    .line 339
     :goto_18
     if-eqz p0, :cond_39
 
@@ -4553,7 +4553,7 @@
 
     move-wide v14, v4
 
-    .line 339
+    .line 340
     :goto_25
     if-eqz v17, :cond_2f
 
@@ -4565,15 +4565,15 @@
 
     if-eqz v4, :cond_3d
 
-    .line 340
+    .line 341
     :cond_2f
     const/4 v4, 0x0
 
-    .line 368
+    .line 369
     :goto_30
     return-object v4
 
-    .line 336
+    .line 337
     :cond_31
     const/4 v4, 0x0
 
@@ -4581,7 +4581,7 @@
 
     goto :goto_c
 
-    .line 337
+    .line 338
     :cond_35
     const/4 v4, 0x0
 
@@ -4589,7 +4589,7 @@
 
     goto :goto_18
 
-    .line 338
+    .line 339
     :cond_39
     const-wide/high16 v4, 0x7ff8000000000000L    # Double.NaN
 
@@ -4597,7 +4597,7 @@
 
     goto :goto_25
 
-    .line 342
+    .line 343
     :cond_3d
     const/4 v4, 0x3
 
@@ -4605,12 +4605,12 @@
 
     move-object/from16 v18, v0
 
-    .line 343
+    .line 344
     const-wide/16 v8, 0x0
 
     const-wide/16 v6, 0x0
 
-    .line 344
+    .line 345
     const/4 v4, 0x3
 
     new-array v0, v4, [[I
@@ -4651,7 +4651,7 @@
 
     aput-object v5, v19, v4
 
-    .line 346
+    .line 347
     const/4 v4, 0x0
 
     move v5, v4
@@ -4665,12 +4665,12 @@
 
     if-ge v5, v4, :cond_b7
 
-    .line 347
+    .line 348
     const-wide/16 v8, 0x0
 
     const-wide/16 v6, 0x0
 
-    .line 348
+    .line 349
     aget-object v20, v19, v5
 
     move-object/from16 v0, v20
@@ -4688,7 +4688,7 @@
 
     aget v22, v20, v4
 
-    .line 349
+    .line 350
     const-wide/16 v24, 0x0
 
     move-object/from16 v0, v17
@@ -4703,7 +4703,7 @@
 
     add-double v8, v8, v24
 
-    .line 350
+    .line 351
     const-wide/16 v24, 0x0
 
     move-object/from16 v0, v16
@@ -4718,12 +4718,12 @@
 
     add-double v6, v6, v22
 
-    .line 348
+    .line 349
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_7a
 
-    .line 352
+    .line 353
     :cond_9f
     add-double v20, v8, v6
 
@@ -4733,12 +4733,12 @@
 
     if-gtz v4, :cond_a9
 
-    .line 353
+    .line 354
     const/4 v4, 0x0
 
     goto :goto_30
 
-    .line 355
+    .line 356
     :cond_a9
     add-double v20, v8, v6
 
@@ -4746,15 +4746,15 @@
 
     aput-wide v20, v18, v5
 
-    .line 356
+    .line 357
     add-double/2addr v12, v8
 
-    .line 357
+    .line 358
     add-double/2addr v6, v8
 
     add-double/2addr v6, v10
 
-    .line 346
+    .line 347
     add-int/lit8 v4, v5, 0x1
 
     move v5, v4
@@ -4763,18 +4763,18 @@
 
     goto :goto_6b
 
-    .line 359
+    .line 360
     :cond_b7
     div-double v10, v12, v10
 
-    .line 360
+    .line 361
     sget-object v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->CH_SEG:[[D
 
     array-length v4, v4
 
     new-array v5, v4, [D
 
-    .line 361
+    .line 362
     const/4 v4, 0x0
 
     :goto_bf
@@ -4782,10 +4782,10 @@
 
     if-ge v4, v6, :cond_e9
 
-    .line 362
+    .line 363
     const-wide/16 v8, 0x0
 
-    .line 363
+    .line 364
     const/4 v6, 0x0
 
     :goto_c5
@@ -4793,7 +4793,7 @@
 
     if-ge v6, v7, :cond_d6
 
-    .line 364
+    .line 365
     sget-object v7, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->CH_SEG:[[D
 
     aget-object v7, v7, v4
@@ -4806,12 +4806,12 @@
 
     add-double/2addr v8, v12
 
-    .line 363
+    .line 364
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_c5
 
-    .line 366
+    .line 367
     :cond_d6
     const-wide/high16 v6, 0x4008000000000000L    # 3.0
 
@@ -4831,7 +4831,7 @@
 
     aput-wide v6, v5, v4
 
-    .line 361
+    .line 362
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_bf
@@ -4839,10 +4839,10 @@
     :cond_e9
     move-object v4, v5
 
-    .line 368
+    .line 369
     goto/16 :goto_30
 
-    .line 344
+    .line 345
     :array_ec
     .array-data 4
         0x1
@@ -4860,17 +4860,17 @@
     .registers 17
 
     .prologue
-    .line 378
+    .line 379
     invoke-static/range {p0 .. p2}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->muscleOfNormal(Lorg/json/JSONObject;ZI)[D
 
     move-result-object v0
 
-    .line 379
+    .line 380
     const/4 v1, 0x0
 
     aget-wide v2, v0, v1
 
-    .line 380
+    .line 381
     const/4 v1, 0x1
 
     aget-wide v4, v0, v1
@@ -4885,7 +4885,7 @@
 
     div-double/2addr v4, v6
 
-    .line 381
+    .line 382
     const/4 v1, 0x3
 
     aget-wide v6, v0, v1
@@ -4900,7 +4900,7 @@
 
     div-double/2addr v0, v6
 
-    .line 382
+    .line 383
     invoke-static {v2, v3}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v6
@@ -4919,15 +4919,15 @@
 
     if-eqz v6, :cond_2f
 
-    .line 383
+    .line 384
     :cond_2d
     const/4 v0, 0x0
 
-    .line 400
+    .line 401
     :goto_2e
     return-object v0
 
-    .line 385
+    .line 386
     :cond_2f
     const/4 v6, 0x3
 
@@ -4945,17 +4945,17 @@
 
     aput-wide v0, v8, v2
 
-    .line 386
+    .line 387
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->CH_SEG:[[D
 
     array-length v0, v0
 
     new-array v1, v0, [D
 
-    .line 387
+    .line 388
     const-wide/16 v2, 0x0
 
-    .line 388
+    .line 389
     const/4 v0, 0x0
 
     :goto_43
@@ -4963,10 +4963,10 @@
 
     if-ge v0, v4, :cond_5f
 
-    .line 389
+    .line 390
     const-wide/16 v6, 0x0
 
-    .line 390
+    .line 391
     const/4 v4, 0x0
 
     :goto_49
@@ -4974,7 +4974,7 @@
 
     if-ge v4, v5, :cond_59
 
-    .line 391
+    .line 392
     sget-object v5, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->CH_SEG:[[D
 
     aget-object v5, v5, v0
@@ -4987,24 +4987,24 @@
 
     add-double/2addr v6, v10
 
-    .line 390
+    .line 391
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_49
 
-    .line 393
+    .line 394
     :cond_59
     aput-wide v6, v1, v0
 
-    .line 394
+    .line 395
     add-double/2addr v2, v6
 
-    .line 388
+    .line 389
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_43
 
-    .line 396
+    .line 397
     :cond_5f
     array-length v0, v1
 
@@ -5012,7 +5012,7 @@
 
     div-double/2addr v2, v4
 
-    .line 397
+    .line 398
     const/4 v0, 0x0
 
     :goto_63
@@ -5020,7 +5020,7 @@
 
     if-ge v0, v4, :cond_80
 
-    .line 398
+    .line 399
     const-wide v4, 0x3fe6666666666666L    # 0.7
 
     const-wide v6, 0x3ff6666666666666L    # 1.4
@@ -5039,7 +5039,7 @@
 
     aput-wide v4, v1, v0
 
-    .line 397
+    .line 398
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_63
@@ -5047,7 +5047,7 @@
     :cond_80
     move-object v0, v1
 
-    .line 400
+    .line 401
     goto :goto_2e
 .end method
 
@@ -5059,12 +5059,12 @@
 
     const-wide/32 v4, 0x5265c00
 
-    .line 210
+    .line 211
     invoke-static {}, Ljava/util/TimeZone;->getDefault()Ljava/util/TimeZone;
 
     move-result-object v0
 
-    .line 211
+    .line 212
     invoke-virtual {v0, p0, p1}, Ljava/util/TimeZone;->getOffset(J)I
 
     move-result v1
@@ -5083,7 +5083,7 @@
 
     div-double/2addr v2, v6
 
-    .line 212
+    .line 213
     invoke-virtual {v0, p2, p3}, Ljava/util/TimeZone;->getOffset(J)I
 
     move-result v0
@@ -5102,14 +5102,14 @@
 
     div-double/2addr v0, v6
 
-    .line 213
+    .line 214
     sub-double v0, v2, v0
 
     invoke-static {v0, v1}, Ljava/lang/Math;->abs(D)D
 
     move-result-wide v0
 
-    .line 214
+    .line 215
     const-wide/high16 v2, 0x4038000000000000L    # 24.0
 
     sub-double/2addr v2, v0
@@ -5125,7 +5125,7 @@
     .registers 8
 
     .prologue
-    .line 921
+    .line 922
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     const-string v1, "%.1f"
@@ -5153,7 +5153,7 @@
     .registers 12
 
     .prologue
-    .line 580
+    .line 581
     invoke-static {p0, p1}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v0
@@ -5166,11 +5166,11 @@
 
     if-gtz v0, :cond_f
 
-    .line 581
+    .line 582
     :cond_c
     const-wide/high16 v0, 0x7ff8000000000000L    # Double.NaN
 
-    .line 583
+    .line 584
     :goto_e
     return-wide v0
 
@@ -5206,7 +5206,7 @@
     .registers 3
 
     .prologue
-    .line 321
+    .line 322
     if-eqz p0, :cond_5
 
     const-wide/high16 v0, 0x402e000000000000L    # 15.0
@@ -5224,7 +5224,7 @@
     .registers 15
 
     .prologue
-    .line 785
+    .line 786
     const-wide v0, 0x4032800000000000L    # 18.5
 
     invoke-static {p2, p3, v0, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->gallagher(ZID)D
@@ -5243,7 +5243,7 @@
 
     move-result-wide v8
 
-    .line 786
+    .line 787
     const/4 v0, 0x6
 
     new-array v1, v0, [D
@@ -5286,7 +5286,7 @@
 
     aput-wide v2, v1, v0
 
-    .line 787
+    .line 788
     sget-object v2, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->LESS:[I
 
     invoke-static {p3}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->adult(I)Z
@@ -5312,7 +5312,7 @@
 
     return-object v0
 
-    .line 786
+    .line 787
     :cond_49
     const-wide/high16 v2, 0x4028000000000000L    # 12.0
 
@@ -5323,7 +5323,7 @@
 
     goto :goto_32
 
-    .line 787
+    .line 788
     :cond_4f
     const-wide/high16 v4, 0x7ff8000000000000L    # Double.NaN
 
@@ -5334,19 +5334,19 @@
     .registers 4
 
     .prologue
-    .line 806
+    .line 807
     invoke-static {p1}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->adult(I)Z
 
     move-result v0
 
     if-nez v0, :cond_a
 
-    .line 807
+    .line 808
     const-wide/high16 v0, 0x7ff8000000000000L    # Double.NaN
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;->value:D
 
-    .line 809
+    .line 810
     :cond_a
     return-object p0
 .end method
@@ -5357,12 +5357,12 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 631
+    .line 632
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->AGES:[D
 
     array-length v3, v0
 
-    .line 632
+    .line 633
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->AGES:[D
 
     aget-wide v0, v0, v2
@@ -5371,7 +5371,7 @@
 
     if-gtz v0, :cond_16
 
-    .line 633
+    .line 634
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->AGES:[D
 
     aget-wide v0, v0, v2
@@ -5382,16 +5382,16 @@
 
     mul-double/2addr v0, v2
 
-    .line 643
+    .line 644
     :cond_15
     :goto_15
     return-wide v0
 
-    .line 635
+    .line 636
     :cond_16
     const-wide/16 v4, 0x0
 
-    .line 636
+    .line 637
     const/4 v0, 0x1
 
     move v2, v0
@@ -5399,7 +5399,7 @@
     :goto_1a
     if-ge v2, v3, :cond_3b
 
-    .line 637
+    .line 638
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->AGES:[D
 
     aget-wide v0, v0, v2
@@ -5408,7 +5408,7 @@
 
     move-result-wide v0
 
-    .line 638
+    .line 639
     sget-object v6, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->AGES:[D
 
     add-int/lit8 v7, v2, -0x1
@@ -5423,7 +5423,7 @@
 
     add-double/2addr v0, v4
 
-    .line 639
+    .line 640
     sget-object v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->AGES:[D
 
     aget-wide v4, v4, v2
@@ -5432,14 +5432,14 @@
 
     if-lez v4, :cond_15
 
-    .line 636
+    .line 637
     add-int/lit8 v2, v2, 0x1
 
     move-wide v4, v0
 
     goto :goto_1a
 
-    .line 643
+    .line 644
     :cond_3b
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->AGES:[D
 
@@ -5462,7 +5462,7 @@
     .registers 12
 
     .prologue
-    .line 792
+    .line 793
     const/16 v0, 0x14
 
     const/16 v1, 0x4f
@@ -5481,7 +5481,7 @@
 
     const-wide/high16 v0, 0x3ff0000000000000L    # 1.0
 
-    .line 793
+    .line 794
     :goto_11
     const-wide v4, 0x4050200000000000L    # 64.5
 
@@ -5521,7 +5521,7 @@
 
     return-wide v0
 
-    .line 792
+    .line 793
     :cond_3c
     const-wide/16 v0, 0x0
 
@@ -5532,12 +5532,12 @@
     .registers 10
 
     .prologue
-    .line 596
+    .line 597
     invoke-static {p0, p1, p2, p3}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->zHeart(DZI)D
 
     move-result-wide v0
 
-    .line 597
+    .line 598
     invoke-static {v0, v1}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v2
@@ -5567,7 +5567,7 @@
     .prologue
     const-wide/high16 v2, 0x7ff8000000000000L    # Double.NaN
 
-    .line 260
+    .line 261
     if-eqz p0, :cond_38
 
     const-string v0, "w"
@@ -5578,7 +5578,7 @@
 
     move-wide v4, v0
 
-    .line 261
+    .line 262
     :goto_b
     if-eqz p0, :cond_3a
 
@@ -5588,7 +5588,7 @@
 
     move-result-wide v0
 
-    .line 262
+    .line 263
     :goto_13
     invoke-static {v0, v1}, Ljava/lang/Double;->isNaN(D)Z
 
@@ -5606,7 +5606,7 @@
 
     if-eqz v6, :cond_2b
 
-    .line 263
+    .line 264
     const-string v0, "fatKg"
 
     invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optDouble(Ljava/lang/String;)D
@@ -5615,7 +5615,7 @@
 
     sub-double v0, v4, v0
 
-    .line 265
+    .line 266
     :cond_2b
     invoke-static {v0, v1}, Ljava/lang/Double;->isNaN(D)Z
 
@@ -5636,16 +5636,16 @@
     :cond_38
     move-wide v4, v2
 
-    .line 260
+    .line 261
     goto :goto_b
 
     :cond_3a
     move-wide v0, v2
 
-    .line 261
+    .line 262
     goto :goto_13
 
-    .line 265
+    .line 266
     :cond_3c
     invoke-static {v4, v5, p1, p2}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->leanStd(DZI)D
 
@@ -5662,7 +5662,7 @@
     .prologue
     const-wide/high16 v6, 0x4059000000000000L    # 100.0
 
-    .line 230
+    .line 231
     const/16 v0, 0x64
 
     if-lt p3, v0, :cond_c
@@ -5673,15 +5673,15 @@
 
     if-eqz v0, :cond_f
 
-    .line 231
+    .line 232
     :cond_c
     const-wide/high16 v0, 0x7ff8000000000000L    # Double.NaN
 
-    .line 235
+    .line 236
     :goto_e
     return-wide v0
 
-    .line 233
+    .line 234
     :cond_f
     if-eqz p2, :cond_38
 
@@ -5700,7 +5700,7 @@
 
     mul-double/2addr v0, v2
 
-    .line 234
+    .line 235
     const-wide/high16 v2, 0x3ff0000000000000L    # 1.0
 
     const/16 v4, 0x1e
@@ -5715,7 +5715,7 @@
 
     div-double v2, v0, v2
 
-    .line 235
+    .line 236
     const-wide/high16 v4, 0x3fd0000000000000L    # 0.25
 
     const-wide/16 v6, 0x0
@@ -5732,7 +5732,7 @@
 
     goto :goto_e
 
-    .line 233
+    .line 234
     :cond_38
     const-wide v0, 0x402ecccccccccccdL    # 15.4
 
@@ -5897,7 +5897,7 @@
     .registers 5
 
     .prologue
-    .line 270
+    .line 271
     if-eqz p0, :cond_11
 
     const/16 v0, 0x11
@@ -5931,7 +5931,7 @@
     .registers 14
 
     .prologue
-    .line 244
+    .line 245
     int-to-double v2, p1
 
     if-eqz p0, :cond_8a
@@ -5951,7 +5951,7 @@
 
     mul-double/2addr v0, v4
 
-    .line 245
+    .line 246
     const-wide/high16 v4, 0x3ff0000000000000L    # 1.0
 
     const/16 v6, 0x1e
@@ -5968,7 +5968,7 @@
 
     div-double v8, v0, v4
 
-    .line 246
+    .line 247
     const-wide v4, 0x3f947ae147ae147bL    # 0.02
 
     mul-double/2addr v4, v8
@@ -5989,7 +5989,7 @@
 
     add-double/2addr v6, v4
 
-    .line 247
+    .line 248
     const-wide v4, 0x3fae353f7ced9168L    # 0.059
 
     mul-double/2addr v4, v8
@@ -6010,7 +6010,7 @@
 
     add-double/2addr v4, v10
 
-    .line 248
+    .line 249
     const-wide v10, 0x3fc53f7ced916873L    # 0.166
 
     mul-double/2addr v8, v10
@@ -6031,7 +6031,7 @@
 
     add-double/2addr v2, v0
 
-    .line 249
+    .line 250
     const-wide/high16 v0, 0x4000000000000000L    # 2.0
 
     mul-double/2addr v0, v6
@@ -6044,12 +6044,12 @@
 
     add-double v10, v0, v8
 
-    .line 250
+    .line 251
     const/4 v0, 0x5
 
     new-array v9, v0, [D
 
-    .line 251
+    .line 252
     const/4 v0, 0x0
 
     move v8, v0
@@ -6059,31 +6059,31 @@
 
     if-ge v8, v0, :cond_9b
 
-    .line 252
+    .line 253
     if-nez v8, :cond_91
 
     move-wide v0, v2
 
-    .line 253
+    .line 254
     :goto_83
     div-double/2addr v0, v10
 
     aput-wide v0, v9, v8
 
-    .line 251
+    .line 252
     add-int/lit8 v0, v8, 0x1
 
     move v8, v0
 
     goto :goto_7d
 
-    .line 244
+    .line 245
     :cond_8a
     const-wide v0, 0x402ecccccccccccdL    # 15.4
 
     goto/16 :goto_8
 
-    .line 252
+    .line 253
     :cond_91
     const/4 v0, 0x1
 
@@ -6096,7 +6096,7 @@
     :cond_97
     move-wide v0, v6
 
-    .line 253
+    .line 254
     goto :goto_83
 
     :cond_99
@@ -6104,7 +6104,7 @@
 
     goto :goto_83
 
-    .line 255
+    .line 256
     :cond_9b
     return-object v9
 .end method
@@ -6113,7 +6113,7 @@
     .registers 12
 
     .prologue
-    .line 588
+    .line 589
     invoke-static {p0, p1}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v0
@@ -6126,11 +6126,11 @@
 
     if-gtz v0, :cond_f
 
-    .line 589
+    .line 590
     :cond_c
     const-wide/high16 v0, 0x7ff8000000000000L    # Double.NaN
 
-    .line 591
+    .line 592
     :goto_e
     return-wide v0
 
@@ -6168,14 +6168,14 @@
     .prologue
     const/4 v0, 0x6
 
-    .line 818
+    .line 819
     if-eqz p2, :cond_16
 
     new-array v1, v0, [D
 
     fill-array-data v1, :array_1c
 
-    .line 819
+    .line 820
     :goto_8
     sget-object v2, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->MORE:[I
 
@@ -6195,7 +6195,7 @@
 
     return-object v0
 
-    .line 818
+    .line 819
     :cond_16
     new-array v1, v0, [D
 
@@ -6228,17 +6228,17 @@
     .registers 19
 
     .prologue
-    .line 279
+    .line 280
     const/4 v2, 0x5
 
     new-array v6, v2, [D
 
-    .line 280
+    .line 281
     const-wide/high16 v2, 0x7ff8000000000000L    # Double.NaN
 
     invoke-static {v6, v2, v3}, Ljava/util/Arrays;->fill([DD)V
 
-    .line 281
+    .line 282
     if-eqz p0, :cond_30
 
     const-string v2, "segMus"
@@ -6251,7 +6251,7 @@
 
     move-object v12, v2
 
-    .line 282
+    .line 283
     :goto_13
     if-eqz p0, :cond_33
 
@@ -6267,7 +6267,7 @@
 
     move-wide v10, v2
 
-    .line 283
+    .line 284
     :goto_20
     if-eqz v12, :cond_2e
 
@@ -6286,11 +6286,11 @@
     :cond_2e
     move-object v2, v6
 
-    .line 304
+    .line 305
     :goto_2f
     return-object v2
 
-    .line 281
+    .line 282
     :cond_30
     const/4 v2, 0x0
 
@@ -6298,7 +6298,7 @@
 
     goto :goto_13
 
-    .line 282
+    .line 283
     :cond_33
     const-wide/high16 v2, 0x7ff8000000000000L    # Double.NaN
 
@@ -6306,7 +6306,7 @@
 
     goto :goto_20
 
-    .line 286
+    .line 287
     :cond_37
     const-string v2, "lean"
 
@@ -6318,7 +6318,7 @@
 
     move-result-wide v2
 
-    .line 287
+    .line 288
     invoke-static {v2, v3}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v4
@@ -6335,7 +6335,7 @@
 
     if-eqz v4, :cond_5b
 
-    .line 288
+    .line 289
     const-string v2, "fatKg"
 
     move-object/from16 v0, p0
@@ -6346,11 +6346,11 @@
 
     sub-double v2, v10, v2
 
-    .line 290
+    .line 291
     :cond_5b
     const-wide/16 v8, 0x0
 
-    .line 291
+    .line 292
     const/4 v4, 0x0
 
     move v7, v4
@@ -6360,7 +6360,7 @@
 
     if-ge v7, v4, :cond_7a
 
-    .line 292
+    .line 293
     invoke-virtual {v12, v7}, Lorg/json/JSONArray;->isNull(I)Z
 
     move-result v4
@@ -6372,14 +6372,14 @@
     :goto_6a
     add-double/2addr v8, v4
 
-    .line 291
+    .line 292
     add-int/lit8 v4, v7, 0x1
 
     move v7, v4
 
     goto :goto_5f
 
-    .line 292
+    .line 293
     :cond_6f
     const-wide/16 v4, 0x0
 
@@ -6393,7 +6393,7 @@
 
     goto :goto_6a
 
-    .line 294
+    .line 295
     :cond_7a
     invoke-static {v2, v3}, Ljava/lang/Double;->isNaN(D)Z
 
@@ -6416,10 +6416,10 @@
     :cond_8c
     move-object v2, v6
 
-    .line 295
+    .line 296
     goto :goto_2f
 
-    .line 297
+    .line 298
     :cond_8e
     move/from16 v0, p1
 
@@ -6431,12 +6431,12 @@
 
     div-double v4, v2, v4
 
-    .line 298
+    .line 299
     invoke-static/range {p1 .. p2}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->musShare(ZI)[D
 
     move-result-object v3
 
-    .line 299
+    .line 300
     const/4 v2, 0x0
 
     :goto_9d
@@ -6444,14 +6444,14 @@
 
     if-ge v2, v7, :cond_b7
 
-    .line 300
+    .line 301
     invoke-virtual {v12, v2}, Lorg/json/JSONArray;->isNull(I)Z
 
     move-result v7
 
     if-nez v7, :cond_b4
 
-    .line 301
+    .line 302
     invoke-virtual {v12, v2}, Lorg/json/JSONArray;->optDouble(I)D
 
     move-result-wide v10
@@ -6470,7 +6470,7 @@
 
     aput-wide v10, v6, v2
 
-    .line 299
+    .line 300
     :cond_b4
     add-int/lit8 v2, v2, 0x1
 
@@ -6479,7 +6479,7 @@
     :cond_b7
     move-object v2, v6
 
-    .line 304
+    .line 305
     goto/16 :goto_2f
 .end method
 
@@ -6491,41 +6491,41 @@
 
     const/4 v3, 0x0
 
-    .line 764
+    .line 765
     new-instance v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;
 
     invoke-direct {v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;-><init>()V
 
-    .line 765
+    .line 766
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;->edges:[D
 
     const/4 v2, 0x6
 
     invoke-static {p0, v3, v1, v3, v2}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 766
+    .line 767
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;->colors:[I
 
     invoke-static {p1, v3, v1, v3, v4}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 767
+    .line 768
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;->names:[Ljava/lang/String;
 
     invoke-static {p2, v3, v1, v3, v4}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 768
+    .line 769
     iput-wide p3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;->value:D
 
-    .line 769
+    .line 770
     iput-object p5, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;->unit:Ljava/lang/String;
 
-    .line 770
+    .line 771
     iput p6, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;->decimals:I
 
-    .line 771
+    .line 772
     iput-object p7, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;->source:Ljava/lang/String;
 
-    .line 772
+    .line 773
     return-object v0
 .end method
 
@@ -6539,33 +6539,33 @@
 
     const/4 v0, 0x0
 
-    .line 309
+    .line 310
     const/4 v1, 0x2
 
     new-array v1, v1, [[D
 
-    .line 310
+    .line 311
     invoke-static {p0, p1, p3}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->muscleOfNormal(Lorg/json/JSONObject;ZI)[D
 
     move-result-object v2
 
     aput-object v2, v1, v0
 
-    .line 311
+    .line 312
     new-array v2, v7, [D
 
     aput-object v2, v1, v6
 
-    .line 312
+    .line 313
     invoke-static {p0, p1, p2, p3}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->zones(Lorg/json/JSONObject;ZII)[Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Zone;
 
     move-result-object v2
 
-    .line 313
+    .line 314
     :goto_14
     if-ge v0, v7, :cond_21
 
-    .line 314
+    .line 315
     aget-object v3, v1, v6
 
     aget-object v4, v2, v0
@@ -6574,12 +6574,12 @@
 
     aput-wide v4, v3, v0
 
-    .line 313
+    .line 314
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_14
 
-    .line 316
+    .line 317
     :cond_21
     return-object v1
 .end method
@@ -6588,23 +6588,23 @@
     .registers 19
 
     .prologue
-    .line 607
+    .line 608
     sget-object v2, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->AGES:[D
 
     array-length v3, v2
 
-    .line 608
+    .line 609
     add-int/lit8 v2, v3, 0x1
 
     new-array v4, v2, [D
 
-    .line 609
+    .line 610
     const/4 v2, 0x1
 
     :goto_8
     if-ge v2, v3, :cond_34
 
-    .line 610
+    .line 611
     move/from16 v0, p6
 
     int-to-double v6, v0
@@ -6649,12 +6649,12 @@
 
     aput-wide v6, v4, v2
 
-    .line 609
+    .line 610
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_8
 
-    .line 612
+    .line 613
     :cond_34
     const/4 v2, 0x0
 
@@ -6664,10 +6664,10 @@
 
     aput-wide v6, v4, v2
 
-    .line 613
+    .line 614
     aput-wide p4, v4, v3
 
-    .line 614
+    .line 615
     int-to-double v6, p3
 
     invoke-static {v6, v7, v4}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->g(D[D)D
@@ -6692,7 +6692,7 @@
 
     add-double/2addr v6, v8
 
-    .line 616
+    .line 617
     sget-object v2, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->AGES:[D
 
     const/4 v5, 0x0
@@ -6703,12 +6703,12 @@
 
     move-result-wide v8
 
-    .line 617
+    .line 618
     cmpg-double v2, v6, v8
 
     if-gtz v2, :cond_6a
 
-    .line 618
+    .line 619
     sget-object v2, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->AGES:[D
 
     const/4 v3, 0x0
@@ -6725,18 +6725,18 @@
 
     add-double/2addr v2, v4
 
-    .line 626
+    .line 627
     :goto_69
     return-wide v2
 
-    .line 620
+    .line 621
     :cond_6a
     const/4 v2, 0x1
 
     :goto_6b
     if-ge v2, v3, :cond_93
 
-    .line 621
+    .line 622
     sget-object v5, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->AGES:[D
 
     aget-wide v8, v5, v2
@@ -6745,12 +6745,12 @@
 
     move-result-wide v8
 
-    .line 622
+    .line 623
     cmpg-double v5, v6, v8
 
     if-gtz v5, :cond_90
 
-    .line 623
+    .line 624
     sget-object v3, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->AGES:[D
 
     add-int/lit8 v5, v2, -0x1
@@ -6777,13 +6777,13 @@
 
     goto :goto_69
 
-    .line 620
+    .line 621
     :cond_90
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_6b
 
-    .line 626
+    .line 627
     :cond_93
     sget-object v2, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->AGES:[D
 
@@ -6816,7 +6816,7 @@
     .registers 26
 
     .prologue
-    .line 561
+    .line 562
     const/16 v4, 0x12
 
     move/from16 v0, p7
@@ -6835,15 +6835,15 @@
 
     if-gtz v4, :cond_15
 
-    .line 562
+    .line 563
     :cond_12
     const-wide/high16 v4, 0x7ff8000000000000L    # Double.NaN
 
-    .line 575
+    .line 576
     :goto_14
     return-wide v4
 
-    .line 564
+    .line 565
     :cond_15
     const/4 v4, 0x3
 
@@ -6879,26 +6879,26 @@
 
     const/4 v4, 0x2
 
-    .line 565
+    .line 566
     invoke-static/range {p4 .. p7}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->heartAge(DZI)D
 
     move-result-wide v6
 
     aput-wide v6, v9, v4
 
-    .line 566
+    .line 567
     const/4 v4, 0x3
 
     new-array v10, v4, [D
 
     fill-array-data v10, :array_7a
 
-    .line 567
+    .line 568
     const-wide/16 v6, 0x0
 
     const-wide/16 v4, 0x0
 
-    .line 568
+    .line 569
     const/4 v8, 0x0
 
     :goto_44
@@ -6906,7 +6906,7 @@
 
     if-ge v8, v11, :cond_62
 
-    .line 569
+    .line 570
     aget-wide v12, v9, v8
 
     invoke-static {v12, v13}, Ljava/lang/Double;->isNaN(D)Z
@@ -6915,7 +6915,7 @@
 
     if-nez v11, :cond_5f
 
-    .line 570
+    .line 571
     aget-wide v12, v10, v8
 
     aget-wide v14, v9, v8
@@ -6932,22 +6932,22 @@
 
     add-double/2addr v6, v12
 
-    .line 571
+    .line 572
     aget-wide v12, v10, v8
 
     add-double/2addr v4, v12
 
-    .line 568
+    .line 569
     :cond_5f
     add-int/lit8 v8, v8, 0x1
 
     goto :goto_44
 
-    .line 574
+    .line 575
     :cond_62
     div-double v4, v6, v4
 
-    .line 575
+    .line 576
     const-wide/high16 v6, 0x4032000000000000L    # 18.0
 
     move/from16 v0, p7
@@ -6974,7 +6974,7 @@
 
     goto :goto_14
 
-    .line 566
+    .line 567
     nop
 
     :array_7a
@@ -6989,7 +6989,7 @@
     .registers 14
 
     .prologue
-    .line 556
+    .line 557
     const-wide/high16 v4, 0x7ff8000000000000L    # Double.NaN
 
     move-wide v0, p0
@@ -7066,7 +7066,7 @@
     .registers 10
 
     .prologue
-    .line 1118
+    .line 1119
     const-wide v0, 0x3fe3333333333333L    # 0.6
 
     const-wide v2, 0x3ff4cccccccccccdL    # 1.3
@@ -7120,7 +7120,7 @@
 
     move-object v2, v10
 
-    .line 205
+    .line 206
     :goto_f
     return-object v2
 
@@ -7154,7 +7154,7 @@
     add-int/lit8 v4, p1, -0x1
 
     :goto_25
-    if-ltz v4, :cond_7d
+    if-ltz v4, :cond_79
 
     invoke-interface {v2}, Ljava/util/List;->size()I
 
@@ -7162,7 +7162,7 @@
 
     const/16 v6, 0x8
 
-    if-ge v5, v6, :cond_7d
+    if-ge v5, v6, :cond_79
 
     .line 122
     move-object/from16 v0, p0
@@ -7171,8 +7171,8 @@
 
     move-result-object v5
 
-    .line 124
-    if-eqz v5, :cond_7a
+    .line 125
+    if-eqz v5, :cond_76
 
     const-string v6, "t"
 
@@ -7186,7 +7186,7 @@
 
     cmp-long v6, v6, v8
 
-    if-ltz v6, :cond_7a
+    if-ltz v6, :cond_76
 
     const-string v6, "z20"
 
@@ -7194,37 +7194,33 @@
 
     move-result-object v6
 
-    if-eqz v6, :cond_7a
+    if-eqz v6, :cond_76
 
-    const-string v6, "f1"
-
-    .line 125
-    invoke-virtual {v5, v6}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
+    .line 126
+    invoke-static {v5}, Lcom/isaigu/gymapp/wearable/scale/ScaleModel;->device(Lorg/json/JSONObject;)C
 
     move-result v6
 
-    const-string v7, "f1"
-
-    invoke-virtual {v13, v7}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
+    invoke-static {v13}, Lcom/isaigu/gymapp/wearable/scale/ScaleModel;->device(Lorg/json/JSONObject;)C
 
     move-result v7
 
-    if-ne v6, v7, :cond_7a
+    if-ne v6, v7, :cond_76
 
-    .line 126
+    .line 127
     invoke-interface {v3}, Ljava/util/List;->size()I
 
     move-result v6
 
     const/16 v7, 0x8
 
-    if-ge v6, v7, :cond_67
+    if-ge v6, v7, :cond_63
 
-    .line 127
+    .line 128
     invoke-interface {v3, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 129
-    :cond_67
+    .line 130
+    :cond_63
     const-string v6, "t"
 
     invoke-virtual {v5, v6}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;)J
@@ -7239,91 +7235,91 @@
 
     cmpg-double v6, v6, v8
 
-    if-gtz v6, :cond_7a
+    if-gtz v6, :cond_76
 
-    .line 130
+    .line 131
     invoke-interface {v2, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 121
-    :cond_7a
+    :cond_76
     add-int/lit8 v4, v4, -0x1
 
     goto :goto_25
 
-    .line 134
-    :cond_7d
+    .line 135
+    :cond_79
     invoke-interface {v2}, Ljava/util/List;->size()I
 
     move-result v4
 
     const/4 v5, 0x2
 
-    if-lt v4, v5, :cond_a1
+    if-lt v4, v5, :cond_9d
 
     move-object v12, v2
 
-    .line 135
-    :goto_85
-    if-ne v12, v2, :cond_a3
+    .line 136
+    :goto_81
+    if-ne v12, v2, :cond_9f
 
     const/4 v2, 0x1
 
-    :goto_88
+    :goto_84
     iput-boolean v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->sameTime:Z
 
-    .line 136
+    .line 137
     iget-boolean v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->sameTime:Z
 
-    if-eqz v2, :cond_a5
+    if-eqz v2, :cond_a1
 
     const-wide/high16 v2, 0x3ff0000000000000L    # 1.0
 
     move-wide v4, v2
 
-    .line 137
-    :goto_91
+    .line 138
+    :goto_8d
     invoke-interface {v12}, Ljava/util/List;->size()I
 
     move-result v2
 
     iput v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->base:I
 
-    .line 138
+    .line 139
     invoke-interface {v12}, Ljava/util/List;->size()I
 
     move-result v2
 
     const/4 v3, 0x2
 
-    if-ge v2, v3, :cond_a9
+    if-ge v2, v3, :cond_a5
 
     move-object v2, v10
 
-    .line 139
+    .line 140
     goto/16 :goto_f
 
-    :cond_a1
+    :cond_9d
     move-object v12, v3
 
-    .line 134
-    goto :goto_85
-
     .line 135
-    :cond_a3
-    const/4 v2, 0x0
-
-    goto :goto_88
+    goto :goto_81
 
     .line 136
-    :cond_a5
+    :cond_9f
+    const/4 v2, 0x0
+
+    goto :goto_84
+
+    .line 137
+    :cond_a1
     const-wide/high16 v2, 0x3ff8000000000000L    # 1.5
 
     move-wide v4, v2
 
-    goto :goto_91
+    goto :goto_8d
 
-    .line 141
-    :cond_a9
+    .line 142
+    :cond_a5
     const-string v2, "f1"
 
     invoke-virtual {v13, v2}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
@@ -7332,29 +7328,29 @@
 
     const/4 v3, 0x1
 
-    if-ne v2, v3, :cond_108
+    if-ne v2, v3, :cond_104
 
     const/4 v2, 0x1
 
     move v3, v2
 
-    .line 142
-    :goto_b4
+    .line 143
+    :goto_b0
     const-wide/16 v8, 0x0
 
-    .line 143
+    .line 144
     const/4 v2, 0x0
 
     move v11, v2
 
-    :goto_b8
+    :goto_b4
     const/4 v2, 0x5
 
-    if-ge v11, v2, :cond_14e
+    if-ge v11, v2, :cond_14a
 
-    if-nez v3, :cond_14e
+    if-nez v3, :cond_14a
 
-    .line 144
+    .line 145
     const-string v2, "z20"
 
     invoke-virtual {v13, v2}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
@@ -7371,23 +7367,23 @@
 
     move-result-wide v6
 
-    .line 145
+    .line 146
     new-instance v16, Ljava/util/ArrayList;
 
     invoke-direct/range {v16 .. v16}, Ljava/util/ArrayList;-><init>()V
 
-    .line 146
+    .line 147
     invoke-interface {v12}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v17
 
-    :cond_d6
-    :goto_d6
+    :cond_d2
+    :goto_d2
     invoke-interface/range {v17 .. v17}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-eqz v2, :cond_10b
+    if-eqz v2, :cond_107
 
     invoke-interface/range {v17 .. v17}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -7395,7 +7391,7 @@
 
     check-cast v2, Lorg/json/JSONObject;
 
-    .line 147
+    .line 148
     const-string v18, "z20"
 
     move-object/from16 v0, v18
@@ -7418,14 +7414,14 @@
 
     move-result-wide v18
 
-    .line 148
+    .line 149
     invoke-static/range {v18 .. v19}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v2
 
-    if-nez v2, :cond_d6
+    if-nez v2, :cond_d2
 
-    .line 149
+    .line 150
     invoke-static/range {v18 .. v19}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 
     move-result-object v2
@@ -7434,36 +7430,36 @@
 
     invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    goto :goto_d6
+    goto :goto_d2
 
-    .line 141
-    :cond_108
+    .line 142
+    :cond_104
     const/4 v2, 0x0
 
     move v3, v2
 
-    goto :goto_b4
+    goto :goto_b0
 
-    .line 152
-    :cond_10b
+    .line 153
+    :cond_107
     invoke-static/range {v16 .. v16}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->median(Ljava/util/List;)D
 
     move-result-wide v16
 
-    .line 153
+    .line 154
     invoke-static {v6, v7}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v2
 
-    if-nez v2, :cond_2c8
+    if-nez v2, :cond_2c4
 
     invoke-static/range {v16 .. v17}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v2
 
-    if-nez v2, :cond_2c8
+    if-nez v2, :cond_2c4
 
-    .line 154
+    .line 155
     iget-object v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->swell:[D
 
     div-double v6, v6, v16
@@ -7478,20 +7474,20 @@
 
     aput-wide v6, v2, v11
 
-    .line 156
+    .line 157
     const/4 v2, 0x1
 
-    if-eq v11, v2, :cond_12f
+    if-eq v11, v2, :cond_12b
 
     const/4 v2, 0x2
 
-    if-ne v11, v2, :cond_14b
+    if-ne v11, v2, :cond_147
 
-    :cond_12f
+    :cond_12b
     const-wide v6, 0x3fe6666666666666L    # 0.7
 
-    .line 157
-    :goto_134
+    .line 158
+    :goto_130
     iget-object v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->swell:[D
 
     aget-wide v16, v2, v11
@@ -7500,57 +7496,57 @@
 
     cmpl-double v2, v16, v8
 
-    if-lez v2, :cond_2c8
+    if-lez v2, :cond_2c4
 
-    .line 158
+    .line 159
     iget-object v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->swell:[D
 
     aget-wide v8, v2, v11
 
     mul-double/2addr v6, v8
 
-    .line 159
+    .line 160
     iput v11, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->worst:I
 
-    .line 143
-    :goto_145
+    .line 144
+    :goto_141
     add-int/lit8 v2, v11, 0x1
 
     move v11, v2
 
     move-wide v8, v6
 
-    goto/16 :goto_b8
+    goto/16 :goto_b4
 
-    .line 156
-    :cond_14b
+    .line 157
+    :cond_147
     const-wide/high16 v6, 0x3ff0000000000000L    # 1.0
 
-    goto :goto_134
+    goto :goto_130
 
-    .line 163
-    :cond_14e
+    .line 164
+    :cond_14a
     new-instance v6, Ljava/util/ArrayList;
 
     invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
 
-    .line 164
+    .line 165
     new-instance v7, Ljava/util/ArrayList;
 
     invoke-direct {v7}, Ljava/util/ArrayList;-><init>()V
 
-    .line 165
+    .line 166
     invoke-interface {v12}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v11
 
-    :cond_15c
-    :goto_15c
+    :cond_158
+    :goto_158
     invoke-interface {v11}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-eqz v2, :cond_17a
+    if-eqz v2, :cond_176
 
     invoke-interface {v11}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -7558,43 +7554,43 @@
 
     check-cast v2, Lorg/json/JSONObject;
 
-    .line 166
+    .line 167
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->legsZ20(Lorg/json/JSONObject;)D
 
     move-result-wide v16
 
-    .line 167
+    .line 168
     invoke-static/range {v16 .. v17}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v2
 
-    if-nez v2, :cond_15c
+    if-nez v2, :cond_158
 
-    .line 168
+    .line 169
     invoke-static/range {v16 .. v17}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 
     move-result-object v2
 
     invoke-interface {v6, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    goto :goto_15c
-
-    .line 172
-    :cond_17a
-    add-int/lit8 v2, p1, -0x1
-
-    :goto_17c
-    if-ltz v2, :cond_195
+    goto :goto_158
 
     .line 173
+    :cond_176
+    add-int/lit8 v2, p1, -0x1
+
+    :goto_178
+    if-ltz v2, :cond_191
+
+    .line 174
     move-object/from16 v0, p0
 
     invoke-virtual {v0, v2}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v11
 
-    .line 174
-    if-eqz v11, :cond_195
+    .line 175
+    if-eqz v11, :cond_191
 
     const-string v12, "t"
 
@@ -7608,39 +7604,39 @@
 
     cmp-long v12, v16, v18
 
-    if-lez v12, :cond_256
+    if-lez v12, :cond_252
 
-    .line 182
-    :cond_195
+    .line 183
+    :cond_191
     invoke-static {v13}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->legsZ20(Lorg/json/JSONObject;)D
 
     move-result-wide v14
 
-    .line 183
+    .line 184
     invoke-static {v6}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->median(Ljava/util/List;)D
 
     move-result-wide v16
 
-    .line 184
+    .line 185
     invoke-static {v14, v15}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v2
 
-    if-nez v2, :cond_1bb
+    if-nez v2, :cond_1b7
 
     invoke-static/range {v16 .. v17}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v2
 
-    if-nez v2, :cond_1bb
+    if-nez v2, :cond_1b7
 
     const-wide/16 v18, 0x0
 
     cmpl-double v2, v16, v18
 
-    if-lez v2, :cond_1bb
+    if-lez v2, :cond_1b7
 
-    .line 185
+    .line 186
     div-double v14, v14, v16
 
     const-wide/high16 v16, 0x3ff0000000000000L    # 1.0
@@ -7653,13 +7649,13 @@
 
     iput-wide v14, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->dry:D
 
-    .line 187
-    :cond_1bb
+    .line 188
+    :cond_1b7
     invoke-static {v7}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->median(Ljava/util/List;)D
 
     move-result-wide v6
 
-    .line 188
+    .line 189
     const-string v2, "w"
 
     const-wide/high16 v14, 0x7ff8000000000000L    # Double.NaN
@@ -7668,26 +7664,26 @@
 
     move-result-wide v12
 
-    .line 189
+    .line 190
     invoke-static {v6, v7}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v2
 
-    if-nez v2, :cond_1e3
+    if-nez v2, :cond_1df
 
     invoke-static {v12, v13}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v2
 
-    if-nez v2, :cond_1e3
+    if-nez v2, :cond_1df
 
     const-wide/16 v14, 0x0
 
     cmpl-double v2, v6, v14
 
-    if-lez v2, :cond_1e3
+    if-lez v2, :cond_1df
 
-    .line 190
+    .line 191
     div-double v6, v12, v6
 
     const-wide/high16 v12, 0x3ff0000000000000L    # 1.0
@@ -7700,35 +7696,35 @@
 
     iput-wide v6, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->weight:D
 
-    .line 193
-    :cond_1e3
+    .line 194
+    :cond_1df
     iget-wide v6, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->dry:D
 
     invoke-static {v6, v7}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v2
 
-    if-nez v2, :cond_1ed
+    if-nez v2, :cond_1e9
 
-    if-eqz v3, :cond_289
+    if-eqz v3, :cond_285
 
-    :cond_1ed
+    :cond_1e9
     const-wide/16 v2, 0x0
 
-    .line 194
-    :goto_1ef
+    .line 195
+    :goto_1eb
     iget-wide v6, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->weight:D
 
     invoke-static {v6, v7}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v6
 
-    if-eqz v6, :cond_293
+    if-eqz v6, :cond_28f
 
     const-wide/16 v6, 0x0
 
-    .line 195
-    :goto_1f9
+    .line 196
+    :goto_1f5
     const-wide/16 v12, 0x0
 
     const-wide/high16 v14, 0x4059000000000000L    # 100.0
@@ -7745,7 +7741,7 @@
 
     sub-double v22, v22, v24
 
-    .line 196
+    .line 197
     invoke-static/range {v20 .. v23}, Ljava/lang/Math;->max(DD)D
 
     move-result-wide v20
@@ -7788,7 +7784,7 @@
 
     sub-double v16, v16, v18
 
-    .line 195
+    .line 196
     invoke-static/range {v14 .. v17}, Ljava/lang/Math;->min(DD)D
 
     move-result-wide v14
@@ -7805,29 +7801,29 @@
 
     iput v11, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->score:I
 
-    .line 197
+    .line 198
     const-wide/high16 v12, 0x4004000000000000L    # 2.5
 
     mul-double/2addr v12, v4
 
     cmpl-double v11, v8, v12
 
-    if-ltz v11, :cond_29e
+    if-ltz v11, :cond_29a
 
-    .line 198
+    .line 199
     const-wide v2, 0x3fe6666666666666L    # 0.7
 
     iput-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->factor:D
 
-    :cond_253
-    :goto_253
+    :cond_24f
+    :goto_24f
     move-object v2, v10
 
-    .line 205
+    .line 206
     goto/16 :goto_f
 
-    .line 177
-    :cond_256
+    .line 178
+    :cond_252
     const-string v12, "w"
 
     const-wide/high16 v16, 0x7ff8000000000000L    # Double.NaN
@@ -7838,7 +7834,7 @@
 
     move-result-wide v16
 
-    .line 178
+    .line 179
     const-string v12, "t"
 
     invoke-virtual {v11, v12}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;)J
@@ -7851,35 +7847,35 @@
 
     cmp-long v11, v18, v20
 
-    if-ltz v11, :cond_285
+    if-ltz v11, :cond_281
 
     const-wide/high16 v18, 0x4034000000000000L    # 20.0
 
     cmpl-double v11, v16, v18
 
-    if-ltz v11, :cond_285
+    if-ltz v11, :cond_281
 
     const-wide v18, 0x406f400000000000L    # 250.0
 
     cmpg-double v11, v16, v18
 
-    if-gtz v11, :cond_285
+    if-gtz v11, :cond_281
 
-    .line 179
+    .line 180
     invoke-static/range {v16 .. v17}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 
     move-result-object v11
 
     invoke-interface {v7, v11}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 172
-    :cond_285
+    .line 173
+    :cond_281
     add-int/lit8 v2, v2, -0x1
 
-    goto/16 :goto_17c
+    goto/16 :goto_178
 
-    .line 193
-    :cond_289
+    .line 194
+    :cond_285
     const-wide/16 v2, 0x0
 
     iget-wide v6, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->dry:D
@@ -7888,10 +7884,10 @@
 
     move-result-wide v2
 
-    goto/16 :goto_1ef
+    goto/16 :goto_1eb
 
-    .line 194
-    :cond_293
+    .line 195
+    :cond_28f
     const-wide/16 v6, 0x0
 
     iget-wide v12, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->weight:D
@@ -7902,72 +7898,72 @@
 
     move-result-wide v6
 
-    goto/16 :goto_1f9
+    goto/16 :goto_1f5
 
-    .line 199
-    :cond_29e
+    .line 200
+    :cond_29a
     const-wide v12, 0x3ff3333333333333L    # 1.2
 
     mul-double/2addr v12, v4
 
     cmpl-double v8, v8, v12
 
-    if-ltz v8, :cond_2b0
+    if-ltz v8, :cond_2ac
 
-    .line 200
+    .line 201
     const-wide v2, 0x3feb333333333333L    # 0.85
 
     iput-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->factor:D
 
-    goto :goto_253
+    goto :goto_24f
 
-    .line 201
-    :cond_2b0
+    .line 202
+    :cond_2ac
     const-wide/high16 v8, 0x4014000000000000L    # 5.0
 
     mul-double/2addr v4, v8
 
     cmpl-double v2, v2, v4
 
-    if-gez v2, :cond_2bd
+    if-gez v2, :cond_2b9
 
     const-wide/high16 v2, 0x4000000000000000L    # 2.0
 
     cmpl-double v2, v6, v2
 
-    if-ltz v2, :cond_253
+    if-ltz v2, :cond_24f
 
-    .line 202
-    :cond_2bd
+    .line 203
+    :cond_2b9
     const-wide v2, 0x3feb333333333333L    # 0.85
 
     iput-wide v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->factor:D
 
-    .line 203
+    .line 204
     const/4 v2, 0x1
 
     iput-boolean v2, v10, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Readiness;->water:Z
 
-    goto :goto_253
+    goto :goto_24f
 
-    :cond_2c8
+    :cond_2c4
     move-wide v6, v8
 
-    goto/16 :goto_145
+    goto/16 :goto_141
 .end method
 
 .method public static readyNorm(D[Ljava/lang/String;)Lcom/isaigu/gymapp/wearable/scale/ScaleInsight$Norm;
     .registers 13
 
     .prologue
-    .line 882
+    .line 883
     const/4 v0, 0x6
 
     new-array v1, v0, [D
 
     fill-array-data v1, :array_18
 
-    .line 883
+    .line 884
     const/4 v0, 0x5
 
     new-array v2, v0, [I
@@ -7990,7 +7986,7 @@
 
     return-object v0
 
-    .line 882
+    .line 883
     :array_18
     .array-data 8
         0x0
@@ -8001,7 +7997,7 @@
         0x4059000000000000L    # 100.0
     .end array-data
 
-    .line 883
+    .line 884
     :array_34
     .array-data 4
         -0x10bbbc
@@ -8016,14 +8012,14 @@
     .registers 13
 
     .prologue
-    .line 864
+    .line 865
     const/4 v0, 0x6
 
     new-array v1, v0, [D
 
     fill-array-data v1, :array_18
 
-    .line 865
+    .line 866
     const/4 v0, 0x5
 
     new-array v2, v0, [I
@@ -8046,7 +8042,7 @@
 
     return-object v0
 
-    .line 864
+    .line 865
     :array_18
     .array-data 8
         0x0
@@ -8057,7 +8053,7 @@
         0x4035000000000000L    # 21.0
     .end array-data
 
-    .line 865
+    .line 866
     :array_34
     .array-data 4
         -0xef467f
@@ -8078,7 +8074,7 @@
 
     const/4 v6, 0x6
 
-    .line 831
+    .line 832
     if-eqz p0, :cond_30
 
     const-string v0, "water"
@@ -8089,13 +8085,13 @@
 
     move-wide v10, v0
 
-    .line 832
+    .line 833
     :goto_d
     invoke-static {p0}, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail;->ecwPct(Lorg/json/JSONObject;)D
 
     move-result-wide v2
 
-    .line 834
+    .line 835
     invoke-static {v10, v11}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v0
@@ -8108,7 +8104,7 @@
 
     if-eqz v0, :cond_38
 
-    .line 835
+    .line 836
     :cond_1d
     if-eqz p1, :cond_32
 
@@ -8116,7 +8112,7 @@
 
     fill-array-data v1, :array_56
 
-    .line 836
+    .line 837
     :goto_24
     sget-object v2, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->WATER:[I
 
@@ -8130,17 +8126,17 @@
 
     move-result-object v0
 
-    .line 843
+    .line 844
     :goto_2f
     return-object v0
 
     :cond_30
     move-wide v10, v4
 
-    .line 831
+    .line 832
     goto :goto_d
 
-    .line 835
+    .line 836
     :cond_32
     new-array v1, v6, [D
 
@@ -8148,17 +8144,17 @@
 
     goto :goto_24
 
-    .line 839
+    .line 840
     :cond_38
     new-array v1, v6, [D
 
-    .line 840
+    .line 841
     const/4 v0, 0x0
 
     :goto_3b
     if-ge v0, v6, :cond_48
 
-    .line 841
+    .line 842
     sget-object v4, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->ECW_EDGES:[D
 
     aget-wide v4, v4, v0
@@ -8169,12 +8165,12 @@
 
     aput-wide v4, v1, v0
 
-    .line 840
+    .line 841
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_3b
 
-    .line 843
+    .line 844
     :cond_48
     sget-object v2, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->WATER:[I
 
@@ -8192,7 +8188,7 @@
 
     goto :goto_2f
 
-    .line 835
+    .line 836
     nop
 
     :array_56
@@ -8220,18 +8216,18 @@
     .registers 13
 
     .prologue
-    .line 408
+    .line 409
     invoke-static {p0, p1, p2}, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->muscleOfNormal(Lorg/json/JSONObject;ZI)[D
 
     move-result-object v6
 
-    .line 409
+    .line 410
     const/4 v4, -0x1
 
-    .line 410
+    .line 411
     const-wide/16 v2, 0x0
 
-    .line 411
+    .line 412
     const/4 v5, 0x0
 
     :goto_8
@@ -8239,12 +8235,12 @@
 
     if-ge v5, v0, :cond_30
 
-    .line 414
+    .line 415
     if-nez v5, :cond_2a
 
     const-wide v0, 0x4055400000000000L    # 85.0
 
-    .line 415
+    .line 416
     :goto_12
     aget-wide v8, v6, v5
 
@@ -8262,14 +8258,14 @@
 
     if-lez v7, :cond_45
 
-    .line 416
+    .line 417
     aget-wide v2, v6, v5
 
     sub-double/2addr v0, v2
 
     move v4, v5
 
-    .line 411
+    .line 412
     :goto_26
     add-int/lit8 v5, v5, 0x1
 
@@ -8277,20 +8273,20 @@
 
     goto :goto_8
 
-    .line 414
+    .line 415
     :cond_2a
     const-wide v0, 0x4056800000000000L    # 90.0
 
     goto :goto_12
 
-    .line 420
+    .line 421
     :cond_30
     if-gez v4, :cond_34
 
-    .line 421
+    .line 422
     const/4 v0, 0x0
 
-    .line 423
+    .line 424
     :goto_33
     return-object v0
 
@@ -8301,7 +8297,7 @@
 
     goto :goto_33
 
-    .line 424
+    .line 425
     :cond_39
     const/4 v0, 0x1
 
@@ -8331,7 +8327,7 @@
     .registers 10
 
     .prologue
-    .line 681
+    .line 682
     if-eqz p2, :cond_2c
 
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->FMI_M_P25:[D
@@ -8350,7 +8346,7 @@
 
     move-result-wide v4
 
-    .line 682
+    .line 683
     if-eqz p2, :cond_32
 
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->FMI_M_P75:[D
@@ -8360,7 +8356,7 @@
 
     move-result-wide v0
 
-    .line 683
+    .line 684
     div-double v4, p0, v4
 
     invoke-static {v4, v5}, Ljava/lang/Math;->log(D)D
@@ -8381,7 +8377,7 @@
 
     return-wide v0
 
-    .line 681
+    .line 682
     :cond_2c
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->FMI_F_P25:[D
 
@@ -8392,7 +8388,7 @@
 
     goto :goto_c
 
-    .line 682
+    .line 683
     :cond_32
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->FMI_F_P75:[D
 
@@ -8407,7 +8403,7 @@
 
     const/4 v1, 0x1
 
-    .line 648
+    .line 649
     invoke-static {p0, p1}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v0
@@ -8426,15 +8422,15 @@
 
     if-lez v0, :cond_1a
 
-    .line 649
+    .line 650
     :cond_17
     const-wide/high16 v0, 0x7ff8000000000000L    # Double.NaN
 
-    .line 658
+    .line 659
     :goto_19
     return-wide v0
 
-    .line 651
+    .line 652
     :cond_1a
     if-eqz p2, :cond_8b
 
@@ -8449,13 +8445,13 @@
 
     move-object v3, v0
 
-    .line 652
+    .line 653
     :goto_24
     if-eqz p2, :cond_93
 
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->RHR_M_P75:[D
 
-    .line 653
+    .line 654
     :goto_28
     sget-object v5, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->RHR_AGES:[D
 
@@ -8477,7 +8473,7 @@
 
     move-result-wide v6
 
-    .line 654
+    .line 655
     sget-object v5, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->RHR_AGES:[D
 
     aget-wide v8, v5, v1
@@ -8486,7 +8482,7 @@
 
     if-gtz v5, :cond_96
 
-    .line 655
+    .line 656
     :goto_42
     sget-object v2, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->RHR_AGES:[D
 
@@ -8510,7 +8506,7 @@
 
     div-double/2addr v6, v8
 
-    .line 656
+    .line 657
     add-int/lit8 v2, v1, -0x1
 
     aget-wide v8, v4, v2
@@ -8543,7 +8539,7 @@
 
     add-double/2addr v2, v8
 
-    .line 657
+    .line 658
     add-int/lit8 v8, v1, -0x1
 
     aget-wide v8, v0, v8
@@ -8560,7 +8556,7 @@
 
     add-double/2addr v0, v8
 
-    .line 658
+    .line 659
     sub-double v2, p0, v2
 
     sub-double/2addr v0, v4
@@ -8573,7 +8569,7 @@
 
     goto :goto_19
 
-    .line 651
+    .line 652
     :cond_8b
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->RHR_F_P25:[D
 
@@ -8588,7 +8584,7 @@
 
     goto :goto_24
 
-    .line 652
+    .line 653
     :cond_93
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->RHR_F_P75:[D
 
@@ -8597,7 +8593,7 @@
     :cond_96
     move v1, v2
 
-    .line 654
+    .line 655
     goto :goto_42
 .end method
 
@@ -8605,7 +8601,7 @@
     .registers 10
 
     .prologue
-    .line 671
+    .line 672
     invoke-static {p0, p1}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v0
@@ -8618,15 +8614,15 @@
 
     if-gtz v0, :cond_f
 
-    .line 672
+    .line 673
     :cond_c
     const-wide/high16 v0, 0x7ff8000000000000L    # Double.NaN
 
-    .line 676
+    .line 677
     :goto_e
     return-wide v0
 
-    .line 674
+    .line 675
     :cond_f
     if-eqz p2, :cond_33
 
@@ -8646,7 +8642,7 @@
 
     move-result-wide v4
 
-    .line 675
+    .line 676
     if-eqz p2, :cond_39
 
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->ALMI_M_P75:[D
@@ -8656,7 +8652,7 @@
 
     move-result-wide v0
 
-    .line 676
+    .line 677
     sub-double v4, p0, v4
 
     sub-double/2addr v0, v2
@@ -8669,7 +8665,7 @@
 
     goto :goto_e
 
-    .line 674
+    .line 675
     :cond_33
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->ALMI_F_P25:[D
 
@@ -8680,7 +8676,7 @@
 
     goto :goto_1b
 
-    .line 675
+    .line 676
     :cond_39
     sget-object v0, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->ALMI_F_P75:[D
 
@@ -8691,14 +8687,14 @@
     .registers 13
 
     .prologue
-    .line 876
+    .line 877
     const/4 v0, 0x6
 
     new-array v1, v0, [D
 
     fill-array-data v1, :array_14
 
-    .line 877
+    .line 878
     sget-object v2, Lcom/isaigu/gymapp/wearable/scale/ScaleInsight;->MORE:[I
 
     const-string v6, " %"
@@ -8717,7 +8713,7 @@
 
     return-object v0
 
-    .line 876
+    .line 877
     :array_14
     .array-data 8
         0x404e000000000000L    # 60.0

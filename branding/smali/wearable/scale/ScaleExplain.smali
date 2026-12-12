@@ -1317,7 +1317,7 @@
 
     if-nez v0, :cond_7
 
-    .line 697
+    .line 701
     :cond_6
     :goto_6
     return-void
@@ -1358,7 +1358,7 @@
     check-cast v0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Metric;
 
     .line 683
-    if-eqz v0, :cond_f5
+    if-eqz v0, :cond_10e
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Metric;->unit:Ljava/lang/String;
 
@@ -1408,7 +1408,7 @@
 
     cmp-long v1, v4, v10
 
-    if-nez v1, :cond_f9
+    if-nez v1, :cond_112
 
     const-string v1, "\u0441\u044a\u0449\u0438\u044f \u0434\u0435\u043d"
 
@@ -1455,7 +1455,7 @@
     .line 688
     cmp-long v1, v4, v10
 
-    if-nez v1, :cond_114
+    if-nez v1, :cond_12d
 
     const-string v1, "the same day"
 
@@ -1497,13 +1497,40 @@
     invoke-virtual {v6, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 690
+    iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->m:Lorg/json/JSONObject;
+
+    invoke-static {v0}, Lcom/isaigu/gymapp/wearable/scale/ScaleModel;->device(Lorg/json/JSONObject;)C
+
+    move-result v0
+
+    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->prev:Lorg/json/JSONObject;
+
+    invoke-static {v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleModel;->device(Lorg/json/JSONObject;)C
+
+    move-result v1
+
+    if-eq v0, v1, :cond_c1
+
+    .line 691
+    const-string v0, "\u041f\u0440\u0435\u0434\u0438\u0448\u043d\u043e\u0442\u043e \u0438\u0437\u043c\u0435\u0440\u0432\u0430\u043d\u0435 \u0435 \u043d\u0430 \u0434\u0440\u0443\u0433 \u043a\u0430\u043d\u0442\u0430\u0440 \u2014 \u0447\u0430\u0441\u0442 \u043e\u0442 \u0440\u0430\u0437\u043b\u0438\u043a\u0430\u0442\u0430 \u043c\u043e\u0436\u0435 \u0434\u0430 \u0438\u0434\u0432\u0430 \u043e\u0442 \u043a\u0430\u043d\u0442\u0430\u0440\u0430. "
+
+    const-string v1, "The previous weigh-in was on another scale \u2014 part of the difference may come from the scale. "
+
+    invoke-virtual {p0, v0, v1}, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Ctx;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v6, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 694
+    :cond_c1
     const-string v0, "fat"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_c0
+    if-nez v0, :cond_d9
 
     const-string v0, "muscle"
 
@@ -1511,7 +1538,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_c0
+    if-nez v0, :cond_d9
 
     const-string v0, "lean"
 
@@ -1519,14 +1546,14 @@
 
     move-result v0
 
-    if-eqz v0, :cond_db
+    if-eqz v0, :cond_f4
 
-    :cond_c0
+    :cond_d9
     const-wide/16 v0, 0x7
 
     cmp-long v0, v4, v0
 
-    if-gez v0, :cond_db
+    if-gez v0, :cond_f4
 
     invoke-static {v2, v3}, Ljava/lang/Math;->abs(D)D
 
@@ -1536,9 +1563,9 @@
 
     cmpl-double v0, v0, v2
 
-    if-ltz v0, :cond_db
+    if-ltz v0, :cond_f4
 
-    .line 691
+    .line 695
     const-string v0, "\u0417\u0430 \u0434\u043d\u0438 \u043c\u0430\u0437\u043d\u0438\u043d\u0438 \u0438 \u043c\u0443\u0441\u043a\u0443\u043b\u0438 \u043d\u0435 \u0441\u0435 \u043c\u0435\u043d\u044f\u0442 \u0442\u043e\u043b\u043a\u043e\u0432\u0430 \u2014 \u0442\u043e\u0432\u0430 \u0435 \u0432\u043e\u0434\u0430 (\u0445\u0440\u0430\u043d\u0430, \u0441\u043e\u043b, \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430, \u0447\u0430\u0441 \u043d\u0430 \u0434\u0435\u043d\u044f). \u0418\u0441\u0442\u0438\u043d\u0441\u043a\u0430\u0442\u0430 \u043f\u0440\u043e\u043c\u044f\u043d\u0430 \u043b\u0438\u0447\u0438 \u0441\u043b\u0435\u0434 3\u20134 \u0441\u0435\u0434\u043c\u0438\u0446\u0438."
 
     const-string v1, "Fat and muscle do not change that much in days \u2014 it is water (food, salt, training, time of day). A real change shows after 3\u20134 weeks."
@@ -1549,8 +1576,8 @@
 
     invoke-virtual {v6, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 696
-    :cond_db
+    .line 700
+    :cond_f4
     new-instance v0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Block;
 
     const-string v1, "\u041f\u0440\u043e\u043c\u044f\u043d\u0430"
@@ -1576,13 +1603,13 @@
     goto/16 :goto_6
 
     .line 683
-    :cond_f5
+    :cond_10e
     const-string v0, ""
 
     goto/16 :goto_29
 
     .line 686
-    :cond_f9
+    :cond_112
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1610,7 +1637,7 @@
     goto/16 :goto_58
 
     .line 688
-    :cond_114
+    :cond_12d
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -4763,12 +4790,12 @@
     .end annotation
 
     .prologue
-    .line 701
+    .line 705
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 702
+    .line 706
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
@@ -4786,7 +4813,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Block;
 
-    .line 703
+    .line 707
     iget-object v3, v0, Lcom/isaigu/gymapp/wearable/scale/ScaleExplain$Block;->head:Ljava/lang/String;
 
     sget-object v4, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
@@ -4817,7 +4844,7 @@
 
     goto :goto_9
 
-    .line 705
+    .line 709
     :cond_33
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 

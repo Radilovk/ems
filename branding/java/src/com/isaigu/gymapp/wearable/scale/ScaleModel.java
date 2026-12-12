@@ -34,7 +34,7 @@ import org.json.JSONObject;
  */
 public final class ScaleModel {
     /** Stored measurements carry "v" = this; older ones are rebuilt from their raw impedances. */
-    public static final int VERSION = 8;
+    public static final int VERSION = 9;
     /** Segment sum → hand-to-foot resistance (owner's report: Sun 2003 = WLA25 17.0 % for him). */
     static final double GEO = 0.8736;
     /** Without a usable trunk reading (generation A): the trunk ≈ this share of arm + leg. */
@@ -132,42 +132,89 @@ public final class ScaleModel {
         return Math.max(lo, Math.min(hi, v));
     }
 
-    /** The model's fat % for one reading (before smoothing); NaN when there is nothing to compute it from. */
+    // ================================================================ one scale's impedances in the P1's terms
+
+    /**
+     * Every P1-calibrated part (GEO for Sun 2003, the WLA25 chain of segments / visceral, the ECW anchor) reads the
+     * iComon P1's impedances. The Webber PS577 (Lefu CF577, 1.1.644-ai) measures the same ten paths through other
+     * electrodes and its own trim: the owner on both (P1 02.10.2026, 81.4 kg; PS577 02.12.2026, 81.85 kg) gave limbs
+     * Σ z20 939 vs 970.6 Ω, Σ z100 805 vs 854 Ω, trunk z20 17.3 vs 12.6 Ω — and the PS577's trunk at 100 kHz reads
+     * ρ 0.49 (6.2 / 12.6 Ω), which no tissue does (trunk ρ ≈ 0.9; BH270 rebuilds it from the limbs for this reason).
+     * So a PS577 reading is mapped into P1 terms per frequency before those parts: limbs × LF_LIMB20 / LF_LIMB100,
+     * trunk z20 × LF_TRUNK20, trunk z100 = that × TRUNK_RHO (the P1's trunk ρ). Lefu's own BH270 keeps the native
+     * values (its equation is fitted on them). [D] One person, two months apart at the same weight: refine with
+     * same-day pairs (the hidden test mode logs both).
+     */
+    static final double LF_LIMB20 = 939.0 / 970.6, LF_LIMB100 = 805.0 / 854.0, LF_TRUNK20 = 17.3 / 12.6,
+            TRUNK_RHO = 15.7 / 17.3;
+
+    /** The reading in P1 terms (a copy for a PS577 / Lefu reading; the same object for the others). */
+    public static ScaleProtocol.Reading harmonised(ScaleProtocol.Reading r) {
+        if (r == null || r.lefu <= 0) {
+            return r;
+        }
+        ScaleProtocol.Reading h = new ScaleProtocol.Reading();
+        h.weightKg = r.weightKg;
+        h.stable = r.stable;
+        h.result = r.result;
+        h.stored = r.stored;
+        h.scaleFatPct = r.scaleFatPct;
+        h.scaleTime = r.scaleTime;
+        h.single = r.single;
+        h.lefu = r.lefu;
+        h.bpm = r.bpm;
+        for (int i = 1; i < 5; i++) {
+            h.z20[i] = r.z20[i] * LF_LIMB20;
+            h.z100[i] = r.z100[i] * LF_LIMB100;
+        }
+        h.z20[0] = r.z20[0] * LF_TRUNK20;
+        h.z100[0] = h.z20[0] * TRUNK_RHO;
+        return h;
+    }
+
+    /** The kind of scale behind a reading: 'L' Lefu / Webber PS577, '1' one frequency, 'I' iComon P1 (and kin). */
+    public static char device(ScaleProtocol.Reading r) {
+        return r.lefu > 0 ? 'L' : r.single ? '1' : 'I';
+    }
+
+    /** The same for a stored measurement. */
+    public static char device(JSONObject m) {
+        return m.optInt("lf", 0) > 0 ? 'L' : m.optInt("f1", 0) == 1 ? '1' : 'I';
+    }
+
+    /**
+     * The model's fat % for one reading (before smoothing); NaN when there is nothing to compute it from.
+     * Sun 2003 (NHANES III, a multi-component reference, sex-specific) is the base for every scale. The vendors'
+     * own equations — WLA25 (P1 gen B) and BH270 (PS577) — have no sex term and a weight / BMI term that reads
+     * muscular bodies fatter, so they count only for men, half up to FFMI 19 (by Sun's lean), none from 21
+     * (1.1.644-ai: BH270 now under the same rule as WLA25; it gave the owner 8.2 % beside Sun's 17). A scale's own
+     * fat % computed with sex and age (P1 gen A, Senssun) is averaged with Sun for both sexes.
+     */
     public static double fatPct(ScaleProtocol.Reading r, boolean male, int age, int heightCm) {
-        ScaleBody v = ScaleBody.of(r, male, age, heightCm);
+        ScaleProtocol.Reading h = harmonised(r);
+        ScaleBody v = ScaleBody.of(h, male, age, heightCm);
         if (v == null) {
             return Double.NaN;
         }
-        double res = r50(r.z20, r.z100);
+        double res = r50(h.z20, h.z100);
         if (Double.isNaN(res)) {
             return v.fatPct;
         }
         double w = r.weightKg;
         double sun = clamp(100 * (w - ffmSun(male, heightCm, w, res)) / w, 3, 60);
-        if (r.lefu > 0) {
-            // a Lefu scale: its maker's own equation (BH270 over its hardware-trimmed impedances) takes WLA25's
-            // place — WLA25 is iComon's equation for the P1's electrodes; BH270 has no sex term, Sun 2003 brings it
-            double bh = ScaleLefu.fatPct(r, heightCm);
-            if (!Double.isNaN(bh)) {
-                return (sun + clamp(bh, 3, 60)) / 2;
-            }
-        }
-        if (r.single) {
-            // Sun 2003 is a 50 kHz equation (NHANES III): exactly what a single-frequency scale measures; WLA25's
-            // regression needs the real 100 kHz values
-            return v.fatFromScale ? (sun + v.fatPct) / 2 : sun;
-        }
         if (v.fatFromScale) {
             return (sun + v.fatPct) / 2;
         }
-        if (!male) {
+        if (r.single) {
+            // Sun 2003 is a 50 kHz equation: exactly what a single-frequency scale measures
             return sun;
         }
-        // WLA25's regression has a BMI term (+10 kg at the same impedances → +9 % fat), so it reads muscular men
-        // fatter; it has no sex term either. Men: half WLA25 up to FFMI 19 (by Sun's lean), none from FFMI 21 —
-        // a heavy, lean-rich body is judged by the impedance, not by its weight (1.1.643-ai)
         double ffmi = ffmSun(male, heightCm, w, res) / Math.pow(heightCm / 100.0, 2);
-        double k = 0.5 * clamp((21 - ffmi) / 2, 0, 1);
+        double k = male ? 0.5 * clamp((21 - ffmi) / 2, 0, 1) : 0;
+        if (r.lefu > 0) {
+            double bh = ScaleLefu.fatPct(r, heightCm);
+            return Double.isNaN(bh) ? sun : (1 - k) * sun + k * clamp(bh, 3, 60);
+        }
         return (1 - k) * sun + k * v.fatPct;
     }
 
@@ -176,11 +223,12 @@ public final class ScaleModel {
      * muscle by Janssen.
      */
     public static ScaleBody body(ScaleProtocol.Reading r, boolean male, int age, int heightCm, double fatPct) {
-        ScaleBody b = ScaleBody.withFat(r, male, age, heightCm, fatPct);
+        ScaleProtocol.Reading h = harmonised(r);
+        ScaleBody b = ScaleBody.withFat(h, male, age, heightCm, fatPct);
         if (b == null) {
             return null;
         }
-        double res = r50(r.z20, r.z100);
+        double res = r50(h.z20, h.z100);
         double lean = b.leanKg;
         if (!Double.isNaN(res) && lean > 0) {
             double w = b.weightKg;
@@ -205,8 +253,10 @@ public final class ScaleModel {
         /** Smoothed ratios (see {@link #ratios}) and the days since the previous weigh-in. */
         public double[] ratio;
         public double ratioDays;
-        /** The last step restarted the filter (first weigh-in, long gap, another body). */
+        /** The last step restarted the filter (first weigh-in, long gap, another body, another kind of scale). */
         public boolean restarted;
+        /** The kind of scale of the last weigh-in ({@link #device}); 0 = not known. */
+        public char dev;
 
         public boolean on() {
             return !Double.isNaN(lean);
@@ -349,6 +399,12 @@ public final class ScaleModel {
     public static JSONObject entry(ScaleProtocol.Reading r, boolean male, int age, int heightCm, long t, State s,
             double restHr) throws org.json.JSONException {
         double fr = fatPct(r, male, age, heightCm);
+        char dev = device(r);
+        if (s.on() && s.dev != 0 && s.dev != dev) {
+            // another kind of scale: its offset is not the body's change — the filter starts again from this reading
+            s.lean = Double.NaN;
+        }
+        s.dev = dev;
         ScaleBody b = null;
         double lr = Double.NaN;
         if (!Double.isNaN(fr)) {
@@ -364,6 +420,7 @@ public final class ScaleModel {
         }
         JSONObject o = ScaleStore.toJson(r, b, t);
         o.put("v", VERSION);
+        o.put("dev", String.valueOf(dev));
         if (b != null) {
             o.put("fr", Math.round(fr * 10) / 10.0);
             o.put("lr", Math.round(lr * 100) / 100.0);
@@ -407,6 +464,7 @@ public final class ScaleModel {
                 s.asv = m.optDouble("asv", RA);
                 s.age = m.optDouble("pag", Double.NaN);
                 s.ageT = m.optLong("pagT", s.t);
+                s.dev = device(m);
                 JSONArray sr = m.optJSONArray("sr");
                 if (sr != null && sr.length() == 11) {
                     s.ratio = new double[11];

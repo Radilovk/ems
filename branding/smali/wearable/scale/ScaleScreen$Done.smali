@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 2695
+    .line 2698
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2696
+    .line 2699
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Done;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
-    .line 2697
+    .line 2700
     return-void
 .end method
 
@@ -42,10 +42,10 @@
     .registers 3
 
     .prologue
-    .line 2701
+    .line 2704
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 2703
+    .line 2706
     :try_start_3
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Done;->v:Lcom/isaigu/gymapp/wearable/scale/ScaleScreen$Page;
 
@@ -57,11 +57,11 @@
     :try_end_c
     .catch Ljava/lang/Throwable; {:try_start_3 .. :try_end_c} :catch_d
 
-    .line 2706
+    .line 2709
     :goto_c
     return-void
 
-    .line 2704
+    .line 2707
     :catch_d
     move-exception v0
 

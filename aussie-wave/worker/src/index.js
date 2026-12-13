@@ -1,5 +1,41 @@
 // Aussie Wave enquiry form: POST /api/contact (JSON) -> email to the owner's inbox, Reply-To = the enquirer.
 import { EmailMessage } from "cloudflare:email";
+import FILES from "./assets.js";
+
+const SEC_HEADERS = {
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "x-frame-options": "SAMEORIGIN",
+  "permissions-policy": "camera=(), microphone=(), geolocation=()",
+  "strict-transport-security": "max-age=31536000",
+};
+
+const BIN = new Map();
+function b64bytes(key, b64) {
+  let v = BIN.get(key);
+  if (!v) {
+    const s = atob(b64); v = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) v[i] = s.charCodeAt(i);
+    BIN.set(key, v);
+  }
+  return v;
+}
+
+function serveFile(request, url) {
+  let path = decodeURIComponent(url.pathname);
+  if (!path.includes(".") && !path.endsWith("/")) {
+    if (FILES[path + "/index.html"]) return Response.redirect(url.origin + path + "/" + url.search, 301);
+  }
+  if (path.endsWith("/")) path += "index.html";
+  let hit = FILES[path], status = 200;
+  if (!hit) { hit = FILES["/index.html"]; status = 404; }
+  const [raw, type, isB64] = hit;
+  const body = isB64 ? b64bytes(path, raw) : raw;
+  const immutable = /\/assets\//.test(path) && status === 200;
+  const headers = { "content-type": type, "cache-control": immutable ? "public, max-age=604800" : "public, max-age=300", ...SEC_HEADERS };
+  if (url.hostname.startsWith("www.")) return Response.redirect(url.href.replace("://www.", "://"), 301);
+  return new Response(request.method === "HEAD" ? null : body, { status, headers });
+}
 
 const INTEREST = { studio: "Studio partnership", distributor: "Distribution", find: "Finding a studio", other: "Other" };
 const LIMITS = { name: 120, company: 160, email: 160, phone: 40, country: 80, message: 4000, lang: 5, page: 300 };
@@ -72,12 +108,12 @@ export function renderText(d, meta) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (!url.pathname.startsWith("/api/")) return serveFile(request, url);
     if (url.pathname !== "/api/contact") return json(404, { ok: false });
     if (request.method !== "POST") return json(405, { ok: false });
     const origin = request.headers.get("origin");
-    if (origin && env.ALLOWED_ORIGIN && origin !== env.ALLOWED_ORIGIN && origin !== env.ALLOWED_ORIGIN.replace("://", "://www.")) {
-      return json(403, { ok: false });
-    }
+    const allowed = String(env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
+    if (origin && allowed.length && !allowed.includes(origin)) return json(403, { ok: false });
     if ((request.headers.get("content-type") || "").indexOf("application/json") < 0) return json(415, { ok: false });
     let raw;
     try { raw = await request.json(); } catch { return json(400, { ok: false }); }
@@ -88,6 +124,7 @@ export default {
     const text = renderText(d, { country: request.cf?.country, time: new Date().toISOString() });
     const subject = `[Aussie Wave] ${INTEREST[d.interest]} — ${d.name}${d.company ? ", " + d.company : ""}`;
     const mime = buildMime({ from: env.FROM, to: env.TO, replyTo: d.email, replyName: d.name, subject, text, domain: "aussie-wave.com" });
+    if (!env.MAIL) return json(503, { ok: false, reason: "mail-not-configured" }); // page falls back to mailto
     try {
       await env.MAIL.send(new EmailMessage(env.FROM, env.TO, mime));
     } catch (e) {

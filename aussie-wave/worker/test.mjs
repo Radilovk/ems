@@ -1,7 +1,7 @@
 // node aussie-wave/worker/test.mjs — offline checks of parsing and MIME building
 import assert from "node:assert";
 import { readFileSync } from "node:fs";
-const src = readFileSync(new URL("./src/index.js", import.meta.url), "utf8").replace(/^import .*cloudflare:email.*$/m, "const EmailMessage = class {};");
+const src = readFileSync(new URL("./src/index.js", import.meta.url), "utf8").replace(/^import .*cloudflare:email.*$/m, "const EmailMessage = class {};").replace(/^import FILES.*$/m, "const FILES = {};");
 const mod = await import("data:text/javascript," + encodeURIComponent(src));
 const ok = mod.parseEnquiry({ name: "Анна\r\nBcc: x@y.z", email: "a@b.co", interest: "studio", elapsed: 9000, message: "Здравейте" });
 assert.ok(ok.data && !ok.data.name.includes("\n"), "header injection stripped");

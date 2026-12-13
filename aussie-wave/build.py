@@ -93,6 +93,17 @@ PAGES = [("", "template.html"), ("privacy/", "legal.html"), ("legal/", "legal.ht
 OG_LOCALE = {"en": "en_AU", "de": "de_DE", "ru": "ru_RU", "fr": "fr_FR", "es": "es_ES", "bg": "bg_BG"}
 
 
+def mark_symbol():
+    """The brand mark (traced from the logo banner) as an inline <symbol>, used by header and footer."""
+    svg = (SITE / "assets" / "img" / "logo-mark.svg").read_text(encoding="utf-8")
+    inner = svg[svg.index(">") + 1: svg.rindex("</svg>")]
+    return ('<svg width="0" height="0" style="position:absolute" aria-hidden="true">'
+            f'<symbol id="aw-mark" viewBox="0 0 124 34">{inner}</symbol></svg>')
+
+
+MARK_SYMBOL = mark_symbol()
+
+
 def page_url(lang, page):
     return url_for(lang) + page
 
@@ -123,6 +134,7 @@ def build():
                 "lang_code": lang.upper(), "redirect": "1" if (lang == LANGS[0] and page == "") else "0",
                 "privacy_url": lroot + "privacy/", "legal_url": lroot + "legal/", "api": CONTACT_API,
             })
+            ctx["mark_symbol"] = MARK_SYMBOL
             if page:  # legal pages: pick the right title/body
                 key = page.strip("/")
                 ctx["doc_title"], ctx["doc_body"] = t[key + "_title"], t[key + "_body"]

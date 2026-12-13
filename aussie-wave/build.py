@@ -89,6 +89,9 @@ def wave_svg(t):
     return "\n".join(out)
 
 
+import art  # noqa: E402  (why-section illustrations)
+
+
 PAGES = [("", "template.html"), ("privacy/", "legal.html"), ("legal/", "legal.html")]
 OG_LOCALE = {"en": "en_AU", "de": "de_DE", "ru": "ru_RU", "fr": "fr_FR", "es": "es_ES", "bg": "bg_BG"}
 
@@ -130,7 +133,7 @@ def build():
             ctx.update({
                 "lang": lang, "base": root, "home": lroot or "./", "canonical": DOMAIN + page_url(lang, page),
                 "hreflang": alt, "lang_switch": switch, "lang_current": LANG_LABEL[lang], "pubs": pubs, "ci_list": ci,
-                "wave_svg": wave_svg(t), "domain": DOMAIN, "year": "2026", "og_locale": OG_LOCALE[lang],
+                "wave_svg": wave_svg(t), "depth_ems_svg": art.depth_col("ems", t), "depth_hifem_svg": art.depth_col("hifem", t), "depth_aw_svg": art.depth_col("aw", t), "domain": DOMAIN, "year": "2026", "og_locale": OG_LOCALE[lang],
                 "lang_code": lang.upper(), "redirect": "1" if (lang == LANGS[0] and page == "") else "0",
                 "privacy_url": lroot + "privacy/", "legal_url": lroot + "legal/", "api": CONTACT_API,
             })

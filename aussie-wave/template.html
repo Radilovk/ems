@@ -38,8 +38,8 @@
     <nav class="nav" id="nav" aria-label="{{menu}}">
       <a href="#technology">{{nav_tech}}</a>
       <a href="#why">{{nav_why}}</a>
-      <a href="#origins">{{nav_origins}}</a>
-      <a href="#system">{{nav_system}}</a>
+      <a class="nav-x" href="#origins">{{nav_origins}}</a>
+      <a class="nav-x" href="#system">{{nav_system}}</a>
       <a href="#partners">{{nav_partners}}</a>
       <a href="#faq">{{nav_faq}}</a>
       <a class="nav-x" href="#contact">{{nav_contact}}</a>
@@ -102,30 +102,36 @@
       <h2 class="reveal">{{why_title}}</h2>
       <p class="reveal sub">{{why_sub}}</p>
     </div>
-    <div class="grid3 adv-grid">
+    <div class="depth reveal">
+      <figure class="depth-col card d-ems"><figcaption><span>{{cmp_col1}}</span><b>{{depth_ems}}</b></figcaption>{{depth_ems_svg}}</figure>
+      <figure class="depth-col card d-hifem"><figcaption><span>{{cmp_col2}}</span><b>{{depth_hifem}}</b></figcaption>{{depth_hifem_svg}}</figure>
+      <figure class="depth-col card d-aw"><figcaption><span>Aussie Wave™</span><b>{{depth_aw}}</b></figcaption>{{depth_aw_svg}}</figure>
+    </div>
+    <p class="fine depth-cap reveal">{{depth_cap}}</p>
+    <div class="adv-grid">
       <article class="card adv reveal">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v26"/><path d="M13 23l7 7 7-7"/><path d="M6 10h28M9 16h22" opacity=".45"/></svg>
-        <h3>{{adv1_t}}</h3><p>{{adv1_d}}</p>
+        <div class="adv-art"><img src="{{base}}assets/img/why-depth.svg" width="480" height="270" loading="lazy" alt=""></div>
+        <div class="adv-body"><h3>{{adv1_t}}</h3><p>{{adv1_d}}</p></div>
       </article>
       <article class="card adv reveal">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 26c4 0 4-12 8-12s4 12 8 12 4-12 8-12 4 12 6 12"/><path d="M5 33h30" opacity=".45"/></svg>
-        <h3>{{adv2_t}}</h3><p>{{adv2_d}}</p>
+        <div class="adv-art"><img src="{{base}}assets/img/why-comfort.svg" width="480" height="270" loading="lazy" alt=""></div>
+        <div class="adv-body"><h3>{{adv2_t}}</h3><p>{{adv2_d}}</p></div>
       </article>
       <article class="card adv reveal">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="8" width="28" height="24" rx="5"/><path d="M12 14h16M12 20h16M12 26h16" opacity=".45"/></svg>
-        <h3>{{adv3_t}}</h3><p>{{adv3_d}}</p>
+        <div class="adv-art"><img src="{{base}}assets/img/electrodes.webp" width="1200" height="843" loading="lazy" alt="{{electrodes_alt}}"></div>
+        <div class="adv-body"><h3>{{adv3_t}}</h3><p>{{adv3_d}}</p></div>
       </article>
       <article class="card adv reveal">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5c6 8 10 13 10 18a10 10 0 0 1-20 0c0-5 4-10 10-18z"/><path d="M14 22h12M16 27h8" opacity=".45"/></svg>
-        <h3>{{adv4_t}}</h3><p>{{adv4_d}}</p>
+        <div class="adv-art"><img src="{{base}}assets/img/why-drainage.svg" width="480" height="270" loading="lazy" alt=""></div>
+        <div class="adv-body"><h3>{{adv4_t}}</h3><p>{{adv4_d}}</p></div>
       </article>
       <article class="card adv reveal">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 14c5-5 9 5 14 0s9 5 14 0M6 22c5-5 9 5 14 0s9 5 14 0M6 30c5-5 9 5 14 0s9 5 14 0"/></svg>
-        <h3>{{adv5_t}}</h3><p>{{adv5_d}}</p>
+        <div class="adv-art"><img src="{{base}}assets/img/why-collagen.svg" width="480" height="270" loading="lazy" alt=""></div>
+        <div class="adv-body"><h3>{{adv5_t}}</h3><p>{{adv5_d}}</p></div>
       </article>
       <article class="card adv reveal">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="14" r="4"/><circle cx="27" cy="14" r="4"/><path d="M6 32c0-5 3-8 7-8s7 3 7 8M20 32c0-5 3-8 7-8s7 3 7 8"/></svg>
-        <h3>{{adv6_t}}</h3><p>{{adv6_d}}</p>
+        <div class="adv-art"><img src="{{base}}assets/img/why-scale.svg" width="480" height="270" loading="lazy" alt=""></div>
+        <div class="adv-body"><h3>{{adv6_t}}</h3><p>{{adv6_d}}</p></div>
       </article>
     </div>
     <h3 class="cmp-h reveal">{{cmp_title}}</h3>

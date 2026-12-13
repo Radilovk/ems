@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{meta_title}}</title>
+<meta name="description" content="{{meta_desc}}">
+<link rel="canonical" href="{{canonical}}">
+{{hreflang}}
+<meta name="theme-color" content="#030915">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aussie Wave">
+<meta property="og:title" content="{{meta_title}}">
+<meta property="og:description" content="{{meta_desc}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{domain}}/assets/img/og-image.jpg">
+<meta property="og:locale" content="{{og_locale}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{base}}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{base}}assets/fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{base}}assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{base}}assets/css/site.css">
+<script>document.documentElement.classList.add('js');window.AW_REDIRECT={{redirect}};</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Aussie Wave","legalName":"{{co_name}}","url":"{{domain}}/","logo":"{{domain}}/assets/favicon.svg","email":"{{co_email}}","telephone":"{{co_phone}}","address":{"@type":"PostalAddress","streetAddress":"{{co_street}}","addressLocality":"Southbank","addressRegion":"VIC","postalCode":"3006","addressCountry":"AU"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="{{home}}" aria-label="Aussie Wave">
+      <svg class="brand-mark" viewBox="0 0 64 32" aria-hidden="true"><path d="M2 22 C10 22 11 4 18 4 S26 28 32 28 S39 4 46 4 S54 22 62 22"/><path class="m2" d="M2 22 C10 22 12 14 18 14 S26 22 32 22 S39 14 46 14 S54 22 62 22"/></svg>
+      <span class="brand-word">Aussie <b>Wave</b></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="{{menu}}">
+      <a href="#technology">{{nav_tech}}</a>
+      <a href="#origins">{{nav_origins}}</a>
+      <a href="#effects">{{nav_effects}}</a>
+      <a href="#session">{{nav_session}}</a>
+      <a href="#faq">{{nav_faq}}</a>
+      <a href="#contact">{{nav_contact}}</a>
+    </nav>
+    <div class="top-act">
+      <details class="lang">
+        <summary aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>{{lang_code}}</span></summary>
+        <ul>{{lang_switch}}</ul>
+      </details>
+      <a class="btn btn-sm" href="#contact">{{nav_cta}}</a>
+      <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="{{menu}}"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <img class="hero-banner" src="{{base}}assets/img/aussie-wave-banner.webp" width="1673" height="940" alt="Aussie Wave™" fetchpriority="high">
+    <p class="eyebrow reveal">{{hero_eyebrow}}</p>
+    <h1 class="hero-title reveal">{{hero_title}}</h1>
+    <p class="hero-sub reveal">{{hero_sub}}</p>
+    <div class="hero-cta reveal">
+      <a class="btn" href="#contact">{{hero_cta1}}</a>
+      <a class="btn btn-ghost" href="#technology">{{hero_cta2}}</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <dl class="specs reveal">
+      <div><dt>1 kHz</dt><dd>{{spec1_l}}</dd></div>
+      <div><dt>2 ms</dt><dd>{{spec2_l}}</dd></div>
+      <div><dt>50 Hz</dt><dd>{{spec3_l}}</dd></div>
+      <div><dt>{{spec4_v}}</dt><dd>{{spec4_l}}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="technology">
+  <div class="wrap split">
+    <div class="col-text">
+      <p class="eyebrow reveal">{{tech_eyebrow}}</p>
+      <h2 class="reveal">{{tech_title}}</h2>
+      <p class="reveal">{{tech_p1}}</p>
+      <p class="reveal">{{tech_p2}}</p>
+      <p class="reveal">{{tech_p3}}</p>
+    </div>
+    <figure class="col-fig card wave-card reveal">
+      {{wave_svg}}
+      <figcaption>{{wave_caption}}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="application">
+  <div class="wrap split split-rev">
+    <figure class="col-fig photo reveal">
+      <img src="{{base}}assets/img/garment.webp" width="1000" height="1000" loading="lazy" alt="{{gar_img_alt}}">
+    </figure>
+    <div class="col-text">
+      <p class="eyebrow reveal">{{gar_eyebrow}}</p>
+      <h2 class="reveal">{{gar_title}}</h2>
+      <p class="reveal">{{gar_p}}</p>
+      <ul class="ticks reveal">
+        <li>{{gar_li1}}</li>
+        <li>{{gar_li2}}</li>
+        <li>{{gar_li3}}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-paper" id="origins">
+  <div class="wrap split">
+    <div class="col-text">
+      <p class="eyebrow reveal">{{orig_eyebrow}}</p>
+      <h2 class="reveal">{{orig_title}}</h2>
+      <p class="reveal">{{orig_p1}}</p>
+      <p class="reveal">{{orig_p2}}</p>
+      <p class="reveal lead-strong">{{orig_p3}}</p>
+    </div>
+    <aside class="col-fig reveal">
+      <div class="origin-card">
+        <div class="origin-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+        <div>
+          <p class="origin-place">La Trobe University</p>
+          <p class="origin-meta">{{orig_card_meta}}</p>
+        </div>
+      </div>
+      <h3 class="pubs-h">{{orig_pubs_title}}</h3>
+      <ol class="pubs">{{pubs}}</ol>
+      <p class="fine">{{orig_disclaimer}}</p>
+    </aside>
+  </div>
+</section>
+
+<section class="sec" id="effects">
+  <div class="wrap">
+    <div class="head-c">
+      <p class="eyebrow reveal">{{eff_eyebrow}}</p>
+      <h2 class="reveal">{{eff_title}}</h2>
+      <p class="reveal sub">{{eff_sub}}</p>
+    </div>
+    <div class="grid4">
+      <article class="card eff reveal">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32c4-2 6-8 6-14s3-10 6-10 6 4 6 10 2 12 6 14"/><path d="M20 4v6M17 7l3-3 3 3"/></svg>
+        <h3>{{eff1_t}}</h3><p>{{eff1_d}}</p>
+      </article>
+      <article class="card eff reveal">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20h6l3-8 5 16 4-12 2 4h8"/></svg>
+        <h3>{{eff2_t}}</h3><p>{{eff2_d}}</p>
+      </article>
+      <article class="card eff reveal">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5c6 8 10 13 10 18a10 10 0 0 1-20 0c0-5 4-10 10-18z"/><path d="M15 24a5 5 0 0 0 5 5"/></svg>
+        <h3>{{eff3_t}}</h3><p>{{eff3_d}}</p>
+      </article>
+      <article class="card eff reveal">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33s-12-7-12-16a6.5 6.5 0 0 1 12-3.5A6.5 6.5 0 0 1 32 17c0 9-12 16-12 16z"/></svg>
+        <h3>{{eff4_t}}</h3><p>{{eff4_d}}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="zones">
+  <div class="wrap zones">
+    <figure class="zone-fig reveal">
+      <img src="{{base}}assets/img/zones.webp" width="317" height="412" loading="lazy" alt="{{zones_img_alt}}">
+    </figure>
+    <div class="zone-text">
+      <p class="eyebrow reveal">{{zones_eyebrow}}</p>
+      <h2 class="reveal">{{zones_title}}</h2>
+      <ul class="zone-list reveal">
+        <li><b>{{zone1_t}}</b><span>{{zone1_d}}</span></li>
+        <li><b>{{zone2_t}}</b><span>{{zone2_d}}</span></li>
+        <li><b>{{zone3_t}}</b><span>{{zone3_d}}</span></li>
+      </ul>
+    </div>
+    <figure class="zone-fig zone-wide reveal">
+      <img src="{{base}}assets/img/shaping.webp" width="522" height="362" loading="lazy" alt="{{shaping_img_alt}}">
+      <figcaption>{{illustration}}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="session">
+  <div class="wrap">
+    <div class="head-c">
+      <p class="eyebrow reveal">{{ses_eyebrow}}</p>
+      <h2 class="reveal">{{ses_title}}</h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><span class="n">01</span><h3>{{ses1_t}}</h3><p>{{ses1_d}}</p></li>
+      <li class="reveal"><span class="n">02</span><h3>{{ses2_t}}</h3><p>{{ses2_d}}</p></li>
+      <li class="reveal"><span class="n">03</span><h3>{{ses3_t}}</h3><p>{{ses3_d}}</p></li>
+      <li class="reveal"><span class="n">04</span><h3>{{ses4_t}}</h3><p>{{ses4_d}}</p></li>
+    </ol>
+    <div class="duo">
+      <figure class="photo reveal"><img src="{{base}}assets/img/electrodes.webp" width="1200" height="843" loading="lazy" alt="{{electrodes_alt}}"></figure>
+      <figure class="photo reveal"><img src="{{base}}assets/img/muscle.webp" width="681" height="330" loading="lazy" alt="{{muscle_alt}}"><figcaption>{{illustration}}</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="col-text">
+      <p class="eyebrow reveal">{{faq_eyebrow}}</p>
+      <h2 class="reveal">{{faq_title}}</h2>
+      <p class="reveal">{{faq_sub}}</p>
+    </div>
+    <div class="faq reveal">
+      <details><summary>{{faq1_q}}</summary><p>{{faq1_a}}</p></details>
+      <details><summary>{{faq2_q}}</summary><p>{{faq2_a}}</p></details>
+      <details><summary>{{faq3_q}}</summary><p>{{faq3_a}}</p></details>
+      <details><summary>{{faq4_q}}</summary><p>{{faq4_a}}</p></details>
+      <details><summary>{{faq_ci_q}}</summary><p>{{faq_ci_intro}}</p><ul class="ci">{{ci_list}}</ul><p>{{faq_ci_outro}}</p></details>
+      <details><summary>{{faq5_q}}</summary><p>{{faq5_a}}</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec cta-band">
+  <div class="wrap cta-in reveal">
+    <h2>{{cta_title}}</h2>
+    <p>{{cta_sub}}</p>
+    <a class="btn" href="mailto:{{co_email}}?subject={{cta_mail_subject}}">{{cta_btn}}</a>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap contact">
+    <div class="col-text">
+      <p class="eyebrow reveal">{{contact_eyebrow}}</p>
+      <h2 class="reveal">{{contact_title}}</h2>
+      <p class="reveal">{{contact_sub}}</p>
+      <div class="partner card reveal">
+        <h3>{{partner_t}}</h3>
+        <p>{{partner_d}}</p>
+        <a class="btn btn-ghost" href="mailto:{{co_email_partners}}?subject={{partner_subject}}">{{partner_btn}}</a>
+      </div>
+    </div>
+    <address class="card contact-card reveal">
+      <div><span class="lbl">{{c_addr_l}}</span><p>{{co_name}}<br>{{co_street}}<br>{{co_city}}<br>{{co_country}}</p></div>
+      <div><span class="lbl">{{c_email_l}}</span><p><a href="mailto:{{co_email}}">{{co_email}}</a></p></div>
+      <div><span class="lbl">{{c_phone_l}}</span><p><a href="tel:{{co_phone_href}}">{{co_phone}}</a></p></div>
+      <div><span class="lbl">{{c_hours_l}}</span><p>{{c_hours_v}}</p></div>
+    </address>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="#top" aria-label="Aussie Wave">
+        <svg class="brand-mark" viewBox="0 0 64 32" aria-hidden="true"><path d="M2 22 C10 22 11 4 18 4 S26 28 32 28 S39 4 46 4 S54 22 62 22"/><path class="m2" d="M2 22 C10 22 12 14 18 14 S26 22 32 22 S39 14 46 14 S54 22 62 22"/></svg>
+        <span class="brand-word">Aussie <b>Wave</b></span>
+      </a>
+      <p class="foot-tag">{{foot_tag}}</p>
+    </div>
+    <nav aria-label="{{foot_nav_h}}">
+      <h4>{{foot_nav_h}}</h4>
+      <a href="#technology">{{nav_tech}}</a><a href="#origins">{{nav_origins}}</a><a href="#effects">{{nav_effects}}</a><a href="#session">{{nav_session}}</a><a href="#faq">{{nav_faq}}</a>
+    </nav>
+    <div>
+      <h4>{{foot_contact_h}}</h4>
+      <p>{{co_city}}, {{co_country}}<br><a href="mailto:{{co_email}}">{{co_email}}</a><br><a href="tel:{{co_phone_href}}">{{co_phone}}</a></p>
+    </div>
+    <div>
+      <h4>{{foot_lang_h}}</h4>
+      <ul class="foot-lang">{{lang_switch}}</ul>
+    </div>
+  </div>
+  <div class="wrap foot-legal">
+    <p>{{foot_disclaimer}}</p>
+    <p>© {{year}} {{co_name}} · {{foot_tm}}</p>
+  </div>
+</footer>
+
+<script src="{{base}}assets/js/site.js" defer></script>
+</body>
+</html>

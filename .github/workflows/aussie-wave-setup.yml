@@ -93,6 +93,14 @@ jobs:
 
           # ---- 4. Worker on the domain ----
           say "## Website"
+          # Records imported from Namecheap (parking page, Namecheap mail forwarding) block the Worker and Email Routing.
+          api GET "/zones/$zid/dns_records?per_page=100" | jq -r '.result[]? | select(
+              (.type=="A" and .content=="162.255.119.232") or (.type=="CNAME" and .content=="parkingpage.namecheap.com") or
+              (.type=="MX" and (.content|test("registrar-servers\\.com$"))) or
+              (.type=="TXT" and (.content|test("spf\\.efwd\\.registrar-servers")))) | "\(.id) \(.type) \(.name)"' |
+          while read -r id t n; do
+            [ "$(api DELETE "/zones/$zid/dns_records/$id" | jq -r .success)" = true ] && say "- ✓ removed old $t $n (Namecheap parking/forwarding)" || say "- ✗ could not remove $t $n"
+          done
           for host in "$DOMAIN" "www.$DOMAIN"; do
             res=$(api PUT "/accounts/$CF_ACCOUNT/workers/domains" "{\"hostname\":\"$host\",\"service\":\"$SERVICE\",\"zone_id\":\"$zid\"}")
             [ "$(echo "$res" | jq -r .success)" = true ] && say "- ✓ $host → worker $SERVICE" || say "- ✗ $host: $(echo "$res" | errs)"

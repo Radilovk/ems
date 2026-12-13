@@ -19,8 +19,8 @@ jobs:
     env:
       CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      NC_KEY: ${{ secrets.NAMECHEAP_API }}
-      NC_USER: ${{ secrets.NAMECHEAP_USER }}
+      NC_KEY: ${{ secrets.NAMECHEAP_API || vars.NAMECHEAP_API || secrets.NAMECHEAP_API_KEY || vars.NAMECHEAP_API_KEY }}
+      NC_USER: ${{ secrets.NAMECHEAP_USER || vars.NAMECHEAP_USER || secrets.NAMECHEAP_USERNAME || vars.NAMECHEAP_USERNAME }}
       DOMAIN: aussie-wave.com
       SERVICE: aussie-wave
       FORWARD_TO: radilov.k@gmail.com
@@ -36,6 +36,7 @@ jobs:
           errs() { jq -r '[.errors[]? | "\(.code): \(.message)"] | join("; ")'; }
           say "# aussie-wave.com setup — $(date -u +%FT%TZ)"
           say ''
+          say "Namecheap key length: ${#NC_KEY} (secret or variable)"
           say "Secrets present: CLOUDFLARE_API_TOKEN=$([ -n "$CF_TOKEN" ] && echo yes || echo no), CLOUDFLARE_ACCOUNT_ID=$([ -n "$CF_ACCOUNT" ] && echo yes || echo no), NAMECHEAP_API=$([ -n "$NC_KEY" ] && echo yes || echo no), NAMECHEAP_USER=$([ -n "$NC_USER" ] && echo yes || echo no)"
           say ''
 

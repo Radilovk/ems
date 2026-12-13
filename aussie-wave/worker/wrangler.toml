@@ -18,6 +18,6 @@ ALLOWED_ORIGINS = "https://aussie-wave.com,https://www.aussie-wave.com,https://a
 #   { pattern = "aussie-wave.com", custom_domain = true },
 #   { pattern = "www.aussie-wave.com", custom_domain = true },
 # ]
-# [[send_email]]
-# name = "MAIL"
-# destination_address = "radilov.k@gmail.com"
+[[send_email]]
+name = "MAIL"
+destination_address = "radilov.k@gmail.com"

@@ -1,0 +1,112 @@
+# aussie-wave.com: Namecheap nameservers -> Cloudflare, Email Routing (hello@, partners@, website@ -> owner),
+# Worker custom domains (aussie-wave.com, www) for the "aussie-wave" Worker, HTTPS.
+# Safe to run again. The repository is public: only names and states are written, never keys.
+# Result: aussie-wave/SETUP-STATUS.md, committed back to the branch that ran.
+# Secrets: CLOUDFLARE_API_TOKEN (Zone, DNS, Email Routing, Workers routes), CLOUDFLARE_ACCOUNT_ID,
+#          NAMECHEAP_API (API key; or "user:key"), optional NAMECHEAP_USER.
+name: aussie-wave-setup
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/blissful-curie-ihw5rl]
+    paths: ['.github/workflows/aussie-wave-setup.yml', 'aussie-wave/setup.run']
+permissions:
+  contents: write
+concurrency: aussie-wave-setup
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      NC_KEY: ${{ secrets.NAMECHEAP_API }}
+      NC_USER: ${{ secrets.NAMECHEAP_USER }}
+      DOMAIN: aussie-wave.com
+      SERVICE: aussie-wave
+      FORWARD_TO: radilov.k@gmail.com
+      OUT: aussie-wave/SETUP-STATUS.md
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup
+        run: |
+          set -u
+          : > "$OUT"
+          say() { echo "$*" | tee -a "$OUT"; }
+          api() { curl -sS -X "$1" "https://api.cloudflare.com/client/v4$2" -H "Authorization: Bearer $CF_TOKEN" -H 'Content-Type: application/json' ${3:+--data "$3"}; }
+          errs() { jq -r '[.errors[]? | "\(.code): \(.message)"] | join("; ")'; }
+          say "# aussie-wave.com setup — $(date -u +%FT%TZ)"
+          say ''
+          say "Secrets present: CLOUDFLARE_API_TOKEN=$([ -n "$CF_TOKEN" ] && echo yes || echo no), CLOUDFLARE_ACCOUNT_ID=$([ -n "$CF_ACCOUNT" ] && echo yes || echo no), NAMECHEAP_API=$([ -n "$NC_KEY" ] && echo yes || echo no), NAMECHEAP_USER=$([ -n "$NC_USER" ] && echo yes || echo no)"
+          say ''
+
+          # ---- 1. Cloudflare zone ----
+          zone=$(api GET "/zones?name=$DOMAIN")
+          zid=$(echo "$zone" | jq -r '.result[0].id // empty')
+          if [ -z "$zid" ]; then say "✗ zone not found: $(echo "$zone" | errs)"; exit 0; fi
+          say "## Zone"
+          say "- status: **$(echo "$zone" | jq -r '.result[0].status')**"
+          ns=$(echo "$zone" | jq -r '.result[0].name_servers | join(",")')
+          say "- Cloudflare nameservers: \`$ns\`"
+          say ''
+
+          # ---- 2. Namecheap: point the domain at Cloudflare ----
+          say "## Namecheap"
+          ip=$(curl -s https://api.ipify.org)
+          say "- runner IP: \`$ip\` (Namecheap → Profile → Tools → API Access → Whitelisted IPs)"
+          key=$NC_KEY; user=${NC_USER:-}
+          case "$key" in *:*) user=${user:-${key%%:*}}; key=${key#*:};; esac
+          user=${user:-radilovk}
+          if [ -z "$key" ]; then say "- ✗ no NAMECHEAP_API secret"; else
+            cur=$(curl -s "https://api.namecheap.com/xml.response?ApiUser=$user&ApiKey=$key&UserName=$user&ClientIp=$ip&Command=namecheap.domains.dns.getList&SLD=aussie-wave&TLD=com")
+            say "- before: $(echo "$cur" | grep -oE '<Nameserver>[^<]+' | sed 's/<Nameserver>//' | paste -sd, -) $(echo "$cur" | grep -oE 'Status="[A-Z]+"' | head -1)"
+            res=$(curl -s "https://api.namecheap.com/xml.response?ApiUser=$user&ApiKey=$key&UserName=$user&ClientIp=$ip&Command=namecheap.domains.dns.setCustom&SLD=aussie-wave&TLD=com&Nameservers=$ns")
+            if echo "$res" | grep -q 'Updated="true"'; then say "- ✓ nameservers set to Cloudflare"
+            else say "- ✗ setCustom: $(echo "$res" | grep -oE '<Error Number="[0-9]+">[^<]*' | sed 's/<Error Number=/error /' | paste -sd' ' -)"; fi
+          fi
+          say ''
+
+          # ---- 3. Email Routing ----
+          say "## Email"
+          r=$(api POST "/zones/$zid/email/routing/dns" '{}')
+          if [ "$(echo "$r" | jq -r .success)" = true ]; then say "- ✓ Email Routing DNS (MX/SPF) added"
+          else
+            r2=$(api POST "/zones/$zid/email/routing/enable" '{}')
+            if [ "$(echo "$r2" | jq -r .success)" = true ]; then say "- ✓ Email Routing enabled"
+            else say "- ✗ Email Routing: $(echo "$r" | errs) / $(echo "$r2" | errs)"; fi
+          fi
+          say "- routing: $(api GET "/zones/$zid/email/routing" | jq -r '.result | "enabled=\(.enabled) status=\(.status)"')"
+          api POST "/accounts/$CF_ACCOUNT/email/routing/addresses" "$(jq -n --arg e "$FORWARD_TO" '{email:$e}')" >/dev/null
+          v=$(api GET "/accounts/$CF_ACCOUNT/email/routing/addresses?per_page=50" | jq -r --arg e "$FORWARD_TO" '.result[]? | select((.email|ascii_downcase)==($e|ascii_downcase)) | .verified // "pending"')
+          [ "$v" != pending ] && [ -n "$v" ] && say "- ✓ destination verified ($v)" || say "- … destination waits for the confirmation link sent by Cloudflare to the owner's mailbox"
+          rules=$(api GET "/zones/$zid/email/routing/rules?per_page=50")
+          for box in hello partners website; do
+            to="$box@$DOMAIN"
+            if [ "$(echo "$rules" | jq -r --arg t "$to" '[.result[]? | select(any(.matchers[]?; .value==$t))] | length')" -gt 0 ]; then say "- ✓ rule $to exists"; continue; fi
+            rule=$(jq -n --arg t "$to" --arg d "$FORWARD_TO" --arg n "$box" '{name:$n,enabled:true,matchers:[{type:"literal",field:"to",value:$t}],actions:[{type:"forward",value:[$d]}]}')
+            res=$(api POST "/zones/$zid/email/routing/rules" "$rule")
+            [ "$(echo "$res" | jq -r .success)" = true ] && say "- ✓ rule $to → owner" || say "- ✗ rule $to: $(echo "$res" | errs)"
+          done
+          ca=$(jq -n --arg d "$FORWARD_TO" '{enabled:true,matchers:[{type:"all"}],actions:[{type:"forward",value:[$d]}]}')
+          res=$(api PUT "/zones/$zid/email/routing/rules/catch_all" "$ca")
+          [ "$(echo "$res" | jq -r .success)" = true ] && say "- ✓ catch-all *@$DOMAIN → owner" || say "- ✗ catch-all: $(echo "$res" | errs)"
+          say ''
+
+          # ---- 4. Worker on the domain ----
+          say "## Website"
+          for host in "$DOMAIN" "www.$DOMAIN"; do
+            res=$(api PUT "/accounts/$CF_ACCOUNT/workers/domains" "{\"hostname\":\"$host\",\"service\":\"$SERVICE\",\"zone_id\":\"$zid\"}")
+            [ "$(echo "$res" | jq -r .success)" = true ] && say "- ✓ $host → worker $SERVICE" || say "- ✗ $host: $(echo "$res" | errs)"
+          done
+          res=$(api PATCH "/zones/$zid/settings/always_use_https" '{"value":"on"}')
+          [ "$(echo "$res" | jq -r .success)" = true ] && say "- ✓ always HTTPS" || say "- ✗ always HTTPS: $(echo "$res" | errs)"
+          say ''
+          say "## DNS records"
+          api GET "/zones/$zid/dns_records?per_page=100" | jq -r '.result[]? | "- \(.type) \(.name) → \(.content)"' | tee -a "$OUT"
+      - name: Commit the status
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          git commit -m "chore(aussie-wave): setup status" || exit 0
+          git push origin HEAD:${GITHUB_REF_NAME}

@@ -16,3 +16,12 @@ Languages: EN at `/`, then `/de/ /fr/ /es/ /ru/ /bg/`; each with `privacy/` and 
   `[[send_email]]` in `worker/wrangler.toml` and deploy again. Until then the form falls back to a mail link.
 - Test: `node aussie-wave/worker/test.mjs`.
 - Fonts: Inter (SIL OFL), self-hosted subset (Latin + Cyrillic) — no third-party requests, no cookies.
+
+## Photo credits
+Free-licence photos found with the free-photo search (`scripts/photo_search.py`, run in the tts repo where the keys are).
+No attribution is required by these licences; recorded here for the record.
+- `why-deeper.webp` — MatiasMaiztegui, Pixabay Content License: https://pixabay.com/photos/physiotherapy-treatment-legs-knees-5624921/
+- `why-comfort.webp` — nguyenhonstudio, Pixabay Content License: https://pixabay.com/photos/girl-woman-model-style-fashion-6687144/
+- `why-drainage.webp` — Lucrezia Carnelos, Unsplash License: https://unsplash.com/photos/persons-feet-kn6QrWtnAtY
+- `why-skin.webp` — BATCH by Wisconsin Hemp Scientific, Unsplash License: https://unsplash.com/photos/person-holding-blue-and-white-plastic-bottle-ythttzydC2A
+- `why-studio.webp` — spabielenda, Pixabay Content License: https://pixabay.com/photos/reception-spa-registration-clinic-5078879/

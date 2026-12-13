@@ -812,8 +812,16 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L393 ## 12. Основни директории
   - L403 ## 13. Идея на проекта
 
-`aussie-wave/README.md` (16L)
+`aussie-wave/README.md` (19L)
   - L1 # Aussie Wave — brand site (aussie-wave.com)
+
+`aussie-wave/SETUP-STATUS.md` (38L)
+  - L1 # aussie-wave.com setup — 2026-12-13T04:24:37Z
+  - L5 ## Zone
+  - L9 ## Namecheap
+  - L13 ## Email
+  - L22 ## Website
+  - L35 ## DNS records
 
 `band-app/CLAUDE.md` (29L)
   - L1 # band-app — Xiaomi Vela quick app (Band 10, 212×520)

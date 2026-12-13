@@ -1,0 +1,27 @@
+name: aussie-wave photos
+# Searches free-photo APIs for the Aussie Wave site and commits the candidates back to the branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/blissful-curie-ihw5rl]
+    paths: [aussie-wave/photos.run, .github/workflows/aussie-wave-photos.yml]
+permissions:
+  contents: write
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Search
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY || secrets.PEXELS_KEY || vars.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY || secrets.PIXABAY_KEY || secrets.PIXABAY || secrets.PIXABAY_TOKEN || vars.PIXABAY_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY || vars.UNSPLASH_ACCESS_KEY }}
+        run: python3 aussie-wave/scripts/photo_search.py | tee aussie-wave/photo-candidates.log
+      - name: Commit
+        run: |
+          mkdir -p aussie-wave/photo-candidates; mv aussie-wave/photo-candidates.log aussie-wave/photo-candidates/search.log
+          git config user.name "github-actions[bot]"; git config user.email "41898237+github-actions[bot]@users.noreply.github.com"
+          git add aussie-wave/photo-candidates
+          git commit -m "chore(aussie-wave): photo candidates" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

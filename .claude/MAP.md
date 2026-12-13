@@ -815,13 +815,13 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 `aussie-wave/README.md` (19L)
   - L1 # Aussie Wave — brand site (aussie-wave.com)
 
-`aussie-wave/SETUP-STATUS.md` (38L)
-  - L1 # aussie-wave.com setup — 2026-12-13T04:24:37Z
-  - L5 ## Zone
-  - L9 ## Namecheap
-  - L13 ## Email
-  - L22 ## Website
-  - L35 ## DNS records
+`aussie-wave/SETUP-STATUS.md` (37L)
+  - L1 # aussie-wave.com setup — 2026-12-13T04:32:14Z
+  - L6 ## Zone
+  - L10 ## Namecheap
+  - L15 ## Email
+  - L24 ## Website
+  - L29 ## DNS records
 
 `band-app/CLAUDE.md` (29L)
   - L1 # band-app — Xiaomi Vela quick app (Band 10, 212×520)

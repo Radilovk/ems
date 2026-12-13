@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Aussie Wave site generator: template.html + i18n/<lang>.json -> site/<lang>/index.html.
 
-English lives at the site root, the other languages in /de/, /ru/, /fr/.
+English lives at the site root, the other languages in /de/, /fr/, /es/, /ru/, /bg/;
+each language also has /privacy/ and /legal/.
 Run:  python3 aussie-wave/build.py   (then serve aussie-wave/site/ as static files)
 """
 import html
@@ -13,8 +14,9 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent
 SITE = ROOT / "site"
 DOMAIN = "https://aussie-wave.com"
-LANGS = ["en", "de", "ru", "fr"]  # first = default, served at /
-LANG_LABEL = {"en": "English", "de": "Deutsch", "ru": "Русский", "fr": "Français"}
+LANGS = ["en", "de", "fr", "es", "ru", "bg"]  # first = default, served at /
+LANG_LABEL = {"en": "English", "de": "Deutsch", "fr": "Français", "es": "Español", "ru": "Русский", "bg": "Български"}
+CONTACT_API = "/api/contact"  # Cloudflare Worker (aussie-wave/worker), same origin
 
 # ---- Company details. PLACEHOLDERS: replace with the registered details before launch. ----
 COMPANY = {
@@ -26,7 +28,6 @@ COMPANY = {
     "email_partners": "partners@aussie-wave.com",
     "phone": "+61 3 7010 4821",        # ACMA fictitious-use range (03 7010 xxxx) - replace
     "phone_href": "+61370104821",
-    "abn": "ABN 00 000 000 000",       # placeholder
 }
 
 PUBS = [
@@ -88,41 +89,57 @@ def wave_svg(t):
     return "\n".join(out)
 
 
+PAGES = [("", "template.html"), ("privacy/", "legal.html"), ("legal/", "legal.html")]
+OG_LOCALE = {"en": "en_AU", "de": "de_DE", "ru": "ru_RU", "fr": "fr_FR", "es": "es_ES", "bg": "bg_BG"}
+
+
+def page_url(lang, page):
+    return url_for(lang) + page
+
+
 def build():
-    tpl = (ROOT / "template.html").read_text(encoding="utf-8")
-    for lang in LANGS:
-        t = json.loads((ROOT / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))
-        base = "" if lang == LANGS[0] else "../"
-        alt = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}{url_for(l)}">' for l in LANGS)
-        alt += f'\n<link rel="alternate" hreflang="x-default" href="{DOMAIN}/">'
-        switch = "\n".join(
-            f'<li><a href="{base}{"" if l == LANGS[0] else l + "/"}" hreflang="{l}" lang="{l}" data-lang="{l}"'
-            f'{" aria-current=\"true\"" if l == lang else ""}>{LANG_LABEL[l]}</a></li>' for l in LANGS)
-        pubs = "\n".join(
-            f'<li><span class="pub-a">{html.escape(a)}</span> <span class="pub-t">{html.escape(ti)}</span> '
-            f'<em>{html.escape(j)}</em>, {y}.</li>' for a, ti, j, y in PUBS)
-        ci = "\n".join(f"<li>{t[k]}</li>" for k in sorted(k for k in t if re.fullmatch(r"ci\d+", k)))
-        ctx = dict(t)
-        ctx.update({
-            "lang": lang, "base": base, "canonical": DOMAIN + url_for(lang), "hreflang": alt,
-            "lang_switch": switch, "lang_current": LANG_LABEL[lang], "pubs": pubs, "ci_list": ci,
-            "wave_svg": wave_svg(t), "domain": DOMAIN, "year": "2026",
-            "og_locale": {"en": "en_AU", "de": "de_DE", "ru": "ru_RU", "fr": "fr_FR"}[lang],
-            "home": base or "./", "lang_code": lang.upper(),
-            "redirect": "1" if lang == LANGS[0] else "0",
-        })
-        ctx.update({f"co_{k}": v for k, v in COMPANY.items()})
-        out = re.sub(r"\{\{(\w+)\}\}", lambda m: ctx[m.group(1)], tpl)
-        dst = SITE / ("index.html" if lang == LANGS[0] else f"{lang}/index.html")
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        dst.write_text(out, encoding="utf-8")
-        left = re.findall(r"\{\{\w+\}\}", out)
-        assert not left, (lang, left)
-        print("wrote", dst.relative_to(ROOT))
+    for page, tpl_name in PAGES:
+        tpl = (ROOT / tpl_name).read_text(encoding="utf-8")
+        for lang in LANGS:
+            t = json.loads((ROOT / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))
+            depth = (0 if lang == LANGS[0] else 1) + page.count("/")
+            root = "../" * depth                       # relative path to the site root
+            lroot = root + ("" if lang == LANGS[0] else lang + "/")  # to this language's home
+            alt = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}{page_url(l, page)}">' for l in LANGS)
+            alt += f'\n<link rel="alternate" hreflang="x-default" href="{DOMAIN}/{page}">'
+            switch = "\n".join(
+                f'<li><a href="{root}{"" if l == LANGS[0] else l + "/"}{page}" hreflang="{l}" lang="{l}" data-lang="{l}"'
+                f'{" aria-current=\"true\"" if l == lang else ""}>{LANG_LABEL[l]}</a></li>' for l in LANGS)
+            pubs = "\n".join(
+                f'<li><span class="pub-a">{html.escape(a)}</span> <span class="pub-t">{html.escape(ti)}</span> '
+                f'<em>{html.escape(j)}</em>, {y}.</li>' for a, ti, j, y in PUBS)
+            ci = "\n".join(f"<li>{t[k]}</li>" for k in sorted(k for k in t if re.fullmatch(r"ci\d+", k)))
+            ctx = dict(t)
+            ctx.update({f"co_{k}": v for k, v in COMPANY.items()})
+            ctx.update({
+                "lang": lang, "base": root, "home": lroot or "./", "canonical": DOMAIN + page_url(lang, page),
+                "hreflang": alt, "lang_switch": switch, "lang_current": LANG_LABEL[lang], "pubs": pubs, "ci_list": ci,
+                "wave_svg": wave_svg(t), "domain": DOMAIN, "year": "2026", "og_locale": OG_LOCALE[lang],
+                "lang_code": lang.upper(), "redirect": "1" if (lang == LANGS[0] and page == "") else "0",
+                "privacy_url": lroot + "privacy/", "legal_url": lroot + "legal/", "api": CONTACT_API,
+            })
+            if page:  # legal pages: pick the right title/body
+                key = page.strip("/")
+                ctx["doc_title"], ctx["doc_body"] = t[key + "_title"], t[key + "_body"]
+                ctx["meta_title"] = f'{t[key + "_title"]} — Aussie Wave'
+            # two passes: values may themselves contain {{co_*}} / {{privacy_url}} placeholders
+            sub = lambda txt: re.sub(r"\{\{(\w+)\}\}", lambda m: ctx[m.group(1)], txt)
+            out = sub(sub(tpl))
+            dst = SITE / (("" if lang == LANGS[0] else lang + "/") + page) / "index.html"
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_text(out, encoding="utf-8")
+            left = re.findall(r"\{\{\w+\}\}", out)
+            assert not left, (lang, page, left)
+        print("wrote", page or "home", "x", len(LANGS))
     sm = "".join(
-        f"<url><loc>{DOMAIN}{url_for(l)}</loc>"
-        + "".join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{DOMAIN}{url_for(a)}"/>' for a in LANGS)
-        + "</url>" for l in LANGS)
+        f"<url><loc>{DOMAIN}{page_url(l, p)}</loc>"
+        + "".join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{DOMAIN}{page_url(a, p)}"/>' for a in LANGS)
+        + "</url>" for p, _ in PAGES for l in LANGS)
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         f'xmlns:xhtml="http://www.w3.org/1999/xhtml">{sm}</urlset>\n', encoding="utf-8")

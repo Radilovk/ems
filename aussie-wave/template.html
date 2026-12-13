@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="{{base}}assets/css/site.css">
 <script>document.documentElement.classList.add('js');window.AW_REDIRECT={{redirect}};</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Aussie Wave","legalName":"{{co_name}}","url":"{{domain}}/","logo":"{{domain}}/assets/favicon.svg","email":"{{co_email}}","telephone":"{{co_phone}}","address":{"@type":"PostalAddress","streetAddress":"{{co_street}}","addressLocality":"Southbank","addressRegion":"VIC","postalCode":"3006","addressCountry":"AU"}}
+{"@context":"https://schema.org","@type":"Organization","name":"Aussie Wave","legalName":"{{co_name}}","url":"{{domain}}/","logo":"{{domain}}/assets/favicon.svg","email":"{{co_email}}","telephone":"{{co_phone}}","address":{"@type":"PostalAddress","streetAddress":"{{co_street}}","addressLocality":"{{co_city}}","addressCountry":"AU"}}
 </script>
 </head>
 <body>
@@ -37,8 +37,8 @@
     <nav class="nav" id="nav" aria-label="{{menu}}">
       <a href="#technology">{{nav_tech}}</a>
       <a href="#origins">{{nav_origins}}</a>
-      <a href="#effects">{{nav_effects}}</a>
-      <a href="#session">{{nav_session}}</a>
+      <a href="#system">{{nav_system}}</a>
+      <a href="#partners">{{nav_partners}}</a>
       <a href="#faq">{{nav_faq}}</a>
       <a href="#contact">{{nav_contact}}</a>
     </nav>
@@ -93,24 +93,6 @@
   </div>
 </section>
 
-<section class="sec sec-alt" id="application">
-  <div class="wrap split split-rev">
-    <figure class="col-fig photo reveal">
-      <img src="{{base}}assets/img/garment.webp" width="1000" height="1000" loading="lazy" alt="{{gar_img_alt}}">
-    </figure>
-    <div class="col-text">
-      <p class="eyebrow reveal">{{gar_eyebrow}}</p>
-      <h2 class="reveal">{{gar_title}}</h2>
-      <p class="reveal">{{gar_p}}</p>
-      <ul class="ticks reveal">
-        <li>{{gar_li1}}</li>
-        <li>{{gar_li2}}</li>
-        <li>{{gar_li3}}</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
 <section class="sec sec-paper" id="origins">
   <div class="wrap split">
     <div class="col-text">
@@ -135,7 +117,25 @@
   </div>
 </section>
 
-<section class="sec" id="effects">
+<section class="sec" id="system">
+  <div class="wrap split split-rev">
+    <figure class="col-fig photo reveal">
+      <img src="{{base}}assets/img/garment.webp" width="1000" height="1000" loading="lazy" alt="{{gar_img_alt}}">
+    </figure>
+    <div class="col-text">
+      <p class="eyebrow reveal">{{sys_eyebrow}}</p>
+      <h2 class="reveal">{{sys_title}}</h2>
+      <p class="reveal">{{sys_p}}</p>
+      <ol class="parts reveal">
+        <li><span class="pn">01</span><div><b>{{sys1_t}}</b><span>{{sys1_d}}</span></div></li>
+        <li><span class="pn">02</span><div><b>{{sys2_t}}</b><span>{{sys2_d}}</span></div></li>
+        <li><span class="pn">03</span><div><b>{{sys3_t}}</b><span>{{sys3_d}}</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="effects">
   <div class="wrap">
     <div class="head-c">
       <p class="eyebrow reveal">{{eff_eyebrow}}</p>
@@ -160,27 +160,24 @@
         <h3>{{eff4_t}}</h3><p>{{eff4_d}}</p>
       </article>
     </div>
-  </div>
-</section>
-
-<section class="sec sec-alt" id="zones">
-  <div class="wrap zones">
-    <figure class="zone-fig reveal">
-      <img src="{{base}}assets/img/zones.webp" width="317" height="412" loading="lazy" alt="{{zones_img_alt}}">
-    </figure>
-    <div class="zone-text">
-      <p class="eyebrow reveal">{{zones_eyebrow}}</p>
-      <h2 class="reveal">{{zones_title}}</h2>
-      <ul class="zone-list reveal">
-        <li><b>{{zone1_t}}</b><span>{{zone1_d}}</span></li>
-        <li><b>{{zone2_t}}</b><span>{{zone2_d}}</span></li>
-        <li><b>{{zone3_t}}</b><span>{{zone3_d}}</span></li>
-      </ul>
+    <div class="zones">
+      <figure class="zone-fig reveal">
+        <img src="{{base}}assets/img/zones.webp" width="317" height="412" loading="lazy" alt="{{zones_img_alt}}">
+      </figure>
+      <div class="zone-text">
+        <p class="eyebrow reveal">{{zones_eyebrow}}</p>
+        <h3 class="h3-big reveal">{{zones_title}}</h3>
+        <ul class="zone-list reveal">
+          <li><b>{{zone1_t}}</b><span>{{zone1_d}}</span></li>
+          <li><b>{{zone2_t}}</b><span>{{zone2_d}}</span></li>
+          <li><b>{{zone3_t}}</b><span>{{zone3_d}}</span></li>
+        </ul>
+      </div>
+      <figure class="zone-fig zone-wide reveal">
+        <img src="{{base}}assets/img/shaping.webp" width="522" height="362" loading="lazy" alt="{{shaping_img_alt}}">
+        <figcaption>{{illustration}}</figcaption>
+      </figure>
     </div>
-    <figure class="zone-fig zone-wide reveal">
-      <img src="{{base}}assets/img/shaping.webp" width="522" height="362" loading="lazy" alt="{{shaping_img_alt}}">
-      <figcaption>{{illustration}}</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -189,6 +186,7 @@
     <div class="head-c">
       <p class="eyebrow reveal">{{ses_eyebrow}}</p>
       <h2 class="reveal">{{ses_title}}</h2>
+      <p class="reveal sub">{{ses_sub}}</p>
     </div>
     <ol class="steps">
       <li class="reveal"><span class="n">01</span><h3>{{ses1_t}}</h3><p>{{ses1_d}}</p></li>
@@ -203,7 +201,48 @@
   </div>
 </section>
 
-<section class="sec sec-alt" id="faq">
+<section class="sec sec-alt" id="partners">
+  <div class="wrap">
+    <div class="head-c">
+      <p class="eyebrow reveal">{{par_eyebrow}}</p>
+      <h2 class="reveal">{{par_title}}</h2>
+      <p class="reveal sub">{{par_sub}}</p>
+    </div>
+    <div class="grid3">
+      <article class="card ben reveal"><h3>{{ben1_t}}</h3><p>{{ben1_d}}</p></article>
+      <article class="card ben reveal"><h3>{{ben2_t}}</h3><p>{{ben2_d}}</p></article>
+      <article class="card ben reveal"><h3>{{ben3_t}}</h3><p>{{ben3_d}}</p></article>
+      <article class="card ben reveal"><h3>{{ben4_t}}</h3><p>{{ben4_d}}</p></article>
+      <article class="card ben reveal"><h3>{{ben5_t}}</h3><p>{{ben5_d}}</p></article>
+      <article class="card ben reveal"><h3>{{ben6_t}}</h3><p>{{ben6_d}}</p></article>
+    </div>
+
+    <div class="models">
+      <article class="model card reveal">
+        <p class="model-tag">{{mod1_tag}}</p>
+        <h3>{{mod1_t}}</h3>
+        <p>{{mod1_d}}</p>
+        <ul class="ticks"><li>{{mod1_li1}}</li><li>{{mod1_li2}}</li><li>{{mod1_li3}}</li><li>{{mod1_li4}}</li></ul>
+      </article>
+      <article class="model card reveal">
+        <p class="model-tag">{{mod2_tag}}</p>
+        <h3>{{mod2_t}}</h3>
+        <p>{{mod2_d}}</p>
+        <ul class="ticks"><li>{{mod2_li1}}</li><li>{{mod2_li2}}</li><li>{{mod2_li3}}</li><li>{{mod2_li4}}</li></ul>
+      </article>
+    </div>
+
+    <h3 class="path-h reveal">{{path_title}}</h3>
+    <ol class="path reveal">
+      <li><b>{{path1_t}}</b><span>{{path1_d}}</span></li>
+      <li><b>{{path2_t}}</b><span>{{path2_d}}</span></li>
+      <li><b>{{path3_t}}</b><span>{{path3_d}}</span></li>
+      <li><b>{{path4_t}}</b><span>{{path4_d}}</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="faq">
   <div class="wrap faq-wrap">
     <div class="col-text">
       <p class="eyebrow reveal">{{faq_eyebrow}}</p>
@@ -211,10 +250,12 @@
       <p class="reveal">{{faq_sub}}</p>
     </div>
     <div class="faq reveal">
+      <details><summary>{{faq0_q}}</summary><p>{{faq0_a}}</p></details>
+      <details><summary>{{faq6_q}}</summary><p>{{faq6_a}}</p></details>
+      <details><summary>{{faq7_q}}</summary><p>{{faq7_a}}</p></details>
       <details><summary>{{faq1_q}}</summary><p>{{faq1_a}}</p></details>
       <details><summary>{{faq2_q}}</summary><p>{{faq2_a}}</p></details>
       <details><summary>{{faq3_q}}</summary><p>{{faq3_a}}</p></details>
-      <details><summary>{{faq4_q}}</summary><p>{{faq4_a}}</p></details>
       <details><summary>{{faq_ci_q}}</summary><p>{{faq_ci_intro}}</p><ul class="ci">{{ci_list}}</ul><p>{{faq_ci_outro}}</p></details>
       <details><summary>{{faq5_q}}</summary><p>{{faq5_a}}</p></details>
     </div>
@@ -225,7 +266,7 @@
   <div class="wrap cta-in reveal">
     <h2>{{cta_title}}</h2>
     <p>{{cta_sub}}</p>
-    <a class="btn" href="mailto:{{co_email}}?subject={{cta_mail_subject}}">{{cta_btn}}</a>
+    <a class="btn" href="#contact">{{cta_btn}}</a>
   </div>
 </section>
 
@@ -235,18 +276,38 @@
       <p class="eyebrow reveal">{{contact_eyebrow}}</p>
       <h2 class="reveal">{{contact_title}}</h2>
       <p class="reveal">{{contact_sub}}</p>
-      <div class="partner card reveal">
-        <h3>{{partner_t}}</h3>
-        <p>{{partner_d}}</p>
-        <a class="btn btn-ghost" href="mailto:{{co_email_partners}}?subject={{partner_subject}}">{{partner_btn}}</a>
-      </div>
+      <address class="contact-card reveal">
+        <div><span class="lbl">{{c_addr_l}}</span><p>{{co_name}}<br>{{co_street}}<br>{{co_city}}<br>{{co_country}}</p></div>
+        <div><span class="lbl">{{c_email_l}}</span><p><a href="mailto:{{co_email}}">{{co_email}}</a><br><a href="mailto:{{co_email_partners}}">{{co_email_partners}}</a></p></div>
+        <div><span class="lbl">{{c_phone_l}}</span><p><a href="tel:{{co_phone_href}}">{{co_phone}}</a><br><span class="muted">{{c_hours_v}}</span></p></div>
+      </address>
     </div>
-    <address class="card contact-card reveal">
-      <div><span class="lbl">{{c_addr_l}}</span><p>{{co_name}}<br>{{co_street}}<br>{{co_city}}<br>{{co_country}}</p></div>
-      <div><span class="lbl">{{c_email_l}}</span><p><a href="mailto:{{co_email}}">{{co_email}}</a></p></div>
-      <div><span class="lbl">{{c_phone_l}}</span><p><a href="tel:{{co_phone_href}}">{{co_phone}}</a></p></div>
-      <div><span class="lbl">{{c_hours_l}}</span><p>{{c_hours_v}}</p></div>
-    </address>
+
+    <form class="card form reveal" id="enquiry" action="{{api}}" method="post" novalidate data-mail="{{co_email}}" data-lang="{{lang}}">
+      <fieldset class="chips">
+        <legend>{{f_interest}}</legend>
+        <label><input type="radio" name="interest" value="studio" checked><span>{{i_studio}}</span></label>
+        <label><input type="radio" name="interest" value="distributor"><span>{{i_dist}}</span></label>
+        <label><input type="radio" name="interest" value="find"><span>{{i_find}}</span></label>
+        <label><input type="radio" name="interest" value="other"><span>{{i_other}}</span></label>
+      </fieldset>
+      <div class="row2">
+        <label class="fld"><span>{{f_name}}</span><input name="name" autocomplete="name" required maxlength="120"></label>
+        <label class="fld"><span>{{f_company}}</span><input name="company" autocomplete="organization" maxlength="160"></label>
+      </div>
+      <div class="row2">
+        <label class="fld"><span>{{f_email}}</span><input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+        <label class="fld"><span>{{f_phone}}</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+      </div>
+      <label class="fld"><span>{{f_country}}</span><input name="country" autocomplete="country-name" maxlength="80"></label>
+      <label class="fld"><span>{{f_msg}}</span><textarea name="message" rows="4" maxlength="4000"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="consent"><input type="checkbox" name="consent" required><span>{{f_consent}}</span></label>
+      <div class="form-foot">
+        <button class="btn" type="submit" data-busy="{{f_sending}}">{{f_send}}</button>
+        <p class="form-msg" role="status" aria-live="polite" data-ok="{{f_ok}}" data-err="{{f_err}}" data-req="{{f_required}}"></p>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -263,11 +324,12 @@
     </div>
     <nav aria-label="{{foot_nav_h}}">
       <h4>{{foot_nav_h}}</h4>
-      <a href="#technology">{{nav_tech}}</a><a href="#origins">{{nav_origins}}</a><a href="#effects">{{nav_effects}}</a><a href="#session">{{nav_session}}</a><a href="#faq">{{nav_faq}}</a>
+      <a href="#technology">{{nav_tech}}</a><a href="#origins">{{nav_origins}}</a><a href="#system">{{nav_system}}</a><a href="#partners">{{nav_partners}}</a><a href="#faq">{{nav_faq}}</a>
     </nav>
     <div>
       <h4>{{foot_contact_h}}</h4>
       <p>{{co_city}}, {{co_country}}<br><a href="mailto:{{co_email}}">{{co_email}}</a><br><a href="tel:{{co_phone_href}}">{{co_phone}}</a></p>
+      <p class="foot-links"><a href="{{privacy_url}}">{{privacy_title}}</a><br><a href="{{legal_url}}">{{legal_title}}</a></p>
     </div>
     <div>
       <h4>{{foot_lang_h}}</h4>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{meta_title}}</title>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="{{canonical}}">
+{{hreflang}}
+<meta name="theme-color" content="#030915">
+<link rel="icon" href="{{base}}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{base}}assets/css/site.css">
+<script>document.documentElement.classList.add('js');window.AW_REDIRECT=0;</script>
+</head>
+<body class="doc-page">
+<a class="skip" href="#main">{{skip}}</a>
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="{{home}}" aria-label="Aussie Wave">
+      <svg class="brand-mark" viewBox="0 0 64 32" aria-hidden="true"><path d="M2 22 C10 22 11 4 18 4 S26 28 32 28 S39 4 46 4 S54 22 62 22"/><path class="m2" d="M2 22 C10 22 12 14 18 14 S26 22 32 22 S39 14 46 14 S54 22 62 22"/></svg>
+      <span class="brand-word">Aussie <b>Wave</b></span>
+    </a>
+    <div class="top-act" style="margin-left:auto">
+      <details class="lang">
+        <summary aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>{{lang_code}}</span></summary>
+        <ul>{{lang_switch}}</ul>
+      </details>
+      <a class="btn btn-sm btn-ghost" href="{{home}}">← {{back_home}}</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="doc wrap">
+  <h1>{{doc_title}}</h1>
+  <p class="doc-upd">{{doc_updated}}</p>
+  {{doc_body}}
+</main>
+<footer class="foot">
+  <div class="wrap foot-legal">
+    <p><a href="{{privacy_url}}">{{privacy_title}}</a> · <a href="{{legal_url}}">{{legal_title}}</a></p>
+    <p>© {{year}} {{co_name}} · {{foot_tm}}</p>
+  </div>
+</footer>
+<script src="{{base}}assets/js/site.js" defer></script>
+</body>
+</html>

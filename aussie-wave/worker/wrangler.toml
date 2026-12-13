@@ -1,0 +1,16 @@
+# Aussie Wave enquiry form -> email. Route: aussie-wave.com/api/*
+name = "aussie-wave-contact"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+routes = [{ pattern = "aussie-wave.com/api/*", zone_name = "aussie-wave.com" }]
+
+# Email Routing must be on for the zone and DESTINATION must be a verified destination address.
+[[send_email]]
+name = "MAIL"
+destination_address = "DESTINATION@example.com"
+
+[vars]
+FROM = "website@aussie-wave.com"
+TO = "DESTINATION@example.com"
+ALLOWED_ORIGIN = "https://aussie-wave.com"

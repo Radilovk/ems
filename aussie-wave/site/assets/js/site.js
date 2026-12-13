@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var KEY = "aw_lang";
-  var SUPPORTED = ["de", "ru", "fr"];
+  var SUPPORTED = ["de", "fr", "es", "ru", "bg"];
 
   // First visit to the English root: follow the browser language once, then remember the choice.
   try {
@@ -22,7 +22,11 @@
 
   // Header state
   var top = document.querySelector(".top");
-  function onScroll() { top.classList.toggle("scrolled", window.scrollY > 8); }
+  var lang = document.querySelector(".lang");
+  function onScroll() {
+    top.classList.toggle("scrolled", window.scrollY > 8);
+    if (window.scrollY < 300) document.querySelectorAll(".nav a.on").forEach(function (l) { l.classList.remove("on"); });
+  }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
@@ -30,18 +34,62 @@
   var burger = document.querySelector(".burger");
   var navEl = document.getElementById("nav");
   function setMenu(open) {
+    if (!navEl) return;
     navEl.classList.toggle("open", open);
     burger.setAttribute("aria-expanded", open ? "true" : "false");
   }
-  burger.addEventListener("click", function () { setMenu(!navEl.classList.contains("open")); });
-  navEl.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
+  if (burger && navEl) {
+    burger.addEventListener("click", function () { setMenu(!navEl.classList.contains("open")); });
+    navEl.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
+  }
 
   // Language menu closes on outside click / Escape
-  var lang = document.querySelector(".lang");
-  document.addEventListener("click", function (e) { if (lang.open && !lang.contains(e.target)) lang.open = false; });
+  document.addEventListener("click", function (e) { if (lang && lang.open && !lang.contains(e.target)) lang.open = false; });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { lang.open = false; setMenu(false); }
+    if (e.key === "Escape") { if (lang) lang.open = false; setMenu(false); }
   });
+
+  // Enquiry form -> /api/contact (Cloudflare Worker); mail link as fallback
+  var form = document.getElementById("enquiry");
+  if (form) {
+    var msg = form.querySelector(".form-msg");
+    var btn = form.querySelector("button[type=submit]");
+    var label = btn.textContent;
+    var t0 = Date.now();
+    function show(kind, text, html) {
+      msg.className = "form-msg " + kind;
+      if (html) msg.innerHTML = html; else msg.textContent = text;
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = form.elements;
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim());
+      var nameOk = f.name.value.trim().length > 1;
+      f.name.parentNode.classList.toggle("bad", !nameOk);
+      f.email.parentNode.classList.toggle("bad", !emailOk);
+      f.consent.parentNode.classList.toggle("bad", !f.consent.checked);
+      if (!nameOk || !emailOk || !f.consent.checked) { show("err", msg.getAttribute("data-req")); return; }
+      var data = {
+        interest: form.querySelector("input[name=interest]:checked").value,
+        name: f.name.value.trim(), company: f.company.value.trim(), email: f.email.value.trim(),
+        phone: f.phone.value.trim(), country: f.country.value.trim(), message: f.message.value.trim(),
+        website: f.website.value, lang: form.getAttribute("data-lang"), elapsed: Date.now() - t0,
+        page: location.href
+      };
+      btn.disabled = true; btn.textContent = btn.getAttribute("data-busy"); show("", "");
+      fetch(form.getAttribute("action"), {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
+      }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function () { form.classList.add("sent"); show("ok", msg.getAttribute("data-ok")); })
+        .catch(function () {
+          var mail = form.getAttribute("data-mail");
+          var a = document.createElement("a");
+          a.href = "mailto:" + mail; a.textContent = mail;
+          show("err", ""); msg.textContent = msg.getAttribute("data-err") + " "; msg.appendChild(a);
+          btn.disabled = false; btn.textContent = label;
+        });
+    });
+  }
 
   // Reveal on scroll + draw the waveform
   var items = document.querySelectorAll(".reveal");

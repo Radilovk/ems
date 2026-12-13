@@ -812,8 +812,9 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L393 ## 12. Основни директории
   - L403 ## 13. Идея на проекта
 
-`aussie-wave/README.md` (19L)
+`aussie-wave/README.md` (28L)
   - L1 # Aussie Wave — brand site (aussie-wave.com)
+  - L20 ## Photo credits
 
 `aussie-wave/SETUP-STATUS.md` (37L)
   - L1 # aussie-wave.com setup — 2026-12-13T04:32:14Z

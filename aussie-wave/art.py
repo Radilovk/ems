@@ -77,7 +77,7 @@ def depth_col(kind, t):
     o = [f'<svg class="depth-svg" viewBox="0 0 {W} {MU1 + 8}" role="img" aria-label="{html.escape(t["depth_" + kind])}">',
          _layers(t, uid)]
     if kind == "ems":
-        # two small pads; the current crowds into the skin between them and stings
+        # two small pads; the current crowds into the skin between them (pain, discomfort)
         for x in (96, 222):
             o.append(f'<rect x="{x}" y="{SK0 - 16}" width="42" height="14" rx="4" fill="#6f8494"/>'
                      f'<rect x="{x + 17}" y="{SK0 - 40}" width="8" height="24" rx="2" fill="#6f8494" opacity=".6"/>')

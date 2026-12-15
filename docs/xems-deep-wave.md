@@ -242,9 +242,10 @@ Not a flat black / flat navy: `DwArt.Body.halo` lays, before each figure, a soft
 body (glass: cool grey-blue ~11 %; anthracite: lighter navy ~17 %) and, behind each chosen zone, a faint breath of
 the zone colour (stronger with the envelope). Every halo fades out inside the view (radii clamped to its edges —
 a cut light draws a hard line).
-Glass (light figure) gets the exact reverse (owner, 1.1.659): the same bluish ground as anthracite
-(`0xFF0E1D33 → 0xFF12243D`, no glow behind the figures) and a black pool right around each figure (two stacked
-black halos, fading out into the blue) — black around the light body, lighter and bluish further out.
+Glass (light figure) gets the exact mirror of anthracite (owner, 1.1.660): the same bluish ground, and where
+anthracite has its wide cyan light (Backdrop glow, low left) glass has a wide black pool of the same spread, plus one
+soft wide halo (`0x70000000`, dw·1.15 × dh·0.62). Never a tight dark outline around the figure (1.1.659 drew one —
+owner: harsh).
 
 ## Evidence (what the texts may claim)
 

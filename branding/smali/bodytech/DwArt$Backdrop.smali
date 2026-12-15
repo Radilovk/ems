@@ -232,7 +232,7 @@
     move-result v11
 
     .line 297
-    if-eqz v11, :cond_174
+    if-eqz v11, :cond_175
 
     const/4 v2, 0x1
 
@@ -260,7 +260,7 @@
 
     .line 299
     :cond_26
-    if-eqz v11, :cond_178
+    if-eqz v11, :cond_179
 
     const/4 v2, 0x3
 
@@ -359,16 +359,16 @@
     mul-float/2addr v5, v6
 
     .line 309
-    if-eqz v11, :cond_198
+    if-eqz v11, :cond_199
 
-    const/4 v6, 0x0
+    const/high16 v6, -0x38000000    # -131072.0f
 
-    :goto_7b
-    if-eqz v11, :cond_1a3
+    :goto_7c
+    if-eqz v11, :cond_1a4
 
     const/4 v7, 0x0
 
-    :goto_7e
+    :goto_7f
     sget-object v8, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
     invoke-direct/range {v2 .. v8}, Landroid/graphics/RadialGradient;-><init>(FFFIILandroid/graphics/Shader$TileMode;)V
@@ -425,11 +425,11 @@
     const v7, -0x29e074
 
     .line 313
-    if-eqz v11, :cond_1a8
+    if-eqz v11, :cond_1a9
 
     const/16 v6, 0x14
 
-    :goto_b3
+    :goto_b4
     invoke-static {v7, v6}, Lcom/isaigu/gymapp/bodytech/DwArt;->alpha(II)I
 
     move-result v6
@@ -489,14 +489,14 @@
     div-float v9, v2, v3
 
     .line 318
-    if-eqz v11, :cond_1ac
+    if-eqz v11, :cond_1ad
 
     const/4 v2, 0x2
 
     move/from16 v20, v2
 
     .line 319
-    :goto_ee
+    :goto_ef
     int-to-float v2, v13
 
     const v3, 0x3f4ccccd    # 0.8f
@@ -608,13 +608,13 @@
 
     iget-boolean v2, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Backdrop;->animate:Z
 
-    if-eqz v2, :cond_173
+    if-eqz v2, :cond_174
 
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/bodytech/DwArt$Backdrop;->isShown()Z
 
     move-result v2
 
-    if-eqz v2, :cond_173
+    if-eqz v2, :cond_174
 
     const-wide/16 v2, 0x42
 
@@ -623,11 +623,11 @@
     invoke-virtual {v0, v2, v3}, Lcom/isaigu/gymapp/bodytech/DwArt$Backdrop;->postInvalidateDelayed(J)V
 
     .line 323
-    :cond_173
+    :cond_174
     return-void
 
     .line 297
-    :cond_174
+    :cond_175
     const/4 v2, 0x0
 
     move v10, v2
@@ -635,7 +635,7 @@
     goto/16 :goto_14
 
     .line 300
-    :cond_178
+    :cond_179
     const/4 v2, 0x3
 
     new-array v7, v2, [I
@@ -673,7 +673,7 @@
     goto/16 :goto_2e
 
     .line 309
-    :cond_198
+    :cond_199
     const v6, -0xff5111
 
     const/16 v7, 0x30
@@ -682,30 +682,28 @@
 
     move-result v6
 
-    goto/16 :goto_7b
+    goto/16 :goto_7c
 
-    :cond_1a3
+    :cond_1a4
     const v7, 0xaeef
 
-    goto/16 :goto_7e
+    goto/16 :goto_7f
 
     .line 313
-    :cond_1a8
+    :cond_1a9
     const/16 v6, 0x22
 
-    goto/16 :goto_b3
+    goto/16 :goto_b4
 
     .line 318
-    :cond_1ac
+    :cond_1ad
     const/4 v2, 0x3
 
     move/from16 v20, v2
 
-    goto/16 :goto_ee
+    goto/16 :goto_ef
 
     .line 299
-    nop
-
     :array_1b2
     .array-data 4
         -0xf1e2cd

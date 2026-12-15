@@ -304,9 +304,9 @@ final class DwArt {
             }
             fill.setShader(bg);
             c.drawRect(0, 0, w, h, fill);
-            // a glow behind the content, low left (where the figures stand): cyan on navy; none under glass (its pool is black)
+            // a glow behind the content, low left (where the figures stand): cyan on navy, a wide black pool under glass (the same spread, mirrored)
             RadialGradient glow = new RadialGradient(w * 0.24f, h * 0.58f, Math.max(w, h) * 0.42f,
-                    glass ? 0x00000000 : alpha(CYAN, 0x30), glass ? 0x00000000 : 0x0000AEEF, Shader.TileMode.CLAMP);
+                    glass ? 0xC8000000 : alpha(CYAN, 0x30), glass ? 0x00000000 : 0x0000AEEF, Shader.TileMode.CLAMP);
             fill.setShader(glow);
             c.drawRect(0, 0, w, h, fill);
             RadialGradient glow2 = new RadialGradient(w * 0.86f, h * 0.18f, Math.max(w, h) * 0.38f,
@@ -710,8 +710,8 @@ final class DwArt {
                 // dark figure → a light around it; light (glass) figure → the reverse: a deep pool right behind it
                 // on a graphite ground that is lifted further out (owner, 1.1.658)
                 if (glassLook) {
-                    halo(c, x0 + dw / 2f, y0 + dh * 0.48f, dw * 0.95f, dh * 0.58f, 0xFF000000);
-                    halo(c, x0 + dw / 2f, y0 + dh * 0.48f, dw * 0.7f, dh * 0.5f, 0xFF000000);
+                    // one wide soft pool, the anthracite's light mirrored — never a tight dark outline (owner, 1.1.660)
+                    halo(c, x0 + dw / 2f, y0 + dh * 0.48f, dw * 1.15f, dh * 0.62f, 0x70000000);
                 } else {
                     halo(c, x0 + dw / 2f, y0 + dh * 0.48f, dw * 0.95f, dh * 0.56f, 0x2C4D86C8);
                 }

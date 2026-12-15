@@ -1257,7 +1257,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L11 ## Текст (bg)
   - L25 ## Защо така (правни бележки — не е правен съвет; препоръчва се преглед от юрист)
 
-`docs/xems-deep-wave.md` (267L)
+`docs/xems-deep-wave.md` (268L)
   - L1 # Deep Wave — passive Aussie-current procedures on the bodytech suit
   - L12 ## Files
   - L22 ## The suit's limits (they shape the design)
@@ -1272,7 +1272,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L227 ### Zones screen: calm, no filler (owner, 1.1.655)
   - L236 ### No labels on the figures (owner, 1.1.656)
   - L240 ### A ground with depth (owner, 1.1.657)
-  - L249 ## Evidence (what the texts may claim)
+  - L250 ## Evidence (what the texts may claim)
 
 `docs/xems-ems-physiology.md` (269L)
   - L1 # EMS physiology — the knowledge the algorithms stand on

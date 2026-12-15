@@ -133,6 +133,18 @@ POST {server}/v1/profile/find       (приложението на клиент�
 
 POST {server}/v1/inbox              (таблет: {"token","device_id","since"}; само подпис + възраст на жетона)
 200 {"ok":true,"items":[{"k":"…","t":<unix>,"p":{…}}],"more":false}
+  ← с "activity":{"since":<unix>} в заявката: и активността от телефоните (3 дни), по-нова от курсора:
+    "activity":[{"ek","pk","day":"YYYY-MM-DD","t":<unix>,"checkin":<unix|0>,"a":{steps,steps7,kcal,sleep,rhr,rhr14,
+    hrv,hrv14,weight,workouts:[{type,min,kcal,end}]},"hints":["t_sleep","t_active","t_stress"]}]
+    (`hints` = предложение за „Как е днес“, `activity.js` `todayHints`; треньорът решава). Стар таблет без курсора — без полето.
+    `{"ek","pk","t","forget":true}` = клиентът спря / изтри данните: таблетът маха своето копие.
+
+POST {server}/v1/activity           (сървърът за записване — aidiet, XB-Studio; 60 / мин / студио)
+{"studio":"<код>","ek":"<sha256>","pk":"<sha256>","day":"YYYY-MM-DD","data":{…},"checkin":true}
+{"studio":"<код>","ek":"<sha256>","pk":"<sha256>","forget":true}      ← клиентът спря / изтри данните си
+200 {"ok":true} · 400 bad_request · 404 unknown_studio · 429 rate_limit
+  ← един ред на клиент и ден (заменя се), пази се 3 дни. Само обобщение за деня, без подробни записи.
+    `forget` трие дните и оставя ред `day = 'forget'` (3 дни), за да изтрият и таблетите своето копие.
 
 POST {server}/v1/card/find          (CORS *, 20 заявки / мин / IP)
 {"studio":"<код>","ek":"<sha256>","pk":"<sha256>"}   ← само картоните на това студио (1.1.330)

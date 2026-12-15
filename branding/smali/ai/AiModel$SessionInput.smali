@@ -57,6 +57,19 @@
 
 .field public pause:Lcom/isaigu/gymapp/ai/AiModel$PauseMode;
 
+.field public phoneHints:Ljava/util/Set;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Set",
+            "<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public phoneLine:Ljava/lang/String;
+
 .field public readiness:D
 
 .field public scaleFocus:Ljava/lang/String;
@@ -169,12 +182,24 @@
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AiModel$SessionInput;->today:Ljava/util/Set;
 
     .line 80
-    iput-wide v2, p0, Lcom/isaigu/gymapp/ai/AiModel$SessionInput;->leanKg:D
+    new-instance v0, Ljava/util/HashSet;
+
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+
+    iput-object v0, p0, Lcom/isaigu/gymapp/ai/AiModel$SessionInput;->phoneHints:Ljava/util/Set;
 
     .line 81
+    const-string v0, ""
+
+    iput-object v0, p0, Lcom/isaigu/gymapp/ai/AiModel$SessionInput;->phoneLine:Ljava/lang/String;
+
+    .line 83
+    iput-wide v2, p0, Lcom/isaigu/gymapp/ai/AiModel$SessionInput;->leanKg:D
+
+    .line 84
     iput-wide v2, p0, Lcom/isaigu/gymapp/ai/AiModel$SessionInput;->skeletalKg:D
 
-    .line 85
+    .line 88
     const-wide/high16 v0, 0x3ff0000000000000L    # 1.0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiModel$SessionInput;->readiness:D
@@ -188,7 +213,7 @@
     .registers 3
 
     .prologue
-    .line 90
+    .line 93
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AiModel$SessionInput;->mode:Lcom/isaigu/gymapp/ai/AiModel$Mode;
 
     sget-object v1, Lcom/isaigu/gymapp/ai/AiModel$Mode;->ACTIVE:Lcom/isaigu/gymapp/ai/AiModel$Mode;

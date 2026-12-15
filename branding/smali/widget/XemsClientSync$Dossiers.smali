@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 183
+    .line 198
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 184
+    .line 199
     iput-object p1, p0, Lcom/isaigu/gymapp/widget/XemsClientSync$Dossiers;->r:Lorg/json/JSONObject;
 
-    .line 185
+    .line 200
     return-void
 .end method
 
@@ -42,7 +42,7 @@
     .registers 5
 
     .prologue
-    .line 190
+    .line 205
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsClientSync$Dossiers;->r:Lorg/json/JSONObject;
 
@@ -52,27 +52,27 @@
 
     if-eqz v0, :cond_10
 
-    .line 191
+    .line 206
     const-wide/16 v0, 0x0
 
     # setter for: Lcom/isaigu/gymapp/widget/XemsClientSync;->lastPoll:J
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/widget/XemsClientSync;->access$502(J)J
 
-    .line 192
+    .line 207
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsClientSync;->poke()V
     :try_end_10
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_10} :catch_11
 
-    .line 197
+    .line 212
     :cond_10
     :goto_10
     return-void
 
-    .line 194
+    .line 209
     :catch_11
     move-exception v0
 
-    .line 195
+    .line 210
     const-string v1, "xems_sync"
 
     new-instance v2, Ljava/lang/StringBuilder;

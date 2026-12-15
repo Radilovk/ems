@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 1028
+    .line 1032
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/AiUi$8$2;->this$0:Lcom/isaigu/gymapp/ai/AiUi$8;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,9 +40,9 @@
     .registers 2
 
     .prologue
-    .line 1031
+    .line 1035
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiSession;->stopSoloRamp()V
 
-    .line 1032
+    .line 1036
     return-void
 .end method

@@ -9,7 +9,8 @@
         Lcom/isaigu/gymapp/widget/XemsClientSync$Tick0;,
         Lcom/isaigu/gymapp/widget/XemsClientSync$Pull;,
         Lcom/isaigu/gymapp/widget/XemsClientSync$Merge;,
-        Lcom/isaigu/gymapp/widget/XemsClientSync$Dossiers;
+        Lcom/isaigu/gymapp/widget/XemsClientSync$Dossiers;,
+        Lcom/isaigu/gymapp/widget/XemsClientSync$Again;
     }
 .end annotation
 
@@ -134,12 +135,12 @@
     .registers 6
 
     .prologue
-    .line 398
+    .line 413
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 399
+    .line 414
     const/4 v0, 0x0
 
     move v1, v0
@@ -153,7 +154,7 @@
 
     if-ge v1, v0, :cond_39
 
-    .line 400
+    .line 415
     const-string v0, ""
 
     invoke-virtual {p0, v1, v0}, Lorg/json/JSONArray;->optString(ILjava/lang/String;)Ljava/lang/String;
@@ -168,14 +169,14 @@
 
     move-result-object v3
 
-    .line 401
+    .line 416
     invoke-virtual {v3}, Ljava/lang/String;->length()I
 
     move-result v0
 
     if-lez v0, :cond_32
 
-    .line 402
+    .line 417
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->length()I
 
     move-result v0
@@ -191,7 +192,7 @@
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 399
+    .line 414
     :cond_32
     add-int/lit8 v0, v1, 0x1
 
@@ -199,13 +200,13 @@
 
     goto :goto_7
 
-    .line 402
+    .line 417
     :cond_36
     const-string v0, ""
 
     goto :goto_2b
 
-    .line 405
+    .line 420
     :cond_39
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -218,7 +219,7 @@
     .registers 2
 
     .prologue
-    .line 413
+    .line 428
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsClientMatch;->digits9(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -230,7 +231,7 @@
     .registers 2
 
     .prologue
-    .line 417
+    .line 432
     if-eqz p0, :cond_c
 
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -259,7 +260,7 @@
     .registers 3
 
     .prologue
-    .line 409
+    .line 424
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/widget/XemsClientMatch;->find(Ljava/lang/String;Ljava/lang/String;)Lcom/isaigu/gymapp/bean/TrainUser;
 
     move-result-object v0
@@ -362,17 +363,17 @@
     .registers 19
 
     .prologue
-    .line 251
+    .line 266
     if-nez p1, :cond_4
 
-    .line 252
+    .line 267
     const/4 v2, 0x0
 
-    .line 382
+    .line 397
     :goto_3
     return v2
 
-    .line 254
+    .line 269
     :cond_4
     const-string v2, "name"
 
@@ -388,7 +389,7 @@
 
     move-result-object v5
 
-    .line 255
+    .line 270
     const-string v2, "email"
 
     const-string v3, ""
@@ -409,7 +410,7 @@
 
     move-result-object v6
 
-    .line 256
+    .line 271
     const-string v2, "phone"
 
     const-string v3, ""
@@ -424,7 +425,7 @@
 
     move-result-object v7
 
-    .line 257
+    .line 272
     invoke-virtual {v5}, Ljava/lang/String;->length()I
 
     move-result v2
@@ -445,24 +446,24 @@
 
     if-nez v2, :cond_49
 
-    .line 258
+    .line 273
     :cond_47
     const/4 v2, 0x0
 
     goto :goto_3
 
-    .line 260
+    .line 275
     :cond_49
     invoke-static {v6, v7}, Lcom/isaigu/gymapp/widget/XemsClientSync;->find(Ljava/lang/String;Ljava/lang/String;)Lcom/isaigu/gymapp/bean/TrainUser;
 
     move-result-object v3
 
-    .line 261
+    .line 276
     if-nez v3, :cond_1f2
 
     const/4 v2, 0x1
 
-    .line 262
+    .line 277
     :goto_50
     const-string v4, "t"
 
@@ -476,7 +477,7 @@
 
     mul-long/2addr v8, v10
 
-    .line 263
+    .line 278
     const-string v4, "xems_user_profiles"
 
     const/4 v10, 0x0
@@ -487,7 +488,7 @@
 
     move-result-object v12
 
-    .line 264
+    .line 279
     if-nez v2, :cond_85
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -525,22 +526,22 @@
 
     move v11, v4
 
-    .line 265
+    .line 280
     :goto_87
     if-eqz v2, :cond_92
 
-    .line 266
+    .line 281
     new-instance v3, Lcom/isaigu/gymapp/bean/TrainUser;
 
     invoke-direct {v3}, Lcom/isaigu/gymapp/bean/TrainUser;-><init>()V
 
-    .line 267
+    .line 282
     iput-object v5, v3, Lcom/isaigu/gymapp/bean/TrainUser;->name:Ljava/lang/String;
 
-    .line 268
+    .line 283
     iput-object v5, v3, Lcom/isaigu/gymapp/bean/TrainUser;->nickName:Ljava/lang/String;
 
-    .line 273
+    .line 288
     :cond_92
     invoke-virtual {v6}, Ljava/lang/String;->length()I
 
@@ -556,13 +557,13 @@
 
     if-eqz v4, :cond_413
 
-    .line 274
+    .line 289
     iput-object v6, v3, Lcom/isaigu/gymapp/bean/TrainUser;->email:Ljava/lang/String;
 
-    .line 275
+    .line 290
     const/4 v4, 0x1
 
-    .line 277
+    .line 292
     :goto_a3
     invoke-virtual {v7}, Ljava/lang/String;->length()I
 
@@ -578,13 +579,13 @@
 
     if-eqz v6, :cond_b4
 
-    .line 278
+    .line 293
     iput-object v7, v3, Lcom/isaigu/gymapp/bean/TrainUser;->phone:Ljava/lang/String;
 
-    .line 279
+    .line 294
     const/4 v4, 0x1
 
-    .line 281
+    .line 296
     :cond_b4
     iget-object v6, v3, Lcom/isaigu/gymapp/bean/TrainUser;->name:Ljava/lang/String;
 
@@ -594,13 +595,13 @@
 
     if-eqz v6, :cond_bf
 
-    .line 282
+    .line 297
     iput-object v5, v3, Lcom/isaigu/gymapp/bean/TrainUser;->name:Ljava/lang/String;
 
-    .line 283
+    .line 298
     const/4 v4, 0x1
 
-    .line 285
+    .line 300
     :cond_bf
     const-string v5, "sex"
 
@@ -612,7 +613,7 @@
 
     move-result-object v5
 
-    .line 286
+    .line 301
     invoke-virtual {v5}, Ljava/lang/String;->length()I
 
     move-result v6
@@ -625,7 +626,7 @@
 
     if-eqz v11, :cond_e7
 
-    .line 287
+    .line 302
     :cond_d5
     const-string v6, "F"
 
@@ -637,7 +638,7 @@
 
     sget-object v5, Lcom/isaigu/gymapp/bean/Gender;->Female:Lcom/isaigu/gymapp/bean/Gender;
 
-    .line 288
+    .line 303
     :goto_df
     iget-object v6, v3, Lcom/isaigu/gymapp/bean/TrainUser;->gender:Lcom/isaigu/gymapp/bean/Gender;
 
@@ -648,10 +649,10 @@
     :goto_e4
     or-int/2addr v4, v6
 
-    .line 289
+    .line 304
     iput-object v5, v3, Lcom/isaigu/gymapp/bean/TrainUser;->gender:Lcom/isaigu/gymapp/bean/Gender;
 
-    .line 291
+    .line 306
     :cond_e7
     const-string v5, "by"
 
@@ -663,7 +664,7 @@
 
     move-result v6
 
-    .line 292
+    .line 307
     const/16 v5, 0x76c
 
     if-le v6, v5, :cond_11e
@@ -674,57 +675,57 @@
 
     if-eqz v11, :cond_11e
 
-    .line 293
+    .line 308
     :cond_fa
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
 
     move-result-object v7
 
-    .line 294
+    .line 309
     const/4 v5, -0x1
 
-    .line 295
+    .line 310
     iget-object v10, v3, Lcom/isaigu/gymapp/bean/TrainUser;->birtyday:Ljava/util/Date;
 
     if-eqz v10, :cond_10d
 
-    .line 296
+    .line 311
     iget-object v5, v3, Lcom/isaigu/gymapp/bean/TrainUser;->birtyday:Ljava/util/Date;
 
     invoke-virtual {v7, v5}, Ljava/util/Calendar;->setTime(Ljava/util/Date;)V
 
-    .line 297
+    .line 312
     const/4 v5, 0x1
 
     invoke-virtual {v7, v5}, Ljava/util/Calendar;->get(I)I
 
     move-result v5
 
-    .line 299
+    .line 314
     :cond_10d
     if-eq v5, v6, :cond_11e
 
-    .line 300
+    .line 315
     invoke-virtual {v7}, Ljava/util/Calendar;->clear()V
 
-    .line 301
+    .line 316
     const/4 v4, 0x6
 
     const/4 v5, 0x1
 
     invoke-virtual {v7, v6, v4, v5}, Ljava/util/Calendar;->set(III)V
 
-    .line 302
+    .line 317
     invoke-virtual {v7}, Ljava/util/Calendar;->getTime()Ljava/util/Date;
 
     move-result-object v4
 
     iput-object v4, v3, Lcom/isaigu/gymapp/bean/TrainUser;->birtyday:Ljava/util/Date;
 
-    .line 303
+    .line 318
     const/4 v4, 0x1
 
-    .line 306
+    .line 321
     :cond_11e
     const-string v5, "h"
 
@@ -736,7 +737,7 @@
 
     move-result v5
 
-    .line 307
+    .line 322
     if-lez v5, :cond_136
 
     iget v6, v3, Lcom/isaigu/gymapp/bean/TrainUser;->height:I
@@ -750,13 +751,13 @@
 
     if-eq v6, v5, :cond_136
 
-    .line 308
+    .line 323
     iput v5, v3, Lcom/isaigu/gymapp/bean/TrainUser;->height:I
 
-    .line 309
+    .line 324
     const/4 v4, 0x1
 
-    .line 311
+    .line 326
     :cond_136
     const-string v5, "w"
 
@@ -768,7 +769,7 @@
 
     move-result v5
 
-    .line 312
+    .line 327
     if-lez v5, :cond_150
 
     if-nez v2, :cond_150
@@ -785,10 +786,10 @@
 
     if-ltz v6, :cond_150
 
-    .line 313
+    .line 328
     const/4 v5, 0x0
 
-    .line 315
+    .line 330
     :cond_150
     if-lez v5, :cond_410
 
@@ -811,18 +812,18 @@
 
     if-eq v6, v5, :cond_410
 
-    .line 316
+    .line 331
     int-to-float v4, v5
 
     iput v4, v3, Lcom/isaigu/gymapp/bean/TrainUser;->weight:F
 
-    .line 317
+    .line 332
     const/4 v7, 0x1
 
-    .line 318
+    .line 333
     if-nez v2, :cond_199
 
-    .line 320
+    .line 335
     const-string v4, "xems_scale"
 
     const/4 v5, 0x0
@@ -857,7 +858,7 @@
 
     move-result-object v10
 
-    .line 321
+    .line 336
     const-wide/16 v4, 0x0
 
     cmp-long v4, v8, v4
@@ -873,17 +874,17 @@
 
     invoke-interface {v4}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 324
+    .line 339
     :cond_199
     :goto_199
     if-eqz v2, :cond_19f
 
-    .line 325
+    .line 340
     const/4 v4, 0x0
 
     invoke-static {v3, v4}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->saveUserQuiet(Lcom/isaigu/gymapp/bean/TrainUser;Z)V
 
-    .line 328
+    .line 343
     :cond_19f
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -919,7 +920,7 @@
 
     move-result-object v6
 
-    .line 329
+    .line 344
     array-length v4, v6
 
     if-lez v4, :cond_205
@@ -928,7 +929,7 @@
 
     aget-object v4, v6, v4
 
-    .line 330
+    .line 345
     :goto_1c7
     array-length v5, v6
 
@@ -940,20 +941,20 @@
 
     aget-object v5, v6, v5
 
-    .line 331
+    .line 346
     :goto_1ce
     new-instance v13, Ljava/util/HashSet;
 
     invoke-direct {v13}, Ljava/util/HashSet;-><init>()V
 
-    .line 332
+    .line 347
     array-length v8, v6
 
     const/4 v9, 0x2
 
     if-le v8, v9, :cond_20b
 
-    .line 333
+    .line 348
     const/4 v8, 0x2
 
     aget-object v6, v6, v8
@@ -973,29 +974,29 @@
 
     aget-object v10, v8, v6
 
-    .line 334
+    .line 349
     invoke-virtual {v10}, Ljava/lang/String;->length()I
 
     move-result v14
 
     if-lez v14, :cond_1ef
 
-    .line 335
+    .line 350
     invoke-interface {v13, v10}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 333
+    .line 348
     :cond_1ef
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_1e2
 
-    .line 261
+    .line 276
     :cond_1f2
     const/4 v2, 0x0
 
     goto/16 :goto_50
 
-    .line 264
+    .line 279
     :cond_1f5
     const/4 v4, 0x0
 
@@ -1003,19 +1004,19 @@
 
     goto/16 :goto_87
 
-    .line 287
+    .line 302
     :cond_1f9
     sget-object v5, Lcom/isaigu/gymapp/bean/Gender;->Male:Lcom/isaigu/gymapp/bean/Gender;
 
     goto/16 :goto_df
 
-    .line 288
+    .line 303
     :cond_1fd
     const/4 v6, 0x0
 
     goto/16 :goto_e4
 
-    .line 321
+    .line 336
     :cond_200
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -1023,19 +1024,19 @@
 
     goto :goto_192
 
-    .line 329
+    .line 344
     :cond_205
     const-string v4, ""
 
     goto :goto_1c7
 
-    .line 330
+    .line 345
     :cond_208
     const-string v5, ""
 
     goto :goto_1ce
 
-    .line 339
+    .line 354
     :cond_20b
     const-string v6, "goal"
 
@@ -1047,7 +1048,7 @@
 
     move-result-object v6
 
-    .line 340
+    .line 355
     invoke-virtual {v6}, Ljava/lang/String;->length()I
 
     move-result v8
@@ -1069,12 +1070,12 @@
 
     if-nez v8, :cond_22b
 
-    .line 342
+    .line 357
     const/4 v7, 0x1
 
     move-object v4, v6
 
-    .line 344
+    .line 359
     :cond_22b
     const-string v6, "fit"
 
@@ -1086,7 +1087,7 @@
 
     move-result-object v6
 
-    .line 345
+    .line 360
     invoke-virtual {v6}, Ljava/lang/String;->length()I
 
     move-result v8
@@ -1108,12 +1109,12 @@
 
     if-nez v8, :cond_24b
 
-    .line 347
+    .line 362
     const/4 v7, 0x1
 
     move-object v5, v6
 
-    .line 349
+    .line 364
     :cond_24b
     const-string v6, "contra"
 
@@ -1123,7 +1124,7 @@
 
     move-result-object v9
 
-    .line 350
+    .line 365
     const/4 v6, 0x0
 
     move v8, v7
@@ -1137,7 +1138,7 @@
 
     if-ge v6, v7, :cond_269
 
-    .line 351
+    .line 366
     invoke-virtual {v9, v6}, Lorg/json/JSONArray;->optString(I)Ljava/lang/String;
 
     move-result-object v7
@@ -1148,12 +1149,12 @@
 
     or-int/2addr v8, v7
 
-    .line 350
+    .line 365
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_255
 
-    .line 354
+    .line 369
     :cond_269
     const-string v6, "focus"
 
@@ -1167,7 +1168,7 @@
 
     move-result-object v10
 
-    .line 355
+    .line 370
     const-string v6, "cond"
 
     move-object/from16 v0, p1
@@ -1180,7 +1181,7 @@
 
     move-result-object v7
 
-    .line 356
+    .line 371
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -1207,7 +1208,7 @@
 
     move-result-object v9
 
-    .line 357
+    .line 372
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -1234,7 +1235,7 @@
 
     move-result-object v6
 
-    .line 358
+    .line 373
     if-nez v11, :cond_2bf
 
     invoke-virtual {v9}, Ljava/lang/String;->length()I
@@ -1258,13 +1259,13 @@
 
     if-eqz v11, :cond_2cf
 
-    .line 360
+    .line 375
     :cond_2cd
     const/4 v8, 0x1
 
     move-object v9, v10
 
-    .line 362
+    .line 377
     :cond_2cf
     if-nez v11, :cond_2d7
 
@@ -1289,13 +1290,13 @@
 
     if-eqz v11, :cond_2e7
 
-    .line 364
+    .line 379
     :cond_2e5
     const/4 v8, 0x1
 
     move-object v6, v7
 
-    .line 366
+    .line 381
     :cond_2e7
     const-string v7, "note"
 
@@ -1311,7 +1312,7 @@
 
     move-result-object v10
 
-    .line 367
+    .line 382
     if-nez v8, :cond_31b
 
     new-instance v7, Ljava/lang/StringBuilder;
@@ -1346,18 +1347,18 @@
 
     if-eqz v7, :cond_31b
 
-    .line 368
+    .line 383
     const/4 v2, 0x0
 
     goto/16 :goto_3
 
-    .line 370
+    .line 385
     :cond_31b
     new-instance v11, Ljava/lang/StringBuilder;
 
     invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 371
+    .line 386
     sget-object v14, Lcom/isaigu/gymapp/widget/XemsLocalUserForm;->CONTRA:[Ljava/lang/String;
 
     array-length v15, v14
@@ -1371,7 +1372,7 @@
 
     aget-object v16, v14, v8
 
-    .line 372
+    .line 387
     move-object/from16 v0, v16
 
     invoke-interface {v13, v0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
@@ -1380,7 +1381,7 @@
 
     if-eqz v7, :cond_342
 
-    .line 373
+    .line 388
     invoke-virtual {v11}, Ljava/lang/StringBuilder;->length()I
 
     move-result v7
@@ -1398,7 +1399,7 @@
 
     invoke-virtual {v7, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 371
+    .line 386
     :cond_342
     add-int/lit8 v7, v8, 0x1
 
@@ -1406,13 +1407,13 @@
 
     goto :goto_325
 
-    .line 373
+    .line 388
     :cond_346
     const-string v7, ""
 
     goto :goto_339
 
-    .line 376
+    .line 391
     :cond_349
     invoke-virtual {v4}, Ljava/lang/String;->length()I
 
@@ -1420,7 +1421,7 @@
 
     if-lez v7, :cond_405
 
-    .line 377
+    .line 392
     :goto_34f
     invoke-virtual {v5}, Ljava/lang/String;->length()I
 
@@ -1428,7 +1429,7 @@
 
     if-lez v7, :cond_409
 
-    .line 378
+    .line 393
     :goto_355
     invoke-interface {v12}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
@@ -1534,7 +1535,7 @@
 
     move-result-object v8
 
-    .line 379
+    .line 394
     invoke-interface {v7, v8, v9}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v7
@@ -1565,7 +1566,7 @@
 
     invoke-interface {v7}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 380
+    .line 395
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
@@ -1592,31 +1593,31 @@
 
     iput-object v4, v3, Lcom/isaigu/gymapp/bean/TrainUser;->remark:Ljava/lang/String;
 
-    .line 381
+    .line 396
     const/4 v4, 0x1
 
     invoke-static {v3, v4}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->saveUserQuiet(Lcom/isaigu/gymapp/bean/TrainUser;Z)V
 
-    .line 382
+    .line 397
     if-eqz v2, :cond_40d
 
     const/4 v2, 0x1
 
     goto/16 :goto_3
 
-    .line 376
+    .line 391
     :cond_405
     const-string v4, "tone"
 
     goto/16 :goto_34f
 
-    .line 377
+    .line 392
     :cond_409
     const-string v5, "mid"
 
     goto/16 :goto_355
 
-    .line 382
+    .line 397
     :cond_40d
     const/4 v2, 0x2
 
@@ -1720,7 +1721,7 @@
     .prologue
     const-wide/16 v0, 0x0
 
-    .line 388
+    .line 403
     :try_start_2
     new-instance v2, Lorg/json/JSONArray;
 
@@ -1752,14 +1753,14 @@
 
     const-string v5, "[]"
 
-    .line 389
+    .line 404
     invoke-interface {v3, v4, v5}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
     invoke-direct {v2, v3}, Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V
 
-    .line 390
+    .line 405
     invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
 
     move-result v3
@@ -1776,7 +1777,7 @@
 
     move-result-object v2
 
-    .line 391
+    .line 406
     :goto_37
     if-eqz v2, :cond_4d
 
@@ -1802,18 +1803,18 @@
 
     move-result-wide v0
 
-    .line 393
+    .line 408
     :cond_4d
     :goto_4d
     return-wide v0
 
-    .line 390
+    .line 405
     :cond_4e
     const/4 v2, 0x0
 
     goto :goto_37
 
-    .line 392
+    .line 407
     :catch_50
     move-exception v2
 

@@ -35,15 +35,15 @@
     .registers 3
 
     .prologue
-    .line 145
+    .line 148
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 139
+    .line 142
     const-wide/high16 v0, 0x3ff0000000000000L    # 1.0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiModel$CycleSpec;->sigma:D
 
-    .line 145
+    .line 148
     return-void
 .end method
 
@@ -51,30 +51,30 @@
     .registers 10
 
     .prologue
-    .line 147
+    .line 150
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 139
+    .line 142
     const-wide/high16 v0, 0x3ff0000000000000L    # 1.0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiModel$CycleSpec;->sigma:D
 
-    .line 148
+    .line 151
     iput p1, p0, Lcom/isaigu/gymapp/ai/AiModel$CycleSpec;->hz:I
 
-    .line 149
+    .line 152
     iput p2, p0, Lcom/isaigu/gymapp/ai/AiModel$CycleSpec;->pwUs:I
 
-    .line 150
+    .line 153
     iput p3, p0, Lcom/isaigu/gymapp/ai/AiModel$CycleSpec;->onS:I
 
-    .line 151
+    .line 154
     iput p4, p0, Lcom/isaigu/gymapp/ai/AiModel$CycleSpec;->offS:I
 
-    .line 152
+    .line 155
     iput-wide p5, p0, Lcom/isaigu/gymapp/ai/AiModel$CycleSpec;->sigma:D
 
-    .line 153
+    .line 156
     return-void
 .end method
 
@@ -84,7 +84,7 @@
     .registers 9
 
     .prologue
-    .line 156
+    .line 159
     new-instance v1, Lcom/isaigu/gymapp/ai/AiModel$CycleSpec;
 
     iget v2, p0, Lcom/isaigu/gymapp/ai/AiModel$CycleSpec;->hz:I
@@ -99,17 +99,17 @@
 
     invoke-direct/range {v1 .. v7}, Lcom/isaigu/gymapp/ai/AiModel$CycleSpec;-><init>(IIIID)V
 
-    .line 157
+    .line 160
     iget v0, p0, Lcom/isaigu/gymapp/ai/AiModel$CycleSpec;->pauseHz:I
 
     iput v0, v1, Lcom/isaigu/gymapp/ai/AiModel$CycleSpec;->pauseHz:I
 
-    .line 158
+    .line 161
     iget-wide v2, p0, Lcom/isaigu/gymapp/ai/AiModel$CycleSpec;->pauseSigma:D
 
     iput-wide v2, v1, Lcom/isaigu/gymapp/ai/AiModel$CycleSpec;->pauseSigma:D
 
-    .line 159
+    .line 162
     return-object v1
 .end method
 
@@ -117,7 +117,7 @@
     .registers 5
 
     .prologue
-    .line 163
+    .line 166
     iget v0, p0, Lcom/isaigu/gymapp/ai/AiModel$CycleSpec;->pauseHz:I
 
     if-lez v0, :cond_12
@@ -149,7 +149,7 @@
     .registers 3
 
     .prologue
-    .line 167
+    .line 170
     iget v0, p0, Lcom/isaigu/gymapp/ai/AiModel$CycleSpec;->hz:I
 
     const/16 v1, 0x14

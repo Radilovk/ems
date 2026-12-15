@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 1018
+    .line 1022
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/AiUi$8$1;->this$0:Lcom/isaigu/gymapp/ai/AiUi$8;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,13 +40,13 @@
     .registers 3
 
     .prologue
-    .line 1021
+    .line 1025
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/AiSession;->startCalibrationStim(Landroid/content/Context;)V
 
-    .line 1022
+    .line 1026
     return-void
 .end method

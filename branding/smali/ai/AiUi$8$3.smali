@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 1042
+    .line 1046
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/AiUi$8$3;->this$0:Lcom/isaigu/gymapp/ai/AiUi$8;
 
     iput p2, p0, Lcom/isaigu/gymapp/ai/AiUi$8$3;->val$d:I
@@ -49,11 +49,11 @@
     .registers 3
 
     .prologue
-    .line 1045
+    .line 1049
     iget v0, p0, Lcom/isaigu/gymapp/ai/AiUi$8$3;->val$d:I
 
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/AiSession;->adjustCalibration(I)V
 
-    .line 1046
+    .line 1050
     return-void
 .end method

@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 285
+    .line 286
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,45 +34,45 @@
     .registers 4
 
     .prologue
-    .line 288
+    .line 289
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiSession;->getStage()Lcom/isaigu/gymapp/ai/AiSession$Stage;
 
     move-result-object v0
 
-    .line 289
+    .line 290
     sget-object v1, Lcom/isaigu/gymapp/ai/AiSession$Stage;->RUNNING:Lcom/isaigu/gymapp/ai/AiSession$Stage;
 
     if-ne v0, v1, :cond_c
 
-    .line 291
+    .line 292
     # invokes: Lcom/isaigu/gymapp/ai/AiUi;->dismiss()V
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiUi;->access$000()V
 
-    .line 301
+    .line 302
     :goto_b
     return-void
 
-    .line 294
+    .line 295
     :cond_c
     sget-object v1, Lcom/isaigu/gymapp/ai/AiSession$Stage;->REPORT:Lcom/isaigu/gymapp/ai/AiSession$Stage;
 
     if-ne v0, v1, :cond_14
 
-    .line 295
+    .line 296
     # invokes: Lcom/isaigu/gymapp/ai/AiUi;->closeReport()V
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiUi;->access$100()V
 
     goto :goto_b
 
-    .line 298
+    .line 299
     :cond_14
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiSession;->close()V
 
-    .line 299
+    .line 300
     # invokes: Lcom/isaigu/gymapp/ai/AiUi;->dismiss()V
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiUi;->access$000()V
 
-    .line 300
+    .line 301
     # invokes: Lcom/isaigu/gymapp/ai/AiUi;->styleSideButton()V
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiUi;->access$200()V
 

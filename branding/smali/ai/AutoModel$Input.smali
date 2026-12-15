@@ -77,6 +77,19 @@
 
 .field public operator:Lcom/isaigu/gymapp/ai/AiModel$Operator;
 
+.field public phoneHints:Ljava/util/Set;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Set",
+            "<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public phoneLine:Ljava/lang/String;
+
 .field public programId:Ljava/lang/String;
 
 .field public readiness:D
@@ -232,6 +245,18 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoModel$Input;->today:Ljava/util/Set;
 
+    .line 131
+    new-instance v0, Ljava/util/HashSet;
+
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+
+    iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoModel$Input;->phoneHints:Ljava/util/Set;
+
+    .line 132
+    const-string v0, ""
+
+    iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoModel$Input;->phoneLine:Ljava/lang/String;
+
     return-void
 .end method
 
@@ -241,19 +266,19 @@
     .registers 5
 
     .prologue
-    .line 139
+    .line 142
     iget v0, p0, Lcom/isaigu/gymapp/ai/AutoModel$Input;->heightCm:I
 
     if-gtz v0, :cond_7
 
-    .line 140
+    .line 143
     const-wide/16 v0, 0x0
 
-    .line 143
+    .line 146
     :goto_6
     return-wide v0
 
-    .line 142
+    .line 145
     :cond_7
     iget v0, p0, Lcom/isaigu/gymapp/ai/AutoModel$Input;->heightCm:I
 
@@ -263,7 +288,7 @@
 
     div-double/2addr v0, v2
 
-    .line 143
+    .line 146
     iget-wide v2, p0, Lcom/isaigu/gymapp/ai/AutoModel$Input;->weightKg:D
 
     mul-double/2addr v0, v0
@@ -277,7 +302,7 @@
     .registers 3
 
     .prologue
-    .line 147
+    .line 150
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoModel$Input;->operator:Lcom/isaigu/gymapp/ai/AiModel$Operator;
 
     sget-object v1, Lcom/isaigu/gymapp/ai/AiModel$Operator;->SELF:Lcom/isaigu/gymapp/ai/AiModel$Operator;

@@ -299,3 +299,8 @@ no spot fat reduction; drainage of a lymphoedema is not a Deep Wave claim (medic
 - **The movement follows the procedure** (`DwScreen.motion`): MICRO → fine fast ripples; CALM / the release →
   a wide band sinking slowly; WAVE / PUMP → a soft band rising; the rest (contractions) → an even veil that breathes
   with the envelope. Every band fades to clear and stays inside the muscle.
+
+### 1.1.669 — matte glare on the glass
+Owner: the shine was too white. Only the glare changed (`gen-deepwave-assets.py`, `glass()`): the top of the ramp is
+bluer (`top` 140,176,216), the specular add is off, and the ridge is dimmed only where the shading is at its top
+(the glare streaks). The relief, the muscle lines and the outline are as before. The same art is used by Focus.

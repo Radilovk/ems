@@ -23,7 +23,14 @@ No other foods (no fruit, meat, drinks — owner: nobody trains to burn an apple
 
 ## Alongside (rotate with the ladder)
 - Walking: "Колкото 1,5 км ходене" — personal: gross kcal per km for his weight; steps of 0.5 km.
-- Fat: "≈ 25 г мазнини" (net ÷ 7.7 kcal/g); month end: "Този месец: половин пакет масло 🧈" (250 g).
+- Body stores spent (owner: what part of HIS weight went, not "butter"): net energy split by fuel — fat share from the
+  intensity (%VO2max; high-frequency EMS mostly glycolytic, `AiEnergy` glycolytic share), the rest glycogen.
+  Fat tissue = fat kcal ÷ 7.7 kcal/g (adipose ≈ 85 % lipid, ≈ 10–15 % water — 7.7 already is per gram of tissue,
+  pure fat would be 9). Glycogen = carb kcal ÷ 4 kcal/g, each gram binds ≈ 3 g water (released, then excreted).
+  Note: "Тялото ти изразходва ≈ 200 г от запасите си — от тях 15 г мазнини" (example 300 net kcal, ~35 % fat).
+  Sweat (≈ heat share lost by evaporation ÷ 0.58 kcal/g) is the scale's drop right after, not stores — only in the end
+  summary: "На кантара ≈ −0,5 кг; водата се връща с пиенето, мазнините — не". With the XEMS scale before and after,
+  the measured drop replaces the estimate.
 - Muscles: "Всеки мускул вече се стегна 150 пъти" (impulse/pause cycles); "Краката свършиха работата си за днес ✓"
   (personal dose per channel).
 - Steadiness: "Трета тренировка тази седмица 💪", "Половината е зад теб", "2 минути до края", "Повече от миналия път ✓"

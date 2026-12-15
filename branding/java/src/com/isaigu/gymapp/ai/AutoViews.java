@@ -397,6 +397,32 @@ public final class AutoViews {
         private android.graphics.Shader pool;
         private float poolW, poolH;
         private final Paint poolPaint = new Paint();
+        private int poolLook = -1;
+        private final Paint haloPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Matrix haloM = new android.graphics.Matrix();
+        private final RectF haloR = new RectF();
+        private android.graphics.RadialGradient haloG;
+        private int haloCol;
+
+        /** An elliptic soft light / shade (colour → clear) at cx, cy, radii rx, ry, kept inside the view. */
+        private void halo(Canvas c, float cx, float cy, float rx, float ry, int col) {
+            rx = Math.min(rx, Math.min(cx, getWidth() - cx));
+            ry = Math.min(ry, Math.min(cy, getHeight() - cy));
+            if (rx <= 0 || ry <= 0) return;
+            if (haloG == null || haloCol != col) {
+                int half = (col & 0xFFFFFF) | (((col >>> 24) / 2) << 24);
+                haloG = new android.graphics.RadialGradient(0, 0, 1f, new int[]{col, half, col & 0xFFFFFF},
+                        new float[]{0f, 0.45f, 1f}, android.graphics.Shader.TileMode.CLAMP);
+                haloCol = col;
+            }
+            haloM.setScale(rx, ry);
+            haloM.postTranslate(cx, cy);
+            haloG.setLocalMatrix(haloM);
+            haloPaint.setShader(haloG);
+            haloR.set(cx - rx, cy - ry, cx + rx, cy + ry);
+            c.drawOval(haloR, haloPaint);
+            haloPaint.setShader(null);
+        }
         private boolean dirty = true;
         private boolean glowDirty = true;
         private boolean first = true;
@@ -854,14 +880,16 @@ public final class AutoViews {
                     repaint(f, f != null ? f.glow : null, true);
                 }
             }
-            // the glass figure wants a dark, neutral ground (owner, 1.1.652): a soft near-black pool behind the
-            // figures, fading out well inside the view's edges (the anthracite stays on the theme's own ground)
-            if (look == com.isaigu.gymapp.bodytech.FigureLook.GLASS && getWidth() > 0 && getHeight() > 0) {
+            // the ground under the figures, as on Deep Wave (owner, 1.1.661): anthracite stands in a soft wide light,
+            // glass in the mirror of it — a soft wide dark pool; both fade out well inside the view's edges
+            boolean glassLook = look == com.isaigu.gymapp.bodytech.FigureLook.GLASS;
+            if ((glassLook || XemsUi.dark) && getWidth() > 0 && getHeight() > 0) {
                 float w = getWidth(), h = getHeight();
-                if (pool == null || poolW != w || poolH != h) {
+                if (pool == null || poolW != w || poolH != h || poolLook != look) {
+                    int c0 = glassLook ? 0xC8000000 : 0x384D86C8;
                     android.graphics.RadialGradient g = new android.graphics.RadialGradient(0, 0, 1f,
-                            new int[]{0xB0020305, 0x80020305, 0x00020305}, new float[]{0f, 0.55f, 1f},
-                            android.graphics.Shader.TileMode.CLAMP);
+                            new int[]{c0, (c0 & 0xFFFFFF) | (((c0 >>> 24) / 2) << 24), c0 & 0xFFFFFF},
+                            new float[]{0f, 0.55f, 1f}, android.graphics.Shader.TileMode.CLAMP);
                     android.graphics.Matrix m = new android.graphics.Matrix();
                     m.setScale(w * 0.5f, h * 0.52f);
                     m.postTranslate(w / 2f, h / 2f);
@@ -869,9 +897,20 @@ public final class AutoViews {
                     pool = g;
                     poolW = w;
                     poolH = h;
+                    poolLook = look;
                 }
                 poolPaint.setShader(pool);
                 c.drawRect(0, 0, w, h, poolPaint);
+                for (int i = 0; i < 2; i++) {
+                    if (figs[i] == null || figs[i].art == null || !figRect(i, dst)) continue;
+                    if (glassLook) {
+                        halo(c, dst.centerX(), dst.top + dst.height() * 0.48f, dst.width() * 1.15f,
+                                dst.height() * 0.62f, 0x70000000);
+                    } else {
+                        halo(c, dst.centerX(), dst.top + dst.height() * 0.48f, dst.width() * 0.95f,
+                                dst.height() * 0.56f, 0x2C4D86C8);
+                    }
+                }
             }
             // the pulse: the working zones breathe between a faint and a strong glow
             double ph = (now % PULSE_MS) / (double) PULSE_MS;

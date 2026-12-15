@@ -199,3 +199,10 @@ Idea: the BodyTech mock-ups (landscape) — one client fills the place of the ro
   (`shadeOf`). `FocusBoard.BodyTap` asks `body.headTouch(e)` first.
 - 1.1.652: on glass a soft near-black pool is drawn behind the figures (`BodyHeat.pool`, fading out inside the view):
   a light figure wants a dark, neutral ground; the anthracite stays on the theme's ground.
+
+### The ground under the figures, as on Deep Wave (owner, 1.1.661)
+`AutoViews.BodyHeat` lays the same ground as Deep Wave under both materials (the 3 s head hold switches them):
+anthracite stands in a soft wide light (`0x384D86C8` pool over the panel + a `0x2C4D86C8` halo per figure, dark
+theme only), glass in its mirror — a soft wide dark pool (`0xC8000000` + a `0x70000000` halo per figure). Every
+halo is clamped inside the view (no hard edge). `SimFocusPick` shoots both: `focus-lock-picked` (glass) and
+`focus-lock-classic` (anthracite).

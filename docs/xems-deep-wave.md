@@ -259,6 +259,14 @@ smoothstep fall to zero) in `FigureLook.spotColor` — glass `0xB8000000` (dark)
 The earlier per-figure halos and the Backdrop's low-left glow are gone; the zones' colour breath stays. The 3 s hold
 on a figure's head switches material and spot on both screens (`FigureLook`, one global pref).
 
+### The wider spot (owner, 1.1.667)
+On Deep Wave the spot is drawn by the `Backdrop` (the whole page), not inside the figures' view, so it can reach
+past it: the figures' view publishes its window rect at layout (`Body.FIG`, `figShown`), the Backdrop draws
+`FigureLook.spotWide` over that rect grown 35 % of its width each side and 22 % of its height top and bottom.
+`spotWide`: superellipse p 2.4, a gaussian fall e^(−2.4·d²) eased to exactly zero over the last 40 % — a very slow
+blend with no rim. Colours `spotWideColor`: glass `0xD8000000`, anthracite `0x684D86C8`. The focus board keeps
+`FigureLook.spot`.
+
 ## Evidence (what the texts may claim)
 
 | Claim | Status | Source |

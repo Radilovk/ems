@@ -187,4 +187,32 @@ public final class FigureLook {
         }
         return Bitmap.createBitmap(px, sw, sh, Bitmap.Config.ARGB_8888);
     }
+
+    /** Deep Wave's wider spot (owner, 1.1.667): a little stronger, it spreads further. */
+    public static int spotWideColor(boolean glass) {
+        return glass ? 0xD8000000 : 0x684D86C8;
+    }
+
+    /**
+     * The wide spot: the same superellipse, but a very slow fall — a gaussian (e^(−2.4·d²)) eased to exactly zero
+     * over the last 40 % (smoothstep), so the light or shade melts into the ground with no visible rim.
+     */
+    public static Bitmap spotWide(int w, int h, int col) {
+        int sw = Math.max(16, w / 4), sh = Math.max(16, h / 4);
+        int a0 = col >>> 24, rgb = col & 0xFFFFFF;
+        float rx = sw * 0.5f, ry = sh * 0.5f, cx = sw / 2f, cy = sh * 0.5f;
+        double pw = 2.4;
+        int[] px = new int[sw * sh];
+        for (int y = 0; y < sh; y++) {
+            double py = Math.pow(Math.abs((y + 0.5f - cy) / ry), pw);
+            for (int x = 0; x < sw; x++) {
+                double nx = Math.abs((x + 0.5f - cx) / rx);
+                double d = Math.min(1, Math.pow(Math.pow(nx, pw) + py, 1.0 / pw));
+                double e = Math.max(0, Math.min(1, (d - 0.6) / 0.4));
+                double k = Math.exp(-2.4 * d * d) * (1 - e * e * (3 - 2 * e));
+                px[y * sw + x] = ((int) Math.round(a0 * k) << 24) | rgb;
+            }
+        }
+        return Bitmap.createBitmap(px, sw, sh, Bitmap.Config.ARGB_8888);
+    }
 }

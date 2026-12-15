@@ -289,6 +289,24 @@ final class DwArt {
          * anthracite → the brand's navy.
          */
         private int bgLook = -1;
+        static Backdrop live;
+        private final int[] winXY = new int[2];
+        private final RectF spotDst = new RectF();
+        private final Paint spotPaint = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG);
+        private Bitmap spot;
+        private int spotLook = -1, spotW, spotH;
+
+        @Override
+        protected void onAttachedToWindow() {
+            super.onAttachedToWindow();
+            live = this;
+        }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            super.onDetachedFromWindow();
+            if (live == this) live = null;
+        }
 
         @Override
         protected void onDraw(Canvas c) {
@@ -304,7 +322,22 @@ final class DwArt {
             }
             fill.setShader(bg);
             c.drawRect(0, 0, w, h, fill);
-            // the figures' own ground is the spot their view draws (FigureLook.spot), as on the focus board
+            // the figures' ground (owner, 1.1.667): the focus board's spot, wider here — it reaches past the figures'
+            // view (35 % of its width each side, 22 % of its height) and falls very slowly (FigureLook.spotWide)
+            if (Body.figShown && Body.FIG.width() > 0) {
+                getLocationInWindow(winXY);
+                float ex = Body.FIG.width() * 0.35f, ey = Body.FIG.height() * 0.22f;
+                spotDst.set(Body.FIG.left - winXY[0] - ex, Body.FIG.top - winXY[1] - ey,
+                        Body.FIG.right - winXY[0] + ex, Body.FIG.bottom - winXY[1] + ey);
+                int sw = Math.round(spotDst.width()), sh = Math.round(spotDst.height());
+                if (spot == null || spotLook != lk || spotW != sw || spotH != sh) {
+                    spot = FigureLook.spotWide(sw, sh, FigureLook.spotWideColor(glass));
+                    spotLook = lk;
+                    spotW = sw;
+                    spotH = sh;
+                }
+                c.drawBitmap(spot, null, spotDst, spotPaint);
+            }
             RadialGradient glow2 = new RadialGradient(w * 0.86f, h * 0.18f, Math.max(w, h) * 0.38f,
                     alpha(MAGENTA, glass ? 0x14 : 0x22), 0x00D61F8C, Shader.TileMode.CLAMP);
             fill.setShader(glow2);
@@ -593,10 +626,27 @@ final class DwArt {
             return o;
         }
 
-        private Bitmap spot;
-        private int spotLook = -1, spotW, spotH;
-        private final RectF spotDst = new RectF();
-        private final Paint spotPaint = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG);
+        /** Where the figures stand, in window px (for the Backdrop's spot); figShown = a Body is on screen. */
+        static final RectF FIG = new RectF();
+        static boolean figShown;
+        private final int[] winXY = new int[2];
+
+        @Override
+        protected void onDetachedFromWindow() {
+            super.onDetachedFromWindow();
+            figShown = false;
+        }
+
+        /** Publish the figures' place at layout, before any drawing (the Backdrop draws first). */
+        @Override
+        protected void onLayout(boolean changed, int l, int t, int r, int b) {
+            super.onLayout(changed, l, t, r, b);
+            getLocationInWindow(winXY);
+            FIG.set(winXY[0], winXY[1], winXY[0] + (r - l), winXY[1] + (b - t));
+            figShown = true;
+            if (Backdrop.live != null) Backdrop.live.invalidate();
+        }
+
         private final Paint haloPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final android.graphics.Matrix haloM = new android.graphics.Matrix();
         private android.graphics.RadialGradient haloG;
@@ -693,16 +743,13 @@ final class DwArt {
             float gap = w * 0.02f;
             float cellW = (w - gap) / 2f;
             boolean anim = false;
-            // the figures' ground: one soft spot over this view, the same as the focus board's (owner, 1.1.666)
-            boolean glassG = look == FigureLook.GLASS;
-            if (spot == null || spotLook != look || spotW != w || spotH != h) {
-                spot = FigureLook.spot(w, h, FigureLook.spotColor(glassG));
-                spotLook = look;
-                spotW = w;
-                spotH = h;
+            // the figures' ground is drawn by the Backdrop (wider than this view can hold): tell it where we are
+            getLocationInWindow(winXY);
+            if (FIG.left != winXY[0] || FIG.top != winXY[1] || FIG.width() != w || FIG.height() != h || !figShown) {
+                FIG.set(winXY[0], winXY[1], winXY[0] + w, winXY[1] + h);
+                figShown = true;
+                if (Backdrop.live != null) Backdrop.live.invalidate();
             }
-            spotDst.set(0, 0, w, h);
-            c.drawBitmap(spot, null, spotDst, spotPaint);
             for (int i = 0; i < 2; i++) {
                 Fig f = figs[i];
                 if (f == null || f.art == null) continue;

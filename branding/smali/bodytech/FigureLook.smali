@@ -476,6 +476,283 @@
     goto :goto_4
 .end method
 
+.method public static spotWide(III)Landroid/graphics/Bitmap;
+    .registers 35
+
+    .prologue
+    .line 201
+    const/16 v4, 0x10
+
+    div-int/lit8 v5, p0, 0x4
+
+    invoke-static {v4, v5}, Ljava/lang/Math;->max(II)I
+
+    move-result v6
+
+    const/16 v4, 0x10
+
+    div-int/lit8 v5, p1, 0x4
+
+    invoke-static {v4, v5}, Ljava/lang/Math;->max(II)I
+
+    move-result v7
+
+    .line 202
+    ushr-int/lit8 v8, p2, 0x18
+
+    const v4, 0xffffff
+
+    and-int v9, p2, v4
+
+    .line 203
+    int-to-float v4, v6
+
+    const/high16 v5, 0x3f000000    # 0.5f
+
+    mul-float v10, v4, v5
+
+    int-to-float v4, v7
+
+    const/high16 v5, 0x3f000000    # 0.5f
+
+    mul-float v11, v4, v5
+
+    int-to-float v4, v6
+
+    const/high16 v5, 0x40000000    # 2.0f
+
+    div-float v12, v4, v5
+
+    int-to-float v4, v7
+
+    const/high16 v5, 0x3f000000    # 0.5f
+
+    mul-float v13, v4, v5
+
+    .line 204
+    const-wide v14, 0x4003333333333333L    # 2.4
+
+    .line 205
+    mul-int v4, v6, v7
+
+    new-array v0, v4, [I
+
+    move-object/from16 v16, v0
+
+    .line 206
+    const/4 v4, 0x0
+
+    move v5, v4
+
+    :goto_38
+    if-ge v5, v7, :cond_dd
+
+    .line 207
+    int-to-float v4, v5
+
+    const/high16 v17, 0x3f000000    # 0.5f
+
+    add-float v4, v4, v17
+
+    sub-float/2addr v4, v13
+
+    div-float/2addr v4, v11
+
+    invoke-static {v4}, Ljava/lang/Math;->abs(F)F
+
+    move-result v4
+
+    float-to-double v0, v4
+
+    move-wide/from16 v18, v0
+
+    move-wide/from16 v0, v18
+
+    invoke-static {v0, v1, v14, v15}, Ljava/lang/Math;->pow(DD)D
+
+    move-result-wide v18
+
+    .line 208
+    const/4 v4, 0x0
+
+    :goto_4f
+    if-ge v4, v6, :cond_d8
+
+    .line 209
+    int-to-float v0, v4
+
+    move/from16 v17, v0
+
+    const/high16 v20, 0x3f000000    # 0.5f
+
+    add-float v17, v17, v20
+
+    sub-float v17, v17, v12
+
+    div-float v17, v17, v10
+
+    invoke-static/range {v17 .. v17}, Ljava/lang/Math;->abs(F)F
+
+    move-result v17
+
+    move/from16 v0, v17
+
+    float-to-double v0, v0
+
+    move-wide/from16 v20, v0
+
+    .line 210
+    const-wide/high16 v22, 0x3ff0000000000000L    # 1.0
+
+    move-wide/from16 v0, v20
+
+    invoke-static {v0, v1, v14, v15}, Ljava/lang/Math;->pow(DD)D
+
+    move-result-wide v20
+
+    add-double v20, v20, v18
+
+    const-wide/high16 v24, 0x3ff0000000000000L    # 1.0
+
+    div-double v24, v24, v14
+
+    move-wide/from16 v0, v20
+
+    move-wide/from16 v2, v24
+
+    invoke-static {v0, v1, v2, v3}, Ljava/lang/Math;->pow(DD)D
+
+    move-result-wide v20
+
+    move-wide/from16 v0, v22
+
+    move-wide/from16 v2, v20
+
+    invoke-static {v0, v1, v2, v3}, Ljava/lang/Math;->min(DD)D
+
+    move-result-wide v20
+
+    .line 211
+    const-wide/16 v22, 0x0
+
+    const-wide/high16 v24, 0x3ff0000000000000L    # 1.0
+
+    const-wide v26, 0x3fe3333333333333L    # 0.6
+
+    sub-double v26, v20, v26
+
+    const-wide v28, 0x3fd999999999999aL    # 0.4
+
+    div-double v26, v26, v28
+
+    invoke-static/range {v24 .. v27}, Ljava/lang/Math;->min(DD)D
+
+    move-result-wide v24
+
+    invoke-static/range {v22 .. v25}, Ljava/lang/Math;->max(DD)D
+
+    move-result-wide v22
+
+    .line 212
+    const-wide v24, -0x3ffccccccccccccdL    # -2.4
+
+    mul-double v24, v24, v20
+
+    mul-double v20, v20, v24
+
+    invoke-static/range {v20 .. v21}, Ljava/lang/Math;->exp(D)D
+
+    move-result-wide v20
+
+    const-wide/high16 v24, 0x3ff0000000000000L    # 1.0
+
+    mul-double v26, v22, v22
+
+    const-wide/high16 v28, 0x4008000000000000L    # 3.0
+
+    const-wide/high16 v30, 0x4000000000000000L    # 2.0
+
+    mul-double v22, v22, v30
+
+    sub-double v22, v28, v22
+
+    mul-double v22, v22, v26
+
+    sub-double v22, v24, v22
+
+    mul-double v20, v20, v22
+
+    .line 213
+    mul-int v17, v5, v6
+
+    add-int v17, v17, v4
+
+    int-to-double v0, v8
+
+    move-wide/from16 v22, v0
+
+    mul-double v20, v20, v22
+
+    invoke-static/range {v20 .. v21}, Ljava/lang/Math;->round(D)J
+
+    move-result-wide v20
+
+    move-wide/from16 v0, v20
+
+    long-to-int v0, v0
+
+    move/from16 v20, v0
+
+    shl-int/lit8 v20, v20, 0x18
+
+    or-int v20, v20, v9
+
+    aput v20, v16, v17
+
+    .line 208
+    add-int/lit8 v4, v4, 0x1
+
+    goto/16 :goto_4f
+
+    .line 206
+    :cond_d8
+    add-int/lit8 v4, v5, 0x1
+
+    move v5, v4
+
+    goto/16 :goto_38
+
+    .line 216
+    :cond_dd
+    sget-object v4, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+
+    move-object/from16 v0, v16
+
+    invoke-static {v0, v6, v7, v4}, Landroid/graphics/Bitmap;->createBitmap([IIILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+
+    move-result-object v4
+
+    return-object v4
+.end method
+
+.method public static spotWideColor(Z)I
+    .registers 2
+
+    .prologue
+    .line 193
+    if-eqz p0, :cond_5
+
+    const/high16 v0, -0x28000000
+
+    :goto_4
+    return v0
+
+    :cond_5
+    const v0, 0x684d86c8
+
+    goto :goto_4
+.end method
+
 .method public static toggle(Landroid/content/Context;)I
     .registers 5
 

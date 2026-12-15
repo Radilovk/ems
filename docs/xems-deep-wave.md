@@ -60,12 +60,52 @@ Rules (`DwModel.cycle / factor(kind, u, n, t)`; test: "never two zones at once",
 | Mode | Turn |
 |---|---|
 | rhythmic (FIRM, LIFT) | zone after zone, each its ON, gap between; round = max(n·(ON+gap), ON+OFF) |
-| pelvic cue (HOLD, QUICK) | the kind's own ON+OFF cycle, one zone per cycle |
+| pelvic cue (HOLD, QUICK) | the kind's own ON+OFF cycle; a set of `CUE_SET` 3 cycles per zone, then the next |
 | wave | zone after zone (ON 3.5 s + gap), then `WAVE_REST` 4.5 s |
-| steady (WAKE, PUMP, MICRO, CALM) | one zone: continuous; more: `BLOCK_S` 6 s per zone, soft edges 1 s |
+| steady (WAKE, PUMP, MICRO, CALM) | one zone: continuous; more: blocks per zone (WAKE 15 s, others 20 s), soft edges |
+
+Only the zones that are on take part: abdomen off ⇒ glutes ↔ thighs only (test).
+
+**Sets of several cycles per zone or one contraction each? (owner, 1.1.648)** Decided per kind by the dose:
+- where the zone **must rest** between contractions (FIRM, LIFT: rest ≥ 1–2 × work), a set of k contractions on one
+  zone leaves the suit idle in that zone's rests (the others may not fill them — that would be alternation again) ⇒
+  each zone gets **1/n** of the phase: LIFT 12 min, 3 zones = ~11 contractions per zone instead of ~30 with the same
+  rest; or shorter rests inside the set ⇒ Aussie fatigue, weaker contractions. So these alternate per contraction —
+  the other zones work exactly in this zone's rest (a travelling wave, no idle time).
+- where only **one zone works per cycle anyway** (pelvic cue kinds) or there is no rest (steady twitch / sensory
+  kinds), sets cost nothing ⇒ sets: 3 squeezes per zone (the client feels one place and follows it; fewer switches),
+  15–20 s blocks per zone (blood flow builds over 10–30 s of stimulation; fewer switches = calmer).
+- the wave stays a sweep (thighs → glutes → abdomen), the drainage direction.
 
 `BtTranslator.programOn(…, owned, …)`: the channels of the program keep its waveform while they rest (no waveform
 frames on every turn); a channel outside the program is put back as before.
+
+## Smooth wave (owner, 1.1.648)
+
+ZONES screen, row «Ход»: **〰 Плавна вълна** (default, `DwStore.smooth`) or **Стегнато** (the first design). Smooth =
+S-shaped ramps (half a cosine: no corner at the start or at the top) of **1–1.5 s** (owner's limit, test), the
+plateau kept or lengthened, the rest grown with it. Runner tick 150 ms (≈ 7–10 strength steps per ramp; one zone at a
+time ⇒ 1–2 strength frames per tick).
+
+| Kind | Firm: ON (ramp) / OFF | Smooth: ↑ · plateau · ↓ / OFF | Longest ON (`MAX_ON`) | Why that ceiling |
+|---|---|---|---|---|
+| FIRM tone, 1 kHz 50 Hz × 2 ms | 4 s (1) / 4 | 1 · 3 · 1 / 5 (1:1) | 7 s | tone = many medium reps |
+| LIFT strength, 1 kHz 50 Hz × 4 ms | 6 s (1.5) / 12 | 1.5 · 5 · 1 / 15 (1:2) | 10.5 s | kHz force fades past ~8 s at full; NMES strength protocols 5–10 s on, 1:2–1:3 |
+| WAVE drainage, 1 kHz 30 Hz × 4 ms | 3.5 s (0.8) | 1 · 2 · 1, then rest 4.5 | 6 s | plateau 1.5–6 s gives the same venous flow (Flodin 2023) |
+| HOLD pelvic slow, 1 kHz 20 Hz × 4 ms | 8 s (1.5) / 10 | 1.5 · 5 · 1 / 12 | 10 s | pelvic-floor holds ≤ 10 s; ES trials 5 s / 10 s |
+| QUICK pelvic fast, 1 kHz 50 Hz × 2 ms | 3 s (0.5) / 6 | 1 · 2 · 1 / 8 (1:2) | 5 s | fast fibres: short, brisk |
+| WAKE / PUMP / MICRO / CALM (twitch, sensory) | blocks 6 s (1) | blocks 1.5 · 4 · 1.5 | — | no sustained contraction |
+
+Does smooth cost the effect? Computed per program (plateau + ⅓ of the ramps = time near full strength, per zone):
+- **strength / tone (lift, shape, renew, flat, smooth's FIRM/LIFT): no** — ≈ 20 % fewer contractions but each longer:
+  **+12–18 %** time at full strength; ramps change comfort, not strength gain (NMES reviews recommend 1–3 s ramps;
+  Conley 2021: 2–3 s ramp, 1:2–1:3).
+- **drainage (WAVE): a little** — same plateau time, but the measured venous push is lower with a 1 s ramp than with
+  none (peak venous velocity +122 % vs +178 % at the stronger level, Flodin 2023; discomfort the same). Hence the
+  wave keeps the shortest ramp (1 s) and the screen suggests «Стегнато» for «Дренаж» if tolerated. The PUMP twitches
+  (no envelope) are untouched.
+- **pelvic floor: a little** — cycles 18 → 19.5 s (HOLD) and 9 → 12 s (QUICK): ≈ 10–14 % fewer squeezes; the fast
+  squeezes lose their brisk rise. The cue turns to «ОТПУСНИ» at the top of the smooth fall.
 
 ## Phase kinds
 
@@ -76,7 +116,7 @@ Aussie = a kHz sine carrier in short bursts (Ward). All working kinds: 1 kHz, 50
 | WAKE · Събуждане | 6 Hz × 4 ms | steady, ramp 4 s | twitches: warm-up, blood flow, skin impedance down |
 | FIRM · Стягане | 50 Hz × 2 ms | 4 s per zone (alone: 4 s / 4 s) | tetanic but comfortable (2 ms = Ward's comfort optimum): tone, type IIa |
 | LIFT · Лифт | 50 Hz × 4 ms | 6 s per zone, rest ≥ 12 s, ramp 1.5 s | max torque (4 ms = Ward's force optimum): type II, hypertrophy stimulus |
-| WAVE · Вълна | 30 Hz × 4 ms | thighs → glutes → abdomen, 3.5 s each + 0.5 s gap, rest 4.5 s | muscle pump in the drainage direction |
+| WAVE · Вълна | 30 Hz × 4 ms | thighs → glutes → abdomen, 3.5 s (smooth 4 s) each + 0.5 s gap, rest 4.5 s | muscle pump in the drainage direction |
 | PUMP · Помпа | 2 Hz × 4 ms | steady | venous / lymph pump with least fatigue |
 | MICRO · Микромасаж | 8 Hz × 4 ms | steady | biggest blood-flow rise from rhythmic stimulation; mechanical stimulus |
 | HOLD · Тазово дъно задържане | 20 Hz × 4 ms | 8 s / 10 s + cue | slow fibres (~70 % of the pelvic floor) through co-activation |

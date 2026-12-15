@@ -48,6 +48,12 @@ public class SimDeepWave {
         s.toZones();
         Ui.real(600);
         Ui.shot(Ui.root(act), "dw-3-zones");
+        s.prog = DwModel.byId("drain");
+        s.toZones();
+        Ui.real(600);
+        Ui.shot(Ui.root(act), "dw-3b-drain-zones");
+        s.prog = DwModel.PROGRAMS[0];
+        s.toZones();
         Ui.dump(top(), "dw-3-zones");
         // the run, without a suit: state set by hand
         s.run.mac = "C0:00:00:00:00:01";

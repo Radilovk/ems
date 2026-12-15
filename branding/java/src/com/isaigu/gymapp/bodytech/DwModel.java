@@ -102,18 +102,25 @@ public final class DwModel {
             return c + " · " + burstHz + " Hz × " + burstMs + " ms";
         }
 
-        /** The rhythm in words for the info sheet (zones unknown): every zone on. */
+        /** The rhythm in words for the info sheet (zones unknown): every zone on, firm. */
         public String rhythm() {
-            return rhythm(ZONES);
+            return rhythm(ZONES, false);
         }
 
-        /** The rhythm in words with n zones taking turns. */
         public String rhythm(int n) {
-            if (mode == WAVE_UP) return "вълна от коляното нагоре · " + fmt((float) cycle(id, n)) + " с";
-            if (mode == STEADY) return n <= 1 ? "непрекъснат ритъм" : "по " + fmt(BLOCK_S) + " с на зона, редуват се";
-            if (cue) return fmt(onS) + " с стягане · " + fmt(offS) + " с почивка" + (n > 1 ? " · зоните се редуват" : "");
-            return n <= 1 ? fmt(onS) + " с работа · " + fmt(offS) + " с почивка"
-                    : fmt(onS) + " с на зона · почивка " + fmt((float) (cycle(id, n) - onS)) + " с";
+            return rhythm(n, false);
+        }
+
+        /** The rhythm in words with n zones taking turns: "↑1,5 · 5 с · ↓1 · почивка 16 с". */
+        public String rhythm(int n, boolean smooth) {
+            float[] e = env(id, smooth);
+            float on = on(e);
+            String shape = smooth ? "↑" + fmt(e[0]) + " · " + fmt(e[1]) + " с · ↓" + fmt(e[2]) : fmt(on) + " с";
+            if (mode == WAVE_UP) return "вълна от коляното нагоре, " + shape + " на зона";
+            if (mode == STEADY) return n <= 1 ? "непрекъснат ритъм" : shape + " на зона, редуват се";
+            if (cue) return shape + " стягане · " + fmt(e[3]) + " с почивка" + (n > 1 ? " · по " + CUE_SET + " на зона" : "");
+            return n <= 1 ? shape + " · почивка " + fmt(e[3]) + " с"
+                    : shape + " на зона · почивка " + fmt((float) (cycle(id, n, smooth) - on)) + " с";
         }
     }
 
@@ -202,29 +209,98 @@ public final class DwModel {
 
     /** Between the end of one zone and the start of the next: nothing on (≥ 2 runner ticks; the BLE frames settle). */
     public static final float GAP_S = 0.5f;
-    /** Steady kinds with more zones: each zone this long (ramps inside), then the next. */
-    public static final float BLOCK_S = 6f, BLOCK_RAMP = 1f;
+    /** Firm shape: the soft edges of a steady kind's block (its length: {@link #SMOOTH_ENV}). */
+    public static final float BLOCK_RAMP = 1f;
+    /**
+     * Pelvic cue kinds: a zone keeps this many squeezes in a row, then the next zone (owner, 1.1.648: "several cycles
+     * of the abdomen, then several of the glutes"). The pelvic floor works in every cycle either way; a set lets the
+     * client feel and follow one place.
+     */
+    public static final int CUE_SET = 3;
     /** The wave: after the last zone, everything rests this long. */
     public static final float WAVE_REST = 4.5f;
 
-    /** One rotation of n zones, seconds (cue kinds: one cycle of the kind — a zone per cycle). */
-    public static double cycle(int kind, int n) {
+    // ------------------------------------------------------------------ the envelope: firm or smooth wave
+
+    /*
+     * Two shapes of one contraction (owner, 1.1.648 — docs/xems-deep-wave.md «Smooth wave»):
+     * - FIRM (the first design): straight ramps, as short as the kind wants (quick 0.5 s, wave 0.8 s, lift 1.5 s);
+     * - SMOOTH wave: S-shaped ramps (half a cosine — no corner at the start or the top) of 1–1.5 s, never longer
+     *   (owner's limit); the plateau is kept or lengthened so the work at full strength is not lost, and the rest
+     *   grows with it (strength 1:2, tone 1:1, pelvic ≈ 1:1.6).
+     * A ramp counts little as work (the force rises with the recruitment, most of it in the last third): the plateau
+     * is what trains. Ramps change comfort, not the strength gain (NMES reviews); the one place a ramp costs is the
+     * drainage pump — a 1 s ramp gave a smaller peak venous velocity than none (thigh NMES, Flodin 2023) — so the
+     * wave keeps the shortest ramp allowed (1 s).
+     */
+
+    /** {up, plateau, down, off} seconds of the smooth wave per kind; steady kinds: one block per zone, off unused. */
+    static final float[][] SMOOTH_ENV = {
+            {1.5f, 12f, 1.5f, 0f},      // WAKE   block 15 s per zone
+            {1f, 3f, 1f, 5f},           // FIRM   5 s on, 1:1
+            {1.5f, 5f, 1f, 15f},        // LIFT   7.5 s on, 1:2
+            {1f, 2f, 1f, 0f},           // WAVE   4 s per zone, then WAVE_REST
+            {1.5f, 17f, 1.5f, 0f},      // PUMP   block 20 s per zone
+            {1.5f, 17f, 1.5f, 0f},      // MICRO  block 20 s (the blood flow builds over 10–30 s)
+            {1.5f, 5f, 1f, 12f},        // HOLD   7.5 s on (slow fibres)
+            {1f, 2f, 1f, 8f},           // QUICK  4 s on, 1:2
+            {1.5f, 17f, 1.5f, 0f},      // CALM   block 20 s
+    };
+
+    /**
+     * The longest contraction (ramps included, seconds) a kind may ever have, by its goal — a hard ceiling for both
+     * shapes (test): strength (LIFT, 4 ms Aussie) 10.5 — past ~8 s at full strength the kHz force fades inside the
+     * contraction and the comfort goes; tone (FIRM) 7; drainage (WAVE) 6 — a longer squeeze adds nothing to the venous
+     * flow (plateau 1.5–6 s alike), it only delays the refill; pelvic slow (HOLD) 10 — pelvic-floor holds stop at
+     * 10 s; pelvic fast (QUICK) 5. Steady kinds: no contraction (twitches / sensory), their block is a turn, not a
+     * squeeze.
+     */
+    public static final float[] MAX_ON = {99f, 7f, 10.5f, 6f, 99f, 99f, 10f, 5f, 99f};
+
+    /** Smooth ramps stay within these (owner: 1–1.5 s). */
+    public static final float RAMP_MIN = 1f, RAMP_MAX = 1.5f;
+
+    /** {up, plateau, down, off} of a kind in this style (steady kinds: the block a zone gets when zones take turns). */
+    public static float[] env(int kind, boolean smooth) {
         Kind k = kind(kind);
+        if (smooth) return SMOOTH_ENV[k.id].clone();
+        if (k.mode == STEADY) {
+            float block = on(SMOOTH_ENV[k.id]);
+            return new float[]{BLOCK_RAMP, block - 2 * BLOCK_RAMP, BLOCK_RAMP, 0f};
+        }
+        float r = k.rampS * 2 > k.onS ? k.onS / 2f : k.rampS;
+        return new float[]{r, k.onS - 2 * r, r, k.offS};
+    }
+
+    /** ON seconds (ramps included) of an envelope. */
+    public static float on(float[] e) {
+        return e[0] + e[1] + e[2];
+    }
+
+    /** One rotation of n zones, seconds (cue kinds: one cycle of the kind — a zone per cycle). */
+    public static double cycle(int kind, int n, boolean smooth) {
+        Kind k = kind(kind);
+        float[] e = env(kind, smooth);
+        float on = on(e);
         if (n < 1) n = 1;
         switch (k.mode) {
             case STEADY:
-                return n == 1 ? BLOCK_S : n * (BLOCK_S + GAP_S);
+                return n == 1 ? on : n * (on + GAP_S);
             case WAVE_UP:
-                return n * (k.onS + GAP_S) + WAVE_REST;
+                return n * (on + GAP_S) + WAVE_REST;
             default:
-                if (k.cue) return k.onS + k.offS;
-                return Math.max(n * (k.onS + GAP_S), k.onS + k.offS);
+                if (k.cue) return on + e[3];
+                return Math.max(n * (on + GAP_S), on + e[3]);
         }
+    }
+
+    public static double cycle(int kind, int n) {
+        return cycle(kind, n, false);
     }
 
     /** The wave's cycle with every zone on. */
     public static float waveCycle() {
-        return (float) cycle(WAVE, ZONES);
+        return (float) cycle(WAVE, ZONES, false);
     }
 
     // ------------------------------------------------------------------ the programs
@@ -443,51 +519,76 @@ public final class DwModel {
 
     /** Envelope of one ON : OFF cycle at second c of it: 0..1 (straight ramps). */
     static float pulse(float onS, float rampS, double c) {
-        if (c < 0 || c >= onS) return 0f;
         float r = rampS * 2 > onS ? onS / 2f : rampS;
-        if (r <= 0) return 1f;
-        if (c < r) return (float) (c / r);
-        if (c > onS - r) return (float) ((onS - c) / r);
-        return 1f;
+        return shape(new float[]{r, onS - 2 * r, r, 0f}, c, false);
+    }
+
+    /** A ramp's share 0..1 at x of it: straight, or S-shaped (half a cosine: soft start, soft top). */
+    static float ramp(double x, boolean smooth) {
+        if (x <= 0) return 0f;
+        if (x >= 1) return 1f;
+        return smooth ? (float) (0.5 - 0.5 * Math.cos(Math.PI * x)) : (float) x;
+    }
+
+    /** One contraction {up, plateau, down} at second c of it. */
+    static float shape(float[] e, double c, boolean smooth) {
+        float on = on(e);
+        if (c < 0 || c >= on) return 0f;
+        if (c < e[0]) return ramp(c / e[0], smooth);
+        if (c < e[0] + e[1]) return 1f;
+        return e[2] > 0 ? ramp((on - c) / e[2], smooth) : 1f;
     }
 
     /**
      * Strength factor 0..1 of the u-th of n zones taking turns (u in {@link #WAVE_ORDER} order among the zones that
-     * are on) at second t of a phase of kind k. Never two zones above 0 at once (test). One zone: the kind's own
-     * rhythm (steady = a soft ramp, then on).
+     * are on) at second t of a phase of kind k, firm or smooth. Never two zones above 0 at once (test). One zone: the
+     * kind's own rhythm (steady = a soft ramp, then on).
      * <ul>
      * <li>rhythmic (FIRM, LIFT): zone after zone, each its ON, a {@link #GAP_S} between; the round is stretched to
      * the kind's ON + OFF so each zone rests at least its OFF;</li>
      * <li>pelvic (cue): the kind's own cycle, one zone per cycle (the client's squeeze keeps its rhythm);</li>
      * <li>wave: zone after zone from the knee up, then {@link #WAVE_REST};</li>
-     * <li>steady: blocks of {@link #BLOCK_S} per zone with soft edges.</li>
+     * <li>steady: blocks per zone with soft edges.</li>
      * </ul>
      */
-    public static float factor(int kind, int u, int n, double t) {
+    public static float factor(int kind, int u, int n, double t, boolean smooth) {
         Kind k = kind(kind);
         if (t < 0 || n < 1 || u < 0 || u >= n) return 0f;
-        double cyc = cycle(kind, n);
+        float[] e = env(kind, smooth);
+        float slot = on(e) + GAP_S;
+        double cyc = cycle(kind, n, smooth);
         switch (k.mode) {
             case STEADY:
-                if (n == 1) return k.rampS > 0 && t < k.rampS ? (float) (t / k.rampS) : 1f;
-                return pulse(BLOCK_S, BLOCK_RAMP, t % cyc - u * (BLOCK_S + GAP_S));
+                if (n == 1) {
+                    float r = smooth ? e[0] : k.rampS;
+                    return r > 0 && t < r ? ramp(t / r, smooth) : 1f;
+                }
+                return shape(e, t % cyc - u * slot, smooth);
             case WAVE_UP:
-                return pulse(k.onS, k.rampS, t % cyc - u * (k.onS + GAP_S));
+                return shape(e, t % cyc - u * slot, smooth);
             default:
-                if (k.cue) return ((long) (t / cyc)) % n == u ? pulse(k.onS, k.rampS, t % cyc) : 0f;
-                return pulse(k.onS, k.rampS, t % cyc - u * (k.onS + GAP_S));
+                if (k.cue) return ((long) (t / cyc) / CUE_SET) % n == u ? shape(e, t % cyc, smooth) : 0f;
+                return shape(e, t % cyc - u * slot, smooth);
         }
     }
 
-    /** {@link #factor(int, int, int, double)} for zone z, the zones on[] taking turns. */
-    public static float zoneFactor(int kind, int z, boolean[] on, double t) {
+    public static float factor(int kind, int u, int n, double t) {
+        return factor(kind, u, n, t, false);
+    }
+
+    /** {@link #factor(int, int, int, double, boolean)} for zone z, the zones on[] taking turns. */
+    public static float zoneFactor(int kind, int z, boolean[] on, double t, boolean smooth) {
         int u = -1, n = 0;
         for (int w : WAVE_ORDER) {
             if (!on[w]) continue;
             if (w == z) u = n;
             n++;
         }
-        return u < 0 ? 0f : factor(kind, u, n, t);
+        return u < 0 ? 0f : factor(kind, u, n, t, smooth);
+    }
+
+    public static float zoneFactor(int kind, int z, boolean[] on, double t) {
+        return zoneFactor(kind, z, on, t, false);
     }
 
     /** Zones on in on[]. */
@@ -497,20 +598,35 @@ public final class DwModel {
         return n;
     }
 
-    /** The cue for the client in a pelvic phase: true = squeeze now (rising or holding). */
-    public static boolean squeeze(int kind, double t) {
+    /** The cue for the client in a pelvic phase: true = squeeze now (rising or holding; release with the fall). */
+    public static boolean squeeze(int kind, double t, boolean smooth) {
         Kind k = kind(kind);
         if (!k.cue) return false;
-        double c = t % (k.onS + k.offS);
-        return c < k.onS - k.rampS * 0.5;
+        float[] e = env(kind, smooth);
+        double c = t % (on(e) + e[3]);
+        return c < cueEdge(e, smooth);
+    }
+
+    public static boolean squeeze(int kind, double t) {
+        return squeeze(kind, t, false);
+    }
+
+    /** Where the cue turns to "release": the firm shape halfway down its short fall, the smooth one at its top. */
+    static double cueEdge(float[] e, boolean smooth) {
+        return e[0] + e[1] + (smooth ? 0 : e[2] * 0.5);
     }
 
     /** Seconds to the next change of the cue (for "СТЕГНИ 3" / "ОТПУСНИ 6"). */
+    public static int cueLeft(int kind, double t, boolean smooth) {
+        float[] e = env(kind, smooth);
+        double cyc = on(e) + e[3];
+        double c = t % cyc;
+        double edge = cueEdge(e, smooth);
+        return (int) Math.ceil(c < edge ? edge - c : cyc - c);
+    }
+
     public static int cueLeft(int kind, double t) {
-        Kind k = kind(kind);
-        double c = t % (k.onS + k.offS);
-        double edge = k.onS - k.rampS * 0.5;
-        return (int) Math.ceil(c < edge ? edge - c : k.onS + k.offS - c);
+        return cueLeft(kind, t, false);
     }
 
     /** Strength % of a channel: the zone's level × factor × the channel's gain (0..300 %), 0..99. */

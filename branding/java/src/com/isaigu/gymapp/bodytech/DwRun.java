@@ -14,7 +14,7 @@ import android.os.SystemClock;
  */
 final class DwRun implements Runnable {
     static final int IDLE = 0, RUN = 1, PAUSE = 2, DONE = 3;
-    static final long TICK_MS = 200L, SOFT_MS = 2500L;
+    static final long TICK_MS = 150L, SOFT_MS = 2500L;
 
     String mac;
     final Handler handler = new Handler(Looper.getMainLooper());
@@ -43,6 +43,8 @@ final class DwRun implements Runnable {
     String error;
     boolean recorded;
     int wave = DwModel.SINE;
+    /** The smooth wave (DwModel «the envelope»). */
+    boolean smooth = true;
     private long last, softFrom;
     private boolean sentOff;
 
@@ -69,6 +71,7 @@ final class DwRun implements Runnable {
         recorded = false;
         error = null;
         wave = store.wave();
+        smooth = store.smooth();
     }
 
     // ------------------------------------------------------------------ zones ↔ channels
@@ -259,7 +262,7 @@ final class DwRun implements Runnable {
         double t = elapsed - phaseStart;
         float soft = Math.min(1f, (now - softFrom) / (float) SOFT_MS);
         // one zone at a time (DwModel «one zone at a time»): the others are 0 → SEL off on the suit
-        for (int z = 0; z < DwModel.ZONES; z++) live[z] = zoneOn[z] ? DwModel.zoneFactor(k.id, z, zoneOn, t) * soft : 0f;
+        for (int z = 0; z < DwModel.ZONES; z++) live[z] = zoneOn[z] ? DwModel.zoneFactor(k.id, z, zoneOn, t, smooth) * soft : 0f;
         int any = 0, owned = 0;
         for (int ch = 1; ch <= BtSettings.CHANNELS; ch++) {
             pcts[ch] = 0;

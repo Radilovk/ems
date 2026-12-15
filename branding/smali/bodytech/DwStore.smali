@@ -1230,6 +1230,29 @@
     goto :goto_6
 .end method
 
+.method setSmooth(Z)V
+    .registers 4
+
+    .prologue
+    .line 189
+    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v1, "smooth"
+
+    invoke-interface {v0, v1, p1}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    .line 190
+    return-void
+.end method
+
 .method setWave(I)V
     .registers 4
 
@@ -1251,6 +1274,24 @@
 
     .line 181
     return-void
+.end method
+
+.method smooth()Z
+    .registers 4
+
+    .prologue
+    .line 185
+    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
+
+    const-string v1, "smooth"
+
+    const/4 v2, 0x1
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    return v0
 .end method
 
 .method wave()I

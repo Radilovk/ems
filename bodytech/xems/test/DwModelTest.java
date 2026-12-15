@@ -77,12 +77,14 @@ public class DwModelTest {
 
         // one zone at a time (owner 1.1.647): never two zones above 0, a gap between them, every zone works fully,
         // rests at least the kind's OFF; the order from the knee up
+        for (boolean sm : new boolean[]{false, true})
         for (int kd = 0; kd < DwModel.KINDS; kd++) {
             DwModel.Kind k = DwModel.kind(kd);
+            float[] e = DwModel.env(kd, sm);
             for (int n = 1; n <= DwModel.ZONES; n++) {
-                String w = k.name + " n=" + n;
-                double cyc = DwModel.cycle(kd, n);
-                int span = k.cue ? n : 1;                       // cue kinds: one zone per cycle
+                String w = k.name + (sm ? " smooth" : " firm") + " n=" + n;
+                double cyc = DwModel.cycle(kd, n, sm);
+                int span = k.cue ? n * DwModel.CUE_SET : 1;     // cue kinds: a set of cycles per zone
                 float[] best = new float[n];
                 double[] firstOn = new double[n];
                 java.util.Arrays.fill(firstOn, -1);
@@ -94,7 +96,7 @@ public class DwModelTest {
                 for (double t = 0; t < cyc * span; t += 0.01) {
                     int lit = 0, who = -1;
                     for (int u = 0; u < n; u++) {
-                        float f = DwModel.factor(kd, u, n, t);
+                        float f = DwModel.factor(kd, u, n, t, sm);
                         if (f > best[u]) best[u] = f;
                         if (f > 0) {
                             lit++;
@@ -118,11 +120,61 @@ public class DwModelTest {
                     if (k.mode == DwModel.TOGETHER && n > 1) {
                         double on = onTicks[u] * 0.01 / (k.cue ? 1 : 1);
                         double rest = cyc * span - on;
-                        eq(w + " zone " + u + " rests ≥ OFF", true, rest >= k.offS - 0.05);
+                        eq(w + " zone " + u + " rests ≥ OFF", true, rest >= e[3] - 0.05);
                     }
                 }
             }
         }
+        // the smooth wave: ramps 1–1.5 s (owner's limit), S-shaped (no jump), the plateau never shorter than firm's,
+        // the work : rest of the goal kept (strength 1:2, tone 1:1)
+        for (int kd = 0; kd < DwModel.KINDS; kd++) {
+            DwModel.Kind k = DwModel.kind(kd);
+            float[] sm = DwModel.env(kd, true), fm = DwModel.env(kd, false);
+            String w = "smooth " + k.name;
+            eq(w + " ramp up 1–1.5", true, sm[0] >= DwModel.RAMP_MIN && sm[0] <= DwModel.RAMP_MAX);
+            eq(w + " ramp down 1–1.5", true, sm[2] >= DwModel.RAMP_MIN && sm[2] <= DwModel.RAMP_MAX);
+            if (k.mode != DwModel.STEADY) eq(w + " plateau ≥ firm's", true, sm[1] >= fm[1] - 0.01f);
+            float prev = 0f, jump = 0f;
+            for (double t = 0; t < DwModel.on(sm) + 0.2; t += 0.01) {
+                float f = DwModel.shape(sm, t, true);
+                jump = Math.max(jump, Math.abs(f - prev));
+                prev = f;
+            }
+            eq(w + " no jump (S-shaped)", true, jump < 0.03f);
+            eq(w + " soft start (S below straight)", true, DwModel.shape(sm, sm[0] * 0.2, true) < 0.2f);
+        }
+        for (int kd = 0; kd < DwModel.KINDS; kd++) {
+            for (boolean sm : new boolean[]{false, true}) {
+                eq(DwModel.kind(kd).name + (sm ? " smooth" : " firm") + " ≤ the goal's longest contraction", true,
+                        DwModel.on(DwModel.env(kd, sm)) <= DwModel.MAX_ON[kd]);
+            }
+        }
+        // pelvic sets: CUE_SET squeezes on one zone, then the next; one zone on: always it
+        double hc = DwModel.cycle(DwModel.HOLD, 2, true);
+        boolean[] ag = {true, true, false};
+        for (int c = 0; c < 2 * DwModel.CUE_SET; c++) {
+            int want = c < DwModel.CUE_SET ? DwModel.GLUTES : DwModel.ABS;   // from the knee up: glutes, then abdomen
+            eq("pelvic set: cycle " + c, true, DwModel.zoneFactor(DwModel.HOLD, want, ag, c * hc + 3, true) > 0.9f);
+        }
+        boolean[] g = {false, true, false};
+        eq("one zone: every cycle", true, DwModel.zoneFactor(DwModel.HOLD, DwModel.GLUTES, g, 4 * hc + 3, true) > 0.9f);
+        // abdomen off: glutes ↔ thighs only, the abdomen never
+        boolean[] gt = {false, true, true};
+        for (double t = 0; t < 200; t += 0.25) {
+            if (DwModel.zoneFactor(DwModel.LIFT, DwModel.ABS, gt, t, true) > 0) {
+                eq("abdomen off never works", 0, 1);
+                break;
+            }
+        }
+        float[] lf = DwModel.env(DwModel.LIFT, true);
+        eq("smooth lift 1:2", true, lf[3] >= 2 * DwModel.on(lf) - 0.01f);
+        float[] fr = DwModel.env(DwModel.FIRM, true);
+        eq("smooth firm 1:1", true, fr[3] >= DwModel.on(fr) - 0.01f);
+        eq("smooth wave keeps the shortest ramp up", DwModel.RAMP_MIN, DwModel.env(DwModel.WAVE, true)[0]);
+        eq("smooth cue: release at the top", false, DwModel.squeeze(DwModel.HOLD, 6.6, true));
+        eq("smooth cue: squeeze while rising", true, DwModel.squeeze(DwModel.HOLD, 0.5, true));
+        eq("smooth rhythm text", "↑1,5 · 5 с · ↓1 на зона · почивка 16,5 с", DwModel.kind(DwModel.LIFT).rhythm(3, true));
+
         boolean[] all = {true, true, true};
         double tThigh = -1, tGlute = -1, tAbs = -1;
         for (double t = 0; t < DwModel.waveCycle(); t += 0.05) {

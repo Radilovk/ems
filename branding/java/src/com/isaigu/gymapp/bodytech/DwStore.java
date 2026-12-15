@@ -179,4 +179,13 @@ final class DwStore {
     void setWave(int w) {
         p.edit().putInt("wave", w).apply();
     }
+
+    /** The contraction's shape: the smooth wave (S-shaped ramps 1–1.5 s, default) or firm (short straight ramps). */
+    boolean smooth() {
+        return p.getBoolean("smooth", true);
+    }
+
+    void setSmooth(boolean on) {
+        p.edit().putBoolean("smooth", on).apply();
+    }
 }

@@ -299,7 +299,7 @@ public final class DwScreen {
                     on ? 0xFFFFFFFF : (done ? th.text : th.hint), on || done);
             p.setGravity(Gravity.CENTER);
             p.setPadding(dp(16), 0, dp(16), 0);
-            if (on) p.setBackground(gradient(dp(18), DwArt.CYAN, DwArt.mix(DwArt.CYAN, DwArt.MAGENTA, 0.6f)));
+            if (on) p.setBackground(XemsUi.rounded(th.card, dp(18), DwArt.alpha(th.text, 0x40), dp(1)));
             if (done && step < RUN) {
                 p.setOnClickListener(new Click(this, A_STEP, i));
                 XemsUi.pressable(p);
@@ -793,8 +793,11 @@ public final class DwScreen {
 
         ScrollView sc = new ScrollView(a);
         sc.setVerticalScrollBarEnabled(false);
+        sc.setFillViewport(true);
         LinearLayout right = XemsUi.vertical(a);
-        sc.addView(right);
+        right.setGravity(Gravity.CENTER_VERTICAL);
+        right.setPadding(0, 0, 0, dp(24));
+        sc.addView(right, new ScrollView.LayoutParams(-1, -1));
         right.addView(title("Зони · " + prog.name));
         int nz = 0;
         for (int z = 0; z < DwModel.ZONES; z++) if (prog.allowed[z]) nz++;
@@ -807,16 +810,17 @@ public final class DwScreen {
         boolean firstZ = true;
         for (int z = 0; z < DwModel.ZONES; z++) {
             if (!prog.allowed[z]) continue;      // a zone the program never uses is not shown at all
-            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, dp(96), 1f);
+            // one zone: a tile of a third's width, not a band across the column
+            LinearLayout.LayoutParams l = nz == 1 ? new LinearLayout.LayoutParams(dp(220), dp(96))
+                    : new LinearLayout.LayoutParams(0, dp(96), 1f);
             if (!firstZ) l.leftMargin = dp(10);
             firstZ = false;
             zr.addView(zoneToggle(z), l);
         }
         right.addView(zr);
         if (prog.postpartum) right.addView(postpartumCard(), XemsUi.matchWrap(a, 14));
-        right.addView(safetyCard(), XemsUi.matchWrap(a, 14));
-        right.addView(prepCard(), XemsUi.matchWrap(a, 14));
         right.addView(planCard(), XemsUi.matchWrap(a, 14));
+        right.addView(contraLine(), XemsUi.matchWrap(a, 12));
         LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(0, -1, 1.15f);
         rl.leftMargin = dp(28);
         row.addView(sc, rl);
@@ -830,8 +834,7 @@ public final class DwScreen {
             tr.setOnClickListener(new Click(this, A_TRAINING, 0));
             addButton(tr);
         }
-        boolean ok = uid > 0 && store.contraOk(uid);
-        TextView start = button(ok ? "▶  Старт" : "✓ Няма противопоказания · Старт", B_GO);
+        TextView start = button("▶  Старт", B_GO);
         start.setOnClickListener(new Click(this, A_START, 0));
         addButton(start);
         String block = blocker();
@@ -871,85 +874,6 @@ public final class DwScreen {
         TextView l = XemsUi.text(a, course + "  ·  " + prog.perWeek, 12, th.muted, false);
         l.setPadding(0, dp(6), 0, 0);
         c.addView(l);
-        return c;
-    }
-
-    /** The checks before the start (this visit only), tapped off by the trainer. */
-    final boolean[] prep = new boolean[3];
-    static final String[] PREP = {"Електродите са мокри", "Костюмът прилепва", "Легнал удобно"};
-    static final String[] PREP_WHY = {"сух електрод щипе и води слабо", "хлабав — токът не стига мускула",
-            "отпуснат мускул поема вълната"};
-
-    /** The main phase: the longest motor one (the one the client will feel most), else the longest. */
-    int mainPhase() {
-        int best = 0;
-        for (int i = 1; i < prog.ph.length; i++) {
-            boolean m = prog.ph[i].k().motor(), bm = prog.ph[best].k().motor();
-            if ((m && !bm) || (m == bm && prog.ph[i].minutes > prog.ph[best].minutes)) best = i;
-        }
-        return best;
-    }
-
-    /**
-     * «Преди старта»: the three physical checks and, per chosen zone, the level its main phase starts at
-     * (85 % of the remembered one — the same rule DwRun applies), so nothing surprises after ▶.
-     */
-    View prepCard() {
-        LinearLayout c = card();
-        int done = 0;
-        for (boolean b : prep) if (b) done++;
-        LinearLayout top = XemsUi.horizontal(a);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-        top.addView(XemsUi.text(a, "Преди старта", 15, th.text, true), new LinearLayout.LayoutParams(0, -2, 1f));
-        top.addView(XemsUi.text(a, done == prep.length ? "✓ готово" : done + " от " + prep.length, 12,
-                done == prep.length ? th.go : th.hint, true));
-        c.addView(top);
-        LinearLayout r = XemsUi.horizontal(a);
-        for (int i = 0; i < prep.length; i++) {
-            LinearLayout t = XemsUi.vertical(a);
-            t.setPadding(dp(12), dp(9), dp(10), dp(9));
-            t.setBackground(XemsUi.ripple(glass(14, prep[i], th.go), th.text, dp(14)));
-            t.addView(XemsUi.text(a, (prep[i] ? "✓ " : "○ ") + (i == 2 && female ? "Легнала удобно" : PREP[i]), 13, prep[i] ? th.text : th.muted, true));
-            TextView w = XemsUi.text(a, PREP_WHY[i], 11, th.hint, false);
-            w.setMaxLines(2);
-            w.setPadding(0, dp(3), 0, 0);
-            t.addView(w);
-            t.setOnClickListener(new Click(this, A_PREP, i));
-            XemsUi.pressable(t);
-            LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, -1, 1f);
-            if (i > 0) tl.leftMargin = dp(8);
-            r.addView(t, tl);
-        }
-        LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-1, -2);
-        rl.topMargin = dp(10);
-        c.addView(r, rl);
-
-        DwModel.Kind k = prog.ph[mainPhase()].k();
-        LinearLayout sr = XemsUi.horizontal(a);
-        sr.setGravity(Gravity.CENTER_VERTICAL);
-        sr.setPadding(0, dp(12), 0, 0);
-        sr.addView(XemsUi.text(a, "Начална сила · " + k.name, 12, th.muted, true));
-        boolean any = false, known = false;
-        for (int z = 0; z < DwModel.ZONES; z++) {
-            if (!run.zoneOn[z]) continue;
-            int rem = store.level(uid, k.id, z);
-            if (rem > 0) known = true;
-            int lv = DwModel.startLevel(rem, k.id);
-            View dot = new View(a);
-            dot.setBackground(XemsUi.rounded(zoneCol(), dp(4), 0, 0));
-            LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(8), dp(8));
-            dl.leftMargin = dp(any ? 14 : 12);
-            dl.rightMargin = dp(6);
-            sr.addView(dot, dl);
-            sr.addView(XemsUi.text(a, DwModel.ZONE[z] + " " + lv + " %", 13, th.text, true));
-            any = true;
-        }
-        if (!any) sr.addView(XemsUi.text(a, "  —  избери зона", 13, th.hint, false));
-        c.addView(sr);
-        TextView why = XemsUi.text(a, known ? "85 % от запомненото — вълната стъпва меко, после се вдига по усещането"
-                : "първи път — меко начало, после се вдига по усещането", 11, th.hint, false);
-        why.setPadding(0, dp(3), 0, 0);
-        c.addView(why);
         return c;
     }
 
@@ -1054,40 +978,17 @@ public final class DwScreen {
         return (w * 7 / 30) + " месеца";
     }
 
-    View safetyCard() {
-        LinearLayout c = card();
+    /** Contraindications as one quiet line (the start button itself confirms "none"); ⓘ opens the list. */
+    View contraLine() {
         boolean ok = uid > 0 && store.contraOk(uid);
-        LinearLayout top = XemsUi.horizontal(a);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-        String head = contraHit ? "⊘  Има противопоказание — днес без Deep Wave"
-                : (ok ? "✓  Без противопоказания · проверено " + day(store.contraAt(uid))
-                : "Има ли нещо от списъка на противопоказанията?");
-        TextView t = XemsUi.text(a, head, 15, contraHit ? th.danger : (ok ? th.go : th.text), true);
-        top.addView(t, new LinearLayout.LayoutParams(0, -2, 1f));
-        TextView list = pill("Списъкът  ⓘ", false, th.accent);
-        list.setOnClickListener(new Click(this, A_CONTRA_LIST, 0));
-        top.addView(list, new LinearLayout.LayoutParams(-2, dp(40)));
-        if (!ok && !contraHit) {
-            TextView hit = pill("Има", false, th.danger);
-            hit.setOnClickListener(new Click(this, A_CONTRA_HIT, 1));
-            LinearLayout.LayoutParams hl = new LinearLayout.LayoutParams(-2, dp(40));
-            hl.leftMargin = dp(8);
-            top.addView(hit, hl);
-        } else if (contraHit) {
-            TextView undo = pill("Грешка, няма", false, th.accent);
-            undo.setOnClickListener(new Click(this, A_CONTRA_HIT, 0));
-            LinearLayout.LayoutParams hl = new LinearLayout.LayoutParams(-2, dp(40));
-            hl.leftMargin = dp(8);
-            top.addView(undo, hl);
-        }
-        c.addView(top);
-        if (!ok && !contraHit) {
-            TextView s = XemsUi.text(a, "Пейсмейкър, бременност, епилепсия, тромбоза, онкология, метал в зоната… "
-                    + "Ако няма нищо — бутонът за старт го потвърждава.", 12, th.muted, false);
-            s.setPadding(0, dp(6), 0, 0);
-            c.addView(s);
-        }
-        return c;
+        String t = contraHit ? "⊘  Има противопоказание — днес без Deep Wave  ·  промени ⓘ"
+                : (ok ? "✓  Без противопоказания · проверено " + day(store.contraAt(uid)) + "  ⓘ"
+                : "Противопоказания  ⓘ   ·   „Старт“ потвърждава, че няма");
+        TextView l = XemsUi.text(a, t, 13, contraHit ? th.danger : (ok ? th.go : th.muted), false);
+        l.setPadding(dp(2), dp(6), 0, dp(6));
+        l.setOnClickListener(new Click(this, A_CONTRA_LIST, 0));
+        XemsUi.pressable(l);
+        return l;
     }
 
     LinearLayout card() {
@@ -1143,7 +1044,6 @@ public final class DwScreen {
     /** Into the zones step with the program's zones (a lock leaves its zone out). */
     void toZones() {
         run.load(prog, uid);
-        java.util.Arrays.fill(prep, false);
         for (int z = 0; z < DwModel.ZONES; z++) if (zoneLock(z) != null) run.zoneOn[z] = false;
         go(ZONES);
     }
@@ -1572,7 +1472,7 @@ public final class DwScreen {
     static final int A_CLOSE = 1, A_INFO = 2, A_STEP = 3, A_CLIENT = 4, A_GUEST = 5, A_LETTER = 6, A_PROG = 7,
             A_PROG_INFO = 8, A_NEXT = 9, A_ZONE = 10, A_START = 11, A_PAUSE = 12, A_RESUME = 13, A_SKIP = 14,
             A_STOP = 15, A_CONTRA_LIST = 16, A_CONTRA_HIT = 17, A_PP = 18, A_CS = 19, A_TRAINING = 21,
-            A_AGAIN = 22, A_CONTRA_OK = 23, A_FEEL = 25, A_PREP = 26;
+            A_AGAIN = 22, A_CONTRA_OK = 23, A_FEEL = 25;
 
     void act(int what, int arg, View v) {
         XemsUi.haptic(v);
@@ -1679,10 +1579,6 @@ public final class DwScreen {
                 } catch (Throwable t) {
                     XemsGuard.report("DwScreen.training", t);
                 }
-                break;
-            case A_PREP:
-                prep[arg] = !prep[arg];
-                go(ZONES);
                 break;
             case A_FEEL:
                 feel(arg);
@@ -1798,6 +1694,7 @@ public final class DwScreen {
     }
 
     void style(TextView b, int kind) {
+        b.setTag(kind);
         GradientDrawable g;
         int fg = 0xFFFFFFFF;
         switch (kind) {
@@ -1823,20 +1720,28 @@ public final class DwScreen {
         b.setBackground(XemsUi.ripple(g, fg, dp(28)));
     }
 
+    /** Off = a plain outlined button in hint text (not a faded copy of the coloured one). */
     void enable(TextView b, boolean on) {
         b.setEnabled(on);
-        b.setAlpha(on ? 1f : 0.4f);
+        b.setAlpha(1f);
+        if (on) {
+            Object k = b.getTag();
+            style(b, k instanceof Integer ? (Integer) k : B_GHOST);
+        } else {
+            b.setTextColor(th.hint);
+            b.setBackground(XemsUi.rounded(0x00000000, dp(28), th.stroke, dp(1.5f)));
+        }
     }
 
+    /** Accent fill: solid (owner: no shaded / gradient buttons in the app). {@code to} is ignored. */
     GradientDrawable gradient(float radius, int from, int to) {
-        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[]{from, to});
-        g.setCornerRadius(radius);
-        return g;
+        return XemsUi.rounded(from, radius, 0, 0);
     }
 
     GradientDrawable gradientOval(int from, int to) {
-        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{from, to});
+        GradientDrawable g = new GradientDrawable();
         g.setShape(GradientDrawable.OVAL);
+        g.setColor(from);
         return g;
     }
 
@@ -1844,9 +1749,9 @@ public final class DwScreen {
     GradientDrawable glass(int radiusDp, boolean on, int color) {
         GradientDrawable g;
         if (on) {
-            g = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                    new int[]{DwArt.alpha(color, th.dark ? 0x4A : 0x2E), DwArt.alpha(color, th.dark ? 0x14 : 0x0C)});
-            g.setStroke(dp(2), color);
+            g = new GradientDrawable();
+            g.setColor(DwArt.alpha(color, th.dark ? 0x22 : 0x16));     // an even tint, no shading
+            g.setStroke(dp(1.5f), color);
         } else {
             g = new GradientDrawable();
             g.setColor(th.card);

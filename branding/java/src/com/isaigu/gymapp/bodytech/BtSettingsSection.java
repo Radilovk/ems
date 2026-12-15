@@ -153,6 +153,13 @@ public final class BtSettingsSection {
                             + "с двоен импулс, Умна сесия или Авто таблетът отмерва както досега. Смяна на времената = "
                             + "~3 s зареждане в паузата.",
                     BtSettings.cycle(), new Cycle()), XemsUi.matchWrap(a, 16));
+            // Deep Wave's contraction shape (owner, 1.1.649): a tablet setting, not a choice on the procedure's page
+            DwStore dw = new DwStore(a);
+            sh.body.addView(XemsUi.toggleRow(a, "Deep Wave · плавна вълна",
+                    "Вкл: всяко стягане нараства и отслабва меко за 1–1,5 s (S-образно), задържането е по-дълго — "
+                            + "ефектът остава, усещането е по-приятно. Изкл: кратки прави рампи — най-силният тласък "
+                            + "за дренаж и по-бързи стягания за тазовото дъно, но по-рязко усещане.",
+                    dw.smooth(), new DwSmooth(dw)), XemsUi.matchWrap(a, 16));
             TextView more = XemsUi.chip(a, adv ? "Разширени ▴" : "Разширени ▾", adv, XemsUi.ACCENT);
             more.setOnClickListener(new Adv(this));
             LinearLayout.LayoutParams mp = XemsUi.matchWrap(a, 16);
@@ -377,6 +384,19 @@ public final class BtSettingsSection {
         public void onStep(int direction) {
             BtSettings.setGain(BtSettings.gain() + 5 * direction);
             sheet.render();
+        }
+    }
+
+    static final class DwSmooth implements XemsUi.OnToggle {
+        private final DwStore store;
+
+        DwSmooth(DwStore store) {
+            this.store = store;
+        }
+
+        @Override
+        public void onToggle(boolean on) {
+            store.setSmooth(on);
         }
     }
 

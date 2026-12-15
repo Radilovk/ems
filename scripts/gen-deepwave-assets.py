@@ -4,8 +4,8 @@ assets/xems/deepwave/:
 - logo.txt — the owner's vector logo (branding/deepwave/deep-wave-logo.svg: letters, two magenta arcs, cyan waves) as
   path data the app draws itself (bodytech/DwArt.Logo): crisp at any size, letters in the theme's colour, the waves
   can move. Line 1 "vb x y w h", then "<role> <d>" (L letters, A arcs, W waves); absolute M L C Q Z only.
-- <sex>_<side>-art.webp / -idx.webp — the hips band (abdomen to the knee) of the report's full-size body figures
-  (branding/report/session-report.html art-/fig-<key>): idx R = suit channel + 1 (2 abdomen, 3 front thigh,
+- <sex>_<side>-art.webp / -idx.webp — the report's full-size body figures, head to toe (owner, 1.1.649: the whole
+  figure, not the hips band) (branding/report/session-report.html art-/fig-<key>): idx R = suit channel + 1 (2 abdomen, 3 front thigh,
   9 glutes, 10 back thigh), B = coverage; R nearest, never blended.
 Run after the logo or the report's figures change.
 """
@@ -23,7 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "branding" / "deepwave"
 SRC = ROOT / "branding" / "report" / "session-report.html"
 KEYS = ("female_front", "female_back", "male_front", "male_back")
-TOP, BOTTOM = 0.235, 0.735          # share of the figure's height: the lower ribs (the whole abdomen) … below the knee
+TOP, BOTTOM = 0.0, 1.0             # share of the figure's height: the whole figure (owner, 1.1.649)
+ZONE_R = {2, 3, 9, 10}              # idx R of the abdomen, front thigh, glutes, back thigh
 ROLES = {"#0B2348": "L", "#FFFFFF": "L", "#D61F8C": "A", "#00AEEF": "W"}
 
 
@@ -57,6 +58,13 @@ def figures() -> None:
         idx = grab(html, "fig", key).convert("RGB")
         box = (0, round(art.height * TOP), art.width, round(art.height * BOTTOM))
         art.crop(box).save(OUT / f"{key}-art.webp", "WEBP", quality=90, method=6)
+        # only Deep Wave's zones stay in the map (the rest of the body is plain art): a smaller asset
+        keep = ZONE_R
+        px = idx.load()
+        for y in range(idx.height):
+            for x in range(idx.width):
+                if px[x, y][0] not in keep:
+                    px[x, y] = (0, 0, 0)
         idx.crop(box).save(OUT / f"{key}-idx.webp", "WEBP", lossless=True, method=6)
         print(f"{key}: {box[2]}×{box[3] - box[1]}")
 

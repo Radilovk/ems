@@ -36,13 +36,13 @@
     .registers 2
 
     .prologue
-    .line 1898
+    .line 1842
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1899
+    .line 1843
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$ByUse;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
-    .line 1900
+    .line 1844
     return-void
 .end method
 
@@ -52,7 +52,7 @@
     .registers 9
 
     .prologue
-    .line 1904
+    .line 1848
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$ByUse;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget-object v1, v0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
@@ -101,7 +101,7 @@
 
     move-result-wide v0
 
-    .line 1905
+    .line 1849
     cmp-long v4, v2, v0
 
     if-lez v4, :cond_36
@@ -130,7 +130,7 @@
     .registers 4
 
     .prologue
-    .line 1895
+    .line 1839
     check-cast p1, Ljava/lang/Integer;
 
     check-cast p2, Ljava/lang/Integer;

@@ -171,16 +171,18 @@ final class DwStore {
 
     // ------------------------------------------------------------------ the tablet's choice
 
-    /** Waveform of the kHz carrier: sine (the true Aussie current, default) or square (more charge, stronger). */
+    /**
+     * Waveform of the kHz carrier: always the sine (owner, 1.1.649). The Australian current is by definition a
+     * sinusoidal kHz carrier in short bursts (Ward); a square carrier is a different current, so there is no choice.
+     */
     int wave() {
-        return p.getInt("wave", DwModel.SINE);
+        return DwModel.SINE;
     }
 
-    void setWave(int w) {
-        p.edit().putInt("wave", w).apply();
-    }
-
-    /** The contraction's shape: the smooth wave (S-shaped ramps 1–1.5 s, default) or firm (short straight ramps). */
+    /**
+     * The contraction's shape: the smooth wave (S-shaped ramps 1–1.5 s, default) or firm (short straight ramps). A
+     * tablet setting (Settings → Костюм bodytech → «Deep Wave · плавна вълна», owner 1.1.649), not on the page.
+     */
     boolean smooth() {
         return p.getBoolean("smooth", true);
     }

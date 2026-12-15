@@ -38,7 +38,7 @@
     .registers 1
 
     .prologue
-    .line 40
+    .line 41
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -48,7 +48,7 @@
     .registers 1
 
     .prologue
-    .line 39
+    .line 40
     sget-object v0, Lcom/isaigu/gymapp/bodytech/DwArt;->logoPaths:[Landroid/graphics/Path;
 
     return-object v0
@@ -58,7 +58,7 @@
     .registers 1
 
     .prologue
-    .line 39
+    .line 40
     sget-object v0, Lcom/isaigu/gymapp/bodytech/DwArt;->logoBox:Landroid/graphics/RectF;
 
     return-object v0
@@ -68,7 +68,7 @@
     .registers 1
 
     .prologue
-    .line 39
+    .line 40
     sget-object v0, Lcom/isaigu/gymapp/bodytech/DwArt;->logoRoles:[C
 
     return-object v0
@@ -78,7 +78,7 @@
     .registers 4
 
     .prologue
-    .line 45
+    .line 46
     const v0, 0xffffff
 
     and-int/2addr v0, p0
@@ -102,7 +102,7 @@
 
     const/4 v2, 0x0
 
-    .line 112
+    .line 113
     const-class v4, Lcom/isaigu/gymapp/bodytech/DwArt;
 
     monitor-enter v4
@@ -116,13 +116,13 @@
 
     move v0, v1
 
-    .line 137
+    .line 138
     :goto_b
     monitor-exit v4
 
     return v0
 
-    .line 114
+    .line 115
     :cond_d
     :try_start_d
     invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
@@ -135,7 +135,7 @@
 
     move-result-object v0
 
-    .line 115
+    .line 116
     new-instance v5, Ljava/io/BufferedReader;
 
     new-instance v3, Ljava/io/InputStreamReader;
@@ -146,22 +146,22 @@
 
     invoke-direct {v5, v3}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
 
-    .line 116
+    .line 117
     new-instance v6, Ljava/util/ArrayList;
 
     invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
 
-    .line 117
+    .line 118
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 118
+    .line 119
     const/4 v0, 0x0
 
     move-object v3, v0
 
-    .line 120
+    .line 121
     :cond_2f
     :goto_2f
     invoke-virtual {v5}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
@@ -170,7 +170,7 @@
 
     if-eqz v0, :cond_90
 
-    .line 121
+    .line 122
     const-string v8, "vb "
 
     invoke-virtual {v0, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -179,7 +179,7 @@
 
     if-eqz v8, :cond_71
 
-    .line 122
+    .line 123
     const/4 v3, 0x3
 
     invoke-virtual {v0, v3}, Ljava/lang/String;->substring(I)Ljava/lang/String;
@@ -196,7 +196,7 @@
 
     move-result-object v3
 
-    .line 123
+    .line 124
     const/4 v0, 0x0
 
     aget-object v0, v3, v0
@@ -213,7 +213,7 @@
 
     move-result v9
 
-    .line 124
+    .line 125
     new-instance v0, Landroid/graphics/RectF;
 
     const/4 v10, 0x2
@@ -240,7 +240,7 @@
 
     move-object v3, v0
 
-    .line 125
+    .line 126
     goto :goto_2f
 
     :cond_71
@@ -250,7 +250,7 @@
 
     if-le v8, v12, :cond_2f
 
-    .line 126
+    .line 127
     const/4 v8, 0x0
 
     invoke-virtual {v0, v8}, Ljava/lang/String;->charAt(I)C
@@ -259,7 +259,7 @@
 
     invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 127
+    .line 128
     const/4 v8, 0x2
 
     invoke-virtual {v0, v8}, Ljava/lang/String;->substring(I)Ljava/lang/String;
@@ -274,20 +274,20 @@
 
     goto :goto_2f
 
-    .line 136
+    .line 137
     :catch_8c
     move-exception v0
 
     move v0, v2
 
-    .line 137
+    .line 138
     goto/16 :goto_b
 
-    .line 130
+    .line 131
     :cond_90
     invoke-virtual {v5}, Ljava/io/BufferedReader;->close()V
 
-    .line 131
+    .line 132
     if-eqz v3, :cond_9b
 
     invoke-interface {v6}, Ljava/util/List;->isEmpty()Z
@@ -301,7 +301,7 @@
 
     goto/16 :goto_b
 
-    .line 132
+    .line 133
     :cond_9e
     const/4 v0, 0x0
 
@@ -315,7 +315,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/bodytech/DwArt;->logoPaths:[Landroid/graphics/Path;
 
-    .line 133
+    .line 134
     invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
@@ -326,7 +326,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/bodytech/DwArt;->logoRoles:[C
 
-    .line 134
+    .line 135
     sput-object v3, Lcom/isaigu/gymapp/bodytech/DwArt;->logoBox:Landroid/graphics/RectF;
     :try_end_b5
     .catch Ljava/lang/Throwable; {:try_start_d .. :try_end_b5} :catch_8c
@@ -334,10 +334,10 @@
 
     move v0, v1
 
-    .line 135
+    .line 136
     goto/16 :goto_b
 
-    .line 112
+    .line 113
     :catchall_b8
     move-exception v0
 
@@ -354,14 +354,14 @@
 
     const/4 v0, 0x0
 
-    .line 49
+    .line 50
     cmpg-float v2, p2, v0
 
     if-gez v2, :cond_46
 
     move p2, v0
 
-    .line 50
+    .line 51
     :cond_8
     :goto_8
     shr-int/lit8 v0, p0, 0x10
@@ -376,7 +376,7 @@
 
     ushr-int/lit8 v3, p0, 0x18
 
-    .line 51
+    .line 52
     shr-int/lit8 v4, p1, 0x10
 
     and-int/lit16 v4, v4, 0xff
@@ -389,7 +389,7 @@
 
     ushr-int/lit8 v7, p1, 0x18
 
-    .line 52
+    .line 53
     int-to-float v8, v3
 
     sub-int v3, v7, v3
@@ -452,7 +452,7 @@
 
     return v0
 
-    .line 49
+    .line 50
     :cond_46
     cmpl-float v0, p2, v1
 
@@ -467,7 +467,7 @@
     .registers 7
 
     .prologue
-    .line 997
+    .line 1064
     const-wide v0, 0x3fd322d0e5604189L    # 0.299
 
     invoke-static {p0}, Landroid/graphics/Color;->red(I)I
@@ -506,7 +506,7 @@
 
     div-double/2addr v0, v2
 
-    .line 998
+    .line 1065
     const-wide v2, 0x3fe3d70a3d70a3d7L    # 0.62
 
     cmpl-double v0, v0, v2
@@ -528,36 +528,36 @@
     .registers 12
 
     .prologue
-    .line 143
+    .line 144
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
 
-    .line 144
+    .line 145
     const/4 v1, 0x6
 
     new-array v9, v1, [F
 
-    .line 145
+    .line 146
     const/4 v8, 0x0
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v10
 
-    .line 146
+    .line 147
     const/16 v7, 0x4d
 
-    .line 147
+    .line 148
     :goto_f
     if-ge v8, v10, :cond_e9
 
-    .line 148
+    .line 149
     invoke-virtual {p0, v8}, Ljava/lang/String;->charAt(I)C
 
     move-result v1
 
-    .line 149
+    .line 150
     const/16 v2, 0x5a
 
     if-eq v1, v2, :cond_1d
@@ -566,17 +566,17 @@
 
     if-ne v1, v2, :cond_23
 
-    .line 150
+    .line 151
     :cond_1d
     invoke-virtual {v0}, Landroid/graphics/Path;->close()V
 
-    .line 151
+    .line 152
     add-int/lit8 v8, v8, 0x1
 
-    .line 152
+    .line 153
     goto :goto_f
 
-    .line 154
+    .line 155
     :cond_23
     invoke-static {v1}, Ljava/lang/Character;->isLetter(C)Z
 
@@ -584,15 +584,15 @@
 
     if-eqz v2, :cond_2d
 
-    .line 156
+    .line 157
     add-int/lit8 v8, v8, 0x1
 
     move v7, v1
 
-    .line 157
+    .line 158
     goto :goto_f
 
-    .line 159
+    .line 160
     :cond_2d
     const/16 v2, 0x20
 
@@ -610,14 +610,14 @@
 
     if-ne v1, v2, :cond_40
 
-    .line 160
+    .line 161
     :cond_3d
     add-int/lit8 v8, v8, 0x1
 
-    .line 161
+    .line 162
     goto :goto_f
 
-    .line 163
+    .line 164
     :cond_40
     const/16 v1, 0x43
 
@@ -625,7 +625,7 @@
 
     const/4 v1, 0x6
 
-    .line 164
+    .line 165
     :goto_45
     const/4 v2, 0x0
 
@@ -636,7 +636,7 @@
 
     move v2, v8
 
-    .line 165
+    .line 166
     :goto_4a
     if-ge v2, v10, :cond_67
 
@@ -661,7 +661,7 @@
 
     goto :goto_4a
 
-    .line 163
+    .line 164
     :cond_5f
     const/16 v1, 0x51
 
@@ -676,7 +676,7 @@
 
     goto :goto_45
 
-    .line 167
+    .line 168
     :cond_67
     if-ge v2, v10, :cond_ea
 
@@ -699,7 +699,7 @@
     :cond_79
     add-int/lit8 v3, v2, 0x1
 
-    .line 168
+    .line 169
     :goto_7b
     if-ge v3, v10, :cond_92
 
@@ -726,7 +726,7 @@
 
     goto :goto_7b
 
-    .line 169
+    .line 170
     :cond_92
     if-le v3, v2, :cond_a3
 
@@ -741,7 +741,7 @@
     :goto_9c
     aput v2, v9, v4
 
-    .line 164
+    .line 165
     add-int/lit8 v2, v4, 0x1
 
     move v4, v2
@@ -750,17 +750,17 @@
 
     goto :goto_47
 
-    .line 169
+    .line 170
     :cond_a3
     const/4 v2, 0x0
 
     goto :goto_9c
 
-    .line 172
+    .line 173
     :cond_a5
     sparse-switch v7, :sswitch_data_ec
 
-    .line 184
+    .line 185
     const/4 v1, 0x0
 
     aget v1, v9, v1
@@ -776,10 +776,10 @@
     :goto_b2
     move v7, v1
 
-    .line 187
+    .line 188
     goto/16 :goto_f
 
-    .line 174
+    .line 175
     :sswitch_b5
     const/4 v1, 0x0
 
@@ -791,13 +791,13 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 175
+    .line 176
     const/16 v1, 0x4c
 
-    .line 176
+    .line 177
     goto :goto_b2
 
-    .line 178
+    .line 179
     :sswitch_c1
     const/4 v1, 0x0
 
@@ -827,10 +827,10 @@
 
     move v1, v7
 
-    .line 179
+    .line 180
     goto :goto_b2
 
-    .line 181
+    .line 182
     :sswitch_d8
     const/4 v1, 0x0
 
@@ -852,10 +852,10 @@
 
     move v1, v7
 
-    .line 182
+    .line 183
     goto :goto_b2
 
-    .line 188
+    .line 189
     :cond_e9
     return-object v0
 
@@ -864,7 +864,7 @@
 
     goto :goto_7b
 
-    .line 172
+    .line 173
     :sswitch_data_ec
     .sparse-switch
         0x43 -> :sswitch_c1

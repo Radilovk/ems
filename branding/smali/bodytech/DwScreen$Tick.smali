@@ -30,18 +30,18 @@
     .registers 3
 
     .prologue
-    .line 1833
+    .line 1777
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1830
+    .line 1774
     const-string v0, "?"
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Tick;->lastMac:Ljava/lang/String;
 
-    .line 1834
+    .line 1778
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Tick;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
-    .line 1835
+    .line 1779
     return-void
 .end method
 
@@ -53,7 +53,7 @@
     .prologue
     const/4 v2, 0x2
 
-    .line 1840
+    .line 1784
     :try_start_1
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Tick;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
@@ -77,18 +77,18 @@
 
     if-nez v0, :cond_18
 
-    .line 1851
+    .line 1795
     :cond_17
     :goto_17
     return-void
 
-    .line 1841
+    .line 1785
     :cond_18
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Tick;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->updateSuit()V
 
-    .line 1842
+    .line 1786
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Tick;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwScreen;->mac:Ljava/lang/String;
@@ -111,7 +111,7 @@
     :cond_2f
     const/4 v0, 0x1
 
-    .line 1843
+    .line 1787
     :goto_30
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Tick;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
@@ -119,14 +119,14 @@
 
     iput-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Tick;->lastMac:Ljava/lang/String;
 
-    .line 1844
+    .line 1788
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Tick;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget-boolean v1, v1, Lcom/isaigu/gymapp/bodytech/DwScreen;->training:Z
 
     iput-boolean v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Tick;->lastTraining:Z
 
-    .line 1845
+    .line 1789
     if-eqz v0, :cond_4a
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Tick;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
@@ -141,7 +141,7 @@
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->go(I)V
 
-    .line 1846
+    .line 1790
     :cond_4a
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Tick;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
@@ -165,7 +165,7 @@
     :try_end_5e
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_5e} :catch_77
 
-    .line 1850
+    .line 1794
     :cond_5e
     :goto_5e
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Tick;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
@@ -178,7 +178,7 @@
 
     goto :goto_17
 
-    .line 1842
+    .line 1786
     :cond_68
     :try_start_68
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Tick;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
@@ -202,11 +202,11 @@
 
     goto :goto_30
 
-    .line 1847
+    .line 1791
     :catch_77
     move-exception v0
 
-    .line 1848
+    .line 1792
     const-string v1, "DwScreen.tick"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V

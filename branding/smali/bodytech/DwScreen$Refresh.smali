@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 1812
+    .line 1756
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1813
+    .line 1757
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Refresh;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
-    .line 1814
+    .line 1758
     return-void
 .end method
 
@@ -42,7 +42,7 @@
     .registers 3
 
     .prologue
-    .line 1819
+    .line 1763
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Refresh;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
@@ -60,12 +60,12 @@
 
     if-nez v0, :cond_11
 
-    .line 1824
+    .line 1768
     :cond_10
     :goto_10
     return-void
 
-    .line 1820
+    .line 1764
     :cond_11
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Refresh;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
@@ -75,11 +75,11 @@
 
     goto :goto_10
 
-    .line 1821
+    .line 1765
     :catch_17
     move-exception v0
 
-    .line 1822
+    .line 1766
     const-string v1, "DwScreen.refresh"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V

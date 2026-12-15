@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 1984
+    .line 1928
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1985
+    .line 1929
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Done;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
-    .line 1986
+    .line 1930
     return-void
 .end method
 
@@ -42,7 +42,7 @@
     .registers 12
 
     .prologue
-    .line 1990
+    .line 1934
     const/4 v0, 0x0
 
     move v1, v0
@@ -52,7 +52,7 @@
 
     if-ge v1, v0, :cond_39
 
-    .line 1991
+    .line 1935
     iget-object v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->on:[Z
 
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Done;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
@@ -65,7 +65,7 @@
 
     aput-boolean v2, v0, v1
 
-    .line 1992
+    .line 1936
     iget-object v2, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->live:[F
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Done;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
@@ -101,20 +101,20 @@
     :goto_31
     aput v0, v2, v1
 
-    .line 1990
+    .line 1934
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0
 
     goto :goto_2
 
-    .line 1992
+    .line 1936
     :cond_37
     const/4 v0, 0x0
 
     goto :goto_31
 
-    .line 1994
+    .line 1938
     :cond_39
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Done;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
@@ -131,20 +131,20 @@
     :goto_45
     iput v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->color:I
 
-    .line 1995
+    .line 1939
     const/4 v0, 0x1
 
     iput-boolean v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->flow:Z
 
-    .line 1996
+    .line 1940
     const v0, 0x3e99999a    # 0.3f
 
     iput v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->speed:F
 
-    .line 1997
+    .line 1941
     return-void
 
-    .line 1994
+    .line 1938
     :cond_50
     const v0, -0xff5111
 

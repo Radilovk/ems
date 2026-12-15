@@ -1234,7 +1234,7 @@
     .registers 4
 
     .prologue
-    .line 189
+    .line 191
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -1249,30 +1249,7 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 190
-    return-void
-.end method
-
-.method setWave(I)V
-    .registers 4
-
-    .prologue
-    .line 180
-    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
-
-    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v0
-
-    const-string v1, "wave"
-
-    invoke-interface {v0, v1, p1}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
-
-    .line 181
+    .line 192
     return-void
 .end method
 
@@ -1280,7 +1257,7 @@
     .registers 4
 
     .prologue
-    .line 185
+    .line 187
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
     const-string v1, "smooth"
@@ -1295,19 +1272,11 @@
 .end method
 
 .method wave()I
-    .registers 4
+    .registers 2
 
     .prologue
-    .line 176
-    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
-
-    const-string v1, "wave"
-
-    const/4 v2, 0x1
-
-    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
-
-    move-result v0
+    .line 179
+    const/4 v0, 0x1
 
     return v0
 .end method

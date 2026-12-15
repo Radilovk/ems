@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 1915
+    .line 1859
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1916
+    .line 1860
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Preview;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
-    .line 1917
+    .line 1861
     return-void
 .end method
 
@@ -42,15 +42,15 @@
     .registers 16
 
     .prologue
-    .line 1921
+    .line 1865
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Preview;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget-object v7, v0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
-    .line 1922
+    .line 1866
     if-nez v7, :cond_51
 
-    .line 1923
+    .line 1867
     const/4 v0, 0x0
 
     :goto_7
@@ -58,14 +58,14 @@
 
     if-ge v0, v1, :cond_2b
 
-    .line 1924
+    .line 1868
     iget-object v1, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->on:[Z
 
     const/4 v2, 0x1
 
     aput-boolean v2, v1, v0
 
-    .line 1925
+    .line 1869
     iget-object v1, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->live:[F
 
     const v2, 0x3eb33333    # 0.35f
@@ -94,23 +94,23 @@
 
     aput v2, v1, v0
 
-    .line 1923
+    .line 1867
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_7
 
-    .line 1927
+    .line 1871
     :cond_2b
     const v0, -0xff5111
 
     iput v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->color:I
 
-    .line 1928
+    .line 1872
     const/4 v0, 0x1
 
     iput-boolean v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->flow:Z
 
-    .line 1929
+    .line 1873
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Preview;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwScreen;->strip:Lcom/isaigu/gymapp/bodytech/DwArt$Strip;
@@ -127,7 +127,7 @@
 
     if-eq v0, v1, :cond_50
 
-    .line 1930
+    .line 1874
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Preview;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwScreen;->strip:Lcom/isaigu/gymapp/bodytech/DwArt$Strip;
@@ -136,19 +136,19 @@
 
     iput v1, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->lit:I
 
-    .line 1931
+    .line 1875
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Preview;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwScreen;->strip:Lcom/isaigu/gymapp/bodytech/DwArt$Strip;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->invalidate()V
 
-    .line 1954
+    .line 1898
     :cond_50
     :goto_50
     return-void
 
-    .line 1936
+    .line 1880
     :cond_51
     const-wide/16 v0, 0x2ee0
 
@@ -164,7 +164,7 @@
 
     long-to-int v8, v0
 
-    .line 1937
+    .line 1881
     iget-object v0, v7, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->ph:[Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
 
     aget-object v0, v0, v8
@@ -173,7 +173,7 @@
 
     move-result-object v9
 
-    .line 1938
+    .line 1882
     const-wide/16 v0, 0x2ee0
 
     rem-long v0, p2, v0
@@ -184,12 +184,12 @@
 
     div-double v4, v0, v2
 
-    .line 1939
+    .line 1883
     const/4 v0, 0x3
 
     new-array v3, v0, [Z
 
-    .line 1940
+    .line 1884
     const/4 v0, 0x0
 
     move v1, v0
@@ -231,7 +231,7 @@
 
     goto :goto_86
 
-    .line 1941
+    .line 1885
     :cond_91
     const/4 v2, 0x0
 
@@ -240,7 +240,7 @@
 
     if-ge v2, v0, :cond_e4
 
-    .line 1942
+    .line 1886
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Preview;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget v0, v0, Lcom/isaigu/gymapp/bodytech/DwScreen;->step:I
@@ -257,13 +257,13 @@
 
     aget-boolean v0, v0, v2
 
-    .line 1943
+    .line 1887
     :goto_a4
     iget-object v1, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->on:[Z
 
     aput-boolean v0, v1, v2
 
-    .line 1944
+    .line 1888
     iget-object v6, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->locked:[Z
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Preview;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
@@ -287,7 +287,7 @@
     :goto_ba
     aput-boolean v1, v6, v2
 
-    .line 1945
+    .line 1889
     iget-object v10, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->live:[F
 
     if-eqz v0, :cond_e2
@@ -317,12 +317,12 @@
     :goto_d6
     aput v0, v10, v2
 
-    .line 1941
+    .line 1885
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_92
 
-    .line 1942
+    .line 1886
     :cond_db
     iget-object v0, v7, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->zones:[Z
 
@@ -330,30 +330,30 @@
 
     goto :goto_a4
 
-    .line 1944
+    .line 1888
     :cond_e0
     const/4 v1, 0x0
 
     goto :goto_ba
 
-    .line 1945
+    .line 1889
     :cond_e2
     const/4 v0, 0x0
 
     goto :goto_d6
 
-    .line 1947
+    .line 1891
     :cond_e4
     iget v0, v9, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->color:I
 
     iput v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->color:I
 
-    .line 1948
+    .line 1892
     const/4 v0, 0x1
 
     iput-boolean v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->flow:Z
 
-    .line 1949
+    .line 1893
     iget v0, v9, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->mode:I
 
     const/4 v1, 0x2
@@ -381,7 +381,7 @@
     :goto_100
     iput v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->speed:F
 
-    .line 1950
+    .line 1894
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Preview;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwScreen;->strip:Lcom/isaigu/gymapp/bodytech/DwArt$Strip;
@@ -396,14 +396,14 @@
 
     if-eq v0, v8, :cond_50
 
-    .line 1951
+    .line 1895
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Preview;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwScreen;->strip:Lcom/isaigu/gymapp/bodytech/DwArt$Strip;
 
     iput v8, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->lit:I
 
-    .line 1952
+    .line 1896
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Preview;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwScreen;->strip:Lcom/isaigu/gymapp/bodytech/DwArt$Strip;
@@ -412,7 +412,7 @@
 
     goto/16 :goto_50
 
-    .line 1949
+    .line 1893
     :cond_11f
     const/high16 v0, 0x3f000000    # 0.5f
 

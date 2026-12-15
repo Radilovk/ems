@@ -12,6 +12,7 @@ import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.RadialGradient;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
@@ -332,8 +333,22 @@ final class DwArt {
         void fill(Body.State s, long now);
     }
 
-    /** The hips band of the figures, front | back, each zone lit by its own state. */
+    /**
+     * The whole figures (owner, 1.1.649), front | back, each zone lit by its own state in the client's own gamut —
+     * the one the focus board, the report and the card use (AutoViews.bodyHeat): a woman's violet → magenta pink, a
+     * man's blue → cyan; brighter while the zone works.
+     */
     static final class Body extends View {
+        /** AutoViews.GAMUT_F / GAMUT_M, low end … the optimum (the colour of a zone at full work). */
+        static final int[] GAMUT_F = {0xFFC478FF, 0xFFFF3BD4};
+        static final int[] GAMUT_M = {0xFF7D96FF, 0xFF22E3FF};
+
+        /** A zone's colour on this figure at envelope lv (0 resting … 1 full), like AutoViews.bodyHeat(p ≤ 1). */
+        static int zoneColor(boolean female, float lv) {
+            int[] g = female ? GAMUT_F : GAMUT_M;
+            return mix(g[0], g[1], 0.35f + 0.65f * Math.max(0f, Math.min(1f, lv)));
+        }
+
         static final class State {
             final boolean[] on = new boolean[DwModel.ZONES];
             final boolean[] locked = new boolean[DwModel.ZONES];
@@ -348,9 +363,14 @@ final class DwArt {
 
         static final class Fig {
             Bitmap art;
-            /** Per zone: the mask (alpha = coverage) and its soft glow; null = the zone is not on this side. */
+            /**
+             * Per zone: the mask (alpha = coverage) and its soft glow, cut to the zone's box (image px, the glow's
+             * box {@code gbox} padded by its blur); null = the zone is not on this side.
+             */
             final Bitmap[] mask = new Bitmap[DwModel.ZONES];
             final Bitmap[] glow = new Bitmap[DwModel.ZONES];
+            final Rect[] box = new Rect[DwModel.ZONES];
+            final Rect[] gbox = new Rect[DwModel.ZONES];
             /** Zone + 1 of each idx pixel (hit test), the map's width. */
             byte[] map;
             int mw, mh;
@@ -365,10 +385,12 @@ final class DwArt {
         private final Paint pill = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint txt = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final RectF dst = new RectF();
+        private final RectF zd = new RectF();
         private final RectF r = new RectF();
         private final Matrix sm = new Matrix();
         private final float[] fx = new float[2], fy = new float[2], fs = new float[2];
         private String sexKey;
+        private boolean female = true;
         private Source source;
         private ZoneTap tap;
         boolean pills = true;
@@ -388,9 +410,22 @@ final class DwArt {
             String key = female ? "female" : "male";
             if (key.equals(sexKey)) return;
             sexKey = key;
-            figs[0] = load(getContext(), key + "_front");
-            figs[1] = load(getContext(), key + "_back");
+            this.female = female;
+            figs[0] = cached(getContext(), key + "_front");
+            figs[1] = cached(getContext(), key + "_back");
             invalidate();
+        }
+
+        /** The figures are big (head to toe): decoded once per side and shared by every screen. */
+        private static final java.util.HashMap<String, Fig> CACHE = new java.util.HashMap<String, Fig>();
+
+        static synchronized Fig cached(Context c, String key) {
+            Fig f = CACHE.get(key);
+            if (f == null || f.art == null) {
+                f = load(c, key);
+                if (f.art != null) CACHE.put(key, f);
+            }
+            return f;
         }
 
         void setSource(Source s) {
@@ -418,6 +453,11 @@ final class DwArt {
                 byte[][] cov = new byte[DwModel.ZONES][];
                 double[] sx = new double[DwModel.ZONES], sy = new double[DwModel.ZONES];
                 int[] sn = new int[DwModel.ZONES];
+                int[] x0 = new int[DwModel.ZONES], y0 = new int[DwModel.ZONES], x1 = new int[DwModel.ZONES], y1 = new int[DwModel.ZONES];
+                java.util.Arrays.fill(x0, Integer.MAX_VALUE);
+                java.util.Arrays.fill(y0, Integer.MAX_VALUE);
+                java.util.Arrays.fill(x1, -1);
+                java.util.Arrays.fill(y1, -1);
                 for (int i = 0; i < px.length; i++) {
                     int p = px[i];
                     int b = p & 0xFF;
@@ -427,16 +467,28 @@ final class DwArt {
                     if (cov[z] == null) cov[z] = new byte[w * h];
                     cov[z][i] = (byte) b;
                     f.map[i] = (byte) (z + 1);
-                    sx[z] += i % w;
-                    sy[z] += i / w;
+                    int x = i % w, y = i / w;
+                    sx[z] += x;
+                    sy[z] += y;
                     sn[z]++;
+                    if (x < x0[z]) x0[z] = x;
+                    if (x > x1[z]) x1[z] = x;
+                    if (y < y0[z]) y0[z] = y;
+                    if (y > y1[z]) y1[z] = y;
                 }
                 for (int z = 0; z < DwModel.ZONES; z++) {
                     if (cov[z] == null || sn[z] < 50) continue;
                     f.cx[z] = (float) (sx[z] / sn[z]);
                     f.cy[z] = (float) (sy[z] / sn[z]);
-                    f.mask[z] = alphaBitmap(cov[z], w, h);
-                    f.glow[z] = alphaBitmap(blur(cov[z], w, h, Math.max(4, w / 60)), w, h);
+                    int rad = Math.max(4, w / 60);
+                    Rect b = new Rect(x0[z], y0[z], x1[z] + 1, y1[z] + 1);
+                    Rect g = new Rect(Math.max(0, b.left - 2 * rad), Math.max(0, b.top - 2 * rad),
+                            Math.min(w, b.right + 2 * rad), Math.min(h, b.bottom + 2 * rad));
+                    f.box[z] = b;
+                    f.gbox[z] = g;
+                    f.mask[z] = alphaBitmap(cut(cov[z], w, b), b.width(), b.height());
+                    byte[] gc = cut(cov[z], w, g);
+                    f.glow[z] = alphaBitmap(blur(gc, g.width(), g.height(), rad), g.width(), g.height());
                 }
             } catch (Throwable t) {
                 com.isaigu.gymapp.widget.XemsGuard.report("DwArt.body", t);
@@ -450,6 +502,21 @@ final class DwArt {
             if (r == 9) return DwModel.GLUTES;
             if (r == 3 || r == 10) return DwModel.THIGHS;
             return -1;
+        }
+
+        /** The part {@code b} of a w-wide coverage map. */
+        static byte[] cut(byte[] a, int w, Rect b) {
+            byte[] o = new byte[b.width() * b.height()];
+            for (int y = 0; y < b.height(); y++) {
+                System.arraycopy(a, (b.top + y) * w + b.left, o, y * b.width(), b.width());
+            }
+            return o;
+        }
+
+        /** Where the image-px box {@code b} lands in the view, the figure drawn at {@code d} with scale {@code s}. */
+        private RectF at(RectF d, float s, Rect b) {
+            zd.set(d.left + b.left * s, d.top + b.top * s, d.left + b.right * s, d.top + b.bottom * s);
+            return zd;
         }
 
         static Bitmap alphaBitmap(byte[] a, int w, int h) {
@@ -535,20 +602,20 @@ final class DwArt {
                 for (int z = 0; z < DwModel.ZONES; z++) {
                     if (f.mask[z] == null) continue;
                     if (st.locked[z]) {
-                        tint(c, f.mask[z], dst, alpha(th.dark ? 0xFF000000 : 0xFFFFFFFF, 0x70), PorterDuff.Mode.SRC_ATOP);
+                        tint(c, f.mask[z], at(dst, s, f.box[z]), alpha(th.dark ? 0xFF000000 : 0xFFFFFFFF, 0x70), PorterDuff.Mode.SRC_ATOP);
                         continue;
                     }
                     if (!st.on[z]) continue;
                     float lv = st.live[z];
-                    int col = st.color;
+                    int col = zoneColor(female, lv);
                     // the zone itself: tinted, the muscle's shading kept (screen), stronger with the envelope
-                    int base = (int) (70 + 150 * lv);
-                    tint(c, f.mask[z], dst, alpha(col, base), PorterDuff.Mode.SCREEN);
+                    int base = (int) (90 + 140 * lv);
+                    tint(c, f.mask[z], at(dst, s, f.box[z]), alpha(col, base), PorterDuff.Mode.SCREEN);
                     // the soft glow around it
-                    if (lv > 0.02f) tint(c, f.glow[z], dst, alpha(col, (int) (40 + 140 * lv)), PorterDuff.Mode.SCREEN);
+                    if (lv > 0.02f) tint(c, f.glow[z], at(dst, s, f.gbox[z]), alpha(col, (int) (40 + 140 * lv)), PorterDuff.Mode.SCREEN);
                     // the rising band of light
                     if (st.flow) {
-                        flow(c, f.mask[z], dst, col, now, lv);
+                        flow(c, f.mask[z], at(dst, s, f.box[z]), dst, col, now, lv);
                         anim = true;
                     }
                 }
@@ -571,18 +638,18 @@ final class DwArt {
         }
 
         /** Bands of light rising through the zone (the wave's direction), stronger while it works. */
-        private void flow(Canvas c, Bitmap mask, RectF d, int col, long now, float lv) {
+        private void flow(Canvas c, Bitmap mask, RectF d, RectF fig, int col, long now, float lv) {
             int save = c.saveLayer(d, null);
             paint.setColorFilter(null);
             paint.setAlpha(255);
             c.drawBitmap(mask, null, d, paint);
-            float band = d.height() * 0.22f;
+            float band = fig.height() * 0.11f;
             LinearGradient g = new LinearGradient(0, 0, 0, band,
                     new int[]{0x00FFFFFF, alpha(mix(col, 0xFFFFFFFF, 0.55f), (int) (70 + 150 * lv)), 0x00FFFFFF},
                     new float[]{0f, 0.5f, 1f}, Shader.TileMode.MIRROR);
             float ph = ((now % 100000L) / 1000f * st.speed) % 1f;
             sm.reset();
-            sm.setTranslate(0, d.top - ph * band * 2);
+            sm.setTranslate(0, fig.top - ph * band * 2);
             g.setLocalMatrix(sm);
             paint.setShader(g);
             paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
@@ -614,7 +681,7 @@ final class DwArt {
                 c.drawRoundRect(r, ph / 2, ph / 2, pill);
                 pill.setStyle(Paint.Style.STROKE);
                 pill.setStrokeWidth(1.2f * dens);
-                pill.setColor(st.locked[z] ? th.hint : alpha(st.color, 0xCC));
+                pill.setColor(st.locked[z] ? th.hint : alpha(zoneColor(female, 1f), 0xCC));
                 c.drawRoundRect(r, ph / 2, ph / 2, pill);
                 txt.setColor(st.locked[z] ? th.hint : th.text);
                 c.drawText(s, x, y + 4.5f * dens, txt);

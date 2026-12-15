@@ -15,8 +15,8 @@ Test: `bash bodytech/xems/test/run.sh` (DwModelTest). Screens off-device: `sh to
 |---|---|
 | `DwModel` | pure model: zones, the 9 phase kinds, the 8 programs, envelopes, levels, postpartum / contraindication rules |
 | `DwRun` | the runner: every 200 ms the phase, each zone's factor → `BtBridge.program(...)` (held like a test: the suit stops 1.5 s after renewals stop) |
-| `DwStore` | prefs `xems_deepwave`, per client (uid ≤ 0 = guest, nothing kept): levels per kind × zone, sessions, contraindication answer (90 days), birth date / C-section, waveform |
-| `DwArt` | drawn parts: Theme, Logo (vector from `logo.txt`), Backdrop, Body (report figures, glowing zones), Ring, Meter, Glyph, Strip |
+| `DwStore` | prefs `xems_deepwave`, per client (uid ≤ 0 = guest, nothing kept): levels per kind × zone, sessions, contraindication answer (90 days), birth date / C-section, the tablet's «плавна вълна» (the waveform is always sine) |
+| `DwArt` | drawn parts: Theme, Logo (vector from `logo.txt`), Backdrop, Body (the report's figures head to toe, zones in the client's gamut), Ring, Meter, Glyph, Strip |
 | `DwScreen` | the page: header (logo, steps, client, suit, ⓘ, ✕), content, footer; steps CLIENT / GOAL / ZONES / RUN / DONE |
 
 ## The suit's limits (they shape the design)
@@ -82,7 +82,9 @@ frames on every turn); a channel outside the program is put back as before.
 
 ## Smooth wave (owner, 1.1.648)
 
-ZONES screen, row «Ход»: **〰 Плавна вълна** (default, `DwStore.smooth`) or **Стегнато** (the first design). Smooth =
+Settings → Костюм bodytech → toggle **«Deep Wave · плавна вълна»** (default on, `DwStore.smooth`; off = **стегнато**,
+the first design). Since 1.1.649 a tablet setting, not a row on the procedure's page (owner: settings belong in the
+settings menu). Smooth =
 S-shaped ramps (half a cosine: no corner at the start or at the top) of **1–1.5 s** (owner's limit, test), the
 plateau kept or lengthened, the rest grown with it. Runner tick 150 ms (≈ 7–10 strength steps per ramp; one zone at a
 time ⇒ 1–2 strength frames per tick).
@@ -102,7 +104,7 @@ Does smooth cost the effect? Computed per program (plateau + ⅓ of the ramps = 
   Conley 2021: 2–3 s ramp, 1:2–1:3).
 - **drainage (WAVE): a little** — same plateau time, but the measured venous push is lower with a 1 s ramp than with
   none (peak venous velocity +122 % vs +178 % at the stronger level, Flodin 2023; discomfort the same). Hence the
-  wave keeps the shortest ramp (1 s) and the screen suggests «Стегнато» for «Дренаж» if tolerated. The PUMP twitches
+  wave keeps the shortest ramp (1 s); the setting's text says «стегнато» pushes drainage a little harder. The PUMP twitches
   (no envelope) are untouched.
 - **pelvic floor: a little** — cycles 18 → 19.5 s (HOLD) and 9 → 12 s (QUICK): ≈ 10–14 % fewer squeezes; the fast
   squeezes lose their brisk rise. The cue turns to «ОТПУСНИ» at the top of the smooth fall.
@@ -110,6 +112,9 @@ Does smooth cost the effect? Computed per program (plateau + ⅓ of the ramps = 
 ## Phase kinds
 
 Aussie = a kHz sine carrier in short bursts (Ward). All working kinds: 1 kHz, 500 µs; calm: 4 kHz, 125 µs.
+**The waveform is fixed: sine** (owner, 1.1.649). The Australian current is by definition a sinusoidal medium-frequency
+carrier in short bursts; a square carrier would be a different current (more charge per phase, harsher), not a
+variant of it. So there is no sine / square choice anywhere (`DwStore.wave()` = `SINE`, `DwRun.wave` = `SINE`).
 
 | Kind | Bursts | Rhythm | Purpose |
 |---|---|---|---|
@@ -165,10 +170,15 @@ stretched abdomen after pregnancy / weight loss = **flat** (or **mama** when pos
 ## UI (landscape)
 
 - **CLIENT:** title, three facts (25 min · 3 zones · 8 goals), letter chips, client tiles (in a course first), guest.
-- **GOAL:** body preview (front + back, zones glow in the program's colour) + phase strip | 2 × 4 program cards
+- **Figures (owner, 1.1.649):** the whole body head to toe, front + back (`gen-deepwave-assets.py`, crop 0…1, the
+  idx keeps only the Deep Wave zones). Zones are painted in the **client's own gamut**, the one the focus board,
+  report and card use (`AutoViews.bodyHeat`): a woman's violet → magenta pink, a man's blue → cyan; brighter while
+  the zone works. The zone toggles, % pills and zone meters take the same colour (`DwScreen.zoneCol`). The phase
+  colours (ring, strip, cue) stay the program's own.
+- **GOAL:** body preview (front + back, zones glow while the preview cycles) + phase strip | 2 × 4 program cards
   (glyph, name, brand tag, result, zones, minutes, course progress). Hint: course step / rest.
 - **ZONES:** body (tap a zone) | 3 zone toggles (channels, last level) · postpartum card · safety card ·
-  waveform (sine Aussie / square stronger) · "Как минават N минути" strip. Start disabled with the reason in the hint.
+  "Как минават N минути" strip (no settings on the page: «плавна вълна» is in Settings, the waveform is fixed). Start disabled with the reason in the hint.
 - **RUN:** live body (only the zone whose turn it is lights, % pills) | ring (time left, phase arcs, breathing head, cue) +
   phase name / spec / feel | zone cards (level, meter, −/+; an off zone folds to one line, tap to add) + all zones;
   strip with progress; each zone card says "● работи сега" / "почива"; ⏭ next phase · ❚❚ / ▶ · ■.

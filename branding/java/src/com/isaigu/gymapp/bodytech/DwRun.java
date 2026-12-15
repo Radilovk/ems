@@ -70,7 +70,7 @@ final class DwRun implements Runnable {
         elapsed = 0;
         recorded = false;
         error = null;
-        wave = store.wave();
+        wave = DwModel.SINE;
         smooth = store.smooth();
     }
 

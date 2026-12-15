@@ -59,8 +59,6 @@
 
 .field static final A_SKIP:I = 0xe
 
-.field static final A_SMOOTH:I = 0x18
-
 .field static final A_START:I = 0xb
 
 .field static final A_STEP:I = 0x3
@@ -68,8 +66,6 @@
 .field static final A_STOP:I = 0xf
 
 .field static final A_TRAINING:I = 0x15
-
-.field static final A_WAVE:I = 0x14
 
 .field static final A_ZONE:I = 0xa
 
@@ -392,7 +388,7 @@
     .registers 2
 
     .prologue
-    .line 931
+    .line 935
     const/4 v0, 0x6
 
     if-ge p0, v0, :cond_5
@@ -430,7 +426,7 @@
     .registers 6
 
     .prologue
-    .line 1347
+    .line 1301
     const-wide/16 v0, 0x0
 
     invoke-static {v0, v1, p0, p1}, Ljava/lang/Math;->max(DD)D
@@ -443,7 +439,7 @@
 
     double-to-int v1, v0
 
-    .line 1348
+    .line 1302
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -495,7 +491,7 @@
     .registers 6
 
     .prologue
-    .line 1733
+    .line 1677
     const-wide/16 v0, 0x0
 
     cmp-long v0, p0, v0
@@ -759,7 +755,7 @@
     .registers 3
 
     .prologue
-    .line 935
+    .line 939
     const/16 v0, 0xd
 
     if-ge p0, v0, :cond_1e
@@ -787,17 +783,17 @@
 
     move-result-object v0
 
-    .line 936
+    .line 940
     :goto_1a
     return-object v0
 
-    .line 935
+    .line 939
     :cond_1b
     const-string v0, " \u0441\u0435\u0434\u043c\u0438\u0446\u0438"
 
     goto :goto_12
 
-    .line 936
+    .line 940
     :cond_1e
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -834,7 +830,7 @@
 
     const/4 v5, 0x1
 
-    .line 1719
+    .line 1663
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
@@ -845,25 +841,25 @@
 
     const-string v0, "\u0441\u0435\u0433\u0430"
 
-    .line 1729
+    .line 1673
     :goto_d
     return-object v0
 
-    .line 1720
+    .line 1664
     :cond_e
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
 
     move-result-object v0
 
-    .line 1721
+    .line 1665
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
 
     move-result-object v1
 
-    .line 1722
+    .line 1666
     invoke-virtual {v1, p0, p1}, Ljava/util/Calendar;->setTimeInMillis(J)V
 
-    .line 1723
+    .line 1667
     new-instance v2, Ljava/text/SimpleDateFormat;
 
     const-string v3, "HH:mm"
@@ -882,7 +878,7 @@
 
     move-result-object v2
 
-    .line 1724
+    .line 1668
     invoke-virtual {v1, v6}, Ljava/util/Calendar;->get(I)I
 
     move-result v3
@@ -893,7 +889,7 @@
 
     sub-int/2addr v3, v4
 
-    .line 1725
+    .line 1669
     invoke-virtual {v1, v5}, Ljava/util/Calendar;->get(I)I
 
     move-result v4
@@ -908,7 +904,7 @@
 
     add-int/2addr v0, v3
 
-    .line 1726
+    .line 1670
     if-nez v0, :cond_59
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -931,7 +927,7 @@
 
     goto :goto_d
 
-    .line 1727
+    .line 1671
     :cond_59
     if-ne v0, v5, :cond_6f
 
@@ -955,7 +951,7 @@
 
     goto :goto_d
 
-    .line 1728
+    .line 1672
     :cond_6f
     new-array v0, v7, [Ljava/lang/String;
 
@@ -997,7 +993,7 @@
 
     aput-object v3, v0, v6
 
-    .line 1729
+    .line 1673
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -1039,38 +1035,39 @@
     .prologue
     const/4 v1, 0x0
 
-    const-wide/16 v6, 0x0
-
     const/4 v4, 0x2
 
-    const/4 v3, 0x0
+    const-wide/16 v6, 0x0
 
     const/4 v2, 0x1
 
-    .line 1435
+    const/4 v3, 0x0
+
+    .line 1389
     invoke-static {p3}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 1436
-    packed-switch p1, :pswitch_data_1d6
+    .line 1390
+    packed-switch p1, :pswitch_data_1b2
 
-    .line 1561
+    .line 1505
     :cond_c
     :goto_c
+    :pswitch_c
     return-void
 
-    .line 1438
+    .line 1392
     :pswitch_d
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->closeTapped()V
 
     goto :goto_c
 
-    .line 1441
+    .line 1395
     :pswitch_11
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->info()V
 
     goto :goto_c
 
-    .line 1444
+    .line 1398
     :pswitch_15
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->step:I
 
@@ -1078,18 +1075,18 @@
 
     if-ge v0, v1, :cond_c
 
-    .line 1445
+    .line 1399
     if-ne p2, v2, :cond_20
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->chosen:Z
 
     if-eqz v0, :cond_c
 
-    .line 1446
+    .line 1400
     :cond_20
     if-ne p2, v4, :cond_2a
 
-    .line 1447
+    .line 1401
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
     if-eqz v0, :cond_c
@@ -1098,13 +1095,13 @@
 
     goto :goto_c
 
-    .line 1450
+    .line 1404
     :cond_2a
     invoke-virtual {p0, p2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->go(I)V
 
     goto :goto_c
 
-    .line 1453
+    .line 1407
     :pswitch_2e
     if-ltz p2, :cond_c
 
@@ -1128,19 +1125,19 @@
 
     goto :goto_c
 
-    .line 1456
+    .line 1410
     :pswitch_44
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->pickClient(Lcom/isaigu/gymapp/bean/TrainUser;)V
 
     goto :goto_c
 
-    .line 1459
+    .line 1413
     :pswitch_48
     new-instance v4, Ljava/util/ArrayList;
 
     invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1460
+    .line 1414
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->users:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -1161,12 +1158,12 @@
 
     check-cast v0, Lcom/isaigu/gymapp/bean/TrainUser;
 
-    .line 1461
+    .line 1415
     invoke-static {v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->name(Lcom/isaigu/gymapp/bean/TrainUser;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 1462
+    .line 1416
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v6
@@ -1185,7 +1182,7 @@
 
     move-result-object v0
 
-    .line 1463
+    .line 1417
     :goto_75
     invoke-interface {v4, v0}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
 
@@ -1197,17 +1194,17 @@
 
     goto :goto_53
 
-    .line 1462
+    .line 1416
     :cond_7f
     const-string v0, "#"
 
     goto :goto_75
 
-    .line 1465
+    .line 1419
     :cond_82
     invoke-static {v4}, Ljava/util/Collections;->sort(Ljava/util/List;)V
 
-    .line 1466
+    .line 1420
     if-eqz p2, :cond_8f
 
     add-int/lit8 v0, p2, -0x1
@@ -1224,12 +1221,12 @@
     :goto_90
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->letter:Ljava/lang/String;
 
-    .line 1467
+    .line 1421
     invoke-virtual {p0, v3}, Lcom/isaigu/gymapp/bodytech/DwScreen;->go(I)V
 
     goto/16 :goto_c
 
-    .line 1466
+    .line 1420
     :cond_97
     add-int/lit8 v0, p2, -0x1
 
@@ -1241,7 +1238,7 @@
 
     goto :goto_90
 
-    .line 1471
+    .line 1425
     :pswitch_a0
     sget-object v0, Lcom/isaigu/gymapp/bodytech/DwModel;->PROGRAMS:[Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
@@ -1249,12 +1246,12 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
-    .line 1472
+    .line 1426
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->go(I)V
 
     goto/16 :goto_c
 
-    .line 1475
+    .line 1429
     :pswitch_ab
     sget-object v0, Lcom/isaigu/gymapp/bodytech/DwModel;->PROGRAMS:[Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
@@ -1264,7 +1261,7 @@
 
     goto/16 :goto_c
 
-    .line 1478
+    .line 1432
     :pswitch_b4
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
@@ -1274,62 +1271,62 @@
 
     goto/16 :goto_c
 
-    .line 1481
+    .line 1435
     :pswitch_bd
     invoke-virtual {p0, p2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->toggleZone(I)V
 
     goto/16 :goto_c
 
-    .line 1484
+    .line 1438
     :pswitch_c2
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->startRun()V
 
     goto/16 :goto_c
 
-    .line 1487
+    .line 1441
     :pswitch_c7
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/DwRun;->pause()V
 
-    .line 1488
+    .line 1442
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->updateRun()V
 
     goto/16 :goto_c
 
-    .line 1491
+    .line 1445
     :pswitch_d1
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->updateSuit()V
 
-    .line 1492
+    .line 1446
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->mac:Ljava/lang/String;
 
     iput-object v1, v0, Lcom/isaigu/gymapp/bodytech/DwRun;->mac:Ljava/lang/String;
 
-    .line 1493
+    .line 1447
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/DwRun;->start()V
 
-    .line 1494
+    .line 1448
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->updateRun()V
 
     goto/16 :goto_c
 
-    .line 1497
+    .line 1451
     :pswitch_e4
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/DwRun;->skip()V
 
-    .line 1498
+    .line 1452
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->updateRun()V
 
     goto/16 :goto_c
 
-    .line 1501
+    .line 1455
     :pswitch_ee
     iget-wide v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->stopArmed:J
 
@@ -1355,14 +1352,14 @@
 
     if-gez v0, :cond_117
 
-    .line 1502
+    .line 1456
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->stopArmed:J
 
-    .line 1503
+    .line 1457
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->stopBtn:Landroid/widget/TextView;
 
     const-string v1, "\u25a0  \u0421\u0438\u0433\u0443\u0440\u043d\u043e? \u0421\u043f\u0440\u0438"
@@ -1371,29 +1368,29 @@
 
     goto/16 :goto_c
 
-    .line 1506
+    .line 1460
     :cond_117
     iput-wide v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->stopArmed:J
 
-    .line 1507
+    .line 1461
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/DwRun;->stop()V
 
-    .line 1508
+    .line 1462
     const/4 v0, 0x4
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->go(I)V
 
     goto/16 :goto_c
 
-    .line 1511
+    .line 1465
     :pswitch_124
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->contraSheet()V
 
     goto/16 :goto_c
 
-    .line 1514
+    .line 1468
     :pswitch_129
     if-ne p2, v2, :cond_133
 
@@ -1402,7 +1399,7 @@
     :goto_12c
     iput-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->contraHit:Z
 
-    .line 1515
+    .line 1469
     invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/bodytech/DwScreen;->go(I)V
 
     goto/16 :goto_c
@@ -1410,14 +1407,14 @@
     :cond_133
     move v0, v3
 
-    .line 1514
+    .line 1468
     goto :goto_12c
 
-    .line 1518
+    .line 1472
     :pswitch_135
     iput-boolean v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->contraHit:Z
 
-    .line 1519
+    .line 1473
     iget-wide v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->uid:J
 
     cmp-long v0, v0, v6
@@ -1430,13 +1427,13 @@
 
     invoke-virtual {v0, v2, v3}, Lcom/isaigu/gymapp/bodytech/DwStore;->setContraOk(J)V
 
-    .line 1520
+    .line 1474
     :cond_144
     invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/bodytech/DwScreen;->go(I)V
 
     goto/16 :goto_c
 
-    .line 1523
+    .line 1477
     :pswitch_149
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
 
@@ -1452,12 +1449,12 @@
 
     invoke-virtual {v0, v2, v3, p2, v1}, Lcom/isaigu/gymapp/bodytech/DwStore;->setBirth(JIZ)V
 
-    .line 1524
+    .line 1478
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->toZones()V
 
     goto/16 :goto_c
 
-    .line 1527
+    .line 1481
     :pswitch_15d
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
 
@@ -1470,7 +1467,7 @@
     :goto_164
     invoke-virtual {v1, v4, v5, v0}, Lcom/isaigu/gymapp/bodytech/DwStore;->setCsection(JZ)V
 
-    .line 1528
+    .line 1482
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
 
     iget-wide v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->uid:J
@@ -1492,7 +1489,7 @@
     :goto_179
     invoke-virtual {v0, v4, v5, v1, v2}, Lcom/isaigu/gymapp/bodytech/DwStore;->setBirth(JIZ)V
 
-    .line 1529
+    .line 1483
     :cond_17c
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->toZones()V
 
@@ -1501,92 +1498,40 @@
     :cond_181
     move v0, v3
 
-    .line 1527
+    .line 1481
     goto :goto_164
 
     :cond_183
     move v2, v3
 
-    .line 1528
+    .line 1482
     goto :goto_179
 
-    .line 1532
+    .line 1486
     :pswitch_185
-    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
-
-    invoke-virtual {v0, p2}, Lcom/isaigu/gymapp/bodytech/DwStore;->setWave(I)V
-
-    .line 1533
-    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
-
-    iput p2, v0, Lcom/isaigu/gymapp/bodytech/DwRun;->wave:I
-
-    .line 1534
-    invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/bodytech/DwScreen;->go(I)V
-
-    goto/16 :goto_c
-
-    .line 1537
-    :pswitch_193
-    iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
-
-    if-ne p2, v2, :cond_1a6
-
-    move v0, v2
-
-    :goto_198
-    invoke-virtual {v1, v0}, Lcom/isaigu/gymapp/bodytech/DwStore;->setSmooth(Z)V
-
-    .line 1538
-    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
-
-    if-ne p2, v2, :cond_1a8
-
-    :goto_19f
-    iput-boolean v2, v0, Lcom/isaigu/gymapp/bodytech/DwRun;->smooth:Z
-
-    .line 1539
-    invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/bodytech/DwScreen;->go(I)V
-
-    goto/16 :goto_c
-
-    :cond_1a6
-    move v0, v3
-
-    .line 1537
-    goto :goto_198
-
-    :cond_1a8
-    move v2, v3
-
-    .line 1538
-    goto :goto_19f
-
-    .line 1542
-    :pswitch_1aa
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->hide()V
 
-    .line 1544
-    :try_start_1ad
+    .line 1488
+    :try_start_188
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->goTraining()V
-    :try_end_1b0
-    .catch Ljava/lang/Throwable; {:try_start_1ad .. :try_end_1b0} :catch_1b2
+    :try_end_18b
+    .catch Ljava/lang/Throwable; {:try_start_188 .. :try_end_18b} :catch_18d
 
     goto/16 :goto_c
 
-    .line 1545
-    :catch_1b2
+    .line 1489
+    :catch_18d
     move-exception v0
 
-    .line 1546
+    .line 1490
     const-string v1, "DwScreen.training"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto/16 :goto_c
 
-    .line 1550
-    :pswitch_1ba
+    .line 1494
+    :pswitch_195
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
@@ -1595,32 +1540,34 @@
 
     invoke-virtual {v0, v2, v4, v5}, Lcom/isaigu/gymapp/bodytech/DwRun;->load(Lcom/isaigu/gymapp/bodytech/DwModel$Program;J)V
 
-    .line 1551
+    .line 1495
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     iput v3, v0, Lcom/isaigu/gymapp/bodytech/DwRun;->state:I
 
-    .line 1552
+    .line 1496
     iput-boolean v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->chosen:Z
 
-    .line 1553
+    .line 1497
     iput-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
-    .line 1554
+    .line 1498
     iput-wide v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->uid:J
 
-    .line 1555
+    .line 1499
     const-string v0, ""
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->who:Ljava/lang/String;
 
-    .line 1556
+    .line 1500
     invoke-virtual {p0, v3}, Lcom/isaigu/gymapp/bodytech/DwScreen;->go(I)V
 
     goto/16 :goto_c
 
-    .line 1436
-    :pswitch_data_1d6
+    .line 1390
+    nop
+
+    :pswitch_data_1b2
     .packed-switch 0x1
         :pswitch_d
         :pswitch_11
@@ -1641,11 +1588,10 @@
         :pswitch_129
         :pswitch_149
         :pswitch_15d
+        :pswitch_c
         :pswitch_185
-        :pswitch_1aa
-        :pswitch_1ba
+        :pswitch_195
         :pswitch_135
-        :pswitch_193
     .end packed-switch
 .end method
 
@@ -1688,7 +1634,7 @@
     .registers 5
 
     .prologue
-    .line 1241
+    .line 1195
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     iget v0, v0, Lcom/isaigu/gymapp/bodytech/DwRun;->state:I
@@ -1705,11 +1651,11 @@
 
     if-eq v0, v1, :cond_f
 
-    .line 1245
+    .line 1199
     :goto_e
     return-void
 
-    .line 1242
+    .line 1196
     :cond_f
     if-gez p1, :cond_1a
 
@@ -1717,13 +1663,13 @@
 
     invoke-virtual {v0, p2}, Lcom/isaigu/gymapp/bodytech/DwRun;->adjustAll(I)V
 
-    .line 1244
+    .line 1198
     :goto_16
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->updateRun()V
 
     goto :goto_e
 
-    .line 1243
+    .line 1197
     :cond_1a
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
@@ -1736,19 +1682,19 @@
     .registers 5
 
     .prologue
-    .line 1045
+    .line 999
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
     if-nez v0, :cond_7
 
     const-string v0, "\u0418\u0437\u0431\u0435\u0440\u0438 \u0446\u0435\u043b"
 
-    .line 1054
+    .line 1008
     :cond_6
     :goto_6
     return-object v0
 
-    .line 1046
+    .line 1000
     :cond_7
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->contraHit:Z
 
@@ -1758,7 +1704,7 @@
 
     goto :goto_6
 
-    .line 1047
+    .line 1001
     :cond_e
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
@@ -1766,7 +1712,7 @@
 
     if-eqz v0, :cond_2a
 
-    .line 1048
+    .line 1002
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
 
     iget-wide v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->uid:J
@@ -1787,10 +1733,10 @@
 
     move-result-object v0
 
-    .line 1049
+    .line 1003
     if-nez v0, :cond_6
 
-    .line 1051
+    .line 1005
     :cond_2a
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
@@ -1804,7 +1750,7 @@
 
     goto :goto_6
 
-    .line 1052
+    .line 1006
     :cond_35
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->mac:Ljava/lang/String;
 
@@ -1814,7 +1760,7 @@
 
     goto :goto_6
 
-    .line 1053
+    .line 1007
     :cond_3c
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->training:Z
 
@@ -1824,7 +1770,7 @@
 
     goto :goto_6
 
-    .line 1054
+    .line 1008
     :cond_43
     const/4 v0, 0x0
 
@@ -2711,14 +2657,14 @@
     .registers 11
 
     .prologue
-    .line 1354
+    .line 1308
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v2
 
-    .line 1355
+    .line 1309
     new-instance v0, Lcom/isaigu/gymapp/bodytech/DwArt$Body;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
@@ -2729,14 +2675,14 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->body:Lcom/isaigu/gymapp/bodytech/DwArt$Body;
 
-    .line 1356
+    .line 1310
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->body:Lcom/isaigu/gymapp/bodytech/DwArt$Body;
 
     iget-boolean v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->female:Z
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/bodytech/DwArt$Body;->setSex(Z)V
 
-    .line 1357
+    .line 1311
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->body:Lcom/isaigu/gymapp/bodytech/DwArt$Body;
 
     new-instance v1, Lcom/isaigu/gymapp/bodytech/DwScreen$Done;
@@ -2745,7 +2691,7 @@
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/bodytech/DwArt$Body;->setSource(Lcom/isaigu/gymapp/bodytech/DwArt$Source;)V
 
-    .line 1358
+    .line 1312
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->body:Lcom/isaigu/gymapp/bodytech/DwArt$Body;
 
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
@@ -2760,24 +2706,24 @@
 
     invoke-virtual {v2, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1359
+    .line 1313
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v3
 
-    .line 1360
+    .line 1314
     const/16 v0, 0x10
 
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 1361
+    .line 1315
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     iget-boolean v1, v0, Lcom/isaigu/gymapp/bodytech/DwRun;->recorded:Z
 
-    .line 1362
+    .line 1316
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     if-eqz v1, :cond_17f
@@ -2795,12 +2741,12 @@
 
     move-result-object v4
 
-    .line 1363
+    .line 1317
     const/16 v0, 0x11
 
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 1364
+    .line 1318
     if-eqz v1, :cond_183
 
     const v0, -0xff5111
@@ -2814,7 +2760,7 @@
     :goto_5f
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1365
+    .line 1319
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v5, 0x42b80000    # 92.0f
@@ -2833,7 +2779,7 @@
 
     invoke-virtual {v3, v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1366
+    .line 1320
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     if-eqz v1, :cond_196
@@ -2853,7 +2799,7 @@
 
     move-result-object v0
 
-    .line 1367
+    .line 1321
     const/4 v4, 0x0
 
     const/high16 v5, 0x41800000    # 16.0f
@@ -2868,10 +2814,10 @@
 
     invoke-virtual {v0, v4, v5, v6, v7}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1368
+    .line 1322
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1369
+    .line 1323
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
 
     iget-wide v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->uid:J
@@ -2884,15 +2830,15 @@
 
     move-result v4
 
-    .line 1370
+    .line 1324
     if-eqz v1, :cond_1c7
 
-    .line 1372
+    .line 1326
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1371
+    .line 1325
     iget-wide v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->uid:J
 
     const-wide/16 v8, 0x0
@@ -2926,7 +2872,7 @@
 
     move-result-object v0
 
-    .line 1374
+    .line 1328
     :goto_c9
     iget-object v5, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
@@ -2942,7 +2888,7 @@
 
     move-result-object v0
 
-    .line 1375
+    .line 1329
     const/4 v5, 0x0
 
     const/high16 v6, 0x40c00000    # 6.0f
@@ -2961,10 +2907,10 @@
 
     invoke-virtual {v0, v5, v6, v7, v8}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1376
+    .line 1330
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1377
+    .line 1331
     iget-wide v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->uid:J
 
     const-wide/16 v8, 0x0
@@ -2975,7 +2921,7 @@
 
     if-eqz v1, :cond_137
 
-    .line 1378
+    .line 1332
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
     iget v0, v0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->course:I
@@ -2998,7 +2944,7 @@
 
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1379
+    .line 1333
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
 
     iget-wide v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->uid:J
@@ -3007,7 +2953,7 @@
 
     move-result-wide v0
 
-    .line 1380
+    .line 1334
     iget-object v5, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
@@ -3016,10 +2962,10 @@
 
     if-lt v4, v6, :cond_1e9
 
-    .line 1381
+    .line 1335
     const-string v0, "\u041a\u0443\u0440\u0441\u044a\u0442 \u0435 \u0437\u0430\u0432\u044a\u0440\u0448\u0435\u043d \ud83c\udf89  \u041f\u043e\u0434\u0434\u0440\u044a\u0436\u043a\u0430: \u0435\u0434\u043d\u0430 \u043f\u0440\u043e\u0446\u0435\u0434\u0443\u0440\u0430 \u043d\u0430 1\u20132 \u0441\u0435\u0434\u043c\u0438\u0446\u0438 \u043f\u0430\u0437\u0438 \u043f\u043e\u0441\u0442\u0438\u0433\u043d\u0430\u0442\u043e\u0442\u043e."
 
-    .line 1382
+    .line 1336
     :goto_11d
     const/high16 v1, 0x41700000    # 15.0f
 
@@ -3029,12 +2975,12 @@
 
     const/4 v6, 0x0
 
-    .line 1380
+    .line 1334
     invoke-static {v5, v0, v1, v4, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v0
 
-    .line 1383
+    .line 1337
     const/4 v1, 0x0
 
     const/high16 v4, 0x41800000    # 16.0f
@@ -3049,14 +2995,14 @@
 
     invoke-virtual {v0, v1, v4, v5, v6}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1384
+    .line 1338
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1386
+    .line 1340
     :cond_137
     const-string v0, ""
 
-    .line 1387
+    .line 1341
     const/4 v1, 0x0
 
     :goto_13a
@@ -3064,7 +3010,7 @@
 
     if-ge v1, v4, :cond_214
 
-    .line 1388
+    .line 1342
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     iget-object v4, v4, Lcom/isaigu/gymapp/bodytech/DwRun;->top:[I
@@ -3128,19 +3074,19 @@
 
     move-result-object v0
 
-    .line 1387
+    .line 1341
     :cond_17c
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_13a
 
-    .line 1362
+    .line 1316
     :cond_17f
     const-string v0, "\u25a0"
 
     goto/16 :goto_46
 
-    .line 1364
+    .line 1318
     :cond_183
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
@@ -3164,13 +3110,13 @@
 
     goto/16 :goto_5f
 
-    .line 1366
+    .line 1320
     :cond_196
     const-string v0, "\u0421\u043f\u0440\u044f\u043d\u043e"
 
     goto/16 :goto_7c
 
-    .line 1371
+    .line 1325
     :cond_19a
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -3217,7 +3163,7 @@
 
     goto/16 :goto_b9
 
-    .line 1373
+    .line 1327
     :cond_1c7
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -3251,7 +3197,7 @@
 
     goto/16 :goto_c9
 
-    .line 1382
+    .line 1336
     :cond_1e9
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -3291,13 +3237,13 @@
 
     goto/16 :goto_11d
 
-    .line 1388
+    .line 1342
     :cond_210
     const-string v0, ""
 
     goto/16 :goto_156
 
-    .line 1390
+    .line 1344
     :cond_214
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
@@ -3305,7 +3251,7 @@
 
     if-lez v1, :cond_249
 
-    .line 1391
+    .line 1345
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -3338,7 +3284,7 @@
 
     move-result-object v0
 
-    .line 1392
+    .line 1346
     const/4 v1, 0x0
 
     const/high16 v4, 0x41200000    # 10.0f
@@ -3353,10 +3299,10 @@
 
     invoke-virtual {v0, v1, v4, v5, v6}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1393
+    .line 1347
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1395
+    .line 1349
     :cond_249
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
@@ -3374,7 +3320,7 @@
 
     move-result-object v0
 
-    .line 1397
+    .line 1351
     const/4 v1, 0x0
 
     const/high16 v4, 0x41900000    # 18.0f
@@ -3389,10 +3335,10 @@
 
     invoke-virtual {v0, v1, v4, v5, v6}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1398
+    .line 1352
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1399
+    .line 1353
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, 0x0
@@ -3403,7 +3349,7 @@
 
     invoke-direct {v0, v1, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 1400
+    .line 1354
     const/high16 v1, 0x42100000    # 36.0f
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -3412,10 +3358,10 @@
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 1401
+    .line 1355
     invoke-virtual {v2, v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1403
+    .line 1357
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->hintView()Landroid/widget/TextView;
 
     move-result-object v0
@@ -3424,7 +3370,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1404
+    .line 1358
     const-string v0, "\u0417\u0430\u0442\u0432\u043e\u0440\u0438"
 
     const/4 v1, 0x2
@@ -3433,7 +3379,7 @@
 
     move-result-object v0
 
-    .line 1405
+    .line 1359
     new-instance v1, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
 
     const/4 v3, 0x1
@@ -3444,10 +3390,10 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1406
+    .line 1360
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->addButton(Landroid/widget/TextView;)V
 
-    .line 1407
+    .line 1361
     const-string v0, "\u0421\u043b\u0435\u0434\u0432\u0430\u0449 \u043a\u043b\u0438\u0435\u043d\u0442  \u203a"
 
     const/4 v1, 0x0
@@ -3456,7 +3402,7 @@
 
     move-result-object v0
 
-    .line 1408
+    .line 1362
     new-instance v1, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
 
     const/16 v3, 0x16
@@ -3467,10 +3413,10 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1409
+    .line 1363
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->addButton(Landroid/widget/TextView;)V
 
-    .line 1410
+    .line 1364
     return-object v2
 .end method
 
@@ -4514,21 +4460,21 @@
 
     const/4 v1, 0x0
 
-    .line 1094
+    .line 1048
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v2
 
-    .line 1095
+    .line 1049
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v3
 
-    .line 1096
+    .line 1050
     new-instance v0, Lcom/isaigu/gymapp/bodytech/DwArt$Body;
 
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
@@ -4539,14 +4485,14 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->body:Lcom/isaigu/gymapp/bodytech/DwArt$Body;
 
-    .line 1097
+    .line 1051
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->body:Lcom/isaigu/gymapp/bodytech/DwArt$Body;
 
     iget-boolean v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->female:Z
 
     invoke-virtual {v0, v4}, Lcom/isaigu/gymapp/bodytech/DwArt$Body;->setSex(Z)V
 
-    .line 1098
+    .line 1052
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->body:Lcom/isaigu/gymapp/bodytech/DwArt$Body;
 
     new-instance v4, Lcom/isaigu/gymapp/bodytech/DwScreen$Live;
@@ -4555,7 +4501,7 @@
 
     invoke-virtual {v0, v4}, Lcom/isaigu/gymapp/bodytech/DwArt$Body;->setSource(Lcom/isaigu/gymapp/bodytech/DwArt$Source;)V
 
-    .line 1099
+    .line 1053
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->body:Lcom/isaigu/gymapp/bodytech/DwArt$Body;
 
     new-instance v4, Lcom/isaigu/gymapp/bodytech/DwScreen$ZoneTap;
@@ -4564,7 +4510,7 @@
 
     invoke-virtual {v0, v4}, Lcom/isaigu/gymapp/bodytech/DwArt$Body;->setOnZone(Lcom/isaigu/gymapp/bodytech/DwArt$Body$ZoneTap;)V
 
-    .line 1100
+    .line 1054
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->body:Lcom/isaigu/gymapp/bodytech/DwArt$Body;
 
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
@@ -4575,24 +4521,24 @@
 
     invoke-virtual {v3, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1103
+    .line 1057
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v4
 
-    .line 1104
+    .line 1058
     invoke-virtual {v4, v14}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 1105
+    .line 1059
     new-instance v5, Landroid/widget/FrameLayout;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-direct {v5, v0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1106
+    .line 1060
     new-instance v0, Lcom/isaigu/gymapp/bodytech/DwArt$Ring;
 
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
@@ -4603,7 +4549,7 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->ring:Lcom/isaigu/gymapp/bodytech/DwArt$Ring;
 
-    .line 1107
+    .line 1061
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->ring:Lcom/isaigu/gymapp/bodytech/DwArt$Ring;
 
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
@@ -4612,7 +4558,7 @@
 
     iput-object v6, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Ring;->minutes:[I
 
-    .line 1108
+    .line 1062
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->ring:Lcom/isaigu/gymapp/bodytech/DwArt$Ring;
 
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
@@ -4625,7 +4571,7 @@
 
     move v0, v1
 
-    .line 1109
+    .line 1063
     :goto_73
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
@@ -4655,7 +4601,7 @@
 
     goto :goto_73
 
-    .line 1110
+    .line 1064
     :cond_8e
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->ring:Lcom/isaigu/gymapp/bodytech/DwArt$Ring;
 
@@ -4665,17 +4611,17 @@
 
     invoke-virtual {v5, v0, v6}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1111
+    .line 1065
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 1112
+    .line 1066
     invoke-virtual {v0, v12}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 1113
+    .line 1067
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const-string v7, ""
@@ -4692,7 +4638,7 @@
 
     iput-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvLeft:Landroid/widget/TextView;
 
-    .line 1114
+    .line 1068
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvLeft:Landroid/widget/TextView;
 
     const-string v7, "sans-serif-light"
@@ -4703,17 +4649,17 @@
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 1115
+    .line 1069
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvLeft:Landroid/widget/TextView;
 
     invoke-virtual {v6, v12}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 1116
+    .line 1070
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvLeft:Landroid/widget/TextView;
 
     invoke-virtual {v0, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1117
+    .line 1071
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const-string v7, ""
@@ -4730,17 +4676,17 @@
 
     iput-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvTotal:Landroid/widget/TextView;
 
-    .line 1118
+    .line 1072
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvTotal:Landroid/widget/TextView;
 
     invoke-virtual {v6, v12}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 1119
+    .line 1073
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvTotal:Landroid/widget/TextView;
 
     invoke-virtual {v0, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1120
+    .line 1074
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const-string v7, ""
@@ -4753,12 +4699,12 @@
 
     iput-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvCue:Landroid/widget/TextView;
 
-    .line 1121
+    .line 1075
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvCue:Landroid/widget/TextView;
 
     invoke-virtual {v6, v12}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 1122
+    .line 1076
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvCue:Landroid/widget/TextView;
 
     const/high16 v7, 0x41800000    # 16.0f
@@ -4787,14 +4733,14 @@
 
     invoke-virtual {v6, v7, v8, v9, v10}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1123
+    .line 1077
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvCue:Landroid/widget/TextView;
 
     const/16 v7, 0x8
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 1124
+    .line 1078
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v7, -0x2
@@ -4803,29 +4749,29 @@
 
     invoke-direct {v6, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1125
+    .line 1079
     invoke-virtual {p0, v13}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
 
     move-result v7
 
     iput v7, v6, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 1126
+    .line 1080
     iput v14, v6, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
 
-    .line 1127
+    .line 1081
     iget-object v7, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvCue:Landroid/widget/TextView;
 
     invoke-virtual {v0, v7, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1128
+    .line 1082
     new-instance v6, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v6, v11, v11, v12}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
     invoke-virtual {v5, v0, v6}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1129
+    .line 1083
     const/high16 v0, 0x43a50000    # 330.0f
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -4856,14 +4802,14 @@
 
     move-result v0
 
-    .line 1130
+    .line 1084
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v6, v0, v0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v4, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1131
+    .line 1085
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const-string v5, ""
@@ -4880,12 +4826,12 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvPhase:Landroid/widget/TextView;
 
-    .line 1132
+    .line 1086
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvPhase:Landroid/widget/TextView;
 
     invoke-virtual {v0, v12}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 1133
+    .line 1087
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvPhase:Landroid/widget/TextView;
 
     invoke-virtual {p0, v13}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -4894,12 +4840,12 @@
 
     invoke-virtual {v0, v1, v5, v1, v1}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1134
+    .line 1088
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvPhase:Landroid/widget/TextView;
 
     invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1135
+    .line 1089
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const-string v5, ""
@@ -4916,12 +4862,12 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvSpec:Landroid/widget/TextView;
 
-    .line 1136
+    .line 1090
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvSpec:Landroid/widget/TextView;
 
     invoke-virtual {v0, v12}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 1137
+    .line 1091
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvSpec:Landroid/widget/TextView;
 
     const/high16 v5, 0x40800000    # 4.0f
@@ -4932,12 +4878,12 @@
 
     invoke-virtual {v0, v1, v5, v1, v1}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1138
+    .line 1092
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvSpec:Landroid/widget/TextView;
 
     invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1139
+    .line 1093
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const-string v5, ""
@@ -4954,7 +4900,7 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvFeel:Landroid/widget/TextView;
 
-    .line 1140
+    .line 1094
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvFeel:Landroid/widget/TextView;
 
     sget-object v5, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
@@ -4967,19 +4913,19 @@
 
     invoke-virtual {v0, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 1141
+    .line 1095
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvFeel:Landroid/widget/TextView;
 
     invoke-virtual {v0, v12}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 1142
+    .line 1096
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvFeel:Landroid/widget/TextView;
 
     const/4 v5, 0x3
 
     invoke-virtual {v0, v5}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 1143
+    .line 1097
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvFeel:Landroid/widget/TextView;
 
     const/high16 v5, 0x41000000    # 8.0f
@@ -5000,19 +4946,19 @@
 
     invoke-virtual {v0, v5, v6, v7, v1}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1144
+    .line 1098
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvFeel:Landroid/widget/TextView;
 
     const v5, 0x3f59999a    # 0.85f
 
     invoke-virtual {v0, v5}, Landroid/widget/TextView;->setAlpha(F)V
 
-    .line 1145
+    .line 1099
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvFeel:Landroid/widget/TextView;
 
     invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1146
+    .line 1100
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const v5, 0x3f733333    # 0.95f
@@ -5021,7 +4967,7 @@
 
     invoke-virtual {v3, v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1149
+    .line 1103
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
@@ -5030,20 +4976,20 @@
 
     move v0, v1
 
-    .line 1150
+    .line 1104
     :goto_1f8
     const/4 v5, 0x3
 
     if-ge v0, v5, :cond_214
 
-    .line 1151
+    .line 1105
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v6, 0x3f800000    # 1.0f
 
     invoke-direct {v5, v11, v1, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 1152
+    .line 1106
     if-lez v0, :cond_20a
 
     invoke-virtual {p0, v13}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -5052,7 +4998,7 @@
 
     iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 1153
+    .line 1107
     :cond_20a
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneControl(I)Landroid/view/View;
 
@@ -5060,12 +5006,12 @@
 
     invoke-virtual {v4, v6, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1150
+    .line 1104
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1f8
 
-    .line 1155
+    .line 1109
     :cond_214
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
@@ -5073,12 +5019,12 @@
 
     move-result-object v0
 
-    .line 1156
+    .line 1110
     const/16 v5, 0x10
 
     invoke-virtual {v0, v5}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 1157
+    .line 1111
     const/high16 v5, 0x41800000    # 16.0f
 
     invoke-virtual {p0, v5}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -5091,7 +5037,7 @@
 
     invoke-virtual {v0, v5, v1, v6, v1}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 1158
+    .line 1112
     iget-object v5, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
     iget v5, v5, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->card:I
@@ -5120,7 +5066,7 @@
 
     invoke-virtual {v0, v5}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1159
+    .line 1113
     iget-object v5, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const-string v6, "\u0412\u0441\u0438\u0447\u043a\u0438 \u0437\u043e\u043d\u0438"
@@ -5135,7 +5081,7 @@
 
     move-result-object v5
 
-    .line 1160
+    .line 1114
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v7, -0x2
@@ -5146,7 +5092,7 @@
 
     invoke-virtual {v0, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1161
+    .line 1115
     const-string v5, "\u2212"
 
     invoke-virtual {p0, v5, v11, v11}, Lcom/isaigu/gymapp/bodytech/DwScreen;->stepBtn(Ljava/lang/String;II)Landroid/widget/TextView;
@@ -5171,7 +5117,7 @@
 
     invoke-virtual {v0, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1162
+    .line 1116
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v6, 0x42800000    # 64.0f
@@ -5188,7 +5134,7 @@
 
     invoke-direct {v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1163
+    .line 1117
     const/high16 v6, 0x41000000    # 8.0f
 
     invoke-virtual {p0, v6}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -5197,7 +5143,7 @@
 
     iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 1164
+    .line 1118
     const-string v6, "+"
 
     invoke-virtual {p0, v6, v11, v14}, Lcom/isaigu/gymapp/bodytech/DwScreen;->stepBtn(Ljava/lang/String;II)Landroid/widget/TextView;
@@ -5206,7 +5152,7 @@
 
     invoke-virtual {v0, v6, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1165
+    .line 1119
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v6, 0x42800000    # 64.0f
@@ -5217,17 +5163,17 @@
 
     invoke-direct {v5, v11, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1166
+    .line 1120
     invoke-virtual {p0, v13}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
 
     move-result v6
 
     iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 1167
+    .line 1121
     invoke-virtual {v4, v0, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1168
+    .line 1122
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v5, 0x43aa0000    # 340.0f
@@ -5238,7 +5184,7 @@
 
     invoke-direct {v0, v5, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1169
+    .line 1123
     const/high16 v5, 0x41900000    # 18.0f
 
     invoke-virtual {p0, v5}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -5247,10 +5193,10 @@
 
     iput v5, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 1170
+    .line 1124
     invoke-virtual {v3, v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1171
+    .line 1125
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v4, 0x3f800000    # 1.0f
@@ -5259,7 +5205,7 @@
 
     invoke-virtual {v2, v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1173
+    .line 1127
     new-instance v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;
 
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
@@ -5270,14 +5216,14 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->strip:Lcom/isaigu/gymapp/bodytech/DwArt$Strip;
 
-    .line 1174
+    .line 1128
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->strip:Lcom/isaigu/gymapp/bodytech/DwArt$Strip;
 
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
     invoke-virtual {p0, v0, v3}, Lcom/isaigu/gymapp/bodytech/DwScreen;->fillStrip(Lcom/isaigu/gymapp/bodytech/DwArt$Strip;Lcom/isaigu/gymapp/bodytech/DwModel$Program;)V
 
-    .line 1175
+    .line 1129
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->strip:Lcom/isaigu/gymapp/bodytech/DwArt$Strip;
 
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
@@ -5286,7 +5232,7 @@
 
     iput-object v3, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->minutes:[I
 
-    .line 1176
+    .line 1130
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v3, 0x42180000    # 38.0f
@@ -5297,7 +5243,7 @@
 
     invoke-direct {v0, v11, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1177
+    .line 1131
     const/high16 v3, 0x41400000    # 12.0f
 
     invoke-virtual {p0, v3}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -5306,15 +5252,15 @@
 
     iput v3, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 1178
+    .line 1132
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->strip:Lcom/isaigu/gymapp/bodytech/DwArt$Strip;
 
     invoke-virtual {v2, v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1180
+    .line 1134
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->hintView()Landroid/widget/TextView;
 
-    .line 1181
+    .line 1135
     const-string v0, "\u23ed  \u0421\u043b\u0435\u0434\u0432\u0430\u0449\u0430 \u0444\u0430\u0437\u0430"
 
     const/4 v3, 0x2
@@ -5323,7 +5269,7 @@
 
     move-result-object v0
 
-    .line 1182
+    .line 1136
     new-instance v3, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
 
     const/16 v4, 0xe
@@ -5332,10 +5278,10 @@
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1183
+    .line 1137
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->addButton(Landroid/widget/TextView;)V
 
-    .line 1184
+    .line 1138
     const-string v0, "\u275a\u275a  \u041f\u0430\u0443\u0437\u0430"
 
     const/4 v3, 0x4
@@ -5346,7 +5292,7 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->pauseBtn:Landroid/widget/TextView;
 
-    .line 1185
+    .line 1139
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->pauseBtn:Landroid/widget/TextView;
 
     new-instance v3, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
@@ -5357,12 +5303,12 @@
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1186
+    .line 1140
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->pauseBtn:Landroid/widget/TextView;
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->addButton(Landroid/widget/TextView;)V
 
-    .line 1187
+    .line 1141
     const-string v0, "\u25a0  \u041a\u0440\u0430\u0439"
 
     const/4 v3, 0x3
@@ -5373,7 +5319,7 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->stopBtn:Landroid/widget/TextView;
 
-    .line 1188
+    .line 1142
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->stopBtn:Landroid/widget/TextView;
 
     new-instance v3, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
@@ -5384,12 +5330,12 @@
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1189
+    .line 1143
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->stopBtn:Landroid/widget/TextView;
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->addButton(Landroid/widget/TextView;)V
 
-    .line 1190
+    .line 1144
     return-object v2
 .end method
 
@@ -5397,11 +5343,11 @@
     .registers 14
 
     .prologue
-    const/4 v12, 0x2
+    const/4 v12, 0x3
 
-    const/4 v11, -0x1
+    const/4 v11, 0x2
 
-    const/16 v10, 0xe
+    const/4 v10, -0x1
 
     const/4 v1, 0x1
 
@@ -5457,7 +5403,7 @@
 
     const v5, 0x3f666666    # 0.9f
 
-    invoke-direct {v3, v2, v11, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v3, v2, v10, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     invoke-virtual {v4, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
@@ -5545,10 +5491,8 @@
     move v0, v2
 
     .line 784
-    :goto_8f
-    const/4 v7, 0x3
-
-    if-ge v0, v7, :cond_b3
+    :goto_8e
+    if-ge v0, v12, :cond_b1
 
     .line 785
     new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
@@ -5564,7 +5508,7 @@
     invoke-direct {v7, v2, v8, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     .line 786
-    if-lez v0, :cond_a9
+    if-lez v0, :cond_a7
 
     const/high16 v8, 0x41200000    # 10.0f
 
@@ -5575,7 +5519,7 @@
     iput v8, v7, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
     .line 787
-    :cond_a9
+    :cond_a7
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneToggle(I)Landroid/view/View;
 
     move-result-object v8
@@ -5585,10 +5529,10 @@
     .line 784
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_8f
+    goto :goto_8e
 
     .line 789
-    :cond_b3
+    :cond_b1
     invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 790
@@ -5604,7 +5548,9 @@
 
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
-    invoke-static {v6, v10}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+    const/16 v7, 0xe
+
+    invoke-static {v6, v7}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v6
 
@@ -5618,26 +5564,15 @@
 
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
-    invoke-static {v6, v10}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+    const/16 v7, 0xe
+
+    invoke-static {v6, v7}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v6
 
     invoke-virtual {v5, v0, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 792
-    invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->waveRow()Landroid/view/View;
-
-    move-result-object v0
-
-    iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
-
-    invoke-static {v6, v10}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v6
-
-    invoke-virtual {v5, v0, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 793
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->planCard()Landroid/view/View;
 
     move-result-object v0
@@ -5652,14 +5587,14 @@
 
     invoke-virtual {v5, v0, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 794
+    .line 793
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const v5, 0x3f933333    # 1.15f
 
-    invoke-direct {v0, v2, v11, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v0, v2, v10, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 795
+    .line 794
     const/high16 v5, 0x41e00000    # 28.0f
 
     invoke-virtual {p0, v5}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -5668,44 +5603,42 @@
 
     iput v5, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 796
+    .line 795
     invoke-virtual {v4, v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 798
+    .line 797
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->hintView()Landroid/widget/TextView;
 
-    .line 799
+    .line 798
     const-string v0, "\u2039  \u0426\u0435\u043b"
 
-    invoke-virtual {p0, v0, v12}, Lcom/isaigu/gymapp/bodytech/DwScreen;->button(Ljava/lang/String;I)Landroid/widget/TextView;
+    invoke-virtual {p0, v0, v11}, Lcom/isaigu/gymapp/bodytech/DwScreen;->button(Ljava/lang/String;I)Landroid/widget/TextView;
 
     move-result-object v0
 
-    .line 800
+    .line 799
     new-instance v3, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
 
-    const/4 v5, 0x3
-
-    invoke-direct {v3, p0, v5, v1}, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;-><init>(Lcom/isaigu/gymapp/bodytech/DwScreen;II)V
+    invoke-direct {v3, p0, v12, v1}, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;-><init>(Lcom/isaigu/gymapp/bodytech/DwScreen;II)V
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 801
+    .line 800
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->addButton(Landroid/widget/TextView;)V
 
-    .line 802
+    .line 801
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->mac:Ljava/lang/String;
 
-    if-nez v0, :cond_131
+    if-nez v0, :cond_125
 
-    .line 803
+    .line 802
     const-string v0, "\u041a\u044a\u043c \u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430  \u203a"
 
-    invoke-virtual {p0, v0, v12}, Lcom/isaigu/gymapp/bodytech/DwScreen;->button(Ljava/lang/String;I)Landroid/widget/TextView;
+    invoke-virtual {p0, v0, v11}, Lcom/isaigu/gymapp/bodytech/DwScreen;->button(Ljava/lang/String;I)Landroid/widget/TextView;
 
     move-result-object v0
 
-    .line 804
+    .line 803
     new-instance v3, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
 
     const/16 v5, 0x15
@@ -5714,18 +5647,18 @@
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 805
+    .line 804
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->addButton(Landroid/widget/TextView;)V
 
-    .line 807
-    :cond_131
+    .line 806
+    :cond_125
     iget-wide v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->uid:J
 
     const-wide/16 v8, 0x0
 
     cmp-long v0, v6, v8
 
-    if-lez v0, :cond_177
+    if-lez v0, :cond_16b
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
 
@@ -5735,22 +5668,22 @@
 
     move-result v0
 
-    if-eqz v0, :cond_177
+    if-eqz v0, :cond_16b
 
     move v0, v1
 
-    .line 808
-    :goto_144
-    if-eqz v0, :cond_179
+    .line 807
+    :goto_138
+    if-eqz v0, :cond_16d
 
     const-string v0, "\u25b6  \u0421\u0442\u0430\u0440\u0442"
 
-    :goto_148
+    :goto_13c
     invoke-virtual {p0, v0, v1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->button(Ljava/lang/String;I)Landroid/widget/TextView;
 
     move-result-object v5
 
-    .line 809
+    .line 808
     new-instance v0, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
 
     const/16 v3, 0xb
@@ -5759,67 +5692,67 @@
 
     invoke-virtual {v5, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 810
+    .line 809
     invoke-virtual {p0, v5}, Lcom/isaigu/gymapp/bodytech/DwScreen;->addButton(Landroid/widget/TextView;)V
 
-    .line 811
+    .line 810
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->blocker()Ljava/lang/String;
 
     move-result-object v3
 
-    .line 812
-    if-nez v3, :cond_17c
+    .line 811
+    if-nez v3, :cond_170
 
     move v0, v1
 
-    :goto_160
+    :goto_154
     invoke-virtual {p0, v5, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->enable(Landroid/widget/TextView;Z)V
+
+    .line 812
+    iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->hint:Landroid/widget/TextView;
+
+    if-eqz v3, :cond_172
+
+    move-object v0, v3
+
+    :goto_15c
+    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 813
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->hint:Landroid/widget/TextView;
 
-    if-eqz v3, :cond_17e
-
-    move-object v0, v3
-
-    :goto_168
-    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 814
-    iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->hint:Landroid/widget/TextView;
-
-    if-eqz v3, :cond_1a4
+    if-eqz v3, :cond_198
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
     iget v0, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->amber:I
 
-    :goto_173
+    :goto_167
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 815
+    .line 814
     return-object v4
 
-    :cond_177
+    :cond_16b
     move v0, v2
+
+    .line 806
+    goto :goto_138
 
     .line 807
-    goto :goto_144
-
-    .line 808
-    :cond_179
+    :cond_16d
     const-string v0, "\u2713 \u041d\u044f\u043c\u0430 \u043f\u0440\u043e\u0442\u0438\u0432\u043e\u043f\u043e\u043a\u0430\u0437\u0430\u043d\u0438\u044f \u00b7 \u0421\u0442\u0430\u0440\u0442"
 
-    goto :goto_148
+    goto :goto_13c
 
-    :cond_17c
+    :cond_170
     move v0, v2
 
-    .line 812
-    goto :goto_160
+    .line 811
+    goto :goto_154
 
-    .line 813
-    :cond_17e
+    .line 812
+    :cond_172
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -5856,15 +5789,15 @@
 
     move-result-object v0
 
-    goto :goto_168
+    goto :goto_15c
 
-    .line 814
-    :cond_1a4
+    .line 813
+    :cond_198
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
     iget v0, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->muted:I
 
-    goto :goto_173
+    goto :goto_167
 .end method
 
 .method button(Ljava/lang/String;I)Landroid/widget/TextView;
@@ -5877,7 +5810,7 @@
 
     const/high16 v3, 0x41c00000    # 24.0f
 
-    .line 1649
+    .line 1593
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const/high16 v1, 0x41800000    # 16.0f
@@ -5888,12 +5821,12 @@
 
     move-result-object v0
 
-    .line 1650
+    .line 1594
     const/16 v1, 0x11
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 1651
+    .line 1595
     invoke-virtual {p0, v3}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
 
     move-result v1
@@ -5904,7 +5837,7 @@
 
     invoke-virtual {v0, v1, v4, v2, v4}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1652
+    .line 1596
     const/high16 v1, 0x430c0000    # 140.0f
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -5913,16 +5846,16 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setMinWidth(I)V
 
-    .line 1653
+    .line 1597
     invoke-virtual {v0, v5}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 1654
+    .line 1598
     invoke-virtual {p0, v0, p2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->style(Landroid/widget/TextView;I)V
 
-    .line 1655
+    .line 1599
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->pressable(Landroid/view/View;)V
 
-    .line 1656
+    .line 1600
     return-object v0
 .end method
 
@@ -5934,14 +5867,14 @@
 
     const/high16 v5, 0x41900000    # 18.0f
 
-    .line 1026
+    .line 980
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 1027
+    .line 981
     invoke-virtual {p0, v5}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
 
     move-result v1
@@ -5960,7 +5893,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 1028
+    .line 982
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
     iget v1, v1, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->card:I
@@ -5987,7 +5920,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1029
+    .line 983
     return-object v0
 .end method
 
@@ -6190,7 +6123,7 @@
 
     const/4 v1, 0x0
 
-    .line 1612
+    .line 1556
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const-string v2, "\u041f\u0440\u043e\u0442\u0438\u0432\u043e\u043f\u043e\u043a\u0430\u0437\u0430\u043d\u0438\u044f"
@@ -6203,12 +6136,12 @@
 
     move-result-object v2
 
-    .line 1614
+    .line 1558
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1615
+    .line 1559
     const-string v0, "\u041f\u0435\u0439\u0441\u043c\u0435\u0439\u043a\u044a\u0440, \u0434\u0435\u0444\u0438\u0431\u0440\u0438\u043b\u0430\u0442\u043e\u0440 \u0438\u043b\u0438 \u0434\u0440\u0443\u0433 \u0438\u043c\u043f\u043b\u0430\u043d\u0442\u0438\u0440\u0430\u043d \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u0435\u043d \u0443\u0440\u0435\u0434\n\u0411\u0440\u0435\u043c\u0435\u043d\u043d\u043e\u0441\u0442\n\u0415\u043f\u0438\u043b\u0435\u043f\u0441\u0438\u044f\n\u0422\u0440\u043e\u043c\u0431\u043e\u0437\u0430 \u0441\u0435\u0433\u0430 \u0438\u043b\u0438 \u0432 \u043c\u0438\u043d\u0430\u043b\u043e\u0442\u043e (\u043a\u0440\u0430\u043a\u0430\u0442\u0430)\n\u0410\u043a\u0442\u0438\u0432\u043d\u043e \u043e\u043d\u043a\u043e\u043b\u043e\u0433\u0438\u0447\u043d\u043e \u0437\u0430\u0431\u043e\u043b\u044f\u0432\u0430\u043d\u0435\n\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u043e\u0441\u0442\u0440\u043e \u0432\u044a\u0437\u043f\u0430\u043b\u0435\u043d\u0438\u0435 \u0438\u043b\u0438 \u0438\u043d\u0444\u0435\u043a\u0446\u0438\u044f\n\u041c\u0435\u0442\u0430\u043b\u0435\u043d \u0438\u043c\u043f\u043b\u0430\u043d\u0442 \u0432 \u0437\u043e\u043d\u0430\u0442\u0430 \u043d\u0430 \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u0434\u0438\u0442\u0435\n\u0420\u0430\u043d\u0430, \u0435\u043a\u0437\u0435\u043c\u0430, \u0438\u0437\u0433\u0430\u0440\u044f\u043d\u0435 \u0438\u043b\u0438 \u043f\u0440\u044f\u0441\u043d\u0430 \u043e\u043f\u0435\u0440\u0430\u0446\u0438\u044f \u0432 \u0437\u043e\u043d\u0430\u0442\u0430\n\u041d\u0435\u043a\u043e\u043d\u0442\u0440\u043e\u043b\u0438\u0440\u0430\u043d\u043e \u0432\u0438\u0441\u043e\u043a\u043e \u043a\u0440\u044a\u0432\u043d\u043e \u0438\u043b\u0438 \u0441\u044a\u0440\u0434\u0435\u0447\u043d\u043e \u0437\u0430\u0431\u043e\u043b\u044f\u0432\u0430\u043d\u0435\n\u041d\u0430\u0440\u0443\u0448\u0435\u043d\u0430 \u0447\u0443\u0432\u0441\u0442\u0432\u0438\u0442\u0435\u043b\u043d\u043e\u0441\u0442 \u043d\u0430 \u043a\u043e\u0436\u0430\u0442\u0430 \u0432 \u0437\u043e\u043d\u0430\u0442\u0430"
 
     const-string v4, "\n"
@@ -6244,7 +6177,7 @@
 
     goto :goto_20
 
-    .line 1616
+    .line 1560
     :cond_36
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
@@ -6264,7 +6197,7 @@
 
     move-result-object v0
 
-    .line 1617
+    .line 1561
     const/high16 v3, 0x40c00000    # 6.0f
 
     invoke-virtual {p0, v3}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -6275,12 +6208,12 @@
 
     invoke-virtual {v0, v3, v8}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    .line 1618
+    .line 1562
     iget-object v3, v2, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->body:Landroid/widget/LinearLayout;
 
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1619
+    .line 1563
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const-string v3, "\u0418\u043c\u0430 \u2014 \u043d\u0435 \u043f\u0443\u0441\u043a\u0430\u043c\u0435"
@@ -6291,7 +6224,7 @@
 
     move-result-object v0
 
-    .line 1620
+    .line 1564
     new-instance v3, Lcom/isaigu/gymapp/bodytech/DwScreen$SheetClick;
 
     const/16 v4, 0x11
@@ -6302,7 +6235,7 @@
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1621
+    .line 1565
     iget-object v3, v2, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->footer:Landroid/widget/LinearLayout;
 
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
@@ -6315,7 +6248,7 @@
 
     invoke-virtual {v3, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1622
+    .line 1566
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const-string v3, "\u2713 \u041d\u044f\u043c\u0430 \u043d\u0438\u0449\u043e \u043e\u0442 \u0442\u044f\u0445"
@@ -6324,7 +6257,7 @@
 
     move-result-object v0
 
-    .line 1623
+    .line 1567
     new-instance v3, Lcom/isaigu/gymapp/bodytech/DwScreen$SheetClick;
 
     const/16 v4, 0x17
@@ -6333,7 +6266,7 @@
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1624
+    .line 1568
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {p0, v9}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -6342,7 +6275,7 @@
 
     invoke-direct {v3, v1, v4, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 1625
+    .line 1569
     const/high16 v1, 0x41400000    # 12.0f
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -6351,15 +6284,15 @@
 
     iput v1, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 1626
+    .line 1570
     iget-object v1, v2, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->footer:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1627
+    .line 1571
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->showSheet(Lcom/isaigu/gymapp/widget/XemsUi$Shell;)V
 
-    .line 1628
+    .line 1572
     return-void
 .end method
 
@@ -6371,39 +6304,39 @@
 
     const/4 v3, 0x0
 
-    .line 1414
+    .line 1368
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v5
 
-    .line 1415
+    .line 1369
     const/16 v0, 0x10
 
     invoke-virtual {v5, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     move v4, v3
 
-    .line 1416
+    .line 1370
     :goto_f
     if-ge v4, p2, :cond_63
 
-    .line 1417
+    .line 1371
     new-instance v6, Landroid/view/View;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-direct {v6, v0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1418
+    .line 1372
     if-ge v4, p1, :cond_51
 
     const/4 v0, 0x1
 
     move v2, v0
 
-    .line 1419
+    .line 1373
     :goto_1c
     if-eqz v2, :cond_53
 
@@ -6424,7 +6357,7 @@
 
     invoke-virtual {v6, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1420
+    .line 1374
     new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
     if-eqz v2, :cond_61
@@ -6446,7 +6379,7 @@
 
     invoke-direct {v7, v0, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1421
+    .line 1375
     const/high16 v0, 0x40c00000    # 6.0f
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -6455,10 +6388,10 @@
 
     iput v0, v7, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 1422
+    .line 1376
     invoke-virtual {v5, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1416
+    .line 1370
     add-int/lit8 v0, v4, 0x1
 
     move v4, v0
@@ -6468,10 +6401,10 @@
     :cond_51
     move v2, v3
 
-    .line 1418
+    .line 1372
     goto :goto_1c
 
-    .line 1419
+    .line 1373
     :cond_53
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
@@ -6491,10 +6424,10 @@
     :cond_61
     move v0, v1
 
-    .line 1420
+    .line 1374
     goto :goto_37
 
-    .line 1424
+    .line 1378
     :cond_63
     return-object v5
 .end method
@@ -6517,10 +6450,10 @@
     .registers 4
 
     .prologue
-    .line 1686
+    .line 1630
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setEnabled(Z)V
 
-    .line 1687
+    .line 1631
     if-eqz p2, :cond_b
 
     const/high16 v0, 0x3f800000    # 1.0f
@@ -6528,10 +6461,10 @@
     :goto_7
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setAlpha(F)V
 
-    .line 1688
+    .line 1632
     return-void
 
-    .line 1687
+    .line 1631
     :cond_b
     const v0, 0x3ecccccd    # 0.4f
 
@@ -6867,10 +6800,10 @@
     .registers 9
 
     .prologue
-    .line 1705
+    .line 1649
     if-eqz p2, :cond_44
 
-    .line 1706
+    .line 1650
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
 
     sget-object v2, Landroid/graphics/drawable/GradientDrawable$Orientation;->TL_BR:Landroid/graphics/drawable/GradientDrawable$Orientation;
@@ -6881,7 +6814,7 @@
 
     const/4 v4, 0x0
 
-    .line 1707
+    .line 1651
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->dark:Z
@@ -6916,7 +6849,7 @@
 
     invoke-direct {v1, v2, v3}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
 
-    .line 1708
+    .line 1652
     const/high16 v0, 0x40000000    # 2.0f
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -6927,7 +6860,7 @@
 
     move-object v0, v1
 
-    .line 1714
+    .line 1658
     :goto_34
     int-to-float v1, p1
 
@@ -6939,10 +6872,10 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 1715
+    .line 1659
     return-object v0
 
-    .line 1707
+    .line 1651
     :cond_3e
     const/16 v0, 0x2e
 
@@ -6953,20 +6886,20 @@
 
     goto :goto_21
 
-    .line 1710
+    .line 1654
     :cond_44
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 1711
+    .line 1655
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
     iget v1, v1, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->card:I
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 1712
+    .line 1656
     const/high16 v1, 0x3f800000    # 1.0f
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -7160,7 +7093,7 @@
     .registers 8
 
     .prologue
-    .line 1691
+    .line 1635
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     sget-object v1, Landroid/graphics/drawable/GradientDrawable$Orientation;->LEFT_RIGHT:Landroid/graphics/drawable/GradientDrawable$Orientation;
@@ -7179,10 +7112,10 @@
 
     invoke-direct {v0, v1, v2}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
 
-    .line 1692
+    .line 1636
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 1693
+    .line 1637
     return-object v0
 .end method
 
@@ -7192,7 +7125,7 @@
     .prologue
     const/4 v4, 0x1
 
-    .line 1697
+    .line 1641
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     sget-object v1, Landroid/graphics/drawable/GradientDrawable$Orientation;->TL_BR:Landroid/graphics/drawable/GradientDrawable$Orientation;
@@ -7209,10 +7142,10 @@
 
     invoke-direct {v0, v1, v2}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
 
-    .line 1698
+    .line 1642
     invoke-virtual {v0, v4}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 1699
+    .line 1643
     return-object v0
 .end method
 
@@ -7338,7 +7271,7 @@
     .registers 8
 
     .prologue
-    .line 1566
+    .line 1510
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const-string v1, "Deep Wave \u2014 \u043a\u0430\u043a \u0434\u0435\u0439\u0441\u0442\u0432\u0430"
@@ -7351,21 +7284,21 @@
 
     move-result-object v1
 
-    .line 1567
+    .line 1511
     const-string v0, "\u0422\u043e\u043a\u044a\u0442"
 
     const-string v2, "\u0421\u0438\u043d\u0443\u0441\u043e\u0438\u0434\u0430\u043b\u0435\u043d \u0442\u043e\u043a \u0441 \u0447\u0435\u0441\u0442\u043e\u0442\u0430 1 kHz (4 kHz \u0432 \u043e\u0442\u043f\u0443\u0441\u043a\u0430\u043d\u0435\u0442\u043e), \u043f\u043e\u0434\u0430\u0434\u0435\u043d \u043d\u0430 \u043a\u0440\u0430\u0442\u043a\u0438 \u043f\u0430\u043a\u0435\u0442\u0438 \u2014 \u0430\u0432\u0441\u0442\u0440\u0430\u043b\u0438\u0439\u0441\u043a\u0438\u044f\u0442 (Aussie) \u0442\u043e\u043a \u043d\u0430 Alex Ward, La Trobe University. \u041f\u0440\u0438 kHz \u043a\u043e\u0436\u0430\u0442\u0430 \u043f\u0440\u043e\u043f\u0443\u0441\u043a\u0430 \u0442\u043e\u043a\u0430 \u043f\u043e-\u043b\u0435\u0441\u043d\u043e, \u0430 \u043f\u0430\u043a\u0435\u0442\u0438\u0442\u0435 \u043e\u0442 2\u20134 ms \u0434\u0430\u0432\u0430\u0442 \u043d\u0430\u0439-\u0433\u043e\u043b\u044f\u043c\u0430\u0442\u0430 \u0441\u0438\u043b\u0430 (4 ms) \u0438\u043b\u0438 \u043d\u0430\u0439-\u0433\u043e\u043b\u044f\u043c \u043a\u043e\u043c\u0444\u043e\u0440\u0442 (2 ms) \u043e\u0442 kHz \u0442\u043e\u043a\u043e\u0432\u0435\u0442\u0435. \u0420\u0438\u0442\u044a\u043c\u044a\u0442 \u043d\u0430 \u043f\u0430\u043a\u0435\u0442\u0438\u0442\u0435 (2\u201380 \u0432 \u0441\u0435\u043a\u0443\u043d\u0434\u0430) \u0440\u0435\u0448\u0430\u0432\u0430 \u043a\u0430\u043a\u0432\u043e \u043f\u0440\u0430\u0432\u0438 \u043c\u0443\u0441\u043a\u0443\u043b\u044a\u0442: \u043f\u043e\u0442\u0440\u0435\u043f\u0432\u0430\u043d\u0435, \u0432\u0438\u0431\u0440\u0430\u0446\u0438\u044f \u0438\u043b\u0438 \u043f\u044a\u043b\u043d\u043e \u0441\u044a\u043a\u0440\u0430\u0449\u0435\u043d\u0438\u0435. \u041a\u043e\u0441\u0442\u044e\u043c\u044a\u0442 \u0434\u0430\u0432\u0430 \u0435\u0434\u043d\u0430 \u0444\u043e\u0440\u043c\u0430 \u043d\u0430 \u0442\u043e\u043a\u0430 \u043d\u0430 \u0432\u0441\u0438\u0447\u043a\u0438 \u0437\u043e\u043d\u0438, \u0430 \u0441\u0438\u043b\u0430\u0442\u0430 \u2014 \u043d\u0430 \u0432\u0441\u044f\u043a\u0430 \u043e\u0442\u0434\u0435\u043b\u043d\u043e."
 
     invoke-virtual {p0, v1, v0, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->sheetText(Lcom/isaigu/gymapp/widget/XemsUi$Shell;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1572
+    .line 1516
     const-string v0, "\u0415\u0434\u043d\u0430 \u0437\u043e\u043d\u0430 \u043d\u0430\u0432\u0435\u0434\u043d\u044a\u0436"
 
     const-string v2, "\u0417\u043e\u043d\u0438\u0442\u0435 \u043d\u0438\u043a\u043e\u0433\u0430 \u043d\u0435 \u0440\u0430\u0431\u043e\u0442\u044f\u0442 \u0435\u0434\u043d\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e: \u0440\u0435\u0434\u0443\u0432\u0430\u0442 \u0441\u0435 \u043e\u0442 \u043a\u043e\u043b\u044f\u043d\u043e\u0442\u043e \u043d\u0430\u0433\u043e\u0440\u0435 \u2014 \u0431\u0435\u0434\u0440\u0430, \u0441\u0435\u0434\u0430\u043b\u0438\u0449\u0435, \u043a\u043e\u0440\u0435\u043c \u2014 \u0441 \u043f\u043e\u043b\u043e\u0432\u0438\u043d \u0441\u0435\u043a\u0443\u043d\u0434\u0430 \u043f\u0430\u0443\u0437\u0430 \u043c\u0435\u0436\u0434\u0443 \u0442\u044f\u0445, \u0430 \u043f\u043e\u0447\u0438\u0432\u0430\u0449\u0430\u0442\u0430 \u0437\u043e\u043d\u0430 \u0435 \u0438\u0437\u043a\u043b\u044e\u0447\u0435\u043d\u0430. \u041a\u043e\u0441\u0442\u044e\u043c\u044a\u0442 \u043d\u044f\u043c\u0430 \u0433\u0430\u043b\u0432\u0430\u043d\u0438\u0447\u043d\u043e \u0440\u0430\u0437\u0434\u0435\u043b\u044f\u043d\u0435 \u043c\u0435\u0436\u0434\u0443 \u043a\u0430\u043d\u0430\u043b\u0438\u0442\u0435 \u0438 \u043f\u0440\u0438 Aussie \u0442\u043e\u043a\u0430 \u043f\u0430\u043a\u0435\u0442\u0438\u0442\u0435 \u043d\u0430 \u0437\u043e\u043d\u0438\u0442\u0435, \u043f\u0443\u0441\u043d\u0430\u0442\u0438 \u0437\u0430\u0435\u0434\u043d\u043e, \u0441\u0435 \u0437\u0430\u0441\u0442\u044a\u043f\u0432\u0430\u0442 \u043f\u0440\u0435\u0437 \u0446\u044f\u043b\u043e\u0442\u043e \u0432\u0440\u0435\u043c\u0435 \u2014 \u0442\u043e\u043a\u044a\u0442 \u0431\u0438 \u043c\u0438\u043d\u0430\u0432\u0430\u043b \u0438 \u043c\u0435\u0436\u0434\u0443 \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u0434\u0438 \u043d\u0430 \u0440\u0430\u0437\u043b\u0438\u0447\u043d\u0438 \u0437\u043e\u043d\u0438 (\u043f\u0430\u0440\u0435\u043d\u0435 \u0432 \u0435\u0434\u043d\u0430 \u0442\u043e\u0447\u043a\u0430, \u043d\u0435\u0440\u0430\u0432\u043d\u0430 \u0441\u0438\u043b\u0430). \u041d\u0430 \u0441\u043c\u0435\u043d\u0438 \u0432\u0441\u0435\u043a\u0438 \u0442\u043e\u043a \u0441\u0435 \u0437\u0430\u0442\u0432\u0430\u0440\u044f \u0441\u0430\u043c\u043e \u043c\u0435\u0436\u0434\u0443 \u0441\u0432\u043e\u0438\u0442\u0435 \u0434\u0432\u0430 \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u0434\u0430. \u0412\u0441\u044f\u043a\u0430 \u0437\u043e\u043d\u0430 \u043f\u043e\u043b\u0443\u0447\u0430\u0432\u0430 \u043f\u044a\u043b\u043d\u043e\u0442\u043e \u0441\u0438 \u0441\u044a\u043a\u0440\u0430\u0449\u0435\u043d\u0438\u0435 \u0438 \u043f\u043e\u0447\u0438\u0432\u043a\u0430\u0442\u0430, \u043a\u043e\u044f\u0442\u043e \u0444\u0438\u0437\u0438\u043e\u043b\u043e\u0433\u0438\u044f\u0442\u0430 \u0438\u0441\u043a\u0430 (\u043b\u0438\u0444\u0442: 6 \u0441 \u0440\u0430\u0431\u043e\u0442\u0430, \u2265 12 \u0441 \u043f\u043e\u0447\u0438\u0432\u043a\u0430)."
 
     invoke-virtual {p0, v1, v0, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->sheetText(Lcom/isaigu/gymapp/widget/XemsUi$Shell;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1578
+    .line 1522
     sget-object v2, Lcom/isaigu/gymapp/bodytech/DwModel;->KIND:[Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
     array-length v3, v2
@@ -7377,7 +7310,7 @@
 
     aget-object v4, v2, v0
 
-    .line 1579
+    .line 1523
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -7424,12 +7357,12 @@
 
     invoke-virtual {p0, v1, v5, v4}, Lcom/isaigu/gymapp/bodytech/DwScreen;->sheetText(Lcom/isaigu/gymapp/widget/XemsUi$Shell;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1578
+    .line 1522
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1e
 
-    .line 1581
+    .line 1525
     :cond_55
     const-string v0, "\u0421\u0438\u043b\u0430\u0442\u0430"
 
@@ -7437,21 +7370,21 @@
 
     invoke-virtual {p0, v1, v0, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->sheetText(Lcom/isaigu/gymapp/widget/XemsUi$Shell;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1585
+    .line 1529
     const-string v0, "\u041a\u0443\u0440\u0441 \u0438 \u043f\u043e\u0447\u0438\u0432\u043a\u0430"
 
     const-string v2, "\u0414\u0432\u0438\u0433\u0430\u0442\u0435\u043b\u043d\u0438\u0442\u0435 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0438 \u2014 \u043f\u0440\u0435\u0437 \u043f\u043e\u043d\u0435 48 \u0447\u0430\u0441\u0430 (\u043c\u0443\u0441\u043a\u0443\u043b\u044a\u0442 \u0443\u043a\u0440\u0435\u043f\u0432\u0430 \u0432 \u043f\u043e\u0447\u0438\u0432\u043a\u0430\u0442\u0430), \u201e\u0410\u043d\u0442\u0438\u0435\u0439\u0434\u0436\u0438\u043d\u0433\u201c \u2014 \u043f\u0440\u0435\u0437 72; \u201e\u0414\u0440\u0435\u043d\u0430\u0436\u201c \u2014 \u0438 \u043f\u0440\u0435\u0437 \u0434\u0435\u043d. \u041f\u0440\u043e\u0446\u0435\u0434\u0443\u0440\u0430\u0442\u0430 \u0441\u0435 \u0431\u0440\u043e\u0438 \u0437\u0430 \u043a\u0443\u0440\u0441\u0430 \u043e\u0442 60 % \u043e\u0442 \u043f\u043b\u0430\u043d\u0430."
 
     invoke-virtual {p0, v1, v0, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->sheetText(Lcom/isaigu/gymapp/widget/XemsUi$Shell;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1587
+    .line 1531
     const-string v0, "\u041a\u0430\u043a\u0432\u043e \u0435 \u0434\u043e\u043a\u0430\u0437\u0430\u043d\u043e"
 
     const-string v2, "\u0415\u043b\u0435\u043a\u0442\u0440\u043e\u0441\u0442\u0438\u043c\u0443\u043b\u0430\u0446\u0438\u044f\u0442\u0430 \u0434\u043e\u043a\u0430\u0437\u0430\u043d\u043e \u0443\u0432\u0435\u043b\u0438\u0447\u0430\u0432\u0430 \u0441\u0438\u043b\u0430\u0442\u0430, \u043c\u0443\u0441\u043a\u0443\u043b\u043d\u0430\u0442\u0430 \u043c\u0430\u0441\u0430 \u0438 \u0441\u0438\u043d\u0442\u0435\u0437\u0430 \u043d\u0430 \u043c\u0443\u0441\u043a\u0443\u043b\u0435\u043d \u043f\u0440\u043e\u0442\u0435\u0438\u043d, \u0443\u0441\u0438\u043b\u0432\u0430 \u0432\u0435\u043d\u043e\u0437\u043d\u0438\u044f \u0438 \u043b\u0438\u043c\u0444\u043d\u0438\u044f \u043e\u0442\u0442\u043e\u043a \u0438 (\u0441 \u0443\u043f\u0440\u0430\u0436\u043d\u0435\u043d\u0438\u044f) \u043f\u0440\u0438\u0431\u0438\u0440\u0430 \u0434\u0438\u0430\u0441\u0442\u0430\u0437\u0430\u0442\u0430 \u0441\u043b\u0435\u0434 \u0440\u0430\u0436\u0434\u0430\u043d\u0435. kHz \u0442\u043e\u043a\u044a\u0442 \u043d\u0435 \u0435 \u0434\u043e\u043a\u0430\u0437\u0430\u043d\u043e \u043f\u043e-\u0441\u0438\u043b\u0435\u043d \u043e\u0442 \u043e\u0431\u0438\u043a\u043d\u043e\u0432\u0435\u043d\u0438\u0442\u0435 \u0438\u043c\u043f\u0443\u043b\u0441\u0438 \u2014 \u0441\u0440\u0430\u0432\u043d\u0438\u043c \u0435, \u0441 \u043f\u043e-\u0433\u043e\u043b\u044f\u043c \u043a\u043e\u043c\u0444\u043e\u0440\u0442 \u043f\u0440\u0438 2.5\u20134 kHz. \u041a\u043e\u043b\u0430\u0433\u0435\u043d\u044a\u0442 \u0438 \u0446\u0435\u043b\u0443\u043b\u0438\u0442\u044a\u0442 \u2014 \u043f\u043e\u0434\u043a\u0440\u0435\u043f\u0435\u043d\u0438 \u043d\u0435\u043f\u0440\u044f\u043a\u043e (\u043a\u0440\u044a\u0432\u043e\u0442\u043e\u043a, \u0434\u0440\u0435\u043d\u0430\u0436, \u043c\u0435\u0445\u0430\u043d\u0438\u0447\u0435\u043d \u0441\u0442\u0438\u043c\u0443\u043b). \u041c\u0430\u0437\u043d\u0438\u043d\u0438\u0442\u0435 \u043d\u0435 \u0441\u0435 \u0442\u043e\u043f\u044f\u0442 \u043b\u043e\u043a\u0430\u043b\u043d\u043e. Deep Wave \u0435 \u043a\u043e\u0437\u043c\u0435\u0442\u0438\u0447\u043d\u0430 \u0438 \u0443\u0435\u043b\u043d\u0435\u0441 \u043f\u0440\u043e\u0446\u0435\u0434\u0443\u0440\u0430, \u043d\u0435 \u043b\u0435\u0447\u0435\u043d\u0438\u0435."
 
     invoke-virtual {p0, v1, v0, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->sheetText(Lcom/isaigu/gymapp/widget/XemsUi$Shell;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1592
+    .line 1536
     const-string v0, "\u041f\u0440\u043e\u0442\u0438\u0432\u043e\u043f\u043e\u043a\u0430\u0437\u0430\u043d\u0438\u044f"
 
     const-string v2, "\u041f\u0435\u0439\u0441\u043c\u0435\u0439\u043a\u044a\u0440, \u0434\u0435\u0444\u0438\u0431\u0440\u0438\u043b\u0430\u0442\u043e\u0440 \u0438\u043b\u0438 \u0434\u0440\u0443\u0433 \u0438\u043c\u043f\u043b\u0430\u043d\u0442\u0438\u0440\u0430\u043d \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u0435\u043d \u0443\u0440\u0435\u0434\n\u0411\u0440\u0435\u043c\u0435\u043d\u043d\u043e\u0441\u0442\n\u0415\u043f\u0438\u043b\u0435\u043f\u0441\u0438\u044f\n\u0422\u0440\u043e\u043c\u0431\u043e\u0437\u0430 \u0441\u0435\u0433\u0430 \u0438\u043b\u0438 \u0432 \u043c\u0438\u043d\u0430\u043b\u043e\u0442\u043e (\u043a\u0440\u0430\u043a\u0430\u0442\u0430)\n\u0410\u043a\u0442\u0438\u0432\u043d\u043e \u043e\u043d\u043a\u043e\u043b\u043e\u0433\u0438\u0447\u043d\u043e \u0437\u0430\u0431\u043e\u043b\u044f\u0432\u0430\u043d\u0435\n\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u043e\u0441\u0442\u0440\u043e \u0432\u044a\u0437\u043f\u0430\u043b\u0435\u043d\u0438\u0435 \u0438\u043b\u0438 \u0438\u043d\u0444\u0435\u043a\u0446\u0438\u044f\n\u041c\u0435\u0442\u0430\u043b\u0435\u043d \u0438\u043c\u043f\u043b\u0430\u043d\u0442 \u0432 \u0437\u043e\u043d\u0430\u0442\u0430 \u043d\u0430 \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u0434\u0438\u0442\u0435\n\u0420\u0430\u043d\u0430, \u0435\u043a\u0437\u0435\u043c\u0430, \u0438\u0437\u0433\u0430\u0440\u044f\u043d\u0435 \u0438\u043b\u0438 \u043f\u0440\u044f\u0441\u043d\u0430 \u043e\u043f\u0435\u0440\u0430\u0446\u0438\u044f \u0432 \u0437\u043e\u043d\u0430\u0442\u0430\n\u041d\u0435\u043a\u043e\u043d\u0442\u0440\u043e\u043b\u0438\u0440\u0430\u043d\u043e \u0432\u0438\u0441\u043e\u043a\u043e \u043a\u0440\u044a\u0432\u043d\u043e \u0438\u043b\u0438 \u0441\u044a\u0440\u0434\u0435\u0447\u043d\u043e \u0437\u0430\u0431\u043e\u043b\u044f\u0432\u0430\u043d\u0435\n\u041d\u0430\u0440\u0443\u0448\u0435\u043d\u0430 \u0447\u0443\u0432\u0441\u0442\u0432\u0438\u0442\u0435\u043b\u043d\u043e\u0441\u0442 \u043d\u0430 \u043a\u043e\u0436\u0430\u0442\u0430 \u0432 \u0437\u043e\u043d\u0430\u0442\u0430"
@@ -7466,10 +7399,10 @@
 
     invoke-virtual {p0, v1, v0, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->sheetText(Lcom/isaigu/gymapp/widget/XemsUi$Shell;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1593
+    .line 1537
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->showSheet(Lcom/isaigu/gymapp/widget/XemsUi$Shell;)V
 
-    .line 1594
+    .line 1538
     return-void
 .end method
 
@@ -7479,7 +7412,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 894
+    .line 898
     iget-wide v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->uid:J
 
     const-wide/16 v4, 0x0
@@ -7490,11 +7423,11 @@
 
     move v0, v1
 
-    .line 899
+    .line 903
     :goto_a
     return v0
 
-    .line 895
+    .line 899
     :cond_b
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
 
@@ -7504,7 +7437,7 @@
 
     move-result-object v3
 
-    .line 896
+    .line 900
     invoke-interface {v3}, Ljava/util/List;->size()I
 
     move-result v0
@@ -7516,7 +7449,7 @@
     :goto_1a
     if-ltz v2, :cond_3d
 
-    .line 897
+    .line 901
     invoke-interface {v3, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
@@ -7547,7 +7480,7 @@
 
     goto :goto_a
 
-    .line 896
+    .line 900
     :cond_39
     add-int/lit8 v0, v2, -0x1
 
@@ -7558,7 +7491,7 @@
     :cond_3d
     move v0, v1
 
-    .line 899
+    .line 903
     goto :goto_a
 .end method
 
@@ -7701,7 +7634,7 @@
 
     const/4 v3, 0x0
 
-    .line 1033
+    .line 987
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const/high16 v2, 0x41600000    # 14.0f
@@ -7715,12 +7648,12 @@
 
     move-result-object v1
 
-    .line 1034
+    .line 988
     const/16 v0, 0x11
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 1035
+    .line 989
     invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
 
     move-result v0
@@ -7731,12 +7664,12 @@
 
     invoke-virtual {v1, v0, v3, v2, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1036
+    .line 990
     const/4 v0, 0x1
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 1037
+    .line 991
     if-eqz p2, :cond_48
 
     invoke-virtual {p0, v5}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -7749,7 +7682,7 @@
 
     move-result-object v0
 
-    .line 1038
+    .line 992
     :goto_2f
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
@@ -7761,20 +7694,20 @@
 
     int-to-float v3, v3
 
-    .line 1037
+    .line 991
     invoke-static {v0, v2, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->ripple(Landroid/graphics/drawable/Drawable;IF)Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1039
+    .line 993
     invoke-static {v1}, Lcom/isaigu/gymapp/widget/XemsUi;->pressable(Landroid/view/View;)V
 
-    .line 1040
+    .line 994
     return-object v1
 
-    .line 1033
+    .line 987
     :cond_43
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
@@ -7782,7 +7715,7 @@
 
     goto :goto_c
 
-    .line 1038
+    .line 992
     :cond_48
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
@@ -7821,24 +7754,24 @@
 
     const/4 v6, 0x0
 
-    .line 820
+    .line 819
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->card()Landroid/widget/LinearLayout;
 
     move-result-object v1
 
-    .line 821
+    .line 820
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 822
+    .line 821
     const/16 v2, 0x10
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 823
+    .line 822
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -7889,7 +7822,7 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 825
+    .line 824
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
@@ -7912,18 +7845,18 @@
 
     move-result-object v2
 
-    .line 826
+    .line 825
     const v3, 0x3df5c28f    # 0.12f
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
-    .line 827
+    .line 826
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 828
+    .line 827
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 829
+    .line 828
     new-instance v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
@@ -7932,12 +7865,12 @@
 
     invoke-direct {v0, v2, v3}, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;-><init>(Landroid/content/Context;Lcom/isaigu/gymapp/bodytech/DwArt$Theme;)V
 
-    .line 830
+    .line 829
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
     invoke-virtual {p0, v0, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->fillStrip(Lcom/isaigu/gymapp/bodytech/DwArt$Strip;Lcom/isaigu/gymapp/bodytech/DwModel$Program;)V
 
-    .line 831
+    .line 830
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v3, -0x1
@@ -7950,7 +7883,7 @@
 
     invoke-direct {v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 832
+    .line 831
     const/high16 v3, 0x41200000    # 10.0f
 
     invoke-virtual {p0, v3}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -7959,10 +7892,10 @@
 
     iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 833
+    .line 832
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 834
+    .line 833
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
 
     iget-wide v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->uid:J
@@ -7975,7 +7908,7 @@
 
     move-result v0
 
-    .line 835
+    .line 834
     iget-wide v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->uid:J
 
     const-wide/16 v4, 0x0
@@ -7994,7 +7927,7 @@
 
     const-string v0, "\u041a\u0443\u0440\u0441\u044a\u0442 \u0435 \u043c\u0438\u043d\u0430\u0442 \u00b7 \u043f\u043e\u0434\u0434\u0440\u044a\u0436\u043a\u0430"
 
-    .line 837
+    .line 836
     :goto_aa
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
@@ -8034,7 +7967,7 @@
 
     move-result-object v0
 
-    .line 838
+    .line 837
     const/high16 v2, 0x40c00000    # 6.0f
 
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -8043,13 +7976,13 @@
 
     invoke-virtual {v0, v6, v2, v6, v6}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 839
+    .line 838
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 840
+    .line 839
     return-object v1
 
-    .line 835
+    .line 834
     :cond_de
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -8085,7 +8018,7 @@
 
     goto :goto_aa
 
-    .line 836
+    .line 835
     :cond_100
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -8132,12 +8065,12 @@
 
     const/4 v1, 0x0
 
-    .line 903
+    .line 907
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->card()Landroid/widget/LinearLayout;
 
     move-result-object v4
 
-    .line 904
+    .line 908
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
 
     iget-wide v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->uid:J
@@ -8146,7 +8079,7 @@
 
     move-result v5
 
-    .line 905
+    .line 909
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
 
     iget-wide v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->uid:J
@@ -8155,7 +8088,7 @@
 
     move-result v6
 
-    .line 906
+    .line 910
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     if-ltz v5, :cond_c7
@@ -8191,7 +8124,7 @@
 
     move-result-object v0
 
-    .line 907
+    .line 911
     :goto_3d
     const/high16 v7, 0x41800000    # 16.0f
 
@@ -8199,14 +8132,14 @@
 
     iget v8, v8, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->text:I
 
-    .line 906
+    .line 910
     invoke-static {v2, v0, v7, v8, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v0
 
     invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 908
+    .line 912
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const-string v2, "\u041e\u0442 6-\u0430\u0442\u0430 \u0441\u0435\u0434\u043c\u0438\u0446\u0430 \u0438 \u0441 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u0435 \u043e\u0442 \u043b\u0435\u043a\u0430\u0440; \u0441\u043b\u0435\u0434 \u0441\u0435\u043a\u0446\u0438\u043e \u043a\u043e\u0440\u0435\u043c\u044a\u0442 \u2014 \u043e\u0442 12-\u0430\u0442\u0430."
@@ -8221,7 +8154,7 @@
 
     move-result-object v0
 
-    .line 910
+    .line 914
     const/high16 v2, 0x40800000    # 4.0f
 
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -8236,17 +8169,17 @@
 
     invoke-virtual {v0, v1, v2, v1, v7}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 911
+    .line 915
     invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 912
+    .line 916
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v7
 
-    .line 913
+    .line 917
     new-array v8, v9, [Ljava/lang/String;
 
     const-string v0, "\u043f\u043e\u0434 6 \u0441\u0435\u0434\u043c."
@@ -8269,20 +8202,20 @@
 
     aput-object v2, v8, v0
 
-    .line 914
+    .line 918
     new-array v9, v9, [I
 
     fill-array-data v9, :array_10e
 
     move v0, v1
 
-    .line 915
+    .line 919
     :goto_8a
     array-length v2, v8
 
     if-ge v0, v2, :cond_cd
 
-    .line 916
+    .line 920
     if-ltz v5, :cond_cb
 
     invoke-static {v5}, Lcom/isaigu/gymapp/bodytech/DwScreen;->bucket(I)I
@@ -8293,7 +8226,7 @@
 
     move v2, v3
 
-    .line 917
+    .line 921
     :goto_96
     aget-object v10, v8, v0
 
@@ -8305,7 +8238,7 @@
 
     move-result-object v2
 
-    .line 918
+    .line 922
     new-instance v10, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
 
     const/16 v11, 0x12
@@ -8316,7 +8249,7 @@
 
     invoke-virtual {v2, v10}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 919
+    .line 923
     new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {p0, v13}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -8325,7 +8258,7 @@
 
     invoke-direct {v10, v14, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 920
+    .line 924
     const/high16 v11, 0x41000000    # 8.0f
 
     invoke-virtual {p0, v11}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -8334,21 +8267,21 @@
 
     iput v11, v10, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 921
+    .line 925
     invoke-virtual {v7, v2, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 915
+    .line 919
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_8a
 
-    .line 906
+    .line 910
     :cond_c3
     const-string v0, ""
 
     goto/16 :goto_35
 
-    .line 907
+    .line 911
     :cond_c7
     const-string v0, "\u041a\u043e\u0433\u0430 \u0431\u0435\u0448\u0435 \u0440\u0430\u0436\u0434\u0430\u043d\u0435\u0442\u043e?"
 
@@ -8357,10 +8290,10 @@
     :cond_cb
     move v2, v1
 
-    .line 916
+    .line 920
     goto :goto_96
 
-    .line 923
+    .line 927
     :cond_cd
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -8393,7 +8326,7 @@
 
     move-result-object v0
 
-    .line 924
+    .line 928
     new-instance v2, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
 
     const/16 v5, 0x13
@@ -8405,7 +8338,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 925
+    .line 929
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {p0, v13}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -8416,13 +8349,13 @@
 
     invoke-virtual {v7, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 926
+    .line 930
     invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 927
+    .line 931
     return-object v4
 
-    .line 923
+    .line 927
     :cond_108
     const-string v0, ""
 
@@ -8431,10 +8364,10 @@
     :cond_10b
     move v1, v3
 
-    .line 924
+    .line 928
     goto :goto_f2
 
-    .line 914
+    .line 918
     nop
 
     :array_10e
@@ -9153,7 +9086,7 @@
     .registers 11
 
     .prologue
-    .line 1597
+    .line 1541
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -9190,26 +9123,26 @@
 
     move-result-object v1
 
-    .line 1598
+    .line 1542
     const-string v0, "\u0417\u0430 \u043a\u043e\u0433\u043e"
 
     iget-object v2, p1, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->forWhom:Ljava/lang/String;
 
     invoke-virtual {p0, v1, v0, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->sheetText(Lcom/isaigu/gymapp/widget/XemsUi$Shell;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1599
+    .line 1543
     const-string v0, "\u041a\u0430\u043a \u0434\u0435\u0439\u0441\u0442\u0432\u0430"
 
     iget-object v2, p1, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->how:Ljava/lang/String;
 
     invoke-virtual {p0, v1, v0, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->sheetText(Lcom/isaigu/gymapp/widget/XemsUi$Shell;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1600
+    .line 1544
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1601
+    .line 1545
     iget-object v3, p1, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->ph:[Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
 
     array-length v4, v3
@@ -9221,7 +9154,7 @@
 
     aget-object v5, v3, v0
 
-    .line 1602
+    .line 1546
     iget v6, v5, Lcom/isaigu/gymapp/bodytech/DwModel$Ph;->minutes:I
 
     invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
@@ -9268,7 +9201,7 @@
 
     move-result-object v6
 
-    .line 1603
+    .line 1547
     invoke-virtual {v5}, Lcom/isaigu/gymapp/bodytech/DwModel$Ph;->k()Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
     move-result-object v5
@@ -9297,12 +9230,12 @@
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 1601
+    .line 1545
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_3c
 
-    .line 1605
+    .line 1549
     :cond_8e
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -9340,14 +9273,14 @@
 
     invoke-virtual {p0, v1, v0, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->sheetText(Lcom/isaigu/gymapp/widget/XemsUi$Shell;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1606
+    .line 1550
     const-string v0, "\u041a\u0430\u043a\u0432\u043e \u0435 \u0434\u043e\u043a\u0430\u0437\u0430\u043d\u043e"
 
     iget-object v2, p1, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->evidence:Ljava/lang/String;
 
     invoke-virtual {p0, v1, v0, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->sheetText(Lcom/isaigu/gymapp/widget/XemsUi$Shell;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1607
+    .line 1551
     const-string v0, "\u041a\u0443\u0440\u0441"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -9396,10 +9329,10 @@
 
     invoke-virtual {p0, v1, v0, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->sheetText(Lcom/isaigu/gymapp/widget/XemsUi$Shell;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1608
+    .line 1552
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->showSheet(Lcom/isaigu/gymapp/widget/XemsUi$Shell;)V
 
-    .line 1609
+    .line 1553
     return-void
 .end method
 
@@ -9539,12 +9472,12 @@
 
     const/4 v2, 0x0
 
-    .line 940
+    .line 944
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->card()Landroid/widget/LinearLayout;
 
     move-result-object v5
 
-    .line 941
+    .line 945
     iget-wide v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->uid:J
 
     const-wide/16 v8, 0x0
@@ -9565,7 +9498,7 @@
 
     move v0, v1
 
-    .line 942
+    .line 946
     :goto_1e
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
@@ -9573,19 +9506,19 @@
 
     move-result-object v6
 
-    .line 943
+    .line 947
     const/16 v3, 0x10
 
     invoke-virtual {v6, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 944
+    .line 948
     iget-boolean v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->contraHit:Z
 
     if-eqz v3, :cond_bc
 
     const-string v3, "\u2298  \u0418\u043c\u0430 \u043f\u0440\u043e\u0442\u0438\u0432\u043e\u043f\u043e\u043a\u0430\u0437\u0430\u043d\u0438\u0435 \u2014 \u0434\u043d\u0435\u0441 \u0431\u0435\u0437 Deep Wave"
 
-    .line 947
+    .line 951
     :goto_2f
     iget-object v7, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
@@ -9604,7 +9537,7 @@
 
     move-result-object v3
 
-    .line 948
+    .line 952
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v7, 0x3f800000    # 1.0f
@@ -9613,7 +9546,7 @@
 
     invoke-virtual {v6, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 949
+    .line 953
     const-string v3, "\u0421\u043f\u0438\u0441\u044a\u043a\u044a\u0442  \u24d8"
 
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
@@ -9624,7 +9557,7 @@
 
     move-result-object v3
 
-    .line 950
+    .line 954
     new-instance v4, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
 
     const/16 v7, 0x10
@@ -9633,7 +9566,7 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 951
+    .line 955
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {p0, v11}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -9644,14 +9577,14 @@
 
     invoke-virtual {v6, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 952
+    .line 956
     if-nez v0, :cond_f1
 
     iget-boolean v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->contraHit:Z
 
     if-nez v3, :cond_f1
 
-    .line 953
+    .line 957
     const-string v3, "\u0418\u043c\u0430"
 
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
@@ -9662,7 +9595,7 @@
 
     move-result-object v3
 
-    .line 954
+    .line 958
     new-instance v4, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
 
     const/16 v7, 0x11
@@ -9671,7 +9604,7 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 955
+    .line 959
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {p0, v11}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -9680,29 +9613,29 @@
 
     invoke-direct {v1, v10, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 956
+    .line 960
     invoke-virtual {p0, v12}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
 
     move-result v4
 
     iput v4, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 957
+    .line 961
     invoke-virtual {v6, v3, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 965
+    .line 969
     :cond_95
     :goto_95
     invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 966
+    .line 970
     if-nez v0, :cond_b8
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->contraHit:Z
 
     if-nez v0, :cond_b8
 
-    .line 967
+    .line 971
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const-string v1, "\u041f\u0435\u0439\u0441\u043c\u0435\u0439\u043a\u044a\u0440, \u0431\u0440\u0435\u043c\u0435\u043d\u043d\u043e\u0441\u0442, \u0435\u043f\u0438\u043b\u0435\u043f\u0441\u0438\u044f, \u0442\u0440\u043e\u043c\u0431\u043e\u0437\u0430, \u043e\u043d\u043a\u043e\u043b\u043e\u0433\u0438\u044f, \u043c\u0435\u0442\u0430\u043b \u0432 \u0437\u043e\u043d\u0430\u0442\u0430\u2026 \u0410\u043a\u043e \u043d\u044f\u043c\u0430 \u043d\u0438\u0449\u043e \u2014 \u0431\u0443\u0442\u043e\u043d\u044a\u0442 \u0437\u0430 \u0441\u0442\u0430\u0440\u0442 \u0433\u043e \u043f\u043e\u0442\u0432\u044a\u0440\u0436\u0434\u0430\u0432\u0430."
@@ -9717,7 +9650,7 @@
 
     move-result-object v0
 
-    .line 969
+    .line 973
     const/high16 v1, 0x40c00000    # 6.0f
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -9726,20 +9659,20 @@
 
     invoke-virtual {v0, v2, v1, v2, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 970
+    .line 974
     invoke-virtual {v5, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 972
+    .line 976
     :cond_b8
     return-object v5
 
     :cond_b9
     move v0, v2
 
-    .line 941
+    .line 945
     goto/16 :goto_1e
 
-    .line 945
+    .line 949
     :cond_bc
     if-eqz v0, :cond_df
 
@@ -9775,13 +9708,13 @@
 
     goto/16 :goto_2f
 
-    .line 946
+    .line 950
     :cond_df
     const-string v3, "\u0418\u043c\u0430 \u043b\u0438 \u043d\u0435\u0449\u043e \u043e\u0442 \u0441\u043f\u0438\u0441\u044a\u043a\u0430 \u043d\u0430 \u043f\u0440\u043e\u0442\u0438\u0432\u043e\u043f\u043e\u043a\u0430\u0437\u0430\u043d\u0438\u044f\u0442\u0430?"
 
     goto/16 :goto_2f
 
-    .line 947
+    .line 951
     :cond_e3
     if-eqz v0, :cond_eb
 
@@ -9798,13 +9731,13 @@
 
     goto/16 :goto_3b
 
-    .line 958
+    .line 962
     :cond_f1
     iget-boolean v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->contraHit:Z
 
     if-eqz v1, :cond_95
 
-    .line 959
+    .line 963
     const-string v1, "\u0413\u0440\u0435\u0448\u043a\u0430, \u043d\u044f\u043c\u0430"
 
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
@@ -9815,7 +9748,7 @@
 
     move-result-object v1
 
-    .line 960
+    .line 964
     new-instance v3, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
 
     const/16 v4, 0x11
@@ -9824,7 +9757,7 @@
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 961
+    .line 965
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {p0, v11}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -9833,14 +9766,14 @@
 
     invoke-direct {v3, v10, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 962
+    .line 966
     invoke-virtual {p0, v12}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
 
     move-result v4
 
     iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 963
+    .line 967
     invoke-virtual {v6, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     goto/16 :goto_95
@@ -9852,7 +9785,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 1631
+    .line 1575
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const/high16 v2, 0x41700000    # 15.0f
@@ -9865,7 +9798,7 @@
 
     move-result-object v2
 
-    .line 1632
+    .line 1576
     iget-object v0, p1, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->body:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
@@ -9885,12 +9818,12 @@
 
     invoke-virtual {v2, v1, v0, v1, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1633
+    .line 1577
     iget-object v0, p1, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->body:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1634
+    .line 1578
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const/high16 v2, 0x41600000    # 14.0f
@@ -9901,7 +9834,7 @@
 
     move-result-object v0
 
-    .line 1635
+    .line 1579
     const/high16 v1, 0x40400000    # 3.0f
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -9914,15 +9847,15 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    .line 1636
+    .line 1580
     iget-object v1, p1, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->body:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1637
+    .line 1581
     return-void
 
-    .line 1632
+    .line 1576
     :cond_3f
     const/high16 v0, 0x41800000    # 16.0f
 
@@ -10205,111 +10138,46 @@
     .registers 4
 
     .prologue
-    .line 1640
+    .line 1584
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const v1, 0x3f666666    # 0.9f
 
     invoke-static {v0, p1, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->fitHeight(Landroid/app/Activity;Lcom/isaigu/gymapp/widget/XemsUi$Shell;F)V
 
-    .line 1641
+    .line 1585
     iget-object v0, p1, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->dialog:Landroid/app/Dialog;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsFullscreen;->showDialog(Landroid/app/Dialog;)V
 
-    .line 1642
+    .line 1586
     return-void
-.end method
-
-.method smoothNote(Z)Ljava/lang/String;
-    .registers 4
-
-    .prologue
-    .line 1015
-    if-nez p1, :cond_5
-
-    const-string v0, "\u041a\u0440\u0430\u0442\u043a\u0438 \u043f\u0440\u0430\u0432\u0438 \u0440\u0430\u043c\u043f\u0438 \u2014 \u043d\u0430\u0439-\u0431\u044a\u0440\u0437\u0438\u044f\u0442 \u0442\u043b\u0430\u0441\u044a\u043a (\u0434\u0440\u0435\u043d\u0430\u0436, \u0431\u044a\u0440\u0437\u0438 \u0441\u0442\u044f\u0433\u0430\u043d\u0438\u044f); \u043f\u043e-\u0440\u044f\u0437\u043a\u043e \u0443\u0441\u0435\u0449\u0430\u043d\u0435."
-
-    .line 1022
-    :goto_4
-    return-object v0
-
-    .line 1016
-    :cond_5
-    const-string v0, "drain"
-
-    iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
-
-    iget-object v1, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->id:Ljava/lang/String;
-
-    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_14
-
-    .line 1017
-    const-string v0, "\u041c\u0435\u043a\u043e \u043d\u0430\u0440\u0430\u0441\u0442\u0432\u0430\u043d\u0435 1\u20131,5 \u0441. \u0417\u0430 \u0434\u0440\u0435\u043d\u0430\u0436\u0430 \u201e\u0421\u0442\u0435\u0433\u043d\u0430\u0442\u043e\u201c \u0438\u0437\u0442\u043b\u0430\u0441\u043a\u0432\u0430 \u043c\u0430\u043b\u043a\u043e \u043f\u043e-\u0441\u0438\u043b\u043d\u043e \u2014 \u0438\u0437\u0431\u0435\u0440\u0438 \u0433\u043e, \u0430\u043a\u043e \u0441\u0435 \u0442\u044a\u0440\u043f\u0438."
-
-    goto :goto_4
-
-    .line 1019
-    :cond_14
-    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
-
-    iget-boolean v0, v0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->postpartum:Z
-
-    if-nez v0, :cond_26
-
-    const-string v0, "core"
-
-    iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
-
-    iget-object v1, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->id:Ljava/lang/String;
-
-    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_29
-
-    .line 1020
-    :cond_26
-    const-string v0, "\u041c\u0435\u043a\u043e \u043d\u0430\u0440\u0430\u0441\u0442\u0432\u0430\u043d\u0435 1\u20131,5 \u0441, \u043f\u043e-\u0434\u044a\u043b\u0433\u043e \u0437\u0430\u0434\u044a\u0440\u0436\u0430\u043d\u0435; \u0431\u044a\u0440\u0437\u0438\u0442\u0435 \u0441\u0442\u044f\u0433\u0430\u043d\u0438\u044f \u0441\u0442\u0430\u0432\u0430\u0442 \u043f\u043e-\u043c\u0435\u043a\u0438."
-
-    goto :goto_4
-
-    .line 1022
-    :cond_29
-    const-string v0, "\u041c\u0435\u043a\u043e \u043d\u0430\u0440\u0430\u0441\u0442\u0432\u0430\u043d\u0435 \u0438 \u0441\u043f\u0430\u0434 1\u20131,5 \u0441, \u0437\u0430\u0434\u044a\u0440\u0436\u0430\u043d\u0435\u0442\u043e \u0435 \u043f\u043e-\u0434\u044a\u043b\u0433\u043e \u2014 \u0441\u0438\u043b\u0430\u0442\u0430 \u043d\u0430 \u0435\u0444\u0435\u043a\u0442\u0430 \u043e\u0441\u0442\u0430\u0432\u0430."
-
-    goto :goto_4
 .end method
 
 .method startRun()V
     .registers 5
 
     .prologue
-    .line 1078
+    .line 1032
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->updateSuit()V
 
-    .line 1079
+    .line 1033
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->blocker()Ljava/lang/String;
 
     move-result-object v0
 
     if-eqz v0, :cond_e
 
-    .line 1080
+    .line 1034
     const/4 v0, 0x2
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->go(I)V
 
-    .line 1089
+    .line 1043
     :goto_d
     return-void
 
-    .line 1083
+    .line 1037
     :cond_e
     iget-wide v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->uid:J
 
@@ -10335,7 +10203,7 @@
 
     invoke-virtual {v0, v2, v3}, Lcom/isaigu/gymapp/bodytech/DwStore;->setContraOk(J)V
 
-    .line 1084
+    .line 1038
     :cond_27
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
@@ -10343,18 +10211,14 @@
 
     iput-object v1, v0, Lcom/isaigu/gymapp/bodytech/DwRun;->mac:Ljava/lang/String;
 
-    .line 1085
+    .line 1039
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
-    iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
-
-    invoke-virtual {v1}, Lcom/isaigu/gymapp/bodytech/DwStore;->wave()I
-
-    move-result v1
+    const/4 v1, 0x1
 
     iput v1, v0, Lcom/isaigu/gymapp/bodytech/DwRun;->wave:I
 
-    .line 1086
+    .line 1040
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
@@ -10365,12 +10229,12 @@
 
     iput-boolean v1, v0, Lcom/isaigu/gymapp/bodytech/DwRun;->smooth:Z
 
-    .line 1087
+    .line 1041
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/DwRun;->start()V
 
-    .line 1088
+    .line 1042
     const/4 v0, 0x3
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->go(I)V
@@ -10537,7 +10401,7 @@
 
     const/high16 v4, 0x41600000    # 14.0f
 
-    .line 1231
+    .line 1185
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     const/high16 v2, 0x41d00000    # 26.0f
@@ -10553,17 +10417,17 @@
 
     move-result-object v1
 
-    .line 1232
+    .line 1186
     const/16 v0, 0x11
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 1233
+    .line 1187
     const/4 v0, 0x0
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    .line 1234
+    .line 1188
     if-lez p3, :cond_40
 
     invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -10587,17 +10451,17 @@
     :goto_2f
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1236
+    .line 1190
     new-instance v0, Lcom/isaigu/gymapp/bodytech/DwScreen$Step;
 
     invoke-direct {v0, p0, p2}, Lcom/isaigu/gymapp/bodytech/DwScreen$Step;-><init>(Lcom/isaigu/gymapp/bodytech/DwScreen;I)V
 
     invoke-static {v1, v0, p3}, Lcom/isaigu/gymapp/widget/XemsUi;->repeatOnHold(Landroid/view/View;Lcom/isaigu/gymapp/widget/XemsUi$OnStep;I)V
 
-    .line 1237
+    .line 1191
     return-object v1
 
-    .line 1231
+    .line 1185
     :cond_3b
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
@@ -10605,7 +10469,7 @@
 
     goto :goto_c
 
-    .line 1235
+    .line 1189
     :cond_40
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
@@ -10654,13 +10518,13 @@
 
     const/4 v3, 0x0
 
-    .line 1661
+    .line 1605
     const/4 v0, -0x1
 
-    .line 1662
+    .line 1606
     packed-switch p2, :pswitch_data_72
 
-    .line 1677
+    .line 1621
     :pswitch_a
     invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
 
@@ -10682,16 +10546,16 @@
 
     move-result-object v1
 
-    .line 1678
+    .line 1622
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
     iget v0, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->text:I
 
-    .line 1681
+    .line 1625
     :goto_21
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1682
+    .line 1626
     invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
 
     move-result v2
@@ -10704,10 +10568,10 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1683
+    .line 1627
     return-void
 
-    .line 1664
+    .line 1608
     :pswitch_31
     invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
 
@@ -10729,7 +10593,7 @@
 
     goto :goto_21
 
-    .line 1667
+    .line 1611
     :pswitch_45
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
@@ -10747,7 +10611,7 @@
 
     goto :goto_21
 
-    .line 1670
+    .line 1614
     :pswitch_53
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
@@ -10765,7 +10629,7 @@
 
     goto :goto_21
 
-    .line 1673
+    .line 1617
     :pswitch_61
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
@@ -10781,13 +10645,13 @@
 
     move-result-object v1
 
-    .line 1674
+    .line 1618
     const v0, -0xe4ed00
 
-    .line 1675
+    .line 1619
     goto :goto_21
 
-    .line 1662
+    .line 1606
     :pswitch_data_72
     .packed-switch 0x0
         :pswitch_31
@@ -11275,7 +11139,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 1072
+    .line 1026
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
@@ -11286,7 +11150,7 @@
 
     move v0, v1
 
-    .line 1073
+    .line 1027
     :goto_b
     const/4 v2, 0x3
 
@@ -11309,13 +11173,13 @@
 
     goto :goto_b
 
-    .line 1074
+    .line 1028
     :cond_1d
     const/4 v0, 0x2
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->go(I)V
 
-    .line 1075
+    .line 1029
     return-void
 .end method
 
@@ -11329,24 +11193,24 @@
 
     const/4 v0, 0x1
 
-    .line 1058
+    .line 1012
     iget v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->step:I
 
     if-ne v2, v4, :cond_22
 
-    .line 1059
+    .line 1013
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneLock(I)Ljava/lang/String;
 
     move-result-object v2
 
     if-eqz v2, :cond_e
 
-    .line 1068
+    .line 1022
     :cond_d
     :goto_d
     return-void
 
-    .line 1060
+    .line 1014
     :cond_e
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
@@ -11363,7 +11227,7 @@
     :goto_1a
     aput-boolean v0, v2, p1
 
-    .line 1061
+    .line 1015
     invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/bodytech/DwScreen;->go(I)V
 
     goto :goto_d
@@ -11371,10 +11235,10 @@
     :cond_20
     move v0, v1
 
-    .line 1060
+    .line 1014
     goto :goto_1a
 
-    .line 1062
+    .line 1016
     :cond_22
     iget v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->step:I
 
@@ -11382,7 +11246,7 @@
 
     if-ne v2, v3, :cond_d
 
-    .line 1063
+    .line 1017
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->allowed:[Z
@@ -11403,7 +11267,7 @@
 
     if-nez v2, :cond_d
 
-    .line 1064
+    .line 1018
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     iget-object v2, v2, Lcom/isaigu/gymapp/bodytech/DwRun;->zoneOn:[Z
@@ -11420,7 +11284,7 @@
 
     if-eq v2, v0, :cond_d
 
-    .line 1065
+    .line 1019
     :cond_4b
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
@@ -11437,7 +11301,7 @@
     :goto_57
     aput-boolean v0, v2, p1
 
-    .line 1066
+    .line 1020
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->updateRun()V
 
     goto :goto_d
@@ -11445,7 +11309,7 @@
     :cond_5d
     move v0, v1
 
-    .line 1065
+    .line 1019
     goto :goto_57
 .end method
 
@@ -11835,7 +11699,7 @@
 
     const/4 v3, 0x0
 
-    .line 1249
+    .line 1203
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->step:I
 
     if-ne v0, v13, :cond_e
@@ -11844,12 +11708,12 @@
 
     if-nez v0, :cond_f
 
-    .line 1344
+    .line 1298
     :cond_e
     :goto_e
     return-void
 
-    .line 1250
+    .line 1204
     :cond_f
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
@@ -11857,14 +11721,14 @@
 
     if-ne v0, v13, :cond_1a
 
-    .line 1251
+    .line 1205
     const/4 v0, 0x4
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->go(I)V
 
     goto :goto_e
 
-    .line 1254
+    .line 1208
     :cond_1a
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
@@ -11872,12 +11736,12 @@
 
     if-nez v0, :cond_24
 
-    .line 1255
+    .line 1209
     invoke-virtual {p0, v12}, Lcom/isaigu/gymapp/bodytech/DwScreen;->go(I)V
 
     goto :goto_e
 
-    .line 1258
+    .line 1212
     :cond_24
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
@@ -11885,14 +11749,14 @@
 
     move-result-object v7
 
-    .line 1259
+    .line 1213
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/DwRun;->totalSec()D
 
     move-result-wide v8
 
-    .line 1260
+    .line 1214
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->ring:Lcom/isaigu/gymapp/bodytech/DwArt$Ring;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
@@ -11901,12 +11765,12 @@
 
     iput-wide v10, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Ring;->elapsed:D
 
-    .line 1261
+    .line 1215
     const/4 v1, 0x0
 
     move v0, v3
 
-    .line 1262
+    .line 1216
     :goto_3a
     if-ge v0, v13, :cond_49
 
@@ -11924,20 +11788,20 @@
 
     goto :goto_3a
 
-    .line 1263
+    .line 1217
     :cond_49
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->ring:Lcom/isaigu/gymapp/bodytech/DwArt$Ring;
 
     iput v1, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Ring;->live:F
 
-    .line 1264
+    .line 1218
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->ring:Lcom/isaigu/gymapp/bodytech/DwArt$Ring;
 
     iget v1, v7, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->color:I
 
     iput v1, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Ring;->liveColor:I
 
-    .line 1265
+    .line 1219
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->ring:Lcom/isaigu/gymapp/bodytech/DwArt$Ring;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
@@ -11946,12 +11810,12 @@
 
     iput-object v1, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Ring;->minutes:[I
 
-    .line 1266
+    .line 1220
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->ring:Lcom/isaigu/gymapp/bodytech/DwArt$Ring;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/DwArt$Ring;->invalidate()V
 
-    .line 1267
+    .line 1221
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvLeft:Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
@@ -11966,7 +11830,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1268
+    .line 1222
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvTotal:Landroid/widget/TextView;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
@@ -11980,7 +11844,7 @@
     :goto_79
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1269
+    .line 1223
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvTotal:Landroid/widget/TextView;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
@@ -11996,7 +11860,7 @@
     :goto_88
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1270
+    .line 1224
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvPhase:Landroid/widget/TextView;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
@@ -12010,7 +11874,7 @@
     :goto_95
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1271
+    .line 1225
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvPhase:Landroid/widget/TextView;
 
     iget v4, v7, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->color:I
@@ -12034,7 +11898,7 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1272
+    .line 1226
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvSpec:Landroid/widget/TextView;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -12105,14 +11969,14 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1273
+    .line 1227
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvFeel:Landroid/widget/TextView;
 
     iget-object v1, v7, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->feel:Ljava/lang/String;
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1274
+    .line 1228
     iget-boolean v0, v7, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->cue:Z
 
     if-eqz v0, :cond_1b4
@@ -12129,7 +11993,7 @@
 
     if-ltz v0, :cond_1b4
 
-    .line 1275
+    .line 1229
     iget v0, v7, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
@@ -12146,7 +12010,7 @@
 
     move-result v1
 
-    .line 1276
+    .line 1230
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvCue:Landroid/widget/TextView;
 
     new-instance v6, Ljava/lang/StringBuilder;
@@ -12188,7 +12052,7 @@
 
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1277
+    .line 1231
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvCue:Landroid/widget/TextView;
 
     if-eqz v1, :cond_1a1
@@ -12210,7 +12074,7 @@
 
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1278
+    .line 1232
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvCue:Landroid/widget/TextView;
 
     if-eqz v1, :cond_1af
@@ -12220,7 +12084,7 @@
     :goto_161
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1279
+    .line 1233
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvCue:Landroid/widget/TextView;
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setVisibility(I)V
@@ -12228,18 +12092,18 @@
     :goto_169
     move v6, v3
 
-    .line 1283
+    .line 1237
     :goto_16a
-    if-ge v6, v13, :cond_3c4
+    if-ge v6, v13, :cond_3c6
 
-    .line 1284
+    .line 1238
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvLevel:[Landroid/widget/TextView;
 
     aget-object v0, v0, v6
 
     if-nez v0, :cond_1bc
 
-    .line 1283
+    .line 1237
     :goto_172
     add-int/lit8 v0, v6, 0x1
 
@@ -12247,7 +12111,7 @@
 
     goto :goto_16a
 
-    .line 1268
+    .line 1222
     :cond_176
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -12273,7 +12137,7 @@
 
     goto/16 :goto_79
 
-    .line 1269
+    .line 1223
     :cond_18f
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
@@ -12281,25 +12145,25 @@
 
     goto/16 :goto_88
 
-    .line 1270
+    .line 1224
     :cond_195
     iget-object v0, v7, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->name:Ljava/lang/String;
 
     goto/16 :goto_95
 
-    .line 1271
+    .line 1225
     :cond_199
     const v0, 0x3eb33333    # 0.35f
 
     goto/16 :goto_a8
 
-    .line 1276
+    .line 1230
     :cond_19e
     const-string v0, "\u041e\u0422\u041f\u0423\u0421\u041d\u0418  "
 
     goto :goto_129
 
-    .line 1277
+    .line 1231
     :cond_1a1
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
@@ -12316,7 +12180,7 @@
 
     goto :goto_14e
 
-    .line 1278
+    .line 1232
     :cond_1af
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
@@ -12324,7 +12188,7 @@
 
     goto :goto_161
 
-    .line 1281
+    .line 1235
     :cond_1b4
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvCue:Landroid/widget/TextView;
 
@@ -12334,7 +12198,7 @@
 
     goto :goto_169
 
-    .line 1285
+    .line 1239
     :cond_1bc
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
@@ -12342,16 +12206,18 @@
 
     aget-boolean v8, v0, v6
 
-    .line 1286
+    .line 1240
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->meter:[Lcom/isaigu/gymapp/bodytech/DwArt$Meter;
 
     aget-object v0, v0, v6
 
-    iget v1, v7, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->color:I
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneCol()I
+
+    move-result v1
 
     iput v1, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->color:I
 
-    .line 1287
+    .line 1241
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->meter:[Lcom/isaigu/gymapp/bodytech/DwArt$Meter;
 
     aget-object v0, v0, v6
@@ -12370,12 +12236,12 @@
 
     iput v1, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->level:F
 
-    .line 1288
+    .line 1242
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->meter:[Lcom/isaigu/gymapp/bodytech/DwArt$Meter;
 
     aget-object v1, v0, v6
 
-    if-eqz v8, :cond_332
+    if-eqz v8, :cond_334
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
@@ -12383,22 +12249,22 @@
 
     aget v0, v0, v6
 
-    :goto_1e6
+    :goto_1e8
     iput v0, v1, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->live:F
 
-    .line 1289
+    .line 1243
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->meter:[Lcom/isaigu/gymapp/bodytech/DwArt$Meter;
 
     aget-object v0, v0, v6
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->invalidate()V
 
-    .line 1290
+    .line 1244
     invoke-static {v6}, Lcom/isaigu/gymapp/bodytech/DwRun;->hasChannel(I)Z
 
     move-result v0
 
-    if-eqz v0, :cond_335
+    if-eqz v0, :cond_337
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
@@ -12406,64 +12272,64 @@
 
     aget-boolean v0, v0, v6
 
-    if-eqz v0, :cond_335
+    if-eqz v0, :cond_337
 
     invoke-virtual {p0, v6}, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneLock(I)Ljava/lang/String;
 
     move-result-object v0
 
-    if-nez v0, :cond_335
+    if-nez v0, :cond_337
 
     move v1, v2
 
-    .line 1291
-    :goto_204
+    .line 1245
+    :goto_206
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->shownOn:[I
 
     aget v4, v0, v6
 
-    if-eqz v8, :cond_338
+    if-eqz v8, :cond_33a
 
     move v0, v2
 
-    :goto_20b
-    if-eq v4, v0, :cond_25a
+    :goto_20d
+    if-eq v4, v0, :cond_25c
 
-    .line 1293
+    .line 1247
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->shownOn:[I
 
-    if-eqz v8, :cond_33b
+    if-eqz v8, :cond_33d
 
     move v0, v2
 
-    :goto_212
+    :goto_214
     aput v0, v4, v6
 
-    .line 1294
+    .line 1248
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneBtns:[Landroid/view/View;
 
     aget-object v4, v0, v6
 
-    if-eqz v8, :cond_33e
+    if-eqz v8, :cond_340
 
     move v0, v3
 
-    :goto_21b
+    :goto_21d
     invoke-virtual {v4, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 1295
+    .line 1249
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->meter:[Lcom/isaigu/gymapp/bodytech/DwArt$Meter;
 
     aget-object v4, v0, v6
 
-    if-eqz v8, :cond_342
+    if-eqz v8, :cond_344
 
     move v0, v3
 
-    :goto_225
+    :goto_227
     invoke-virtual {v4, v0}, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->setVisibility(I)V
 
-    .line 1296
+    .line 1250
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneCard:[Landroid/widget/LinearLayout;
 
     aget-object v0, v0, v6
@@ -12474,45 +12340,45 @@
 
     check-cast v0, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 1297
-    if-eqz v8, :cond_346
+    .line 1251
+    if-eqz v8, :cond_348
 
     move v4, v3
 
-    :goto_235
+    :goto_237
     iput v4, v0, Landroid/widget/LinearLayout$LayoutParams;->height:I
 
-    .line 1298
-    if-eqz v8, :cond_349
+    .line 1252
+    if-eqz v8, :cond_34b
 
     move v4, v5
 
-    :goto_23a
+    :goto_23c
     iput v4, v0, Landroid/widget/LinearLayout$LayoutParams;->weight:F
 
-    .line 1299
+    .line 1253
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneCard:[Landroid/widget/LinearLayout;
 
     aget-object v4, v4, v6
 
     invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1300
+    .line 1254
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneSub:[Landroid/widget/TextView;
 
     aget-object v4, v0, v6
 
-    if-eqz v8, :cond_34c
+    if-eqz v8, :cond_34e
 
     invoke-static {v6}, Lcom/isaigu/gymapp/bodytech/DwRun;->channels(I)Ljava/lang/String;
 
     move-result-object v0
 
-    :goto_24d
+    :goto_24f
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1302
-    if-eqz v8, :cond_362
+    .line 1256
+    if-eqz v8, :cond_364
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneCard:[Landroid/widget/LinearLayout;
 
@@ -12522,12 +12388,12 @@
 
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1305
-    :cond_25a
-    :goto_25a
-    if-eqz v8, :cond_2ac
+    .line 1259
+    :cond_25c
+    :goto_25c
+    if-eqz v8, :cond_2ae
 
-    .line 1307
+    .line 1261
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwRun;->live:[F
@@ -12538,12 +12404,12 @@
 
     cmpl-float v0, v0, v4
 
-    if-lez v0, :cond_374
+    if-lez v0, :cond_376
 
     move v0, v2
 
-    .line 1308
-    :goto_26a
+    .line 1262
+    :goto_26c
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneSub:[Landroid/widget/TextView;
 
     aget-object v9, v4, v6
@@ -12552,11 +12418,11 @@
 
     invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
 
-    if-eqz v0, :cond_377
+    if-eqz v0, :cond_379
 
     const-string v4, "\u25cf  \u0440\u0430\u0431\u043e\u0442\u0438 \u0441\u0435\u0433\u0430"
 
-    :goto_277
+    :goto_279
     invoke-virtual {v10, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
@@ -12581,12 +12447,12 @@
 
     invoke-virtual {v9, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1309
+    .line 1263
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneSub:[Landroid/widget/TextView;
 
     aget-object v4, v4, v6
 
-    if-eqz v0, :cond_380
+    if-eqz v0, :cond_382
 
     iget v9, v7, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->color:I
 
@@ -12598,25 +12464,25 @@
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->dark:Z
 
-    if-eqz v0, :cond_37b
+    if-eqz v0, :cond_37d
 
     const v0, 0x3e4ccccd    # 0.2f
 
-    :goto_2a5
+    :goto_2a7
     invoke-static {v9, v10, v0}, Lcom/isaigu/gymapp/bodytech/DwArt;->mix(IIF)I
 
     move-result v0
 
-    :goto_2a9
+    :goto_2ab
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1311
-    :cond_2ac
+    .line 1265
+    :cond_2ae
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvLevel:[Landroid/widget/TextView;
 
     aget-object v4, v0, v6
 
-    if-eqz v8, :cond_386
+    if-eqz v8, :cond_388
 
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -12642,53 +12508,53 @@
 
     move-result-object v0
 
-    :goto_2cb
+    :goto_2cd
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1312
+    .line 1266
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvLevel:[Landroid/widget/TextView;
 
     aget-object v4, v0, v6
 
-    if-eqz v8, :cond_390
+    if-eqz v8, :cond_392
 
     const/high16 v0, 0x41f00000    # 30.0f
 
-    :goto_2d6
+    :goto_2d8
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 1313
+    .line 1267
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvLevel:[Landroid/widget/TextView;
 
     aget-object v4, v0, v6
 
-    if-eqz v8, :cond_394
+    if-eqz v8, :cond_396
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
     iget v0, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->text:I
 
-    :goto_2e3
+    :goto_2e5
     invoke-virtual {v4, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 1314
+    .line 1268
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneCard:[Landroid/widget/LinearLayout;
 
     aget-object v4, v0, v6
 
-    if-eqz v8, :cond_3a0
+    if-eqz v8, :cond_3a2
 
     move v0, v5
 
-    :goto_2ed
+    :goto_2ef
     invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->setAlpha(F)V
 
-    .line 1315
+    .line 1269
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneCard:[Landroid/widget/LinearLayout;
 
     aget-object v1, v0, v6
 
-    if-eqz v8, :cond_3ab
+    if-eqz v8, :cond_3ad
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
@@ -12700,9 +12566,9 @@
 
     cmpl-float v0, v0, v4
 
-    if-lez v0, :cond_3ab
+    if-lez v0, :cond_3ad
 
-    .line 1316
+    .line 1270
     iget v0, v7, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->color:I
 
     const/high16 v4, 0x41a00000    # 20.0f
@@ -12737,7 +12603,7 @@
 
     const/16 v9, 0x99
 
-    .line 1317
+    .line 1271
     invoke-static {v8, v9}, Lcom/isaigu/gymapp/bodytech/DwArt;->alpha(II)I
 
     move-result v8
@@ -12746,95 +12612,95 @@
 
     move-result v9
 
-    .line 1316
+    .line 1270
     invoke-static {v0, v4, v8, v9}, Lcom/isaigu/gymapp/widget/XemsUi;->rounded(IFII)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v0
 
-    .line 1315
-    :goto_32d
+    .line 1269
+    :goto_32f
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     goto/16 :goto_172
 
-    .line 1288
-    :cond_332
+    .line 1242
+    :cond_334
     const/4 v0, 0x0
 
-    goto/16 :goto_1e6
+    goto/16 :goto_1e8
 
-    :cond_335
+    :cond_337
     move v1, v3
 
-    .line 1290
-    goto/16 :goto_204
+    .line 1244
+    goto/16 :goto_206
 
-    :cond_338
+    :cond_33a
     move v0, v3
 
-    .line 1291
-    goto/16 :goto_20b
+    .line 1245
+    goto/16 :goto_20d
 
-    :cond_33b
+    :cond_33d
     move v0, v3
 
-    .line 1293
-    goto/16 :goto_212
+    .line 1247
+    goto/16 :goto_214
 
-    .line 1294
-    :cond_33e
+    .line 1248
+    :cond_340
     const/16 v0, 0x8
 
-    goto/16 :goto_21b
+    goto/16 :goto_21d
 
-    .line 1295
-    :cond_342
+    .line 1249
+    :cond_344
     const/16 v0, 0x8
 
-    goto/16 :goto_225
+    goto/16 :goto_227
 
-    .line 1297
-    :cond_346
+    .line 1251
+    :cond_348
     const/4 v4, -0x2
 
-    goto/16 :goto_235
+    goto/16 :goto_237
 
-    .line 1298
-    :cond_349
+    .line 1252
+    :cond_34b
     const/4 v4, 0x0
 
-    goto/16 :goto_23a
+    goto/16 :goto_23c
 
-    .line 1300
-    :cond_34c
-    if-eqz v1, :cond_352
+    .line 1254
+    :cond_34e
+    if-eqz v1, :cond_354
 
     const-string v0, "\u0438\u0437\u043a\u043b\u044e\u0447\u0435\u043d\u0430 \u00b7 \u0434\u043e\u043a\u043e\u0441\u043d\u0438, \u0437\u0430 \u0434\u0430 \u044f \u0432\u043a\u043b\u044e\u0447\u0438\u0448"
 
-    goto/16 :goto_24d
+    goto/16 :goto_24f
 
-    .line 1301
-    :cond_352
+    .line 1255
+    :cond_354
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->allowed:[Z
 
     aget-boolean v0, v0, v6
 
-    if-eqz v0, :cond_35e
+    if-eqz v0, :cond_360
 
     const-string v0, "\u043d\u044f\u043c\u0430 \u043a\u0430\u043d\u0430\u043b"
 
-    goto/16 :goto_24d
+    goto/16 :goto_24f
 
-    :cond_35e
+    :cond_360
     const-string v0, "\u043d\u0435 \u0435 \u0432 \u0442\u0430\u0437\u0438 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0430"
 
-    goto/16 :goto_24d
+    goto/16 :goto_24f
 
-    .line 1303
-    :cond_362
-    if-eqz v1, :cond_25a
+    .line 1257
+    :cond_364
+    if-eqz v1, :cond_25c
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneCard:[Landroid/widget/LinearLayout;
 
@@ -12848,54 +12714,54 @@
 
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    goto/16 :goto_25a
+    goto/16 :goto_25c
 
-    :cond_374
+    :cond_376
     move v0, v3
 
-    .line 1307
-    goto/16 :goto_26a
+    .line 1261
+    goto/16 :goto_26c
 
-    .line 1308
-    :cond_377
+    .line 1262
+    :cond_379
     const-string v4, "\u043f\u043e\u0447\u0438\u0432\u0430"
 
-    goto/16 :goto_277
+    goto/16 :goto_279
 
-    .line 1309
-    :cond_37b
+    .line 1263
+    :cond_37d
     const v0, 0x3ecccccd    # 0.4f
 
-    goto/16 :goto_2a5
+    goto/16 :goto_2a7
 
-    :cond_380
+    :cond_382
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
     iget v0, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->hint:I
 
-    goto/16 :goto_2a9
+    goto/16 :goto_2ab
 
-    .line 1311
-    :cond_386
-    if-eqz v1, :cond_38c
+    .line 1265
+    :cond_388
+    if-eqz v1, :cond_38e
 
     const-string v0, "+"
 
-    goto/16 :goto_2cb
+    goto/16 :goto_2cd
 
-    :cond_38c
+    :cond_38e
     const-string v0, ""
 
-    goto/16 :goto_2cb
+    goto/16 :goto_2cd
 
-    .line 1312
-    :cond_390
+    .line 1266
+    :cond_392
     const/high16 v0, 0x41b00000    # 22.0f
 
-    goto/16 :goto_2d6
+    goto/16 :goto_2d8
 
-    .line 1313
-    :cond_394
+    .line 1267
+    :cond_396
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
     iget v0, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->text:I
@@ -12906,23 +12772,23 @@
 
     move-result v0
 
-    goto/16 :goto_2e3
+    goto/16 :goto_2e5
 
-    .line 1314
-    :cond_3a0
-    if-eqz v1, :cond_3a6
+    .line 1268
+    :cond_3a2
+    if-eqz v1, :cond_3a8
 
     const/high16 v0, 0x3f400000    # 0.75f
 
-    goto/16 :goto_2ed
+    goto/16 :goto_2ef
 
-    :cond_3a6
+    :cond_3a8
     const v0, 0x3ecccccd    # 0.4f
 
-    goto/16 :goto_2ed
+    goto/16 :goto_2ef
 
-    .line 1318
-    :cond_3ab
+    .line 1272
+    :cond_3ad
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
     iget v0, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->card:I
@@ -12947,10 +12813,10 @@
 
     move-result-object v0
 
-    goto/16 :goto_32d
+    goto/16 :goto_32f
 
-    .line 1320
-    :cond_3c4
+    .line 1274
+    :cond_3c6
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->strip:Lcom/isaigu/gymapp/bodytech/DwArt$Strip;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
@@ -12959,7 +12825,7 @@
 
     iput-wide v4, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->elapsed:D
 
-    .line 1321
+    .line 1275
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->strip:Lcom/isaigu/gymapp/bodytech/DwArt$Strip;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
@@ -12968,63 +12834,63 @@
 
     iput-object v1, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->minutes:[I
 
-    .line 1322
+    .line 1276
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->strip:Lcom/isaigu/gymapp/bodytech/DwArt$Strip;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->invalidate()V
 
-    .line 1323
+    .line 1277
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     iget v0, v0, Lcom/isaigu/gymapp/bodytech/DwRun;->state:I
 
-    if-ne v0, v12, :cond_444
+    if-ne v0, v12, :cond_446
 
     move v0, v2
 
-    .line 1324
-    :goto_3e0
+    .line 1278
+    :goto_3e2
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->pauseBtn:Landroid/widget/TextView;
 
-    if-eqz v1, :cond_402
+    if-eqz v1, :cond_404
 
-    .line 1325
+    .line 1279
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->pauseBtn:Landroid/widget/TextView;
 
-    if-eqz v0, :cond_446
+    if-eqz v0, :cond_448
 
     const-string v1, "\u25b6  \u041f\u0440\u043e\u0434\u044a\u043b\u0436\u0438"
 
-    :goto_3ea
+    :goto_3ec
     invoke-virtual {v4, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1326
+    .line 1280
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->pauseBtn:Landroid/widget/TextView;
 
-    if-eqz v0, :cond_449
+    if-eqz v0, :cond_44b
 
-    :goto_3f1
+    :goto_3f3
     invoke-virtual {p0, v1, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->style(Landroid/widget/TextView;I)V
 
-    .line 1327
+    .line 1281
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->pauseBtn:Landroid/widget/TextView;
 
     new-instance v2, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
 
-    if-eqz v0, :cond_44b
+    if-eqz v0, :cond_44d
 
     const/16 v0, 0xd
 
-    :goto_3fc
+    :goto_3fe
     invoke-direct {v2, p0, v0, v3}, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;-><init>(Lcom/isaigu/gymapp/bodytech/DwScreen;II)V
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1329
-    :cond_402
+    .line 1283
+    :cond_404
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->stopBtn:Landroid/widget/TextView;
 
-    if-eqz v0, :cond_426
+    if-eqz v0, :cond_428
 
     iget-wide v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->stopArmed:J
 
@@ -13032,7 +12898,7 @@
 
     cmp-long v0, v0, v2
 
-    if-lez v0, :cond_426
+    if-lez v0, :cond_428
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -13046,34 +12912,34 @@
 
     cmp-long v0, v0, v2
 
-    if-lez v0, :cond_426
+    if-lez v0, :cond_428
 
-    .line 1330
+    .line 1284
     const-wide/16 v0, 0x0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->stopArmed:J
 
-    .line 1331
+    .line 1285
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->stopBtn:Landroid/widget/TextView;
 
     const-string v1, "\u25a0  \u041a\u0440\u0430\u0439"
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1333
-    :cond_426
+    .line 1287
+    :cond_428
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->hint:Landroid/widget/TextView;
 
     if-eqz v0, :cond_e
 
-    .line 1334
+    .line 1288
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwRun;->error:Ljava/lang/String;
 
-    if-eqz v0, :cond_44e
+    if-eqz v0, :cond_450
 
-    .line 1335
+    .line 1289
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->hint:Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
@@ -13082,7 +12948,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1336
+    .line 1290
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->hint:Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
@@ -13093,32 +12959,32 @@
 
     goto/16 :goto_e
 
-    :cond_444
+    :cond_446
     move v0, v3
 
-    .line 1323
-    goto :goto_3e0
+    .line 1277
+    goto :goto_3e2
 
-    .line 1325
-    :cond_446
+    .line 1279
+    :cond_448
     const-string v1, "\u275a\u275a  \u041f\u0430\u0443\u0437\u0430"
 
-    goto :goto_3ea
+    goto :goto_3ec
 
-    .line 1326
-    :cond_449
+    .line 1280
+    :cond_44b
     const/4 v2, 0x4
 
-    goto :goto_3f1
+    goto :goto_3f3
 
-    .line 1327
-    :cond_44b
+    .line 1281
+    :cond_44d
     const/16 v0, 0xc
 
-    goto :goto_3fc
+    goto :goto_3fe
 
-    .line 1338
-    :cond_44e
+    .line 1292
+    :cond_450
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
 
     iget-wide v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->uid:J
@@ -13131,7 +12997,7 @@
 
     move-result v0
 
-    .line 1339
+    .line 1293
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->hint:Landroid/widget/TextView;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -13164,7 +13030,7 @@
 
     cmp-long v3, v4, v6
 
-    if-lez v3, :cond_4e9
+    if-lez v3, :cond_4eb
 
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -13192,17 +13058,17 @@
 
     move-result-object v0
 
-    :goto_498
+    :goto_49a
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
-    .line 1340
+    .line 1294
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     iget v0, v0, Lcom/isaigu/gymapp/bodytech/DwRun;->cur:I
 
-    if-ltz v0, :cond_4ec
+    if-ltz v0, :cond_4ee
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
@@ -13214,7 +13080,7 @@
 
     iget v3, v3, Lcom/isaigu/gymapp/bodytech/DwRun;->n:I
 
-    if-ge v0, v3, :cond_4ec
+    if-ge v0, v3, :cond_4ee
 
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -13252,7 +13118,7 @@
 
     move-result-object v0
 
-    :goto_4d3
+    :goto_4d5
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -13261,10 +13127,10 @@
 
     move-result-object v0
 
-    .line 1339
+    .line 1293
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1341
+    .line 1295
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->hint:Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
@@ -13275,17 +13141,17 @@
 
     goto/16 :goto_e
 
-    .line 1339
-    :cond_4e9
+    .line 1293
+    :cond_4eb
     const-string v0, ""
 
-    goto :goto_498
+    goto :goto_49a
 
-    .line 1340
-    :cond_4ec
+    .line 1294
+    :cond_4ee
     const-string v0, ""
 
-    goto :goto_4d3
+    goto :goto_4d5
 .end method
 
 .method updateSuit()V
@@ -13451,338 +13317,20 @@
     goto :goto_5e
 .end method
 
-.method waveRow()Landroid/view/View;
-    .registers 12
+.method zoneCol()I
+    .registers 3
 
     .prologue
-    const/high16 v10, 0x42300000    # 44.0f
+    .line 861
+    iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->female:Z
 
-    const/high16 v9, 0x42200000    # 40.0f
+    const/high16 v1, 0x3f800000    # 1.0f
 
-    const/4 v8, -0x2
+    invoke-static {v0, v1}, Lcom/isaigu/gymapp/bodytech/DwArt$Body;->zoneColor(ZF)I
 
-    const/4 v1, 0x1
+    move-result v0
 
-    const/4 v2, 0x0
-
-    .line 976
-    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
-
-    invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
-
-    move-result-object v3
-
-    .line 977
-    const/16 v0, 0x10
-
-    invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
-
-    .line 978
-    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
-
-    const-string v4, "\u0422\u043e\u043a"
-
-    const/high16 v5, 0x41500000    # 13.0f
-
-    iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
-
-    iget v6, v6, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->muted:I
-
-    invoke-static {v0, v4, v5, v6, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
-
-    move-result-object v0
-
-    .line 979
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-virtual {p0, v10}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
-
-    move-result v5
-
-    invoke-direct {v4, v5, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v3, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 980
-    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
-
-    invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/DwStore;->wave()I
-
-    move-result v4
-
-    .line 981
-    const-string v5, "\u223f  \u0421\u0438\u043d\u0443\u0441 \u00b7 Aussie"
-
-    if-ne v4, v1, :cond_129
-
-    move v0, v1
-
-    :goto_37
-    iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
-
-    iget v6, v6, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->accent:I
-
-    invoke-virtual {p0, v5, v0, v6}, Lcom/isaigu/gymapp/bodytech/DwScreen;->pill(Ljava/lang/String;ZI)Landroid/widget/TextView;
-
-    move-result-object v0
-
-    .line 982
-    new-instance v5, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
-
-    const/16 v6, 0x14
-
-    invoke-direct {v5, p0, v6, v1}, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;-><init>(Lcom/isaigu/gymapp/bodytech/DwScreen;II)V
-
-    invoke-virtual {v0, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 983
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-virtual {p0, v9}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
-
-    move-result v6
-
-    invoke-direct {v5, v8, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v3, v0, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 984
-    const-string v5, "\u2293  \u041a\u0432\u0430\u0434\u0440\u0430\u0442 \u00b7 \u043f\u043e-\u0441\u0438\u043b\u0435\u043d"
-
-    if-nez v4, :cond_12c
-
-    move v0, v1
-
-    :goto_5a
-    iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
-
-    iget v4, v4, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->accent:I
-
-    invoke-virtual {p0, v5, v0, v4}, Lcom/isaigu/gymapp/bodytech/DwScreen;->pill(Ljava/lang/String;ZI)Landroid/widget/TextView;
-
-    move-result-object v0
-
-    .line 985
-    new-instance v4, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
-
-    const/16 v5, 0x14
-
-    invoke-direct {v4, p0, v5, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;-><init>(Lcom/isaigu/gymapp/bodytech/DwScreen;II)V
-
-    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 986
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-virtual {p0, v9}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
-
-    move-result v5
-
-    invoke-direct {v4, v8, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 987
-    const/high16 v5, 0x41000000    # 8.0f
-
-    invoke-virtual {p0, v5}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
-
-    move-result v5
-
-    iput v5, v4, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    .line 988
-    invoke-virtual {v3, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 989
-    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
-
-    invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
-
-    move-result-object v0
-
-    .line 990
-    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 992
-    iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
-
-    invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
-
-    move-result-object v3
-
-    .line 993
-    const/16 v4, 0x10
-
-    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
-
-    .line 994
-    const/high16 v4, 0x41200000    # 10.0f
-
-    invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
-
-    move-result v4
-
-    invoke-virtual {v3, v2, v4, v2, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 995
-    iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
-
-    const-string v5, "\u0425\u043e\u0434"
-
-    const/high16 v6, 0x41500000    # 13.0f
-
-    iget-object v7, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
-
-    iget v7, v7, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->muted:I
-
-    invoke-static {v4, v5, v6, v7, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
-
-    move-result-object v4
-
-    .line 996
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-virtual {p0, v10}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
-
-    move-result v6
-
-    invoke-direct {v5, v6, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v3, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 997
-    iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
-
-    invoke-virtual {v4}, Lcom/isaigu/gymapp/bodytech/DwStore;->smooth()Z
-
-    move-result v4
-
-    .line 998
-    const-string v5, "\u3030  \u041f\u043b\u0430\u0432\u043d\u0430 \u0432\u044a\u043b\u043d\u0430"
-
-    const v6, -0x29e074
-
-    invoke-virtual {p0, v5, v4, v6}, Lcom/isaigu/gymapp/bodytech/DwScreen;->pill(Ljava/lang/String;ZI)Landroid/widget/TextView;
-
-    move-result-object v5
-
-    .line 999
-    new-instance v6, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
-
-    const/16 v7, 0x18
-
-    invoke-direct {v6, p0, v7, v1}, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;-><init>(Lcom/isaigu/gymapp/bodytech/DwScreen;II)V
-
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 1000
-    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-virtual {p0, v9}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
-
-    move-result v7
-
-    invoke-direct {v6, v8, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v3, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 1001
-    const-string v5, "\u27cb\u27cd  \u0421\u0442\u0435\u0433\u043d\u0430\u0442\u043e"
-
-    if-nez v4, :cond_12f
-
-    :goto_e0
-    const v6, -0x29e074
-
-    invoke-virtual {p0, v5, v1, v6}, Lcom/isaigu/gymapp/bodytech/DwScreen;->pill(Ljava/lang/String;ZI)Landroid/widget/TextView;
-
-    move-result-object v1
-
-    .line 1002
-    new-instance v5, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
-
-    const/16 v6, 0x18
-
-    invoke-direct {v5, p0, v6, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;-><init>(Lcom/isaigu/gymapp/bodytech/DwScreen;II)V
-
-    invoke-virtual {v1, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 1003
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-virtual {p0, v9}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
-
-    move-result v6
-
-    invoke-direct {v5, v8, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 1004
-    const/high16 v6, 0x41000000    # 8.0f
-
-    invoke-virtual {p0, v6}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
-
-    move-result v6
-
-    iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    .line 1005
-    invoke-virtual {v3, v1, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 1006
-    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 1007
-    iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
-
-    invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/bodytech/DwScreen;->smoothNote(Z)Ljava/lang/String;
-
-    move-result-object v3
-
-    const/high16 v4, 0x41400000    # 12.0f
-
-    iget-object v5, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
-
-    iget v5, v5, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->muted:I
-
-    invoke-static {v1, v3, v4, v5, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
-
-    move-result-object v1
-
-    .line 1008
-    invoke-virtual {p0, v10}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
-
-    move-result v3
-
-    const/high16 v4, 0x40c00000    # 6.0f
-
-    invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
-
-    move-result v4
-
-    invoke-virtual {v1, v3, v4, v2, v2}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 1009
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 1010
-    return-object v0
-
-    :cond_129
-    move v0, v2
-
-    .line 981
-    goto/16 :goto_37
-
-    :cond_12c
-    move v0, v2
-
-    .line 984
-    goto/16 :goto_5a
-
-    :cond_12f
-    move v1, v2
-
-    .line 1001
-    goto :goto_e0
+    return v0
 .end method
 
 .method zoneControl(I)Landroid/view/View;
@@ -13799,14 +13347,14 @@
 
     const/4 v7, 0x0
 
-    .line 1194
+    .line 1148
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 1195
+    .line 1149
     const/high16 v1, 0x41800000    # 16.0f
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -13829,7 +13377,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 1196
+    .line 1150
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
     iget v1, v1, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->card:I
@@ -13856,31 +13404,31 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1197
+    .line 1151
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneCard:[Landroid/widget/LinearLayout;
 
     aput-object v0, v1, p1
 
-    .line 1198
+    .line 1152
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-static {v1}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v1
 
-    .line 1199
+    .line 1153
     const/16 v2, 0x10
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 1200
+    .line 1154
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-static {v2}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v2
 
-    .line 1201
+    .line 1155
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     sget-object v4, Lcom/isaigu/gymapp/bodytech/DwModel;->ZONE:[Ljava/lang/String;
@@ -13897,10 +13445,10 @@
 
     move-result-object v3
 
-    .line 1202
+    .line 1156
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1203
+    .line 1157
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-static {p1}, Lcom/isaigu/gymapp/bodytech/DwRun;->channels(I)Ljava/lang/String;
@@ -13917,7 +13465,7 @@
 
     move-result-object v3
 
-    .line 1204
+    .line 1158
     const/high16 v4, 0x40000000    # 2.0f
 
     invoke-virtual {p0, v4}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -13926,15 +13474,15 @@
 
     invoke-virtual {v3, v7, v4, v7, v7}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1205
+    .line 1159
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1206
+    .line 1160
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneSub:[Landroid/widget/TextView;
 
     aput-object v3, v4, p1
 
-    .line 1207
+    .line 1161
     new-instance v3, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
 
     const/16 v4, 0xa
@@ -13943,12 +13491,12 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1208
+    .line 1162
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->shownOn:[I
 
     aput v8, v3, p1
 
-    .line 1209
+    .line 1163
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v4, -0x2
@@ -13957,7 +13505,7 @@
 
     invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1210
+    .line 1164
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvLevel:[Landroid/widget/TextView;
 
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
@@ -13976,7 +13524,7 @@
 
     aput-object v3, v2, p1
 
-    .line 1211
+    .line 1165
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvLevel:[Landroid/widget/TextView;
 
     aget-object v2, v2, p1
@@ -13989,7 +13537,7 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setMinWidth(I)V
 
-    .line 1212
+    .line 1166
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvLevel:[Landroid/widget/TextView;
 
     aget-object v2, v2, p1
@@ -13998,17 +13546,17 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 1213
+    .line 1167
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->tvLevel:[Landroid/widget/TextView;
 
     aget-object v2, v2, p1
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1214
+    .line 1168
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1215
+    .line 1169
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->meter:[Lcom/isaigu/gymapp/bodytech/DwArt$Meter;
 
     new-instance v2, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;
@@ -14021,7 +13569,7 @@
 
     aput-object v2, v1, p1
 
-    .line 1216
+    .line 1170
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v2, 0x41000000    # 8.0f
@@ -14032,7 +13580,7 @@
 
     invoke-direct {v1, v8, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1217
+    .line 1171
     const/high16 v2, 0x40c00000    # 6.0f
 
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -14041,7 +13589,7 @@
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 1218
+    .line 1172
     const/high16 v2, 0x41000000    # 8.0f
 
     invoke-virtual {p0, v2}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -14050,21 +13598,21 @@
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    .line 1219
+    .line 1173
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->meter:[Lcom/isaigu/gymapp/bodytech/DwArt$Meter;
 
     aget-object v2, v2, p1
 
     invoke-virtual {v0, v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1220
+    .line 1174
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-static {v1}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v1
 
-    .line 1221
+    .line 1175
     const-string v2, "\u2212"
 
     invoke-virtual {p0, v2, p1, v8}, Lcom/isaigu/gymapp/bodytech/DwScreen;->stepBtn(Ljava/lang/String;II)Landroid/widget/TextView;
@@ -14077,19 +13625,19 @@
 
     invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1222
+    .line 1176
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v2, v7, v8, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 1223
+    .line 1177
     invoke-virtual {p0, v10}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
 
     move-result v3
 
     iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 1224
+    .line 1178
     const-string v3, "+"
 
     invoke-virtual {p0, v3, p1, v11}, Lcom/isaigu/gymapp/bodytech/DwScreen;->stepBtn(Ljava/lang/String;II)Landroid/widget/TextView;
@@ -14098,19 +13646,19 @@
 
     invoke-virtual {v1, v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1225
+    .line 1179
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v2, v8, v7, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1226
+    .line 1180
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneBtns:[Landroid/view/View;
 
     aput-object v1, v2, p1
 
-    .line 1227
+    .line 1181
     return-object v0
 .end method
 
@@ -14118,7 +13666,7 @@
     .registers 6
 
     .prologue
-    .line 851
+    .line 850
     invoke-static {p1}, Lcom/isaigu/gymapp/bodytech/DwRun;->hasChannel(I)Z
 
     move-result v0
@@ -14127,11 +13675,11 @@
 
     const-string v0, "\u043d\u044f\u043c\u0430 \u043a\u0430\u043d\u0430\u043b \u2014 \u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 \u2192 \u041a\u043e\u0441\u0442\u044e\u043c bodytech"
 
-    .line 857
+    .line 856
     :goto_8
     return-object v0
 
-    .line 852
+    .line 851
     :cond_9
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
@@ -14145,7 +13693,7 @@
 
     goto :goto_8
 
-    .line 853
+    .line 852
     :cond_14
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
@@ -14155,7 +13703,7 @@
 
     if-nez p1, :cond_37
 
-    .line 854
+    .line 853
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
 
     iget-wide v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->uid:J
@@ -14164,7 +13712,7 @@
 
     move-result v0
 
-    .line 855
+    .line 854
     if-ltz v0, :cond_37
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
@@ -14185,7 +13733,7 @@
 
     goto :goto_8
 
-    .line 857
+    .line 856
     :cond_37
     const/4 v0, 0x0
 
@@ -14206,12 +13754,12 @@
 
     const/4 v2, 0x0
 
-    .line 861
+    .line 865
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneLock(I)Ljava/lang/String;
 
     move-result-object v4
 
-    .line 862
+    .line 866
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwRun;->zoneOn:[Z
@@ -14224,7 +13772,7 @@
 
     move v0, v1
 
-    .line 863
+    .line 867
     :goto_17
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
@@ -14232,7 +13780,7 @@
 
     move-result-object v5
 
-    .line 864
+    .line 868
     invoke-virtual {p0, v7}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
 
     move-result v3
@@ -14253,12 +13801,12 @@
 
     invoke-virtual {v5, v3, v6, v7, v8}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 865
+    .line 869
     const/16 v3, 0x12
 
-    iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneCol()I
 
-    iget v6, v6, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->color:I
+    move-result v6
 
     invoke-virtual {p0, v3, v0, v6}, Lcom/isaigu/gymapp/bodytech/DwScreen;->glass(IZI)Landroid/graphics/drawable/GradientDrawable;
 
@@ -14282,14 +13830,14 @@
 
     invoke-virtual {v5, v3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 866
+    .line 870
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v6
 
-    .line 867
+    .line 871
     iget-object v7, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     sget-object v3, Lcom/isaigu/gymapp/bodytech/DwModel;->ZONE:[Ljava/lang/String;
@@ -14307,7 +13855,7 @@
 
     move-result-object v3
 
-    .line 868
+    .line 872
     new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v8, -0x2
@@ -14318,7 +13866,7 @@
 
     invoke-virtual {v6, v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 869
+    .line 873
     iget-object v7, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
     if-eqz v4, :cond_ba
@@ -14328,27 +13876,27 @@
     :goto_75
     if-eqz v0, :cond_c2
 
-    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->zoneCol()I
 
-    iget v0, v0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->color:I
+    move-result v0
 
     :goto_7b
     invoke-static {v7, v3, v11, v0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v0
 
-    .line 870
+    .line 874
     invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 871
+    .line 875
     invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 873
+    .line 877
     if-eqz v4, :cond_c7
 
     move-object v0, v4
 
-    .line 879
+    .line 883
     :goto_88
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->a:Landroid/app/Activity;
 
@@ -14360,12 +13908,12 @@
 
     move-result-object v0
 
-    .line 880
+    .line 884
     const/4 v1, 0x2
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 881
+    .line 885
     const/high16 v1, 0x41000000    # 8.0f
 
     invoke-virtual {p0, v1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->dp(F)I
@@ -14374,13 +13922,13 @@
 
     invoke-virtual {v0, v2, v1, v2, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 882
+    .line 886
     invoke-virtual {v5, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 883
+    .line 887
     if-nez v4, :cond_ff
 
-    .line 884
+    .line 888
     new-instance v0, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;
 
     const/16 v1, 0xa
@@ -14389,20 +13937,20 @@
 
     invoke-virtual {v5, v0}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 885
+    .line 889
     invoke-static {v5}, Lcom/isaigu/gymapp/widget/XemsUi;->pressable(Landroid/view/View;)V
 
-    .line 889
+    .line 893
     :goto_b1
     return-object v5
 
     :cond_b2
     move v0, v2
 
-    .line 862
+    .line 866
     goto/16 :goto_17
 
-    .line 867
+    .line 871
     :cond_b5
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
@@ -14410,7 +13958,7 @@
 
     goto :goto_60
 
-    .line 869
+    .line 873
     :cond_ba
     if-eqz v0, :cond_bf
 
@@ -14430,13 +13978,13 @@
 
     goto :goto_7b
 
-    .line 876
+    .line 880
     :cond_c7
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->lastLevel(I)I
 
     move-result v0
 
-    .line 877
+    .line 881
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -14491,7 +14039,7 @@
 
     goto :goto_f3
 
-    .line 887
+    .line 891
     :cond_ff
     const v0, 0x3f19999a    # 0.6f
 
@@ -14504,10 +14052,10 @@
     .registers 4
 
     .prologue
-    .line 844
+    .line 843
     const-string v0, ""
 
-    .line 845
+    .line 844
     const/4 v1, 0x0
 
     :goto_3
@@ -14566,7 +14114,7 @@
 
     goto :goto_1f
 
-    .line 846
+    .line 845
     :cond_35
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 

@@ -789,7 +789,6 @@ public final class DwScreen {
         right.addView(zr);
         if (prog.postpartum) right.addView(postpartumCard(), XemsUi.matchWrap(a, 14));
         right.addView(safetyCard(), XemsUi.matchWrap(a, 14));
-        right.addView(waveRow(), XemsUi.matchWrap(a, 14));
         right.addView(planCard(), XemsUi.matchWrap(a, 16));
         LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(0, -1, 1.15f);
         rl.leftMargin = dp(28);
@@ -857,16 +856,21 @@ public final class DwScreen {
         return null;
     }
 
+    /** The client's zone colour, as on the figures and the focus board: a woman's magenta pink, a man's cyan. */
+    int zoneCol() {
+        return DwArt.Body.zoneColor(female, 1f);
+    }
+
     View zoneToggle(int z) {
         String lock = zoneLock(z);
         boolean on = run.zoneOn[z] && lock == null;
         LinearLayout c = XemsUi.vertical(a);
         c.setPadding(dp(16), dp(14), dp(16), dp(12));
-        c.setBackground(XemsUi.ripple(glass(18, on, prog.color), th.text, dp(18)));
+        c.setBackground(XemsUi.ripple(glass(18, on, zoneCol()), th.text, dp(18)));
         LinearLayout top = XemsUi.horizontal(a);
         TextView n = XemsUi.text(a, DwModel.ZONE[z], 17, lock != null ? th.hint : th.text, true);
         top.addView(n, new LinearLayout.LayoutParams(0, -2, 1f));
-        TextView mark = XemsUi.text(a, lock != null ? "⊘" : (on ? "✓" : "+"), 17, on ? prog.color : th.hint, true);
+        TextView mark = XemsUi.text(a, lock != null ? "⊘" : (on ? "✓" : "+"), 17, on ? zoneCol() : th.hint, true);
         top.addView(mark);
         c.addView(top);
         String line;
@@ -972,56 +976,6 @@ public final class DwScreen {
         return c;
     }
 
-    View waveRow() {
-        LinearLayout r = XemsUi.horizontal(a);
-        r.setGravity(Gravity.CENTER_VERTICAL);
-        TextView l = XemsUi.text(a, "Ток", 13, th.muted, true);
-        r.addView(l, new LinearLayout.LayoutParams(dp(44), -2));
-        int w = store.wave();
-        TextView sine = pill("∿  Синус · Aussie", w == DwModel.SINE, th.accent);
-        sine.setOnClickListener(new Click(this, A_WAVE, DwModel.SINE));
-        r.addView(sine, new LinearLayout.LayoutParams(-2, dp(40)));
-        TextView sq = pill("⊓  Квадрат · по-силен", w == DwModel.SQUARE, th.accent);
-        sq.setOnClickListener(new Click(this, A_WAVE, DwModel.SQUARE));
-        LinearLayout.LayoutParams ql = new LinearLayout.LayoutParams(-2, dp(40));
-        ql.leftMargin = dp(8);
-        r.addView(sq, ql);
-        LinearLayout col = XemsUi.vertical(a);
-        col.addView(r);
-        // the contraction's shape (owner, 1.1.648): the smooth wave or firm
-        LinearLayout r2 = XemsUi.horizontal(a);
-        r2.setGravity(Gravity.CENTER_VERTICAL);
-        r2.setPadding(0, dp(10), 0, 0);
-        TextView l2 = XemsUi.text(a, "Ход", 13, th.muted, true);
-        r2.addView(l2, new LinearLayout.LayoutParams(dp(44), -2));
-        boolean sm = store.smooth();
-        TextView smooth = pill("〰  Плавна вълна", sm, DwArt.MAGENTA);
-        smooth.setOnClickListener(new Click(this, A_SMOOTH, 1));
-        r2.addView(smooth, new LinearLayout.LayoutParams(-2, dp(40)));
-        TextView firm = pill("⟋⟍  Стегнато", !sm, DwArt.MAGENTA);
-        firm.setOnClickListener(new Click(this, A_SMOOTH, 0));
-        LinearLayout.LayoutParams fl = new LinearLayout.LayoutParams(-2, dp(40));
-        fl.leftMargin = dp(8);
-        r2.addView(firm, fl);
-        col.addView(r2);
-        TextView note = XemsUi.text(a, smoothNote(sm), 12, th.muted, false);
-        note.setPadding(dp(44), dp(6), 0, 0);
-        col.addView(note);
-        return col;
-    }
-
-    /** What the shape means for this program, in one line (the trade-off where there is one). */
-    String smoothNote(boolean sm) {
-        if (!sm) return "Кратки прави рампи — най-бързият тласък (дренаж, бързи стягания); по-рязко усещане.";
-        if ("drain".equals(prog.id)) {
-            return "Меко нарастване 1–1,5 с. За дренажа „Стегнато“ изтласква малко по-силно — избери го, ако се търпи.";
-        }
-        if (prog.postpartum || "core".equals(prog.id)) {
-            return "Меко нарастване 1–1,5 с, по-дълго задържане; бързите стягания стават по-меки.";
-        }
-        return "Меко нарастване и спад 1–1,5 с, задържането е по-дълго — силата на ефекта остава.";
-    }
-
     LinearLayout card() {
         LinearLayout c = XemsUi.vertical(a);
         c.setPadding(dp(18), dp(14), dp(18), dp(14));
@@ -1082,7 +1036,7 @@ public final class DwScreen {
         }
         if (uid > 0 && !store.contraOk(uid)) store.setContraOk(uid);
         run.mac = mac;
-        run.wave = store.wave();
+        run.wave = DwModel.SINE;
         run.smooth = store.smooth();
         run.start();
         go(RUN);
@@ -1283,7 +1237,7 @@ public final class DwScreen {
         for (int z = 0; z < DwModel.ZONES; z++) {
             if (tvLevel[z] == null) continue;
             boolean on = run.zoneOn[z];
-            meter[z].color = k.color;
+            meter[z].color = zoneCol();
             meter[z].level = run.level[z] / 60f;
             meter[z].live = on ? run.live[z] : 0f;
             meter[z].invalidate();
@@ -1428,8 +1382,8 @@ public final class DwScreen {
 
     static final int A_CLOSE = 1, A_INFO = 2, A_STEP = 3, A_CLIENT = 4, A_GUEST = 5, A_LETTER = 6, A_PROG = 7,
             A_PROG_INFO = 8, A_NEXT = 9, A_ZONE = 10, A_START = 11, A_PAUSE = 12, A_RESUME = 13, A_SKIP = 14,
-            A_STOP = 15, A_CONTRA_LIST = 16, A_CONTRA_HIT = 17, A_PP = 18, A_CS = 19, A_WAVE = 20, A_TRAINING = 21,
-            A_AGAIN = 22, A_CONTRA_OK = 23, A_SMOOTH = 24;
+            A_STOP = 15, A_CONTRA_LIST = 16, A_CONTRA_HIT = 17, A_PP = 18, A_CS = 19, A_TRAINING = 21,
+            A_AGAIN = 22, A_CONTRA_OK = 23;
 
     void act(int what, int arg, View v) {
         XemsUi.haptic(v);
@@ -1527,16 +1481,6 @@ public final class DwScreen {
                 store.setCsection(uid, arg == 1);
                 if (store.ppWeeks(uid) < 0) store.setBirth(uid, 9, arg == 1);
                 toZones();
-                break;
-            case A_WAVE:
-                store.setWave(arg);
-                run.wave = arg;
-                go(ZONES);
-                break;
-            case A_SMOOTH:
-                store.setSmooth(arg == 1);
-                run.smooth = arg == 1;
-                go(ZONES);
                 break;
             case A_TRAINING:
                 hide();

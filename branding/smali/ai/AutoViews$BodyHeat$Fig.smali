@@ -25,6 +25,8 @@
 
 .field glow:Landroid/graphics/Bitmap;
 
+.field glum:[B
+
 .field idx:[I
 
 .field map:[B
@@ -45,7 +47,7 @@
     .registers 1
 
     .prologue
-    .line 397
+    .line 401
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

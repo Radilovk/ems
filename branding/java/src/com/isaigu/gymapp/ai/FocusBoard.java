@@ -2466,6 +2466,10 @@ public final class FocusBoard {
 
         @Override
         public boolean onTouch(View v, android.view.MotionEvent e) {
+            // a hold on a head switches the figures' material (owner, 1.1.651 — bodytech/FigureLook)
+            if (body != null && body.headTouch(e)) {
+                return true;
+            }
             int a = e.getActionMasked();
             if (a == android.view.MotionEvent.ACTION_DOWN) {
                 x0 = e.getX();

@@ -98,6 +98,8 @@ public final class DwScreen {
     long uid;
     String who = "";
     boolean female = true;
+    /** The guest's sex (the guest buttons). */
+    boolean guestFemale = true;
     boolean chosen;
     String letter;
     List<TrainUser> users = new ArrayList<TrainUser>();
@@ -139,7 +141,7 @@ public final class DwScreen {
     DwScreen(Activity a) {
         this.a = a;
         XemsUi.init(a);
-        th = new DwArt.Theme(XemsUi.dark);
+        th = new DwArt.Theme(true);   // Deep Wave is always dark (owner, 1.1.651: no light theme)
         store = new DwStore(a);
         run = new DwRun(store, new Refresh(this));
     }
@@ -288,7 +290,7 @@ public final class DwScreen {
 
     void updateHeader() {
         steps.removeAllViews();
-        String[] names = {"Клиент", "Цел", "Зони и старт"};
+        String[] names = {"Клиент", female ? "Цел" : "Корем", "Зони и старт"};
         int at = step > ZONES ? 3 : step;
         for (int i = 0; i < 3; i++) {
             boolean on = i == at, done = i < at;
@@ -333,6 +335,16 @@ public final class DwScreen {
     // ================================================================ steps
 
     void go(int st) {
+        if (st == GOAL && !female) {
+            // a man has one procedure, the abdomen (owner, 1.1.651): no choice to make — straight to its zones
+            List<DwModel.Program> men = DwModel.forSex(false);
+            if (!men.isEmpty() && prog != men.get(0)) prog = men.get(0);
+            if (prog != null) {
+                run.load(prog, uid);
+                for (int z = 0; z < DwModel.ZONES; z++) if (zoneLock(z) != null) run.zoneOn[z] = false;
+                st = ZONES;
+            }
+        }
         step = st;
         updateSuit();
         content.removeAllViews();
@@ -438,9 +450,17 @@ public final class DwScreen {
         left.addView(facts(), XemsUi.matchWrap(a, 0));
         View gap = new View(a);
         left.addView(gap, new LinearLayout.LayoutParams(1, dp(14)));
-        TextView guest = button("Гост — без клиент", B_GHOST);
+        // a guest: a woman (the eight programs) or a man (the abdomen) — one tap
+        LinearLayout gr = XemsUi.horizontal(a);
+        TextView guest = button("Гост · жена", B_GHOST);
         guest.setOnClickListener(new Click(this, A_GUEST, 0));
-        left.addView(guest, new LinearLayout.LayoutParams(-1, dp(52)));
+        gr.addView(guest, new LinearLayout.LayoutParams(0, -1, 1f));
+        TextView guestM = button("Гост · мъж", B_GHOST);
+        guestM.setOnClickListener(new Click(this, A_GUEST, 1));
+        LinearLayout.LayoutParams gml = new LinearLayout.LayoutParams(0, -1, 1f);
+        gml.leftMargin = dp(8);
+        gr.addView(guestM, gml);
+        left.addView(gr, new LinearLayout.LayoutParams(-1, dp(52)));
         row.addView(left, new LinearLayout.LayoutParams(dp(330), -1));
 
         ScrollView sc = new ScrollView(a);
@@ -490,7 +510,7 @@ public final class DwScreen {
         LinearLayout c = XemsUi.horizontal(a);
         c.setPadding(dp(6), dp(14), dp(6), dp(14));
         c.setBackground(glass(18, false, DwArt.CYAN));
-        String[][] f = {{"25", "минути, легнал"}, {"3", "зони на смени"}, {String.valueOf(DwModel.PROGRAMS.length), "готови цели"}};
+        String[][] f = {{"25", "минути, легнал"}, {"3", "зони на смени"}, {String.valueOf(DwModel.forSex(true).size()), "готови цели"}};
         int[] col = {DwArt.CYAN, DwArt.mix(DwArt.CYAN, DwArt.MAGENTA, 0.5f), DwArt.MAGENTA};
         for (int i = 0; i < f.length; i++) {
             LinearLayout one = XemsUi.vertical(a);
@@ -588,8 +608,8 @@ public final class DwScreen {
         boolean same = chosen && u != null && u.id == uid;
         if (u == null) {
             uid = 0;
-            who = "Гост";
-            female = true;
+            who = guestFemale ? "Гост" : "Гост · мъж";
+            female = guestFemale;
         } else {
             uid = u.id;
             who = name(u);
@@ -600,7 +620,7 @@ public final class DwScreen {
             prog = store.ongoing(uid);
             contraHit = false;
         }
-        if (prog != null && prog.sex == DwModel.SEX_FEMALE && !female) prog = null;
+        if (prog != null && !DwModel.fits(prog, female)) prog = null;
         go(GOAL);
     }
 
@@ -626,10 +646,7 @@ public final class DwScreen {
         s.setPadding(0, dp(6), 0, dp(14));
         right.addView(s);
         List<DwModel.Program> list = new ArrayList<DwModel.Program>();
-        for (DwModel.Program p : DwModel.PROGRAMS) {
-            if (p.sex == DwModel.SEX_FEMALE && !female) continue;
-            list.add(p);
-        }
+        list.addAll(DwModel.forSex(female));
         LinearLayout grid = XemsUi.vertical(a);
         int rows = (list.size() + 1) / 2;
         for (int r = 0; r < rows; r++) {
@@ -777,13 +794,20 @@ public final class DwScreen {
         LinearLayout right = XemsUi.vertical(a);
         sc.addView(right);
         right.addView(title("Зони · " + prog.name));
-        TextView s = sub("Докосни зона на фигурата или тук. Силата на всяка се вдига отделно, по усещането.");
+        int nz = 0;
+        for (int z = 0; z < DwModel.ZONES; z++) if (prog.allowed[z]) nz++;
+        TextView s = sub(nz == 1 ? "Само " + DwModel.ZONE[firstAllowed()].toLowerCase(Locale.getDefault())
+                + " — електродите са там. Силата се вдига по усещането."
+                : "Докосни зона на фигурата или тук. Силата на всяка се вдига отделно, по усещането.");
         s.setPadding(0, dp(6), 0, dp(14));
         right.addView(s);
         LinearLayout zr = XemsUi.horizontal(a);
+        boolean firstZ = true;
         for (int z = 0; z < DwModel.ZONES; z++) {
+            if (!prog.allowed[z]) continue;      // a zone the program never uses is not shown at all
             LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, dp(96), 1f);
-            if (z > 0) l.leftMargin = dp(10);
+            if (!firstZ) l.leftMargin = dp(10);
+            firstZ = false;
             zr.addView(zoneToggle(z), l);
         }
         right.addView(zr);
@@ -795,8 +819,8 @@ public final class DwScreen {
         row.addView(sc, rl);
 
         hintView();
-        TextView back = button("‹  Цел", B_GHOST);
-        back.setOnClickListener(new Click(this, A_STEP, GOAL));
+        TextView back = button(female ? "‹  Цел" : "‹  Клиент", B_GHOST);
+        back.setOnClickListener(new Click(this, A_STEP, female ? GOAL : CLIENT));
         addButton(back);
         if (mac == null) {
             TextView tr = button("Към Тренировка  ›", B_GHOST);
@@ -1021,6 +1045,11 @@ public final class DwScreen {
         }
     }
 
+    int firstAllowed() {
+        for (int z = 0; z < DwModel.ZONES; z++) if (prog.allowed[z]) return z;
+        return DwModel.ABS;
+    }
+
     /** Into the zones step with the program's zones (a lock leaves its zone out). */
     void toZones() {
         run.load(prog, uid);
@@ -1101,10 +1130,14 @@ public final class DwScreen {
 
         // the right: one card per zone, its level and − / +
         LinearLayout right = XemsUi.vertical(a);
+        int shownZ = 0;
         for (int z = 0; z < DwModel.ZONES; z++) {
+            View zc = zoneControl(z);
+            if (!prog.allowed[z]) continue;      // built (the updater keeps its views) but not shown
             LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(-1, 0, 1f);
-            if (z > 0) l.topMargin = dp(10);
-            right.addView(zoneControl(z), l);
+            if (shownZ > 0) l.topMargin = dp(10);
+            shownZ++;
+            right.addView(zc, l);
         }
         LinearLayout all = XemsUi.horizontal(a);
         all.setGravity(Gravity.CENTER_VERTICAL);
@@ -1118,7 +1151,7 @@ public final class DwScreen {
         all.addView(stepBtn("+", -1, 1), pl);
         LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(-1, dp(64));
         alp.topMargin = dp(10);
-        right.addView(all, alp);
+        if (shownZ > 1) right.addView(all, alp);     // one zone (a man's abdomen): its own − / + is all
         LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(dp(340), -1);
         rl.leftMargin = dp(18);
         row.addView(right, rl);
@@ -1235,7 +1268,7 @@ public final class DwScreen {
             tvCue.setVisibility(View.GONE);
         }
         for (int z = 0; z < DwModel.ZONES; z++) {
-            if (tvLevel[z] == null) continue;
+            if (tvLevel[z] == null || !prog.allowed[z]) continue;     // not in the program: not on the page
             boolean on = run.zoneOn[z];
             meter[z].color = zoneCol();
             meter[z].level = run.level[z] / 60f;
@@ -1407,6 +1440,7 @@ public final class DwScreen {
                 if (arg >= 0 && arg < users.size()) pickClient(users.get(arg));
                 break;
             case A_GUEST:
+                guestFemale = arg == 0;
                 pickClient(null);
                 break;
             case A_LETTER: {
@@ -1807,7 +1841,7 @@ public final class DwScreen {
             if (code != KeyEvent.KEYCODE_BACK) return false;
             if (e.getAction() == KeyEvent.ACTION_UP) {
                 if (s.step == GOAL) s.go(CLIENT);
-                else if (s.step == ZONES) s.go(GOAL);
+                else if (s.step == ZONES) s.go(s.female ? GOAL : CLIENT);
                 else s.closeTapped();
             }
             return true;
@@ -1885,7 +1919,7 @@ public final class DwScreen {
             for (int z = 0; z < DwModel.ZONES; z++) {
                 boolean on = s.step == ZONES ? s.run.zoneOn[z] : p.zones[z];
                 st.on[z] = on;
-                st.locked[z] = s.step == ZONES && s.zoneLock(z) != null;
+                st.locked[z] = s.step == ZONES && s.prog.allowed[z] && s.zoneLock(z) != null;
                 st.live[z] = on ? 0.15f + 0.85f * DwModel.zoneFactor(k.id, z, onZones, t, s.store.smooth()) : 0f;
             }
             st.color = k.color;

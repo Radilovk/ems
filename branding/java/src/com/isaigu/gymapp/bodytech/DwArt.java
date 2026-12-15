@@ -397,12 +397,28 @@ final class DwArt {
         private final float[] fx = new float[2], fy = new float[2], fs = new float[2];
         private String sexKey;
         private boolean female = true;
+        /** The figures' material when they were loaded (FigureLook). */
+        private int look = -1;
+        private final FigureLook.Hold hold = new FigureLook.Hold(this, new Relook(this));
         private Source source;
         private ZoneTap tap;
         boolean pills = true;
 
         interface ZoneTap {
             void onZone(int z);
+        }
+
+        static final class Relook implements FigureLook.OnLook {
+            private final Body b;
+
+            Relook(Body b) {
+                this.b = b;
+            }
+
+            @Override
+            public void onLook(int look) {
+                b.relook();
+            }
         }
 
         Body(Context c, Theme th) {
@@ -414,22 +430,35 @@ final class DwArt {
 
         void setSex(boolean female) {
             String key = female ? "female" : "male";
-            if (key.equals(sexKey)) return;
+            int lk = FigureLook.get(getContext());
+            if (key.equals(sexKey) && lk == look) return;
             sexKey = key;
+            look = lk;
             this.female = female;
-            figs[0] = cached(getContext(), key + "_front");
-            figs[1] = cached(getContext(), key + "_back");
+            figs[0] = cached(getContext(), key + "_front", lk == FigureLook.GLASS);
+            figs[1] = cached(getContext(), key + "_back", lk == FigureLook.GLASS);
             invalidate();
+        }
+
+        /** The material changed (a hold on the head): the figures again. */
+        void relook() {
+            boolean f = female;
+            sexKey = null;
+            setSex(f);
         }
 
         /** The figures are big (head to toe): decoded once per side and shared by every screen. */
         private static final java.util.HashMap<String, Fig> CACHE = new java.util.HashMap<String, Fig>();
 
-        static synchronized Fig cached(Context c, String key) {
-            Fig f = CACHE.get(key);
+        static synchronized Fig cached(Context c, String key, boolean glass) {
+            String k = key + (glass ? "/glass" : "/classic");
+            Fig f = CACHE.get(k);
             if (f == null || f.art == null) {
-                f = load(c, key);
-                if (f.art != null) CACHE.put(key, f);
+                // one material in memory at a time: the other one's figures go
+                java.util.Iterator<String> it = CACHE.keySet().iterator();
+                while (it.hasNext()) if (!it.next().endsWith(glass ? "/glass" : "/classic")) it.remove();
+                f = load(c, key, glass);
+                if (f.art != null) CACHE.put(k, f);
             }
             return f;
         }
@@ -443,10 +472,10 @@ final class DwArt {
             tap = t;
         }
 
-        static Fig load(Context c, String key) {
+        static Fig load(Context c, String key, boolean glass) {
             Fig f = new Fig();
             try {
-                f.art = decode(c, "xems/deepwave/" + key + "-art.webp", true);
+                f.art = decode(c, "xems/deepwave/" + key + (glass ? "-art.webp" : "-classic.webp"), true);
                 Bitmap ix = decode(c, "xems/deepwave/" + key + "-idx.webp", false);
                 if (f.art == null || ix == null) return f;
                 int w = ix.getWidth(), h = ix.getHeight();
@@ -495,7 +524,7 @@ final class DwArt {
                     f.mask[z] = alphaBitmap(cut(cov[z], w, b), b.width(), b.height());
                     byte[] gc = cut(cov[z], w, g);
                     f.glow[z] = alphaBitmap(blur(gc, g.width(), g.height(), rad), g.width(), g.height());
-                    light(f, z, cov[z], w);
+                    if (glass) light(f, z, cov[z], w);
                 }
             } catch (Throwable t) {
                 com.isaigu.gymapp.widget.XemsGuard.report("DwArt.body", t);
@@ -607,6 +636,7 @@ final class DwArt {
         @Override
         protected void onDraw(Canvas c) {
             if (figs[0] == null) setSex(true);
+            else if (look != FigureLook.get(getContext())) relook();   // switched on another screen
             long now = SystemClock.uptimeMillis();
             for (int z = 0; z < DwModel.ZONES; z++) {
                 st.on[z] = false;
@@ -657,7 +687,8 @@ final class DwArt {
                         c.drawBitmap(f.sheen[z], null, zr, paint);
                         paint.setAlpha(255);
                     } else {
-                        tint(c, f.mask[z], zr, alpha(col, k), PorterDuff.Mode.SCREEN);
+                        // the anthracite (FigureLook.CLASSIC): the colour lights the dark muscle (screen)
+                        tint(c, f.mask[z], zr, alpha(col, (int) (90 + 140 * lv)), PorterDuff.Mode.SCREEN);
                     }
                     // a soft glow around it, by the level
                     tint(c, f.glow[z], at(dst, s, f.gbox[z]), alpha(col, (int) (30 + 110 * lv)), PorterDuff.Mode.SCREEN);
@@ -671,6 +702,7 @@ final class DwArt {
             paint.setXfermode(null);
             paint.setShader(null);
             if (pills) drawPills(c);
+            hold.draw(c);
             if (source != null && isShown()) postInvalidateDelayed(anim ? 40 : 120);
         }
 
@@ -757,11 +789,41 @@ final class DwArt {
             return -1;
         }
 
+        /** The figure i's rect in the view (as drawn last). */
+        boolean figRect(int i, RectF out) {
+            Fig f = figs[i];
+            if (f == null || f.art == null || fs[i] <= 0) return false;
+            out.set(fx[i], fy[i], fx[i] + f.art.getWidth() * fs[i], fy[i] + f.art.getHeight() * fs[i]);
+            return true;
+        }
+
         @Override
         public boolean onTouchEvent(MotionEvent e) {
+            int act = e.getActionMasked();
+            if (act == MotionEvent.ACTION_DOWN) {
+                // a hold on a head switches the figures' material (FigureLook)
+                for (int i = 0; i < 2; i++) {
+                    if (figRect(i, r) && FigureLook.onHead(r, e.getX(), e.getY())) {
+                        hold.down(r, e.getX(), e.getY());
+                        return true;
+                    }
+                }
+                return tap != null;
+            }
+            if (act == MotionEvent.ACTION_MOVE) {
+                hold.move(e.getX(), e.getY());
+                return true;
+            }
+            if (act == MotionEvent.ACTION_CANCEL) {
+                hold.cancel();
+                return true;
+            }
+            if (act == MotionEvent.ACTION_UP && hold.active()) {
+                hold.cancel();
+                return true;
+            }
             if (tap == null) return false;
-            if (e.getActionMasked() == MotionEvent.ACTION_DOWN) return true;
-            if (e.getActionMasked() == MotionEvent.ACTION_UP) {
+            if (act == MotionEvent.ACTION_UP) {
                 int z = zoneAt(e.getX(), e.getY());
                 if (z >= 0) {
                     performClick();

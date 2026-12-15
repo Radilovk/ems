@@ -1,0 +1,158 @@
+package com.isaigu.gymapp.bodytech;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.view.HapticFeedbackConstants;
+import android.view.View;
+import android.widget.Toast;
+
+/**
+ * The material of the body figures (owner, 1.1.651): the report's anthracite or Deep Wave's fine glass, one choice
+ * for the tablet, shared by the focus board (ai/AutoViews.BodyHeat) and Deep Wave (DwArt.Body). Switched by holding a
+ * finger on a figure's head for {@link #HOLD_MS} — a ring fills around the head while it is held (no menu: a test
+ * switch for the owner). Prefs "xems_figure", key "look"; glass by default.
+ */
+public final class FigureLook {
+    public static final int CLASSIC = 0, GLASS = 1;
+    /** How long the head is held to switch (owner: 3–5 s). */
+    public static final long HOLD_MS = 3000L;
+    /** The ring shows only after this, so a tap on the head never flashes it. */
+    static final long SHOW_MS = 350L;
+    private static final String PREFS = "xems_figure";
+    private static int cached = -1;
+
+    private FigureLook() {}
+
+    public static int get(Context c) {
+        if (cached < 0) {
+            try {
+                cached = c.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt("look", GLASS);
+            } catch (Throwable t) {
+                cached = GLASS;
+            }
+        }
+        return cached;
+    }
+
+    public static boolean glass(Context c) {
+        return get(c) == GLASS;
+    }
+
+    /** The other material; saved. */
+    public static int toggle(Context c) {
+        int n = get(c) == GLASS ? CLASSIC : GLASS;
+        cached = n;
+        try {
+            c.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("look", n).apply();
+        } catch (Throwable ignored) {
+        }
+        return n;
+    }
+
+    public static String name(int look) {
+        return look == GLASS ? "Стъкло" : "Антрацит";
+    }
+
+    /** Is (x, y) on the head of a figure drawn in {@code fig} (view px)? The head: the top ~12 % around the middle. */
+    public static boolean onHead(RectF fig, float x, float y) {
+        float h = fig.height();
+        float cx = fig.centerX(), cy = fig.top + h * 0.07f;
+        float rx = Math.max(fig.width() * 0.16f, h * 0.06f), ry = h * 0.075f;
+        float dx = (x - cx) / rx, dy = (y - cy) / ry;
+        return dx * dx + dy * dy <= 1f;
+    }
+
+    /** Called when the material changed (the view reloads its figures). */
+    public interface OnLook {
+        void onLook(int look);
+    }
+
+    /**
+     * A hold on a head: {@link #down} starts it, {@link #cancel} (finger up / moved) stops it, after HOLD_MS the
+     * material switches. The view calls {@link #draw} in onDraw for the ring.
+     */
+    public static final class Hold implements Runnable {
+        private final View v;
+        private final OnLook cb;
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF r = new RectF();
+        private long t0;
+        private boolean on;
+        private float hx, hy, hr;
+        private float x0, y0;
+
+        public Hold(View v, OnLook cb) {
+            this.v = v;
+            this.cb = cb;
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeCap(Paint.Cap.ROUND);
+        }
+
+        /** The finger came down on a head drawn in {@code fig}. */
+        public void down(RectF fig, float x, float y) {
+            cancel();
+            on = true;
+            t0 = SystemClock.uptimeMillis();
+            x0 = x;
+            y0 = y;
+            hx = fig.centerX();
+            hy = fig.top + fig.height() * 0.07f;
+            hr = fig.height() * 0.085f;
+            v.postDelayed(this, HOLD_MS);
+            v.postInvalidateDelayed(SHOW_MS);
+        }
+
+        /** The finger moved: a slide is no hold. */
+        public void move(float x, float y) {
+            float slop = 14 * v.getResources().getDisplayMetrics().density;
+            if (on && (Math.abs(x - x0) > slop || Math.abs(y - y0) > slop)) cancel();
+        }
+
+        public void cancel() {
+            if (!on) return;
+            on = false;
+            v.removeCallbacks(this);
+            v.invalidate();
+        }
+
+        public boolean active() {
+            return on;
+        }
+
+        @Override
+        public void run() {
+            if (!on) return;
+            on = false;
+            int look = toggle(v.getContext());
+            try {
+                v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                Toast.makeText(v.getContext(), "Фигура: " + name(look), Toast.LENGTH_SHORT).show();
+            } catch (Throwable ignored) {
+            }
+            if (cb != null) cb.onLook(look);
+            v.invalidate();
+        }
+
+        /** The ring around the held head, filling over HOLD_MS. */
+        public void draw(Canvas c) {
+            if (!on) return;
+            long dt = SystemClock.uptimeMillis() - t0;
+            if (dt < SHOW_MS) {
+                v.postInvalidateDelayed(SHOW_MS - dt);
+                return;
+            }
+            float k = Math.min(1f, dt / (float) HOLD_MS);
+            float d = v.getResources().getDisplayMetrics().density;
+            r.set(hx - hr, hy - hr, hx + hr, hy + hr);
+            p.setStrokeWidth(3 * d);
+            p.setColor(0x33FFFFFF);
+            c.drawOval(r, p);
+            p.setColor(0xFF00AEEF);
+            c.drawArc(r, -90f, 360f * k, false, p);
+            v.postInvalidateOnAnimation();
+        }
+    }
+}

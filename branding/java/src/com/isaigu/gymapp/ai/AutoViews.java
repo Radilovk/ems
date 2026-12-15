@@ -390,6 +390,10 @@ public final class AutoViews {
         private final double[] shown = new double[Z];
         private String sexKey = "";
         private boolean female;
+        /** The figures' material when loaded (bodytech/FigureLook: anthracite or glass, owner 1.1.651). */
+        private int look = -1;
+        private com.isaigu.gymapp.bodytech.FigureLook.Hold hold;
+        private final RectF headRect = new RectF();
         private boolean dirty = true;
         private boolean glowDirty = true;
         private boolean first = true;
@@ -408,6 +412,8 @@ public final class AutoViews {
             byte[] zone;
             byte[] shade;
             byte[] cov;
+            /** Glass only: the glass's brightness under each zone pixel (null = the anthracite). */
+            byte[] glum;
             int[] px;
         }
 
@@ -426,11 +432,13 @@ public final class AutoViews {
          */
         public void set(AiModel.Sex sex, double[] progress, double[] liveLoad, boolean[] disabled, boolean[] working) {
             String key = sex == AiModel.Sex.FEMALE ? "female" : "male";
-            if (!key.equals(sexKey)) {
+            int lk = com.isaigu.gymapp.bodytech.FigureLook.get(getContext());
+            if (!key.equals(sexKey) || lk != look) {
                 sexKey = key;
+                look = lk;
                 female = sex == AiModel.Sex.FEMALE;
                 for (int i = 0; i < 2; i++) {
-                    figs[i] = load(getContext(), key + "_" + SIDES[i]);
+                    figs[i] = load(getContext(), key + "_" + SIDES[i], lk == com.isaigu.gymapp.bodytech.FigureLook.GLASS);
                 }
                 dirty = true;
                 glowDirty = true;
@@ -597,10 +605,10 @@ public final class AutoViews {
             return from[k] + (held[k] - from[k]) * t;
         }
 
-        static Fig load(Context c, String key) {
+        static Fig load(Context c, String key, boolean glass) {
             Fig f = new Fig();
             try {
-                f.art = decode(c, "xems/body/" + key + "-art.webp", true);
+                f.art = decode(c, "xems/body/" + key + (glass ? "-glass.webp" : "-art.webp"), true);
                 Bitmap ix = decode(c, "xems/body/" + key + "-idx.webp", false);
                 if (f.art == null || ix == null) {
                     return f;
@@ -649,6 +657,16 @@ public final class AutoViews {
                 for (int k = 0; k < Z * 2; k++) {
                     f.ax[k] = sn[k] > 0 ? (float) (sx[k] / sn[k]) : -1f;
                     f.ay[k] = sn[k] > 0 ? (float) (sy[k] / sn[k]) : -1f;
+                }
+                if (glass && f.art.getWidth() == w && f.art.getHeight() == h) {
+                    // the glass's own light under every zone pixel: the zone = that light × its colour
+                    int[] ap = new int[w * h];
+                    f.art.getPixels(ap, 0, w, 0, 0, w, h);
+                    f.glum = new byte[n];
+                    for (int k = 0; k < n; k++) {
+                        int q = ap[f.idx[k]];
+                        f.glum[k] = (byte) Math.max((q >> 16) & 0xFF, Math.max((q >> 8) & 0xFF, q & 0xFF));
+                    }
                 }
                 f.px = new int[w * h];
                 f.over = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
@@ -702,6 +720,77 @@ public final class AutoViews {
             return (alpha << 24) | (r << 16) | (g << 8) | b;
         }
 
+        /**
+         * The glass's recolour (as DwArt.Body): the colour × the glass's own light (0.10 + 1.12 × brightness) plus its
+         * sheen — the hue exact, the muscle lines and the shine kept.
+         */
+        private static int glassOf(int c, float lum, int alpha) {
+            float g = Math.max(0f, Math.min(1f, 0.10f + 1.12f * lum));
+            float sh = Math.max(0f, lum - 0.62f) * 0.55f;
+            int r = Math.min(255, (int) (((c >> 16) & 0xFF) * g + 255 * sh));
+            int gg = Math.min(255, (int) (((c >> 8) & 0xFF) * g + 255 * sh));
+            int b = Math.min(255, (int) ((c & 0xFF) * g + 255 * sh));
+            return (alpha << 24) | (r << 16) | (gg << 8) | b;
+        }
+
+        /**
+         * A finger on a figure's head (the focus board's touch listener asks first): held {@link
+         * com.isaigu.gymapp.bodytech.FigureLook#HOLD_MS} it switches the figures' material. True = this touch is the
+         * hold's.
+         */
+        public boolean headTouch(android.view.MotionEvent e) {
+            if (hold == null) {
+                hold = new com.isaigu.gymapp.bodytech.FigureLook.Hold(this, new Relook(this));
+            }
+            int a = e.getActionMasked();
+            if (a == android.view.MotionEvent.ACTION_DOWN) {
+                for (int i = 0; i < 2; i++) {
+                    if (figRect(i, headRect)
+                            && com.isaigu.gymapp.bodytech.FigureLook.onHead(headRect, e.getX(), e.getY())) {
+                        hold.down(headRect, e.getX(), e.getY());
+                        return true;
+                    }
+                }
+                return false;
+            }
+            if (!hold.active()) {
+                return false;
+            }
+            if (a == android.view.MotionEvent.ACTION_MOVE) {
+                hold.move(e.getX(), e.getY());
+            } else {
+                hold.cancel();
+            }
+            return true;
+        }
+
+        /** The material changed: the figures again, the colours repainted. */
+        void relook() {
+            look = com.isaigu.gymapp.bodytech.FigureLook.get(getContext());
+            if (sexKey.length() > 0) {
+                for (int i = 0; i < 2; i++) {
+                    figs[i] = load(getContext(), sexKey + "_" + SIDES[i],
+                            look == com.isaigu.gymapp.bodytech.FigureLook.GLASS);
+                }
+            }
+            dirty = true;
+            glowDirty = true;
+            invalidate();
+        }
+
+        static final class Relook implements com.isaigu.gymapp.bodytech.FigureLook.OnLook {
+            private final BodyHeat b;
+
+            Relook(BodyHeat b) {
+                this.b = b;
+            }
+
+            @Override
+            public void onLook(int look) {
+                b.relook();
+            }
+        }
+
         /** The held colours (or the glow of the working zones: lighter, as strong as the zone's load now). */
         private void repaint(Fig f, Bitmap target, boolean glow) {
             if (f == null || target == null) {
@@ -726,7 +815,9 @@ public final class AutoViews {
                 if (a <= 0f) {
                     continue;
                 }
-                px[f.idx[j]] = shadeOf(col[z], (f.shade[j] & 0xFF) / 255f, (int) ((f.cov[j] & 0xFF) * a));
+                int al = (int) ((f.cov[j] & 0xFF) * a);
+                px[f.idx[j]] = f.glum != null ? glassOf(col[z], (f.glum[j] & 0xFF) / 255f, al)
+                        : shadeOf(col[z], (f.shade[j] & 0xFF) / 255f, al);
             }
             target.setPixels(px, 0, target.getWidth(), 0, 0, target.getWidth(), target.getHeight());
         }
@@ -776,6 +867,9 @@ public final class AutoViews {
                 if (any && f.glow != null) {
                     c.drawBitmap(f.glow, src, dst, glowPaint);
                 }
+            }
+            if (hold != null) {
+                hold.draw(c);
             }
             if (any || fading) {
                 postInvalidateOnAnimation();

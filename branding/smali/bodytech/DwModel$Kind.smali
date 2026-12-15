@@ -51,55 +51,55 @@
     .registers 16
 
     .prologue
-    .line 64
+    .line 67
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 65
+    .line 68
     iput p1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
 
-    .line 66
+    .line 69
     iput-object p2, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->name:Ljava/lang/String;
 
-    .line 67
+    .line 70
     iput-object p3, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->feel:Ljava/lang/String;
 
-    .line 68
+    .line 71
     iput-object p4, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->why:Ljava/lang/String;
 
-    .line 69
+    .line 72
     iput p5, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->carrier:I
 
-    .line 70
+    .line 73
     iput p6, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->us:I
 
-    .line 71
+    .line 74
     iput p7, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstHz:I
 
-    .line 72
+    .line 75
     iput p8, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstMs:I
 
-    .line 73
+    .line 76
     iput p9, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->onS:F
 
-    .line 74
+    .line 77
     iput p10, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->offS:F
 
-    .line 75
+    .line 78
     iput p11, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->rampS:F
 
-    .line 76
+    .line 79
     iput p12, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->mode:I
 
-    .line 77
+    .line 80
     iput p13, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->level:I
 
-    .line 78
+    .line 81
     iput p14, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->color:I
 
-    .line 79
+    .line 82
     iput-boolean p15, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->cue:Z
 
-    .line 80
+    .line 83
     return-void
 .end method
 
@@ -109,14 +109,14 @@
     .registers 5
 
     .prologue
-    .line 84
+    .line 87
     const/16 v0, 0x3e8
 
     iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstHz:I
 
     div-int/2addr v0, v1
 
-    .line 85
+    .line 88
     const/4 v1, 0x2
 
     new-array v1, v1, [I
@@ -144,7 +144,7 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 95
+    .line 98
     iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
 
     if-eq v1, v0, :cond_14
@@ -181,7 +181,7 @@
     .registers 4
 
     .prologue
-    .line 90
+    .line 93
     const/4 v0, 0x1
 
     iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstMs:I
@@ -203,7 +203,7 @@
     .registers 3
 
     .prologue
-    .line 107
+    .line 110
     const/4 v0, 0x3
 
     const/4 v1, 0x0
@@ -219,7 +219,7 @@
     .registers 3
 
     .prologue
-    .line 111
+    .line 114
     const/4 v0, 0x0
 
     invoke-virtual {p0, p1, v0}, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->rhythm(IZ)Ljava/lang/String;
@@ -239,19 +239,19 @@
 
     const/4 v4, 0x1
 
-    .line 116
+    .line 119
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
 
     invoke-static {v0, p2}, Lcom/isaigu/gymapp/bodytech/DwModel;->env(IZ)[F
 
     move-result-object v1
 
-    .line 117
+    .line 120
     invoke-static {v1}, Lcom/isaigu/gymapp/bodytech/DwModel;->on([F)F
 
     move-result v2
 
-    .line 118
+    .line 121
     if-eqz p2, :cond_67
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -312,7 +312,7 @@
 
     move-result-object v0
 
-    .line 119
+    .line 122
     :goto_49
     iget v3, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->mode:I
 
@@ -342,11 +342,11 @@
 
     move-result-object v0
 
-    .line 122
+    .line 125
     :goto_66
     return-object v0
 
-    .line 118
+    .line 121
     :cond_67
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -372,7 +372,7 @@
 
     goto :goto_49
 
-    .line 120
+    .line 123
     :cond_7f
     iget v3, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->mode:I
 
@@ -405,7 +405,7 @@
 
     goto :goto_66
 
-    .line 121
+    .line 124
     :cond_9c
     iget-boolean v3, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->cue:Z
 
@@ -461,7 +461,7 @@
 
     goto :goto_c3
 
-    .line 122
+    .line 125
     :cond_cf
     if-gt p1, v4, :cond_f6
 
@@ -501,7 +501,7 @@
 
     goto/16 :goto_66
 
-    .line 123
+    .line 126
     :cond_f6
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -554,7 +554,7 @@
     .registers 7
 
     .prologue
-    .line 100
+    .line 103
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->carrier:I
 
     const/16 v1, 0x3e8
@@ -589,7 +589,7 @@
 
     move-result-object v0
 
-    .line 102
+    .line 105
     :goto_23
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -635,7 +635,7 @@
 
     return-object v0
 
-    .line 100
+    .line 103
     :cond_4f
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -667,7 +667,7 @@
 
     goto :goto_23
 
-    .line 101
+    .line 104
     :cond_6b
     new-instance v0, Ljava/lang/StringBuilder;
 

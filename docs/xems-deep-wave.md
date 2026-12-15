@@ -132,6 +132,16 @@ Cue kinds show **СТЕГНИ n / ОТПУСНИ n** on the ring: the client squ
 
 ## Programs
 
+**Men (owner, 1.1.651): the abdomen only.** A man's electrodes for a passive procedure are on the abdomen, no other
+zone is used. `DwModel.forSex(female)`: a woman sees the eight below (never the men's), a man only **«Корем за
+мъже»** (`men`, `SEX_MALE`): WAKE 2 · FIRM 4 · LIFT 14 · MICRO 3 · CALM 2 = 25 min, abdomen on and the only zone
+allowed, course 12, 48 h. More LIFT than «Стегнат корем» (strength and relief of the rectus; a man's thicker
+subcutaneous fat over the abdomen — the kHz carrier passes it deeper and softer, so the level can go high). Evidence:
+8 weeks of abdominal EMS → more abdominal strength and endurance and a smaller waist, no change in fat or weight
+(Porcari 2005). Flow: a man (client or «Гост · мъж») goes from the client straight to the zones (no goal to choose;
+the header says «Корем»; back = to the client). Zones a program never uses are not shown at all (zones step and run
+cards); with one zone the run has no «Всички зони» row.
+
 | id | Name | Phases (min) | Zones on / may add | Course · gap |
 |---|---|---|---|---|
 | lift | Лифт на седалището | WAKE 3 · FIRM 4 · LIFT 12 · WAVE 4 · CALM 2 = 25 | glutes, thighs / all | 10 · 48 h |
@@ -193,7 +203,11 @@ stretched abdomen after pregnancy / weight loss = **flat** (or **mama** when pos
   strip with progress; each zone card says "● работи сега" / "почива"; ⏭ next phase · ❚❚ / ▶ · ■.
 - **DONE:** ✓ / ■, course dots, next date, top levels, aftercare tip; "Следващ клиент".
 - Hide (e.g. "Към Тренировка") keeps the run going; menu → Deep Wave brings the page back.
-- Dark and light themes (`XemsUi.dark`).
+- **Always dark** (owner, 1.1.651: no light theme) — `DwArt.Theme(true)`, whatever the app's theme.
+- **Material switch (owner, 1.1.651):** hold a finger on a figure's head **3 s** (`FigureLook.HOLD_MS`; a cyan ring
+  fills around the head from 0.35 s) → glass ↔ anthracite, a toast names it. One setting for the tablet
+  (`bodytech/FigureLook`, prefs `xems_figure`, glass by default), shared with the focus board. Assets: glass
+  `<key>-art.webp`, anthracite `<key>-classic.webp`; only the current material is kept in memory.
 
 ## Evidence (what the texts may claim)
 

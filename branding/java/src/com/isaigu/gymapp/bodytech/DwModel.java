@@ -1,5 +1,8 @@
 package com.isaigu.gymapp.bodytech;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): passive body procedures of the Australian current (Aussie,
  * Ward: a sine kHz carrier in short bursts) on a bodytech suit, for three zones — abdomen, glutes, thighs. Pure logic
@@ -323,7 +326,11 @@ public final class DwModel {
         return new Ph(kind, min);
     }
 
-    public static final int SEX_ANY = 0, SEX_FEMALE = 1;
+    /**
+     * Who a program is for. SEX_ANY = a woman's list (every program but the men's: the zone set of the glutes and
+     * thighs is a woman's procedure here); SEX_MALE (owner, 1.1.651) = a man's list — the abdomen only, no other zone.
+     */
+    public static final int SEX_ANY = 0, SEX_FEMALE = 1, SEX_MALE = 2;
 
     /** A Deep Wave program: what it gives, where, how, how often. */
     public static final class Program {
@@ -494,7 +501,37 @@ public final class DwModel {
                             + "раждане). Мазнините на корема не се топят локално — тънката талия идва от по-стегнатата "
                             + "стена и общия разход. Не на пълен стомах.",
                     ph(WAKE, 2), ph(FIRM, 6), ph(LIFT, 12), ph(MICRO, 3), ph(CALM, 2)),
+            // owner, 1.1.651: a man's passive procedure is the abdomen only (his electrodes there, no other zone)
+            new Program("men", "Корем за мъже", "Core Men",
+                    "Плътна, релефна коремна стена и по-стегната талия",
+                    "Мъже: отпуснат корем от седене, корем без релеф, слаб корем и кръст.", 0xFF22D3EE, G_FLAT,
+                    z(true, false, false), z(true, false, false), 12, 48, "2–3 пъти седмично",
+                    SEX_MALE, false,
+                    "Правият, косите и напречният коремен мускул работят със силни задържани стягания — като "
+                            + "стотици преси без натоварване на кръста и шията. Акцентът е на силата: дълъг лифт за "
+                            + "плътността и релефа на правия мускул, стягане в ритъм за тонуса, накрая микромасаж за "
+                            + "кръвта. При мъжете подкожната мазнина на корема е по-дебела — средночестотният ток "
+                            + "минава по-дълбоко и по-меко през нея, затова силата може да се вдигне високо.",
+                    "Курс от 8 седмици електростимулация на корема увеличава силата и издръжливостта на коремните "
+                            + "мускули и прибира обиколката на талията, без да променя мазнините и теглото (Porcari "
+                            + "2005). Мазнините на корема (и вътрешните) не се топят локално — релефът се вижда при по-"
+                            + "малко мазнини от общия разход и храненето. Не на пълен стомах.",
+                    ph(WAKE, 2), ph(FIRM, 4), ph(LIFT, 14), ph(MICRO, 3), ph(CALM, 2)),
     };
+
+    /** The programs a client of this sex sees: a man only the men's (the abdomen), a woman every other. */
+    public static List<Program> forSex(boolean female) {
+        List<Program> out = new ArrayList<Program>();
+        for (Program p : PROGRAMS) {
+            if (female ? p.sex != SEX_MALE : p.sex == SEX_MALE) out.add(p);
+        }
+        return out;
+    }
+
+    /** May a client of this sex have the program? */
+    public static boolean fits(Program p, boolean female) {
+        return p != null && (female ? p.sex != SEX_MALE : p.sex == SEX_MALE);
+    }
 
     public static Program byId(String id) {
         if (id == null) return null;

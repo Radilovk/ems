@@ -189,3 +189,11 @@ Idea: the BodyTech mock-ups (landscape) — one client fills the place of the ro
 - **Link key** in the top bar (Bluetooth rune): green = connected; amber "Свързвам… m:ss" while `SuitReconnect`
   waits for the suit (tap = an attempt now, the 5-minute wait starts again); "✓ Пак е свързан · ▶" when back;
   red "Няма връзка". The rows' banner was invisible under the board.
+
+## 1.1.651 — the figures' material (owner)
+- Hold a finger on a figure's head **3 s** → the figures switch between **glass** (fine slate-blue glass, the relief
+  and muscle lines kept; default) and the report's **anthracite**; a cyan ring fills around the head while held, a
+  toast names the material. One setting for the tablet (`bodytech/FigureLook`), shared with Deep Wave.
+- `AutoViews.BodyHeat`: art `xems/body/<key>-glass.webp` (made by `gen-deepwave-assets.py`) or `-art.webp`; on glass
+  a zone is the colour × the glass's own light + its sheen (`glassOf`), on anthracite the report's recolour
+  (`shadeOf`). `FocusBoard.BodyTap` asks `body.headTouch(e)` first.

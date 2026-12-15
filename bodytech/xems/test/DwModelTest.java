@@ -56,7 +56,18 @@ public class DwModelTest {
             if (p.motor()) eq(w + " rest ≥ 48 h", true, p.gapH >= 48);
             eq(w + " byId", p, DwModel.byId(p.id));
         }
-        eq("8 programs", 8, DwModel.PROGRAMS.length);
+        eq("9 programs", 9, DwModel.PROGRAMS.length);
+        // a man: the men's abdomen only (owner, 1.1.651); a woman: the eight, never the men's
+        java.util.List<DwModel.Program> men = DwModel.forSex(false), women = DwModel.forSex(true);
+        eq("men: one program", 1, men.size());
+        eq("men: the abdomen program", "men", men.get(0).id);
+        eq("men: abdomen on", true, men.get(0).zones[DwModel.ABS]);
+        eq("men: glutes never", false, men.get(0).allowed[DwModel.GLUTES]);
+        eq("men: thighs never", false, men.get(0).allowed[DwModel.THIGHS]);
+        eq("women: eight", 8, women.size());
+        eq("women: no men's", false, women.contains(DwModel.byId("men")));
+        eq("mama not for men", false, DwModel.fits(DwModel.byId("mama"), false));
+        eq("men's not for women", false, DwModel.fits(DwModel.byId("men"), true));
         eq("mama female only", DwModel.SEX_FEMALE, DwModel.byId("mama").sex);
         eq("mama postpartum", true, DwModel.byId("mama").postpartum);
 

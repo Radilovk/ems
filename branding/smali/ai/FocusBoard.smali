@@ -4490,13 +4490,13 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 3325
+    .line 3329
     :try_start_1
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v1
 
-    .line 3326
+    .line 3330
     invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -4511,7 +4511,7 @@
 
     move-result v1
 
-    .line 3327
+    .line 3331
     if-eqz v1, :cond_19
 
     invoke-virtual {p0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -4520,12 +4520,12 @@
 
     move-result-object v0
 
-    .line 3329
+    .line 3333
     :cond_19
     :goto_19
     return-object v0
 
-    .line 3328
+    .line 3332
     :catch_1a
     move-exception v1
 
@@ -4618,13 +4618,13 @@
     .registers 3
 
     .prologue
-    .line 3335
+    .line 3339
     :try_start_0
     sget-object v0, Lcom/isaigu/gymapp/ai/FocusBoard;->board:Landroid/view/View;
 
     if-eqz v0, :cond_12
 
-    .line 3336
+    .line 3340
     sget-object v0, Lcom/isaigu/gymapp/ai/FocusBoard;->board:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -4641,12 +4641,12 @@
     :try_end_12
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_12} :catch_13
 
-    .line 3340
+    .line 3344
     :cond_12
     :goto_12
     return-void
 
-    .line 3338
+    .line 3342
     :catch_13
     move-exception v0
 

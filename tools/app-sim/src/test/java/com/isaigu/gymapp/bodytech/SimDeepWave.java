@@ -12,7 +12,7 @@ import org.robolectric.annotation.GraphicsMode;
 import sim.App;
 import sim.Ui;
 
-/** Deep Wave: every step of the screen, shot (dark; -Ddw.light=1 → light). */
+/** Deep Wave: every step of the screen (always dark), the men's abdomen, the material switch (head hold). */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 30, qualifiers = "w1280dp-h800dp-land-mdpi", instrumentedPackages = {"com.isaigu"})
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -105,36 +105,44 @@ public class SimDeepWave {
         s.run.handler.removeCallbacksAndMessages(null);
         Ui.real(600);
         Ui.shot(Ui.root(act), "dw-8-mama-run");
-        // light theme
-        s.run.state = DwRun.PAUSE;
-        DwArt.Theme light = new DwArt.Theme(false);
-        for (java.lang.reflect.Field f : DwArt.Theme.class.getDeclaredFields()) {
-            if (java.lang.reflect.Modifier.isStatic(f.getModifiers())) continue;
-            f.setAccessible(true);
-            java.lang.reflect.Field mod = null;
-            f.set(s.th, f.get(light));
-        }
-        s.hide();
-        s.prog = DwModel.PROGRAMS[0];
-        s.step = DwScreen.GOAL;
-        s.show();
+        // a man (owner, 1.1.651): the abdomen only — straight from the client to its zones
+        s.run.state = DwRun.IDLE;
+        s.guestFemale = false;
+        s.pickClient(null);
         Ui.real(600);
-        Ui.shot(Ui.root(act), "dw-l2-goal");
-        s.toZones();
-        Ui.real(600);
-        Ui.shot(Ui.root(act), "dw-l3-zones");
+        System.out.println("SIM men step=" + s.step + " prog=" + s.prog.id);
+        Ui.shot(Ui.root(act), "dw-9-men-zones");
+        s.run.mac = "C0:00:00:00:00:01";
         s.run.state = DwRun.PAUSE;
         s.run.cur = 2;
         s.run.elapsed = 9 * 60 + 12;
-        s.run.phaseStart = 7 * 60;
-        for (int z = 0; z < DwModel.ZONES; z++) { s.run.level[z] = 34 + 9 * z; s.run.live[z] = DwModel.zoneFactor(DwModel.LIFT, z, s.run.zoneOn, 3); }
+        s.run.phaseStart = 6 * 60;
+        s.run.level[DwModel.ABS] = 46;
+        s.run.live[DwModel.ABS] = 0.9f;
         s.go(DwScreen.RUN);
         Ui.real(600);
-        Ui.shot(Ui.root(act), "dw-l4-run");
-        s.chosen = false;
-        s.go(DwScreen.CLIENT);
+        Ui.shot(Ui.root(act), "dw-10-men-run");
+        Ui.dump(top(), "dw-10-men-run");
+        // the material: a 3 s hold on the head of the front figure switches glass <-> anthracite
+        int before = FigureLook.get(a);
+        android.graphics.RectF fig = new android.graphics.RectF();
+        s.body.figRect(0, fig);
+        float hx = fig.centerX(), hy = fig.top + fig.height() * 0.07f;
+        s.body.onTouchEvent(android.view.MotionEvent.obtain(0, 0, android.view.MotionEvent.ACTION_DOWN, hx, hy, 0));
+        Ui.real(1500);
+        Ui.shot(Ui.root(act), "dw-11-hold");
+        Ui.real(1800);
+        s.body.onTouchEvent(android.view.MotionEvent.obtain(0, 3300, android.view.MotionEvent.ACTION_UP, hx, hy, 0));
         Ui.real(600);
-        Ui.shot(Ui.root(act), "dw-l1-client");
+        System.out.println("SIM look " + FigureLook.name(before) + " -> " + FigureLook.name(FigureLook.get(a)));
+        Ui.shot(Ui.root(act), "dw-12-men-run-classic");
+        s.guestFemale = true;
+        s.pickClient(null);
+        s.prog = DwModel.byId("drain");
+        s.toZones();
+        Ui.real(600);
+        Ui.shot(Ui.root(act), "dw-13-drain-classic");
+        if (FigureLook.get(a) != before) FigureLook.toggle(a);
     }
 
     static DwScreen currentScreen() throws Exception {

@@ -25,10 +25,10 @@
     .registers 4
 
     .prologue
-    .line 3229
+    .line 3233
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 3226
+    .line 3230
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -37,40 +37,40 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Chevron;->pen:Landroid/graphics/Paint;
 
-    .line 3227
+    .line 3231
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Chevron;->path:Landroid/graphics/Path;
 
-    .line 3230
+    .line 3234
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Chevron;->pen:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3231
+    .line 3235
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Chevron;->pen:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 3232
+    .line 3236
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Chevron;->pen:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 3233
+    .line 3237
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Chevron;->pen:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 3234
+    .line 3238
     return-void
 .end method
 
@@ -82,26 +82,26 @@
     .prologue
     const v7, 0x3ec28f5c    # 0.38f
 
-    .line 3238
+    .line 3242
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/FocusBoard$Chevron;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v0
 
-    .line 3239
+    .line 3243
     invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
 
     move-result v1
 
     int-to-float v1, v1
 
-    .line 3240
+    .line 3244
     invoke-virtual {v0}, Landroid/graphics/Rect;->height()I
 
     move-result v2
 
     int-to-float v2, v2
 
-    .line 3241
+    .line 3245
     iget-object v3, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Chevron;->pen:Landroid/graphics/Paint;
 
     const/high16 v4, 0x40000000    # 2.0f
@@ -116,12 +116,12 @@
 
     invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 3242
+    .line 3246
     iget-object v3, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Chevron;->path:Landroid/graphics/Path;
 
     invoke-virtual {v3}, Landroid/graphics/Path;->reset()V
 
-    .line 3243
+    .line 3247
     iget-object v3, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Chevron;->path:Landroid/graphics/Path;
 
     iget v4, v0, Landroid/graphics/Rect;->left:I
@@ -144,7 +144,7 @@
 
     invoke-virtual {v3, v4, v5}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 3244
+    .line 3248
     iget-object v3, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Chevron;->path:Landroid/graphics/Path;
 
     iget v4, v0, Landroid/graphics/Rect;->left:I
@@ -169,7 +169,7 @@
 
     invoke-virtual {v3, v4, v5}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 3245
+    .line 3249
     iget-object v3, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Chevron;->path:Landroid/graphics/Path;
 
     iget v4, v0, Landroid/graphics/Rect;->left:I
@@ -192,14 +192,14 @@
 
     invoke-virtual {v3, v1, v0}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 3246
+    .line 3250
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Chevron;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Chevron;->pen:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 3247
+    .line 3251
     return-void
 .end method
 
@@ -207,7 +207,7 @@
     .registers 2
 
     .prologue
-    .line 3261
+    .line 3265
     const/4 v0, -0x3
 
     return v0
@@ -217,12 +217,12 @@
     .registers 3
 
     .prologue
-    .line 3251
+    .line 3255
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Chevron;->pen:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 3252
+    .line 3256
     return-void
 .end method
 
@@ -230,11 +230,11 @@
     .registers 3
 
     .prologue
-    .line 3256
+    .line 3260
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Chevron;->pen:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
 
-    .line 3257
+    .line 3261
     return-void
 .end method

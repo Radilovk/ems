@@ -9,7 +9,11 @@ assets/xems/deepwave/:
   own material (owner, 1.1.650): fine slate-blue glass — the report's shading as its light, the muscles' forms and
   the fine separations kept as relief (grooves a touch deeper, ridges a thin cool light), a sheen on the brightest
   planes, a hair-thin fresnel edge instead of an outline, the background faintly through the dark parts, a very faint
-  halo. The zones are coloured on top at runtime (DwArt.Body: the glass's own grey light × the client's colour).: idx R = suit channel + 1 (2 abdomen, 3 front thigh,
+  halo. The zones are coloured on top at runtime (DwArt.Body: the glass's own grey light × the client's colour).
+- <sex>_<side>-classic.webp — the report's own art (anthracite), the other material (bodytech/FigureLook, owner
+  1.1.651: hold a figure's head 3 s to switch).
+- ../body/<sex>_<side>-glass.webp — the same glass at the focus board's size (gen-body-figures.py HEIGHT), the glass
+  look of ai/AutoViews.BodyHeat.: idx R = suit channel + 1 (2 abdomen, 3 front thigh,
   9 glutes, 10 back thigh), B = coverage; R nearest, never blended.
 Run after the logo or the report's figures change.
 """
@@ -26,6 +30,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "branding" / "deepwave"
+BODY = ROOT / "branding" / "body"
+BODY_H = 640                         # gen-body-figures.py HEIGHT
 SRC = ROOT / "branding" / "report" / "session-report.html"
 KEYS = ("female_front", "female_back", "male_front", "male_back")
 TOP, BOTTOM = 0.0, 1.0             # share of the figure's height: the whole figure (owner, 1.1.649)
@@ -122,7 +128,11 @@ def figures() -> None:
         art = grab(html, "art", key).convert("RGBA")
         idx = grab(html, "fig", key).convert("RGB")
         box = (0, round(art.height * TOP), art.width, round(art.height * BOTTOM))
-        glass(art.crop(box)).save(OUT / f"{key}-art.webp", "WEBP", quality=92, method=6)
+        g = glass(art.crop(box))
+        g.save(OUT / f"{key}-art.webp", "WEBP", quality=92, method=6)
+        art.crop(box).save(OUT / f"{key}-classic.webp", "WEBP", quality=90, method=6)
+        small = g.resize((round(g.width * BODY_H / g.height), BODY_H), Image.LANCZOS)
+        small.save(BODY / f"{key}-glass.webp", "WEBP", quality=92, method=6)
         # only Deep Wave's zones stay in the map (the rest of the body is plain art): a smaller asset
         keep = ZONE_R
         px = idx.load()

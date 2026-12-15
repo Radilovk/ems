@@ -733,14 +733,14 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 `AGENTS.md` (5L)
   - L1 # Agents
 
-`CLAUDE.md` (115L)
+`CLAUDE.md` (116L)
   - L1 # XEMS — agent guide
   - L8 ## Token protocol — always
   - L26 ## How it fits together
   - L45 ## Invariants (breaking one = broken release)
   - L60 ## UI standard (owner's requirement — every screen, every level: tablet, band, report, card, PWA)
   - L74 ## Deeper context (read only the section you need — headings/lines are in MAP)
-  - L112 ## Keeping the map true
+  - L113 ## Keeping the map true
 
 `PORTFOLIO.md` (353L)
   - L1 # XEMS Pro — продажбено портфолио и техническа визия
@@ -1668,6 +1668,15 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L94 ## Setting it up (owner, 2026-10-28: "programming only through the interface")
   - L105 ## XEMS side (1.1.480-ai) — `wearable/voice/`
   - L118 ## Phase 3 — learned model
+
+`docs/xems-vr-cheer.md` (40L)
+  - L1 # VR cheer — encouraging notes in the headset during any game (spec, owner 2026-12)
+  - L6 ## Channel
+  - L11 ## What is counted
+  - L16 ## The ladder (owner: few types, a count that climbs — sweets, because that is what people come to burn)
+  - L24 ## Alongside (rotate with the ladder)
+  - L33 ## Rules
+  - L37 ## To build
 
 `docs/xems-vr-coach.md` (75L)
   - L1 # VR coach — the trainer leads a client in the headset (1.1.615-ai; boxing 1.1.616-ai)

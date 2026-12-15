@@ -234,3 +234,4 @@ are drawn with a null source rect; the glass light under a zone pixel is sampled
 The glass itself (`gen-deepwave-assets.py glass()`) got its relief back (owner: homogeneous inside): shade =
 1.3·(0.65·the art's own shading at σ 0.8 + 0.35·the broad light) + 0.9·local contrast (σ 0.8 − σ 4), γ 0.9 —
 was 0.18 + 0.95·broad light (σ 7) + 0.9·muscle forms, where the broad light flattened everything.
+1.1.666: the spot lives in `FigureLook.spot` / `spotColor` and Deep Wave draws the same one (one ground on both screens).

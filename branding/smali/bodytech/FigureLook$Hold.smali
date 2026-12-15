@@ -46,10 +46,10 @@
     .registers 5
 
     .prologue
-    .line 87
+    .line 88
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 80
+    .line 81
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -58,34 +58,34 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->p:Landroid/graphics/Paint;
 
-    .line 81
+    .line 82
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->r:Landroid/graphics/RectF;
 
-    .line 88
+    .line 89
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->v:Landroid/view/View;
 
-    .line 89
+    .line 90
     iput-object p2, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->cb:Lcom/isaigu/gymapp/bodytech/FigureLook$OnLook;
 
-    .line 90
+    .line 91
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 91
+    .line 92
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 92
+    .line 93
     return-void
 .end method
 
@@ -95,7 +95,7 @@
     .registers 2
 
     .prologue
-    .line 122
+    .line 123
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->on:Z
 
     return v0
@@ -105,27 +105,27 @@
     .registers 2
 
     .prologue
-    .line 115
+    .line 116
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->on:Z
 
     if-nez v0, :cond_5
 
-    .line 119
+    .line 120
     :goto_4
     return-void
 
-    .line 116
+    .line 117
     :cond_5
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->on:Z
 
-    .line 117
+    .line 118
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->v:Landroid/view/View;
 
     invoke-virtual {v0, p0}, Landroid/view/View;->removeCallbacks(Ljava/lang/Runnable;)Z
 
-    .line 118
+    .line 119
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->v:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->invalidate()V
@@ -137,35 +137,35 @@
     .registers 8
 
     .prologue
-    .line 96
+    .line 97
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->cancel()V
 
-    .line 97
+    .line 98
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->on:Z
 
-    .line 98
+    .line 99
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->t0:J
 
-    .line 99
+    .line 100
     iput p2, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->x0:F
 
-    .line 100
+    .line 101
     iput p3, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->y0:F
 
-    .line 101
+    .line 102
     invoke-virtual {p1}, Landroid/graphics/RectF;->centerX()F
 
     move-result v0
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->hx:F
 
-    .line 102
+    .line 103
     iget v0, p1, Landroid/graphics/RectF;->top:F
 
     invoke-virtual {p1}, Landroid/graphics/RectF;->height()F
@@ -180,7 +180,7 @@
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->hy:F
 
-    .line 103
+    .line 104
     invoke-virtual {p1}, Landroid/graphics/RectF;->height()F
 
     move-result v0
@@ -191,21 +191,21 @@
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->hr:F
 
-    .line 104
+    .line 105
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->v:Landroid/view/View;
 
     const-wide/16 v2, 0xbb8
 
     invoke-virtual {v0, p0, v2, v3}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 105
+    .line 106
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->v:Landroid/view/View;
 
     const-wide/16 v2, 0x15e
 
     invoke-virtual {v0, v2, v3}, Landroid/view/View;->postInvalidateDelayed(J)V
 
-    .line 106
+    .line 107
     return-void
 .end method
 
@@ -215,16 +215,16 @@
     .prologue
     const-wide/16 v4, 0x15e
 
-    .line 141
+    .line 142
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->on:Z
 
     if-nez v0, :cond_7
 
-    .line 156
+    .line 157
     :goto_6
     return-void
 
-    .line 142
+    .line 143
     :cond_7
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
@@ -234,12 +234,12 @@
 
     sub-long/2addr v0, v2
 
-    .line 143
+    .line 144
     cmp-long v2, v0, v4
 
     if-gez v2, :cond_1a
 
-    .line 144
+    .line 145
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->v:Landroid/view/View;
 
     sub-long v0, v4, v0
@@ -248,7 +248,7 @@
 
     goto :goto_6
 
-    .line 147
+    .line 148
     :cond_1a
     const/high16 v2, 0x3f800000    # 1.0f
 
@@ -262,7 +262,7 @@
 
     move-result v0
 
-    .line 148
+    .line 149
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->v:Landroid/view/View;
 
     invoke-virtual {v1}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -275,7 +275,7 @@
 
     iget v1, v1, Landroid/util/DisplayMetrics;->density:F
 
-    .line 149
+    .line 150
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->r:Landroid/graphics/RectF;
 
     iget v3, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->hx:F
@@ -304,7 +304,7 @@
 
     invoke-virtual {v2, v3, v4, v5, v6}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 150
+    .line 151
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->p:Landroid/graphics/Paint;
 
     const/high16 v3, 0x40400000    # 3.0f
@@ -313,28 +313,28 @@
 
     invoke-virtual {v2, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 151
+    .line 152
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->p:Landroid/graphics/Paint;
 
     const v2, 0x33ffffff
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 152
+    .line 153
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->r:Landroid/graphics/RectF;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v1, v2}, Landroid/graphics/Canvas;->drawOval(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 153
+    .line 154
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->p:Landroid/graphics/Paint;
 
     const v2, -0xff5111
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 154
+    .line 155
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->r:Landroid/graphics/RectF;
 
     const/high16 v2, -0x3d4c0000    # -90.0f
@@ -351,7 +351,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
 
-    .line 155
+    .line 156
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->v:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->postInvalidateOnAnimation()V
@@ -363,7 +363,7 @@
     .registers 5
 
     .prologue
-    .line 110
+    .line 111
     const/high16 v0, 0x41600000    # 14.0f
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->v:Landroid/view/View;
@@ -380,7 +380,7 @@
 
     mul-float/2addr v0, v1
 
-    .line 111
+    .line 112
     iget-boolean v1, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->on:Z
 
     if-eqz v1, :cond_2e
@@ -412,7 +412,7 @@
     :cond_2b
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->cancel()V
 
-    .line 112
+    .line 113
     :cond_2e
     return-void
 .end method
@@ -423,20 +423,20 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 127
+    .line 128
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->on:Z
 
     if-nez v0, :cond_6
 
-    .line 137
+    .line 138
     :goto_5
     return-void
 
-    .line 128
+    .line 129
     :cond_6
     iput-boolean v1, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->on:Z
 
-    .line 129
+    .line 130
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->v:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -447,7 +447,7 @@
 
     move-result v0
 
-    .line 131
+    .line 132
     :try_start_12
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->v:Landroid/view/View;
 
@@ -455,7 +455,7 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->performHapticFeedback(I)Z
 
-    .line 132
+    .line 133
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->v:Landroid/view/View;
 
     invoke-virtual {v1}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -494,7 +494,7 @@
     :try_end_3d
     .catch Ljava/lang/Throwable; {:try_start_12 .. :try_end_3d} :catch_4c
 
-    .line 135
+    .line 136
     :goto_3d
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->cb:Lcom/isaigu/gymapp/bodytech/FigureLook$OnLook;
 
@@ -504,7 +504,7 @@
 
     invoke-interface {v1, v0}, Lcom/isaigu/gymapp/bodytech/FigureLook$OnLook;->onLook(I)V
 
-    .line 136
+    .line 137
     :cond_46
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->v:Landroid/view/View;
 
@@ -512,7 +512,7 @@
 
     goto :goto_5
 
-    .line 133
+    .line 134
     :catch_4c
     move-exception v1
 

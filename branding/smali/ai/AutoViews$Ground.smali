@@ -66,240 +66,6 @@
     return-void
 .end method
 
-.method static spot(III)Landroid/graphics/Bitmap;
-    .registers 33
-
-    .prologue
-    .line 942
-    const/16 v4, 0x10
-
-    div-int/lit8 v5, p0, 0x4
-
-    invoke-static {v4, v5}, Ljava/lang/Math;->max(II)I
-
-    move-result v6
-
-    const/16 v4, 0x10
-
-    div-int/lit8 v5, p1, 0x4
-
-    invoke-static {v4, v5}, Ljava/lang/Math;->max(II)I
-
-    move-result v7
-
-    .line 943
-    ushr-int/lit8 v8, p2, 0x18
-
-    const v4, 0xffffff
-
-    and-int v9, p2, v4
-
-    .line 944
-    int-to-float v4, v6
-
-    const/high16 v5, 0x3f000000    # 0.5f
-
-    mul-float v10, v4, v5
-
-    int-to-float v4, v7
-
-    const v5, 0x3f051eb8    # 0.52f
-
-    mul-float v11, v4, v5
-
-    int-to-float v4, v6
-
-    const/high16 v5, 0x40000000    # 2.0f
-
-    div-float v12, v4, v5
-
-    int-to-float v4, v7
-
-    const/high16 v5, 0x3f000000    # 0.5f
-
-    mul-float v13, v4, v5
-
-    .line 945
-    const-wide v14, 0x4004cccccccccccdL    # 2.6
-
-    .line 946
-    mul-int v4, v6, v7
-
-    new-array v0, v4, [I
-
-    move-object/from16 v16, v0
-
-    .line 947
-    const/4 v4, 0x0
-
-    move v5, v4
-
-    :goto_39
-    if-ge v5, v7, :cond_b9
-
-    .line 948
-    int-to-float v4, v5
-
-    const/high16 v17, 0x3f000000    # 0.5f
-
-    add-float v4, v4, v17
-
-    sub-float/2addr v4, v13
-
-    div-float/2addr v4, v11
-
-    invoke-static {v4}, Ljava/lang/Math;->abs(F)F
-
-    move-result v4
-
-    float-to-double v0, v4
-
-    move-wide/from16 v18, v0
-
-    .line 949
-    move-wide/from16 v0, v18
-
-    invoke-static {v0, v1, v14, v15}, Ljava/lang/Math;->pow(DD)D
-
-    move-result-wide v18
-
-    .line 950
-    const/4 v4, 0x0
-
-    :goto_50
-    if-ge v4, v6, :cond_b5
-
-    .line 951
-    int-to-float v0, v4
-
-    move/from16 v17, v0
-
-    const/high16 v20, 0x3f000000    # 0.5f
-
-    add-float v17, v17, v20
-
-    sub-float v17, v17, v12
-
-    div-float v17, v17, v10
-
-    invoke-static/range {v17 .. v17}, Ljava/lang/Math;->abs(F)F
-
-    move-result v17
-
-    move/from16 v0, v17
-
-    float-to-double v0, v0
-
-    move-wide/from16 v20, v0
-
-    .line 952
-    move-wide/from16 v0, v20
-
-    invoke-static {v0, v1, v14, v15}, Ljava/lang/Math;->pow(DD)D
-
-    move-result-wide v20
-
-    add-double v20, v20, v18
-
-    const-wide/high16 v22, 0x3ff0000000000000L    # 1.0
-
-    div-double v22, v22, v14
-
-    invoke-static/range {v20 .. v23}, Ljava/lang/Math;->pow(DD)D
-
-    move-result-wide v20
-
-    .line 953
-    const-wide/16 v22, 0x0
-
-    const-wide/high16 v24, 0x3ff0000000000000L    # 1.0
-
-    move-wide/from16 v0, v24
-
-    move-wide/from16 v2, v20
-
-    invoke-static {v0, v1, v2, v3}, Ljava/lang/Math;->min(DD)D
-
-    move-result-wide v20
-
-    move-wide/from16 v0, v22
-
-    move-wide/from16 v2, v20
-
-    invoke-static {v0, v1, v2, v3}, Ljava/lang/Math;->max(DD)D
-
-    move-result-wide v20
-
-    .line 954
-    const-wide/high16 v22, 0x3ff0000000000000L    # 1.0
-
-    mul-double v24, v20, v20
-
-    const-wide/high16 v26, 0x4008000000000000L    # 3.0
-
-    const-wide/high16 v28, 0x4000000000000000L    # 2.0
-
-    mul-double v20, v20, v28
-
-    sub-double v20, v26, v20
-
-    mul-double v20, v20, v24
-
-    sub-double v20, v22, v20
-
-    .line 955
-    mul-int v17, v5, v6
-
-    add-int v17, v17, v4
-
-    int-to-double v0, v8
-
-    move-wide/from16 v22, v0
-
-    mul-double v20, v20, v22
-
-    invoke-static/range {v20 .. v21}, Ljava/lang/Math;->round(D)J
-
-    move-result-wide v20
-
-    move-wide/from16 v0, v20
-
-    long-to-int v0, v0
-
-    move/from16 v20, v0
-
-    shl-int/lit8 v20, v20, 0x18
-
-    or-int v20, v20, v9
-
-    aput v20, v16, v17
-
-    .line 950
-    add-int/lit8 v4, v4, 0x1
-
-    goto :goto_50
-
-    .line 947
-    :cond_b5
-    add-int/lit8 v4, v5, 0x1
-
-    move v5, v4
-
-    goto :goto_39
-
-    .line 958
-    :cond_b9
-    sget-object v4, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
-
-    move-object/from16 v0, v16
-
-    invoke-static {v0, v6, v7, v4}, Landroid/graphics/Bitmap;->createBitmap([IIILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
-
-    move-result-object v4
-
-    return-object v4
-.end method
-
 
 # virtual methods
 .method public draw(Landroid/graphics/Canvas;)V
@@ -371,12 +137,11 @@
 
     .line 927
     :cond_30
-    if-eqz v0, :cond_52
+    invoke-static {v0}, Lcom/isaigu/gymapp/bodytech/FigureLook;->spotColor(Z)I
 
-    const/high16 v0, -0x48000000
+    move-result v0
 
-    :goto_34
-    invoke-static {v2, v3, v0}, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->spot(III)Landroid/graphics/Bitmap;
+    invoke-static {v2, v3, v0}, Lcom/isaigu/gymapp/bodytech/FigureLook;->spot(III)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
@@ -415,19 +180,13 @@
     const/4 v0, 0x0
 
     goto :goto_1a
-
-    .line 927
-    :cond_52
-    const v0, 0x584d86c8
-
-    goto :goto_34
 .end method
 
 .method public getOpacity()I
     .registers 2
 
     .prologue
-    .line 971
+    .line 947
     const/4 v0, -0x3
 
     return v0
@@ -437,7 +196,7 @@
     .registers 2
 
     .prologue
-    .line 963
+    .line 939
     return-void
 .end method
 
@@ -445,6 +204,6 @@
     .registers 2
 
     .prologue
-    .line 967
+    .line 943
     return-void
 .end method

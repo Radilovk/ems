@@ -924,7 +924,7 @@ public final class AutoViews {
             boolean glass = look == com.isaigu.gymapp.bodytech.FigureLook.GLASS;
             if (!glass && !XemsUi.dark) return;
             if (spot == null || spotLook != look || spotW != w || spotH != h) {
-                spot = spot(w, h, glass ? 0xB8000000 : 0x584D86C8);
+                spot = com.isaigu.gymapp.bodytech.FigureLook.spot(w, h, com.isaigu.gymapp.bodytech.FigureLook.spotColor(glass));
                 spotLook = look;
                 spotW = w;
                 spotH = h;
@@ -933,30 +933,6 @@ public final class AutoViews {
             c.drawBitmap(spot, null, dst, paint);
         }
 
-        /**
-         * The spot at 1/4 size (a smooth field: the filter keeps it smooth when stretched): one long smoothstep fall
-         * from the centre (d = 0) to the panel's sides (d = 1), d = the superellipse distance (p = 2.6) with radii
-         * 50 % of the width and 52 % of the height — the widest, gentlest spread that still ends at zero (owner, 1.1.664).
-         */
-        static Bitmap spot(int w, int h, int col) {
-            int sw = Math.max(16, w / 4), sh = Math.max(16, h / 4);
-            int a0 = col >>> 24, rgb = col & 0xFFFFFF;
-            float rx = sw * 0.5f, ry = sh * 0.52f, cx = sw / 2f, cy = sh * 0.5f;
-            double pw = 2.6;
-            int[] px = new int[sw * sh];
-            for (int y = 0; y < sh; y++) {
-                double ny = Math.abs((y + 0.5f - cy) / ry);
-                double py = Math.pow(ny, pw);
-                for (int x = 0; x < sw; x++) {
-                    double nx = Math.abs((x + 0.5f - cx) / rx);
-                    double d = Math.pow(Math.pow(nx, pw) + py, 1.0 / pw);
-                    double t = Math.max(0, Math.min(1, d));
-                    double k = 1 - t * t * (3 - 2 * t);
-                    px[y * sw + x] = ((int) Math.round(a0 * k) << 24) | rgb;
-                }
-            }
-            return Bitmap.createBitmap(px, sw, sh, Bitmap.Config.ARGB_8888);
-        }
 
         @Override
         public void setAlpha(int alpha) {

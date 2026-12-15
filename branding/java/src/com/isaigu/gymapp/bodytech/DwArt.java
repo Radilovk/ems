@@ -296,19 +296,15 @@ final class DwArt {
             boolean glass = FigureLook.glass(getContext());
             int lk = glass ? 1 : 0;
             if (bg == null || bgH != h || bgLook != lk) {
-                int[] cols = glass ? new int[]{0xFF0E1D33, 0xFF12243D, 0xFF0A1628}
-                        : new int[]{th.bgTop, th.bgMid, th.bgBottom};
+                // one navy ground for both materials (owner, 1.1.666): only the spot under the figures differs
+                int[] cols = new int[]{th.bgTop, th.bgMid, th.bgBottom};
                 bg = new LinearGradient(0, 0, 0, h, cols, new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP);
                 bgH = h;
                 bgLook = lk;
             }
             fill.setShader(bg);
             c.drawRect(0, 0, w, h, fill);
-            // a glow behind the content, low left (where the figures stand): cyan on navy, a wide black pool under glass (the same spread, mirrored)
-            RadialGradient glow = new RadialGradient(w * 0.24f, h * 0.58f, Math.max(w, h) * 0.42f,
-                    glass ? 0xC8000000 : alpha(CYAN, 0x30), glass ? 0x00000000 : 0x0000AEEF, Shader.TileMode.CLAMP);
-            fill.setShader(glow);
-            c.drawRect(0, 0, w, h, fill);
+            // the figures' own ground is the spot their view draws (FigureLook.spot), as on the focus board
             RadialGradient glow2 = new RadialGradient(w * 0.86f, h * 0.18f, Math.max(w, h) * 0.38f,
                     alpha(MAGENTA, glass ? 0x14 : 0x22), 0x00D61F8C, Shader.TileMode.CLAMP);
             fill.setShader(glow2);
@@ -597,6 +593,10 @@ final class DwArt {
             return o;
         }
 
+        private Bitmap spot;
+        private int spotLook = -1, spotW, spotH;
+        private final RectF spotDst = new RectF();
+        private final Paint spotPaint = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG);
         private final Paint haloPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final android.graphics.Matrix haloM = new android.graphics.Matrix();
         private android.graphics.RadialGradient haloG;
@@ -693,6 +693,16 @@ final class DwArt {
             float gap = w * 0.02f;
             float cellW = (w - gap) / 2f;
             boolean anim = false;
+            // the figures' ground: one soft spot over this view, the same as the focus board's (owner, 1.1.666)
+            boolean glassG = look == FigureLook.GLASS;
+            if (spot == null || spotLook != look || spotW != w || spotH != h) {
+                spot = FigureLook.spot(w, h, FigureLook.spotColor(glassG));
+                spotLook = look;
+                spotW = w;
+                spotH = h;
+            }
+            spotDst.set(0, 0, w, h);
+            c.drawBitmap(spot, null, spotDst, spotPaint);
             for (int i = 0; i < 2; i++) {
                 Fig f = figs[i];
                 if (f == null || f.art == null) continue;
@@ -707,14 +717,6 @@ final class DwArt {
                 // the ground under the figure is not flat (owner, 1.1.657): a soft lift of light around the body and,
                 // behind a chosen zone, a faint breath of its colour — drawn first, the figure lies on it
                 boolean glassLook = look == FigureLook.GLASS;
-                // dark figure → a light around it; light (glass) figure → the reverse: a deep pool right behind it
-                // on a graphite ground that is lifted further out (owner, 1.1.658)
-                if (glassLook) {
-                    // one wide soft pool, the anthracite's light mirrored — never a tight dark outline (owner, 1.1.660)
-                    halo(c, x0 + dw / 2f, y0 + dh * 0.48f, dw * 1.15f, dh * 0.62f, 0x70000000);
-                } else {
-                    halo(c, x0 + dw / 2f, y0 + dh * 0.48f, dw * 0.95f, dh * 0.56f, 0x2C4D86C8);
-                }
                 for (int z = 0; z < DwModel.ZONES; z++) {
                     if (f.box[z] == null || !st.on[z] || st.locked[z]) continue;
                     RectF zb = at(dst, s, f.box[z]);

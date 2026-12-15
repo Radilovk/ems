@@ -1,6 +1,7 @@
 package com.isaigu.gymapp.bodytech;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
@@ -154,5 +155,36 @@ public final class FigureLook {
             c.drawArc(r, -90f, 360f * k, false, p);
             v.postInvalidateOnAnimation();
         }
+    }
+
+    /** The ground under the figures, the same on the focus board and on Deep Wave (owner, 1.1.666). */
+    public static final int SPOT_GLASS = 0xB8000000, SPOT_CLASSIC = 0x584D86C8;
+
+    public static int spotColor(boolean glass) {
+        return glass ? SPOT_GLASS : SPOT_CLASSIC;
+    }
+
+    /**
+     * One soft spot for the figures' area, drawn stretched over it: a superellipse (p = 2.6, between an oval and the
+     * area's rectangle, no corners), radii 50 % × 52 %, one smoothstep fall from the centre to zero at the sides —
+     * never a line. Rendered at ¼ size; draw it with bitmap filtering + dither.
+     */
+    public static Bitmap spot(int w, int h, int col) {
+        int sw = Math.max(16, w / 4), sh = Math.max(16, h / 4);
+        int a0 = col >>> 24, rgb = col & 0xFFFFFF;
+        float rx = sw * 0.5f, ry = sh * 0.52f, cx = sw / 2f, cy = sh * 0.5f;
+        double pw = 2.6;
+        int[] px = new int[sw * sh];
+        for (int y = 0; y < sh; y++) {
+            double py = Math.pow(Math.abs((y + 0.5f - cy) / ry), pw);
+            for (int x = 0; x < sw; x++) {
+                double nx = Math.abs((x + 0.5f - cx) / rx);
+                double d = Math.pow(Math.pow(nx, pw) + py, 1.0 / pw);
+                double t = Math.max(0, Math.min(1, d));
+                double k = 1 - t * t * (3 - 2 * t);
+                px[y * sw + x] = ((int) Math.round(a0 * k) << 24) | rgb;
+            }
+        }
+        return Bitmap.createBitmap(px, sw, sh, Bitmap.Config.ARGB_8888);
     }
 }

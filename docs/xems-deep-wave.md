@@ -252,6 +252,13 @@ The glass shade follows the art's own shading at near full detail plus a local-c
 volume against its surroundings); the broad light is only a third of it — before, it dominated and the inside of
 the figure read as one flat tone. Same assets serve the focus board at full size.
 
+### One ground, shared with the focus board (owner, 1.1.666)
+Deep Wave and the focus board now draw the same thing: one navy ground (`th.bg*`) for both materials, and under the
+figures one soft spot from `FigureLook.spot` (superellipse p 2.6, radii 50 % × 52 % of the figures' area, one
+smoothstep fall to zero) in `FigureLook.spotColor` — glass `0xB8000000` (dark), anthracite `0x584D86C8` (light).
+The earlier per-figure halos and the Backdrop's low-left glow are gone; the zones' colour breath stays. The 3 s hold
+on a figure's head switches material and spot on both screens (`FigureLook`, one global pref).
+
 ## Evidence (what the texts may claim)
 
 | Claim | Status | Source |

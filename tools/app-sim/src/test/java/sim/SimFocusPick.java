@@ -94,6 +94,14 @@ public class SimFocusPick {
         boolean lm1 = marked(k);
         boolean ly1 = yellow(k);
         Ui.shot(Ui.root(a), "focus-lock-picked");
+        // the other material: anthracite (the head hold flips this pref)
+        java.lang.reflect.Method tg = Class.forName("com.isaigu.gymapp.bodytech.FigureLook")
+                .getDeclaredMethod("toggle", android.content.Context.class);
+        tg.setAccessible(true);
+        tg.invoke(null, a);
+        relookAll(Ui.root(a));
+        Ui.shot(Ui.root(a), "focus-lock-classic");
+        tg.invoke(null, a);
         chip(k);
         System.out.println("SIM locked: tap1 marked=" + lm1 + " yellow=" + ly1 + " tap2 marked=" + marked(k)
                 + " yellow=" + yellow(k));
@@ -126,5 +134,22 @@ public class SimFocusPick {
         System.out.println("SIM swapped to " + now + " toast=" + org.robolectric.shadows.ShadowToast.getTextOfLatestToast());
         Ui.shot(Ui.root(a), "focus-client-swapped");
         org.junit.Assert.assertEquals("Иван Георгиев", now);
+    }
+
+    /** What the 3 s head hold does after the toggle: every body view reloads its figures. */
+    static void relookAll(android.view.View v) {
+        if (v.getClass().getName().endsWith("AutoViews$BodyHeat")) {
+            try {
+                java.lang.reflect.Method m = v.getClass().getDeclaredMethod("relook");
+                m.setAccessible(true);
+                m.invoke(v);
+            } catch (Exception e) {
+                System.out.println("SIM relook failed " + e);
+            }
+        }
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) relookAll(g.getChildAt(i));
+        }
     }
 }

@@ -34,26 +34,26 @@
     .registers 8
 
     .prologue
-    .line 741
+    .line 768
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 738
+    .line 765
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Gate;->start:J
 
-    .line 742
+    .line 769
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Gate;->v:Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;
 
-    .line 743
+    .line 770
     iput p2, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Gate;->gen:I
 
-    .line 744
+    .line 771
     iput-wide p3, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Gate;->period:J
 
-    .line 745
+    .line 772
     return-void
 .end method
 
@@ -63,7 +63,7 @@
     .registers 9
 
     .prologue
-    .line 750
+    .line 777
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Gate;->v:Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;
 
@@ -73,7 +73,7 @@
 
     move-result-object v0
 
-    .line 751
+    .line 778
     if-eqz v0, :cond_11
 
     const/4 v1, 0x0
@@ -84,12 +84,12 @@
 
     if-eq v0, v1, :cond_12
 
-    .line 767
+    .line 794
     :cond_11
     :goto_11
     return-void
 
-    .line 752
+    .line 779
     :cond_12
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Gate;->v:Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;
 
@@ -97,7 +97,7 @@
     :try_end_15
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_15} :catch_22
 
-    .line 753
+    .line 780
     :try_start_15
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Gate;->v:Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;
 
@@ -111,7 +111,7 @@
 
     goto :goto_11
 
-    .line 761
+    .line 788
     :catchall_1f
     move-exception v0
 
@@ -124,11 +124,11 @@
     :try_end_22
     .catch Ljava/lang/Throwable; {:try_start_21 .. :try_end_22} :catch_22
 
-    .line 764
+    .line 791
     :catch_22
     move-exception v0
 
-    .line 765
+    .line 792
     const-string v1, "xems-bt"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -153,7 +153,7 @@
 
     goto :goto_11
 
-    .line 754
+    .line 781
     :cond_3c
     :try_start_3c
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Gate;->v:Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;
@@ -162,7 +162,7 @@
 
     if-nez v0, :cond_67
 
-    .line 755
+    .line 782
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Gate;->v:Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->tr:Lcom/isaigu/gymapp/bodytech/BtTranslator;
@@ -173,21 +173,21 @@
 
     move-result-object v0
 
-    .line 756
+    .line 783
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v2
 
     if-nez v2, :cond_67
 
-    .line 757
+    .line 784
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Gate;->v:Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;
 
     const/4 v3, 0x1
 
     iput-boolean v3, v2, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->gateBusy:Z
 
-    .line 758
+    .line 785
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Gate;->v:Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;
 
     new-instance v3, Lcom/isaigu/gymapp/bodytech/BtBridge$GateOff;
@@ -204,13 +204,13 @@
 
     invoke-virtual {v2, v0, v3, v4, v5}, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->add(Ljava/util/List;Lcom/clj/fastble/callback/BleWriteCallback;[BZ)V
 
-    .line 761
+    .line 788
     :cond_67
     monitor-exit v1
     :try_end_68
     .catchall {:try_start_3c .. :try_end_68} :catchall_1f
 
-    .line 762
+    .line 789
     :try_start_68
     iget-wide v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Gate;->k:J
 
@@ -220,7 +220,7 @@
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Gate;->k:J
 
-    .line 763
+    .line 790
     # getter for: Lcom/isaigu/gymapp/bodytech/BtBridge;->main:Landroid/os/Handler;
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtBridge;->access$000()Landroid/os/Handler;
 

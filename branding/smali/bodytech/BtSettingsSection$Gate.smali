@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 404
+    .line 424
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,9 +34,9 @@
     .registers 2
 
     .prologue
-    .line 407
+    .line 427
     invoke-static {p1}, Lcom/isaigu/gymapp/bodytech/BtSettings;->setGate(Z)V
 
-    .line 408
+    .line 428
     return-void
 .end method

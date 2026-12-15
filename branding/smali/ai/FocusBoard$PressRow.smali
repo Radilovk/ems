@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 2087
+    .line 2091
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2088
+    .line 2092
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$PressRow;->id:Ljava/lang/String;
 
-    .line 2089
+    .line 2093
     return-void
 .end method
 
@@ -42,14 +42,14 @@
     .registers 3
 
     .prologue
-    .line 2093
+    .line 2097
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 2094
+    .line 2098
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$PressRow;->id:Ljava/lang/String;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->press(Ljava/lang/String;)Z
 
-    .line 2095
+    .line 2099
     return-void
 .end method

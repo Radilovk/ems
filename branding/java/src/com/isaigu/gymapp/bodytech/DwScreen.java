@@ -1,0 +1,2103 @@
+package com.isaigu.gymapp.bodytech;
+
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.DialogInterface;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+import com.isaigu.gymapp.bean.Gender;
+import com.isaigu.gymapp.bean.TrainUser;
+import com.isaigu.gymapp.mgr.DataMgr;
+import com.isaigu.gymapp.widget.XemsFullscreen;
+import com.isaigu.gymapp.widget.XemsGuard;
+import com.isaigu.gymapp.widget.XemsUi;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): its own full-screen page, menu ☰ → "Deep Wave", for the
+ * passive Aussie procedures of a bodytech suit on the abdomen, glutes and thighs. One thing at a time, landscape:
+ * <ol>
+ * <li><b>Клиент</b> — the client tiles (those in a course first, with where they are), one-tap letters, a guest;</li>
+ * <li><b>Цел</b> — eight programs as cards (the result first), the figure previews the chosen one's rhythm and the
+ * strip shows its phases; ⓘ = how it works and what is proven;</li>
+ * <li><b>Зони и старт</b> — the zones on the figure / three cards, the one safety question merged into the start
+ * ("✓ Няма противопоказания · Старт"), after a birth when and how;</li>
+ * <li><b>Работа</b> — the figure lit live, the ring with the time left over the phases, each zone's level with
+ * − / + (remembered for the client per phase kind), the pelvic cue СТЕГНИ / ОТПУСНИ;</li>
+ * <li><b>Готово</b> — the session in the course, the next good time, the levels reached.</li>
+ * </ol>
+ * The brand: navy, cyan, magenta (DwArt.Theme), the owner's vector logo. ✕ while it runs only hides the page (the
+ * menu brings it back); otherwise it stops.
+ */
+public final class DwScreen {
+    static final int CLIENT = 0, GOAL = 1, ZONES = 2, RUN = 3, DONE = 4;
+    static final long TICK_MS = 500L;
+    private static DwScreen current;
+
+    /** Menu → "Deep Wave". A running session's page is brought back. */
+    public static void open(Activity a) {
+        try {
+            DwScreen c = current;
+            if (c != null && !c.closed) {
+                c.reshow(a);
+                return;
+            }
+            BtSettings.load(a);
+            current = new DwScreen(a);
+            current.show();
+        } catch (Throwable t) {
+            XemsGuard.report("DwScreen.open", t);
+        }
+    }
+
+    /** A Deep Wave session runs (or is paused) — the menu row says so. */
+    public static boolean running() {
+        DwScreen c = current;
+        return c != null && !c.closed && (c.run.state == DwRun.RUN || c.run.state == DwRun.PAUSE);
+    }
+
+    Activity a;
+    final DwArt.Theme th;
+    final DwStore store;
+    final DwRun run;
+    final Handler main = new Handler(Looper.getMainLooper());
+    final Tick tick = new Tick(this);
+    Dialog d;
+    boolean closed;
+    boolean hiding;
+    int step = CLIENT;
+
+    // the client
+    long uid;
+    String who = "";
+    boolean female = true;
+    /** The guest's sex (the guest buttons). */
+    boolean guestFemale = true;
+    boolean chosen;
+    String letter;
+    List<TrainUser> users = new ArrayList<TrainUser>();
+    DwModel.Program prog;
+    boolean contraHit;
+    // the suit
+    String mac;
+    boolean training;
+
+    // views
+    LinearLayout header;
+    LinearLayout steps;
+    DwArt.Rhythm rhythm;
+    FrameLayout content;
+    LinearLayout footer;
+    TextView suitChip;
+    TextView clientChip;
+    TextView hint;
+    DwArt.Body body;
+    DwArt.Ring ring;
+    DwArt.Strip strip;
+    TextView tvLeft;
+    TextView tvTotal;
+    TextView tvPhase;
+    TextView tvSpec;
+    TextView tvFeel;
+    TextView tvCue;
+    final TextView[] tvLevel = new TextView[DwModel.ZONES];
+    final DwArt.Meter[] meter = new DwArt.Meter[DwModel.ZONES];
+    final LinearLayout[] zoneCard = new LinearLayout[DwModel.ZONES];
+    final View[] zoneBtns = new View[DwModel.ZONES];
+    final TextView[] zoneSub = new TextView[DwModel.ZONES];
+    final int[] shownOn = new int[DwModel.ZONES];
+    TextView pauseBtn;
+    TextView stopBtn;
+    int shownState = -1;
+    int shownCur = -2;
+    long stopArmed;
+
+    DwScreen(Activity a) {
+        this.a = a;
+        XemsUi.init(a);
+        th = new DwArt.Theme(true);   // Deep Wave is always dark (owner, 1.1.651: no light theme)
+        store = new DwStore(a);
+        run = new DwRun(store, new Refresh(this));
+    }
+
+    int dp(float v) {
+        return XemsUi.dp(a, v);
+    }
+
+    // ================================================================ the page
+
+    void show() {
+        d = new Dialog(a, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        FrameLayout root = new FrameLayout(a);
+        root.addView(new DwArt.Backdrop(a, th), new FrameLayout.LayoutParams(-1, -1));
+        LinearLayout page = XemsUi.vertical(a);
+        page.setPadding(dp(26), dp(14), dp(26), dp(14));
+        header = XemsUi.horizontal(a);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        page.addView(header, new LinearLayout.LayoutParams(-1, dp(60)));
+        content = new FrameLayout(a);
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-1, 0, 1f);
+        cp.topMargin = dp(10);
+        cp.bottomMargin = dp(10);
+        page.addView(content, cp);
+        footer = XemsUi.horizontal(a);
+        footer.setGravity(Gravity.CENTER_VERTICAL);
+        page.addView(footer, new LinearLayout.LayoutParams(-1, dp(64)));
+        root.addView(page, new FrameLayout.LayoutParams(-1, -1));
+        d.setContentView(root);
+        Window w = d.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new ColorDrawable(th.bgTop));
+            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        }
+        d.setCancelable(false);
+        d.setOnKeyListener(new BackKey(this));
+        d.setOnDismissListener(new Dismiss(this));
+        buildHeader();
+        go(step);
+        XemsFullscreen.showDialog(d);
+        main.removeCallbacks(tick);
+        main.post(tick);
+    }
+
+    void reshow(Activity act) {
+        try {
+            if (d != null && d.isShowing()) return;
+            if (act != null) a = act;
+            show();
+        } catch (Throwable t) {
+            XemsGuard.report("DwScreen.reshow", t);
+        }
+    }
+
+    /** Hide the page, the session goes on (the menu brings it back). */
+    void hide() {
+        hiding = true;
+        main.removeCallbacks(tick);
+        try {
+            // the dismiss callback comes later, from the queue: our own hide must not read as "closed"
+            if (d != null) {
+                d.setOnDismissListener(null);
+                d.dismiss();
+            }
+        } catch (Throwable ignored) {
+        }
+        hiding = false;
+    }
+
+    void close() {
+        closed = true;
+        try {
+            run.stop();
+        } catch (Throwable t) {
+            XemsGuard.report("DwScreen.stop", t);
+        }
+        hide();
+        if (current == this) current = null;
+    }
+
+    void closeTapped() {
+        if (step == RUN && (run.state == DwRun.RUN || run.state == DwRun.PAUSE)) {
+            hide();
+            return;
+        }
+        close();
+    }
+
+    // ================================================================ header
+
+    void buildHeader() {
+        header.removeAllViews();
+        DwArt.Logo logo = new DwArt.Logo(a, th.letters, false, false);
+        header.addView(logo, new LinearLayout.LayoutParams(dp(176), dp(46)));
+        View bar = new View(a);
+        bar.setBackgroundColor(th.stroke);
+        LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(dp(1), dp(30));
+        bl.leftMargin = dp(18);
+        bl.rightMargin = dp(18);
+        header.addView(bar, bl);
+        steps = XemsUi.horizontal(a);
+        steps.setGravity(Gravity.CENTER_VERTICAL);
+        header.addView(steps, new LinearLayout.LayoutParams(-2, -1));
+        header.addView(new View(a), new LinearLayout.LayoutParams(0, 1, 1f));
+        clientChip = chip("", th.text, true);
+        clientChip.setOnClickListener(new Click(this, A_STEP, CLIENT));
+        header.addView(clientChip, chipLp());
+        suitChip = chip("", th.muted, false);
+        header.addView(suitChip, chipLp());
+        TextView info = round("i");
+        info.setOnClickListener(new Click(this, A_INFO, 0));
+        LinearLayout.LayoutParams il = new LinearLayout.LayoutParams(dp(44), dp(44));
+        il.leftMargin = dp(12);
+        header.addView(info, il);
+        TextView x = round("✕");
+        x.setOnClickListener(new Click(this, A_CLOSE, 0));
+        LinearLayout.LayoutParams xl = new LinearLayout.LayoutParams(dp(44), dp(44));
+        xl.leftMargin = dp(8);
+        header.addView(x, xl);
+        updateHeader();
+    }
+
+    LinearLayout.LayoutParams chipLp() {
+        LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(-2, dp(40));
+        l.leftMargin = dp(10);
+        return l;
+    }
+
+    TextView chip(String s, int color, boolean bold) {
+        TextView t = XemsUi.text(a, s, 14, color, bold);
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        t.setPadding(dp(16), 0, dp(16), 0);
+        t.setMaxLines(1);
+        t.setBackground(XemsUi.rounded(th.card, dp(20), th.stroke, dp(1)));
+        return t;
+    }
+
+    TextView round(String s) {
+        TextView t = XemsUi.text(a, s, 17, th.text, true);
+        t.setGravity(Gravity.CENTER);
+        t.setBackground(XemsUi.ripple(XemsUi.rounded(th.card, dp(22), th.stroke, dp(1)), th.text, dp(22)));
+        XemsUi.pressable(t);
+        return t;
+    }
+
+    void updateHeader() {
+        steps.removeAllViews();
+        String[] names = {"Клиент", female ? "Цел" : "Корем", "Зони и старт"};
+        int at = step > ZONES ? 3 : step;
+        for (int i = 0; i < 3; i++) {
+            boolean on = i == at, done = i < at;
+            TextView p = XemsUi.text(a, (done ? "✓  " : (i + 1) + "  ") + names[i], 14,
+                    on ? 0xFFFFFFFF : (done ? th.text : th.hint), on || done);
+            p.setGravity(Gravity.CENTER);
+            p.setPadding(dp(16), 0, dp(16), 0);
+            if (on) p.setBackground(XemsUi.rounded(th.card, dp(18), DwArt.alpha(th.text, 0x40), dp(1)));
+            if (done && step < RUN) {
+                p.setOnClickListener(new Click(this, A_STEP, i));
+                XemsUi.pressable(p);
+            }
+            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(-2, dp(36));
+            if (i > 0) l.leftMargin = dp(6);
+            steps.addView(p, l);
+        }
+        steps.setVisibility(step >= RUN ? View.GONE : View.VISIBLE);
+        clientChip.setText(chosen ? "●  " + who : "");
+        clientChip.setVisibility(chosen ? View.VISIBLE : View.GONE);
+        clientChip.setClickable(step < RUN);
+        updateSuit();
+    }
+
+    void updateSuit() {
+        int[] out = new int[1];
+        mac = BtBridge.connectedMac(mac, out);
+        training = mac != null && out[0] == 1;
+        if (suitChip == null) return;
+        if (mac == null) {
+            suitChip.setText("○  Няма костюм");
+            suitChip.setTextColor(th.amber);
+        } else if (training) {
+            suitChip.setText("●  На тренировка");
+            suitChip.setTextColor(th.amber);
+        } else {
+            String tail = mac.length() >= 5 ? mac.substring(mac.length() - 5) : mac;
+            suitChip.setText("●  Костюм …" + tail);
+            suitChip.setTextColor(th.go);
+        }
+    }
+
+    // ================================================================ steps
+
+    void go(int st) {
+        if (st == GOAL && !female) {
+            // a man has one procedure, the abdomen (owner, 1.1.651): no choice to make — straight to its zones
+            List<DwModel.Program> men = DwModel.forSex(false);
+            if (!men.isEmpty() && prog != men.get(0)) prog = men.get(0);
+            if (prog != null) {
+                run.load(prog, uid);
+                for (int z = 0; z < DwModel.ZONES; z++) if (zoneLock(z) != null) run.zoneOn[z] = false;
+                st = ZONES;
+            }
+        }
+        step = st;
+        updateSuit();
+        content.removeAllViews();
+        footer.removeAllViews();
+        body = null;
+        ring = null;
+        strip = null;
+        rhythm = null;
+        tvLeft = tvTotal = tvPhase = tvSpec = tvFeel = tvCue = null;
+        pauseBtn = stopBtn = null;
+        hint = null;
+        for (int z = 0; z < DwModel.ZONES; z++) {
+            tvLevel[z] = null;
+            meter[z] = null;
+            zoneCard[z] = null;
+        }
+        View v;
+        switch (st) {
+            case CLIENT: v = buildClient(); break;
+            case GOAL: v = buildGoal(); break;
+            case ZONES: v = buildZones(); break;
+            case RUN: v = buildRun(); break;
+            default: v = buildDone(); break;
+        }
+        content.addView(v, new FrameLayout.LayoutParams(-1, -1));
+        XemsUi.enter(v);
+        updateHeader();
+        shownState = run.state;
+        shownCur = run.cur;
+        if (st == RUN) updateRun();
+    }
+
+    TextView title(String s) {
+        return XemsUi.text(a, s, 24, th.text, true);
+    }
+
+    TextView sub(String s) {
+        TextView t = XemsUi.text(a, s, 14, th.muted, false);
+        t.setLineSpacing(0, 1.15f);
+        return t;
+    }
+
+    TextView hintView() {
+        hint = XemsUi.text(a, "", 14, th.muted, false);
+        hint.setMaxLines(2);
+        hint.setEllipsize(TextUtils.TruncateAt.END);
+        hint.setGravity(Gravity.CENTER_VERTICAL);
+        footer.addView(hint, new LinearLayout.LayoutParams(0, -1, 1f));
+        return hint;
+    }
+
+    void addButton(TextView b) {
+        LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(-2, dp(56));
+        l.leftMargin = dp(12);
+        footer.addView(b, l);
+    }
+
+    // ------------------------------------------------------------------ 1. client
+
+    View buildClient() {
+        LinearLayout row = XemsUi.horizontal(a);
+        LinearLayout left = XemsUi.vertical(a);
+        left.addView(title("За кого е процедурата?"));
+        TextView s = sub("Deep Wave помни курса на клиента, силата на всяка зона и отговорите му — следващия път "
+                + "започва оттам.");
+        s.setPadding(0, dp(10), 0, dp(18));
+        left.addView(s);
+        users = allUsers();
+        // one-tap letters instead of typing
+        List<String> letters = new ArrayList<String>();
+        for (TrainUser u : users) {
+            String n = name(u);
+            String l = n.length() > 0 ? n.substring(0, 1).toUpperCase(Locale.getDefault()) : "#";
+            if (!letters.contains(l)) letters.add(l);
+        }
+        Collections.sort(letters);
+        if (letters.size() > 1) {
+            left.addView(XemsUi.label(a, "Първа буква"));
+            LinearLayout grid = XemsUi.vertical(a);
+            LinearLayout line = null;
+            List<String> all = new ArrayList<String>();
+            all.add("Всички");
+            all.addAll(letters);
+            for (int i = 0; i < all.size(); i++) {
+                if (line == null || line.getChildCount() == 5) {
+                    line = XemsUi.horizontal(a);
+                    grid.addView(line, XemsUi.matchWrap(a, 6));
+                }
+                String l = all.get(i);
+                boolean on = i == 0 ? letter == null : l.equals(letter);
+                TextView c = XemsUi.text(a, l, 15, on ? 0xFFFFFFFF : th.text, true);
+                c.setGravity(Gravity.CENTER);
+                c.setBackground(on ? gradient(dp(12), DwArt.CYAN, DwArt.mix(DwArt.CYAN, DwArt.MAGENTA, 0.5f))
+                        : XemsUi.rounded(th.card, dp(12), th.stroke, dp(1)));
+                c.setOnClickListener(new Click(this, A_LETTER, i));
+                XemsUi.pressable(c);
+                LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(i == 0 ? dp(96) : dp(48), dp(48));
+                cl.rightMargin = dp(6);
+                line.addView(c, cl);
+            }
+            left.addView(grid);
+        }
+        left.addView(new View(a), new LinearLayout.LayoutParams(1, 0, 1f));
+        left.addView(facts(), XemsUi.matchWrap(a, 0));
+        View gap = new View(a);
+        left.addView(gap, new LinearLayout.LayoutParams(1, dp(14)));
+        // a guest: a woman (the eight programs) or a man (the abdomen) — one tap
+        LinearLayout gr = XemsUi.horizontal(a);
+        TextView guest = button("Гост · жена", B_GHOST);
+        guest.setOnClickListener(new Click(this, A_GUEST, 0));
+        gr.addView(guest, new LinearLayout.LayoutParams(0, -1, 1f));
+        TextView guestM = button("Гост · мъж", B_GHOST);
+        guestM.setOnClickListener(new Click(this, A_GUEST, 1));
+        LinearLayout.LayoutParams gml = new LinearLayout.LayoutParams(0, -1, 1f);
+        gml.leftMargin = dp(8);
+        gr.addView(guestM, gml);
+        left.addView(gr, new LinearLayout.LayoutParams(-1, dp(52)));
+        row.addView(left, new LinearLayout.LayoutParams(dp(330), -1));
+
+        ScrollView sc = new ScrollView(a);
+        sc.setVerticalScrollBarEnabled(false);
+        sc.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        LinearLayout list = XemsUi.vertical(a);
+        sc.addView(list);
+        List<Integer> inCourse = new ArrayList<Integer>();
+        List<Integer> rest = new ArrayList<Integer>();
+        for (int i = 0; i < users.size(); i++) {
+            TrainUser u = users.get(i);
+            if (letter != null && !name(u).toUpperCase(Locale.getDefault()).startsWith(letter)) continue;
+            if (store.lastUse(u.id) > 0) inCourse.add(i);
+            else rest.add(i);
+        }
+        Collections.sort(inCourse, new ByUse(this));
+        if (!inCourse.isEmpty()) {
+            list.addView(XemsUi.label(a, "В курс Deep Wave"));
+            tiles(list, inCourse);
+        }
+        if (!rest.isEmpty()) {
+            TextView l = XemsUi.label(a, inCourse.isEmpty() ? "Клиенти" : "Всички клиенти");
+            if (!inCourse.isEmpty()) l.setPadding(0, dp(18), 0, dp(8));
+            list.addView(l);
+            tiles(list, rest);
+        }
+        if (users.isEmpty()) {
+            TextView e = sub("Още няма клиенти в таблета — добави ги от „Потребители“ или започни като гост.");
+            e.setPadding(0, dp(40), 0, 0);
+            list.addView(e);
+        }
+        LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(0, -1, 1f);
+        sl.leftMargin = dp(30);
+        row.addView(sc, sl);
+
+        hintView().setText(chosen ? "Сега: " + who + " — избери друг или продължи" : "Избери клиент, за да продължиш.");
+        if (chosen) {
+            TextView next = button("Към целта  ›", B_PRIMARY);
+            next.setOnClickListener(new Click(this, A_STEP, GOAL));
+            addButton(next);
+        }
+        return row;
+    }
+
+    /** Deep Wave in three numbers — what the client will hear first. */
+    View facts() {
+        LinearLayout c = XemsUi.horizontal(a);
+        c.setPadding(dp(6), dp(14), dp(6), dp(14));
+        c.setBackground(glass(18, false, DwArt.CYAN));
+        String[][] f = {{"25", "минути, легнал"}, {"3", "зони на смени"}, {String.valueOf(DwModel.forSex(true).size()), "готови цели"}};
+        int[] col = {DwArt.CYAN, DwArt.mix(DwArt.CYAN, DwArt.MAGENTA, 0.5f), DwArt.MAGENTA};
+        for (int i = 0; i < f.length; i++) {
+            LinearLayout one = XemsUi.vertical(a);
+            one.setGravity(Gravity.CENTER_HORIZONTAL);
+            TextView n = XemsUi.text(a, f[i][0], 30, DwArt.mix(col[i], th.text, th.dark ? 0.1f : 0.3f), true);
+            n.setGravity(Gravity.CENTER);
+            one.addView(n);
+            TextView l = XemsUi.text(a, f[i][1], 11, th.muted, false);
+            l.setGravity(Gravity.CENTER);
+            one.addView(l);
+            c.addView(one, new LinearLayout.LayoutParams(0, -2, 1f));
+        }
+        return c;
+    }
+
+    void tiles(LinearLayout list, List<Integer> idx) {
+        LinearLayout line = null;
+        for (int k = 0; k < idx.size(); k++) {
+            if (k % 3 == 0) {
+                line = XemsUi.horizontal(a);
+                list.addView(line, XemsUi.matchWrap(a, k == 0 ? 0 : 10));
+            }
+            TrainUser u = users.get(idx.get(k));
+            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, dp(84), 1f);
+            if (k % 3 > 0) l.leftMargin = dp(10);
+            line.addView(tile(u, idx.get(k)), l);
+        }
+        if (line != null) {
+            for (int k = idx.size() % 3; k > 0 && k < 3; k++) {
+                LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, dp(84), 1f);
+                l.leftMargin = dp(10);
+                line.addView(new View(a), l);
+            }
+        }
+    }
+
+    View tile(TrainUser u, int index) {
+        boolean on = chosen && u.id == uid;
+        LinearLayout t = XemsUi.horizontal(a);
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        t.setPadding(dp(14), 0, dp(14), 0);
+        t.setBackground(XemsUi.ripple(glass(18, on, DwArt.CYAN), th.text, dp(18)));
+        t.setOnClickListener(new Click(this, A_CLIENT, index));
+        XemsUi.pressable(t);
+        Avatar av = new Avatar(a, name(u), u.iconUrl, u.id);
+        t.addView(av, new LinearLayout.LayoutParams(dp(52), dp(52)));
+        LinearLayout tx = XemsUi.vertical(a);
+        TextView n = XemsUi.text(a, name(u), 16, th.text, true);
+        n.setMaxLines(1);
+        n.setEllipsize(TextUtils.TruncateAt.END);
+        tx.addView(n);
+        TextView s = XemsUi.text(a, status(u.id), 13, th.muted, false);
+        s.setMaxLines(1);
+        s.setEllipsize(TextUtils.TruncateAt.END);
+        s.setPadding(0, dp(5), 0, 0);
+        tx.addView(s);
+        LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, -2, 1f);
+        tl.leftMargin = dp(12);
+        t.addView(tx, tl);
+        return t;
+    }
+
+    /** "Лифт · 4 от 10 · почива до чт" / "Нов в Deep Wave" */
+    String status(long id) {
+        DwStore.Entry e = store.last(id);
+        if (e == null) return "Нов в Deep Wave";
+        DwModel.Program p = DwModel.byId(e.prog);
+        if (p == null) return "Deep Wave";
+        int n = store.count(id, p.id);
+        String s = p.tag + " · " + (n >= p.course ? "курсът е завършен" : n + " от " + p.course);
+        long ready = store.readyAt(id);
+        if (ready > System.currentTimeMillis()) s += " · почива до " + when(ready);
+        return s;
+    }
+
+    static String name(TrainUser u) {
+        String n = u.name;
+        if (n == null || n.trim().length() == 0) n = u.nickName;
+        if (n == null || n.trim().length() == 0) n = u.username;
+        return n == null ? "" : n.trim();
+    }
+
+    static List<TrainUser> allUsers() {
+        List<TrainUser> out = new ArrayList<TrainUser>();
+        try {
+            DataMgr dm = DataMgr.getInstance();
+            if (dm != null && dm.trainUsers != null) out.addAll(dm.trainUsers);
+        } catch (Throwable ignored) {
+        }
+        Collections.sort(out, new ByName());
+        return out;
+    }
+
+    void pickClient(TrainUser u) {
+        boolean same = chosen && u != null && u.id == uid;
+        if (u == null) {
+            uid = 0;
+            who = guestFemale ? "Гост" : "Гост · мъж";
+            female = guestFemale;
+        } else {
+            uid = u.id;
+            who = name(u);
+            female = u.gender != Gender.Male;
+        }
+        chosen = true;
+        if (!same) {
+            prog = store.ongoing(uid);
+            contraHit = false;
+        }
+        if (prog != null && !DwModel.fits(prog, female)) prog = null;
+        go(GOAL);
+    }
+
+    // ------------------------------------------------------------------ 2. goal
+
+    View buildGoal() {
+        LinearLayout row = XemsUi.horizontal(a);
+        LinearLayout left = XemsUi.vertical(a);
+        body = new DwArt.Body(a, th);
+        body.setSex(female);
+        body.setSource(new Preview(this));
+        left.addView(body, new LinearLayout.LayoutParams(-1, 0, 1f));
+        strip = new DwArt.Strip(a, th);
+        fillStrip(strip, prog);
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, dp(40));
+        sp.topMargin = dp(8);
+        left.addView(strip, sp);
+        row.addView(left, new LinearLayout.LayoutParams(0, -1, 0.82f));
+
+        LinearLayout right = XemsUi.vertical(a);
+        right.addView(title("Каква е целта?"));
+        TextView s = sub(prog != null ? prog.result : "Осем програми, по 20–25 минути, клиентът лежи и си почива.");
+        s.setPadding(0, dp(6), 0, dp(14));
+        right.addView(s);
+        List<DwModel.Program> list = new ArrayList<DwModel.Program>();
+        list.addAll(DwModel.forSex(female));
+        LinearLayout grid = XemsUi.vertical(a);
+        int rows = (list.size() + 1) / 2;
+        for (int r = 0; r < rows; r++) {
+            LinearLayout line = XemsUi.horizontal(a);
+            for (int c = 0; c < 2; c++) {
+                int i = r * 2 + c;
+                LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, -1, 1f);
+                if (c > 0) l.leftMargin = dp(12);
+                line.addView(i < list.size() ? programCard(list.get(i)) : new View(a), l);
+            }
+            LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(-1, 0, 1f);
+            if (r > 0) ll.topMargin = dp(12);
+            grid.addView(line, ll);
+        }
+        right.addView(grid, new LinearLayout.LayoutParams(-1, 0, 1f));
+        LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(0, -1, 1.25f);
+        rl.leftMargin = dp(28);
+        row.addView(right, rl);
+
+        hintView();
+        if (prog == null) {
+            hint.setText("Докосни цел — фигурата показва как работи. ⓘ на картата: физиологията.");
+        } else {
+            int n = store.count(uid, prog.id);
+            String c = uid > 0 ? (n >= prog.course ? "Поддръжка · " + (n + 1) + "-а процедура"
+                    : "Процедура " + (n + 1) + " от " + prog.course) : "Курс " + prog.course + " процедури";
+            long ready = store.readyAt(uid);
+            if (uid > 0 && ready > System.currentTimeMillis() && prog.motor()) {
+                hint.setText(c + " · мускулите почиват до " + when(ready) + " — днес по-добре „Дренаж“");
+                hint.setTextColor(th.amber);
+            } else {
+                hint.setText(c + " · " + prog.minutes + " мин · " + prog.perWeek);
+            }
+        }
+        TextView back = button("‹  Клиент", B_GHOST);
+        back.setOnClickListener(new Click(this, A_STEP, CLIENT));
+        addButton(back);
+        TextView next = button("Зони и старт  ›", B_PRIMARY);
+        next.setOnClickListener(new Click(this, A_NEXT, 0));
+        enable(next, prog != null);
+        addButton(next);
+        return row;
+    }
+
+    View programCard(DwModel.Program p) {
+        boolean on = prog == p;
+        FrameLayout f = new FrameLayout(a);
+        LinearLayout c = XemsUi.horizontal(a);
+        c.setGravity(Gravity.CENTER_VERTICAL);
+        c.setPadding(dp(14), dp(10), dp(14), dp(10));
+        c.setBackground(XemsUi.ripple(glass(20, on, p.color), th.text, dp(20)));
+        c.setOnClickListener(new Click(this, A_PROG, indexOf(p)));
+        XemsUi.pressable(c);
+        DwArt.Glyph g = new DwArt.Glyph(a, p.glyph, p.color);
+        g.solid = on;
+        c.addView(g, new LinearLayout.LayoutParams(dp(54), dp(54)));
+        LinearLayout tx = XemsUi.vertical(a);
+        LinearLayout top = XemsUi.horizontal(a);
+        top.setGravity(Gravity.BOTTOM);
+        TextView n = XemsUi.text(a, p.name, 17, th.text, true);
+        n.setMaxLines(1);
+        n.setEllipsize(TextUtils.TruncateAt.END);
+        top.addView(n, new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView tag = XemsUi.text(a, p.tag.toUpperCase(Locale.ROOT), 11, DwArt.mix(p.color, th.text, th.dark ? 0.2f : 0f),
+                true);
+        tag.setLetterSpacing(0.12f);
+        tag.setPadding(dp(8), 0, 0, dp(2));
+        top.addView(tag);
+        tx.addView(top);
+        TextView r = XemsUi.text(a, p.result, 13, th.muted, false);
+        r.setMaxLines(2);
+        r.setEllipsize(TextUtils.TruncateAt.END);
+        r.setPadding(0, dp(4), 0, dp(4));
+        tx.addView(r);
+        String z = "";
+        for (int i = 0; i < DwModel.ZONES; i++) {
+            if (!p.zones[i]) continue;
+            z += (z.length() > 0 ? " · " : "") + DwModel.ZONE[i];
+        }
+        String line = z + "  ·  " + p.minutes + " мин";
+        if (uid > 0) {
+            int cnt = store.count(uid, p.id);
+            if (cnt > 0) line += "  ·  " + (cnt >= p.course ? "курс ✓" : cnt + "/" + p.course);
+        }
+        TextView zl = XemsUi.text(a, line, 12, th.hint, false);
+        zl.setMaxLines(1);
+        zl.setEllipsize(TextUtils.TruncateAt.END);
+        tx.addView(zl);
+        LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, -2, 1f);
+        tl.leftMargin = dp(14);
+        c.addView(tx, tl);
+        f.addView(c, new FrameLayout.LayoutParams(-1, -1));
+        if (on) {
+            TextView i = XemsUi.text(a, "i", 14, th.text, true);
+            i.setGravity(Gravity.CENTER);
+            i.setBackground(XemsUi.rounded(th.dark ? 0x33FFFFFF : 0x1A0B2348, dp(15), 0, 0));
+            i.setOnClickListener(new Click(this, A_PROG_INFO, indexOf(p)));
+            FrameLayout.LayoutParams il = new FrameLayout.LayoutParams(dp(30), dp(30), Gravity.TOP | Gravity.RIGHT);
+            il.topMargin = dp(8);
+            il.rightMargin = dp(8);
+            f.addView(i, il);
+            tag.setPadding(dp(8), 0, dp(30), dp(2));
+        }
+        return f;
+    }
+
+    static int indexOf(DwModel.Program p) {
+        for (int i = 0; i < DwModel.PROGRAMS.length; i++) if (DwModel.PROGRAMS[i] == p) return i;
+        return 0;
+    }
+
+    void fillStrip(DwArt.Strip s, DwModel.Program p) {
+        if (p == null) {
+            s.minutes = new int[0];
+            return;
+        }
+        s.minutes = p.minutesArray();
+        s.colors = new int[p.ph.length];
+        s.names = new String[p.ph.length];
+        for (int i = 0; i < p.ph.length; i++) {
+            s.colors[i] = p.ph[i].k().color;
+            s.names[i] = shortName(p.ph[i].kind);
+        }
+        s.invalidate();
+    }
+
+    static String shortName(int kind) {
+        if (kind == DwModel.HOLD) return "Задържане";
+        if (kind == DwModel.QUICK) return "Бързи";
+        return DwModel.kind(kind).name;
+    }
+
+    // ------------------------------------------------------------------ 3. zones and start
+
+    View buildZones() {
+        LinearLayout row = XemsUi.horizontal(a);
+        body = new DwArt.Body(a, th);
+        body.setSex(female);
+        body.setSource(new Preview(this));
+        body.setOnZone(new ZoneTap(this));
+        row.addView(body, new LinearLayout.LayoutParams(0, -1, 0.9f));
+
+        ScrollView sc = new ScrollView(a);
+        sc.setVerticalScrollBarEnabled(false);
+        sc.setFillViewport(true);
+        LinearLayout right = XemsUi.vertical(a);
+        right.setGravity(Gravity.CENTER_VERTICAL);
+        right.setPadding(0, 0, 0, dp(24));
+        sc.addView(right, new ScrollView.LayoutParams(-1, -1));
+        right.addView(title("Зони · " + prog.name));
+        int nz = 0;
+        for (int z = 0; z < DwModel.ZONES; z++) if (prog.allowed[z]) nz++;
+        TextView s = sub(nz == 1 ? "Само " + DwModel.ZONE[firstAllowed()].toLowerCase(Locale.getDefault())
+                + " — електродите са там. Силата се вдига по усещането."
+                : "Докосни зона на фигурата или тук. Силата на всяка се вдига отделно, по усещането.");
+        s.setPadding(0, dp(6), 0, dp(14));
+        right.addView(s);
+        LinearLayout zr = XemsUi.horizontal(a);
+        boolean firstZ = true;
+        for (int z = 0; z < DwModel.ZONES; z++) {
+            if (!prog.allowed[z]) continue;      // a zone the program never uses is not shown at all
+            // one zone: a tile of a third's width, not a band across the column
+            LinearLayout.LayoutParams l = nz == 1 ? new LinearLayout.LayoutParams(dp(220), dp(96))
+                    : new LinearLayout.LayoutParams(0, dp(96), 1f);
+            if (!firstZ) l.leftMargin = dp(10);
+            firstZ = false;
+            zr.addView(zoneToggle(z), l);
+        }
+        right.addView(zr);
+        if (prog.postpartum) right.addView(postpartumCard(), XemsUi.matchWrap(a, 14));
+        right.addView(planCard(), XemsUi.matchWrap(a, 14));
+        right.addView(contraLine(), XemsUi.matchWrap(a, 12));
+        LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(0, -1, 1.15f);
+        rl.leftMargin = dp(28);
+        row.addView(sc, rl);
+
+        hintView();
+        TextView back = button(female ? "‹  Цел" : "‹  Клиент", B_GHOST);
+        back.setOnClickListener(new Click(this, A_STEP, female ? GOAL : CLIENT));
+        addButton(back);
+        if (mac == null) {
+            TextView tr = button("Към Тренировка  ›", B_GHOST);
+            tr.setOnClickListener(new Click(this, A_TRAINING, 0));
+            addButton(tr);
+        }
+        TextView start = button("▶  Старт", B_GO);
+        start.setOnClickListener(new Click(this, A_START, 0));
+        addButton(start);
+        String block = blocker();
+        enable(start, block == null);
+        hint.setText(block != null ? block : prog.minutes + " мин · " + zonesLine() + " · силата се вдига след старта");
+        hint.setTextColor(block != null ? th.amber : th.muted);
+        return row;
+    }
+
+    /** The 20–25 minutes at a glance: the phases as a strip, the course under it. */
+    View planCard() {
+        LinearLayout c = card();
+        LinearLayout top = XemsUi.horizontal(a);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.addView(XemsUi.text(a, "Как минават " + prog.minutes + " минути", 15, th.text, true),
+                new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView tag = XemsUi.text(a, prog.tag.toUpperCase(Locale.ROOT), 11, prog.color, true);
+        tag.setLetterSpacing(0.12f);
+        top.addView(tag);
+        c.addView(top);
+        DwArt.Strip st = new DwArt.Strip(a, th);
+        fillStrip(st, prog);
+        LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(-1, dp(38));
+        sl.topMargin = dp(10);
+        c.addView(st, sl);
+        int n = store.count(uid, prog.id);
+        String course = uid > 0 && n > 0 ? (n >= prog.course ? "Курсът е минат · поддръжка" : "Минати " + n + " от " + prog.course)
+                : "Курс " + prog.course + " процедури";
+        if (uid > 0 && n > 0 && n < prog.course) {
+            LinearLayout cr = XemsUi.horizontal(a);
+            cr.setGravity(Gravity.CENTER_VERTICAL);
+            cr.setPadding(0, dp(10), 0, 0);
+            cr.addView(courseDots(n, prog.course, zoneCol()));
+            cr.addView(XemsUi.text(a, "днес е " + (n + 1) + "-ата", 12, th.text, true));
+            c.addView(cr);
+        }
+        TextView l = XemsUi.text(a, course + "  ·  " + prog.perWeek, 12, th.muted, false);
+        l.setPadding(0, dp(6), 0, 0);
+        c.addView(l);
+        return c;
+    }
+
+    String zonesLine() {
+        String s = "";
+        for (int z = 0; z < DwModel.ZONES; z++) if (run.zoneOn[z]) s += (s.length() > 0 ? ", " : "") + DwModel.ZONE[z];
+        return s.length() > 0 ? s : "без зони";
+    }
+
+    /** Why the zone cannot be chosen (null = it can). */
+    String zoneLock(int z) {
+        if (!DwRun.hasChannel(z)) return "няма канал — Настройки → Костюм bodytech";
+        if (!prog.allowed[z]) return "не е за тази програма";
+        if (prog.postpartum && z == DwModel.ABS) {
+            int w = store.ppWeeks(uid);
+            if (w >= 0 && !DwModel.absAllowedPostpartum(w, store.ppCsection(uid))) return "след секцио — от 12-та седмица";
+        }
+        return null;
+    }
+
+    /** The client's zone colour, as on the figures and the focus board: a woman's magenta pink, a man's cyan. */
+    int zoneCol() {
+        return DwArt.Body.zoneColor(female, 1f);
+    }
+
+    View zoneToggle(int z) {
+        String lock = zoneLock(z);
+        boolean on = run.zoneOn[z] && lock == null;
+        LinearLayout c = XemsUi.vertical(a);
+        c.setPadding(dp(16), dp(14), dp(16), dp(12));
+        c.setBackground(XemsUi.ripple(glass(18, on, zoneCol()), th.text, dp(18)));
+        LinearLayout top = XemsUi.horizontal(a);
+        TextView n = XemsUi.text(a, DwModel.ZONE[z], 17, lock != null ? th.hint : th.text, true);
+        top.addView(n, new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView mark = XemsUi.text(a, lock != null ? "⊘" : (on ? "✓" : "+"), 17, on ? zoneCol() : th.hint, true);
+        top.addView(mark);
+        c.addView(top);
+        String line;
+        if (lock != null) {
+            line = lock;
+        } else {
+            int last = lastLevel(z);
+            line = DwRun.channels(z) + (last > 0 ? "  ·  миналия път " + last + " %" : "");
+        }
+        TextView l = XemsUi.text(a, line, 12, th.muted, false);
+        l.setMaxLines(2);
+        l.setPadding(0, dp(8), 0, 0);
+        c.addView(l);
+        if (lock == null) {
+            c.setOnClickListener(new Click(this, A_ZONE, z));
+            XemsUi.pressable(c);
+        } else {
+            c.setAlpha(0.6f);
+        }
+        return c;
+    }
+
+    /** The client's highest level in the last session of this program, per zone (0 = none). */
+    int lastLevel(int z) {
+        if (uid <= 0) return 0;
+        List<DwStore.Entry> all = store.sessions(uid);
+        for (int i = all.size() - 1; i >= 0; i--) {
+            if (all.get(i).prog.equals(prog.id)) return all.get(i).levels[z];
+        }
+        return 0;
+    }
+
+    View postpartumCard() {
+        LinearLayout c = card();
+        int w = store.ppWeeks(uid);
+        boolean cs = store.ppCsection(uid);
+        c.addView(XemsUi.text(a, w >= 0 ? "След раждането: " + weeks(w) + (cs ? " · секцио" : "")
+                : "Кога беше раждането?", 16, th.text, true));
+        TextView s = XemsUi.text(a, "От 6-ата седмица и с разрешение от лекар; след секцио коремът — от 12-ата.", 12,
+                th.muted, false);
+        s.setPadding(0, dp(4), 0, dp(10));
+        c.addView(s);
+        LinearLayout r = XemsUi.horizontal(a);
+        String[] labels = {"под 6 седм.", "6–12 седм.", "3–6 мес.", "над 6 мес."};
+        int[] mid = {3, 9, 18, 36};
+        for (int i = 0; i < labels.length; i++) {
+            boolean on = w >= 0 && bucket(w) == i;
+            TextView ch = pill(labels[i], on, prog.color);
+            ch.setOnClickListener(new Click(this, A_PP, mid[i]));
+            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(-2, dp(44));
+            l.rightMargin = dp(8);
+            r.addView(ch, l);
+        }
+        TextView csb = pill((cs ? "✓ " : "") + "Секцио", cs, prog.color);
+        csb.setOnClickListener(new Click(this, A_CS, cs ? 0 : 1));
+        r.addView(csb, new LinearLayout.LayoutParams(-2, dp(44)));
+        c.addView(r);
+        return c;
+    }
+
+    static int bucket(int w) {
+        return w < 6 ? 0 : (w < 12 ? 1 : (w < 26 ? 2 : 3));
+    }
+
+    static String weeks(int w) {
+        if (w < 13) return w + (w == 1 ? " седмица" : " седмици");
+        return (w * 7 / 30) + " месеца";
+    }
+
+    /** Contraindications as one quiet line (the start button itself confirms "none"); ⓘ opens the list. */
+    View contraLine() {
+        boolean ok = uid > 0 && store.contraOk(uid);
+        String t = contraHit ? "⊘  Има противопоказание — днес без Deep Wave  ·  промени ⓘ"
+                : (ok ? "✓  Без противопоказания · проверено " + day(store.contraAt(uid)) + "  ⓘ"
+                : "Противопоказания  ⓘ   ·   „Старт“ потвърждава, че няма");
+        TextView l = XemsUi.text(a, t, 13, contraHit ? th.danger : (ok ? th.go : th.muted), false);
+        l.setPadding(dp(2), dp(6), 0, dp(6));
+        l.setOnClickListener(new Click(this, A_CONTRA_LIST, 0));
+        XemsUi.pressable(l);
+        return l;
+    }
+
+    LinearLayout card() {
+        LinearLayout c = XemsUi.vertical(a);
+        c.setPadding(dp(18), dp(14), dp(18), dp(14));
+        c.setBackground(XemsUi.rounded(th.card, dp(18), th.stroke, dp(1)));
+        return c;
+    }
+
+    TextView pill(String s, boolean on, int color) {
+        TextView t = XemsUi.text(a, s, 14, on ? 0xFFFFFFFF : th.text, on);
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(dp(16), 0, dp(16), 0);
+        t.setMaxLines(1);
+        t.setBackground(XemsUi.ripple(on ? XemsUi.rounded(color, dp(22), 0, 0)
+                : XemsUi.rounded(th.card, dp(22), DwArt.alpha(color, 0x66), dp(1)), th.text, dp(22)));
+        XemsUi.pressable(t);
+        return t;
+    }
+
+    /** What stops the start, in plain words, or null. */
+    String blocker() {
+        if (prog == null) return "Избери цел";
+        if (contraHit) return "Има противопоказание — днес не пускаме Deep Wave";
+        if (prog.postpartum) {
+            String b = DwModel.postpartumBlock(store.ppWeeks(uid), store.ppCsection(uid));
+            if (b != null) return b;
+        }
+        if (run.zoneCount() == 0) return "Избери поне една зона";
+        if (mac == null) return "Костюмът bodytech не е свързан — свържи го от екрана Тренировка";
+        if (training) return "На костюма върви тренировка — спри я, за да пуснеш Deep Wave";
+        return null;
+    }
+
+    void toggleZone(int z) {
+        if (step == ZONES) {
+            if (zoneLock(z) != null) return;
+            run.zoneOn[z] = !run.zoneOn[z];
+            go(ZONES);
+        } else if (step == RUN) {
+            if (!prog.allowed[z] || !DwRun.hasChannel(z) || zoneLock(z) != null) return;
+            if (run.zoneOn[z] && run.zoneCount() == 1) return;      // never the last one: ■ ends
+            run.zoneOn[z] = !run.zoneOn[z];
+            updateRun();
+        }
+    }
+
+    int firstAllowed() {
+        for (int z = 0; z < DwModel.ZONES; z++) if (prog.allowed[z]) return z;
+        return DwModel.ABS;
+    }
+
+    /** Into the zones step with the program's zones (a lock leaves its zone out). */
+    void toZones() {
+        run.load(prog, uid);
+        for (int z = 0; z < DwModel.ZONES; z++) if (zoneLock(z) != null) run.zoneOn[z] = false;
+        go(ZONES);
+    }
+
+    void startRun() {
+        updateSuit();
+        if (blocker() != null) {
+            go(ZONES);
+            return;
+        }
+        if (uid > 0 && !store.contraOk(uid)) store.setContraOk(uid);
+        run.mac = mac;
+        run.wave = DwModel.SINE;
+        run.smooth = store.smooth();
+        run.start();
+        go(RUN);
+    }
+
+    // ------------------------------------------------------------------ 4. the run
+
+    View buildRun() {
+        LinearLayout col = XemsUi.vertical(a);
+        LinearLayout row = XemsUi.horizontal(a);
+        body = new DwArt.Body(a, th);
+        body.setSex(female);
+        body.setSource(new Live(this));
+        body.setOnZone(new ZoneTap(this));
+        row.addView(body, new LinearLayout.LayoutParams(0, -1, 1f));
+
+        // the centre: the ring with the time, the phase, the feel
+        LinearLayout mid = XemsUi.vertical(a);
+        mid.setGravity(Gravity.CENTER_HORIZONTAL);
+        FrameLayout rf = new FrameLayout(a);
+        ring = new DwArt.Ring(a, th);
+        ring.minutes = run.minutes;
+        ring.colors = new int[run.n];
+        for (int i = 0; i < run.n; i++) ring.colors[i] = prog.ph[i].k().color;
+        rf.addView(ring, new FrameLayout.LayoutParams(-1, -1));
+        LinearLayout inner = XemsUi.vertical(a);
+        inner.setGravity(Gravity.CENTER);
+        tvLeft = XemsUi.text(a, "", 56, th.text, false);
+        tvLeft.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
+        tvLeft.setGravity(Gravity.CENTER);
+        inner.addView(tvLeft);
+        tvTotal = XemsUi.text(a, "", 13, th.muted, false);
+        tvTotal.setGravity(Gravity.CENTER);
+        inner.addView(tvTotal);
+        tvCue = XemsUi.text(a, "", 16, 0xFFFFFFFF, true);
+        tvCue.setGravity(Gravity.CENTER);
+        tvCue.setPadding(dp(16), dp(6), dp(16), dp(6));
+        tvCue.setVisibility(View.GONE);
+        LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-2, -2);
+        cl.topMargin = dp(10);
+        cl.gravity = Gravity.CENTER_HORIZONTAL;
+        inner.addView(tvCue, cl);
+        rf.addView(inner, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
+        int ringSize = Math.min(dp(330), (int) (a.getResources().getDisplayMetrics().heightPixels * 0.46f));
+        mid.addView(rf, new LinearLayout.LayoutParams(ringSize, ringSize));
+        tvPhase = XemsUi.text(a, "", 24, th.text, true);
+        tvPhase.setGravity(Gravity.CENTER);
+        tvPhase.setPadding(0, dp(10), 0, 0);
+        mid.addView(tvPhase);
+        tvSpec = XemsUi.text(a, "", 13, th.muted, false);
+        tvSpec.setGravity(Gravity.CENTER);
+        tvSpec.setPadding(0, dp(4), 0, 0);
+        mid.addView(tvSpec);
+        tvFeel = XemsUi.text(a, "", 14, th.text, false);
+        tvFeel.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.ITALIC));
+        tvFeel.setGravity(Gravity.CENTER);
+        tvFeel.setMaxLines(3);
+        tvFeel.setPadding(dp(8), dp(10), dp(8), 0);
+        tvFeel.setAlpha(0.85f);
+        mid.addView(tvFeel);
+        row.addView(mid, new LinearLayout.LayoutParams(0, -1, 0.95f));
+
+        // the right: one card per zone, its level and − / +
+        LinearLayout right = XemsUi.vertical(a);
+        int shownZ = 0;
+        for (int z = 0; z < DwModel.ZONES; z++) {
+            View zc = zoneControl(z);
+            if (!prog.allowed[z]) continue;      // built (the updater keeps its views) but not shown
+            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(-1, -2);
+            if (shownZ > 0) l.topMargin = dp(10);
+            shownZ++;
+            right.addView(zc, l);
+        }
+        // the space under the zones: the live rhythm (owner, 1.1.653), not stretched keys
+        LinearLayout rc = XemsUi.vertical(a);
+        rc.setPadding(dp(16), dp(12), dp(16), dp(10));
+        rc.setBackground(XemsUi.rounded(th.card, dp(18), th.stroke, dp(1)));
+        rhythm = new DwArt.Rhythm(a, th);
+        rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
+        LinearLayout.LayoutParams rcl = new LinearLayout.LayoutParams(-1, 0, 1f);
+        rcl.topMargin = dp(10);
+        right.addView(rc, rcl);
+        // one or two zones leave room for the client's word: one tap turns it into the strength (owner, 1.1.653)
+        feelLine = null;
+        if (shownZ <= 2) {
+            LinearLayout.LayoutParams fl = new LinearLayout.LayoutParams(-1, -2);
+            fl.topMargin = dp(10);
+            right.addView(feelCard(), fl);
+        }
+        LinearLayout all = XemsUi.horizontal(a);
+        all.setGravity(Gravity.CENTER_VERTICAL);
+        all.setPadding(dp(16), 0, dp(10), 0);
+        all.setBackground(XemsUi.rounded(th.card, dp(18), th.stroke, dp(1)));
+        TextView al = XemsUi.text(a, "Всички зони", 15, th.muted, true);
+        all.addView(al, new LinearLayout.LayoutParams(0, -2, 1f));
+        all.addView(stepBtn("−", -1, -1), new LinearLayout.LayoutParams(dp(64), dp(48)));
+        LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(dp(64), dp(48));
+        pl.leftMargin = dp(8);
+        all.addView(stepBtn("+", -1, 1), pl);
+        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(-1, dp(64));
+        alp.topMargin = dp(10);
+        if (shownZ > 1) right.addView(all, alp);     // one zone (a man's abdomen): its own − / + is all
+        LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(dp(340), -1);
+        rl.leftMargin = dp(18);
+        row.addView(right, rl);
+        col.addView(row, new LinearLayout.LayoutParams(-1, 0, 1f));
+
+        strip = new DwArt.Strip(a, th);
+        fillStrip(strip, prog);
+        strip.minutes = run.minutes;
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, dp(38));
+        sp.topMargin = dp(12);
+        col.addView(strip, sp);
+
+        hintView();
+        TextView skip = button("⏭  Следваща фаза", B_GHOST);
+        skip.setOnClickListener(new Click(this, A_SKIP, 0));
+        addButton(skip);
+        pauseBtn = button("❚❚  Пауза", B_PAUSE);
+        pauseBtn.setOnClickListener(new Click(this, A_PAUSE, 0));
+        addButton(pauseBtn);
+        stopBtn = button("■  Край", B_DANGER);
+        stopBtn.setOnClickListener(new Click(this, A_STOP, 0));
+        addButton(stopBtn);
+        return col;
+    }
+
+    View zoneControl(int z) {
+        LinearLayout c = XemsUi.vertical(a);
+        c.setPadding(dp(16), dp(10), dp(12), dp(10));
+        c.setBackground(XemsUi.rounded(th.card, dp(18), th.stroke, dp(1)));
+        zoneCard[z] = c;
+        LinearLayout top = XemsUi.horizontal(a);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout names = XemsUi.vertical(a);
+        TextView n = XemsUi.text(a, DwModel.ZONE[z], 17, th.text, true);
+        names.addView(n);
+        TextView ch = XemsUi.text(a, DwRun.channels(z), 11, th.hint, false);
+        ch.setPadding(0, dp(2), 0, 0);
+        names.addView(ch);
+        zoneSub[z] = ch;
+        names.setOnClickListener(new Click(this, A_ZONE, z));
+        shownOn[z] = -1;
+        top.addView(names, new LinearLayout.LayoutParams(0, -2, 1f));
+        // owner, 1.1.653: keys of the kit's size in one row with the level, never stretched to fill the column
+        LinearLayout btns = XemsUi.horizontal(a);
+        btns.setGravity(Gravity.CENTER_VERTICAL);
+        btns.addView(stepBtn("−", z, -1), new LinearLayout.LayoutParams(dp(52), dp(52)));
+        tvLevel[z] = XemsUi.text(a, "", 28, th.text, true);
+        tvLevel[z].setGravity(Gravity.CENTER);
+        btns.addView(tvLevel[z], new LinearLayout.LayoutParams(dp(84), -2));
+        btns.addView(stepBtn("+", z, 1), new LinearLayout.LayoutParams(dp(52), dp(52)));
+        top.addView(btns);
+        zoneBtns[z] = btns;
+        c.addView(top);
+        meter[z] = new DwArt.Meter(a, th);
+        LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(-1, dp(6));
+        ml.topMargin = dp(8);
+        c.addView(meter[z], ml);
+        return c;
+    }
+
+    TextView feelLine;
+
+    /** "Как се усеща?" — Слабо (+2 steps), Приятно (this level is kept for next time), Силно (−3 steps: back off more). */
+    View feelCard() {
+        LinearLayout c = XemsUi.vertical(a);
+        c.setPadding(dp(16), dp(12), dp(16), dp(12));
+        c.setBackground(XemsUi.rounded(th.card, dp(18), th.stroke, dp(1)));
+        LinearLayout top = XemsUi.horizontal(a);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.addView(XemsUi.text(a, "Как се усеща?", 13, th.muted, true), new LinearLayout.LayoutParams(0, -2, 1f));
+        feelLine = XemsUi.text(a, "по думите на клиента", 12, th.hint, false);
+        top.addView(feelLine);
+        c.addView(top);
+        LinearLayout r = XemsUi.horizontal(a);
+        String[] l = {"Слабо", "Приятно", "Силно"};
+        int[] col = {DwArt.CYAN, th.go, DwArt.MAGENTA};
+        for (int i = 0; i < 3; i++) {
+            TextView p = pill(l[i], false, col[i]);
+            p.setGravity(Gravity.CENTER);
+            p.setOnClickListener(new Click(this, A_FEEL, i));
+            LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(0, dp(44), 1f);
+            if (i > 0) pl.leftMargin = dp(8);
+            r.addView(p, pl);
+        }
+        LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-1, -2);
+        rl.topMargin = dp(10);
+        c.addView(r, rl);
+        return c;
+    }
+
+    void feel(int which) {
+        if (run.state != DwRun.RUN && run.state != DwRun.PAUSE) return;
+        int before = 0, after = 0, n = 0;
+        for (int z = 0; z < DwModel.ZONES; z++) if (run.zoneOn[z]) { before += run.level[z]; n++; }
+        if (which == 0) for (int i = 0; i < 2; i++) run.adjustAll(1);
+        else if (which == 2) for (int i = 0; i < 3; i++) run.adjustAll(-1);
+        else run.keepAll();
+        for (int z = 0; z < DwModel.ZONES; z++) if (run.zoneOn[z]) after += run.level[z];
+        int d = n > 0 ? Math.round((after - before) / (float) n) : 0;
+        if (feelLine != null) {
+            feelLine.setText(which == 1 ? "✓ силата е запомнена за следващия път"
+                    : (which == 0 ? "Слабо → " : "Силно → ") + (d > 0 ? "+" : "") + d + " %");
+            feelLine.setTextColor(which == 1 ? th.go : th.text);
+        }
+        updateRun();
+    }
+
+    TextView stepBtn(String s, int z, int dir) {
+        TextView b = XemsUi.text(a, s, 24, dir > 0 ? 0xFFFFFFFF : th.text, true);
+        b.setGravity(Gravity.CENTER);
+        b.setIncludeFontPadding(false);
+        b.setBackground(dir > 0 ? gradient(dp(14), DwArt.CYAN, DwArt.mix(DwArt.CYAN, DwArt.MAGENTA, 0.55f))
+                : XemsUi.rounded(th.dark ? 0x1FFFFFFF : 0x120B2348, dp(14), th.stroke, dp(1)));
+        XemsUi.repeatOnHold(b, new Step(this, z), dir);
+        return b;
+    }
+
+    void adjust(int z, int dir) {
+        if (run.state != DwRun.RUN && run.state != DwRun.PAUSE) return;
+        if (z < 0) run.adjustAll(dir);
+        else run.adjust(z, dir);
+        updateRun();
+    }
+
+    /** Every runner tick: the live parts only. */
+    void updateRun() {
+        if (step != RUN || ring == null) return;
+        if (run.state == DwRun.DONE) {
+            go(DONE);
+            return;
+        }
+        if (run.state == DwRun.IDLE) {
+            go(ZONES);
+            return;
+        }
+        DwModel.Kind k = run.kind();
+        double total = run.totalSec();
+        ring.elapsed = run.elapsed;
+        float lv = 0;
+        for (int z = 0; z < DwModel.ZONES; z++) lv = Math.max(lv, run.live[z]);
+        ring.live = lv;
+        ring.liveColor = k.color;
+        ring.minutes = run.minutes;
+        ring.invalidate();
+        tvLeft.setText(clock(total - run.elapsed));
+        tvTotal.setText(run.state == DwRun.PAUSE ? "ПАУЗА" : "остават от " + clock(total));
+        tvTotal.setTextColor(run.state == DwRun.PAUSE ? th.amber : th.muted);
+        tvPhase.setText(run.cur < 0 ? "Старт…" : k.name);
+        tvPhase.setTextColor(DwArt.mix(k.color, th.text, th.dark ? 0.25f : 0.35f));
+        tvSpec.setText("още " + clock(run.phaseLeft()) + "  ·  " + k.rhythm(run.zoneCount(), run.smooth) + "  ·  " + k.spec());
+        tvFeel.setText(k.feel);
+        if (rhythm != null) {
+            rhythm.set(k.id, run.zoneOn, run.smooth, Math.max(0, run.inPhase()), run.phaseLeft(),
+                    run.state == DwRun.RUN && run.cur >= 0, female);
+        }
+        if (k.cue && run.state == DwRun.RUN && run.cur >= 0) {
+            boolean sq = DwModel.squeeze(k.id, run.inPhase(), run.smooth);
+            tvCue.setText((sq ? "СТЕГНИ  " : "ОТПУСНИ  ") + DwModel.cueLeft(k.id, run.inPhase(), run.smooth));
+            tvCue.setBackground(XemsUi.rounded(sq ? k.color : (th.dark ? 0x33FFFFFF : 0x330B2348), dp(18), 0, 0));
+            tvCue.setTextColor(sq ? 0xFFFFFFFF : th.text);
+            tvCue.setVisibility(View.VISIBLE);
+        } else {
+            tvCue.setVisibility(View.GONE);
+        }
+        for (int z = 0; z < DwModel.ZONES; z++) {
+            if (tvLevel[z] == null || !prog.allowed[z]) continue;     // not in the program: not on the page
+            boolean on = run.zoneOn[z];
+            meter[z].color = zoneCol();
+            meter[z].level = run.level[z] / 60f;
+            meter[z].live = on ? run.live[z] : 0f;
+            meter[z].invalidate();
+            boolean can = DwRun.hasChannel(z) && prog.allowed[z] && zoneLock(z) == null;
+            if (shownOn[z] != (on ? 1 : 0)) {
+                // an off zone folds to one line (tap → on); the on ones share the height
+                shownOn[z] = on ? 1 : 0;
+                zoneBtns[z].setVisibility(on ? View.VISIBLE : View.GONE);
+                meter[z].setVisibility(on ? View.VISIBLE : View.GONE);
+                LinearLayout.LayoutParams zl = (LinearLayout.LayoutParams) zoneCard[z].getLayoutParams();
+                zl.height = -2;
+                zl.weight = 0f;
+                zoneCard[z].setLayoutParams(zl);
+                zoneSub[z].setText(on ? DwRun.channels(z) : (can ? "изключена · докосни, за да я включиш"
+                        : (prog.allowed[z] ? "няма канал" : "не е в тази програма")));
+                if (on) zoneCard[z].setOnClickListener(null);
+                else if (can) zoneCard[z].setOnClickListener(new Click(this, A_ZONE, z));
+            }
+            if (on) {
+                // the zones take turns: which one works now, which one waits
+                boolean now = run.live[z] > 0.02f;
+                zoneSub[z].setText((now ? "●  работи сега" : "почива") + "  ·  " + DwRun.channels(z));
+                zoneSub[z].setTextColor(now ? DwArt.mix(k.color, th.text, th.dark ? 0.2f : 0.4f) : th.hint);
+            }
+            tvLevel[z].setText(on ? run.level[z] + "%" : (can ? "+" : ""));
+            tvLevel[z].setTextSize(on ? 30 : 22);
+            tvLevel[z].setTextColor(on ? th.text : DwArt.alpha(th.text, 0x99));
+            zoneCard[z].setAlpha(on ? 1f : (can ? 0.75f : 0.4f));
+            zoneCard[z].setBackground(on && run.live[z] > 0.05f
+                    ? XemsUi.rounded(DwArt.alpha(k.color, (int) (0x14 + 0x30 * run.live[z])), dp(18),
+                    DwArt.alpha(k.color, 0x99), dp(1))
+                    : XemsUi.rounded(th.card, dp(18), th.stroke, dp(1)));
+        }
+        strip.elapsed = run.elapsed;
+        strip.minutes = run.minutes;
+        strip.invalidate();
+        boolean paused = run.state == DwRun.PAUSE;
+        if (pauseBtn != null) {
+            pauseBtn.setText(paused ? "▶  Продължи" : "❚❚  Пауза");
+            style(pauseBtn, paused ? B_GO : B_PAUSE);
+            pauseBtn.setOnClickListener(new Click(this, paused ? A_RESUME : A_PAUSE, 0));
+        }
+        if (stopBtn != null && stopArmed > 0 && System.currentTimeMillis() - stopArmed > 3000) {
+            stopArmed = 0;
+            stopBtn.setText("■  Край");
+        }
+        if (hint != null) {
+            if (run.error != null) {
+                hint.setText(run.error);
+                hint.setTextColor(th.amber);
+            } else {
+                int n = store.count(uid, prog.id);
+                hint.setText(who + "  ·  " + prog.name + (uid > 0 ? "  ·  " + (n + 1) + "-а процедура" : "")
+                        + (run.cur >= 0 && run.cur + 1 < run.n ? "  ·  после: " + prog.ph[run.cur + 1].k().name : ""));
+                hint.setTextColor(th.muted);
+            }
+        }
+    }
+
+    static String clock(double sec) {
+        int s = (int) Math.ceil(Math.max(0, sec));
+        return (s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60);
+    }
+
+    // ------------------------------------------------------------------ 5. done
+
+    View buildDone() {
+        LinearLayout row = XemsUi.horizontal(a);
+        body = new DwArt.Body(a, th);
+        body.setSex(female);
+        body.setSource(new Done(this));
+        row.addView(body, new LinearLayout.LayoutParams(0, -1, 0.9f));
+        LinearLayout right = XemsUi.vertical(a);
+        right.setGravity(Gravity.CENTER_VERTICAL);
+        boolean counted = run.recorded;
+        TextView check = XemsUi.text(a, counted ? "✓" : "■", 44, 0xFFFFFFFF, true);
+        check.setGravity(Gravity.CENTER);
+        check.setBackground(counted ? gradientOval(DwArt.CYAN, DwArt.MAGENTA) : XemsUi.rounded(th.hint, dp(46), 0, 0));
+        right.addView(check, new LinearLayout.LayoutParams(dp(92), dp(92)));
+        TextView t = XemsUi.text(a, counted ? "Готово" : "Спряно", 36, th.text, true);
+        t.setPadding(0, dp(16), 0, 0);
+        right.addView(t);
+        int n = store.count(uid, prog.id);
+        String line = counted
+                ? (uid > 0 ? (n > prog.course ? "Поддръжка · " : "Процедура " + n + " от " + prog.course + " · ") : "")
+                + prog.name
+                : "Под " + Math.round(DwModel.COUNTS_FROM * 100) + " % от плана — не се брои за курса";
+        TextView s = XemsUi.text(a, line, 17, th.muted, false);
+        s.setPadding(0, dp(6), 0, dp(16));
+        right.addView(s);
+        if (uid > 0 && counted) {
+            right.addView(courseDots(Math.min(n, prog.course), prog.course, prog.color));
+            long ready = store.readyAt(uid);
+            TextView nx = XemsUi.text(a, n >= prog.course
+                    ? "Курсът е завършен 🎉  Поддръжка: една процедура на 1–2 седмици пази постигнатото."
+                    : "Следващата: най-рано " + when(ready) + "  ·  " + prog.perWeek, 15, th.text, false);
+            nx.setPadding(0, dp(16), 0, 0);
+            right.addView(nx);
+        }
+        String top = "";
+        for (int z = 0; z < DwModel.ZONES; z++) {
+            if (run.top[z] > 0) top += (top.length() > 0 ? "  ·  " : "") + DwModel.ZONE[z] + " " + run.top[z] + " %";
+        }
+        if (top.length() > 0) {
+            TextView tl = XemsUi.text(a, "Най-висока сила:  " + top, 14, th.muted, false);
+            tl.setPadding(0, dp(10), 0, 0);
+            right.addView(tl);
+        }
+        TextView tip = XemsUi.text(a, "Чаша вода и 10–20 минути леко движение след процедурата засилват дренажа "
+                + "и ефекта. Лека мускулна умора утре е нормална.", 13, th.hint, false);
+        tip.setPadding(0, dp(18), 0, 0);
+        right.addView(tip);
+        LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(0, -1, 1.1f);
+        rl.leftMargin = dp(36);
+        row.addView(right, rl);
+
+        hintView().setText(who);
+        TextView close = button("Затвори", B_GHOST);
+        close.setOnClickListener(new Click(this, A_CLOSE, 0));
+        addButton(close);
+        TextView next = button("Следващ клиент  ›", B_PRIMARY);
+        next.setOnClickListener(new Click(this, A_AGAIN, 0));
+        addButton(next);
+        return row;
+    }
+
+    View courseDots(int done, int total, int color) {
+        LinearLayout r = XemsUi.horizontal(a);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        for (int i = 0; i < total; i++) {
+            View v = new View(a);
+            boolean on = i < done;
+            v.setBackground(XemsUi.rounded(on ? color : (th.dark ? 0x26FFFFFF : 0x1F0B2348), dp(9), 0, 0));
+            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(dp(on && i == done - 1 ? 30 : 18), dp(18));
+            l.rightMargin = dp(6);
+            r.addView(v, l);
+        }
+        return r;
+    }
+
+    // ================================================================ actions
+
+    static final int A_CLOSE = 1, A_INFO = 2, A_STEP = 3, A_CLIENT = 4, A_GUEST = 5, A_LETTER = 6, A_PROG = 7,
+            A_PROG_INFO = 8, A_NEXT = 9, A_ZONE = 10, A_START = 11, A_PAUSE = 12, A_RESUME = 13, A_SKIP = 14,
+            A_STOP = 15, A_CONTRA_LIST = 16, A_CONTRA_HIT = 17, A_PP = 18, A_CS = 19, A_TRAINING = 21,
+            A_AGAIN = 22, A_CONTRA_OK = 23, A_FEEL = 25;
+
+    void act(int what, int arg, View v) {
+        XemsUi.haptic(v);
+        switch (what) {
+            case A_CLOSE:
+                closeTapped();
+                break;
+            case A_INFO:
+                info();
+                break;
+            case A_STEP:
+                if (step >= RUN) return;
+                if (arg == GOAL && !chosen) return;
+                if (arg == ZONES) {
+                    if (prog != null) toZones();
+                    return;
+                }
+                go(arg);
+                break;
+            case A_CLIENT:
+                if (arg >= 0 && arg < users.size()) pickClient(users.get(arg));
+                break;
+            case A_GUEST:
+                guestFemale = arg == 0;
+                pickClient(null);
+                break;
+            case A_LETTER: {
+                List<String> letters = new ArrayList<String>();
+                for (TrainUser u : users) {
+                    String n = name(u);
+                    String l = n.length() > 0 ? n.substring(0, 1).toUpperCase(Locale.getDefault()) : "#";
+                    if (!letters.contains(l)) letters.add(l);
+                }
+                Collections.sort(letters);
+                letter = arg == 0 || arg - 1 >= letters.size() ? null : letters.get(arg - 1);
+                go(CLIENT);
+                break;
+            }
+            case A_PROG:
+                prog = DwModel.PROGRAMS[arg];
+                go(GOAL);
+                break;
+            case A_PROG_INFO:
+                programInfo(DwModel.PROGRAMS[arg]);
+                break;
+            case A_NEXT:
+                if (prog != null) toZones();
+                break;
+            case A_ZONE:
+                toggleZone(arg);
+                break;
+            case A_START:
+                startRun();
+                break;
+            case A_PAUSE:
+                run.pause();
+                updateRun();
+                break;
+            case A_RESUME:
+                updateSuit();
+                run.mac = mac;
+                run.start();
+                updateRun();
+                break;
+            case A_SKIP:
+                run.skip();
+                updateRun();
+                break;
+            case A_STOP:
+                if (stopArmed == 0 && run.elapsed < run.totalSec() * DwModel.COUNTS_FROM) {
+                    stopArmed = System.currentTimeMillis();
+                    stopBtn.setText("■  Сигурно? Спри");
+                    return;
+                }
+                stopArmed = 0;
+                run.stop();
+                go(DONE);
+                break;
+            case A_CONTRA_LIST:
+                contraSheet();
+                break;
+            case A_CONTRA_HIT:
+                contraHit = arg == 1;
+                go(ZONES);
+                break;
+            case A_CONTRA_OK:
+                contraHit = false;
+                if (uid > 0) store.setContraOk(uid);
+                go(ZONES);
+                break;
+            case A_PP:
+                store.setBirth(uid, arg, store.ppCsection(uid));
+                toZones();
+                break;
+            case A_CS:
+                store.setCsection(uid, arg == 1);
+                if (store.ppWeeks(uid) < 0) store.setBirth(uid, 9, arg == 1);
+                toZones();
+                break;
+            case A_TRAINING:
+                hide();
+                try {
+                    com.isaigu.gymapp.widget.XemsNav.goTraining();
+                } catch (Throwable t) {
+                    XemsGuard.report("DwScreen.training", t);
+                }
+                break;
+            case A_FEEL:
+                feel(arg);
+                break;
+            case A_AGAIN:
+                run.load(prog, uid);
+                run.state = DwRun.IDLE;
+                chosen = false;
+                prog = null;
+                uid = 0;
+                who = "";
+                go(CLIENT);
+                break;
+            default:
+                break;
+        }
+    }
+
+    // ================================================================ sheets
+
+    void info() {
+        XemsUi.Shell s = XemsUi.shell(a, "Deep Wave — как действа", "Aussie ток · корем, седалище, бедра · пасивно", 940);
+        sheetText(s, "Токът", "Синусоидален ток с честота 1 kHz (4 kHz в отпускането), подаден на кратки пакети — "
+                + "австралийският (Aussie) ток на Alex Ward, La Trobe University. При kHz кожата пропуска тока по-лесно, "
+                + "а пакетите от 2–4 ms дават най-голямата сила (4 ms) или най-голям комфорт (2 ms) от kHz токовете. "
+                + "Ритъмът на пакетите (2–80 в секунда) решава какво прави мускулът: потрепване, вибрация или пълно "
+                + "съкращение. Костюмът дава една форма на тока на всички зони, а силата — на всяка отделно.");
+        sheetText(s, "Една зона наведнъж", "Зоните никога не работят едновременно: редуват се от коляното нагоре — бедра, "
+                + "седалище, корем — с половин секунда пауза между тях, а почиващата зона е изключена. Костюмът няма "
+                + "галванично разделяне между каналите и при Aussie тока пакетите на зоните, пуснати заедно, се "
+                + "застъпват през цялото време — токът би минавал и между електроди на различни зони (парене в една "
+                + "точка, неравна сила). На смени всеки ток се затваря само между своите два електрода. Всяка зона "
+                + "получава пълното си съкращение и почивката, която физиологията иска (лифт: 6 с работа, ≥ 12 с почивка).");
+        for (DwModel.Kind k : DwModel.KIND) {
+            sheetText(s, k.name + "  ·  " + k.spec() + "  ·  " + k.rhythm(), k.why);
+        }
+        sheetText(s, "Силата", "Всяка зона има своя сила, вдигана по усещането на клиента: двигателните фази — "
+                + "„най-силното съкращение, което се търпи спокойно, без болка и парене“; отпускането — само изтръпване. "
+                + "Deep Wave помни силата на всяка зона за всеки вид фаза и следващия път започва малко по-ниско от нея. "
+                + "Усилването на канала от Настройки → Костюм bodytech се прилага отгоре.");
+        sheetText(s, "Курс и почивка", "Двигателните програми — през поне 48 часа (мускулът укрепва в почивката), "
+                + "„Антиейджинг“ — през 72; „Дренаж“ — и през ден. Процедурата се брои за курса от 60 % от плана.");
+        sheetText(s, "Какво е доказано", "Електростимулацията доказано увеличава силата, мускулната маса и синтеза на "
+                + "мускулен протеин, усилва венозния и лимфния отток и (с упражнения) прибира диастазата след раждане. "
+                + "kHz токът не е доказано по-силен от обикновените импулси — сравним е, с по-голям комфорт при 2.5–4 kHz. "
+                + "Колагенът и целулитът — подкрепени непряко (кръвоток, дренаж, механичен стимул). Мазнините не се "
+                + "топят локално. Deep Wave е козметична и уелнес процедура, не лечение.");
+        sheetText(s, "Противопоказания", DwModel.CONTRA.replace("\n", " · "));
+        showSheet(s);
+    }
+
+    void programInfo(DwModel.Program p) {
+        XemsUi.Shell s = XemsUi.shell(a, p.name + " · " + p.tag, p.result, 900);
+        sheetText(s, "За кого", p.forWhom);
+        sheetText(s, "Как действа", p.how);
+        StringBuilder ph = new StringBuilder();
+        for (DwModel.Ph x : p.ph) {
+            ph.append(x.minutes).append(" мин  ").append(x.k().name).append("  —  ").append(x.k().spec()).append(", ")
+                    .append(x.k().rhythm(DwModel.count(p.zones), store.smooth())).append('\n');
+        }
+        sheetText(s, "Фази · " + p.minutes + " мин", ph.toString().trim());
+        sheetText(s, "Какво е доказано", p.evidence);
+        sheetText(s, "Курс", p.course + " процедури, " + p.perWeek + "; между две — поне " + p.gapH + " часа.");
+        showSheet(s);
+    }
+
+    void contraSheet() {
+        XemsUi.Shell s = XemsUi.shell(a, "Противопоказания", "Ако има нещо от тях — днес без Deep Wave; при съмнение — "
+                + "бележка от лекар", 760);
+        StringBuilder b = new StringBuilder();
+        for (String l : DwModel.CONTRA.split("\n")) b.append("•  ").append(l).append('\n');
+        TextView t = XemsUi.text(a, b.toString().trim(), 16, XemsUi.TEXT, false);
+        t.setLineSpacing(dp(6), 1f);
+        s.body.addView(t);
+        TextView hit = XemsUi.button(a, "Има — не пускаме", XemsUi.DANGER_BTN);
+        hit.setOnClickListener(new SheetClick(this, s, A_CONTRA_HIT, 1));
+        s.footer.addView(hit, new LinearLayout.LayoutParams(0, dp(52), 1f));
+        TextView ok = XemsUi.button(a, "✓ Няма нищо от тях", XemsUi.PRIMARY);
+        ok.setOnClickListener(new SheetClick(this, s, A_CONTRA_OK, 0));
+        LinearLayout.LayoutParams ol = new LinearLayout.LayoutParams(0, dp(52), 1f);
+        ol.leftMargin = dp(12);
+        s.footer.addView(ok, ol);
+        showSheet(s);
+    }
+
+    void sheetText(XemsUi.Shell s, String head, String text) {
+        TextView h = XemsUi.text(a, head, 15, XemsUi.TEXT, true);
+        h.setPadding(0, s.body.getChildCount() == 0 ? 0 : dp(16), 0, dp(4));
+        s.body.addView(h);
+        TextView t = XemsUi.text(a, text, 14, XemsUi.MUTED, false);
+        t.setLineSpacing(dp(3), 1f);
+        s.body.addView(t);
+    }
+
+    void showSheet(XemsUi.Shell s) {
+        XemsUi.fitHeight(a, s, 0.9f);
+        XemsFullscreen.showDialog(s.dialog);
+    }
+
+    // ================================================================ kit
+
+    static final int B_PRIMARY = 0, B_GO = 1, B_GHOST = 2, B_DANGER = 3, B_PAUSE = 4;
+
+    TextView button(String label, int kind) {
+        TextView b = XemsUi.text(a, label, 16, 0xFFFFFFFF, true);
+        b.setGravity(Gravity.CENTER);
+        b.setPadding(dp(24), 0, dp(24), 0);
+        b.setMinWidth(dp(140));
+        b.setMaxLines(1);
+        style(b, kind);
+        XemsUi.pressable(b);
+        return b;
+    }
+
+    void style(TextView b, int kind) {
+        b.setTag(kind);
+        GradientDrawable g;
+        int fg = 0xFFFFFFFF;
+        switch (kind) {
+            case B_PRIMARY:
+                g = gradient(dp(28), DwArt.CYAN, DwArt.mix(DwArt.CYAN, DwArt.MAGENTA, 0.65f));
+                break;
+            case B_GO:
+                g = XemsUi.rounded(th.go, dp(28), 0, 0);
+                break;
+            case B_DANGER:
+                g = XemsUi.rounded(th.danger, dp(28), 0, 0);
+                break;
+            case B_PAUSE:
+                g = XemsUi.rounded(th.amber, dp(28), 0, 0);
+                fg = 0xFF1B1300;
+                break;
+            default:
+                g = XemsUi.rounded(0x00000000, dp(28), th.stroke, dp(1.5f));
+                fg = th.text;
+                break;
+        }
+        b.setTextColor(fg);
+        b.setBackground(XemsUi.ripple(g, fg, dp(28)));
+    }
+
+    /** Off = a plain outlined button in hint text (not a faded copy of the coloured one). */
+    void enable(TextView b, boolean on) {
+        b.setEnabled(on);
+        b.setAlpha(1f);
+        if (on) {
+            Object k = b.getTag();
+            style(b, k instanceof Integer ? (Integer) k : B_GHOST);
+        } else {
+            b.setTextColor(th.hint);
+            b.setBackground(XemsUi.rounded(0x00000000, dp(28), th.stroke, dp(1.5f)));
+        }
+    }
+
+    /** Accent fill: solid (owner: no shaded / gradient buttons in the app). {@code to} is ignored. */
+    GradientDrawable gradient(float radius, int from, int to) {
+        return XemsUi.rounded(from, radius, 0, 0);
+    }
+
+    GradientDrawable gradientOval(int from, int to) {
+        GradientDrawable g = new GradientDrawable();
+        g.setShape(GradientDrawable.OVAL);
+        g.setColor(from);
+        return g;
+    }
+
+    /** A card: glass, or (selected) a wash of the colour with a bright edge. */
+    GradientDrawable glass(int radiusDp, boolean on, int color) {
+        GradientDrawable g;
+        if (on) {
+            g = new GradientDrawable();
+            g.setColor(DwArt.alpha(color, th.dark ? 0x22 : 0x16));     // an even tint, no shading
+            g.setStroke(dp(1.5f), color);
+        } else {
+            g = new GradientDrawable();
+            g.setColor(th.card);
+            g.setStroke(dp(1), th.stroke);
+        }
+        g.setCornerRadius(dp(radiusDp));
+        return g;
+    }
+
+    static String when(long t) {
+        if (t <= System.currentTimeMillis()) return "сега";
+        java.util.Calendar now = java.util.Calendar.getInstance();
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        c.setTimeInMillis(t);
+        String hm = new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(t));
+        int dd = c.get(java.util.Calendar.DAY_OF_YEAR) - now.get(java.util.Calendar.DAY_OF_YEAR)
+                + (c.get(java.util.Calendar.YEAR) - now.get(java.util.Calendar.YEAR)) * 365;
+        if (dd == 0) return "днес " + hm;
+        if (dd == 1) return "утре " + hm;
+        String[] wd = {"нд", "пн", "вт", "ср", "чт", "пт", "сб"};
+        return wd[c.get(java.util.Calendar.DAY_OF_WEEK) - 1] + " " + hm;
+    }
+
+    static String day(long t) {
+        return t <= 0 ? "" : new SimpleDateFormat("dd.MM", Locale.getDefault()).format(new Date(t));
+    }
+
+    // ================================================================ named listeners (dx: no anonymous classes)
+
+    static final class Click implements View.OnClickListener {
+        final DwScreen s;
+        final int what, arg;
+
+        Click(DwScreen s, int what, int arg) {
+            this.s = s;
+            this.what = what;
+            this.arg = arg;
+        }
+
+        @Override
+        public void onClick(View v) {
+            try {
+                s.act(what, arg, v);
+            } catch (Throwable t) {
+                XemsGuard.report("DwScreen.act" + what, t);
+            }
+        }
+    }
+
+    static final class SheetClick implements View.OnClickListener {
+        final DwScreen s;
+        final XemsUi.Shell sheet;
+        final int what, arg;
+
+        SheetClick(DwScreen s, XemsUi.Shell sheet, int what, int arg) {
+            this.s = s;
+            this.sheet = sheet;
+            this.what = what;
+            this.arg = arg;
+        }
+
+        @Override
+        public void onClick(View v) {
+            try {
+                sheet.dialog.dismiss();
+            } catch (Throwable ignored) {
+            }
+            s.act(what, arg, v);
+        }
+    }
+
+    static final class Step implements XemsUi.OnStep {
+        final DwScreen s;
+        final int z;
+
+        Step(DwScreen s, int z) {
+            this.s = s;
+            this.z = z;
+        }
+
+        @Override
+        public void onStep(int dir) {
+            s.adjust(z, dir);
+        }
+    }
+
+    static final class ZoneTap implements DwArt.Body.ZoneTap {
+        final DwScreen s;
+
+        ZoneTap(DwScreen s) {
+            this.s = s;
+        }
+
+        @Override
+        public void onZone(int z) {
+            s.toggleZone(z);
+        }
+    }
+
+    /** The runner's callback: the live parts, or a new step when the state changed. */
+    static final class Refresh implements Runnable {
+        final DwScreen s;
+
+        Refresh(DwScreen s) {
+            this.s = s;
+        }
+
+        @Override
+        public void run() {
+            try {
+                if (s.d == null || !s.d.isShowing()) return;
+                s.updateRun();
+            } catch (Throwable t) {
+                XemsGuard.report("DwScreen.refresh", t);
+            }
+        }
+    }
+
+    /** Twice a second: the suit's status (and the start's blocker on the zones step). */
+    static final class Tick implements Runnable {
+        final DwScreen s;
+        private String lastMac = "?";
+        private boolean lastTraining;
+
+        Tick(DwScreen s) {
+            this.s = s;
+        }
+
+        @Override
+        public void run() {
+            try {
+                if (s.closed || s.d == null || !s.d.isShowing()) return;
+                s.updateSuit();
+                boolean changed = !(s.mac == null ? lastMac == null : s.mac.equals(lastMac)) || s.training != lastTraining;
+                lastMac = s.mac;
+                lastTraining = s.training;
+                if (changed && s.step == ZONES) s.go(ZONES);
+                if (s.step == RUN && s.run.state == DwRun.PAUSE) s.updateRun();
+            } catch (Throwable t) {
+                XemsGuard.report("DwScreen.tick", t);
+            }
+            s.main.postDelayed(this, TICK_MS);
+        }
+    }
+
+    static final class BackKey implements DialogInterface.OnKeyListener {
+        final DwScreen s;
+
+        BackKey(DwScreen s) {
+            this.s = s;
+        }
+
+        @Override
+        public boolean onKey(DialogInterface d, int code, KeyEvent e) {
+            if (code != KeyEvent.KEYCODE_BACK) return false;
+            if (e.getAction() == KeyEvent.ACTION_UP) {
+                if (s.step == GOAL) s.go(CLIENT);
+                else if (s.step == ZONES) s.go(s.female ? GOAL : CLIENT);
+                else s.closeTapped();
+            }
+            return true;
+        }
+    }
+
+    /** The page went away without ✕ (the activity closed): nothing may keep running unseen. */
+    static final class Dismiss implements DialogInterface.OnDismissListener {
+        final DwScreen s;
+
+        Dismiss(DwScreen s) {
+            this.s = s;
+        }
+
+        @Override
+        public void onDismiss(DialogInterface d) {
+            s.main.removeCallbacks(s.tick);
+            if (!s.hiding && !s.closed) s.close();
+        }
+    }
+
+    static final class ByName implements Comparator<TrainUser> {
+        @Override
+        public int compare(TrainUser x, TrainUser y) {
+            return name(x).compareToIgnoreCase(name(y));
+        }
+    }
+
+    static final class ByUse implements Comparator<Integer> {
+        final DwScreen s;
+
+        ByUse(DwScreen s) {
+            this.s = s;
+        }
+
+        @Override
+        public int compare(Integer x, Integer y) {
+            long a = s.store.lastUse(s.users.get(x).id), b = s.store.lastUse(s.users.get(y).id);
+            return a > b ? -1 : (a < b ? 1 : 0);
+        }
+    }
+
+    // ================================================================ the figure's sources
+
+    /** Goal / zones: the chosen program's phases one after another, 6 s each, in their own rhythm and colour. */
+    static final class Preview implements DwArt.Source {
+        final DwScreen s;
+
+        Preview(DwScreen s) {
+            this.s = s;
+        }
+
+        @Override
+        public void fill(DwArt.Body.State st, long now) {
+            DwModel.Program p = s.prog;
+            if (p == null) {
+                for (int z = 0; z < DwModel.ZONES; z++) {
+                    st.on[z] = true;
+                    st.live[z] = 0.35f + 0.25f * (float) Math.sin(now / 900.0 + z);
+                }
+                st.color = DwArt.CYAN;
+                st.flow = true;
+                if (s.strip != null && s.strip.lit != -1) {
+                    s.strip.lit = -1;
+                    s.strip.invalidate();
+                }
+                return;
+            }
+            // each phase 12 s on the preview: long enough to see the zones take turns
+            int i = (int) ((now / 12000L) % p.ph.length);
+            DwModel.Kind k = p.ph[i].k();
+            double t = (now % 12000L) / 1000.0;
+            boolean[] onZones = new boolean[DwModel.ZONES];
+            for (int z = 0; z < DwModel.ZONES; z++) onZones[z] = s.step == ZONES ? s.run.zoneOn[z] : p.zones[z];
+            for (int z = 0; z < DwModel.ZONES; z++) {
+                boolean on = s.step == ZONES ? s.run.zoneOn[z] : p.zones[z];
+                st.on[z] = on;
+                st.locked[z] = s.step == ZONES && s.prog.allowed[z] && s.zoneLock(z) != null;
+                st.live[z] = on ? 0.15f + 0.85f * DwModel.zoneFactor(k.id, z, onZones, t, s.store.smooth()) : 0f;
+            }
+            st.color = k.color;
+            st.flow = true;
+            st.speed = k.mode == DwModel.STEADY ? Math.min(1.6f, 0.25f + k.burstHz / 10f) : 0.5f;
+            if (s.strip != null && s.strip.lit != i) {
+                s.strip.lit = i;
+                s.strip.invalidate();
+            }
+        }
+    }
+
+    /** The run: each zone's own envelope and level, in the phase's colour. */
+    static final class Live implements DwArt.Source {
+        final DwScreen s;
+
+        Live(DwScreen s) {
+            this.s = s;
+        }
+
+        @Override
+        public void fill(DwArt.Body.State st, long now) {
+            DwRun r = s.run;
+            DwModel.Kind k = r.kind();
+            for (int z = 0; z < DwModel.ZONES; z++) {
+                st.on[z] = r.zoneOn[z];
+                st.live[z] = r.live[z];
+                st.level[z] = r.zoneOn[z] ? r.level[z] : -1;
+            }
+            st.color = k.color;
+            st.flow = r.state == DwRun.RUN;
+            st.speed = k.mode == DwModel.STEADY ? Math.min(1.6f, 0.25f + k.burstHz / 10f) : 0.6f;
+        }
+    }
+
+    /** Done: the zones that worked, softly lit in the program's colour. */
+    static final class Done implements DwArt.Source {
+        final DwScreen s;
+
+        Done(DwScreen s) {
+            this.s = s;
+        }
+
+        @Override
+        public void fill(DwArt.Body.State st, long now) {
+            for (int z = 0; z < DwModel.ZONES; z++) {
+                st.on[z] = s.run.zoneOn[z];
+                st.live[z] = s.run.zoneOn[z] ? 0.45f + 0.15f * (float) Math.sin(now / 1200.0) : 0f;
+            }
+            st.color = s.prog != null ? s.prog.color : DwArt.CYAN;
+            st.flow = true;
+            st.speed = 0.3f;
+        }
+    }
+
+    // ================================================================ avatar
+
+    /** The client's photo in a circle, or the initials on the brand's gradient. */
+    static final class Avatar extends View {
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final String initials;
+        private final int c1, c2;
+        private Bitmap photo;
+
+        Avatar(android.content.Context c, String name, String url, long id) {
+            super(c);
+            String[] parts = name.trim().split("\\s+");
+            String in = "";
+            for (int i = 0; i < parts.length && in.length() < 2; i++) {
+                if (parts[i].length() > 0) in += parts[i].substring(0, 1).toUpperCase(Locale.getDefault());
+            }
+            initials = in.length() > 0 ? in : "?";
+            int[][] pairs = {{DwArt.CYAN, DwArt.MAGENTA}, {0xFF19D3C5, DwArt.CYAN}, {DwArt.MAGENTA, 0xFF8B5CF6},
+                    {0xFF38BDF8, 0xFF6366F1}, {0xFFFF7AB6, 0xFFFFB547}};
+            int k = (int) (Math.abs(id) % pairs.length);
+            c1 = pairs[k][0];
+            c2 = pairs[k][1];
+            try {
+                // the client's photo (XemsLocalAvatar keeps it as a file:// square JPEG)
+                if (url != null && url.startsWith("file://")) {
+                    Bitmap b = android.graphics.BitmapFactory.decodeFile(android.net.Uri.parse(url).getPath());
+                    photo = b != null ? Bitmap.createScaledBitmap(b, 120, 120, true) : null;
+                }
+            } catch (Throwable ignored) {
+                photo = null;
+            }
+        }
+
+        @Override
+        protected void onDraw(Canvas c) {
+            float s = Math.min(getWidth(), getHeight());
+            if (photo != null) {
+                android.graphics.BitmapShader sh = new android.graphics.BitmapShader(photo, Shader.TileMode.CLAMP,
+                        Shader.TileMode.CLAMP);
+                android.graphics.Matrix m = new android.graphics.Matrix();
+                m.setScale(s / photo.getWidth(), s / photo.getHeight());
+                sh.setLocalMatrix(m);
+                p.setShader(sh);
+                c.drawCircle(s / 2, s / 2, s / 2, p);
+                p.setShader(null);
+                return;
+            }
+            p.setShader(new LinearGradient(0, 0, s, s, c1, c2, Shader.TileMode.CLAMP));
+            c.drawCircle(s / 2, s / 2, s / 2, p);
+            p.setShader(null);
+            p.setColor(Color.WHITE);
+            p.setTextAlign(Paint.Align.CENTER);
+            p.setTextSize(s * 0.36f);
+            p.setFakeBoldText(true);
+            c.drawText(initials, s / 2, s / 2 + s * 0.13f, p);
+        }
+    }
+}

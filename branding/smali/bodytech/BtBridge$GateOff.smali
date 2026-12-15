@@ -25,16 +25,16 @@
     .registers 3
 
     .prologue
-    .line 775
+    .line 802
     invoke-direct {p0}, Lcom/clj/fastble/callback/BleWriteCallback;-><init>()V
 
-    .line 776
+    .line 803
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$GateOff;->v:Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;
 
-    .line 777
+    .line 804
     iput p2, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$GateOff;->gen:I
 
-    .line 778
+    .line 805
     return-void
 .end method
 
@@ -44,12 +44,12 @@
     .registers 5
 
     .prologue
-    .line 790
+    .line 817
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$GateOff;->v:Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;
 
     monitor-enter v1
 
-    .line 791
+    .line 818
     :try_start_3
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$GateOff;->v:Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;
 
@@ -57,13 +57,13 @@
 
     iput-boolean v2, v0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->gateBusy:Z
 
-    .line 792
+    .line 819
     monitor-exit v1
 
-    .line 793
+    .line 820
     return-void
 
-    .line 792
+    .line 819
     :catchall_a
     move-exception v0
 
@@ -78,12 +78,12 @@
     .registers 10
 
     .prologue
-    .line 782
+    .line 809
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$GateOff;->v:Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;
 
     monitor-enter v1
 
-    .line 783
+    .line 810
     :try_start_3
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$GateOff;->v:Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;
 
@@ -105,20 +105,20 @@
 
     invoke-virtual {v0, v2, v3, v4, v5}, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->add(Ljava/util/List;Lcom/clj/fastble/callback/BleWriteCallback;[BZ)V
 
-    .line 784
+    .line 811
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$GateOff;->v:Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;
 
     const/4 v2, 0x0
 
     iput-boolean v2, v0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->gateBusy:Z
 
-    .line 785
+    .line 812
     monitor-exit v1
 
-    .line 786
+    .line 813
     return-void
 
-    .line 785
+    .line 812
     :catchall_1c
     move-exception v0
 

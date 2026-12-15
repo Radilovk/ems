@@ -419,6 +419,24 @@ public class BtTranslatorTest {
         f = tr.testOn(5, 5, 85, 360, -1, 2200);
         eq("suit's own waveform again: restored", true, has(f, BtProto.waveform(5, 0)));
         tr.testOff();
+        // Deep Wave: zones take turns (1.1.647) — a channel of the program that rests keeps its waveform; the one that
+        // works is never on together with it (the resting one SEL off)
+        {
+            int[] hz = new int[BtSettings.CHANNELS + 1];
+            java.util.Arrays.fill(hz, 1000);
+            int[] p2 = new int[BtSettings.CHANNELS + 1];
+            p2[2] = 10;
+            int[] p5 = new int[BtSettings.CHANNELS + 1];
+            p5[5] = 10;
+            int owned = (1 << 1) | (1 << 4);
+            tr.programOn(p2, hz, 500, 1, 4, 16, 1, owned, 3000);
+            f = tr.programOn(p5, hz, 500, 1, 4, 16, 1, owned, 3200);
+            eq("turns: the resting channel keeps the program's waveform", false, has(f, BtProto.waveform(2, 0)));
+            eq("turns: only the working channel is on", true, has(f, BtProto.enable(1 << 4)));
+            f = tr.programOn(p2, hz, 500, 1, 4, 16, 1, owned, 3400);
+            eq("turns: back, no waveform frame", false, has(f, BtProto.waveform(2, 1)));
+            tr.testOff();
+        }
         eq("out of range Hz is held", true, has(new BtTranslator().testOn(1, 1, 50000, 9000, -1, 0),
                 BtProto.hz(1, 10000)));
 

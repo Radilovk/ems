@@ -89,6 +89,7 @@ Agent-facing files are in English on purpose (≈2–3× fewer tokens than Cyril
 | "План" tab, calendar, next client | `docs/xems-plan.md` |
 | Saved program as base, personalisation, diskette | `docs/xems-program-fit.md` |
 | Face procedures (XEMS arms outputs + Bluetens), physiology, the face studio | `docs/xems-face.md` |
+| Deep Wave: passive Aussie-current procedures on the bodytech suit (abdomen / glutes / thighs), its own page, programs, evidence | `docs/xems-deep-wave.md` |
 | Absolute limits of every mode (pause from Hz, 2nd impulse ≤ 10 Hz, 60+ ≤ 85 Hz) | `docs/xems-safety-limits.md` |
 | Client list rows, search keyboard, quick start | `docs/xems-client-list.md` |
 | Training screen focus layout (one client, body figure, rings) | `docs/xems-focus-board.md` |

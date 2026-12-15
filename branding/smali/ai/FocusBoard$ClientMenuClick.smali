@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 2115
+    .line 2119
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2116
+    .line 2120
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$ClientMenuClick;->anchor:Landroid/view/View;
 
-    .line 2117
+    .line 2121
     return-void
 .end method
 
@@ -42,10 +42,10 @@
     .registers 4
 
     .prologue
-    .line 2121
+    .line 2125
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 2122
+    .line 2126
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$ClientMenuClick;->anchor:Landroid/view/View;
 
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->current()Lcom/isaigu/gymapp/train/model/TrainItem;
@@ -54,6 +54,6 @@
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/ai/FocusClients;->open(Landroid/view/View;Lcom/isaigu/gymapp/train/model/TrainItem;)V
 
-    .line 2123
+    .line 2127
     return-void
 .end method

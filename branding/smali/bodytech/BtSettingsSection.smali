@@ -16,6 +16,7 @@
         Lcom/isaigu/gymapp/bodytech/BtSettingsSection$Cycle;,
         Lcom/isaigu/gymapp/bodytech/BtSettingsSection$Hold;,
         Lcom/isaigu/gymapp/bodytech/BtSettingsSection$Slots;,
+        Lcom/isaigu/gymapp/bodytech/BtSettingsSection$DwSmooth;,
         Lcom/isaigu/gymapp/bodytech/BtSettingsSection$Gain;,
         Lcom/isaigu/gymapp/bodytech/BtSettingsSection$Group;,
         Lcom/isaigu/gymapp/bodytech/BtSettingsSection$Pick;,

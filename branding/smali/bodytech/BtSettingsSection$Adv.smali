@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 421
+    .line 441
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 422
+    .line 442
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtSettingsSection$Adv;->sheet:Lcom/isaigu/gymapp/bodytech/BtSettingsSection$Sheet;
 
-    .line 423
+    .line 443
     return-void
 .end method
 
@@ -42,7 +42,7 @@
     .registers 4
 
     .prologue
-    .line 427
+    .line 447
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtSettingsSection$Adv;->sheet:Lcom/isaigu/gymapp/bodytech/BtSettingsSection$Sheet;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtSettingsSection$Adv;->sheet:Lcom/isaigu/gymapp/bodytech/BtSettingsSection$Sheet;
@@ -56,15 +56,15 @@
     :goto_9
     iput-boolean v0, v1, Lcom/isaigu/gymapp/bodytech/BtSettingsSection$Sheet;->adv:Z
 
-    .line 428
+    .line 448
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtSettingsSection$Adv;->sheet:Lcom/isaigu/gymapp/bodytech/BtSettingsSection$Sheet;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/BtSettingsSection$Sheet;->render()V
 
-    .line 429
+    .line 449
     return-void
 
-    .line 427
+    .line 447
     :cond_11
     const/4 v0, 0x0
 

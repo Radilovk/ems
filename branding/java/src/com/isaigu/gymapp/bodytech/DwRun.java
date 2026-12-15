@@ -1,0 +1,302 @@
+package com.isaigu.gymapp.bodytech;
+
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+
+/**
+ * Runs one Deep Wave program ({@link DwModel}) on a bodytech suit: every {@link #TICK_MS} it works out the phase, each
+ * zone's envelope (together / the wave from the knee up / steady) and sends every channel of a chosen zone its strength
+ * — the zone's level × the envelope × the channel's own gain (Settings → Костюм bodytech) — through
+ * {@link BtBridge#program}, held like a test (renewed each tick; the suit switches off by itself 1.5 s after the
+ * tablet stops renewing). A new phase starts soft at the client's remembered level for that kind and zone
+ * ({@link DwStore}); every + / − is remembered at once. Pause = off, a resume ramps up again.
+ */
+final class DwRun implements Runnable {
+    static final int IDLE = 0, RUN = 1, PAUSE = 2, DONE = 3;
+    static final long TICK_MS = 150L, SOFT_MS = 2500L;
+
+    String mac;
+    final Handler handler = new Handler(Looper.getMainLooper());
+    final Runnable ui;
+    final DwStore store;
+    long uid;
+
+    DwModel.Program prog;
+    int n;
+    int[] minutes;
+    final boolean[] zoneOn = new boolean[DwModel.ZONES];
+    /** The running phase's level per zone; the highest of the motor phases (for the record). */
+    final int[] level = new int[DwModel.ZONES];
+    final int[] top = new int[DwModel.ZONES];
+    /** Levels set in this session per kind and zone (−1 = not yet): a kind that comes again keeps them. */
+    private final int[][] session = new int[DwModel.KINDS][DwModel.ZONES];
+    /** The envelope of each zone now (0..1, with the soft start) — for the picture and the meters. */
+    final float[] live = new float[DwModel.ZONES];
+    final int[] pcts = new int[BtSettings.CHANNELS + 1];
+    private final int[] hzs = new int[BtSettings.CHANNELS + 1];
+
+    int cur = -1;
+    int state = IDLE;
+    double elapsed;
+    double phaseStart;
+    String error;
+    boolean recorded;
+    int wave = DwModel.SINE;
+    /** The smooth wave (DwModel «the envelope»). */
+    boolean smooth = true;
+    private long last, softFrom;
+    private boolean sentOff;
+
+    DwRun(DwStore store, Runnable ui) {
+        this.store = store;
+        this.ui = ui;
+    }
+
+    void load(DwModel.Program p, long uid) {
+        prog = p;
+        this.uid = uid;
+        n = p.ph.length;
+        minutes = p.minutesArray();
+        for (int z = 0; z < DwModel.ZONES; z++) {
+            zoneOn[z] = p.zones[z] && hasChannel(z);
+            level[z] = 0;
+            top[z] = 0;
+            live[z] = 0;
+        }
+        for (int[] row : session) java.util.Arrays.fill(row, -1);
+        cur = -1;
+        state = IDLE;
+        elapsed = 0;
+        recorded = false;
+        error = null;
+        wave = DwModel.SINE;
+        smooth = store.smooth();
+    }
+
+    // ------------------------------------------------------------------ zones ↔ channels
+
+    /** The bodytech channels of a zone (by the owner's map: each channel's XEMS slider). */
+    static boolean inZone(int ch, int z) {
+        return DwModel.zoneOfSlider(BtSettings.slider(ch)) == z;
+    }
+
+    static boolean hasChannel(int z) {
+        for (int ch = 1; ch <= BtSettings.CHANNELS; ch++) if (inZone(ch, z)) return true;
+        return false;
+    }
+
+    /** "C2" / "C5 · C7" */
+    static String channels(int z) {
+        StringBuilder sb = new StringBuilder();
+        for (int ch = 1; ch <= BtSettings.CHANNELS; ch++) {
+            if (!inZone(ch, z)) continue;
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append('C').append(ch);
+        }
+        return sb.toString();
+    }
+
+    int zoneCount() {
+        int c = 0;
+        for (int z = 0; z < DwModel.ZONES; z++) if (zoneOn[z]) c++;
+        return c;
+    }
+
+    // ------------------------------------------------------------------ time
+
+    DwModel.Kind kind() {
+        int i = cur < 0 ? 0 : cur;
+        return prog.ph[i].k();
+    }
+
+    double totalSec() {
+        double s = 0;
+        for (int m : minutes) s += m * 60.0;
+        return s;
+    }
+
+    double phaseLeft() {
+        int i = cur < 0 ? 0 : cur;
+        return Math.max(0, phaseStart + minutes[i] * 60.0 - elapsed);
+    }
+
+    double inPhase() {
+        return Math.max(0, elapsed - phaseStart);
+    }
+
+    // ------------------------------------------------------------------ control
+
+    void start() {
+        if (state == RUN || prog == null || zoneCount() == 0) return;
+        error = null;
+        if (state == IDLE || state == DONE) {
+            elapsed = 0;
+            cur = -1;
+            recorded = false;
+            try {
+                BtBeep.start();
+            } catch (Throwable ignored) {
+            }
+        }
+        state = RUN;
+        last = SystemClock.elapsedRealtime();
+        softFrom = last;
+        sentOff = false;
+        handler.removeCallbacks(this);
+        handler.post(this);
+    }
+
+    void pause() {
+        if (state != RUN) return;
+        state = PAUSE;
+        handler.removeCallbacks(this);
+        halt();
+        ui.run();
+    }
+
+    /** Off; a session past {@link DwModel#COUNTS_FROM} of the plan is recorded. */
+    void stop() {
+        boolean was = state == RUN || state == PAUSE;
+        handler.removeCallbacks(this);
+        halt();
+        if (was) {
+            recordIfDone();
+            try {
+                BtBeep.stop();
+            } catch (Throwable ignored) {
+            }
+        }
+        state = was && recorded ? DONE : IDLE;
+        if (state == IDLE) cur = -1;
+    }
+
+    /** The next phase now. */
+    void skip() {
+        if ((state != RUN && state != PAUSE) || cur < 0) return;
+        int m = (int) Math.ceil((elapsed - phaseStart) / 60.0);
+        if (m < minutes[cur]) minutes[cur] = Math.max(0, m);
+        elapsed = phaseStart + minutes[cur] * 60.0;
+        if (state == RUN) {
+            handler.removeCallbacks(this);
+            handler.post(this);
+        } else {
+            ui.run();
+        }
+    }
+
+    /** + / − on a zone: the level of the running phase's kind, remembered for this client at once. */
+    void adjust(int z, int dir) {
+        if (z < 0 || z >= DwModel.ZONES || !zoneOn[z]) return;
+        level[z] = DwModel.step(level[z], dir);
+        remember(z);
+    }
+
+    /** + / − on every zone that works. */
+    void adjustAll(int dir) {
+        for (int z = 0; z < DwModel.ZONES; z++) if (zoneOn[z]) adjust(z, dir);
+    }
+
+    /** The levels now are the client's for this kind of phase (the "Приятно" of the feel card). */
+    void keepAll() {
+        for (int z = 0; z < DwModel.ZONES; z++) if (zoneOn[z]) remember(z);
+    }
+
+    private void remember(int z) {
+        if (cur < 0) return;
+        int k = prog.ph[cur].kind;
+        session[k][z] = level[z];
+        store.setLevel(uid, k, z, level[z]);
+        if (DwModel.kind(k).motor() && level[z] > top[z]) top[z] = level[z];
+    }
+
+    void recordIfDone() {
+        if (recorded || prog == null) return;
+        if (elapsed >= totalSec() * DwModel.COUNTS_FROM) {
+            store.record(uid, prog.id, (int) Math.round(elapsed / 60.0), top);
+            recorded = true;
+        }
+    }
+
+    private void halt() {
+        for (int ch = 1; ch <= BtSettings.CHANNELS; ch++) pcts[ch] = 0;
+        for (int z = 0; z < DwModel.ZONES; z++) live[z] = 0;
+        BtBridge.program(mac, null, null, 0, 0, 0, 0, 1, false);
+        sentOff = true;
+    }
+
+    private void enter(int i, double start, long now) {
+        cur = i;
+        phaseStart = start;
+        softFrom = now;
+        int k = prog.ph[i].kind;
+        for (int z = 0; z < DwModel.ZONES; z++) {
+            level[z] = session[k][z] >= 0 ? session[k][z] : DwModel.startLevel(store.level(uid, k, z), k);
+        }
+        if (start > 0) {
+            try {
+                BtBeep.start();
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    @Override
+    public void run() {
+        if (state != RUN) return;
+        long now = SystemClock.elapsedRealtime();
+        long dt = now - last;
+        last = now;
+        if (dt > 1000L) dt = 1000L;
+        elapsed += dt / 1000.0;
+        int[] at = DwModel.phaseAt(minutes, elapsed);
+        if (at[0] < 0) {
+            elapsed = totalSec();
+            halt();
+            recordIfDone();
+            state = DONE;
+            try {
+                BtBeep.stop();
+            } catch (Throwable ignored) {
+            }
+            ui.run();
+            return;
+        }
+        if (at[0] != cur) enter(at[0], at[1], now);
+        DwModel.Kind k = prog.ph[cur].k();
+        double t = elapsed - phaseStart;
+        float soft = Math.min(1f, (now - softFrom) / (float) SOFT_MS);
+        // one zone at a time (DwModel «one zone at a time»): the others are 0 → SEL off on the suit
+        for (int z = 0; z < DwModel.ZONES; z++) live[z] = zoneOn[z] ? DwModel.zoneFactor(k.id, z, zoneOn, t, smooth) * soft : 0f;
+        int any = 0, owned = 0;
+        for (int ch = 1; ch <= BtSettings.CHANNELS; ch++) {
+            pcts[ch] = 0;
+            hzs[ch] = k.carrier;
+            int z = DwModel.zoneOfSlider(BtSettings.slider(ch));
+            if (z < 0 || !zoneOn[z]) continue;
+            owned |= 1 << (ch - 1);
+            pcts[ch] = DwModel.pct(level[z], live[z], BtSettings.chGain(ch));
+            any += pcts[ch];
+        }
+        if (any == 0) {
+            if (!sentOff) {
+                BtBridge.program(mac, null, null, 0, 0, 0, 0, 1, false);
+                sentOff = true;
+            }
+        } else {
+            int[] b = k.burst();
+            String r = BtBridge.program(mac, pcts, hzs, BtAus.widthFor(k.carrier, k.us), wave, b[0], b[1], 1, owned,
+                    true);
+            sentOff = false;
+            if (!"ok".equals(r)) {
+                error = "no_suit".equals(r)
+                        ? "Костюмът не е свързан — свържи го от екрана Тренировка"
+                        : "На костюма върви тренировка — спри я, за да пуснеш Deep Wave";
+                pause();
+                return;
+            }
+        }
+        ui.run();
+        handler.postDelayed(this, TICK_MS);
+    }
+}

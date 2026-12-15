@@ -64,8 +64,8 @@ def main() -> int:
     print(f"assets/xems/programs/ ({len(have)} pictures, {size} B)")
     body = ROOT / "branding" / "body"                # Auto live board figures (scripts/gen-body-figures.py)
     figs = sorted(body.glob("*.webp"))
-    if len(figs) != 8:
-        raise SystemExit("branding/body: expected 8 figures — run scripts/gen-body-figures.py")
+    if len(figs) != 12:   # 4 × art + idx (gen-body-figures.py) + 4 × glass (gen-deepwave-assets.py, owner 1.1.651)
+        raise SystemExit("branding/body: expected 12 figures — run scripts/gen-body-figures.py, gen-deepwave-assets.py")
     bout = DEST.parent / "body"
     bout.mkdir(parents=True, exist_ok=True)
     for p in figs:
@@ -103,6 +103,16 @@ def main() -> int:
     fout.mkdir(parents=True, exist_ok=True)
     shutil.copy2(face, fout / face.name)
     print(f"assets/xems/face/face.webp ({face.stat().st_size} B)")
+    # Deep Wave: the vector logo and the body figures — glass art, classic art, idx (scripts/gen-deepwave-assets.py)
+    dw = ROOT / "branding" / "deepwave"
+    dfiles = sorted(dw.glob("*.webp")) + [dw / "logo.txt"]
+    if len(dfiles) != 13 or not (dw / "logo.txt").is_file():
+        raise SystemExit("branding/deepwave: expected logo.txt + 12 figures — run scripts/gen-deepwave-assets.py")
+    dout = DEST.parent / "deepwave"
+    dout.mkdir(parents=True, exist_ok=True)
+    for p in dfiles:
+        shutil.copy2(p, dout / p.name)
+    print(f"assets/xems/deepwave/ ({len(dfiles)} files, {sum(p.stat().st_size for p in dfiles)} B)")
     return 0
 
 

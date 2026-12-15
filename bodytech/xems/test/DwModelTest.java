@@ -66,34 +66,79 @@ public class DwModelTest {
         eq("phase at 3 min", "1/180", DwModel.phaseAt(mins, 180)[0] + "/" + DwModel.phaseAt(mins, 180)[1]);
         eq("phase past end", "-1/1140", DwModel.phaseAt(mins, 2000)[0] + "/" + DwModel.phaseAt(mins, 2000)[1]);
 
-        // envelopes: steady ramps in, together goes 0 → 1 → 0, the wave climbs from the knee
-        eq("steady ramp", 0.5f, DwModel.factor(DwModel.WAKE, 0, DwModel.kind(DwModel.WAKE).rampS / 2));
-        eq("steady after ramp", 1f, DwModel.factor(DwModel.WAKE, 0, 60));
+        // envelopes, one zone: steady ramps in, rhythmic goes 0 → 1 → 0
+        eq("steady ramp", 0.5f, DwModel.factor(DwModel.WAKE, 0, 1, DwModel.kind(DwModel.WAKE).rampS / 2));
+        eq("steady after ramp", 1f, DwModel.factor(DwModel.WAKE, 0, 1, 60));
         DwModel.Kind lift = DwModel.kind(DwModel.LIFT);
-        eq("lift starts at 0", 0f, DwModel.factor(DwModel.LIFT, 0, 0));
-        eq("lift full mid-on", 1f, DwModel.factor(DwModel.LIFT, 0, lift.onS / 2));
-        eq("lift off in pause", 0f, DwModel.factor(DwModel.LIFT, 0, lift.onS + 1));
-        eq("lift all zones alike", DwModel.factor(DwModel.LIFT, 0, 3), DwModel.factor(DwModel.LIFT, 2, 3));
-        float[] peakAt = new float[DwModel.ZONES];
-        float[] best = new float[DwModel.ZONES];
-        boolean overlap = false;
-        for (double t = 0; t < DwModel.waveCycle(); t += 0.05) {
-            int lit = 0;
-            for (int z = 0; z < DwModel.ZONES; z++) {
-                float f = DwModel.factor(DwModel.WAVE, z, t);
-                if (f > best[z]) {
-                    best[z] = f;
-                    peakAt[z] = (float) t;
+        eq("lift starts at 0", 0f, DwModel.factor(DwModel.LIFT, 0, 1, 0));
+        eq("lift full mid-on", 1f, DwModel.factor(DwModel.LIFT, 0, 1, lift.onS / 2));
+        eq("lift off in pause", 0f, DwModel.factor(DwModel.LIFT, 0, 1, lift.onS + 1));
+        eq("lift alone: its own cycle", (double) (lift.onS + lift.offS), DwModel.cycle(DwModel.LIFT, 1));
+
+        // one zone at a time (owner 1.1.647): never two zones above 0, a gap between them, every zone works fully,
+        // rests at least the kind's OFF; the order from the knee up
+        for (int kd = 0; kd < DwModel.KINDS; kd++) {
+            DwModel.Kind k = DwModel.kind(kd);
+            for (int n = 1; n <= DwModel.ZONES; n++) {
+                String w = k.name + " n=" + n;
+                double cyc = DwModel.cycle(kd, n);
+                int span = k.cue ? n : 1;                       // cue kinds: one zone per cycle
+                float[] best = new float[n];
+                double[] firstOn = new double[n];
+                java.util.Arrays.fill(firstOn, -1);
+                int[] onTicks = new int[n];
+                boolean two = false;
+                int lastOn = -1;
+                double lastOff = -10;
+                double minGap = 99;
+                for (double t = 0; t < cyc * span; t += 0.01) {
+                    int lit = 0, who = -1;
+                    for (int u = 0; u < n; u++) {
+                        float f = DwModel.factor(kd, u, n, t);
+                        if (f > best[u]) best[u] = f;
+                        if (f > 0) {
+                            lit++;
+                            who = u;
+                            onTicks[u]++;
+                            if (firstOn[u] < 0) firstOn[u] = t;
+                        }
+                    }
+                    if (lit > 1) two = true;
+                    if (who >= 0 && lastOn >= 0 && who != lastOn) minGap = Math.min(minGap, t - lastOff);
+                    if (who >= 0) {
+                        lastOn = who;
+                        lastOff = t;
+                    }
                 }
-                if (f > 0.5f) lit++;
+                eq(w + ": never two zones at once", false, two);
+                if (n > 1) eq(w + ": a gap between zones ≥ 0.4 s", true, minGap >= 0.4);
+                for (int u = 0; u < n; u++) {
+                    eq(w + " zone " + u + " reaches full", true, best[u] > 0.99f);
+                    if (u > 0) eq(w + " zone " + u + " after zone " + (u - 1), true, firstOn[u] > firstOn[u - 1]);
+                    if (k.mode == DwModel.TOGETHER && n > 1) {
+                        double on = onTicks[u] * 0.01 / (k.cue ? 1 : 1);
+                        double rest = cyc * span - on;
+                        eq(w + " zone " + u + " rests ≥ OFF", true, rest >= k.offS - 0.05);
+                    }
+                }
             }
-            if (lit >= 2) overlap = true;
         }
-        eq("wave thighs first", true, peakAt[DwModel.THIGHS] < peakAt[DwModel.GLUTES]);
-        eq("wave glutes before abs", true, peakAt[DwModel.GLUTES] < peakAt[DwModel.ABS]);
-        eq("wave zones overlap (a sweep, not steps)", true, overlap);
-        eq("wave rests at the end", 0f, DwModel.factor(DwModel.WAVE, DwModel.ABS, DwModel.waveCycle() - 0.1));
-        for (int z = 0; z < DwModel.ZONES; z++) eq("wave zone " + z + " full", true, best[z] > 0.99f);
+        boolean[] all = {true, true, true};
+        double tThigh = -1, tGlute = -1, tAbs = -1;
+        for (double t = 0; t < DwModel.waveCycle(); t += 0.05) {
+            if (tThigh < 0 && DwModel.zoneFactor(DwModel.WAVE, DwModel.THIGHS, all, t) > 0.5f) tThigh = t;
+            if (tGlute < 0 && DwModel.zoneFactor(DwModel.WAVE, DwModel.GLUTES, all, t) > 0.5f) tGlute = t;
+            if (tAbs < 0 && DwModel.zoneFactor(DwModel.WAVE, DwModel.ABS, all, t) > 0.5f) tAbs = t;
+        }
+        eq("wave thighs first", true, tThigh >= 0 && tThigh < tGlute);
+        eq("wave glutes before abs", true, tGlute < tAbs);
+        eq("wave rests at the end", 0f, DwModel.zoneFactor(DwModel.WAVE, DwModel.ABS, all, DwModel.waveCycle() - 0.1));
+        boolean[] two = {true, false, true};               // abdomen + thighs: the thighs first
+        eq("two zones: thighs are first", true, DwModel.zoneFactor(DwModel.LIFT, DwModel.THIGHS, two, 3) > 0.9f);
+        eq("two zones: abdomen waits", 0f, DwModel.zoneFactor(DwModel.LIFT, DwModel.ABS, two, 3));
+        eq("zone off: 0", 0f, DwModel.zoneFactor(DwModel.LIFT, DwModel.GLUTES, two, 3));
+        eq("lift, 3 zones: 6 s each, ≥ 12 s rest", "19.5", String.valueOf(DwModel.cycle(DwModel.LIFT, 3)));
+        eq("rhythm text, 3 zones", "6 с на зона · почивка 13,5 с", DwModel.kind(DwModel.LIFT).rhythm(3));
 
         // cue: squeeze in the hold, release in the pause, counts down
         DwModel.Kind hold = DwModel.kind(DwModel.HOLD);

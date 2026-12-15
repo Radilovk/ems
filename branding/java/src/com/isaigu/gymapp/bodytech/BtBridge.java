@@ -250,6 +250,12 @@ public final class BtBridge {
      */
     public static String program(String mac, int[] pcts, int[] hzs, int us, int wave, int onMs, int offMs, int step,
                                  boolean down) {
+        return program(mac, pcts, hzs, us, wave, onMs, offMs, step, 0, down);
+    }
+
+    /** {@code owned}: every channel of the program, resting ones too (BtTranslator#programOn). */
+    public static String program(String mac, int[] pcts, int[] hzs, int us, int wave, int onMs, int offMs, int step,
+                                 int owned, boolean down) {
         try {
             Dev v = null;
             synchronized (BtBridge.class) {
@@ -264,7 +270,7 @@ public final class BtBridge {
             if (v == null) return "no_suit";
             if (v.tr.training()) return "training";
             v.begin();
-            if (down) v.add(v.tr.programOn(pcts, hzs, us, wave, onMs, offMs, step, SystemClock.elapsedRealtime()),
+            if (down) v.add(v.tr.programOn(pcts, hzs, us, wave, onMs, offMs, step, owned, SystemClock.elapsedRealtime()),
                     null, null, false);
             else v.add(v.tr.testOff(), null, null, true);
             return "ok";

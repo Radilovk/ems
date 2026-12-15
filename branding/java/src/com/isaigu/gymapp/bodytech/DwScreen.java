@@ -490,7 +490,7 @@ public final class DwScreen {
         LinearLayout c = XemsUi.horizontal(a);
         c.setPadding(dp(6), dp(14), dp(6), dp(14));
         c.setBackground(glass(18, false, DwArt.CYAN));
-        String[][] f = {{"25", "минути, легнал"}, {"3", "зони наведнъж"}, {String.valueOf(DwModel.PROGRAMS.length), "готови цели"}};
+        String[][] f = {{"25", "минути, легнал"}, {"3", "зони на смени"}, {String.valueOf(DwModel.PROGRAMS.length), "готови цели"}};
         int[] col = {DwArt.CYAN, DwArt.mix(DwArt.CYAN, DwArt.MAGENTA, 0.5f), DwArt.MAGENTA};
         for (int i = 0; i < f.length; i++) {
             LinearLayout one = XemsUi.vertical(a);
@@ -1235,7 +1235,7 @@ public final class DwScreen {
         tvTotal.setTextColor(run.state == DwRun.PAUSE ? th.amber : th.muted);
         tvPhase.setText(run.cur < 0 ? "Старт…" : k.name);
         tvPhase.setTextColor(DwArt.mix(k.color, th.text, th.dark ? 0.25f : 0.35f));
-        tvSpec.setText("още " + clock(run.phaseLeft()) + "  ·  " + k.rhythm() + "  ·  " + k.spec());
+        tvSpec.setText("още " + clock(run.phaseLeft()) + "  ·  " + k.rhythm(run.zoneCount()) + "  ·  " + k.spec());
         tvFeel.setText(k.feel);
         if (k.cue && run.state == DwRun.RUN && run.cur >= 0) {
             boolean sq = DwModel.squeeze(k.id, run.inPhase());
@@ -1267,6 +1267,12 @@ public final class DwScreen {
                         : (prog.allowed[z] ? "няма канал" : "не е в тази програма")));
                 if (on) zoneCard[z].setOnClickListener(null);
                 else if (can) zoneCard[z].setOnClickListener(new Click(this, A_ZONE, z));
+            }
+            if (on) {
+                // the zones take turns: which one works now, which one waits
+                boolean now = run.live[z] > 0.02f;
+                zoneSub[z].setText((now ? "●  работи сега" : "почива") + "  ·  " + DwRun.channels(z));
+                zoneSub[z].setTextColor(now ? DwArt.mix(k.color, th.text, th.dark ? 0.2f : 0.4f) : th.hint);
             }
             tvLevel[z].setText(on ? run.level[z] + "%" : (can ? "+" : ""));
             tvLevel[z].setTextSize(on ? 30 : 22);
@@ -1523,8 +1529,13 @@ public final class DwScreen {
                 + "австралийският (Aussie) ток на Alex Ward, La Trobe University. При kHz кожата пропуска тока по-лесно, "
                 + "а пакетите от 2–4 ms дават най-голямата сила (4 ms) или най-голям комфорт (2 ms) от kHz токовете. "
                 + "Ритъмът на пакетите (2–80 в секунда) решава какво прави мускулът: потрепване, вибрация или пълно "
-                + "съкращение. Костюмът дава една форма на тока на всички зони, а силата — на всяка отделно; таблетът "
-                + "движи силата на всяка зона във времето (заедно, като вълна от коляното нагоре или постоянно).");
+                + "съкращение. Костюмът дава една форма на тока на всички зони, а силата — на всяка отделно.");
+        sheetText(s, "Една зона наведнъж", "Зоните никога не работят едновременно: редуват се от коляното нагоре — бедра, "
+                + "седалище, корем — с половин секунда пауза между тях, а почиващата зона е изключена. Костюмът няма "
+                + "галванично разделяне между каналите и при Aussie тока пакетите на зоните, пуснати заедно, се "
+                + "застъпват през цялото време — токът би минавал и между електроди на различни зони (парене в една "
+                + "точка, неравна сила). На смени всеки ток се затваря само между своите два електрода. Всяка зона "
+                + "получава пълното си съкращение и почивката, която физиологията иска (лифт: 6 с работа, ≥ 12 с почивка).");
         for (DwModel.Kind k : DwModel.KIND) {
             sheetText(s, k.name + "  ·  " + k.spec() + "  ·  " + k.rhythm(), k.why);
         }
@@ -1550,7 +1561,7 @@ public final class DwScreen {
         StringBuilder ph = new StringBuilder();
         for (DwModel.Ph x : p.ph) {
             ph.append(x.minutes).append(" мин  ").append(x.k().name).append("  —  ").append(x.k().spec()).append(", ")
-                    .append(x.k().rhythm()).append('\n');
+                    .append(x.k().rhythm(DwModel.count(p.zones))).append('\n');
         }
         sheetText(s, "Фази · " + p.minutes + " мин", ph.toString().trim());
         sheetText(s, "Какво е доказано", p.evidence);
@@ -1882,14 +1893,17 @@ public final class DwScreen {
                 }
                 return;
             }
-            int i = (int) ((now / 6000L) % p.ph.length);
+            // each phase 12 s on the preview: long enough to see the zones take turns
+            int i = (int) ((now / 12000L) % p.ph.length);
             DwModel.Kind k = p.ph[i].k();
-            double t = (now % 6000L) / 1000.0;
+            double t = (now % 12000L) / 1000.0;
+            boolean[] onZones = new boolean[DwModel.ZONES];
+            for (int z = 0; z < DwModel.ZONES; z++) onZones[z] = s.step == ZONES ? s.run.zoneOn[z] : p.zones[z];
             for (int z = 0; z < DwModel.ZONES; z++) {
                 boolean on = s.step == ZONES ? s.run.zoneOn[z] : p.zones[z];
                 st.on[z] = on;
                 st.locked[z] = s.step == ZONES && s.zoneLock(z) != null;
-                st.live[z] = on ? 0.15f + 0.85f * DwModel.factor(k.id, z, t + (k.mode == DwModel.STEADY ? 5 : 0)) : 0f;
+                st.live[z] = on ? 0.15f + 0.85f * DwModel.zoneFactor(k.id, z, onZones, t) : 0f;
             }
             st.color = k.color;
             st.flow = true;

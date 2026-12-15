@@ -33,28 +33,28 @@
     .registers 8
 
     .prologue
-    .line 824
+    .line 830
     invoke-direct {p0}, Lcom/clj/fastble/callback/BleWriteCallback;-><init>()V
 
-    .line 825
+    .line 831
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Timed;->cb:Lcom/clj/fastble/callback/BleWriteCallback;
 
-    .line 826
+    .line 832
     iput-object p2, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Timed;->mac:Ljava/lang/String;
 
-    .line 827
+    .line 833
     iput p3, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Timed;->from:I
 
-    .line 828
+    .line 834
     iput p4, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Timed;->to:I
 
-    .line 829
+    .line 835
     iput p5, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Timed;->frames:I
 
-    .line 830
+    .line 836
     iput-wide p6, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Timed;->at:J
 
-    .line 831
+    .line 837
     return-void
 .end method
 
@@ -62,7 +62,7 @@
     .registers 2
 
     .prologue
-    .line 850
+    .line 856
     const/4 v0, 0x1
 
     if-ne p0, v0, :cond_6
@@ -93,12 +93,12 @@
     .registers 3
 
     .prologue
-    .line 846
+    .line 852
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Timed;->cb:Lcom/clj/fastble/callback/BleWriteCallback;
 
     invoke-virtual {v0, p1}, Lcom/clj/fastble/callback/BleWriteCallback;->onWriteFailure(Lcom/clj/fastble/exception/BleException;)V
 
-    .line 847
+    .line 853
     return-void
 .end method
 
@@ -106,7 +106,7 @@
     .registers 10
 
     .prologue
-    .line 836
+    .line 842
     :try_start_0
     const-string v0, "suit"
 
@@ -176,7 +176,7 @@
 
     move-result-object v1
 
-    .line 837
+    .line 843
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v2
@@ -199,25 +199,25 @@
 
     move-result-object v1
 
-    .line 836
+    .line 842
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/wearable/WearableBleDiagLog;->log(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_5d
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_5d} :catch_63
 
-    .line 841
+    .line 847
     :goto_5d
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Timed;->cb:Lcom/clj/fastble/callback/BleWriteCallback;
 
     invoke-virtual {v0, p1, p2, p3}, Lcom/clj/fastble/callback/BleWriteCallback;->onWriteSuccess(II[B)V
 
-    .line 842
+    .line 848
     return-void
 
-    .line 838
+    .line 844
     :catch_63
     move-exception v0
 
-    .line 839
+    .line 845
     const-string v1, "xems-bt"
 
     new-instance v2, Ljava/lang/StringBuilder;

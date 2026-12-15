@@ -29,6 +29,44 @@ Test: `bash bodytech/xems/test/run.sh` (DwModelTest). Screens off-device: `sh to
   (no waveform frames on every zone change of the wave).
 - Burst T2 / T4 ≤ 1000 ms (`BURST_MAX_MS`); width ≤ `maxUsAt(carrier)`.
 
+## One zone at a time (owner, 1.1.647)
+
+The zones **never work at the same moment**; they take turns from the knee up (thighs → glutes → abdomen), with
+`GAP_S` 0.5 s of nothing between two of them; a resting zone's channels are at 0 → **SEL off** on the suit
+(program mode has no "keep on"). Thighs = C5 + C7 together (the two legs: far apart, no shared neighbour electrode).
+
+Why (owner's question: does the Aussie current leak less between non-paired electrodes?):
+- The leak comes from the **circuit**, not from the waveform: the suit has no galvanic isolation (8 boost converters +
+  8 bridges on one ground). Two channels on at the same instant → current also flows from one channel's electrode to
+  the nearest electrode of the other that is at the opposite potential at that moment. The owner felt it on a person
+  (`docs/xems-bodytech.md` «Pulse slots»): together = strong, into one electrode; in slots = weak and even.
+- At kHz the skin's capacitive impedance is lower (~1/(2πfC)) — for the paired electrodes **and** for the stray path
+  alike, so the share that strays (set by geometry and the voltage between electrodes) does **not** drop; the current
+  spreads at least as easily (Aussie's gain is comfort / force, not focus).
+- The real difference is the **overlap**: plain EMS (≈ 400 µs at 85 Hz) is on ~3–7 % of the time and the slots keep
+  channels apart entirely. Aussie fills the whole burst (1 kHz with 500 µs phases = continuous sine, no gap for a slot),
+  and bursts started by one SEL run in step ⇒ two zones together overlap for **100 %** of their active time.
+  ⇒ Together under Aussie = the worst case of the owner's test, for the whole session.
+- Taking turns removes it (only one bridge drives; the others are off). Physiology keeps what it needs: LIFT needs
+  6 s work / ≥ 12 s rest — three zones in turn give each 6 s / 13.5 s (the same dose, better recovery); the wave is
+  a cleaner sequential pump (the veins' valves stop backflow, no overlap needed); pelvic cue kinds keep the client's
+  rhythm (one zone per 8 s / 10 s cycle). Cost: FIRM (4 s) gets more rest than its 4 s (3 zones: 4 s / 9.5 s) and
+  steady kinds run in 6 s blocks per zone — less total time per zone in those phases.
+- Rejected alternative — burst slots (zones' 4 ms bursts interleaved in each 20 ms): would look like "together"
+  without overlap, but needs the suit's T2/T4 burst cycles phase-locked across channels over BLE (31 ms per ACK);
+  not possible to verify without a probe. Possible later if measured.
+
+Rules (`DwModel.cycle / factor(kind, u, n, t)`; test: "never two zones at once", gap ≥ 0.4 s, full, rest ≥ OFF):
+| Mode | Turn |
+|---|---|
+| rhythmic (FIRM, LIFT) | zone after zone, each its ON, gap between; round = max(n·(ON+gap), ON+OFF) |
+| pelvic cue (HOLD, QUICK) | the kind's own ON+OFF cycle, one zone per cycle |
+| wave | zone after zone (ON 3.5 s + gap), then `WAVE_REST` 4.5 s |
+| steady (WAKE, PUMP, MICRO, CALM) | one zone: continuous; more: `BLOCK_S` 6 s per zone, soft edges 1 s |
+
+`BtTranslator.programOn(…, owned, …)`: the channels of the program keep its waveform while they rest (no waveform
+frames on every turn); a channel outside the program is put back as before.
+
 ## Phase kinds
 
 Aussie = a kHz sine carrier in short bursts (Ward). All working kinds: 1 kHz, 500 µs; calm: 4 kHz, 125 µs.
@@ -36,9 +74,9 @@ Aussie = a kHz sine carrier in short bursts (Ward). All working kinds: 1 kHz, 50
 | Kind | Bursts | Rhythm | Purpose |
 |---|---|---|---|
 | WAKE · Събуждане | 6 Hz × 4 ms | steady, ramp 4 s | twitches: warm-up, blood flow, skin impedance down |
-| FIRM · Стягане | 50 Hz × 2 ms | 4 s / 4 s together | tetanic but comfortable (2 ms = Ward's comfort optimum): tone, type IIa |
-| LIFT · Лифт | 50 Hz × 4 ms | 6 s / 12 s, ramp 1.5 s | max torque (4 ms = Ward's force optimum): type II, hypertrophy stimulus |
-| WAVE · Вълна | 30 Hz × 4 ms | thighs → glutes → abdomen, 2 s apart, 3.5 s each, rest 4.5 s | muscle pump in the drainage direction |
+| FIRM · Стягане | 50 Hz × 2 ms | 4 s per zone (alone: 4 s / 4 s) | tetanic but comfortable (2 ms = Ward's comfort optimum): tone, type IIa |
+| LIFT · Лифт | 50 Hz × 4 ms | 6 s per zone, rest ≥ 12 s, ramp 1.5 s | max torque (4 ms = Ward's force optimum): type II, hypertrophy stimulus |
+| WAVE · Вълна | 30 Hz × 4 ms | thighs → glutes → abdomen, 3.5 s each + 0.5 s gap, rest 4.5 s | muscle pump in the drainage direction |
 | PUMP · Помпа | 2 Hz × 4 ms | steady | venous / lymph pump with least fatigue |
 | MICRO · Микромасаж | 8 Hz × 4 ms | steady | biggest blood-flow rise from rhythmic stimulation; mechanical stimulus |
 | HOLD · Тазово дъно задържане | 20 Hz × 4 ms | 8 s / 10 s + cue | slow fibres (~70 % of the pelvic floor) through co-activation |
@@ -91,9 +129,9 @@ stretched abdomen after pregnancy / weight loss = **flat** (or **mama** when pos
   (glyph, name, brand tag, result, zones, minutes, course progress). Hint: course step / rest.
 - **ZONES:** body (tap a zone) | 3 zone toggles (channels, last level) · postpartum card · safety card ·
   waveform (sine Aussie / square stronger) · "Как минават N минути" strip. Start disabled with the reason in the hint.
-- **RUN:** live body (zones light with the factor, % pills) | ring (time left, phase arcs, breathing head, cue) +
+- **RUN:** live body (only the zone whose turn it is lights, % pills) | ring (time left, phase arcs, breathing head, cue) +
   phase name / spec / feel | zone cards (level, meter, −/+; an off zone folds to one line, tap to add) + all zones;
-  strip with progress; ⏭ next phase · ❚❚ / ▶ · ■.
+  strip with progress; each zone card says "● работи сега" / "почива"; ⏭ next phase · ❚❚ / ▶ · ■.
 - **DONE:** ✓ / ■, course dots, next date, top levels, aftercare tip; "Следващ клиент".
 - Hide (e.g. "Към Тренировка") keeps the run going; menu → Deep Wave brings the page back.
 - Dark and light themes (`XemsUi.dark`).

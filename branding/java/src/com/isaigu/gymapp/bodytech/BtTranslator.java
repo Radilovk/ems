@@ -471,6 +471,16 @@ public final class BtTranslator {
      */
     public synchronized List<byte[]> programOn(int[] pcts, int[] hzs, int us, int wave, int onMs, int offMs, int step,
                                                long nowMs) {
+        return programOn(pcts, hzs, us, wave, onMs, offMs, step, 0, nowMs);
+    }
+
+    /**
+     * {@code owned}: every channel of the program, working or resting now (bit ch − 1). Deep Wave runs one zone at a
+     * time (owner, 1.1.647): the zones take turns, so the channels that work change every few seconds — a channel of
+     * the program keeps the program's waveform while it rests; only a channel outside it is put back.
+     */
+    public synchronized List<byte[]> programOn(int[] pcts, int[] hzs, int us, int wave, int onMs, int offMs, int step,
+                                               int owned, long nowMs) {
         List<byte[]> out = new ArrayList<byte[]>();
         if (training() || pcts == null || hzs == null) return out;
         int first = 0;
@@ -495,7 +505,10 @@ public final class BtTranslator {
         // a new waveform, or another set of channels altogether (a test moved to another channel), puts the owner's
         // back first; a channel that only rests while others go on (Deep Wave's wave from the knee up) keeps the
         // program's until the end (off) — no waveform frames on every zone change
-        if (waveMask != 0 && (wave != waveVal || (waveMask & bits) == 0)) restoreWave(out);
+        if (waveMask != 0 && (wave != waveVal || ((waveMask & bits) == 0 && (waveMask & owned) == 0)
+                || (owned != 0 && (waveMask & ~owned) != 0))) {
+            restoreWave(out);
+        }
         for (int ch = 1; ch <= BtSettings.CHANNELS; ch++) {
             int v = ch < pcts.length ? pcts[ch] : 0;
             testPcts[ch] = v < 0 ? 0 : (v > TEST_MAX_PCT ? TEST_MAX_PCT : v);

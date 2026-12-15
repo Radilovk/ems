@@ -200,15 +200,29 @@
 .end method
 
 .method public rhythm()Ljava/lang/String;
-    .registers 3
+    .registers 2
 
     .prologue
     .line 107
+    const/4 v0, 0x3
+
+    invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->rhythm(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public rhythm(I)Ljava/lang/String;
+    .registers 8
+
+    .prologue
+    const/4 v2, 0x1
+
+    .line 112
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->mode:I
 
-    const/4 v1, 0x1
-
-    if-ne v0, v1, :cond_27
+    if-ne v0, v2, :cond_2a
 
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -220,9 +234,13 @@
 
     move-result-object v0
 
-    invoke-static {}, Lcom/isaigu/gymapp/bodytech/DwModel;->waveCycle()F
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
 
-    move-result v1
+    invoke-static {v1, p1}, Lcom/isaigu/gymapp/bodytech/DwModel;->cycle(II)D
+
+    move-result-wide v2
+
+    double-to-float v1, v2
 
     invoke-static {v1}, Lcom/isaigu/gymapp/bodytech/DwModel;->fmt(F)Ljava/lang/String;
 
@@ -242,33 +260,123 @@
 
     move-result-object v0
 
-    .line 109
-    :goto_26
+    .line 115
+    :goto_29
     return-object v0
 
-    .line 108
-    :cond_27
+    .line 113
+    :cond_2a
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->mode:I
 
     const/4 v1, 0x2
 
-    if-eq v0, v1, :cond_33
+    if-ne v0, v1, :cond_54
 
-    iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->offS:F
+    if-gt p1, v2, :cond_34
 
-    const/4 v1, 0x0
-
-    cmpg-float v0, v0, v1
-
-    if-gtz v0, :cond_36
-
-    :cond_33
     const-string v0, "\u043d\u0435\u043f\u0440\u0435\u043a\u044a\u0441\u043d\u0430\u0442 \u0440\u0438\u0442\u044a\u043c"
 
-    goto :goto_26
+    goto :goto_29
 
-    .line 109
-    :cond_36
+    :cond_34
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "\u043f\u043e "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const/high16 v1, 0x40c00000    # 6.0f
+
+    invoke-static {v1}, Lcom/isaigu/gymapp/bodytech/DwModel;->fmt(F)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " \u0441 \u043d\u0430 \u0437\u043e\u043d\u0430, \u0440\u0435\u0434\u0443\u0432\u0430\u0442 \u0441\u0435"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_29
+
+    .line 114
+    :cond_54
+    iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->cue:Z
+
+    if-eqz v0, :cond_8d
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->onS:F
+
+    invoke-static {v1}, Lcom/isaigu/gymapp/bodytech/DwModel;->fmt(F)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " \u0441 \u0441\u0442\u044f\u0433\u0430\u043d\u0435 \u00b7 "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->offS:F
+
+    invoke-static {v1}, Lcom/isaigu/gymapp/bodytech/DwModel;->fmt(F)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " \u0441 \u043f\u043e\u0447\u0438\u0432\u043a\u0430"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    if-le p1, v2, :cond_8a
+
+    const-string v0, " \u00b7 \u0437\u043e\u043d\u0438\u0442\u0435 \u0441\u0435 \u0440\u0435\u0434\u0443\u0432\u0430\u0442"
+
+    :goto_81
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_29
+
+    :cond_8a
+    const-string v0, ""
+
+    goto :goto_81
+
+    .line 115
+    :cond_8d
+    if-gt p1, v2, :cond_ba
+
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -309,7 +417,63 @@
 
     move-result-object v0
 
-    goto :goto_26
+    goto/16 :goto_29
+
+    .line 116
+    :cond_ba
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->onS:F
+
+    invoke-static {v1}, Lcom/isaigu/gymapp/bodytech/DwModel;->fmt(F)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " \u0441 \u043d\u0430 \u0437\u043e\u043d\u0430 \u00b7 \u043f\u043e\u0447\u0438\u0432\u043a\u0430 "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
+
+    invoke-static {v1, p1}, Lcom/isaigu/gymapp/bodytech/DwModel;->cycle(II)D
+
+    move-result-wide v2
+
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->onS:F
+
+    float-to-double v4, v1
+
+    sub-double/2addr v2, v4
+
+    double-to-float v1, v2
+
+    invoke-static {v1}, Lcom/isaigu/gymapp/bodytech/DwModel;->fmt(F)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " \u0441"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto/16 :goto_29
 .end method
 
 .method public spec()Ljava/lang/String;

@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "branding" / "deepwave"
 SRC = ROOT / "branding" / "report" / "session-report.html"
 KEYS = ("female_front", "female_back", "male_front", "male_back")
-TOP, BOTTOM = 0.275, 0.735          # share of the figure's height: above the navel … below the knee
+TOP, BOTTOM = 0.235, 0.735          # share of the figure's height: the lower ribs (the whole abdomen) … below the knee
 ROLES = {"#0B2348": "L", "#FFFFFF": "L", "#D61F8C": "A", "#00AEEF": "W"}
 
 

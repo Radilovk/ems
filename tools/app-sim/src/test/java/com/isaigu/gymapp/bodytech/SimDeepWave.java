@@ -40,6 +40,11 @@ public class SimDeepWave {
         s.go(DwScreen.GOAL);
         Ui.real(600);
         Ui.shot(Ui.root(act), "dw-2-goal-picked");
+        s.prog = DwModel.byId("shape");
+        s.go(DwScreen.GOAL);
+        Ui.real(600);
+        Ui.shot(Ui.root(act), "dw-2-goal-shape");
+        s.prog = DwModel.PROGRAMS[0];
         s.toZones();
         Ui.real(600);
         Ui.shot(Ui.root(act), "dw-3-zones");
@@ -50,7 +55,7 @@ public class SimDeepWave {
         s.run.cur = 2;
         s.run.elapsed = 9 * 60 + 12;
         s.run.phaseStart = 7 * 60;
-        for (int z = 0; z < DwModel.ZONES; z++) { s.run.level[z] = 34 + 9 * z; s.run.live[z] = 0.4f + 0.25f * z; }
+        for (int z = 0; z < DwModel.ZONES; z++) { s.run.level[z] = 34 + 9 * z; s.run.live[z] = DwModel.zoneFactor(DwModel.LIFT, z, s.run.zoneOn, 3); }
         s.go(DwScreen.RUN);
         Ui.real(900);
         Ui.shot(Ui.root(act), "dw-4-run");
@@ -65,6 +70,18 @@ public class SimDeepWave {
         Ui.shot(Ui.root(act), "dw-6-info");
         System.out.println("SIM sheet closed " + Ui.tap(top(), "✕"));
         Ui.real(800);
+        // shape, all three zones, the wave: the glutes' turn
+        s.prog = DwModel.byId("shape");
+        s.run.load(s.prog, 0);
+        s.run.mac = "C0:00:00:00:00:01";
+        s.run.state = DwRun.PAUSE;
+        s.run.cur = 3;
+        s.run.elapsed = 19 * 60 + 5;
+        s.run.phaseStart = 19 * 60;
+        for (int z = 0; z < DwModel.ZONES; z++) { s.run.level[z] = 30 + 8 * z; s.run.live[z] = DwModel.zoneFactor(DwModel.WAVE, z, s.run.zoneOn, 5); }
+        s.go(DwScreen.RUN);
+        Ui.real(600);
+        Ui.shot(Ui.root(act), "dw-4b-shape-wave");
         // after birth: the cue phase, the abdomen off
         s.prog = DwModel.PROGRAMS[5];
         s.run.load(s.prog, 0);
@@ -77,7 +94,7 @@ public class SimDeepWave {
         s.run.cur = 1;
         s.run.elapsed = 3 * 60 + 3;
         s.run.phaseStart = 3 * 60;
-        for (int z = 0; z < DwModel.ZONES; z++) { s.run.level[z] = 28 + 6 * z; s.run.live[z] = 0.8f; }
+        for (int z = 0; z < DwModel.ZONES; z++) { s.run.level[z] = 28 + 6 * z; s.run.live[z] = DwModel.zoneFactor(DwModel.HOLD, z, s.run.zoneOn, 3); }
         s.go(DwScreen.RUN);
         s.run.handler.removeCallbacksAndMessages(null);
         Ui.real(600);
@@ -104,7 +121,7 @@ public class SimDeepWave {
         s.run.cur = 2;
         s.run.elapsed = 9 * 60 + 12;
         s.run.phaseStart = 7 * 60;
-        for (int z = 0; z < DwModel.ZONES; z++) { s.run.level[z] = 34 + 9 * z; s.run.live[z] = 0.4f + 0.25f * z; }
+        for (int z = 0; z < DwModel.ZONES; z++) { s.run.level[z] = 34 + 9 * z; s.run.live[z] = DwModel.zoneFactor(DwModel.LIFT, z, s.run.zoneOn, 3); }
         s.go(DwScreen.RUN);
         Ui.real(600);
         Ui.shot(Ui.root(act), "dw-l4-run");

@@ -102,11 +102,18 @@ public final class DwModel {
             return c + " · " + burstHz + " Hz × " + burstMs + " ms";
         }
 
-        /** "6 с стягане / 12 с почивка", "вълна от коляното нагоре", "непрекъснато" */
+        /** The rhythm in words for the info sheet (zones unknown): every zone on. */
         public String rhythm() {
-            if (mode == WAVE_UP) return "вълна от коляното нагоре · " + fmt(waveCycle()) + " с";
-            if (mode == STEADY || offS <= 0) return "непрекъснат ритъм";
-            return fmt(onS) + " с работа · " + fmt(offS) + " с почивка";
+            return rhythm(ZONES);
+        }
+
+        /** The rhythm in words with n zones taking turns. */
+        public String rhythm(int n) {
+            if (mode == WAVE_UP) return "вълна от коляното нагоре · " + fmt((float) cycle(id, n)) + " с";
+            if (mode == STEADY) return n <= 1 ? "непрекъснат ритъм" : "по " + fmt(BLOCK_S) + " с на зона, редуват се";
+            if (cue) return fmt(onS) + " с стягане · " + fmt(offS) + " с почивка" + (n > 1 ? " · зоните се редуват" : "");
+            return n <= 1 ? fmt(onS) + " с работа · " + fmt(offS) + " с почивка"
+                    : fmt(onS) + " с на зона · почивка " + fmt((float) (cycle(id, n) - onS)) + " с";
         }
     }
 
@@ -128,16 +135,17 @@ public final class DwModel {
                     1000, 500, 6, 4, 0, 0, 4, STEADY, 6, C_WAKE, false),
             new Kind(FIRM, "Стягане",
                     "Ясно стягане и отпускане в ритъм — силно, но спокойно.",
-                    "1 kHz на пакети по 2 ms (Aussie, оптимумът на комфорта при Ward): плътно, гладко съкращение в "
-                            + "ритъм 4 / 4 с — много повторения, тонус и издръжливост на влакната (тип IIa), "
-                            + "повтарящо се опъване на фасцията и кожата над мускула.",
+                    "1 kHz на пакети по 2 ms (Aussie, оптимумът на комфорта при Ward): плътно, гладко съкращение по "
+                            + "4 с на зона, зоните се редуват — много повторения, тонус и издръжливост на влакната "
+                            + "(тип IIa), повтарящо се опъване на фасцията и кожата над мускула.",
                     1000, 500, 50, 2, 4, 4, 1, TOGETHER, 8, C_FIRM, false),
             new Kind(LIFT, "Лифт",
                     "Дълбоко, силно задържано стягане — най-много, колкото се търпи спокойно.",
                     "1 kHz на пакети по 4 ms (Aussie, най-голямата сила при Ward), 50 пакета в секунда — пълно "
                             + "(тетанично) съкращение. Токът включва и бързите влакна тип II от първата секунда, "
                             + "без тежест за ставите — те дават плътността и формата и първи намаляват с възрастта. "
-                            + "6 с задържане, 12 с почивка: влакната се възстановяват и всяко съкращение е пълно.",
+                            + "6 с задържане на зона, после следващата — всяка почива поне 12 с: влакната се "
+                            + "възстановяват и всяко съкращение е пълно.",
                     1000, 500, 50, 4, 6, 12, 1.5f, TOGETHER, 8, C_LIFT, false),
             new Kind(WAVE, "Вълна",
                     "Стягане, което тръгва от бедрата и се качва към корема — като вълна.",
@@ -161,8 +169,9 @@ public final class DwModel {
             new Kind(HOLD, "Тазово дъно · задържане",
                     "Стягане отдолу и навътре, задържано. Клиентката стяга заедно с импулса.",
                     "20 пакета в секунда, 8 с задържане / 10 с почивка — ритъмът на бавните влакна, които са ~70 % "
-                            + "от тазовото дъно. Корем и седалище се стягат и мускулите на тазовото дъно се включват "
-                            + "заедно с тях (ко-активация); съзнателното стягане в такт с импулса е най-ефективното.",
+                            + "от тазовото дъно. Коремът или седалището (редуват се) се стяга и мускулите на тазовото дъно "
+                            + "се включват заедно с него (ко-активация); съзнателното стягане в такт с импулса е "
+                            + "най-ефективното.",
                     1000, 500, 20, 4, 8, 10, 1.5f, TOGETHER, 6, C_PELVIC, true),
             new Kind(QUICK, "Тазово дъно · бързи",
                     "Кратки бързи стягания. Клиентката стяга заедно с всяко.",
@@ -180,14 +189,42 @@ public final class DwModel {
         return KIND[id < 0 ? 0 : (id >= KINDS ? KINDS - 1 : id)];
     }
 
-    // ------------------------------------------------------------------ the wave
+    // ------------------------------------------------------------------ one zone at a time
 
-    /** A zone squeezes {@link Kind#onS} s, the next starts this much later; the last one is followed by a rest. */
-    public static final float WAVE_STEP = 2f, WAVE_REST = 4.5f;
+    /*
+     * Owner (1.1.647): the zones never work at the same moment. The bodytech suit has no galvanic isolation: two
+     * channels on together leak into each other's electrodes (the owner felt it on a person — docs/xems-bodytech.md
+     * «Pulse slots»), and the Aussie carrier is on for the whole burst (1 kHz, 500 µs phases = no gap), so bursts that
+     * start together overlap all the time — the slots that keep plain EMS pulses apart cannot work here. So the zones
+     * take turns, from the knee up (thighs → glutes → abdomen), with a gap between two of them; a zone that rests is
+     * switched off on the suit (SEL off). Docs: docs/xems-deep-wave.md «One zone at a time».
+     */
 
+    /** Between the end of one zone and the start of the next: nothing on (≥ 2 runner ticks; the BLE frames settle). */
+    public static final float GAP_S = 0.5f;
+    /** Steady kinds with more zones: each zone this long (ramps inside), then the next. */
+    public static final float BLOCK_S = 6f, BLOCK_RAMP = 1f;
+    /** The wave: after the last zone, everything rests this long. */
+    public static final float WAVE_REST = 4.5f;
+
+    /** One rotation of n zones, seconds (cue kinds: one cycle of the kind — a zone per cycle). */
+    public static double cycle(int kind, int n) {
+        Kind k = kind(kind);
+        if (n < 1) n = 1;
+        switch (k.mode) {
+            case STEADY:
+                return n == 1 ? BLOCK_S : n * (BLOCK_S + GAP_S);
+            case WAVE_UP:
+                return n * (k.onS + GAP_S) + WAVE_REST;
+            default:
+                if (k.cue) return k.onS + k.offS;
+                return Math.max(n * (k.onS + GAP_S), k.onS + k.offS);
+        }
+    }
+
+    /** The wave's cycle with every zone on. */
     public static float waveCycle() {
-        Kind k = KIND[WAVE];
-        return WAVE_STEP * (ZONES - 1) + k.onS + WAVE_REST;
+        return (float) cycle(WAVE, ZONES);
     }
 
     // ------------------------------------------------------------------ the programs
@@ -297,7 +334,7 @@ public final class DwModel {
                     "Форма, а не просто по-малко килограми; стягане след отслабване.", C_FIRM, G_SHAPE,
                     ALL, ALL, 10, 48, "2 пъти седмично",
                     SEX_ANY, false,
-                    "Трите зони работят заедно: първо стягане в ритъм (тонус, плътност), после силен лифт, накрая "
+                    "Трите зони работят на смени, от коляното нагоре: първо стягане в ритъм (тонус, плътност), после силен лифт, накрая "
                             + "вълна от коляното нагоре. Силата на всяка зона е отделна — избирателно точно там, "
                             + "където трябва, без обема, който дава тежката тренировка на бедрата.",
                     "Тонус и сила от електростимулация: доказани. Оформянето е резултат от по-плътния мускул и по-малко "
@@ -362,7 +399,7 @@ public final class DwModel {
                     "Отпуснато тазово дъно, след раждане, след 40, при спорт с подскоци.", 0xFFB56BFF, G_CORE,
                     z(true, true, false), z(true, true, true), 12, 48, "2–3 пъти седмично",
                     SEX_ANY, false,
-                    "Корем и седалище се стягат в ритъма на тазовото дъно: дълги задържания за бавните влакна и "
+                    "Коремът и седалището се редуват в ритъма на тазовото дъно: дълги задържания за бавните влакна и "
                             + "кратки бързи стягания за рефлекса. Клиентът стяга „отдолу и навътре“ заедно с всеки "
                             + "импулс — на екрана се вижда кога (СТЕГНИ / ОТПУСНИ).",
                     "Тренировката на тазовото дъно е доказаната първа стъпка; електростимулацията помага повече, когато "
@@ -415,27 +452,49 @@ public final class DwModel {
     }
 
     /**
-     * Strength factor 0..1 of zone z at second t of a phase of kind k. Every phase starts with a soft ramp of its own
-     * (steady kinds) or begins with the first ON (rhythmic ones: each ON has its own ramp). The wave lights the
-     * zones from the knee up, {@link #WAVE_STEP} apart, then rests.
+     * Strength factor 0..1 of the u-th of n zones taking turns (u in {@link #WAVE_ORDER} order among the zones that
+     * are on) at second t of a phase of kind k. Never two zones above 0 at once (test). One zone: the kind's own
+     * rhythm (steady = a soft ramp, then on).
+     * <ul>
+     * <li>rhythmic (FIRM, LIFT): zone after zone, each its ON, a {@link #GAP_S} between; the round is stretched to
+     * the kind's ON + OFF so each zone rests at least its OFF;</li>
+     * <li>pelvic (cue): the kind's own cycle, one zone per cycle (the client's squeeze keeps its rhythm);</li>
+     * <li>wave: zone after zone from the knee up, then {@link #WAVE_REST};</li>
+     * <li>steady: blocks of {@link #BLOCK_S} per zone with soft edges.</li>
+     * </ul>
      */
-    public static float factor(int kind, int z, double t) {
+    public static float factor(int kind, int u, int n, double t) {
         Kind k = kind(kind);
-        if (t < 0) return 0f;
+        if (t < 0 || n < 1 || u < 0 || u >= n) return 0f;
+        double cyc = cycle(kind, n);
         switch (k.mode) {
             case STEADY:
-                return k.rampS > 0 && t < k.rampS ? (float) (t / k.rampS) : 1f;
-            case WAVE_UP: {
-                double c = t % waveCycle();
-                int order = 0;
-                for (int i = 0; i < WAVE_ORDER.length; i++) if (WAVE_ORDER[i] == z) order = i;
-                return pulse(k.onS, k.rampS, c - order * WAVE_STEP);
-            }
-            default: {
-                double c = t % (k.onS + k.offS);
-                return pulse(k.onS, k.rampS, c);
-            }
+                if (n == 1) return k.rampS > 0 && t < k.rampS ? (float) (t / k.rampS) : 1f;
+                return pulse(BLOCK_S, BLOCK_RAMP, t % cyc - u * (BLOCK_S + GAP_S));
+            case WAVE_UP:
+                return pulse(k.onS, k.rampS, t % cyc - u * (k.onS + GAP_S));
+            default:
+                if (k.cue) return ((long) (t / cyc)) % n == u ? pulse(k.onS, k.rampS, t % cyc) : 0f;
+                return pulse(k.onS, k.rampS, t % cyc - u * (k.onS + GAP_S));
         }
+    }
+
+    /** {@link #factor(int, int, int, double)} for zone z, the zones on[] taking turns. */
+    public static float zoneFactor(int kind, int z, boolean[] on, double t) {
+        int u = -1, n = 0;
+        for (int w : WAVE_ORDER) {
+            if (!on[w]) continue;
+            if (w == z) u = n;
+            n++;
+        }
+        return u < 0 ? 0f : factor(kind, u, n, t);
+    }
+
+    /** Zones on in on[]. */
+    public static int count(boolean[] on) {
+        int n = 0;
+        for (boolean b : on) if (b) n++;
+        return n;
     }
 
     /** The cue for the client in a pelvic phase: true = squeeze now (rising or holding). */

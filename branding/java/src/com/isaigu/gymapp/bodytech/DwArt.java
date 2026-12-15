@@ -414,7 +414,8 @@ final class DwArt {
         private final FigureLook.Hold hold = new FigureLook.Hold(this, new Relook(this));
         private Source source;
         private ZoneTap tap;
-        boolean pills = true;
+        /** Name / level pills on the zones: off (owner, 1.1.656 — the colour shows the zone, the cards name it). */
+        boolean pills = false;
 
         interface ZoneTap {
             void onZone(int z);

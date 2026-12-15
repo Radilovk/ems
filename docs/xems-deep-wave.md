@@ -233,6 +233,10 @@ coloured copy. A single zone (men) is one 220 dp tile, not a band across the col
 card was removed (owner: noise). No gradient buttons anywhere in Deep Wave: accents are solid, the current step
 is a quiet outlined chip, a chosen tile is an even tint with a 1.5 dp line.
 
+### No labels on the figures (owner, 1.1.656)
+The zones on the figures carry no name / level pills (`DwArt.Body.pills = false`): the colour shows the zone,
+the cards beside it name it and hold its level.
+
 ## Evidence (what the texts may claim)
 
 | Claim | Status | Source |

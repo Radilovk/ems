@@ -216,6 +216,14 @@ stretched abdomen after pregnancy / weight loss = **flat** (or **mama** when pos
   holes filled, the abdomen mirror-symmetric about its own axis, soft edges. The relief now comes from the figure's
   own light on both materials (anthracite: shade 0.28 + 1.75 × brightness, sheen from 0.42).
 
+### Run screen: no stretched controls (owner, 1.1.653)
+Free height is never filled by blowing up buttons. Zone cards are compact (name | − 52 dp · level · + 52 dp, meter
+below). The space goes to content:
+- **«Ритъм сега»** (`DwArt.Rhythm`) — a lane per working zone: the envelope ahead in the zone colour, the "now" line,
+  the past dimmed; caption = what works now / which zone follows and when; legend chips ↑ / задържане / ↓ / почивка.
+- **«Как се усеща?»** (one or two zones) — the client's word in one tap: Слабо = +2 steps, Силно = −3 steps,
+  Приятно = this level is kept for next time (`DwRun.keepAll`); the line on the right says what changed.
+
 ## Evidence (what the texts may claim)
 
 | Claim | Status | Source |

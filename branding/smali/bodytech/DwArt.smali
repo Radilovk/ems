@@ -9,6 +9,7 @@
         Lcom/isaigu/gymapp/bodytech/DwArt$Strip;,
         Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;,
         Lcom/isaigu/gymapp/bodytech/DwArt$Meter;,
+        Lcom/isaigu/gymapp/bodytech/DwArt$Rhythm;,
         Lcom/isaigu/gymapp/bodytech/DwArt$Ring;,
         Lcom/isaigu/gymapp/bodytech/DwArt$Body;,
         Lcom/isaigu/gymapp/bodytech/DwArt$Source;,
@@ -467,7 +468,7 @@
     .registers 7
 
     .prologue
-    .line 1190
+    .line 1401
     const-wide v0, 0x3fd322d0e5604189L    # 0.299
 
     invoke-static {p0}, Landroid/graphics/Color;->red(I)I
@@ -506,7 +507,7 @@
 
     div-double/2addr v0, v2
 
-    .line 1191
+    .line 1402
     const-wide v2, 0x3fe3d70a3d70a3d7L    # 0.62
 
     cmpl-double v0, v0, v2

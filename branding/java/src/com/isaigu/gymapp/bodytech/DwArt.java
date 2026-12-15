@@ -939,6 +939,217 @@ final class DwArt {
     // ================================================================ meter
 
     /** A zone's strength now: the track, the level's share of 99 and, inside it, the envelope (live). */
+    /**
+     * "Ритъм сега" (owner, 1.1.653): the run's live rhythm — one lane per zone that is on (abdomen, glutes, thighs,
+     * top-down), each the zone's envelope over one rotation of the zones (3 s past, the rest ahead; 10–45 s) in the
+     * client's colour, a "now" line with a dot on each curve; the line above names the zone working now and the next
+     * one ("следва Седалище след 3 с"). Ahead of the phase's end the curve fades. Fed every runner tick by DwScreen,
+     * moves smoothly between ticks while the run runs.
+     */
+    static final class Rhythm extends View {
+        static final float PAST_S = 3f;
+        private final android.graphics.RectF chip = new android.graphics.RectF();
+        private final Theme th;
+        private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint txt = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Path path = new Path();
+        int kind = -1;
+        final boolean[] on = new boolean[DwModel.ZONES];
+        boolean smooth = true, running, female = true;
+        /** Seconds into the phase at {@link #setAt}; seconds left in it. */
+        double t, left = 1e9;
+        long setAt;
+
+        Rhythm(Context c, Theme th) {
+            super(c);
+            this.th = th;
+            line.setStyle(Paint.Style.STROKE);
+            line.setStrokeCap(Paint.Cap.ROUND);
+            line.setStrokeJoin(Paint.Join.ROUND);
+            txt.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+        }
+
+        void set(int kind, boolean[] zoneOn, boolean smooth, double t, double left, boolean running, boolean female) {
+            this.kind = kind;
+            System.arraycopy(zoneOn, 0, on, 0, on.length);
+            this.smooth = smooth;
+            this.t = t;
+            this.left = left;
+            this.running = running;
+            this.female = female;
+            setAt = SystemClock.uptimeMillis();
+            invalidate();
+        }
+
+        private float f(int z, double tt) {
+            if (tt < 0) return 0f;
+            return DwModel.zoneFactor(kind, z, on, tt, smooth);
+        }
+
+        static String num(double v) {
+            double r = Math.round(v * 10) / 10.0;
+            return r == Math.floor(r) ? String.valueOf((long) r) : String.valueOf(r).replace('.', ',');
+        }
+
+        /** The zone working at tt (−1 = none). */
+        private int working(double tt) {
+            int best = -1;
+            float bv = 0.05f;
+            for (int z = 0; z < DwModel.ZONES; z++) {
+                if (!on[z]) continue;
+                float v = f(z, tt);
+                if (v > bv) {
+                    bv = v;
+                    best = z;
+                }
+            }
+            return best;
+        }
+
+        /** The line above the lanes: now and next. */
+        private String caption(double now) {
+            int cur = working(now);
+            int n = 0;
+            for (boolean b : on) if (b) n++;
+            double lim = Math.min(left, 60);
+            for (double d = 0.1; d < lim; d += 0.1) {
+                int w = working(now + d);
+                if (w != cur) {
+                    int s = (int) Math.ceil(d);
+                    if (w < 0) return cur >= 0 ? DwModel.ZONE[cur] + " стяга · още " + s + " с" : "";
+                    if (n == 1 || cur < 0) return (cur < 0 ? "почивка · " : "") + "следващо стягане след " + s + " с";
+                    return DwModel.ZONE[cur] + " · следва " + DwModel.ZONE[w].toLowerCase() + " след " + s + " с";
+                }
+            }
+            return cur >= 0 ? DwModel.ZONE[cur] + " работи" : "почивка";
+        }
+
+        @Override
+        protected void onDraw(Canvas c) {
+            if (kind < 0) return;
+            float d = getResources().getDisplayMetrics().density;
+            int w = getWidth(), h = getHeight();
+            double now = t + (running ? (SystemClock.uptimeMillis() - setAt) / 1000.0 : 0);
+            double leftNow = left - (now - t);
+            int n = 0;
+            for (boolean b : on) if (b) n++;
+            // the window: one whole rotation of the zones and a bit, 10–45 s
+            double cyc = n > 0 ? DwModel.cycle(kind, n, smooth) : 12;
+            final float WINDOW_S = (float) Math.max(10, Math.min(45, cyc * 1.15 + PAST_S));
+            // header: the title, and now / next (under it when both do not fit on one line)
+            txt.setTextAlign(Paint.Align.LEFT);
+            txt.setTextSize(13 * d);
+            txt.setColor(th.muted);
+            c.drawText("Ритъм сега", 0, 14 * d, txt);
+            float titleW = txt.measureText("Ритъм сега");
+            String cap = caption(now);
+            txt.setTypeface(Typeface.DEFAULT);
+            txt.setColor(th.text);
+            boolean two = titleW + 16 * d + txt.measureText(cap) > w;
+            txt.setTextAlign(two ? Paint.Align.LEFT : Paint.Align.RIGHT);
+            c.drawText(cap, two ? 0 : w, (two ? 33 : 14) * d, txt);
+            txt.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+            if (n == 0) return;
+            float top = (two ? 46 : 28) * d, labelW = 0;
+            txt.setTextSize(11 * d);
+            for (int z = 0; z < DwModel.ZONES; z++) if (on[z]) labelW = Math.max(labelW, txt.measureText(DwModel.ZONE[z]));
+            float x0 = labelW + 10 * d, x1 = w;
+            // the envelope's numbers under the lanes when there is room for them
+            float legendH = 40 * d;
+            boolean legend = (h - top) / n > 70 * d + legendH / n;
+            float laneH = Math.min((h - top - (legend ? legendH : 0)) / n, (n == 1 ? 220 : 120) * d);
+            float gap = 8 * d;
+            float nowX = x0 + (x1 - x0) * (PAST_S / WINDOW_S);
+            float endX = (float) (nowX + (x1 - x0) * (leftNow / WINDOW_S));
+            int col = Body.zoneColor(female, 1f);
+            int lane = 0;
+            for (int z = 0; z < DwModel.ZONES; z++) {
+                if (!on[z]) continue;
+                float ly = top + lane * laneH, base = ly + laneH - gap / 2, peak = ly + gap / 2 + 2 * d;
+                // the lane's floor
+                line.setStrokeWidth(1 * d);
+                line.setColor(th.stroke);
+                c.drawLine(x0, base, x1, base, line);
+                txt.setTextAlign(Paint.Align.LEFT);
+                txt.setColor(th.muted);
+                c.drawText(DwModel.ZONE[z], 0, base - 3 * d, txt);
+                // the envelope over the window
+                int steps = 140;
+                path.reset();
+                path.moveTo(x0, base);
+                float nowY = base;
+                for (int i = 0; i <= steps; i++) {
+                    float x = x0 + (x1 - x0) * i / steps;
+                    double tt = now - PAST_S + WINDOW_S * i / (double) steps;
+                    float v = f(z, tt);
+                    float y = base - (base - peak) * v;
+                    path.lineTo(x, y);
+                }
+                float v0 = f(z, now);
+                nowY = base - (base - peak) * v0;
+                path.lineTo(x1, base);
+                path.close();
+                fill.setShader(new LinearGradient(0, peak, 0, base, alpha(col, 0x70), alpha(col, 0x08), Shader.TileMode.CLAMP));
+                c.drawPath(path, fill);
+                fill.setShader(null);
+                // the outline (the path without its closing edges)
+                path.reset();
+                for (int i = 0; i <= steps; i++) {
+                    float x = x0 + (x1 - x0) * i / steps;
+                    double tt = now - PAST_S + WINDOW_S * i / (double) steps;
+                    float y = base - (base - peak) * f(z, tt);
+                    if (i == 0) path.moveTo(x, y);
+                    else path.lineTo(x, y);
+                }
+                line.setStrokeWidth(2 * d);
+                line.setColor(col);
+                c.drawPath(path, line);
+                // the dot at "now"
+                fill.setColor(alpha(col, 0x55));
+                c.drawCircle(nowX, nowY, 7 * d * (0.6f + 0.4f * v0), fill);
+                fill.setColor(0xFFFFFFFF);
+                c.drawCircle(nowX, nowY, 3 * d, fill);
+                lane++;
+            }
+            // past: dimmed; after the phase's end: faded
+            fill.setColor(alpha(0xFF000000, 0x40));
+            c.drawRect(x0, top, nowX, top + laneH * n, fill);
+            if (endX < x1) {
+                fill.setColor(alpha(0xFF000000, 0x80));
+                c.drawRect(Math.max(nowX, endX), top, x1, top + laneH * n, fill);
+            }
+            line.setStrokeWidth(1.5f * d);
+            line.setColor(alpha(th.text, 0x99));
+            c.drawLine(nowX, top - 4 * d, nowX, top + laneH * n, line);
+            if (legend) {
+                float[] e = DwModel.env(kind, smooth);
+                double rest = Math.max(0, cyc - DwModel.on(e));
+                String[] parts = {"↑ " + num(e[0]) + " с", "задържане " + num(e[1]) + " с", "↓ " + num(e[2]) + " с",
+                        "почивка " + num(rest) + " с"};
+                txt.setTextSize(12 * d);
+                txt.setTypeface(Typeface.DEFAULT);
+                float tw = 0;
+                for (String p : parts) tw += txt.measureText(p) + 20 * d + 8 * d;
+                float sc = Math.min(1f, (w + 8 * d) / tw);
+                txt.setTextSize(12 * d * sc);
+                float x = 0, cy = top + laneH * n + legendH / 2 + 4 * d;
+                for (int i = 0; i < parts.length; i++) {
+                    float pw = txt.measureText(parts[i]) + 20 * d * sc;
+                    chip.set(x, cy - 13 * d, x + pw, cy + 13 * d);
+                    fill.setColor(i == 3 ? alpha(th.text, 0x10) : alpha(col, 0x22));
+                    c.drawRoundRect(chip, 13 * d, 13 * d, fill);
+                    txt.setTextAlign(Paint.Align.CENTER);
+                    txt.setColor(i == 3 ? th.muted : th.text);
+                    c.drawText(parts[i], chip.centerX(), cy + 4 * d * sc, txt);
+                    x += pw + 8 * d * sc;
+                }
+                txt.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+            }
+            if (running && isShown()) postInvalidateOnAnimation();
+        }
+    }
+
     static final class Meter extends View {
         private final Theme th;
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);

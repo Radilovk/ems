@@ -197,6 +197,11 @@ final class DwRun implements Runnable {
         for (int z = 0; z < DwModel.ZONES; z++) if (zoneOn[z]) adjust(z, dir);
     }
 
+    /** The levels now are the client's for this kind of phase (the "Приятно" of the feel card). */
+    void keepAll() {
+        for (int z = 0; z < DwModel.ZONES; z++) if (zoneOn[z]) remember(z);
+    }
+
     private void remember(int z) {
         if (cur < 0) return;
         int k = prog.ph[cur].kind;

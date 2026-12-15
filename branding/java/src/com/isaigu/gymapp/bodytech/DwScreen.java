@@ -112,6 +112,7 @@ public final class DwScreen {
     // views
     LinearLayout header;
     LinearLayout steps;
+    DwArt.Rhythm rhythm;
     FrameLayout content;
     LinearLayout footer;
     TextView suitChip;
@@ -352,6 +353,7 @@ public final class DwScreen {
         body = null;
         ring = null;
         strip = null;
+        rhythm = null;
         tvLeft = tvTotal = tvPhase = tvSpec = tvFeel = tvCue = null;
         pauseBtn = stopBtn = null;
         hint = null;
@@ -1134,10 +1136,26 @@ public final class DwScreen {
         for (int z = 0; z < DwModel.ZONES; z++) {
             View zc = zoneControl(z);
             if (!prog.allowed[z]) continue;      // built (the updater keeps its views) but not shown
-            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(-1, 0, 1f);
+            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(-1, -2);
             if (shownZ > 0) l.topMargin = dp(10);
             shownZ++;
             right.addView(zc, l);
+        }
+        // the space under the zones: the live rhythm (owner, 1.1.653), not stretched keys
+        LinearLayout rc = XemsUi.vertical(a);
+        rc.setPadding(dp(16), dp(12), dp(16), dp(10));
+        rc.setBackground(XemsUi.rounded(th.card, dp(18), th.stroke, dp(1)));
+        rhythm = new DwArt.Rhythm(a, th);
+        rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
+        LinearLayout.LayoutParams rcl = new LinearLayout.LayoutParams(-1, 0, 1f);
+        rcl.topMargin = dp(10);
+        right.addView(rc, rcl);
+        // one or two zones leave room for the client's word: one tap turns it into the strength (owner, 1.1.653)
+        feelLine = null;
+        if (shownZ <= 2) {
+            LinearLayout.LayoutParams fl = new LinearLayout.LayoutParams(-1, -2);
+            fl.topMargin = dp(10);
+            right.addView(feelCard(), fl);
         }
         LinearLayout all = XemsUi.horizontal(a);
         all.setGravity(Gravity.CENTER_VERTICAL);
@@ -1194,28 +1212,73 @@ public final class DwScreen {
         names.setOnClickListener(new Click(this, A_ZONE, z));
         shownOn[z] = -1;
         top.addView(names, new LinearLayout.LayoutParams(0, -2, 1f));
-        tvLevel[z] = XemsUi.text(a, "", 30, th.text, true);
-        tvLevel[z].setMinWidth(dp(70));
-        tvLevel[z].setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
-        top.addView(tvLevel[z]);
+        // owner, 1.1.653: keys of the kit's size in one row with the level, never stretched to fill the column
+        LinearLayout btns = XemsUi.horizontal(a);
+        btns.setGravity(Gravity.CENTER_VERTICAL);
+        btns.addView(stepBtn("−", z, -1), new LinearLayout.LayoutParams(dp(52), dp(52)));
+        tvLevel[z] = XemsUi.text(a, "", 28, th.text, true);
+        tvLevel[z].setGravity(Gravity.CENTER);
+        btns.addView(tvLevel[z], new LinearLayout.LayoutParams(dp(84), -2));
+        btns.addView(stepBtn("+", z, 1), new LinearLayout.LayoutParams(dp(52), dp(52)));
+        top.addView(btns);
+        zoneBtns[z] = btns;
         c.addView(top);
         meter[z] = new DwArt.Meter(a, th);
-        LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(-1, dp(8));
-        ml.topMargin = dp(6);
-        ml.bottomMargin = dp(8);
+        LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(-1, dp(6));
+        ml.topMargin = dp(8);
         c.addView(meter[z], ml);
-        LinearLayout btns = XemsUi.horizontal(a);
-        btns.addView(stepBtn("−", z, -1), new LinearLayout.LayoutParams(0, -1, 1f));
-        LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(0, -1, 1f);
-        pl.leftMargin = dp(10);
-        btns.addView(stepBtn("+", z, 1), pl);
-        c.addView(btns, new LinearLayout.LayoutParams(-1, 0, 1f));
-        zoneBtns[z] = btns;
         return c;
     }
 
+    TextView feelLine;
+
+    /** "Как се усеща?" — Слабо (+2 steps), Приятно (this level is kept for next time), Силно (−3 steps: back off more). */
+    View feelCard() {
+        LinearLayout c = XemsUi.vertical(a);
+        c.setPadding(dp(16), dp(12), dp(16), dp(12));
+        c.setBackground(XemsUi.rounded(th.card, dp(18), th.stroke, dp(1)));
+        LinearLayout top = XemsUi.horizontal(a);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.addView(XemsUi.text(a, "Как се усеща?", 13, th.muted, true), new LinearLayout.LayoutParams(0, -2, 1f));
+        feelLine = XemsUi.text(a, "по думите на клиента", 12, th.hint, false);
+        top.addView(feelLine);
+        c.addView(top);
+        LinearLayout r = XemsUi.horizontal(a);
+        String[] l = {"Слабо", "Приятно", "Силно"};
+        int[] col = {DwArt.CYAN, th.go, DwArt.MAGENTA};
+        for (int i = 0; i < 3; i++) {
+            TextView p = pill(l[i], false, col[i]);
+            p.setGravity(Gravity.CENTER);
+            p.setOnClickListener(new Click(this, A_FEEL, i));
+            LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(0, dp(44), 1f);
+            if (i > 0) pl.leftMargin = dp(8);
+            r.addView(p, pl);
+        }
+        LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-1, -2);
+        rl.topMargin = dp(10);
+        c.addView(r, rl);
+        return c;
+    }
+
+    void feel(int which) {
+        if (run.state != DwRun.RUN && run.state != DwRun.PAUSE) return;
+        int before = 0, after = 0, n = 0;
+        for (int z = 0; z < DwModel.ZONES; z++) if (run.zoneOn[z]) { before += run.level[z]; n++; }
+        if (which == 0) for (int i = 0; i < 2; i++) run.adjustAll(1);
+        else if (which == 2) for (int i = 0; i < 3; i++) run.adjustAll(-1);
+        else run.keepAll();
+        for (int z = 0; z < DwModel.ZONES; z++) if (run.zoneOn[z]) after += run.level[z];
+        int d = n > 0 ? Math.round((after - before) / (float) n) : 0;
+        if (feelLine != null) {
+            feelLine.setText(which == 1 ? "✓ силата е запомнена за следващия път"
+                    : (which == 0 ? "Слабо → " : "Силно → ") + (d > 0 ? "+" : "") + d + " %");
+            feelLine.setTextColor(which == 1 ? th.go : th.text);
+        }
+        updateRun();
+    }
+
     TextView stepBtn(String s, int z, int dir) {
-        TextView b = XemsUi.text(a, s, 26, dir > 0 ? 0xFFFFFFFF : th.text, true);
+        TextView b = XemsUi.text(a, s, 24, dir > 0 ? 0xFFFFFFFF : th.text, true);
         b.setGravity(Gravity.CENTER);
         b.setIncludeFontPadding(false);
         b.setBackground(dir > 0 ? gradient(dp(14), DwArt.CYAN, DwArt.mix(DwArt.CYAN, DwArt.MAGENTA, 0.55f))
@@ -1258,6 +1321,10 @@ public final class DwScreen {
         tvPhase.setTextColor(DwArt.mix(k.color, th.text, th.dark ? 0.25f : 0.35f));
         tvSpec.setText("още " + clock(run.phaseLeft()) + "  ·  " + k.rhythm(run.zoneCount(), run.smooth) + "  ·  " + k.spec());
         tvFeel.setText(k.feel);
+        if (rhythm != null) {
+            rhythm.set(k.id, run.zoneOn, run.smooth, Math.max(0, run.inPhase()), run.phaseLeft(),
+                    run.state == DwRun.RUN && run.cur >= 0, female);
+        }
         if (k.cue && run.state == DwRun.RUN && run.cur >= 0) {
             boolean sq = DwModel.squeeze(k.id, run.inPhase(), run.smooth);
             tvCue.setText((sq ? "СТЕГНИ  " : "ОТПУСНИ  ") + DwModel.cueLeft(k.id, run.inPhase(), run.smooth));
@@ -1281,8 +1348,8 @@ public final class DwScreen {
                 zoneBtns[z].setVisibility(on ? View.VISIBLE : View.GONE);
                 meter[z].setVisibility(on ? View.VISIBLE : View.GONE);
                 LinearLayout.LayoutParams zl = (LinearLayout.LayoutParams) zoneCard[z].getLayoutParams();
-                zl.height = on ? 0 : -2;
-                zl.weight = on ? 1f : 0f;
+                zl.height = -2;
+                zl.weight = 0f;
                 zoneCard[z].setLayoutParams(zl);
                 zoneSub[z].setText(on ? DwRun.channels(z) : (can ? "изключена · докосни, за да я включиш"
                         : (prog.allowed[z] ? "няма канал" : "не е в тази програма")));
@@ -1416,7 +1483,7 @@ public final class DwScreen {
     static final int A_CLOSE = 1, A_INFO = 2, A_STEP = 3, A_CLIENT = 4, A_GUEST = 5, A_LETTER = 6, A_PROG = 7,
             A_PROG_INFO = 8, A_NEXT = 9, A_ZONE = 10, A_START = 11, A_PAUSE = 12, A_RESUME = 13, A_SKIP = 14,
             A_STOP = 15, A_CONTRA_LIST = 16, A_CONTRA_HIT = 17, A_PP = 18, A_CS = 19, A_TRAINING = 21,
-            A_AGAIN = 22, A_CONTRA_OK = 23;
+            A_AGAIN = 22, A_CONTRA_OK = 23, A_FEEL = 25;
 
     void act(int what, int arg, View v) {
         XemsUi.haptic(v);
@@ -1523,6 +1590,9 @@ public final class DwScreen {
                 } catch (Throwable t) {
                     XemsGuard.report("DwScreen.training", t);
                 }
+                break;
+            case A_FEEL:
+                feel(arg);
                 break;
             case A_AGAIN:
                 run.load(prog, uid);

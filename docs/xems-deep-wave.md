@@ -237,6 +237,12 @@ is a quiet outlined chip, a chosen tile is an even tint with a 1.5 dp line.
 The zones on the figures carry no name / level pills (`DwArt.Body.pills = false`): the colour shows the zone,
 the cards beside it name it and hold its level.
 
+### A ground with depth (owner, 1.1.657)
+Not a flat black / flat navy: `DwArt.Body.halo` lays, before each figure, a soft elliptic lift of light around the
+body (glass: cool grey-blue ~11 %; anthracite: lighter navy ~17 %) and, behind each chosen zone, a faint breath of
+the zone colour (stronger with the envelope). Every halo fades out inside the view (radii clamped to its edges —
+a cut light draws a hard line).
+
 ## Evidence (what the texts may claim)
 
 | Claim | Status | Source |

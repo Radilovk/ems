@@ -597,6 +597,31 @@ final class DwArt {
             return o;
         }
 
+        private final Paint haloPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Matrix haloM = new android.graphics.Matrix();
+        private android.graphics.RadialGradient haloG;
+        private int haloCol;
+
+        /** An elliptic soft light (colour → clear) centred at cx, cy with radii rx, ry. */
+        private void halo(Canvas c, float cx, float cy, float rx, float ry, int col) {
+            // fades out inside the view: a light cut by its edge would draw a hard line
+            rx = Math.min(rx, Math.min(cx, getWidth() - cx));
+            ry = Math.min(ry, Math.min(cy, getHeight() - cy));
+            if (rx <= 0 || ry <= 0 || (col >>> 24) == 0) return;
+            if (haloG == null || haloCol != col) {
+                haloG = new android.graphics.RadialGradient(0, 0, 1f, new int[]{col, alpha(col, (col >>> 24) / 2), 0},
+                        new float[]{0f, 0.45f, 1f}, android.graphics.Shader.TileMode.CLAMP);
+                haloCol = col;
+            }
+            haloM.setScale(rx, ry);
+            haloM.postTranslate(cx, cy);
+            haloG.setLocalMatrix(haloM);
+            haloPaint.setShader(haloG);
+            r.set(cx - rx, cy - ry, cx + rx, cy + ry);
+            c.drawOval(r, haloPaint);
+            haloPaint.setShader(null);
+        }
+
         /** Where the image-px box {@code b} lands in the view, the figure drawn at {@code d} with scale {@code s}. */
         private RectF at(RectF d, float s, Rect b) {
             zd.set(d.left + b.left * s, d.top + b.top * s, d.left + b.right * s, d.top + b.bottom * s);
@@ -679,6 +704,18 @@ final class DwArt {
                 fy[i] = y0;
                 fs[i] = s;
                 dst.set(x0, y0, x0 + dw, y0 + dh);
+                // the ground under the figure is not flat (owner, 1.1.657): a soft lift of light around the body and,
+                // behind a chosen zone, a faint breath of its colour — drawn first, the figure lies on it
+                boolean glassLook = look == FigureLook.GLASS;
+                halo(c, x0 + dw / 2f, y0 + dh * 0.48f, dw * 0.95f, dh * 0.56f,
+                        glassLook ? 0x1C9CC4EC : 0x2C4D86C8);
+                for (int z = 0; z < DwModel.ZONES; z++) {
+                    if (f.box[z] == null || !st.on[z] || st.locked[z]) continue;
+                    RectF zb = at(dst, s, f.box[z]);
+                    float rz = Math.max(zb.width(), zb.height()) * 0.95f;
+                    int a8 = (int) ((glassLook ? 0x22 : 0x2A) * (0.65f + 0.35f * st.live[z]));
+                    halo(c, zb.centerX(), zb.centerY(), rz * 1.15f, rz, alpha(zoneColor(female, st.live[z]), a8));
+                }
                 paint.setXfermode(null);
                 paint.setShader(null);
                 paint.setColorFilter(null);

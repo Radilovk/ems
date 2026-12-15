@@ -370,6 +370,12 @@ final class DwArt {
             final Bitmap[] mask = new Bitmap[DwModel.ZONES];
             final Bitmap[] glow = new Bitmap[DwModel.ZONES];
             final Rect[] box = new Rect[DwModel.ZONES];
+            /**
+             * Per zone, in its box: the glass's own light as grey (× the zone colour at draw time — the hue exact,
+             * the relief kept) and its sheen (white), alpha = the zone's coverage (owner, 1.1.650).
+             */
+            final Bitmap[] shade = new Bitmap[DwModel.ZONES];
+            final Bitmap[] sheen = new Bitmap[DwModel.ZONES];
             final Rect[] gbox = new Rect[DwModel.ZONES];
             /** Zone + 1 of each idx pixel (hit test), the map's width. */
             byte[] map;
@@ -489,6 +495,7 @@ final class DwArt {
                     f.mask[z] = alphaBitmap(cut(cov[z], w, b), b.width(), b.height());
                     byte[] gc = cut(cov[z], w, g);
                     f.glow[z] = alphaBitmap(blur(gc, g.width(), g.height(), rad), g.width(), g.height());
+                    light(f, z, cov[z], w);
                 }
             } catch (Throwable t) {
                 com.isaigu.gymapp.widget.XemsGuard.report("DwArt.body", t);
@@ -503,6 +510,36 @@ final class DwArt {
             if (r == 3 || r == 10) return DwModel.THIGHS;
             return -1;
         }
+
+        /** The glass's light under zone z (art and idx have one size): its grey shade and its sheen. */
+        static void light(Fig f, int z, byte[] cov, int w) {
+            Rect b = f.box[z];
+            if (f.art.getWidth() != w) return;
+            int bw = b.width(), bh = b.height();
+            int[] px = new int[bw * bh];
+            f.art.getPixels(px, 0, bw, b.left, b.top, bw, bh);
+            int[] sh = new int[bw * bh];
+            int[] sn = new int[bw * bh];
+            for (int y = 0; y < bh; y++) {
+                for (int x = 0; x < bw; x++) {
+                    int i = y * bw + x;
+                    int c = cov[(b.top + y) * w + b.left + x] & 0xFF;
+                    int p = px[i];
+                    float lum = Math.max((p >> 16) & 0xFF, Math.max((p >> 8) & 0xFF, p & 0xFF)) / 255f;
+                    int g = (int) (255 * Math.max(0f, Math.min(1f, SHADE_0 + SHADE_K * lum)));
+                    float s = Math.max(0f, lum - SHEEN_FROM) * SHEEN_K;
+                    sh[i] = c << 24 | g << 16 | g << 8 | g;
+                    sn[i] = ((int) (c * Math.min(1f, s))) << 24 | 0xFFFFFF;
+                }
+            }
+            f.shade[z] = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888);
+            f.shade[z].setPixels(sh, 0, bw, 0, 0, bw, bh);
+            f.sheen[z] = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888);
+            f.sheen[z].setPixels(sn, 0, bw, 0, 0, bw, bh);
+        }
+
+        /** Grey of a zone pixel = SHADE_0 + SHADE_K × the glass's brightness; the sheen starts at SHEEN_FROM. */
+        static final float SHADE_0 = 0.10f, SHADE_K = 1.12f, SHEEN_FROM = 0.62f, SHEEN_K = 0.55f;
 
         /** The part {@code b} of a w-wide coverage map. */
         static byte[] cut(byte[] a, int w, Rect b) {
@@ -608,11 +645,22 @@ final class DwArt {
                     if (!st.on[z]) continue;
                     float lv = st.live[z];
                     int col = zoneColor(female, lv);
-                    // the zone itself: tinted, the muscle's shading kept (screen), stronger with the envelope
-                    int base = (int) (90 + 140 * lv);
-                    tint(c, f.mask[z], at(dst, s, f.box[z]), alpha(col, base), PorterDuff.Mode.SCREEN);
-                    // the soft glow around it
-                    if (lv > 0.02f) tint(c, f.glow[z], at(dst, s, f.gbox[z]), alpha(col, (int) (40 + 140 * lv)), PorterDuff.Mode.SCREEN);
+                    // the zone itself (owner, 1.1.650): the glass's own light × the colour — the hue exact, every
+                    // muscle line and sheen kept — over the glass, stronger with the envelope
+                    int k = (int) (255 * (0.62f + 0.36f * lv));
+                    RectF zr = at(dst, s, f.box[z]);
+                    if (f.shade[z] != null) {
+                        paint.setColorFilter(new android.graphics.PorterDuffColorFilter(col | 0xFF000000, PorterDuff.Mode.MULTIPLY));
+                        paint.setAlpha(k);
+                        c.drawBitmap(f.shade[z], null, zr, paint);
+                        paint.setColorFilter(null);
+                        c.drawBitmap(f.sheen[z], null, zr, paint);
+                        paint.setAlpha(255);
+                    } else {
+                        tint(c, f.mask[z], zr, alpha(col, k), PorterDuff.Mode.SCREEN);
+                    }
+                    // a soft glow around it, by the level
+                    tint(c, f.glow[z], at(dst, s, f.gbox[z]), alpha(col, (int) (30 + 110 * lv)), PorterDuff.Mode.SCREEN);
                     // the rising band of light
                     if (st.flow) {
                         flow(c, f.mask[z], at(dst, s, f.box[z]), dst, col, now, lv);

@@ -5,7 +5,11 @@ assets/xems/deepwave/:
   path data the app draws itself (bodytech/DwArt.Logo): crisp at any size, letters in the theme's colour, the waves
   can move. Line 1 "vb x y w h", then "<role> <d>" (L letters, A arcs, W waves); absolute M L C Q Z only.
 - <sex>_<side>-art.webp / -idx.webp — the report's full-size body figures, head to toe (owner, 1.1.649: the whole
-  figure, not the hips band) (branding/report/session-report.html art-/fig-<key>): idx R = suit channel + 1 (2 abdomen, 3 front thigh,
+  figure, not the hips band) (branding/report/session-report.html art-/fig-<key>). The art is re-made in Deep Wave's
+  own material (owner, 1.1.650): fine slate-blue glass — the report's shading as its light, the muscles' forms and
+  the fine separations kept as relief (grooves a touch deeper, ridges a thin cool light), a sheen on the brightest
+  planes, a hair-thin fresnel edge instead of an outline, the background faintly through the dark parts, a very faint
+  halo. The zones are coloured on top at runtime (DwArt.Body: the glass's own grey light × the client's colour).: idx R = suit channel + 1 (2 abdomen, 3 front thigh,
   9 glutes, 10 back thigh), B = coverage; R nearest, never blended.
 Run after the logo or the report's figures change.
 """
@@ -17,6 +21,7 @@ import io
 import re
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,13 +56,73 @@ def grab(html: str, kind: str, key: str) -> Image.Image:
     return Image.open(io.BytesIO(base64.b64decode(m.group(1))))
 
 
+# the glass (owner, 1.1.650): colours of the light ramp, relief and edge strengths
+GLASS = dict(
+    deep=(9, 26, 54), mid=(40, 78, 124), high=(118, 160, 204), top=(196, 224, 246),
+    groove=0.55, ridge=0.42, fres=0.32, glow=0.10, alpha=0.80,
+)
+
+
+def blur(a: np.ndarray, r: float) -> np.ndarray:
+    """Separable gaussian blur, sigma r, edges clamped (numpy only)."""
+    n = int(3 * r + 1)
+    k = np.exp(-0.5 * (np.arange(-n, n + 1) / r) ** 2)
+    k /= k.sum()
+    p = np.pad(a, ((n, n), (n, n)), mode="edge")
+    t = np.zeros((p.shape[0], a.shape[1]))
+    for i, w in enumerate(k):
+        t += w * p[:, i:i + a.shape[1]]
+    o = np.zeros(a.shape)
+    for i, w in enumerate(k):
+        o += w * t[i:i + a.shape[0], :]
+    return o
+
+
+def ramp(x: np.ndarray, stops) -> np.ndarray:
+    x = np.clip(x, 0, 1)
+    out = np.zeros(x.shape + (3,))
+    for (p0, c0), (p1, c1) in zip(stops, stops[1:]):
+        m = (x >= p0) & (x <= p1)
+        t = ((x - p0) / max(1e-6, p1 - p0))[..., None]
+        out[m] = ((np.array(c0) * (1 - t) + np.array(c1) * t) / 255)[m]
+    return out
+
+
+def glass(art: Image.Image) -> Image.Image:
+    """The report's figure (grey shading) → Deep Wave's glass figure (RGBA, translucent)."""
+    p = GLASS
+    a = np.asarray(art, dtype=float) / 255
+    al = a[..., 3]
+    lum = a[..., :3].mean(2)
+    lo, hi = np.percentile(lum[al > 0.8], [2, 99.6])
+    lum = np.clip((lum - lo) / (hi - lo), 0, 1) * al
+    form = blur(lum, 7)                         # the broad light
+    musc = blur(lum, 1.2) - form                # the muscles' forms
+    fine = lum - blur(lum, 1.6)                 # the fine separations
+    shade = np.clip(0.18 + 0.95 * form + 0.9 * musc, 0, 1)
+    rgb = ramp(shade, [(0, p["deep"]), (0.45, p["mid"]), (0.8, p["high"]), (1, p["top"])])
+    groove = np.clip(-fine * 3.2, 0, 1)[..., None]
+    ridge = np.clip(fine * 3.0, 0, 1)[..., None]
+    rgb = rgb * (1 - p["groove"] * groove) + np.array([0.80, 0.92, 1.0]) * p["ridge"] * ridge
+    spec = np.clip((lum - 0.82) / 0.18, 0, 1)[..., None] ** 1.5
+    rgb = rgb + np.array([0.75, 0.9, 1.0]) * 0.22 * spec
+    edge = np.clip((al - blur(al, 1.4)) * 2.0, 0, 1)
+    rgb = rgb + np.array([0.55, 0.88, 1.0]) * p["fres"] * edge[..., None]
+    alpha = al * np.clip(p["alpha"] + 0.18 * shade + edge * 0.5, 0, 1)
+    halo = np.clip(blur(al, 9) - al, 0, 1) * p["glow"]
+    out = np.zeros(a.shape)
+    out[..., :3] = np.where((al < 0.02)[..., None], np.array([0.35, 0.8, 1.0]), np.clip(rgb, 0, 1))
+    out[..., 3] = np.maximum(alpha, halo)
+    return Image.fromarray((out * 255 + 0.5).astype(np.uint8), "RGBA")
+
+
 def figures() -> None:
     html = SRC.read_text(encoding="utf-8")
     for key in KEYS:
         art = grab(html, "art", key).convert("RGBA")
         idx = grab(html, "fig", key).convert("RGB")
         box = (0, round(art.height * TOP), art.width, round(art.height * BOTTOM))
-        art.crop(box).save(OUT / f"{key}-art.webp", "WEBP", quality=90, method=6)
+        glass(art.crop(box)).save(OUT / f"{key}-art.webp", "WEBP", quality=92, method=6)
         # only Deep Wave's zones stay in the map (the rest of the body is plain art): a smaller asset
         keep = ZONE_R
         px = idx.load()

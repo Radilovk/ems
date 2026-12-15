@@ -35,6 +35,10 @@
 
 .field mw:I
 
+.field final shade:[Landroid/graphics/Bitmap;
+
+.field final sheen:[Landroid/graphics/Bitmap;
+
 
 # direct methods
 .method constructor <init>()V
@@ -61,17 +65,27 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$Fig;->box:[Landroid/graphics/Rect;
 
-    .line 373
+    .line 377
+    new-array v0, v1, [Landroid/graphics/Bitmap;
+
+    iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$Fig;->shade:[Landroid/graphics/Bitmap;
+
+    .line 378
+    new-array v0, v1, [Landroid/graphics/Bitmap;
+
+    iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$Fig;->sheen:[Landroid/graphics/Bitmap;
+
+    .line 379
     new-array v0, v1, [Landroid/graphics/Rect;
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$Fig;->gbox:[Landroid/graphics/Rect;
 
-    .line 377
+    .line 383
     new-array v0, v1, [F
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$Fig;->cx:[F
 
-    .line 378
+    .line 384
     new-array v0, v1, [F
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$Fig;->cy:[F

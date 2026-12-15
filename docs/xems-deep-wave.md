@@ -175,6 +175,15 @@ stretched abdomen after pregnancy / weight loss = **flat** (or **mama** when pos
   report and card use (`AutoViews.bodyHeat`): a woman's violet → magenta pink, a man's blue → cyan; brighter while
   the zone works. The zone toggles, % pills and zone meters take the same colour (`DwScreen.zoneCol`). The phase
   colours (ring, strip, cue) stay the program's own.
+- **Material: fine glass (owner, 1.1.650).** The anthracite figure read heavy (the darkest thing on a dark page, a
+  "statue"). `gen-deepwave-assets.py` re-makes the report art as mid slate-blue glass (not too light): the report's
+  shading as its light, three scales kept — the broad form, the muscles' forms, the fine separations (grooves a
+  touch deeper, ridges a thin cool light) — a sheen on the brightest planes, a hair-thin fresnel edge instead of an
+  outline, the background faintly through the dark parts, a very faint halo. A zone = the glass's own grey light ×
+  the client's colour (`DwArt.Body.light`: shade 0.10 + 1.12 × brightness, MULTIPLY colour filter) + its sheen, at
+  62–98 % by the envelope, plus a soft glow: the hue stays the focus board's, every muscle line stays visible.
+  Light theme: the same glass (deep blue on the light page). Mock-ups of the six materials considered: anthracite,
+  pearl, cyber glass, satin silver, liquid chrome, frosted glass.
 - **GOAL:** body preview (front + back, zones glow while the preview cycles) + phase strip | 2 × 4 program cards
   (glyph, name, brand tag, result, zones, minutes, course progress). Hint: course step / rest.
 - **ZONES:** body (tap a zone) | 3 zone toggles (channels, last level) · postpartum card · safety card ·

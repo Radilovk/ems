@@ -304,3 +304,9 @@ no spot fat reduction; drainage of a lymphoedema is not a Deep Wave claim (medic
 Owner: the shine was too white. Only the glare changed (`gen-deepwave-assets.py`, `glass()`): the top of the ramp is
 bluer (`top` 140,176,216), the specular add is off, and the ridge is dimmed only where the shading is at its top
 (the glare streaks). The relief, the muscle lines and the outline are as before. The same art is used by Focus.
+
+### 1.1.670 — smooth glass (owner's own retouch as the reference)
+The glass no longer carries the source art's pen hatching: the shading is taken at blur 1.3 (was 0.8), the lines are
+the muscle separations only (`blur 0.9 − blur 2.6`, groove 0.45, ridge 0.22), and the ramp is a deeper, more
+saturated blue (`deep` 8,20,46 · `mid` 38,72,120 · `high` 104,146,198). The look is smooth, like rubber or clay.
+The muscles' volume and their separations stay. Focus uses the same art.

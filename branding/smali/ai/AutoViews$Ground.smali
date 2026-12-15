@@ -97,13 +97,13 @@
     .line 929
     int-to-float v4, v6
 
-    const v5, 0x3ef0a3d7    # 0.47f
+    const/high16 v5, 0x3f000000    # 0.5f
 
     mul-float v10, v4, v5
 
     int-to-float v4, v7
 
-    const/high16 v5, 0x3f000000    # 0.5f
+    const v5, 0x3f051eb8    # 0.52f
 
     mul-float v11, v4, v5
 
@@ -135,7 +135,7 @@
     move v5, v4
 
     :goto_39
-    if-ge v5, v7, :cond_ca
+    if-ge v5, v7, :cond_b9
 
     .line 933
     int-to-float v4, v5
@@ -167,7 +167,7 @@
     const/4 v4, 0x0
 
     :goto_50
-    if-ge v4, v6, :cond_c5
+    if-ge v4, v6, :cond_b5
 
     .line 936
     int-to-float v0, v4
@@ -214,14 +214,6 @@
 
     const-wide/high16 v24, 0x3ff0000000000000L    # 1.0
 
-    const-wide v26, 0x3fc3333333333333L    # 0.15
-
-    sub-double v20, v20, v26
-
-    const-wide v26, 0x3feb333333333333L    # 0.85
-
-    div-double v20, v20, v26
-
     move-wide/from16 v0, v24
 
     move-wide/from16 v2, v20
@@ -264,8 +256,6 @@
 
     move-wide/from16 v22, v0
 
-    mul-double v22, v22, v20
-
     mul-double v20, v20, v22
 
     invoke-static/range {v20 .. v21}, Ljava/lang/Math;->round(D)J
@@ -290,15 +280,15 @@
     goto :goto_50
 
     .line 932
-    :cond_c5
+    :cond_b5
     add-int/lit8 v4, v5, 0x1
 
     move v5, v4
 
-    goto/16 :goto_39
+    goto :goto_39
 
     .line 943
-    :cond_ca
+    :cond_b9
     sget-object v4, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
     move-object/from16 v0, v16

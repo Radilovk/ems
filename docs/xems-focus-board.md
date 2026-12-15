@@ -223,3 +223,5 @@ layouts), so it lies under the cards, the session row and the cycle bar and is n
 in the core (d < 0.15), then a squared smoothstep fall to zero at d = 1, before the panel's edges; rendered at ¼ size
 and drawn with bitmap filtering + dither. Glass `0xB8000000`, anthracite `0x584D86C8` (dark theme). `BodyHeat.ground`
 → the panel is invalidated when the material changes.
+1.1.664 (owner: spread it further sideways, gentler): radii 50 % × 52 % of the panel and one smoothstep fall from
+the centre (d = 0) to the panel's sides (d = 1), not squared — the widest, gentlest spread that still ends at zero.

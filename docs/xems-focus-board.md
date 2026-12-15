@@ -212,3 +212,14 @@ Not a round pool: `BodyHeat.softRect` — a 96×96 field (colour × an edge fade
 the outer 24 %), drawn stretched over the whole view (the figures' rectangle). Full in the middle, fading to nothing
 at the edges. Glass: `0xF0000000` (deep dark); anthracite: `0x604D86C8` (soft light, dark theme only). No per-figure
 halos any more.
+
+### The ground: one soft spot on the whole panel (owner, 1.1.663)
+1.1.662's field was a failure (owner): drawn inside `BodyHeat`, so it was cut by that view's box (under the session
+row, above the cycle bar, beside the card columns) — straight hard edges; its shape was a product of two 1-D fades
+(rectangular iso-lines, corners); the fall took only the outer 24 % (an abrupt rim); the glass peak 0xF0 read as a
+black box. Now `AutoViews.Ground` is a layer of the panel's own background (`LayerDrawable(glass, Ground)` in both
+layouts), so it lies under the cards, the session row and the cycle bar and is never clipped. Shape: a superellipse
+(p = 2.6 — between an oval and the figures' rectangle, no corners), radii 47 % × 50 % of the panel; profile: full only
+in the core (d < 0.15), then a squared smoothstep fall to zero at d = 1, before the panel's edges; rendered at ¼ size
+and drawn with bitmap filtering + dither. Glass `0xB8000000`, anthracite `0x584D86C8` (dark theme). `BodyHeat.ground`
+→ the panel is invalidated when the material changes.

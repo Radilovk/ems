@@ -47,64 +47,64 @@
     .prologue
     const/4 v2, 0x1
 
-    .line 3082
+    .line 3086
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
-
-    .line 3069
-    new-instance v0, Landroid/graphics/Paint;
-
-    invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
-
-    iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->bar:Landroid/graphics/Paint;
-
-    .line 3070
-    new-instance v0, Landroid/graphics/Paint;
-
-    invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
-
-    iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->fill:Landroid/graphics/Paint;
-
-    .line 3071
-    new-instance v0, Landroid/graphics/Paint;
-
-    invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
-
-    iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->tick:Landroid/graphics/Paint;
-
-    .line 3072
-    new-instance v0, Landroid/graphics/Paint;
-
-    invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
-
-    iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->big:Landroid/graphics/Paint;
 
     .line 3073
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
-    iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->small:Landroid/graphics/Paint;
+    iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->bar:Landroid/graphics/Paint;
 
     .line 3074
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
-    iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->num:Landroid/graphics/Paint;
+    iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->fill:Landroid/graphics/Paint;
 
     .line 3075
+    new-instance v0, Landroid/graphics/Paint;
+
+    invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
+
+    iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->tick:Landroid/graphics/Paint;
+
+    .line 3076
+    new-instance v0, Landroid/graphics/Paint;
+
+    invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
+
+    iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->big:Landroid/graphics/Paint;
+
+    .line 3077
+    new-instance v0, Landroid/graphics/Paint;
+
+    invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
+
+    iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->small:Landroid/graphics/Paint;
+
+    .line 3078
+    new-instance v0, Landroid/graphics/Paint;
+
+    invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
+
+    iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->num:Landroid/graphics/Paint;
+
+    .line 3079
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->r:Landroid/graphics/RectF;
 
-    .line 3079
+    .line 3083
     const-string v0, ""
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->mode:Ljava/lang/String;
 
-    .line 3083
+    .line 3087
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->tick:Landroid/graphics/Paint;
 
     const/high16 v1, 0x3f800000    # 1.0f
@@ -117,7 +117,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 3084
+    .line 3088
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->big:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
@@ -128,7 +128,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 3085
+    .line 3089
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->big:Landroid/graphics/Paint;
 
     const/high16 v1, 0x41e00000    # 28.0f
@@ -139,48 +139,8 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 3086
-    iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->small:Landroid/graphics/Paint;
-
-    sget-object v1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
-
-    invoke-static {v1, v2}, Landroid/graphics/Typeface;->create(Landroid/graphics/Typeface;I)Landroid/graphics/Typeface;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
-
-    .line 3087
-    iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->small:Landroid/graphics/Paint;
-
-    const/high16 v1, 0x41400000    # 12.0f
-
-    invoke-static {p1, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->sp(Landroid/content/Context;F)F
-
-    move-result v1
-
-    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextSize(F)V
-
-    .line 3088
-    iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->small:Landroid/graphics/Paint;
-
-    const v1, 0x3da3d70a    # 0.08f
-
-    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setLetterSpacing(F)V
-
-    .line 3089
-    iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->num:Landroid/graphics/Paint;
-
-    const/high16 v1, 0x41200000    # 10.0f
-
-    invoke-static {p1, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->sp(Landroid/content/Context;F)F
-
-    move-result v1
-
-    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextSize(F)V
-
     .line 3090
-    iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->num:Landroid/graphics/Paint;
+    iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->small:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
 
@@ -191,13 +151,53 @@
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
     .line 3091
+    iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->small:Landroid/graphics/Paint;
+
+    const/high16 v1, 0x41400000    # 12.0f
+
+    invoke-static {p1, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->sp(Landroid/content/Context;F)F
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextSize(F)V
+
+    .line 3092
+    iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->small:Landroid/graphics/Paint;
+
+    const v1, 0x3da3d70a    # 0.08f
+
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setLetterSpacing(F)V
+
+    .line 3093
+    iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->num:Landroid/graphics/Paint;
+
+    const/high16 v1, 0x41200000    # 10.0f
+
+    invoke-static {p1, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->sp(Landroid/content/Context;F)F
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextSize(F)V
+
+    .line 3094
+    iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->num:Landroid/graphics/Paint;
+
+    sget-object v1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
+
+    invoke-static {v1, v2}, Landroid/graphics/Typeface;->create(Landroid/graphics/Typeface;I)Landroid/graphics/Typeface;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
+
+    .line 3095
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->num:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 3092
+    .line 3096
     const-string v0, "\u0412\u0440\u0435\u043c\u0435\u0442\u043e \u043d\u0430 \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430\u0442\u0430"
 
     const-string v1, "The training\'s time"
@@ -208,7 +208,7 @@
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 3093
+    .line 3097
     return-void
 .end method
 
@@ -216,13 +216,13 @@
     .registers 4
 
     .prologue
-    .line 3110
+    .line 3114
     div-int/lit8 v0, p0, 0x3c
 
-    .line 3111
+    .line 3115
     rem-int/lit8 v1, p0, 0x3c
 
-    .line 3112
+    .line 3116
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -270,12 +270,12 @@
     .prologue
     const/4 v2, 0x1
 
-    .line 3117
+    .line 3121
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
-    .line 3118
+    .line 3122
     sget-object v1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
 
     invoke-static {v1, v2}, Landroid/graphics/Typeface;->create(Landroid/graphics/Typeface;I)Landroid/graphics/Typeface;
@@ -284,7 +284,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 3119
+    .line 3123
     const/high16 v1, 0x41e00000    # 28.0f
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->sp(Landroid/content/Context;F)F
@@ -293,7 +293,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 3120
+    .line 3124
     const-string v1, "00:00"
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
@@ -313,38 +313,38 @@
     .registers 28
 
     .prologue
-    .line 3125
+    .line 3129
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->getContext()Landroid/content/Context;
 
     move-result-object v14
 
-    .line 3126
+    .line 3130
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->getWidth()I
 
     move-result v4
 
     int-to-float v15, v4
 
-    .line 3127
+    .line 3131
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->getHeight()I
 
     move-result v4
 
     int-to-float v4, v4
 
-    .line 3128
+    .line 3132
     const/4 v4, 0x0
 
     cmpg-float v4, v15, v4
 
     if-gtz v4, :cond_14
 
-    .line 3225
+    .line 3229
     :cond_13
     :goto_13
     return-void
 
-    .line 3131
+    .line 3135
     :cond_14
     const/high16 v4, 0x41400000    # 12.0f
 
@@ -356,7 +356,7 @@
 
     move/from16 v16, v0
 
-    .line 3132
+    .line 3136
     const/high16 v4, 0x41200000    # 10.0f
 
     invoke-static {v14, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -367,7 +367,7 @@
 
     move/from16 v17, v0
 
-    .line 3133
+    .line 3137
     const/high16 v4, 0x42280000    # 42.0f
 
     invoke-static {v14, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -378,14 +378,14 @@
 
     move/from16 v18, v0
 
-    .line 3134
+    .line 3138
     move-object/from16 v0, p0
 
     iget v0, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->full:I
 
     move/from16 v19, v0
 
-    .line 3135
+    .line 3139
     if-lez v19, :cond_33e
 
     const/4 v4, 0x0
@@ -416,7 +416,7 @@
 
     move v11, v4
 
-    .line 3136
+    .line 3140
     :goto_4e
     move-object/from16 v0, p0
 
@@ -440,7 +440,7 @@
 
     const/4 v4, 0x1
 
-    .line 3137
+    .line 3141
     :goto_63
     move-object/from16 v0, p0
 
@@ -450,13 +450,13 @@
 
     sget v10, Lcom/isaigu/gymapp/widget/XemsUi;->ACCENT:I
 
-    .line 3138
+    .line 3142
     :goto_6b
     const/high16 v5, 0x40000000    # 2.0f
 
     div-float v6, v15, v5
 
-    .line 3141
+    .line 3145
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->big:Landroid/graphics/Paint;
@@ -465,7 +465,7 @@
 
     invoke-virtual {v5, v7}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 3142
+    .line 3146
     move-object/from16 v0, p0
 
     iget-object v7, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->big:Landroid/graphics/Paint;
@@ -481,7 +481,7 @@
     :goto_84
     invoke-virtual {v7, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3143
+    .line 3147
     const/high16 v5, 0x41980000    # 19.0f
 
     invoke-static {v14, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -490,7 +490,7 @@
 
     int-to-float v5, v5
 
-    .line 3144
+    .line 3148
     move-object/from16 v0, p0
 
     iget-object v7, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->big:Landroid/graphics/Paint;
@@ -499,7 +499,7 @@
 
     move-result-object v7
 
-    .line 3145
+    .line 3149
     move-object/from16 v0, p0
 
     iget v8, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->done:I
@@ -528,7 +528,7 @@
 
     invoke-virtual {v0, v8, v6, v5, v7}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 3148
+    .line 3152
     move-object/from16 v0, p0
 
     iget-boolean v5, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->run:Z
@@ -545,7 +545,7 @@
 
     move-object v12, v5
 
-    .line 3150
+    .line 3154
     :goto_bf
     move-object/from16 v0, p0
 
@@ -557,7 +557,7 @@
 
     move v13, v5
 
-    .line 3151
+    .line 3155
     :goto_c8
     move-object/from16 v0, p0
 
@@ -567,7 +567,7 @@
 
     invoke-virtual {v5, v7}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 3152
+    .line 3156
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->small:Landroid/graphics/Paint;
@@ -586,7 +586,7 @@
 
     add-float v20, v5, v7
 
-    .line 3153
+    .line 3157
     const/high16 v5, 0x41b00000    # 22.0f
 
     invoke-static {v14, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -595,7 +595,7 @@
 
     int-to-float v5, v5
 
-    .line 3154
+    .line 3158
     add-float v7, v18, v17
 
     const/high16 v8, 0x41000000    # 8.0f
@@ -608,14 +608,14 @@
 
     add-float/2addr v7, v8
 
-    .line 3155
+    .line 3159
     const/high16 v8, 0x40000000    # 2.0f
 
     div-float v8, v20, v8
 
     sub-float v21, v6, v8
 
-    .line 3156
+    .line 3160
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->r:Landroid/graphics/RectF;
@@ -628,7 +628,7 @@
 
     invoke-virtual {v6, v0, v7, v8, v9}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 3157
+    .line 3161
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->bar:Landroid/graphics/Paint;
@@ -641,7 +641,7 @@
 
     invoke-virtual {v6, v8}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3158
+    .line 3162
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->r:Landroid/graphics/RectF;
@@ -666,7 +666,7 @@
 
     invoke-virtual {v0, v6, v8, v9, v1}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 3159
+    .line 3163
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->fill:Landroid/graphics/Paint;
@@ -675,14 +675,14 @@
 
     invoke-virtual {v6, v8}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 3160
+    .line 3164
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->fill:Landroid/graphics/Paint;
 
     invoke-virtual {v6, v13}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3161
+    .line 3165
     const/high16 v6, 0x41400000    # 12.0f
 
     invoke-static {v14, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -693,17 +693,17 @@
 
     add-float v22, v21, v6
 
-    .line 3162
+    .line 3166
     const/high16 v6, 0x40000000    # 2.0f
 
     div-float/2addr v5, v6
 
     add-float v23, v7, v5
 
-    .line 3163
+    .line 3167
     if-eqz v4, :cond_395
 
-    .line 3164
+    .line 3168
     const/high16 v4, 0x40200000    # 2.5f
 
     invoke-static {v14, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -714,7 +714,7 @@
 
     move/from16 v24, v0
 
-    .line 3165
+    .line 3169
     const/high16 v4, 0x41000000    # 8.0f
 
     invoke-static {v14, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -725,7 +725,7 @@
 
     move/from16 v25, v0
 
-    .line 3166
+    .line 3170
     const/high16 v4, 0x40800000    # 4.0f
 
     invoke-static {v14, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -768,7 +768,7 @@
 
     invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 3167
+    .line 3171
     const/high16 v4, 0x3f800000    # 1.0f
 
     invoke-static {v14, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -811,7 +811,7 @@
 
     invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 3171
+    .line 3175
     :goto_1af
     move-object/from16 v0, p0
 
@@ -819,7 +819,7 @@
 
     invoke-virtual {v4, v13}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3172
+    .line 3176
     const/high16 v4, 0x41b00000    # 22.0f
 
     invoke-static {v14, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -852,7 +852,7 @@
 
     invoke-virtual {v0, v12, v4, v5, v6}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 3173
+    .line 3177
     const/high16 v4, 0x41200000    # 10.0f
 
     invoke-static {v14, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -863,7 +863,7 @@
 
     sub-float v22, v21, v4
 
-    .line 3174
+    .line 3178
     add-float v4, v21, v20
 
     const/high16 v5, 0x41200000    # 10.0f
@@ -876,19 +876,19 @@
 
     add-float v20, v4, v5
 
-    .line 3178
+    .line 3182
     const/high16 v4, 0x40000000    # 2.0f
 
     mul-float v4, v4, v16
 
     sub-float/2addr v15, v4
 
-    .line 3179
+    .line 3183
     const/high16 v4, 0x40000000    # 2.0f
 
     div-float v21, v17, v4
 
-    .line 3180
+    .line 3184
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->r:Landroid/graphics/RectF;
@@ -903,7 +903,7 @@
 
     invoke-virtual {v4, v0, v1, v5, v6}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 3181
+    .line 3185
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->bar:Landroid/graphics/Paint;
@@ -918,7 +918,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3182
+    .line 3186
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->r:Landroid/graphics/RectF;
@@ -935,19 +935,19 @@
 
     invoke-virtual {v0, v4, v1, v2, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 3183
+    .line 3187
     mul-float v4, v15, v11
 
     add-float v23, v16, v4
 
-    .line 3184
+    .line 3188
     const/4 v4, 0x0
 
     cmpl-float v4, v11, v4
 
     if-lez v4, :cond_279
 
-    .line 3185
+    .line 3189
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->r:Landroid/graphics/RectF;
@@ -968,7 +968,7 @@
 
     invoke-virtual {v4, v0, v1, v5, v6}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 3186
+    .line 3190
     move-object/from16 v0, p0
 
     iget-object v12, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->fill:Landroid/graphics/Paint;
@@ -989,7 +989,7 @@
 
     const/16 v5, 0x73
 
-    .line 3187
+    .line 3191
     invoke-static {v10, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->alpha(II)I
 
     move-result v9
@@ -1000,10 +1000,10 @@
 
     invoke-direct/range {v4 .. v11}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
 
-    .line 3186
+    .line 3190
     invoke-virtual {v12, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 3188
+    .line 3192
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->r:Landroid/graphics/RectF;
@@ -1020,7 +1020,7 @@
 
     invoke-virtual {v0, v4, v1, v2, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 3189
+    .line 3193
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->fill:Landroid/graphics/Paint;
@@ -1029,7 +1029,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 3191
+    .line 3195
     :cond_279
     move-object/from16 v0, p0
 
@@ -1043,7 +1043,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 3192
+    .line 3196
     add-float v4, v18, v17
 
     const/high16 v5, 0x41500000    # 13.0f
@@ -1056,10 +1056,10 @@
 
     add-float v24, v4, v5
 
-    .line 3193
+    .line 3197
     div-int/lit8 v25, v19, 0x3c
 
-    .line 3194
+    .line 3198
     const/4 v4, 0x2
 
     move/from16 v0, v25
@@ -1072,7 +1072,7 @@
 
     if-gt v0, v4, :cond_3bb
 
-    .line 3195
+    .line 3199
     const/16 v4, 0x3c
 
     move/from16 v0, v25
@@ -1083,7 +1083,7 @@
 
     move v11, v4
 
-    .line 3196
+    .line 3200
     :goto_2a7
     move-object/from16 v0, p0
 
@@ -1093,7 +1093,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 3197
+    .line 3201
     const/4 v4, 0x1
 
     move v13, v4
@@ -1103,7 +1103,7 @@
 
     if-ge v13, v0, :cond_3bb
 
-    .line 3198
+    .line 3202
     int-to-float v4, v13
 
     const/high16 v5, 0x42700000    # 60.0f
@@ -1120,7 +1120,7 @@
 
     add-float v5, v16, v4
 
-    .line 3199
+    .line 3203
     rem-int v4, v13, v11
 
     if-nez v4, :cond_3af
@@ -1129,7 +1129,7 @@
 
     move v12, v4
 
-    .line 3200
+    .line 3204
     :goto_2c7
     move-object/from16 v0, p0
 
@@ -1148,7 +1148,7 @@
 
     invoke-virtual {v6, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3201
+    .line 3205
     const/high16 v4, 0x40000000    # 2.0f
 
     invoke-static {v14, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -1181,7 +1181,7 @@
 
     invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 3202
+    .line 3206
     if-eqz v12, :cond_339
 
     add-float v4, v16, v15
@@ -1208,7 +1208,7 @@
 
     if-lez v4, :cond_339
 
-    .line 3203
+    .line 3207
     :cond_30e
     move-object/from16 v0, p0
 
@@ -1223,7 +1223,7 @@
     :goto_318
     invoke-virtual {v6, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3204
+    .line 3208
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -1252,7 +1252,7 @@
 
     invoke-virtual {v0, v4, v5, v1, v6}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 3197
+    .line 3201
     :cond_339
     add-int/lit8 v4, v13, 0x1
 
@@ -1260,7 +1260,7 @@
 
     goto/16 :goto_2b2
 
-    .line 3135
+    .line 3139
     :cond_33e
     const/4 v4, 0x0
 
@@ -1268,13 +1268,13 @@
 
     goto/16 :goto_4e
 
-    .line 3136
+    .line 3140
     :cond_342
     const/4 v4, 0x0
 
     goto/16 :goto_63
 
-    .line 3137
+    .line 3141
     :cond_345
     if-eqz v4, :cond_354
 
@@ -1295,7 +1295,7 @@
 
     goto/16 :goto_6b
 
-    .line 3142
+    .line 3146
     :cond_358
     sget v5, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
 
@@ -1309,7 +1309,7 @@
 
     goto/16 :goto_84
 
-    .line 3148
+    .line 3152
     :cond_365
     if-eqz v4, :cond_372
 
@@ -1325,7 +1325,7 @@
 
     goto/16 :goto_bf
 
-    .line 3149
+    .line 3153
     :cond_372
     if-lez v19, :cond_385
 
@@ -1360,7 +1360,7 @@
 
     goto/16 :goto_bf
 
-    .line 3150
+    .line 3154
     :cond_390
     sget v5, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
@@ -1368,7 +1368,7 @@
 
     goto/16 :goto_c8
 
-    .line 3169
+    .line 3173
     :cond_395
     const/high16 v4, 0x40600000    # 3.5f
 
@@ -1392,7 +1392,7 @@
 
     goto/16 :goto_1af
 
-    .line 3195
+    .line 3199
     :cond_3ab
     const/4 v4, 0x5
 
@@ -1400,7 +1400,7 @@
 
     goto/16 :goto_2a7
 
-    .line 3199
+    .line 3203
     :cond_3af
     const/4 v4, 0x0
 
@@ -1408,23 +1408,23 @@
 
     goto/16 :goto_2c7
 
-    .line 3200
+    .line 3204
     :cond_3b3
     const/16 v4, 0x80
 
     goto/16 :goto_2d1
 
-    .line 3203
+    .line 3207
     :cond_3b7
     sget v4, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
     goto/16 :goto_318
 
-    .line 3208
+    .line 3212
     :cond_3bb
     if-lez v19, :cond_13
 
-    .line 3209
+    .line 3213
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->num:Landroid/graphics/Paint;
@@ -1433,7 +1433,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3210
+    .line 3214
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->num:Landroid/graphics/Paint;
@@ -1442,7 +1442,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 3211
+    .line 3215
     const-string v4, "0"
 
     move-object/from16 v0, p0
@@ -1457,7 +1457,7 @@
 
     invoke-virtual {v0, v4, v1, v2, v5}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 3212
+    .line 3216
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->num:Landroid/graphics/Paint;
@@ -1466,7 +1466,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 3213
+    .line 3217
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -1501,14 +1501,14 @@
 
     invoke-virtual {v0, v4, v5, v1, v6}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 3215
+    .line 3219
     move-object/from16 v0, p0
 
     iget-boolean v4, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->run:Z
 
     if-eqz v4, :cond_45c
 
-    .line 3216
+    .line 3220
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v4
@@ -1523,7 +1523,7 @@
 
     div-double/2addr v4, v6
 
-    .line 3217
+    .line 3221
     const-wide/high16 v6, 0x3fe0000000000000L    # 0.5
 
     const-wide/high16 v8, 0x3fe0000000000000L    # 0.5
@@ -1546,7 +1546,7 @@
 
     double-to-float v4, v4
 
-    .line 3218
+    .line 3222
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->fill:Landroid/graphics/Paint;
@@ -1567,7 +1567,7 @@
 
     invoke-virtual {v5, v6}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3219
+    .line 3223
     add-float v5, v18, v21
 
     const v6, 0x3f8ccccd    # 1.1f
@@ -1590,10 +1590,10 @@
 
     invoke-virtual {v0, v1, v5, v4, v6}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 3220
+    .line 3224
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->postInvalidateOnAnimation()V
 
-    .line 3222
+    .line 3226
     :cond_45c
     move-object/from16 v0, p0
 
@@ -1603,7 +1603,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3223
+    .line 3227
     add-float v4, v18, v21
 
     const v5, 0x3f0ccccd    # 0.55f
@@ -1629,7 +1629,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 3097
+    .line 3101
     iget-boolean v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->run:Z
 
     if-ne p1, v0, :cond_1a
@@ -1648,46 +1648,46 @@
 
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->mode:Ljava/lang/String;
 
-    .line 3098
+    .line 3102
     invoke-virtual {p5, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
     if-eqz v0, :cond_1a
 
-    .line 3107
+    .line 3111
     :goto_19
     return-void
 
-    .line 3101
+    .line 3105
     :cond_1a
     iput-boolean p1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->run:Z
 
-    .line 3102
+    .line 3106
     invoke-static {v1, p2}, Ljava/lang/Math;->max(II)I
 
     move-result v0
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->done:I
 
-    .line 3103
+    .line 3107
     invoke-static {v1, p3}, Ljava/lang/Math;->max(II)I
 
     move-result v0
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->left:I
 
-    .line 3104
+    .line 3108
     invoke-static {v1, p4}, Ljava/lang/Math;->max(II)I
 
     move-result v0
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->full:I
 
-    .line 3105
+    .line 3109
     iput-object p5, p0, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->mode:Ljava/lang/String;
 
-    .line 3106
+    .line 3110
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/FocusBoard$SessionBar;->invalidate()V
 
     goto :goto_19

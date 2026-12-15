@@ -65,96 +65,96 @@
 
     const/4 v2, 0x1
 
-    .line 1155
+    .line 1198
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1136
+    .line 1179
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->area:Landroid/graphics/Paint;
 
-    .line 1137
+    .line 1180
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->sep:Landroid/graphics/Paint;
 
-    .line 1138
+    .line 1181
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->now:Landroid/graphics/Paint;
 
-    .line 1139
+    .line 1182
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->txt:Landroid/graphics/Paint;
 
-    .line 1140
+    .line 1183
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->path:Landroid/graphics/Path;
 
-    .line 1141
+    .line 1184
     new-array v0, v1, [F
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hv:[F
 
-    .line 1142
+    .line 1185
     new-array v0, v1, [F
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->cv:[F
 
-    .line 1143
+    .line 1186
     new-array v0, v1, [I
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->phase:[I
 
-    .line 1145
+    .line 1188
     const/high16 v0, 0x3f800000    # 1.0f
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->totalS:F
 
-    .line 1146
+    .line 1189
     const/4 v0, 0x0
 
     new-array v0, v0, [Ljava/lang/String;
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->names:[Ljava/lang/String;
 
-    .line 1147
+    .line 1190
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrLine:Landroid/graphics/Paint;
 
-    .line 1148
+    .line 1191
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrPath:Landroid/graphics/Path;
 
-    .line 1149
+    .line 1192
     new-array v0, v1, [F
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrv:[F
 
-    .line 1152
+    .line 1195
     const/high16 v0, -0x40800000    # -1.0f
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrCapY:F
 
-    .line 1156
+    .line 1199
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->sep:Landroid/graphics/Paint;
 
     const/high16 v1, 0x3fc00000    # 1.5f
@@ -165,7 +165,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1157
+    .line 1200
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->now:Landroid/graphics/Paint;
 
     invoke-static {p0, v3}, Lcom/isaigu/gymapp/ai/AutoViews;->dp(Landroid/view/View;F)F
@@ -174,7 +174,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1158
+    .line 1201
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->txt:Landroid/graphics/Paint;
 
     const/high16 v1, 0x41400000    # 12.0f
@@ -185,19 +185,19 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 1159
+    .line 1202
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->txt:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setFakeBoldText(Z)V
 
-    .line 1160
+    .line 1203
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrLine:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1161
+    .line 1204
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrLine:Landroid/graphics/Paint;
 
     invoke-static {p0, v3}, Lcom/isaigu/gymapp/ai/AutoViews;->dp(Landroid/view/View;F)F
@@ -206,14 +206,14 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1162
+    .line 1205
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrLine:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 1163
+    .line 1206
     return-void
 .end method
 
@@ -230,14 +230,14 @@
     .prologue
     const/4 v4, 0x0
 
-    .line 1178
+    .line 1221
     invoke-static {v4, p3}, Ljava/lang/Math;->max(II)I
 
     move-result v0
 
     move v1, v0
 
-    .line 1179
+    .line 1222
     :goto_6
     add-int/lit8 v0, v1, 0x1
 
@@ -263,14 +263,14 @@
 
     if-gtz v0, :cond_21
 
-    .line 1180
+    .line 1223
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0
 
     goto :goto_6
 
-    .line 1182
+    .line 1225
     :cond_21
     return v1
 .end method
@@ -290,14 +290,14 @@
 
     const-wide/16 v2, 0x0
 
-    .line 1187
+    .line 1230
     invoke-interface {p0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, [F
 
-    .line 1188
+    .line 1231
     add-int/lit8 v1, p1, 0x1
 
     invoke-interface {p0}, Ljava/util/List;->size()I
@@ -322,15 +322,15 @@
 
     if-nez v1, :cond_20
 
-    .line 1189
+    .line 1232
     :cond_1d
     aget v0, v0, p4
 
-    .line 1194
+    .line 1237
     :goto_1f
     return v0
 
-    .line 1191
+    .line 1234
     :cond_20
     add-int/lit8 v1, p1, 0x1
 
@@ -340,7 +340,7 @@
 
     check-cast v1, [F
 
-    .line 1192
+    .line 1235
     aget v4, v1, v8
 
     aget v5, v0, v8
@@ -349,7 +349,7 @@
 
     float-to-double v4, v4
 
-    .line 1193
+    .line 1236
     cmpl-double v6, v4, v2
 
     if-lez v6, :cond_43
@@ -372,7 +372,7 @@
 
     move-result-wide v2
 
-    .line 1194
+    .line 1237
     :cond_43
     aget v4, v0, p4
 
@@ -401,24 +401,24 @@
     .registers 16
 
     .prologue
-    .line 1251
+    .line 1294
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->getWidth()I
 
     move-result v9
 
-    .line 1252
+    .line 1295
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->getHeight()I
 
     move-result v8
 
-    .line 1253
+    .line 1296
     const/high16 v0, 0x41800000    # 16.0f
 
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/ai/AutoViews;->dp(Landroid/view/View;F)F
 
     move-result v10
 
-    .line 1254
+    .line 1297
     int-to-float v0, v8
 
     const/high16 v1, 0x40800000    # 4.0f
@@ -429,24 +429,24 @@
 
     sub-float v11, v0, v1
 
-    .line 1255
+    .line 1298
     int-to-float v0, v9
 
     const/high16 v1, 0x43f00000    # 480.0f
 
     div-float v12, v0, v1
 
-    .line 1256
+    .line 1299
     const/16 v0, 0x1e0
 
     new-array v5, v0, [I
 
-    .line 1257
+    .line 1300
     const/16 v0, 0x1e0
 
     new-array v6, v0, [F
 
-    .line 1258
+    .line 1301
     const/4 v0, 0x0
 
     :goto_25
@@ -454,7 +454,7 @@
 
     if-ge v0, v1, :cond_3e
 
-    .line 1259
+    .line 1302
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->cv:[F
 
     aget v1, v1, v0
@@ -467,7 +467,7 @@
 
     aput v1, v5, v0
 
-    .line 1260
+    .line 1303
     int-to-float v1, v0
 
     const v2, 0x43ef8000    # 479.0f
@@ -476,12 +476,12 @@
 
     aput v1, v6, v0
 
-    .line 1258
+    .line 1301
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_25
 
-    .line 1262
+    .line 1305
     :cond_3e
     iget-object v13, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->area:Landroid/graphics/Paint;
 
@@ -501,19 +501,19 @@
 
     invoke-virtual {v13, v0}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 1263
+    .line 1306
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->path:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
 
-    .line 1264
+    .line 1307
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->path:Landroid/graphics/Path;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1, v11}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 1265
+    .line 1308
     const/4 v0, 0x0
 
     :goto_5a
@@ -521,7 +521,7 @@
 
     if-ge v0, v1, :cond_7c
 
-    .line 1266
+    .line 1309
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->path:Landroid/graphics/Path;
 
     int-to-float v2, v0
@@ -552,12 +552,12 @@
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 1265
+    .line 1308
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_5a
 
-    .line 1268
+    .line 1311
     :cond_7c
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->path:Landroid/graphics/Path;
 
@@ -565,12 +565,12 @@
 
     invoke-virtual {v0, v1, v11}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 1269
+    .line 1312
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->path:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->close()V
 
-    .line 1270
+    .line 1313
     int-to-float v0, v9
 
     const/high16 v1, 0x3f800000    # 1.0f
@@ -587,10 +587,10 @@
 
     mul-float v13, v0, v1
 
-    .line 1271
+    .line 1314
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 1272
+    .line 1315
     const/4 v0, 0x0
 
     const/4 v1, 0x0
@@ -599,27 +599,27 @@
 
     invoke-virtual {p1, v0, v1, v13, v2}, Landroid/graphics/Canvas;->clipRect(FFFF)Z
 
-    .line 1273
+    .line 1316
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->area:Landroid/graphics/Paint;
 
     const/16 v1, 0xff
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 1274
+    .line 1317
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->area:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 1275
+    .line 1318
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 1276
+    .line 1319
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 1277
+    .line 1320
     const/4 v0, 0x0
 
     int-to-float v1, v9
@@ -628,7 +628,7 @@
 
     invoke-virtual {p1, v13, v0, v1, v2}, Landroid/graphics/Canvas;->clipRect(FFFF)Z
 
-    .line 1278
+    .line 1321
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->area:Landroid/graphics/Paint;
 
     sget-boolean v0, Lcom/isaigu/gymapp/widget/XemsUi;->dark:Z
@@ -640,17 +640,17 @@
     :goto_c0
     invoke-virtual {v1, v0}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 1279
+    .line 1322
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->area:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 1280
+    .line 1323
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 1282
+    .line 1325
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->sep:Landroid/graphics/Paint;
 
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
@@ -663,7 +663,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1283
+    .line 1326
     const/4 v1, 0x0
 
     int-to-float v3, v9
@@ -678,13 +678,13 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1285
+    .line 1328
     const/4 v1, -0x1
 
-    .line 1286
+    .line 1329
     const/high16 v6, -0x40800000    # -1.0f
 
-    .line 1287
+    .line 1330
     const/4 v0, 0x0
 
     move v8, v0
@@ -694,27 +694,27 @@
 
     if-ge v8, v0, :cond_168
 
-    .line 1288
+    .line 1331
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->phase:[I
 
     aget v0, v0, v8
 
     if-eq v0, v1, :cond_24a
 
-    .line 1289
+    .line 1332
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->phase:[I
 
     aget v7, v0, v8
 
-    .line 1290
+    .line 1333
     int-to-float v0, v8
 
     mul-float v1, v0, v12
 
-    .line 1291
+    .line 1334
     if-lez v8, :cond_119
 
-    .line 1292
+    .line 1335
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->sep:Landroid/graphics/Paint;
 
     sget v2, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
@@ -727,7 +727,7 @@
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1293
+    .line 1336
     const/high16 v0, 0x40c00000    # 6.0f
 
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/ai/AutoViews;->dp(Landroid/view/View;F)F
@@ -746,7 +746,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1295
+    .line 1338
     :cond_119
     if-ltz v7, :cond_165
 
@@ -760,7 +760,7 @@
 
     aget-object v0, v0, v7
 
-    .line 1297
+    .line 1340
     :goto_124
     const/high16 v2, 0x40800000    # 4.0f
 
@@ -782,7 +782,7 @@
 
     move-result v1
 
-    .line 1298
+    .line 1341
     iget-object v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->txt:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v0}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
@@ -797,14 +797,14 @@
 
     if-gtz v2, :cond_246
 
-    .line 1299
+    .line 1342
     iget-object v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->txt:Landroid/graphics/Paint;
 
     sget v3, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1300
+    .line 1343
     const/high16 v2, 0x41500000    # 13.0f
 
     invoke-static {p0, v2}, Lcom/isaigu/gymapp/ai/AutoViews;->dp(Landroid/view/View;F)F
@@ -815,7 +815,7 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 1301
+    .line 1344
     iget-object v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->txt:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v0}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
@@ -826,7 +826,7 @@
 
     move v1, v7
 
-    .line 1287
+    .line 1330
     :goto_15c
     add-int/lit8 v2, v8, 0x1
 
@@ -836,19 +836,19 @@
 
     goto :goto_e9
 
-    .line 1278
+    .line 1321
     :cond_161
     const/16 v0, 0x6e
 
     goto/16 :goto_c0
 
-    .line 1295
+    .line 1338
     :cond_165
     const-string v0, ""
 
     goto :goto_124
 
-    .line 1306
+    .line 1349
     :cond_168
     iget v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrHi:F
 
@@ -858,15 +858,15 @@
 
     if-lez v0, :cond_21a
 
-    .line 1307
+    .line 1350
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrPath:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
 
-    .line 1308
+    .line 1351
     const/4 v0, 0x0
 
-    .line 1309
+    .line 1352
     const/4 v1, 0x0
 
     :goto_176
@@ -874,7 +874,7 @@
 
     if-ge v1, v2, :cond_1c1
 
-    .line 1310
+    .line 1353
     iget-object v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrv:[F
 
     aget v2, v2, v1
@@ -885,16 +885,16 @@
 
     if-gtz v2, :cond_187
 
-    .line 1311
+    .line 1354
     const/4 v0, 0x0
 
-    .line 1309
+    .line 1352
     :goto_184
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_176
 
-    .line 1314
+    .line 1357
     :cond_187
     sub-float v2, v11, v10
 
@@ -930,10 +930,10 @@
 
     sub-float v2, v11, v2
 
-    .line 1315
+    .line 1358
     if-eqz v0, :cond_1b3
 
-    .line 1316
+    .line 1359
     iget-object v3, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrPath:Landroid/graphics/Path;
 
     int-to-float v4, v1
@@ -950,7 +950,7 @@
 
     goto :goto_184
 
-    .line 1318
+    .line 1361
     :cond_1b3
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrPath:Landroid/graphics/Path;
 
@@ -966,12 +966,12 @@
 
     invoke-virtual {v0, v3, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 1319
+    .line 1362
     const/4 v0, 0x1
 
     goto :goto_184
 
-    .line 1322
+    .line 1365
     :cond_1c1
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrLine:Landroid/graphics/Paint;
 
@@ -979,21 +979,21 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1323
+    .line 1366
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrLine:Landroid/graphics/Paint;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setPathEffect(Landroid/graphics/PathEffect;)Landroid/graphics/PathEffect;
 
-    .line 1324
+    .line 1367
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrPath:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrLine:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 1325
+    .line 1368
     sub-float v0, v11, v10
 
     iget v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrCapY:F
@@ -1002,7 +1002,7 @@
 
     sub-float v2, v11, v0
 
-    .line 1326
+    .line 1369
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrLine:Landroid/graphics/Paint;
 
     const v1, -0xb293
@@ -1015,7 +1015,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1327
+    .line 1370
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrLine:Landroid/graphics/Paint;
 
     new-instance v1, Landroid/graphics/DashPathEffect;
@@ -1050,7 +1050,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setPathEffect(Landroid/graphics/PathEffect;)Landroid/graphics/PathEffect;
 
-    .line 1328
+    .line 1371
     const/4 v1, 0x0
 
     int-to-float v3, v9
@@ -1063,14 +1063,14 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1329
+    .line 1372
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrLine:Landroid/graphics/Paint;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setPathEffect(Landroid/graphics/PathEffect;)Landroid/graphics/PathEffect;
 
-    .line 1331
+    .line 1374
     :cond_21a
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->now:Landroid/graphics/Paint;
 
@@ -1078,7 +1078,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1332
+    .line 1375
     const/high16 v0, 0x41000000    # 8.0f
 
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/ai/AutoViews;->dp(Landroid/view/View;F)F
@@ -1099,7 +1099,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1333
+    .line 1376
     const/high16 v0, 0x41000000    # 8.0f
 
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/ai/AutoViews;->dp(Landroid/view/View;F)F
@@ -1118,7 +1118,7 @@
 
     invoke-virtual {p1, v13, v0, v1, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 1334
+    .line 1377
     return-void
 
     :cond_246
@@ -1149,14 +1149,14 @@
     .end annotation
 
     .prologue
-    .line 1203
+    .line 1246
     move-object/from16 v0, p7
 
     move-object/from16 v1, p0
 
     iput-object v0, v1, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->names:[Ljava/lang/String;
 
-    .line 1204
+    .line 1247
     if-eqz p2, :cond_57
 
     move-object/from16 v0, p2
@@ -1171,7 +1171,7 @@
 
     move-wide/from16 v18, v6
 
-    .line 1205
+    .line 1248
     :goto_14
     if-eqz p2, :cond_5a
 
@@ -1189,7 +1189,7 @@
 
     add-double v6, v6, p5
 
-    .line 1206
+    .line 1249
     :goto_24
     const-wide/high16 v8, 0x404e000000000000L    # 60.0
 
@@ -1203,7 +1203,7 @@
 
     iput v6, v0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->totalS:F
 
-    .line 1207
+    .line 1250
     move-wide/from16 v0, p5
 
     double-to-float v6, v0
@@ -1212,14 +1212,14 @@
 
     iput v6, v0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->nowS:F
 
-    .line 1209
+    .line 1252
     if-eqz p2, :cond_5d
 
     move-object/from16 v0, p2
 
     iget-wide v6, v0, Lcom/isaigu/gymapp/ai/AutoEngine$Forecast;->maxLoad:D
 
-    .line 1210
+    .line 1253
     :goto_3c
     invoke-interface/range {p1 .. p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -1240,7 +1240,7 @@
 
     check-cast v6, [F
 
-    .line 1211
+    .line 1254
     const/4 v7, 0x2
 
     aget v6, v6, v7
@@ -1253,28 +1253,28 @@
 
     move-wide v8, v6
 
-    .line 1212
+    .line 1255
     goto :goto_41
 
     :cond_57
     move-wide/from16 v18, p5
 
-    .line 1204
+    .line 1247
     goto :goto_14
 
     :cond_5a
     move-wide/from16 v6, p5
 
-    .line 1205
+    .line 1248
     goto :goto_24
 
-    .line 1209
+    .line 1252
     :cond_5d
     const-wide/16 v6, 0x0
 
     goto :goto_3c
 
-    .line 1213
+    .line 1256
     :cond_60
     const-wide/high16 v6, 0x3ff0000000000000L    # 1.0
 
@@ -1288,13 +1288,13 @@
 
     move-result-wide v20
 
-    .line 1214
+    .line 1257
     const/16 v16, 0x0
 
-    .line 1215
+    .line 1258
     const/4 v15, 0x0
 
-    .line 1216
+    .line 1259
     const/4 v6, 0x0
 
     move/from16 v17, v6
@@ -1306,7 +1306,7 @@
 
     if-ge v0, v6, :cond_149
 
-    .line 1217
+    .line 1260
     move/from16 v0, v17
 
     int-to-double v6, v0
@@ -1327,18 +1327,18 @@
 
     div-double v10, v6, v8
 
-    .line 1218
+    .line 1261
     const/4 v13, 0x0
 
-    .line 1219
+    .line 1262
     const/4 v7, 0x0
 
-    .line 1221
+    .line 1264
     cmpg-double v6, v10, p5
 
     if-gtz v6, :cond_df
 
-    .line 1222
+    .line 1265
     invoke-interface/range {p1 .. p1}, Ljava/util/List;->isEmpty()Z
 
     move-result v6
@@ -1365,7 +1365,7 @@
 
     if-gtz v6, :cond_14d
 
-    .line 1223
+    .line 1266
     move-object/from16 v0, p1
 
     move/from16 v1, v16
@@ -1382,11 +1382,11 @@
 
     move/from16 v16, v6
 
-    .line 1233
+    .line 1276
     :goto_b3
     if-nez v14, :cond_101
 
-    .line 1234
+    .line 1277
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hv:[F
@@ -1395,7 +1395,7 @@
 
     aput v7, v6, v17
 
-    .line 1235
+    .line 1278
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->cv:[F
@@ -1404,7 +1404,7 @@
 
     aput v7, v6, v17
 
-    .line 1236
+    .line 1279
     move-object/from16 v0, p0
 
     iget-object v7, v0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->phase:[I
@@ -1422,7 +1422,7 @@
     :goto_d1
     aput v6, v7, v17
 
-    .line 1237
+    .line 1280
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrv:[F
@@ -1431,7 +1431,7 @@
 
     aput v7, v6, v17
 
-    .line 1216
+    .line 1259
     :goto_da
     add-int/lit8 v6, v17, 0x1
 
@@ -1439,7 +1439,7 @@
 
     goto :goto_72
 
-    .line 1227
+    .line 1270
     :cond_df
     if-eqz p2, :cond_14d
 
@@ -1453,12 +1453,12 @@
 
     if-nez v6, :cond_14d
 
-    .line 1228
+    .line 1271
     sub-double v6, v10, p5
 
     add-double v6, v6, v18
 
-    .line 1229
+    .line 1272
     move-object/from16 v0, p2
 
     iget-object v8, v0, Lcom/isaigu/gymapp/ai/AutoEngine$Forecast;->points:Ljava/util/List;
@@ -1467,7 +1467,7 @@
 
     move-result v13
 
-    .line 1230
+    .line 1273
     move-object/from16 v0, p2
 
     iget-object v14, v0, Lcom/isaigu/gymapp/ai/AutoEngine$Forecast;->points:Ljava/util/List;
@@ -1478,16 +1478,16 @@
 
     move v15, v13
 
-    .line 1231
+    .line 1274
     goto :goto_b3
 
-    .line 1236
+    .line 1279
     :cond_ff
     const/4 v6, 0x0
 
     goto :goto_d1
 
-    .line 1240
+    .line 1283
     :cond_101
     invoke-interface {v14, v12}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
@@ -1495,7 +1495,7 @@
 
     check-cast v6, [F
 
-    .line 1241
+    .line 1284
     move-object/from16 v0, p0
 
     iget-object v7, v0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hv:[F
@@ -1518,7 +1518,7 @@
 
     aput v13, v7, v17
 
-    .line 1242
+    .line 1285
     move-object/from16 v0, p0
 
     iget-object v7, v0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->cv:[F
@@ -1531,7 +1531,7 @@
 
     aput v8, v7, v17
 
-    .line 1243
+    .line 1286
     move-object/from16 v0, p0
 
     iget-object v8, v0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->phase:[I
@@ -1551,7 +1551,7 @@
     :goto_131
     aput v7, v8, v17
 
-    .line 1244
+    .line 1287
     move-object/from16 v0, p0
 
     iget-object v7, v0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrv:[F
@@ -1575,23 +1575,23 @@
 
     goto :goto_da
 
-    .line 1243
+    .line 1286
     :cond_145
     const/4 v7, 0x0
 
     goto :goto_131
 
-    .line 1244
+    .line 1287
     :cond_147
     const/4 v6, 0x0
 
     goto :goto_142
 
-    .line 1246
+    .line 1289
     :cond_149
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->invalidate()V
 
-    .line 1247
+    .line 1290
     return-void
 
     :cond_14d
@@ -1608,32 +1608,32 @@
     .registers 6
 
     .prologue
-    .line 1167
+    .line 1210
     if-gt p2, p1, :cond_6
 
-    .line 1168
+    .line 1211
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrHi:F
 
-    .line 1174
+    .line 1217
     :goto_5
     return-void
 
-    .line 1171
+    .line 1214
     :cond_6
     int-to-float v0, p1
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrLo:F
 
-    .line 1172
+    .line 1215
     add-int/lit8 v0, p2, 0x8
 
     int-to-float v0, v0
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrHi:F
 
-    .line 1173
+    .line 1216
     int-to-float v0, p2
 
     iget v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$Timeline;->hrLo:F

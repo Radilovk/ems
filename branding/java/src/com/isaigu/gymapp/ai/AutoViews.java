@@ -394,31 +394,8 @@ public final class AutoViews {
         private int look = -1;
         private com.isaigu.gymapp.bodytech.FigureLook.Hold hold;
         private final RectF headRect = new RectF();
-        private android.graphics.Bitmap field;
-        private int fieldLook = -1;
-        private final RectF fieldDst = new RectF();
-        private final Paint fieldPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
-
-        /** A small soft rectangle (colour × the edge fade along x and along y), drawn stretched over the view. */
-        static android.graphics.Bitmap softRect(int col) {
-            int n = 96;
-            float[] f = new float[n];
-            for (int i = 0; i < n; i++) {
-                float t = (i + 0.5f) / n;
-                f[i] = smooth(Math.min(t, 1f - t) / 0.24f);
-            }
-            int a0 = col >>> 24, rgb = col & 0xFFFFFF;
-            int[] px = new int[n * n];
-            for (int y = 0; y < n; y++) {
-                for (int x = 0; x < n; x++) px[y * n + x] = ((int) (a0 * f[x] * f[y]) << 24) | rgb;
-            }
-            return android.graphics.Bitmap.createBitmap(px, n, n, android.graphics.Bitmap.Config.ARGB_8888);
-        }
-
-        private static float smooth(float t) {
-            t = Math.max(0f, Math.min(1f, t));
-            return t * t * (3f - 2f * t);
-        }
+        /** The panel's {@link Ground} (FocusBoard sets it): repainted when the head hold switches the material. */
+        public View ground;
         private boolean dirty = true;
         private boolean glowDirty = true;
         private boolean first = true;
@@ -459,6 +436,7 @@ public final class AutoViews {
             String key = sex == AiModel.Sex.FEMALE ? "female" : "male";
             int lk = com.isaigu.gymapp.bodytech.FigureLook.get(getContext());
             if (!key.equals(sexKey) || lk != look) {
+                if (lk != look && ground != null) ground.invalidate();
                 sexKey = key;
                 look = lk;
                 female = sex == AiModel.Sex.FEMALE;
@@ -799,6 +777,7 @@ public final class AutoViews {
                 }
             }
             dirty = true;
+            if (ground != null) ground.invalidate();
             glowDirty = true;
             invalidate();
         }
@@ -876,18 +855,6 @@ public final class AutoViews {
                     repaint(f, f != null ? f.glow : null, true);
                 }
             }
-            // the ground under the figures (owner, 1.1.662): a soft field that follows the figures' rectangle (this
-            // view), full in the middle and fading over the outer ~third to nothing at the edges — glass stands in
-            // a deep dark field, anthracite in a soft light one (the mirror of it)
-            boolean glassLook = look == com.isaigu.gymapp.bodytech.FigureLook.GLASS;
-            if ((glassLook || XemsUi.dark) && getWidth() > 0 && getHeight() > 0) {
-                if (field == null || fieldLook != look) {
-                    field = softRect(glassLook ? 0xF0000000 : 0x604D86C8);
-                    fieldLook = look;
-                }
-                fieldDst.set(0, 0, getWidth(), getHeight());
-                c.drawBitmap(field, null, fieldDst, fieldPaint);
-            }
             // the pulse: the working zones breathe between a faint and a strong glow
             double ph = (now % PULSE_MS) / (double) PULSE_MS;
             glowPaint.setAlpha((int) (255 * (0.15 + 0.85 * (0.5 - 0.5 * Math.cos(2 * Math.PI * ph)))));
@@ -911,6 +878,82 @@ public final class AutoViews {
             if (any || fading) {
                 postInvalidateOnAnimation();
             }
+        }
+    }
+
+    // ================================================================ the ground under the figures
+
+    /**
+     * The focus panel's ground (owner, 1.1.663): one soft spot behind the figures, drawn on the whole panel (under the
+     * muscle cards, the session row and the cycle bar — never cut by the figure view's box). Its shape is a
+     * superellipse (between an oval and the figures' rectangle, no corners), its edge a long smooth fall that ends
+     * well inside the panel. Glass: a soft dark spot; anthracite: a soft light one (dark theme).
+     */
+    public static final class Ground extends android.graphics.drawable.Drawable {
+        private final Context ctx;
+        private final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG);
+        private Bitmap spot;
+        private int spotLook = -1, spotW, spotH;
+        private final RectF dst = new RectF();
+
+        public Ground(Context c) {
+            ctx = c;
+        }
+
+        @Override
+        public void draw(Canvas c) {
+            Rect b = getBounds();
+            int w = b.width(), h = b.height();
+            if (w <= 0 || h <= 0) return;
+            int look = com.isaigu.gymapp.bodytech.FigureLook.get(ctx);
+            boolean glass = look == com.isaigu.gymapp.bodytech.FigureLook.GLASS;
+            if (!glass && !XemsUi.dark) return;
+            if (spot == null || spotLook != look || spotW != w || spotH != h) {
+                spot = spot(w, h, glass ? 0xB8000000 : 0x584D86C8);
+                spotLook = look;
+                spotW = w;
+                spotH = h;
+            }
+            dst.set(b);
+            c.drawBitmap(spot, null, dst, paint);
+        }
+
+        /**
+         * The spot at 1/4 size (a smooth field: the filter keeps it smooth when stretched): full in the middle, then
+         * a smoothstep fall from d = 0.15 to d = 1, d = the superellipse distance (p = 2.6) with radii 47 % of the
+         * width and 50 % of the height — the fall ends before the panel's edges, so no line is ever drawn.
+         */
+        static Bitmap spot(int w, int h, int col) {
+            int sw = Math.max(16, w / 4), sh = Math.max(16, h / 4);
+            int a0 = col >>> 24, rgb = col & 0xFFFFFF;
+            float rx = sw * 0.47f, ry = sh * 0.50f, cx = sw / 2f, cy = sh * 0.5f;
+            double pw = 2.6;
+            int[] px = new int[sw * sh];
+            for (int y = 0; y < sh; y++) {
+                double ny = Math.abs((y + 0.5f - cy) / ry);
+                double py = Math.pow(ny, pw);
+                for (int x = 0; x < sw; x++) {
+                    double nx = Math.abs((x + 0.5f - cx) / rx);
+                    double d = Math.pow(Math.pow(nx, pw) + py, 1.0 / pw);
+                    double t = Math.max(0, Math.min(1, (d - 0.15) / 0.85));
+                    double k = 1 - t * t * (3 - 2 * t);
+                    px[y * sw + x] = ((int) Math.round(a0 * k * k) << 24) | rgb;
+                }
+            }
+            return Bitmap.createBitmap(px, sw, sh, Bitmap.Config.ARGB_8888);
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+        }
+
+        @Override
+        public void setColorFilter(android.graphics.ColorFilter cf) {
+        }
+
+        @Override
+        public int getOpacity() {
+            return android.graphics.PixelFormat.TRANSLUCENT;
         }
     }
 

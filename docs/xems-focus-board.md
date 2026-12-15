@@ -225,3 +225,12 @@ and drawn with bitmap filtering + dither. Glass `0xB8000000`, anthracite `0x584D
 → the panel is invalidated when the material changes.
 1.1.664 (owner: spread it further sideways, gentler): radii 50 % × 52 % of the panel and one smoothstep fall from
 the centre (d = 0) to the panel's sides (d = 1), not squared — the widest, gentlest spread that still ends at zero.
+
+### Full-size figures and a deeper glass relief (owner, 1.1.665)
+`BodyHeat.load` takes the figure from Deep Wave's full-size art (`xems/deepwave/<key>-art.webp` glass,
+`-classic.webp` anthracite; the 640 px `xems/body/` art is the fallback) — sharp on the tablet in both materials.
+Zones, the map, anchors and taps stay on the 640 px map (`f.mw` is the geometry, not the art's size; the zone layers
+are drawn with a null source rect; the glass light under a zone pixel is sampled from the scaled art position).
+The glass itself (`gen-deepwave-assets.py glass()`) got its relief back (owner: homogeneous inside): shade =
+1.3·(0.65·the art's own shading at σ 0.8 + 0.35·the broad light) + 0.9·local contrast (σ 0.8 − σ 4), γ 0.9 —
+was 0.18 + 0.95·broad light (σ 7) + 0.9·muscle forms, where the broad light flattened everything.

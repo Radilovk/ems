@@ -542,8 +542,9 @@ public final class AutoViews {
             if (!figRect(i, r)) {
                 return false;
             }
-            out[0] = r.left + f.ax[k] * r.width() / f.art.getWidth();
-            out[1] = r.top + f.ay[k] * r.height() / f.art.getHeight();
+            // geometry is in the zone map's pixels (the art may be finer: the glass figure is full size)
+            out[0] = r.left + f.ax[k] * r.width() / f.mw;
+            out[1] = r.top + f.ay[k] * r.height() / (f.map.length / f.mw);
             return true;
         }
 
@@ -558,7 +559,7 @@ public final class AutoViews {
                 if (f == null || f.map == null || f.art == null || !figRect(i, r) || r.width() <= 0) {
                     continue;
                 }
-                float k = f.art.getWidth() / r.width();
+                float k = f.mw / r.width();
                 float t = tolPx * k;
                 if (x < r.left - tolPx || x > r.right + tolPx || y < r.top - tolPx || y > r.bottom + tolPx) {
                     continue;
@@ -611,7 +612,16 @@ public final class AutoViews {
         static Fig load(Context c, String key, boolean glass) {
             Fig f = new Fig();
             try {
-                f.art = decode(c, "xems/body/" + key + (glass ? "-glass.webp" : "-art.webp"), true);
+                // the figure at full size (owner, 1.1.665: sharp on the tablet, both materials) — Deep Wave's art;
+                // the 640 px body art stays the fallback; zones, map and geometry stay on the 640 px map
+                try {
+                    f.art = decode(c, "xems/deepwave/" + key + (glass ? "-art.webp" : "-classic.webp"), true);
+                } catch (Throwable t) {
+                    f.art = null;
+                }
+                if (f.art == null) {
+                    f.art = decode(c, "xems/body/" + key + (glass ? "-glass.webp" : "-art.webp"), true);
+                }
                 Bitmap ix = decode(c, "xems/body/" + key + "-idx.webp", false);
                 if (f.art == null || ix == null) {
                     return f;
@@ -661,13 +671,18 @@ public final class AutoViews {
                     f.ax[k] = sn[k] > 0 ? (float) (sx[k] / sn[k]) : -1f;
                     f.ay[k] = sn[k] > 0 ? (float) (sy[k] / sn[k]) : -1f;
                 }
-                if (glass && f.art.getWidth() == w && f.art.getHeight() == h) {
-                    // the glass's own light under every zone pixel: the zone = that light × its colour
-                    int[] ap = new int[w * h];
-                    f.art.getPixels(ap, 0, w, 0, 0, w, h);
+                if (glass) {
+                    // the glass's own light under every zone pixel: the zone = that light × its colour; the art can
+                    // be finer than the map (full-size glass, owner 1.1.665) — the map pixel takes its art pixel
+                    int aw = f.art.getWidth(), ah = f.art.getHeight();
+                    int[] ap = new int[aw * ah];
+                    f.art.getPixels(ap, 0, aw, 0, 0, aw, ah);
                     f.glum = new byte[n];
                     for (int k = 0; k < n; k++) {
-                        int q = ap[f.idx[k]];
+                        int i = f.idx[k];
+                        int ax = Math.min(aw - 1, (int) (((i % w) + 0.5f) * aw / w));
+                        int ay = Math.min(ah - 1, (int) (((i / w) + 0.5f) * ah / h));
+                        int q = ap[ay * aw + ax];
                         f.glum[k] = (byte) Math.max((q >> 16) & 0xFF, Math.max((q >> 8) & 0xFF, q & 0xFF));
                     }
                 }
@@ -866,10 +881,10 @@ public final class AutoViews {
                 src.set(0, 0, f.art.getWidth(), f.art.getHeight());
                 c.drawBitmap(f.art, src, dst, paint);
                 if (f.over != null) {
-                    c.drawBitmap(f.over, src, dst, paint);
+                    c.drawBitmap(f.over, null, dst, paint);     // the zone layers are at the map's size
                 }
                 if (any && f.glow != null) {
-                    c.drawBitmap(f.glow, src, dst, glowPaint);
+                    c.drawBitmap(f.glow, null, dst, glowPaint);
                 }
             }
             if (hold != null) {

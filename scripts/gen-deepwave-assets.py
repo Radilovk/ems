@@ -102,10 +102,13 @@ def glass(art: Image.Image) -> Image.Image:
     lum = a[..., :3].mean(2)
     lo, hi = np.percentile(lum[al > 0.8], [2, 99.6])
     lum = np.clip((lum - lo) / (hi - lo), 0, 1) * al
+    # relief (owner, 1.1.665: the glass looked homogeneous inside, the muscles' volumes lost): the art's own
+    # shading nearly at full detail + a local-contrast boost, the broad light only a third of it
     form = blur(lum, 7)                         # the broad light
-    musc = blur(lum, 1.2) - form                # the muscles' forms
+    det = blur(lum, 0.8)                        # the art's shading, near full detail
+    loc = det - blur(lum, 4)                    # each muscle's volume against its surroundings
     fine = lum - blur(lum, 1.6)                 # the fine separations
-    shade = np.clip(0.18 + 0.95 * form + 0.9 * musc, 0, 1)
+    shade = np.clip(1.3 * (0.65 * det + 0.35 * form) + 0.9 * loc, 0, 1) ** 0.9
     rgb = ramp(shade, [(0, p["deep"]), (0.45, p["mid"]), (0.8, p["high"]), (1, p["top"])])
     groove = np.clip(-fine * 3.2, 0, 1)[..., None]
     ridge = np.clip(fine * 3.0, 0, 1)[..., None]

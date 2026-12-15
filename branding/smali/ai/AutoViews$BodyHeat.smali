@@ -242,7 +242,7 @@
     .end annotation
 
     .prologue
-    .line 696
+    .line 711
     invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
 
     move-result-object v0
@@ -251,26 +251,26 @@
 
     move-result-object v1
 
-    .line 698
+    .line 713
     :try_start_8
     new-instance v0, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {v0}, Landroid/graphics/BitmapFactory$Options;-><init>()V
 
-    .line 699
+    .line 714
     const/4 v2, 0x0
 
     iput-boolean v2, v0, Landroid/graphics/BitmapFactory$Options;->inScaled:Z
 
-    .line 700
+    .line 715
     sget-object v2, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
     iput-object v2, v0, Landroid/graphics/BitmapFactory$Options;->inPreferredConfig:Landroid/graphics/Bitmap$Config;
 
-    .line 701
+    .line 716
     iput-boolean p2, v0, Landroid/graphics/BitmapFactory$Options;->inPremultiplied:Z
 
-    .line 702
+    .line 717
     const/4 v2, 0x0
 
     invoke-static {v1, v2, v0}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
@@ -279,19 +279,19 @@
 
     move-result-object v0
 
-    .line 704
+    .line 719
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
 
-    .line 702
+    .line 717
     return-object v0
 
-    .line 704
+    .line 719
     :catchall_1f
     move-exception v0
 
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
 
-    .line 705
+    .line 720
     throw v0
 .end method
 
@@ -305,7 +305,7 @@
 
     const/high16 v5, 0x437f0000    # 255.0f
 
-    .line 731
+    .line 746
     const/high16 v0, 0x3f800000    # 1.0f
 
     const v1, 0x3dcccccd    # 0.1f
@@ -324,7 +324,7 @@
 
     move-result v0
 
-    .line 732
+    .line 747
     const v1, 0x3f1eb852    # 0.62f
 
     sub-float v1, p1, v1
@@ -337,7 +337,7 @@
 
     mul-float/2addr v1, v2
 
-    .line 733
+    .line 748
     shr-int/lit8 v2, p0, 0x10
 
     and-int/lit16 v2, v2, 0xff
@@ -356,7 +356,7 @@
 
     move-result v2
 
-    .line 734
+    .line 749
     shr-int/lit8 v3, p0, 0x8
 
     and-int/lit16 v3, v3, 0xff
@@ -375,7 +375,7 @@
 
     move-result v3
 
-    .line 735
+    .line 750
     and-int/lit16 v4, p0, 0xff
 
     int-to-float v4, v4
@@ -392,7 +392,7 @@
 
     move-result v0
 
-    .line 736
+    .line 751
     shl-int/lit8 v1, p2, 0x18
 
     shl-int/lit8 v2, v2, 0x10
@@ -409,21 +409,21 @@
 .end method
 
 .method static load(Landroid/content/Context;Ljava/lang/String;Z)Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;
-    .registers 23
+    .registers 25
 
     .prologue
-    .line 612
-    new-instance v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;
+    .line 613
+    new-instance v18, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;
 
-    invoke-direct {v11}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;-><init>()V
+    invoke-direct/range {v18 .. v18}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;-><init>()V
 
-    .line 614
+    .line 618
     :try_start_5
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "xems/body/"
+    const-string v3, "xems/deepwave/"
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -435,9 +435,9 @@
 
     move-result-object v3
 
-    if-eqz p2, :cond_55
+    if-eqz p2, :cond_88
 
-    const-string v2, "-glass.webp"
+    const-string v2, "-art.webp"
 
     :goto_1a
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -456,9 +456,65 @@
 
     move-result-object v2
 
-    iput-object v2, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->art:Landroid/graphics/Bitmap;
+    move-object/from16 v0, v18
 
-    .line 615
+    iput-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->art:Landroid/graphics/Bitmap;
+    :try_end_2d
+    .catch Ljava/lang/Throwable; {:try_start_5 .. :try_end_2d} :catch_8b
+
+    .line 622
+    :goto_2d
+    :try_start_2d
+    move-object/from16 v0, v18
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->art:Landroid/graphics/Bitmap;
+
+    if-nez v2, :cond_5b
+
+    .line 623
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "xems/body/"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    if-eqz p2, :cond_9b
+
+    const-string v2, "-glass.webp"
+
+    :goto_48
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    const/4 v3, 0x1
+
+    move-object/from16 v0, p0
+
+    invoke-static {v0, v2, v3}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->decode(Landroid/content/Context;Ljava/lang/String;Z)Landroid/graphics/Bitmap;
+
+    move-result-object v2
+
+    move-object/from16 v0, v18
+
+    iput-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->art:Landroid/graphics/Bitmap;
+
+    .line 625
+    :cond_5b
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -493,43 +549,88 @@
 
     move-result-object v2
 
-    .line 616
-    iget-object v3, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->art:Landroid/graphics/Bitmap;
+    .line 626
+    move-object/from16 v0, v18
 
-    if-eqz v3, :cond_53
+    iget-object v3, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->art:Landroid/graphics/Bitmap;
+    :try_end_81
+    .catch Ljava/lang/Throwable; {:try_start_2d .. :try_end_81} :catch_92
 
-    if-nez v2, :cond_58
+    if-eqz v3, :cond_85
 
-    :cond_53
-    move-object v2, v11
+    if-nez v2, :cond_9e
 
-    .line 680
-    :goto_54
+    :cond_85
+    move-object/from16 v2, v18
+
+    .line 695
+    :goto_87
     return-object v2
 
-    .line 614
-    :cond_55
-    const-string v2, "-art.webp"
+    .line 618
+    :cond_88
+    :try_start_88
+    const-string v2, "-classic.webp"
+    :try_end_8a
+    .catch Ljava/lang/Throwable; {:try_start_88 .. :try_end_8a} :catch_8b
 
     goto :goto_1a
 
     .line 619
-    :cond_58
+    :catch_8b
+    move-exception v2
+
+    .line 620
+    const/4 v2, 0x0
+
+    :try_start_8d
+    move-object/from16 v0, v18
+
+    iput-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->art:Landroid/graphics/Bitmap;
+    :try_end_91
+    .catch Ljava/lang/Throwable; {:try_start_8d .. :try_end_91} :catch_92
+
+    goto :goto_2d
+
+    .line 692
+    :catch_92
+    move-exception v2
+
+    .line 693
+    const-string v3, "AutoViews.body"
+
+    invoke-static {v3, v2}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    :goto_98
+    move-object/from16 v2, v18
+
+    .line 695
+    goto :goto_87
+
+    .line 623
+    :cond_9b
+    :try_start_9b
+    const-string v2, "-art.webp"
+
+    goto :goto_48
+
+    .line 629
+    :cond_9e
     invoke-virtual {v2}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v5
 
-    .line 620
+    .line 630
     invoke-virtual {v2}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v9
 
-    .line 621
+    .line 631
     mul-int v3, v5, v9
 
     new-array v3, v3, [I
 
-    .line 622
+    .line 632
     const/4 v4, 0x0
 
     const/4 v6, 0x0
@@ -540,363 +641,451 @@
 
     invoke-virtual/range {v2 .. v9}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
 
-    .line 623
-    invoke-virtual {v2}, Landroid/graphics/Bitmap;->recycle()V
-
-    .line 624
-    const/4 v10, 0x0
-
-    .line 625
-    array-length v6, v3
-
-    const/4 v2, 0x0
-
-    move v4, v2
-
-    :goto_72
-    if-ge v4, v6, :cond_82
-
-    aget v2, v3, v4
-
-    .line 626
-    invoke-static {v2}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->zoneOf(I)I
-
-    move-result v2
-
-    if-ltz v2, :cond_1a5
-
-    .line 627
-    add-int/lit8 v2, v10, 0x1
-
-    .line 625
-    :goto_7e
-    add-int/lit8 v4, v4, 0x1
-
-    move v10, v2
-
-    goto :goto_72
-
-    .line 630
-    :cond_82
-    new-array v2, v10, [I
-
-    iput-object v2, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->idx:[I
-
-    .line 631
-    new-array v2, v10, [B
-
-    iput-object v2, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->zone:[B
-
-    .line 632
-    new-array v2, v10, [B
-
-    iput-object v2, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->shade:[B
-
     .line 633
-    new-array v2, v10, [B
-
-    iput-object v2, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->cov:[B
+    invoke-virtual {v2}, Landroid/graphics/Bitmap;->recycle()V
 
     .line 634
     const/4 v2, 0x0
 
     .line 635
-    mul-int v4, v5, v9
+    array-length v6, v3
 
-    new-array v7, v4, [B
+    const/4 v4, 0x0
+
+    :goto_b7
+    if-ge v4, v6, :cond_c6
+
+    aget v7, v3, v4
 
     .line 636
-    iput-object v7, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->map:[B
+    invoke-static {v7}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->zoneOf(I)I
+
+    move-result v7
+
+    if-ltz v7, :cond_c3
 
     .line 637
-    iput v5, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->mw:I
+    add-int/lit8 v2, v2, 0x1
 
-    .line 638
-    const/16 v4, 0x16
+    .line 635
+    :cond_c3
+    add-int/lit8 v4, v4, 0x1
 
-    new-array v8, v4, [D
-
-    .line 639
-    const/16 v4, 0x16
-
-    new-array v12, v4, [D
+    goto :goto_b7
 
     .line 640
-    const/16 v4, 0x16
+    :cond_c6
+    new-array v4, v2, [I
 
-    new-array v13, v4, [I
+    move-object/from16 v0, v18
+
+    iput-object v4, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->idx:[I
 
     .line 641
-    const/4 v4, 0x0
+    new-array v4, v2, [B
 
-    move v6, v4
+    move-object/from16 v0, v18
 
-    :goto_a9
-    array-length v4, v3
-
-    if-ge v6, v4, :cond_105
+    iput-object v4, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->zone:[B
 
     .line 642
-    aget v14, v3, v6
+    new-array v4, v2, [B
+
+    move-object/from16 v0, v18
+
+    iput-object v4, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->shade:[B
 
     .line 643
-    invoke-static {v14}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->zoneOf(I)I
+    new-array v4, v2, [B
 
-    move-result v15
+    move-object/from16 v0, v18
+
+    iput-object v4, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->cov:[B
 
     .line 644
-    if-ltz v15, :cond_ff
-
-    .line 645
-    add-int/lit8 v4, v15, 0x1
-
-    int-to-byte v4, v4
-
-    aput-byte v4, v7, v6
-
-    .line 646
-    rem-int v16, v6, v5
-
-    .line 647
-    mul-int/lit8 v17, v15, 0x2
-
-    div-int/lit8 v4, v5, 0x2
-
-    move/from16 v0, v16
-
-    if-ge v0, v4, :cond_103
-
     const/4 v4, 0x0
 
-    :goto_c4
-    add-int v4, v4, v17
+    .line 645
+    mul-int v6, v5, v9
+
+    new-array v8, v6, [B
+
+    .line 646
+    move-object/from16 v0, v18
+
+    iput-object v8, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->map:[B
+
+    .line 647
+    move-object/from16 v0, v18
+
+    iput v5, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->mw:I
 
     .line 648
-    aget-wide v18, v8, v4
+    const/16 v6, 0x16
 
-    move/from16 v0, v16
-
-    int-to-double v0, v0
-
-    move-wide/from16 v16, v0
-
-    add-double v16, v16, v18
-
-    aput-wide v16, v8, v4
+    new-array v10, v6, [D
 
     .line 649
-    aget-wide v16, v12, v4
+    const/16 v6, 0x16
 
-    div-int v18, v6, v5
-
-    move/from16 v0, v18
-
-    int-to-double v0, v0
-
-    move-wide/from16 v18, v0
-
-    add-double v16, v16, v18
-
-    aput-wide v16, v12, v4
+    new-array v11, v6, [D
 
     .line 650
-    aget v16, v13, v4
+    const/16 v6, 0x16
 
-    add-int/lit8 v16, v16, 0x1
-
-    aput v16, v13, v4
+    new-array v12, v6, [I
 
     .line 651
-    iget-object v4, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->idx:[I
+    const/4 v6, 0x0
 
-    aput v6, v4, v2
+    move v7, v6
+
+    :goto_f9
+    array-length v6, v3
+
+    if-ge v7, v6, :cond_157
 
     .line 652
-    iget-object v4, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->zone:[B
-
-    int-to-byte v15, v15
-
-    aput-byte v15, v4, v2
+    aget v13, v3, v7
 
     .line 653
-    iget-object v4, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->shade:[B
+    invoke-static {v13}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->zoneOf(I)I
 
-    shr-int/lit8 v15, v14, 0x8
-
-    and-int/lit16 v15, v15, 0xff
-
-    int-to-byte v15, v15
-
-    aput-byte v15, v4, v2
+    move-result v14
 
     .line 654
-    iget-object v4, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->cov:[B
+    if-ltz v14, :cond_151
+
+    .line 655
+    add-int/lit8 v6, v14, 0x1
+
+    int-to-byte v6, v6
+
+    aput-byte v6, v8, v7
+
+    .line 656
+    rem-int v15, v7, v5
+
+    .line 657
+    mul-int/lit8 v16, v14, 0x2
+
+    div-int/lit8 v6, v5, 0x2
+
+    if-ge v15, v6, :cond_155
+
+    const/4 v6, 0x0
+
+    :goto_112
+    add-int v6, v6, v16
+
+    .line 658
+    aget-wide v16, v10, v6
+
+    int-to-double v0, v15
+
+    move-wide/from16 v20, v0
+
+    add-double v16, v16, v20
+
+    aput-wide v16, v10, v6
+
+    .line 659
+    aget-wide v16, v11, v6
+
+    div-int v15, v7, v5
+
+    int-to-double v0, v15
+
+    move-wide/from16 v20, v0
+
+    add-double v16, v16, v20
+
+    aput-wide v16, v11, v6
+
+    .line 660
+    aget v15, v12, v6
+
+    add-int/lit8 v15, v15, 0x1
+
+    aput v15, v12, v6
+
+    .line 661
+    move-object/from16 v0, v18
+
+    iget-object v6, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->idx:[I
+
+    aput v7, v6, v4
+
+    .line 662
+    move-object/from16 v0, v18
+
+    iget-object v6, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->zone:[B
+
+    int-to-byte v14, v14
+
+    aput-byte v14, v6, v4
+
+    .line 663
+    move-object/from16 v0, v18
+
+    iget-object v6, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->shade:[B
+
+    shr-int/lit8 v14, v13, 0x8
 
     and-int/lit16 v14, v14, 0xff
 
     int-to-byte v14, v14
 
-    aput-byte v14, v4, v2
-
-    .line 655
-    add-int/lit8 v2, v2, 0x1
-
-    .line 641
-    :cond_ff
-    add-int/lit8 v4, v6, 0x1
-
-    move v6, v4
-
-    goto :goto_a9
-
-    .line 647
-    :cond_103
-    const/4 v4, 0x1
-
-    goto :goto_c4
-
-    .line 658
-    :cond_105
-    const/16 v2, 0x16
-
-    new-array v2, v2, [F
-
-    iput-object v2, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->ax:[F
-
-    .line 659
-    const/16 v2, 0x16
-
-    new-array v2, v2, [F
-
-    iput-object v2, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->ay:[F
-
-    .line 660
-    const/4 v2, 0x0
-
-    move v3, v2
-
-    :goto_113
-    const/16 v2, 0x16
-
-    if-ge v3, v2, :cond_13f
-
-    .line 661
-    iget-object v4, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->ax:[F
-
-    aget v2, v13, v3
-
-    if-lez v2, :cond_139
-
-    aget-wide v6, v8, v3
-
-    aget v2, v13, v3
-
-    int-to-double v14, v2
-
-    div-double/2addr v6, v14
-
-    double-to-float v2, v6
-
-    :goto_124
-    aput v2, v4, v3
-
-    .line 662
-    iget-object v4, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->ay:[F
-
-    aget v2, v13, v3
-
-    if-lez v2, :cond_13c
-
-    aget-wide v6, v12, v3
-
-    aget v2, v13, v3
-
-    int-to-double v14, v2
-
-    div-double/2addr v6, v14
-
-    double-to-float v2, v6
-
-    :goto_133
-    aput v2, v4, v3
-
-    .line 660
-    add-int/lit8 v2, v3, 0x1
-
-    move v3, v2
-
-    goto :goto_113
-
-    .line 661
-    :cond_139
-    const/high16 v2, -0x40800000    # -1.0f
-
-    goto :goto_124
-
-    .line 662
-    :cond_13c
-    const/high16 v2, -0x40800000    # -1.0f
-
-    goto :goto_133
+    aput-byte v14, v6, v4
 
     .line 664
-    :cond_13f
-    if-eqz p2, :cond_185
+    move-object/from16 v0, v18
 
-    iget-object v2, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->art:Landroid/graphics/Bitmap;
+    iget-object v6, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->cov:[B
 
-    invoke-virtual {v2}, Landroid/graphics/Bitmap;->getWidth()I
+    and-int/lit16 v13, v13, 0xff
 
-    move-result v2
+    int-to-byte v13, v13
 
-    if-ne v2, v5, :cond_185
+    aput-byte v13, v6, v4
 
-    iget-object v2, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->art:Landroid/graphics/Bitmap;
+    .line 665
+    add-int/lit8 v4, v4, 0x1
 
-    invoke-virtual {v2}, Landroid/graphics/Bitmap;->getHeight()I
+    .line 651
+    :cond_151
+    add-int/lit8 v6, v7, 0x1
 
-    move-result v2
+    move v7, v6
 
-    if-ne v2, v9, :cond_185
+    goto :goto_f9
 
-    .line 666
-    mul-int v2, v5, v9
+    .line 657
+    :cond_155
+    const/4 v6, 0x1
 
-    new-array v3, v2, [I
-
-    .line 667
-    iget-object v2, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->art:Landroid/graphics/Bitmap;
-
-    const/4 v4, 0x0
-
-    const/4 v6, 0x0
-
-    const/4 v7, 0x0
-
-    move v8, v5
-
-    invoke-virtual/range {v2 .. v9}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
+    goto :goto_112
 
     .line 668
-    new-array v2, v10, [B
+    :cond_157
+    const/16 v3, 0x16
 
-    iput-object v2, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->glum:[B
+    new-array v3, v3, [F
+
+    move-object/from16 v0, v18
+
+    iput-object v3, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->ax:[F
 
     .line 669
-    const/4 v2, 0x0
+    const/16 v3, 0x16
 
-    :goto_163
-    if-ge v2, v10, :cond_185
+    new-array v3, v3, [F
+
+    move-object/from16 v0, v18
+
+    iput-object v3, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->ay:[F
 
     .line 670
-    iget-object v4, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->idx:[I
+    const/4 v3, 0x0
 
-    aget v4, v4, v2
+    move v4, v3
 
-    aget v4, v3, v4
+    :goto_169
+    const/16 v3, 0x16
+
+    if-ge v4, v3, :cond_19f
 
     .line 671
-    iget-object v6, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->glum:[B
+    move-object/from16 v0, v18
+
+    iget-object v6, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->ax:[F
+
+    aget v3, v12, v4
+
+    if-lez v3, :cond_199
+
+    aget-wide v14, v10, v4
+
+    aget v3, v12, v4
+
+    int-to-double v0, v3
+
+    move-wide/from16 v16, v0
+
+    div-double v14, v14, v16
+
+    double-to-float v3, v14
+
+    :goto_17f
+    aput v3, v6, v4
+
+    .line 672
+    move-object/from16 v0, v18
+
+    iget-object v6, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->ay:[F
+
+    aget v3, v12, v4
+
+    if-lez v3, :cond_19c
+
+    aget-wide v14, v11, v4
+
+    aget v3, v12, v4
+
+    int-to-double v0, v3
+
+    move-wide/from16 v16, v0
+
+    div-double v14, v14, v16
+
+    double-to-float v3, v14
+
+    :goto_193
+    aput v3, v6, v4
+
+    .line 670
+    add-int/lit8 v3, v4, 0x1
+
+    move v4, v3
+
+    goto :goto_169
+
+    .line 671
+    :cond_199
+    const/high16 v3, -0x40800000    # -1.0f
+
+    goto :goto_17f
+
+    .line 672
+    :cond_19c
+    const/high16 v3, -0x40800000    # -1.0f
+
+    goto :goto_193
+
+    .line 674
+    :cond_19f
+    if-eqz p2, :cond_213
+
+    .line 677
+    move-object/from16 v0, v18
+
+    iget-object v3, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->art:Landroid/graphics/Bitmap;
+
+    invoke-virtual {v3}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v13
+
+    move-object/from16 v0, v18
+
+    iget-object v3, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->art:Landroid/graphics/Bitmap;
+
+    invoke-virtual {v3}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v17
+
+    .line 678
+    mul-int v3, v13, v17
+
+    new-array v11, v3, [I
+
+    .line 679
+    move-object/from16 v0, v18
+
+    iget-object v10, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->art:Landroid/graphics/Bitmap;
+
+    const/4 v12, 0x0
+
+    const/4 v14, 0x0
+
+    const/4 v15, 0x0
+
+    move/from16 v16, v13
+
+    invoke-virtual/range {v10 .. v17}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
+
+    .line 680
+    new-array v3, v2, [B
+
+    move-object/from16 v0, v18
+
+    iput-object v3, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->glum:[B
+
+    .line 681
+    const/4 v3, 0x0
+
+    :goto_1c8
+    if-ge v3, v2, :cond_213
+
+    .line 682
+    move-object/from16 v0, v18
+
+    iget-object v4, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->idx:[I
+
+    aget v4, v4, v3
+
+    .line 683
+    add-int/lit8 v6, v13, -0x1
+
+    rem-int v7, v4, v5
+
+    int-to-float v7, v7
+
+    const/high16 v8, 0x3f000000    # 0.5f
+
+    add-float/2addr v7, v8
+
+    int-to-float v8, v13
+
+    mul-float/2addr v7, v8
+
+    int-to-float v8, v5
+
+    div-float/2addr v7, v8
+
+    float-to-int v7, v7
+
+    invoke-static {v6, v7}, Ljava/lang/Math;->min(II)I
+
+    move-result v6
+
+    .line 684
+    add-int/lit8 v7, v17, -0x1
+
+    div-int/2addr v4, v5
+
+    int-to-float v4, v4
+
+    const/high16 v8, 0x3f000000    # 0.5f
+
+    add-float/2addr v4, v8
+
+    move/from16 v0, v17
+
+    int-to-float v8, v0
+
+    mul-float/2addr v4, v8
+
+    int-to-float v8, v9
+
+    div-float/2addr v4, v8
+
+    float-to-int v4, v4
+
+    invoke-static {v7, v4}, Ljava/lang/Math;->min(II)I
+
+    move-result v4
+
+    .line 685
+    mul-int/2addr v4, v13
+
+    add-int/2addr v4, v6
+
+    aget v4, v11, v4
+
+    .line 686
+    move-object/from16 v0, v18
+
+    iget-object v6, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->glum:[B
 
     shr-int/lit8 v7, v4, 0x10
 
@@ -918,90 +1107,76 @@
 
     int-to-byte v4, v4
 
-    aput-byte v4, v6, v2
+    aput-byte v4, v6, v3
 
-    .line 669
-    add-int/lit8 v2, v2, 0x1
+    .line 681
+    add-int/lit8 v3, v3, 0x1
 
-    goto :goto_163
+    goto :goto_1c8
 
-    .line 674
-    :cond_185
+    .line 689
+    :cond_213
     mul-int v2, v5, v9
 
     new-array v2, v2, [I
 
-    iput-object v2, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->px:[I
+    move-object/from16 v0, v18
 
-    .line 675
+    iput-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->px:[I
+
+    .line 690
     sget-object v2, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
     invoke-static {v5, v9, v2}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
 
     move-result-object v2
 
-    iput-object v2, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->over:Landroid/graphics/Bitmap;
+    move-object/from16 v0, v18
 
-    .line 676
+    iput-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->over:Landroid/graphics/Bitmap;
+
+    .line 691
     sget-object v2, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
     invoke-static {v5, v9, v2}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
 
     move-result-object v2
 
-    iput-object v2, v11, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->glow:Landroid/graphics/Bitmap;
-    :try_end_19b
-    .catch Ljava/lang/Throwable; {:try_start_5 .. :try_end_19b} :catch_19e
+    move-object/from16 v0, v18
 
-    :goto_19b
-    move-object v2, v11
+    iput-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->glow:Landroid/graphics/Bitmap;
+    :try_end_22f
+    .catch Ljava/lang/Throwable; {:try_start_9b .. :try_end_22f} :catch_92
 
-    .line 680
-    goto/16 :goto_54
-
-    .line 677
-    :catch_19e
-    move-exception v2
-
-    .line 678
-    const-string v3, "AutoViews.body"
-
-    invoke-static {v3, v2}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
-
-    goto :goto_19b
-
-    :cond_1a5
-    move v2, v10
-
-    goto/16 :goto_7e
+    goto/16 :goto_98
 .end method
 
 .method private repaint(Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;Landroid/graphics/Bitmap;Z)V
     .registers 16
 
     .prologue
-    .line 800
+    .line 815
     if-eqz p1, :cond_4
 
     if-nez p2, :cond_5
 
-    .line 827
+    .line 842
     :cond_4
     :goto_4
     return-void
 
-    .line 803
+    .line 818
     :cond_5
     const/16 v0, 0xb
 
     new-array v3, v0, [I
 
-    .line 804
+    .line 819
     const/16 v0, 0xb
 
     new-array v4, v0, [F
 
-    .line 805
+    .line 820
     const/4 v0, 0x0
 
     move v1, v0
@@ -1011,10 +1186,10 @@
 
     if-ge v1, v0, :cond_6d
 
-    .line 806
+    .line 821
     if-eqz p3, :cond_4e
 
-    .line 807
+    .line 822
     iget-boolean v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->female:Z
 
     const-wide/16 v6, 0x0
@@ -1041,7 +1216,7 @@
 
     aput v0, v3, v1
 
-    .line 808
+    .line 823
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->active:[Z
 
     aget-boolean v0, v0, v1
@@ -1065,7 +1240,7 @@
     :goto_46
     aput v0, v4, v1
 
-    .line 805
+    .line 820
     :goto_48
     add-int/lit8 v0, v1, 0x1
 
@@ -1073,13 +1248,13 @@
 
     goto :goto_f
 
-    .line 808
+    .line 823
     :cond_4c
     const/4 v0, 0x0
 
     goto :goto_46
 
-    .line 810
+    .line 825
     :cond_4e
     iget-boolean v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->female:Z
 
@@ -1093,7 +1268,7 @@
 
     aput v0, v3, v1
 
-    .line 811
+    .line 826
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->off:[Z
 
     aget-boolean v0, v0, v1
@@ -1118,16 +1293,16 @@
 
     goto :goto_61
 
-    .line 814
+    .line 829
     :cond_6d
     iget-object v1, p1, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->px:[I
 
-    .line 815
+    .line 830
     const/4 v0, 0x0
 
     invoke-static {v1, v0}, Ljava/util/Arrays;->fill([II)V
 
-    .line 816
+    .line 831
     const/4 v0, 0x0
 
     :goto_74
@@ -1137,28 +1312,28 @@
 
     if-ge v0, v2, :cond_bc
 
-    .line 817
+    .line 832
     iget-object v2, p1, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->zone:[B
 
     aget-byte v2, v2, v0
 
-    .line 818
+    .line 833
     aget v5, v4, v2
 
-    .line 819
+    .line 834
     const/4 v6, 0x0
 
     cmpg-float v6, v5, v6
 
     if-gtz v6, :cond_87
 
-    .line 816
+    .line 831
     :goto_84
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_74
 
-    .line 822
+    .line 837
     :cond_87
     iget-object v6, p1, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->cov:[B
 
@@ -1172,7 +1347,7 @@
 
     float-to-int v5, v5
 
-    .line 823
+    .line 838
     iget-object v6, p1, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->idx:[I
 
     aget v6, v6, v0
@@ -1199,7 +1374,7 @@
 
     move-result v2
 
-    .line 824
+    .line 839
     :goto_a8
     aput v2, v1, v6
 
@@ -1226,7 +1401,7 @@
 
     goto :goto_a8
 
-    .line 826
+    .line 841
     :cond_bc
     const/4 v2, 0x0
 
@@ -1257,27 +1432,27 @@
     .registers 8
 
     .prologue
-    .line 710
+    .line 725
     shr-int/lit8 v0, p0, 0x10
 
     and-int/lit16 v0, v0, 0xff
 
-    .line 711
+    .line 726
     shr-int/lit8 v1, p0, 0x8
 
     and-int/lit16 v1, v1, 0xff
 
-    .line 712
+    .line 727
     and-int/lit16 v3, p0, 0xff
 
-    .line 713
+    .line 728
     const/high16 v2, 0x3f000000    # 0.5f
 
     cmpg-float v2, p1, v2
 
     if-gez v2, :cond_29
 
-    .line 714
+    .line 729
     mul-int/lit8 v0, v0, 0x2
 
     int-to-float v0, v0
@@ -1286,7 +1461,7 @@
 
     float-to-int v2, v0
 
-    .line 715
+    .line 730
     mul-int/lit8 v0, v1, 0x2
 
     int-to-float v0, v0
@@ -1295,7 +1470,7 @@
 
     float-to-int v1, v0
 
-    .line 716
+    .line 731
     mul-int/lit8 v0, v3, 0x2
 
     int-to-float v0, v0
@@ -1304,7 +1479,7 @@
 
     float-to-int v0, v0
 
-    .line 723
+    .line 738
     :goto_1f
     shl-int/lit8 v3, p2, 0x18
 
@@ -1320,7 +1495,7 @@
 
     return v0
 
-    .line 718
+    .line 733
     :cond_29
     const/high16 v2, 0x40000000    # 2.0f
 
@@ -1334,7 +1509,7 @@
 
     mul-float/2addr v4, v2
 
-    .line 719
+    .line 734
     int-to-float v2, v0
 
     rsub-int v0, v0, 0xff
@@ -1347,7 +1522,7 @@
 
     float-to-int v2, v0
 
-    .line 720
+    .line 735
     int-to-float v0, v1
 
     rsub-int v1, v1, 0xff
@@ -1360,7 +1535,7 @@
 
     float-to-int v1, v0
 
-    .line 721
+    .line 736
     int-to-float v0, v3
 
     rsub-int v3, v3, 0xff
@@ -1380,7 +1555,7 @@
     .registers 12
 
     .prologue
-    .line 603
+    .line 604
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->fadeMs:[J
 
     aget-wide v0, v0, p1
@@ -1391,16 +1566,16 @@
 
     if-gtz v0, :cond_f
 
-    .line 604
+    .line 605
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->held:[D
 
     aget-wide v0, v0, p1
 
-    .line 608
+    .line 609
     :goto_e
     return-wide v0
 
-    .line 606
+    .line 607
     :cond_f
     const-wide/high16 v0, 0x3ff0000000000000L    # 1.0
 
@@ -1420,7 +1595,7 @@
 
     move-result-wide v0
 
-    .line 607
+    .line 608
     mul-double v2, v0, v0
 
     const-wide/high16 v4, 0x4008000000000000L    # 3.0
@@ -1433,7 +1608,7 @@
 
     mul-double/2addr v0, v2
 
-    .line 608
+    .line 609
     iget-object v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->from:[D
 
     aget-wide v2, v2, p1
@@ -1463,23 +1638,23 @@
 
     const/4 v1, -0x1
 
-    .line 685
+    .line 700
     shr-int/lit8 v2, p0, 0x10
 
     and-int/lit16 v2, v2, 0xff
 
-    .line 686
+    .line 701
     and-int/lit16 v3, p0, 0xff
 
     const/16 v4, 0x8
 
     if-gt v3, v4, :cond_e
 
-    .line 692
+    .line 707
     :goto_d
     return v1
 
-    .line 689
+    .line 704
     :cond_e
     const/4 v3, 0x1
 
@@ -1487,12 +1662,12 @@
 
     if-gt v2, v0, :cond_16
 
-    .line 690
+    .line 705
     add-int/lit8 v1, v2, -0x1
 
     goto :goto_d
 
-    .line 692
+    .line 707
     :cond_16
     const/16 v3, 0xd
 
@@ -1555,7 +1730,7 @@
     :cond_1d
     move v0, v1
 
-    .line 547
+    .line 548
     :goto_1e
     return v0
 
@@ -1621,7 +1796,7 @@
     .line 543
     goto :goto_1e
 
-    .line 545
+    .line 546
     :cond_49
     iget v5, v4, Landroid/graphics/RectF;->left:F
 
@@ -1635,11 +1810,7 @@
 
     mul-float/2addr v6, v7
 
-    iget-object v7, v3, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->art:Landroid/graphics/Bitmap;
-
-    invoke-virtual {v7}, Landroid/graphics/Bitmap;->getWidth()I
-
-    move-result v7
+    iget v7, v3, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->mw:I
 
     int-to-float v7, v7
 
@@ -1649,7 +1820,7 @@
 
     aput v5, p4, v1
 
-    .line 546
+    .line 547
     iget v1, v4, Landroid/graphics/RectF;->top:F
 
     iget-object v5, v3, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->ay:[F
@@ -1662,11 +1833,13 @@
 
     mul-float/2addr v0, v4
 
-    iget-object v3, v3, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->art:Landroid/graphics/Bitmap;
+    iget-object v4, v3, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->map:[B
 
-    invoke-virtual {v3}, Landroid/graphics/Bitmap;->getHeight()I
+    array-length v4, v4
 
-    move-result v3
+    iget v3, v3, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->mw:I
+
+    div-int v3, v4, v3
 
     int-to-float v3, v3
 
@@ -1678,7 +1851,7 @@
 
     move v0, v2
 
-    .line 547
+    .line 548
     goto :goto_1e
 .end method
 
@@ -1927,12 +2100,12 @@
 
     const/4 v1, 0x0
 
-    .line 745
+    .line 760
     iget-object v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->hold:Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;
 
     if-nez v2, :cond_13
 
-    .line 746
+    .line 761
     new-instance v2, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;
 
     new-instance v3, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Relook;
@@ -1943,22 +2116,22 @@
 
     iput-object v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->hold:Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;
 
-    .line 748
+    .line 763
     :cond_13
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v2
 
-    .line 749
+    .line 764
     if-nez v2, :cond_49
 
     move v2, v1
 
-    .line 750
+    .line 765
     :goto_1a
     if-ge v2, v6, :cond_47
 
-    .line 751
+    .line 766
     iget-object v3, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->headRect:Landroid/graphics/RectF;
 
     invoke-virtual {p0, v2, v3}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->figRect(ILandroid/graphics/RectF;)Z
@@ -1969,7 +2142,7 @@
 
     iget-object v3, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->headRect:Landroid/graphics/RectF;
 
-    .line 752
+    .line 767
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result v4
@@ -1984,7 +2157,7 @@
 
     if-eqz v3, :cond_44
 
-    .line 753
+    .line 768
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->hold:Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->headRect:Landroid/graphics/RectF;
@@ -1999,11 +2172,11 @@
 
     invoke-virtual {v1, v2, v3, v4}, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->down(Landroid/graphics/RectF;FF)V
 
-    .line 767
+    .line 782
     :goto_43
     return v0
 
-    .line 750
+    .line 765
     :cond_44
     add-int/lit8 v2, v2, 0x1
 
@@ -2012,10 +2185,10 @@
     :cond_47
     move v0, v1
 
-    .line 757
+    .line 772
     goto :goto_43
 
-    .line 759
+    .line 774
     :cond_49
     iget-object v3, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->hold:Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;
 
@@ -2027,14 +2200,14 @@
 
     move v0, v1
 
-    .line 760
+    .line 775
     goto :goto_43
 
-    .line 762
+    .line 777
     :cond_53
     if-ne v2, v6, :cond_63
 
-    .line 763
+    .line 778
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->hold:Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;
 
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
@@ -2049,7 +2222,7 @@
 
     goto :goto_43
 
-    .line 765
+    .line 780
     :cond_63
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->hold:Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;
 
@@ -2062,15 +2235,15 @@
     .registers 22
 
     .prologue
-    .line 831
+    .line 846
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v6
 
-    .line 832
+    .line 847
     const/4 v4, 0x0
 
-    .line 833
+    .line 848
     const/4 v2, 0x0
 
     move v3, v2
@@ -2082,14 +2255,14 @@
 
     if-ge v3, v2, :cond_50
 
-    .line 834
+    .line 849
     move-object/from16 v0, p0
 
     invoke-direct {v0, v3, v6, v7}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->shownAt(IJ)D
 
     move-result-wide v8
 
-    .line 835
+    .line 850
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->shown:[D
@@ -2100,28 +2273,28 @@
 
     if-eqz v2, :cond_2c
 
-    .line 836
+    .line 851
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->shown:[D
 
     aput-wide v8, v2, v3
 
-    .line 837
+    .line 852
     const/4 v2, 0x1
 
     move-object/from16 v0, p0
 
     iput-boolean v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->dirty:Z
 
-    .line 838
+    .line 853
     const/4 v2, 0x1
 
     move-object/from16 v0, p0
 
     iput-boolean v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->glowDirty:Z
 
-    .line 840
+    .line 855
     :cond_2c
     move-object/from16 v0, p0
 
@@ -2154,7 +2327,7 @@
     :goto_47
     or-int v4, v5, v2
 
-    .line 833
+    .line 848
     add-int/lit8 v2, v3, 0x1
 
     move v3, v2
@@ -2163,17 +2336,17 @@
 
     goto :goto_8
 
-    .line 840
+    .line 855
     :cond_4e
     const/4 v2, 0x0
 
     goto :goto_47
 
-    .line 842
+    .line 857
     :cond_50
     const/4 v3, 0x0
 
-    .line 843
+    .line 858
     move-object/from16 v0, p0
 
     iget-object v8, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->active:[Z
@@ -2189,17 +2362,17 @@
 
     aget-boolean v3, v8, v2
 
-    .line 844
+    .line 859
     or-int/2addr v3, v4
 
-    .line 843
+    .line 858
     add-int/lit8 v2, v2, 0x1
 
     move v4, v3
 
     goto :goto_58
 
-    .line 846
+    .line 861
     :cond_61
     move-object/from16 v0, p0
 
@@ -2207,14 +2380,14 @@
 
     if-eqz v2, :cond_87
 
-    .line 847
+    .line 862
     const/4 v2, 0x0
 
     move-object/from16 v0, p0
 
     iput-boolean v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->dirty:Z
 
-    .line 848
+    .line 863
     move-object/from16 v0, p0
 
     iget-object v8, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->figs:[Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;
@@ -2230,7 +2403,7 @@
 
     aget-object v10, v8, v3
 
-    .line 849
+    .line 864
     if-eqz v10, :cond_85
 
     iget-object v2, v10, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->over:Landroid/graphics/Bitmap;
@@ -2242,20 +2415,20 @@
 
     invoke-direct {v0, v10, v2, v11}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->repaint(Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;Landroid/graphics/Bitmap;Z)V
 
-    .line 848
+    .line 863
     add-int/lit8 v2, v3, 0x1
 
     move v3, v2
 
     goto :goto_73
 
-    .line 849
+    .line 864
     :cond_85
     const/4 v2, 0x0
 
     goto :goto_7b
 
-    .line 852
+    .line 867
     :cond_87
     move-object/from16 v0, p0
 
@@ -2265,14 +2438,14 @@
 
     if-eqz v4, :cond_af
 
-    .line 853
+    .line 868
     const/4 v2, 0x0
 
     move-object/from16 v0, p0
 
     iput-boolean v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->glowDirty:Z
 
-    .line 854
+    .line 869
     move-object/from16 v0, p0
 
     iget-object v8, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->figs:[Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;
@@ -2288,7 +2461,7 @@
 
     aget-object v10, v8, v3
 
-    .line 855
+    .line 870
     if-eqz v10, :cond_ad
 
     iget-object v2, v10, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->glow:Landroid/graphics/Bitmap;
@@ -2300,20 +2473,20 @@
 
     invoke-direct {v0, v10, v2, v11}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->repaint(Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;Landroid/graphics/Bitmap;Z)V
 
-    .line 854
+    .line 869
     add-int/lit8 v2, v3, 0x1
 
     move v3, v2
 
     goto :goto_9b
 
-    .line 855
+    .line 870
     :cond_ad
     const/4 v2, 0x0
 
     goto :goto_a3
 
-    .line 859
+    .line 874
     :cond_af
     const-wide/16 v2, 0x44c
 
@@ -2325,7 +2498,7 @@
 
     div-double/2addr v2, v6
 
-    .line 860
+    .line 875
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->glowPaint:Landroid/graphics/Paint;
@@ -2362,22 +2535,22 @@
 
     invoke-virtual {v6, v2}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 861
+    .line 876
     const/4 v2, 0x0
 
     :goto_e8
     const/4 v3, 0x2
 
-    if-ge v2, v3, :cond_15f
+    if-ge v2, v3, :cond_159
 
-    .line 862
+    .line 877
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->figs:[Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;
 
     aget-object v3, v3, v2
 
-    .line 863
+    .line 878
     if-eqz v3, :cond_103
 
     iget-object v6, v3, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->art:Landroid/graphics/Bitmap;
@@ -2396,14 +2569,14 @@
 
     if-nez v6, :cond_106
 
-    .line 861
+    .line 876
     :cond_103
     :goto_103
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_e8
 
-    .line 866
+    .line 881
     :cond_106
     move-object/from16 v0, p0
 
@@ -2427,7 +2600,7 @@
 
     invoke-virtual {v6, v7, v8, v9, v10}, Landroid/graphics/Rect;->set(IIII)V
 
-    .line 867
+    .line 882
     iget-object v6, v3, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->art:Landroid/graphics/Bitmap;
 
     move-object/from16 v0, p0
@@ -2446,17 +2619,15 @@
 
     invoke-virtual {v0, v6, v7, v8, v9}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 868
+    .line 883
     iget-object v6, v3, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->over:Landroid/graphics/Bitmap;
 
-    if-eqz v6, :cond_145
+    if-eqz v6, :cond_142
 
-    .line 869
+    .line 884
     iget-object v6, v3, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->over:Landroid/graphics/Bitmap;
 
-    move-object/from16 v0, p0
-
-    iget-object v7, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->src:Landroid/graphics/Rect;
+    const/4 v7, 0x0
 
     move-object/from16 v0, p0
 
@@ -2470,20 +2641,18 @@
 
     invoke-virtual {v0, v6, v7, v8, v9}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 871
-    :cond_145
+    .line 886
+    :cond_142
     if-eqz v4, :cond_103
 
     iget-object v6, v3, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->glow:Landroid/graphics/Bitmap;
 
     if-eqz v6, :cond_103
 
-    .line 872
+    .line 887
     iget-object v3, v3, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->glow:Landroid/graphics/Bitmap;
 
-    move-object/from16 v0, p0
-
-    iget-object v6, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->src:Landroid/graphics/Rect;
+    const/4 v6, 0x0
 
     move-object/from16 v0, p0
 
@@ -2499,15 +2668,15 @@
 
     goto :goto_103
 
-    .line 875
-    :cond_15f
+    .line 890
+    :cond_159
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->hold:Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;
 
-    if-eqz v2, :cond_16e
+    if-eqz v2, :cond_168
 
-    .line 876
+    .line 891
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->hold:Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;
@@ -2516,18 +2685,18 @@
 
     invoke-virtual {v2, v0}, Lcom/isaigu/gymapp/bodytech/FigureLook$Hold;->draw(Landroid/graphics/Canvas;)V
 
-    .line 878
-    :cond_16e
-    if-nez v4, :cond_172
+    .line 893
+    :cond_168
+    if-nez v4, :cond_16c
 
-    if-eqz v5, :cond_175
+    if-eqz v5, :cond_16f
 
-    .line 879
-    :cond_172
+    .line 894
+    :cond_16c
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->postInvalidateOnAnimation()V
 
-    .line 881
-    :cond_175
+    .line 896
+    :cond_16f
     return-void
 .end method
 
@@ -2539,7 +2708,7 @@
 
     const/4 v1, 0x1
 
-    .line 772
+    .line 787
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -2550,7 +2719,7 @@
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->look:I
 
-    .line 773
+    .line 788
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->sexKey:Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -2561,13 +2730,13 @@
 
     move v3, v2
 
-    .line 774
+    .line 789
     :goto_15
     const/4 v0, 0x2
 
     if-ge v3, v0, :cond_4c
 
-    .line 775
+    .line 790
     iget-object v4, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->figs:[Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;
 
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->getContext()Landroid/content/Context;
@@ -2615,7 +2784,7 @@
 
     aput-object v0, v4, v3
 
-    .line 774
+    .line 789
     add-int/lit8 v0, v3, 0x1
 
     move v3, v0
@@ -2625,14 +2794,14 @@
     :cond_4a
     move v0, v2
 
-    .line 775
+    .line 790
     goto :goto_40
 
-    .line 779
+    .line 794
     :cond_4c
     iput-boolean v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->dirty:Z
 
-    .line 780
+    .line 795
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->ground:Landroid/view/View;
 
     if-eqz v0, :cond_57
@@ -2641,14 +2810,14 @@
 
     invoke-virtual {v0}, Landroid/view/View;->invalidate()V
 
-    .line 781
+    .line 796
     :cond_57
     iput-boolean v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->glowDirty:Z
 
-    .line 782
+    .line 797
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->invalidate()V
 
-    .line 783
+    .line 798
     return-void
 .end method
 
@@ -3275,12 +3444,12 @@
     .registers 21
 
     .prologue
-    .line 555
+    .line 556
     new-instance v8, Landroid/graphics/RectF;
 
     invoke-direct {v8}, Landroid/graphics/RectF;-><init>()V
 
-    .line 556
+    .line 557
     const/4 v1, 0x0
 
     move v7, v1
@@ -3288,16 +3457,16 @@
     :goto_7
     const/4 v1, 0x2
 
-    if-ge v7, v1, :cond_ea
+    if-ge v7, v1, :cond_e6
 
-    .line 557
+    .line 558
     move-object/from16 v0, p0
 
     iget-object v1, v0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->figs:[Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;
 
     aget-object v9, v1, v7
 
-    .line 558
+    .line 559
     if-eqz v9, :cond_2b
 
     iget-object v1, v9, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->map:[B
@@ -3326,7 +3495,7 @@
 
     if-gtz v1, :cond_2f
 
-    .line 556
+    .line 557
     :cond_2b
     add-int/lit8 v1, v7, 0x1
 
@@ -3334,13 +3503,9 @@
 
     goto :goto_7
 
-    .line 561
+    .line 562
     :cond_2f
-    iget-object v1, v9, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->art:Landroid/graphics/Bitmap;
-
-    invoke-virtual {v1}, Landroid/graphics/Bitmap;->getWidth()I
-
-    move-result v1
+    iget v1, v9, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->mw:I
 
     int-to-float v1, v1
 
@@ -3350,10 +3515,10 @@
 
     div-float/2addr v1, v2
 
-    .line 562
+    .line 563
     mul-float v10, p3, v1
 
-    .line 563
+    .line 564
     iget v2, v8, Landroid/graphics/RectF;->left:F
 
     sub-float v2, v2, p3
@@ -3386,7 +3551,7 @@
 
     if-gtz v2, :cond_2b
 
-    .line 566
+    .line 567
     iget v2, v8, Landroid/graphics/RectF;->left:F
 
     sub-float v2, p1, v2
@@ -3397,7 +3562,7 @@
 
     move-result v11
 
-    .line 567
+    .line 568
     iget v2, v8, Landroid/graphics/RectF;->top:F
 
     sub-float v2, p2, v2
@@ -3408,7 +3573,7 @@
 
     move-result v12
 
-    .line 568
+    .line 569
     iget-object v1, v9, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->map:[B
 
     array-length v1, v1
@@ -3417,13 +3582,13 @@
 
     div-int v13, v1, v2
 
-    .line 569
+    .line 570
     const/4 v2, -0x1
 
-    .line 570
+    .line 571
     const v1, 0x7f7fffff    # Float.MAX_VALUE
 
-    .line 571
+    .line 572
     const/4 v3, 0x1
 
     invoke-static {v10}, Ljava/lang/Math;->round(F)I
@@ -3434,52 +3599,52 @@
 
     move-result v14
 
-    .line 572
+    .line 573
     neg-int v3, v14
 
     move v6, v3
 
-    :goto_85
-    if-gt v6, v14, :cond_c9
+    :goto_81
+    if-gt v6, v14, :cond_c5
 
-    .line 573
+    .line 574
     neg-int v4, v14
 
     move v5, v4
 
     move v3, v2
 
-    :goto_8a
-    if-gt v5, v14, :cond_c4
-
-    .line 574
-    add-int v2, v11, v5
+    :goto_86
+    if-gt v5, v14, :cond_c0
 
     .line 575
-    add-int v4, v12, v6
+    add-int v2, v11, v5
 
     .line 576
-    if-ltz v2, :cond_9a
+    add-int v4, v12, v6
 
-    if-ltz v4, :cond_9a
+    .line 577
+    if-ltz v2, :cond_96
+
+    if-ltz v4, :cond_96
 
     iget v15, v9, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->mw:I
 
-    if-ge v2, v15, :cond_9a
+    if-ge v2, v15, :cond_96
 
-    if-lt v4, v13, :cond_9e
+    if-lt v4, v13, :cond_9a
 
-    .line 573
-    :cond_9a
-    :goto_9a
+    .line 574
+    :cond_96
+    :goto_96
     add-int/lit8 v2, v5, 0x2
 
     move v5, v2
 
-    goto :goto_8a
+    goto :goto_86
 
-    .line 579
-    :cond_9e
+    .line 580
+    :cond_9a
     iget-object v15, v9, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->map:[B
 
     iget v0, v9, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->mw:I
@@ -3494,14 +3659,14 @@
 
     add-int/lit8 v4, v2, -0x1
 
-    .line 580
-    if-ltz v4, :cond_9a
+    .line 581
+    if-ltz v4, :cond_96
 
     const/16 v2, 0xa
 
-    if-ge v4, v2, :cond_9a
+    if-ge v4, v2, :cond_96
 
-    .line 583
+    .line 584
     mul-int v2, v5, v5
 
     mul-int v15, v6, v6
@@ -3510,45 +3675,45 @@
 
     int-to-float v2, v2
 
-    .line 584
+    .line 585
     cmpg-float v15, v2, v1
 
-    if-gez v15, :cond_9a
+    if-gez v15, :cond_96
 
     mul-float v15, v10, v10
 
     cmpg-float v15, v2, v15
 
-    if-gtz v15, :cond_9a
+    if-gtz v15, :cond_96
 
     move v1, v2
 
     move v3, v4
 
-    .line 586
-    goto :goto_9a
+    .line 587
+    goto :goto_96
 
-    .line 572
-    :cond_c4
+    .line 573
+    :cond_c0
     add-int/lit8 v4, v6, 0x2
 
     move v6, v4
 
     move v2, v3
 
-    goto :goto_85
+    goto :goto_81
 
-    .line 590
-    :cond_c9
-    if-ltz v11, :cond_e4
+    .line 591
+    :cond_c5
+    if-ltz v11, :cond_e0
 
-    if-ltz v12, :cond_e4
+    if-ltz v12, :cond_e0
 
     iget v1, v9, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->mw:I
 
-    if-ge v11, v1, :cond_e4
+    if-ge v11, v1, :cond_e0
 
-    if-ge v12, v13, :cond_e4
+    if-ge v12, v13, :cond_e0
 
     iget-object v1, v9, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->map:[B
 
@@ -3562,36 +3727,36 @@
 
     add-int/lit8 v1, v1, -0x1
 
-    .line 591
-    :goto_dd
-    if-ltz v1, :cond_e6
+    .line 592
+    :goto_d9
+    if-ltz v1, :cond_e2
 
     const/16 v3, 0xa
 
-    if-ge v1, v3, :cond_e6
+    if-ge v1, v3, :cond_e2
 
-    .line 598
-    :goto_e3
+    .line 599
+    :goto_df
     return v1
 
-    .line 590
-    :cond_e4
+    .line 591
+    :cond_e0
     const/4 v1, -0x1
 
-    goto :goto_dd
+    goto :goto_d9
 
-    .line 594
-    :cond_e6
+    .line 595
+    :cond_e2
     if-ltz v2, :cond_2b
 
     move v1, v2
 
-    .line 595
-    goto :goto_e3
+    .line 596
+    goto :goto_df
 
-    .line 598
-    :cond_ea
+    .line 599
+    :cond_e6
     const/4 v1, -0x1
 
-    goto :goto_e3
+    goto :goto_df
 .end method

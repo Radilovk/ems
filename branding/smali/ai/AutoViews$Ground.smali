@@ -35,10 +35,10 @@
     .registers 4
 
     .prologue
-    .line 899
+    .line 914
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 894
+    .line 909
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x6
@@ -47,22 +47,22 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->paint:Landroid/graphics/Paint;
 
-    .line 896
+    .line 911
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->spotLook:I
 
-    .line 897
+    .line 912
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->dst:Landroid/graphics/RectF;
 
-    .line 900
+    .line 915
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->ctx:Landroid/content/Context;
 
-    .line 901
+    .line 916
     return-void
 .end method
 
@@ -70,7 +70,7 @@
     .registers 33
 
     .prologue
-    .line 927
+    .line 942
     const/16 v4, 0x10
 
     div-int/lit8 v5, p0, 0x4
@@ -87,14 +87,14 @@
 
     move-result v7
 
-    .line 928
+    .line 943
     ushr-int/lit8 v8, p2, 0x18
 
     const v4, 0xffffff
 
     and-int v9, p2, v4
 
-    .line 929
+    .line 944
     int-to-float v4, v6
 
     const/high16 v5, 0x3f000000    # 0.5f
@@ -119,17 +119,17 @@
 
     mul-float v13, v4, v5
 
-    .line 930
+    .line 945
     const-wide v14, 0x4004cccccccccccdL    # 2.6
 
-    .line 931
+    .line 946
     mul-int v4, v6, v7
 
     new-array v0, v4, [I
 
     move-object/from16 v16, v0
 
-    .line 932
+    .line 947
     const/4 v4, 0x0
 
     move v5, v4
@@ -137,7 +137,7 @@
     :goto_39
     if-ge v5, v7, :cond_b9
 
-    .line 933
+    .line 948
     int-to-float v4, v5
 
     const/high16 v17, 0x3f000000    # 0.5f
@@ -156,20 +156,20 @@
 
     move-wide/from16 v18, v0
 
-    .line 934
+    .line 949
     move-wide/from16 v0, v18
 
     invoke-static {v0, v1, v14, v15}, Ljava/lang/Math;->pow(DD)D
 
     move-result-wide v18
 
-    .line 935
+    .line 950
     const/4 v4, 0x0
 
     :goto_50
     if-ge v4, v6, :cond_b5
 
-    .line 936
+    .line 951
     int-to-float v0, v4
 
     move/from16 v17, v0
@@ -192,7 +192,7 @@
 
     move-wide/from16 v20, v0
 
-    .line 937
+    .line 952
     move-wide/from16 v0, v20
 
     invoke-static {v0, v1, v14, v15}, Ljava/lang/Math;->pow(DD)D
@@ -209,7 +209,7 @@
 
     move-result-wide v20
 
-    .line 938
+    .line 953
     const-wide/16 v22, 0x0
 
     const-wide/high16 v24, 0x3ff0000000000000L    # 1.0
@@ -230,7 +230,7 @@
 
     move-result-wide v20
 
-    .line 939
+    .line 954
     const-wide/high16 v22, 0x3ff0000000000000L    # 1.0
 
     mul-double v24, v20, v20
@@ -247,7 +247,7 @@
 
     sub-double v20, v22, v20
 
-    .line 940
+    .line 955
     mul-int v17, v5, v6
 
     add-int v17, v17, v4
@@ -274,12 +274,12 @@
 
     aput v20, v16, v17
 
-    .line 935
+    .line 950
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_50
 
-    .line 932
+    .line 947
     :cond_b5
     add-int/lit8 v4, v5, 0x1
 
@@ -287,7 +287,7 @@
 
     goto :goto_39
 
-    .line 943
+    .line 958
     :cond_b9
     sget-object v4, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
@@ -308,12 +308,12 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 905
+    .line 920
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v1
 
-    .line 906
+    .line 921
     invoke-virtual {v1}, Landroid/graphics/Rect;->width()I
 
     move-result v2
@@ -322,17 +322,17 @@
 
     move-result v3
 
-    .line 907
+    .line 922
     if-lez v2, :cond_11
 
     if-gtz v3, :cond_12
 
-    .line 919
+    .line 934
     :cond_11
     :goto_11
     return-void
 
-    .line 908
+    .line 923
     :cond_12
     iget-object v4, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->ctx:Landroid/content/Context;
 
@@ -340,10 +340,10 @@
 
     move-result v4
 
-    .line 909
+    .line 924
     if-ne v4, v0, :cond_50
 
-    .line 910
+    .line 925
     :goto_1a
     if-nez v0, :cond_20
 
@@ -351,7 +351,7 @@
 
     if-eqz v5, :cond_11
 
-    .line 911
+    .line 926
     :cond_20
     iget-object v5, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->spot:Landroid/graphics/Bitmap;
 
@@ -369,7 +369,7 @@
 
     if-eq v5, v3, :cond_40
 
-    .line 912
+    .line 927
     :cond_30
     if-eqz v0, :cond_52
 
@@ -382,22 +382,22 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->spot:Landroid/graphics/Bitmap;
 
-    .line 913
+    .line 928
     iput v4, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->spotLook:I
 
-    .line 914
+    .line 929
     iput v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->spotW:I
 
-    .line 915
+    .line 930
     iput v3, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->spotH:I
 
-    .line 917
+    .line 932
     :cond_40
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->dst:Landroid/graphics/RectF;
 
     invoke-virtual {v0, v1}, Landroid/graphics/RectF;->set(Landroid/graphics/Rect;)V
 
-    .line 918
+    .line 933
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->spot:Landroid/graphics/Bitmap;
 
     const/4 v1, 0x0
@@ -410,13 +410,13 @@
 
     goto :goto_11
 
-    .line 909
+    .line 924
     :cond_50
     const/4 v0, 0x0
 
     goto :goto_1a
 
-    .line 912
+    .line 927
     :cond_52
     const v0, 0x584d86c8
 
@@ -427,7 +427,7 @@
     .registers 2
 
     .prologue
-    .line 956
+    .line 971
     const/4 v0, -0x3
 
     return v0
@@ -437,7 +437,7 @@
     .registers 2
 
     .prologue
-    .line 948
+    .line 963
     return-void
 .end method
 
@@ -445,6 +445,6 @@
     .registers 2
 
     .prologue
-    .line 952
+    .line 967
     return-void
 .end method

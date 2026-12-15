@@ -27,10 +27,10 @@
     .registers 4
 
     .prologue
-    .line 1129
+    .line 1144
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1124
+    .line 1139
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -39,7 +39,7 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->p:Landroid/graphics/Paint;
 
-    .line 1130
+    .line 1145
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->p:Landroid/graphics/Paint;
 
     const v1, 0x3fcccccd    # 1.6f
@@ -50,7 +50,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1131
+    .line 1146
     return-void
 .end method
 
@@ -62,16 +62,16 @@
     .prologue
     const/high16 v8, 0x40000000    # 2.0f
 
-    .line 1143
+    .line 1158
     iget v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->all:I
 
     if-gtz v0, :cond_7
 
-    .line 1165
+    .line 1180
     :cond_6
     return-void
 
-    .line 1146
+    .line 1161
     :cond_7
     const/high16 v0, 0x40a00000    # 5.0f
 
@@ -79,14 +79,14 @@
 
     move-result v3
 
-    .line 1147
+    .line 1162
     const/high16 v0, 0x41100000    # 9.0f
 
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/ai/AutoViews;->dp(Landroid/view/View;F)F
 
     move-result v4
 
-    .line 1148
+    .line 1163
     iget v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->all:I
 
     mul-int/lit8 v0, v0, 0x2
@@ -105,7 +105,7 @@
 
     add-float/2addr v0, v1
 
-    .line 1149
+    .line 1164
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->getWidth()I
 
     move-result v1
@@ -118,7 +118,7 @@
 
     add-float v1, v0, v3
 
-    .line 1150
+    .line 1165
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->getHeight()I
 
     move-result v0
@@ -127,7 +127,7 @@
 
     div-float v5, v0, v8
 
-    .line 1151
+    .line 1166
     const/4 v0, 0x1
 
     :goto_32
@@ -135,26 +135,26 @@
 
     if-gt v0, v2, :cond_6
 
-    .line 1152
+    .line 1167
     iget v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->done:I
 
     if-ge v0, v2, :cond_5b
 
-    .line 1153
+    .line 1168
     iget-object v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->p:Landroid/graphics/Paint;
 
     sget-object v6, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v2, v6}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1154
+    .line 1169
     iget-object v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->p:Landroid/graphics/Paint;
 
     sget v6, Lcom/isaigu/gymapp/widget/XemsUi;->ORANGE:I
 
     invoke-virtual {v2, v6}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1162
+    .line 1177
     :goto_48
     iget v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->done:I
 
@@ -169,32 +169,32 @@
 
     invoke-virtual {p1, v1, v5, v2, v6}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 1163
+    .line 1178
     mul-float v2, v8, v3
 
     add-float/2addr v2, v4
 
     add-float/2addr v1, v2
 
-    .line 1151
+    .line 1166
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_32
 
-    .line 1155
+    .line 1170
     :cond_5b
     iget v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->done:I
 
     if-ne v0, v2, :cond_6e
 
-    .line 1156
+    .line 1171
     iget-object v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->p:Landroid/graphics/Paint;
 
     sget-object v6, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v2, v6}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1157
+    .line 1172
     iget-object v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->p:Landroid/graphics/Paint;
 
     sget v6, Lcom/isaigu/gymapp/widget/XemsUi;->DANGER:I
@@ -203,7 +203,7 @@
 
     goto :goto_48
 
-    .line 1159
+    .line 1174
     :cond_6e
     iget-object v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->p:Landroid/graphics/Paint;
 
@@ -211,7 +211,7 @@
 
     invoke-virtual {v2, v6}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1160
+    .line 1175
     iget-object v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->p:Landroid/graphics/Paint;
 
     sget v6, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
@@ -229,7 +229,7 @@
     :cond_83
     move v2, v3
 
-    .line 1162
+    .line 1177
     goto :goto_4f
 .end method
 
@@ -237,7 +237,7 @@
     .registers 4
 
     .prologue
-    .line 1134
+    .line 1149
     iget v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->done:I
 
     if-ne p1, v0, :cond_8
@@ -246,17 +246,17 @@
 
     if-eq p2, v0, :cond_f
 
-    .line 1135
+    .line 1150
     :cond_8
     iput p1, p0, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->done:I
 
-    .line 1136
+    .line 1151
     iput p2, p0, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->all:I
 
-    .line 1137
+    .line 1152
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AutoViews$Dots;->invalidate()V
 
-    .line 1139
+    .line 1154
     :cond_f
     return-void
 .end method

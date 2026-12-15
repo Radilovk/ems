@@ -247,6 +247,11 @@ anthracite has its wide cyan light (Backdrop glow, low left) glass has a wide bl
 soft wide halo (`0x70000000`, dw·1.15 × dh·0.62). Never a tight dark outline around the figure (1.1.659 drew one —
 owner: harsh).
 
+### Glass relief (owner, 1.1.665)
+The glass shade follows the art's own shading at near full detail plus a local-contrast boost (each muscle's
+volume against its surroundings); the broad light is only a third of it — before, it dominated and the inside of
+the figure read as one flat tone. Same assets serve the focus board at full size.
+
 ## Evidence (what the texts may claim)
 
 | Claim | Status | Source |

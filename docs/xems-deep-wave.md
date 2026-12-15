@@ -208,6 +208,13 @@ stretched abdomen after pregnancy / weight loss = **flat** (or **mama** when pos
   fills around the head from 0.35 s) → glass ↔ anthracite, a toast names it. One setting for the tablet
   (`bodytech/FigureLook`, prefs `xems_figure`, glass by default), shared with the focus board. Assets: glass
   `<key>-art.webp`, anthracite `<key>-classic.webp`; only the current material is kept in memory.
+- **Ground follows the material (owner, 1.1.652):** a light figure wants a dark neutral ground, a dark figure the
+  blue one. Glass → obsidian (`#040507 → #080B10`, a faint cool light behind the figures, quieter ribbons);
+  anthracite → the brand's navy. `DwArt.Backdrop` reads `FigureLook` on every frame, so the hold switches both.
+- **Zones whole and symmetric (owner, 1.1.652):** the report's map left the grooves between the muscles out and
+  reached the ribs on one side only (the abdomen looked lopsided). `gen-deepwave-assets.py zones_map`: each zone's
+  holes filled, the abdomen mirror-symmetric about its own axis, soft edges. The relief now comes from the figure's
+  own light on both materials (anthracite: shade 0.28 + 1.75 × brightness, sheen from 0.42).
 
 ## Evidence (what the texts may claim)
 

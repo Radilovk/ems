@@ -197,3 +197,5 @@ Idea: the BodyTech mock-ups (landscape) — one client fills the place of the ro
 - `AutoViews.BodyHeat`: art `xems/body/<key>-glass.webp` (made by `gen-deepwave-assets.py`) or `-art.webp`; on glass
   a zone is the colour × the glass's own light + its sheen (`glassOf`), on anthracite the report's recolour
   (`shadeOf`). `FocusBoard.BodyTap` asks `body.headTouch(e)` first.
+- 1.1.652: on glass a soft near-black pool is drawn behind the figures (`BodyHeat.pool`, fading out inside the view):
+  a light figure wants a dark, neutral ground; the anthracite stays on the theme's ground.

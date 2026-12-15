@@ -394,6 +394,9 @@ public final class AutoViews {
         private int look = -1;
         private com.isaigu.gymapp.bodytech.FigureLook.Hold hold;
         private final RectF headRect = new RectF();
+        private android.graphics.Shader pool;
+        private float poolW, poolH;
+        private final Paint poolPaint = new Paint();
         private boolean dirty = true;
         private boolean glowDirty = true;
         private boolean first = true;
@@ -850,6 +853,25 @@ public final class AutoViews {
                 for (Fig f : figs) {
                     repaint(f, f != null ? f.glow : null, true);
                 }
+            }
+            // the glass figure wants a dark, neutral ground (owner, 1.1.652): a soft near-black pool behind the
+            // figures, fading out well inside the view's edges (the anthracite stays on the theme's own ground)
+            if (look == com.isaigu.gymapp.bodytech.FigureLook.GLASS && getWidth() > 0 && getHeight() > 0) {
+                float w = getWidth(), h = getHeight();
+                if (pool == null || poolW != w || poolH != h) {
+                    android.graphics.RadialGradient g = new android.graphics.RadialGradient(0, 0, 1f,
+                            new int[]{0xB0020305, 0x80020305, 0x00020305}, new float[]{0f, 0.55f, 1f},
+                            android.graphics.Shader.TileMode.CLAMP);
+                    android.graphics.Matrix m = new android.graphics.Matrix();
+                    m.setScale(w * 0.5f, h * 0.52f);
+                    m.postTranslate(w / 2f, h / 2f);
+                    g.setLocalMatrix(m);
+                    pool = g;
+                    poolW = w;
+                    poolH = h;
+                }
+                poolPaint.setShader(pool);
+                c.drawRect(0, 0, w, h, poolPaint);
             }
             // the pulse: the working zones breathe between a faint and a strong glow
             double ph = (now % PULSE_MS) / (double) PULSE_MS;

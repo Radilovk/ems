@@ -283,30 +283,42 @@ final class DwArt {
             line.setStrokeCap(Paint.Cap.ROUND);
         }
 
+        /**
+         * The page's ground follows the figures' material (owner, 1.1.652): a light figure wants a dark, neutral
+         * ground, a dark figure the blue one. Glass → obsidian (near black, a faint cool light behind the figures);
+         * anthracite → the brand's navy.
+         */
+        private int bgLook = -1;
+
         @Override
         protected void onDraw(Canvas c) {
             int w = getWidth(), h = getHeight();
-            if (bg == null || bgH != h) {
-                bg = new LinearGradient(0, 0, 0, h, new int[]{th.bgTop, th.bgMid, th.bgBottom},
-                        new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP);
+            boolean glass = FigureLook.glass(getContext());
+            int lk = glass ? 1 : 0;
+            if (bg == null || bgH != h || bgLook != lk) {
+                int[] cols = glass ? new int[]{0xFF040507, 0xFF080B10, 0xFF05070A}
+                        : new int[]{th.bgTop, th.bgMid, th.bgBottom};
+                bg = new LinearGradient(0, 0, 0, h, cols, new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP);
                 bgH = h;
+                bgLook = lk;
             }
             fill.setShader(bg);
             c.drawRect(0, 0, w, h, fill);
-            // a glow behind the content, low left (where the figures stand)
-            RadialGradient glow = new RadialGradient(w * 0.24f, h * 0.62f, Math.max(w, h) * 0.45f,
-                    alpha(CYAN, th.dark ? 0x30 : 0x1C), 0x0000AEEF, Shader.TileMode.CLAMP);
+            // a glow behind the content, low left (where the figures stand): cyan on navy, a cool white on obsidian
+            RadialGradient glow = new RadialGradient(w * 0.24f, h * 0.58f, Math.max(w, h) * 0.42f,
+                    glass ? 0x14C8E6FF : alpha(CYAN, 0x30), glass ? 0x00C8E6FF : 0x0000AEEF, Shader.TileMode.CLAMP);
             fill.setShader(glow);
             c.drawRect(0, 0, w, h, fill);
             RadialGradient glow2 = new RadialGradient(w * 0.86f, h * 0.18f, Math.max(w, h) * 0.38f,
-                    alpha(MAGENTA, th.dark ? 0x22 : 0x12), 0x00D61F8C, Shader.TileMode.CLAMP);
+                    alpha(MAGENTA, glass ? 0x14 : 0x22), 0x00D61F8C, Shader.TileMode.CLAMP);
             fill.setShader(glow2);
             c.drawRect(0, 0, w, h, fill);
             fill.setShader(null);
             float t = (SystemClock.uptimeMillis() % 60000L) / 60000f;
-            ribbon(c, w, h, h * 0.80f, h * 0.05f, 1.3f, t, alpha(CYAN, th.dark ? 0x2A : 0x22), 2.2f);
-            ribbon(c, w, h, h * 0.86f, h * 0.04f, 1.8f, -t * 1.4f, alpha(MAGENTA, th.dark ? 0x26 : 0x1A), 1.6f);
-            ribbon(c, w, h, h * 0.90f, h * 0.03f, 2.4f, t * 2f, alpha(CYAN, th.dark ? 0x1C : 0x16), 1.2f);
+            int ra = glass ? 2 : 3;     // the ribbons quieter on obsidian
+            ribbon(c, w, h, h * 0.80f, h * 0.05f, 1.3f, t, alpha(CYAN, 0x0E * ra), 2.2f);
+            ribbon(c, w, h, h * 0.86f, h * 0.04f, 1.8f, -t * 1.4f, alpha(MAGENTA, 0x0D * ra), 1.6f);
+            ribbon(c, w, h, h * 0.90f, h * 0.03f, 2.4f, t * 2f, alpha(CYAN, 0x09 * ra), 1.2f);
             if (animate && isShown()) postInvalidateDelayed(66);
         }
 
@@ -524,7 +536,7 @@ final class DwArt {
                     f.mask[z] = alphaBitmap(cut(cov[z], w, b), b.width(), b.height());
                     byte[] gc = cut(cov[z], w, g);
                     f.glow[z] = alphaBitmap(blur(gc, g.width(), g.height(), rad), g.width(), g.height());
-                    if (glass) light(f, z, cov[z], w);
+                    light(f, z, cov[z], w, glass);
                 }
             } catch (Throwable t) {
                 com.isaigu.gymapp.widget.XemsGuard.report("DwArt.body", t);
@@ -541,7 +553,9 @@ final class DwArt {
         }
 
         /** The glass's light under zone z (art and idx have one size): its grey shade and its sheen. */
-        static void light(Fig f, int z, byte[] cov, int w) {
+        static void light(Fig f, int z, byte[] cov, int w, boolean glass) {
+            float s0 = glass ? SHADE_0 : 0.28f, sk = glass ? SHADE_K : 1.75f;
+            float sf = glass ? SHEEN_FROM : 0.42f, sk2 = glass ? SHEEN_K : 0.6f;
             Rect b = f.box[z];
             if (f.art.getWidth() != w) return;
             int bw = b.width(), bh = b.height();
@@ -555,8 +569,8 @@ final class DwArt {
                     int c = cov[(b.top + y) * w + b.left + x] & 0xFF;
                     int p = px[i];
                     float lum = Math.max((p >> 16) & 0xFF, Math.max((p >> 8) & 0xFF, p & 0xFF)) / 255f;
-                    int g = (int) (255 * Math.max(0f, Math.min(1f, SHADE_0 + SHADE_K * lum)));
-                    float s = Math.max(0f, lum - SHEEN_FROM) * SHEEN_K;
+                    int g = (int) (255 * Math.max(0f, Math.min(1f, s0 + sk * lum)));
+                    float s = Math.max(0f, lum - sf) * sk2;
                     sh[i] = c << 24 | g << 16 | g << 8 | g;
                     sn[i] = ((int) (c * Math.min(1f, s))) << 24 | 0xFFFFFF;
                 }
@@ -567,7 +581,10 @@ final class DwArt {
             f.sheen[z].setPixels(sn, 0, bw, 0, 0, bw, bh);
         }
 
-        /** Grey of a zone pixel = SHADE_0 + SHADE_K × the glass's brightness; the sheen starts at SHEEN_FROM. */
+        /**
+         * Grey of a zone pixel = SHADE_0 + SHADE_K × the glass's brightness; the sheen starts at SHEEN_FROM. The
+         * anthracite (darker art) uses 0.28 + 1.75 × brightness, sheen from 0.42 (owner, 1.1.652: relief on both).
+         */
         static final float SHADE_0 = 0.10f, SHADE_K = 1.12f, SHEEN_FROM = 0.62f, SHEEN_K = 0.55f;
 
         /** The part {@code b} of a w-wide coverage map. */
@@ -687,7 +704,6 @@ final class DwArt {
                         c.drawBitmap(f.sheen[z], null, zr, paint);
                         paint.setAlpha(255);
                     } else {
-                        // the anthracite (FigureLook.CLASSIC): the colour lights the dark muscle (screen)
                         tint(c, f.mask[z], zr, alpha(col, (int) (90 + 140 * lv)), PorterDuff.Mode.SCREEN);
                     }
                     // a soft glow around it, by the level

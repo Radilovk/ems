@@ -35,38 +35,38 @@
     .prologue
     const/4 v2, 0x1
 
-    .line 893
+    .line 915
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 885
+    .line 907
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->fill:Landroid/graphics/Paint;
 
-    .line 886
+    .line 908
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->line:Landroid/graphics/Paint;
 
-    .line 887
+    .line 909
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->txt:Landroid/graphics/Paint;
 
-    .line 888
+    .line 910
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->tri:Landroid/graphics/Path;
 
-    .line 894
+    .line 916
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->line:Landroid/graphics/Paint;
 
     const/high16 v1, 0x40200000    # 2.5f
@@ -77,26 +77,26 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 895
+    .line 917
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->line:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 896
+    .line 918
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->txt:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 897
+    .line 919
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->txt:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setFakeBoldText(Z)V
 
-    .line 898
+    .line 920
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->txt:Landroid/graphics/Paint;
 
     const/high16 v1, 0x41500000    # 13.0f
@@ -107,7 +107,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 899
+    .line 921
     return-void
 .end method
 
@@ -117,24 +117,24 @@
     .registers 15
 
     .prologue
-    .line 912
+    .line 934
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->getWidth()I
 
     move-result v11
 
-    .line 913
+    .line 935
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->getHeight()I
 
     move-result v0
 
-    .line 914
+    .line 936
     const/high16 v1, 0x40c00000    # 6.0f
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/ai/AutoViews;->dp(Landroid/view/View;F)F
 
     move-result v2
 
-    .line 915
+    .line 937
     int-to-float v1, v0
 
     const/high16 v3, 0x40c00000    # 6.0f
@@ -145,7 +145,7 @@
 
     sub-float v4, v1, v3
 
-    .line 916
+    .line 938
     int-to-float v1, v11
 
     const/high16 v3, 0x40000000    # 2.0f
@@ -170,29 +170,29 @@
 
     move-result v12
 
-    .line 917
+    .line 939
     iget v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->lastH:I
 
     if-eq v0, v1, :cond_91
 
-    .line 918
+    .line 940
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->lastH:I
 
-    .line 920
+    .line 942
     sget-object v0, Lcom/isaigu/gymapp/ai/AutoViews;->HEAT_AT:[F
 
     array-length v0, v0
 
     new-array v5, v0, [I
 
-    .line 921
+    .line 943
     sget-object v0, Lcom/isaigu/gymapp/ai/AutoViews;->HEAT_AT:[F
 
     array-length v0, v0
 
     new-array v6, v0, [F
 
-    .line 922
+    .line 944
     const/4 v0, 0x0
 
     :goto_3d
@@ -200,7 +200,7 @@
 
     if-ge v0, v1, :cond_5c
 
-    .line 923
+    .line 945
     sget-object v1, Lcom/isaigu/gymapp/ai/AutoViews;->HEAT_AT:[F
 
     array-length v1, v1
@@ -209,14 +209,14 @@
 
     sub-int/2addr v1, v0
 
-    .line 924
+    .line 946
     sget-object v3, Lcom/isaigu/gymapp/ai/AutoViews;->HEAT_COL:[I
 
     aget v3, v3, v1
 
     aput v3, v5, v0
 
-    .line 925
+    .line 947
     const/high16 v3, 0x3f800000    # 1.0f
 
     sget-object v7, Lcom/isaigu/gymapp/ai/AutoViews;->HEAT_AT:[F
@@ -231,12 +231,12 @@
 
     aput v1, v6, v0
 
-    .line 922
+    .line 944
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_3d
 
-    .line 927
+    .line 949
     :cond_5c
     iget-object v8, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->fill:Landroid/graphics/Paint;
 
@@ -252,12 +252,12 @@
 
     invoke-virtual {v8, v0}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 928
+    .line 950
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->tri:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
 
-    .line 929
+    .line 951
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->tri:Landroid/graphics/Path;
 
     int-to-float v1, v11
@@ -270,7 +270,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 930
+    .line 952
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->tri:Landroid/graphics/Path;
 
     int-to-float v1, v11
@@ -283,7 +283,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 931
+    .line 953
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->tri:Landroid/graphics/Path;
 
     int-to-float v1, v11
@@ -294,12 +294,12 @@
 
     invoke-virtual {v0, v1, v4}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 932
+    .line 954
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->tri:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->close()V
 
-    .line 934
+    .line 956
     :cond_91
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->fill:Landroid/graphics/Paint;
 
@@ -312,14 +312,14 @@
     :goto_99
     invoke-virtual {v1, v0}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 935
+    .line 957
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->tri:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->fill:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 938
+    .line 960
     sub-float v0, v4, v2
 
     const/high16 v1, 0x3fa00000    # 1.25f
@@ -328,7 +328,7 @@
 
     sub-float v7, v4, v0
 
-    .line 939
+    .line 961
     sub-float v0, v4, v7
 
     mul-float/2addr v0, v12
@@ -337,7 +337,7 @@
 
     div-float/2addr v0, v1
 
-    .line 940
+    .line 962
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->line:Landroid/graphics/Paint;
 
     sget v3, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
@@ -350,7 +350,7 @@
 
     invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 941
+    .line 963
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->line:Landroid/graphics/Paint;
 
     const v3, 0x3f99999a    # 1.2f
@@ -361,7 +361,7 @@
 
     invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 942
+    .line 964
     int-to-float v1, v11
 
     const/high16 v3, 0x40000000    # 2.0f
@@ -402,7 +402,7 @@
 
     invoke-virtual/range {v5 .. v10}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 943
+    .line 965
     sub-float v0, v4, v2
 
     iget v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->value:F
@@ -415,7 +415,7 @@
 
     sub-float v7, v4, v0
 
-    .line 944
+    .line 966
     sub-float v0, v4, v7
 
     mul-float/2addr v0, v12
@@ -432,14 +432,14 @@
 
     add-float/2addr v1, v0
 
-    .line 945
+    .line 967
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->line:Landroid/graphics/Paint;
 
     sget v3, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
 
     invoke-virtual {v0, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 946
+    .line 968
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->line:Landroid/graphics/Paint;
 
     const/high16 v3, 0x40200000    # 2.5f
@@ -450,7 +450,7 @@
 
     invoke-virtual {v0, v3}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 947
+    .line 969
     int-to-float v0, v11
 
     const/high16 v3, 0x40000000    # 2.0f
@@ -475,14 +475,14 @@
 
     invoke-virtual/range {v5 .. v10}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 949
+    .line 971
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->txt:Landroid/graphics/Paint;
 
     sget-object v3, Landroid/graphics/Paint$Align;->LEFT:Landroid/graphics/Paint$Align;
 
     invoke-virtual {v0, v3}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 950
+    .line 972
     iget-object v3, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->txt:Landroid/graphics/Paint;
 
     iget v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->value:F
@@ -502,14 +502,14 @@
     :goto_13c
     invoke-virtual {v3, v0}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 951
+    .line 973
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->txt:Landroid/graphics/Paint;
 
     invoke-virtual {v0}, Landroid/graphics/Paint;->getFontMetrics()Landroid/graphics/Paint$FontMetrics;
 
     move-result-object v0
 
-    .line 952
+    .line 974
     iget v3, v0, Landroid/graphics/Paint$FontMetrics;->ascent:F
 
     sub-float/2addr v2, v3
@@ -534,7 +534,7 @@
 
     move-result v2
 
-    .line 953
+    .line 975
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -563,7 +563,7 @@
 
     move-result-object v3
 
-    .line 954
+    .line 976
     int-to-float v0, v11
 
     const/high16 v4, 0x40000000    # 2.0f
@@ -580,7 +580,7 @@
 
     add-float/2addr v0, v4
 
-    .line 955
+    .line 977
     iget-object v4, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->txt:Landroid/graphics/Paint;
 
     invoke-virtual {v4, v3}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
@@ -595,7 +595,7 @@
 
     if-lez v4, :cond_1a7
 
-    .line 956
+    .line 978
     const/4 v0, 0x0
 
     int-to-float v4, v11
@@ -626,22 +626,22 @@
 
     move-result v0
 
-    .line 958
+    .line 980
     :cond_1a7
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->txt:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v3, v0, v2, v1}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 959
+    .line 981
     return-void
 
-    .line 934
+    .line 956
     :cond_1ad
     const/16 v0, 0xff
 
     goto/16 :goto_99
 
-    .line 950
+    .line 972
     :cond_1b1
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
 
@@ -652,7 +652,7 @@
     .registers 8
 
     .prologue
-    .line 903
+    .line 925
     const-wide/16 v0, 0x0
 
     const-wide/high16 v2, 0x3ff4000000000000L    # 1.25
@@ -667,7 +667,7 @@
 
     double-to-float v0, v0
 
-    .line 904
+    .line 926
     iget v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->value:F
 
     sub-float v1, v0, v1
@@ -682,13 +682,13 @@
 
     if-lez v1, :cond_21
 
-    .line 905
+    .line 927
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->value:F
 
-    .line 906
+    .line 928
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;->invalidate()V
 
-    .line 908
+    .line 930
     :cond_21
     return-void
 .end method

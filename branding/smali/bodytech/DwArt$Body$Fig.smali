@@ -47,45 +47,45 @@
     .prologue
     const/4 v1, 0x3
 
-    .line 364
+    .line 376
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 370
+    .line 382
     new-array v0, v1, [Landroid/graphics/Bitmap;
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$Fig;->mask:[Landroid/graphics/Bitmap;
 
-    .line 371
+    .line 383
     new-array v0, v1, [Landroid/graphics/Bitmap;
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$Fig;->glow:[Landroid/graphics/Bitmap;
 
-    .line 372
+    .line 384
     new-array v0, v1, [Landroid/graphics/Rect;
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$Fig;->box:[Landroid/graphics/Rect;
 
-    .line 377
+    .line 389
     new-array v0, v1, [Landroid/graphics/Bitmap;
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$Fig;->shade:[Landroid/graphics/Bitmap;
 
-    .line 378
+    .line 390
     new-array v0, v1, [Landroid/graphics/Bitmap;
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$Fig;->sheen:[Landroid/graphics/Bitmap;
 
-    .line 379
+    .line 391
     new-array v0, v1, [Landroid/graphics/Rect;
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$Fig;->gbox:[Landroid/graphics/Rect;
 
-    .line 383
+    .line 395
     new-array v0, v1, [F
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$Fig;->cx:[F
 
-    .line 384
+    .line 396
     new-array v0, v1, [F
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$Fig;->cy:[F

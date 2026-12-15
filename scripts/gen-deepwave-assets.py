@@ -122,6 +122,54 @@ def glass(art: Image.Image) -> Image.Image:
     return Image.fromarray((out * 255 + 0.5).astype(np.uint8), "RGBA")
 
 
+def fill_holes(m: np.ndarray) -> np.ndarray:
+    """Binary mask → the same with every enclosed hole filled (flood from the border)."""
+    from collections import deque
+    h, w = m.shape
+    pad = np.zeros((h + 2, w + 2), bool)
+    pad[1:-1, 1:-1] = m
+    out = np.zeros_like(pad)
+    out[0, 0] = True
+    q = deque([(0, 0)])
+    while q:
+        y, x = q.popleft()
+        for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+            if 0 <= ny < h + 2 and 0 <= nx < w + 2 and not out[ny, nx] and not pad[ny, nx]:
+                out[ny, nx] = True
+                q.append((ny, nx))
+    return ~out[1:-1, 1:-1]
+
+
+def mirror(m: np.ndarray, ax: float) -> np.ndarray:
+    xs = np.arange(m.shape[1])
+    src = np.round(2 * ax - xs).astype(int)
+    ok = (src >= 0) & (src < m.shape[1])
+    out = np.zeros_like(m)
+    out[:, ok] = m[:, src[ok]]
+    return out
+
+
+def zones_map(idx: Image.Image) -> Image.Image:
+    """The zone map Deep Wave draws (owner, 1.1.652): each zone whole — the grooves between the muscles filled (the
+    relief comes from the figure's own light, not from holes), the abdomen mirror-symmetric about its own axis (the
+    report's map reached the ribs on one side only); soft edges. R = channel + 1, B = coverage."""
+    a = np.asarray(idx.convert("RGB")).astype(int)
+    out = np.zeros(a.shape, np.uint8)
+    for rs in ((2,), (9,), (3,), (10,)):
+        m = np.isin(a[..., 0], rs) & (a[..., 2] > 8)
+        if m.sum() < 50:
+            continue
+        f = fill_holes(m)
+        if rs == (2,):
+            ax = float(np.median([(np.nonzero(r)[0].min() + np.nonzero(r)[0].max()) / 2 for r in f if r.any()]))
+            f = f & mirror(f, ax)
+        cov = np.clip(blur(f.astype(float), 0.8), 0, 1)
+        sel = cov > 0.03
+        out[..., 0][sel] = rs[0]
+        out[..., 2][sel] = np.maximum(out[..., 2][sel], (cov[sel] * 255).astype(np.uint8))
+    return Image.fromarray(out, "RGB")
+
+
 def figures() -> None:
     html = SRC.read_text(encoding="utf-8")
     for key in KEYS:
@@ -140,7 +188,7 @@ def figures() -> None:
             for x in range(idx.width):
                 if px[x, y][0] not in keep:
                     px[x, y] = (0, 0, 0)
-        idx.crop(box).save(OUT / f"{key}-idx.webp", "WEBP", lossless=True, method=6)
+        zones_map(idx.crop(box)).save(OUT / f"{key}-idx.webp", "WEBP", lossless=True, method=6)
         print(f"{key}: {box[2]}×{box[3] - box[1]}")
 
 

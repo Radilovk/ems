@@ -232,7 +232,7 @@
     move-result v11
 
     .line 297
-    if-eqz v11, :cond_178
+    if-eqz v11, :cond_174
 
     const/4 v2, 0x1
 
@@ -260,13 +260,13 @@
 
     .line 299
     :cond_26
-    if-eqz v11, :cond_17c
+    if-eqz v11, :cond_178
 
     const/4 v2, 0x3
 
     new-array v7, v2, [I
 
-    fill-array-data v7, :array_1b6
+    fill-array-data v7, :array_1b2
 
     .line 301
     :goto_2e
@@ -284,7 +284,7 @@
 
     new-array v8, v8, [F
 
-    fill-array-data v8, :array_1c0
+    fill-array-data v8, :array_1bc
 
     sget-object v9, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
@@ -359,16 +359,16 @@
     mul-float/2addr v5, v6
 
     .line 309
-    if-eqz v11, :cond_19c
+    if-eqz v11, :cond_198
 
-    const v6, 0x1cb4c8e0
+    const/4 v6, 0x0
 
-    :goto_7d
-    if-eqz v11, :cond_1a7
+    :goto_7b
+    if-eqz v11, :cond_1a3
 
-    const v7, 0xb4c8e0
+    const/4 v7, 0x0
 
-    :goto_82
+    :goto_7e
     sget-object v8, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
     invoke-direct/range {v2 .. v8}, Landroid/graphics/RadialGradient;-><init>(FFFIILandroid/graphics/Shader$TileMode;)V
@@ -425,11 +425,11 @@
     const v7, -0x29e074
 
     .line 313
-    if-eqz v11, :cond_1ac
+    if-eqz v11, :cond_1a8
 
     const/16 v6, 0x14
 
-    :goto_b7
+    :goto_b3
     invoke-static {v7, v6}, Lcom/isaigu/gymapp/bodytech/DwArt;->alpha(II)I
 
     move-result v6
@@ -489,14 +489,14 @@
     div-float v9, v2, v3
 
     .line 318
-    if-eqz v11, :cond_1b0
+    if-eqz v11, :cond_1ac
 
     const/4 v2, 0x2
 
     move/from16 v20, v2
 
     .line 319
-    :goto_f2
+    :goto_ee
     int-to-float v2, v13
 
     const v3, 0x3f4ccccd    # 0.8f
@@ -608,13 +608,13 @@
 
     iget-boolean v2, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Backdrop;->animate:Z
 
-    if-eqz v2, :cond_177
+    if-eqz v2, :cond_173
 
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/bodytech/DwArt$Backdrop;->isShown()Z
 
     move-result v2
 
-    if-eqz v2, :cond_177
+    if-eqz v2, :cond_173
 
     const-wide/16 v2, 0x42
 
@@ -623,11 +623,11 @@
     invoke-virtual {v0, v2, v3}, Lcom/isaigu/gymapp/bodytech/DwArt$Backdrop;->postInvalidateDelayed(J)V
 
     .line 323
-    :cond_177
+    :cond_173
     return-void
 
     .line 297
-    :cond_178
+    :cond_174
     const/4 v2, 0x0
 
     move v10, v2
@@ -635,7 +635,7 @@
     goto/16 :goto_14
 
     .line 300
-    :cond_17c
+    :cond_178
     const/4 v2, 0x3
 
     new-array v7, v2, [I
@@ -673,7 +673,7 @@
     goto/16 :goto_2e
 
     .line 309
-    :cond_19c
+    :cond_198
     const v6, -0xff5111
 
     const/16 v7, 0x30
@@ -682,39 +682,39 @@
 
     move-result v6
 
-    goto/16 :goto_7d
+    goto/16 :goto_7b
 
-    :cond_1a7
+    :cond_1a3
     const v7, 0xaeef
 
-    goto/16 :goto_82
+    goto/16 :goto_7e
 
     .line 313
-    :cond_1ac
+    :cond_1a8
     const/16 v6, 0x22
 
-    goto/16 :goto_b7
+    goto/16 :goto_b3
 
     .line 318
-    :cond_1b0
+    :cond_1ac
     const/4 v2, 0x3
 
     move/from16 v20, v2
 
-    goto/16 :goto_f2
+    goto/16 :goto_ee
 
     .line 299
     nop
 
-    :array_1b6
+    :array_1b2
     .array-data 4
-        -0xefece8
-        -0xe8e4de
-        -0xf2efec
+        -0xf1e2cd
+        -0xeddbc3
+        -0xf5e9d8
     .end array-data
 
     .line 301
-    :array_1c0
+    :array_1bc
     .array-data 4
         0x0
         0x3f0ccccd    # 0.55f

@@ -224,6 +224,15 @@ below). The space goes to content:
 - **«Как се усеща?»** (one or two zones) — the client's word in one tap: Слабо = +2 steps, Силно = −3 steps,
   Приятно = this level is kept for next time (`DwRun.keepAll`); the line on the right says what changed.
 
+### Zones screen: «Преди старта» (owner, 1.1.654)
+The free height under the safety card holds what really happens between choosing and ▶:
+- three checks the trainer taps off (this visit only, `prep[]`, reset by `toZones`): electrodes wet, suit fits,
+  the client lies comfortably — each with its one-line why; the header counts "N от 3" → "✓ готово".
+  They never block the start (fewest steps).
+- **Начална сила · <main phase>** per chosen zone: `DwModel.startLevel(remembered, kind)` of the longest motor phase,
+  the same rule `DwRun.enter` uses (85 % of the remembered level, never under the kind's default), so nothing
+  surprises after ▶. The plan card shows the course as dots ("днес е N-ата") for a returning client.
+
 ## Evidence (what the texts may claim)
 
 | Claim | Status | Source |

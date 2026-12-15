@@ -815,7 +815,8 @@ public final class DwScreen {
         right.addView(zr);
         if (prog.postpartum) right.addView(postpartumCard(), XemsUi.matchWrap(a, 14));
         right.addView(safetyCard(), XemsUi.matchWrap(a, 14));
-        right.addView(planCard(), XemsUi.matchWrap(a, 16));
+        right.addView(prepCard(), XemsUi.matchWrap(a, 14));
+        right.addView(planCard(), XemsUi.matchWrap(a, 14));
         LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(0, -1, 1.15f);
         rl.leftMargin = dp(28);
         row.addView(sc, rl);
@@ -859,9 +860,96 @@ public final class DwScreen {
         int n = store.count(uid, prog.id);
         String course = uid > 0 && n > 0 ? (n >= prog.course ? "Курсът е минат · поддръжка" : "Минати " + n + " от " + prog.course)
                 : "Курс " + prog.course + " процедури";
+        if (uid > 0 && n > 0 && n < prog.course) {
+            LinearLayout cr = XemsUi.horizontal(a);
+            cr.setGravity(Gravity.CENTER_VERTICAL);
+            cr.setPadding(0, dp(10), 0, 0);
+            cr.addView(courseDots(n, prog.course, zoneCol()));
+            cr.addView(XemsUi.text(a, "днес е " + (n + 1) + "-ата", 12, th.text, true));
+            c.addView(cr);
+        }
         TextView l = XemsUi.text(a, course + "  ·  " + prog.perWeek, 12, th.muted, false);
         l.setPadding(0, dp(6), 0, 0);
         c.addView(l);
+        return c;
+    }
+
+    /** The checks before the start (this visit only), tapped off by the trainer. */
+    final boolean[] prep = new boolean[3];
+    static final String[] PREP = {"Електродите са мокри", "Костюмът прилепва", "Легнал удобно"};
+    static final String[] PREP_WHY = {"сух електрод щипе и води слабо", "хлабав — токът не стига мускула",
+            "отпуснат мускул поема вълната"};
+
+    /** The main phase: the longest motor one (the one the client will feel most), else the longest. */
+    int mainPhase() {
+        int best = 0;
+        for (int i = 1; i < prog.ph.length; i++) {
+            boolean m = prog.ph[i].k().motor(), bm = prog.ph[best].k().motor();
+            if ((m && !bm) || (m == bm && prog.ph[i].minutes > prog.ph[best].minutes)) best = i;
+        }
+        return best;
+    }
+
+    /**
+     * «Преди старта»: the three physical checks and, per chosen zone, the level its main phase starts at
+     * (85 % of the remembered one — the same rule DwRun applies), so nothing surprises after ▶.
+     */
+    View prepCard() {
+        LinearLayout c = card();
+        int done = 0;
+        for (boolean b : prep) if (b) done++;
+        LinearLayout top = XemsUi.horizontal(a);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.addView(XemsUi.text(a, "Преди старта", 15, th.text, true), new LinearLayout.LayoutParams(0, -2, 1f));
+        top.addView(XemsUi.text(a, done == prep.length ? "✓ готово" : done + " от " + prep.length, 12,
+                done == prep.length ? th.go : th.hint, true));
+        c.addView(top);
+        LinearLayout r = XemsUi.horizontal(a);
+        for (int i = 0; i < prep.length; i++) {
+            LinearLayout t = XemsUi.vertical(a);
+            t.setPadding(dp(12), dp(9), dp(10), dp(9));
+            t.setBackground(XemsUi.ripple(glass(14, prep[i], th.go), th.text, dp(14)));
+            t.addView(XemsUi.text(a, (prep[i] ? "✓ " : "○ ") + (i == 2 && female ? "Легнала удобно" : PREP[i]), 13, prep[i] ? th.text : th.muted, true));
+            TextView w = XemsUi.text(a, PREP_WHY[i], 11, th.hint, false);
+            w.setMaxLines(2);
+            w.setPadding(0, dp(3), 0, 0);
+            t.addView(w);
+            t.setOnClickListener(new Click(this, A_PREP, i));
+            XemsUi.pressable(t);
+            LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, -1, 1f);
+            if (i > 0) tl.leftMargin = dp(8);
+            r.addView(t, tl);
+        }
+        LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-1, -2);
+        rl.topMargin = dp(10);
+        c.addView(r, rl);
+
+        DwModel.Kind k = prog.ph[mainPhase()].k();
+        LinearLayout sr = XemsUi.horizontal(a);
+        sr.setGravity(Gravity.CENTER_VERTICAL);
+        sr.setPadding(0, dp(12), 0, 0);
+        sr.addView(XemsUi.text(a, "Начална сила · " + k.name, 12, th.muted, true));
+        boolean any = false, known = false;
+        for (int z = 0; z < DwModel.ZONES; z++) {
+            if (!run.zoneOn[z]) continue;
+            int rem = store.level(uid, k.id, z);
+            if (rem > 0) known = true;
+            int lv = DwModel.startLevel(rem, k.id);
+            View dot = new View(a);
+            dot.setBackground(XemsUi.rounded(zoneCol(), dp(4), 0, 0));
+            LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(8), dp(8));
+            dl.leftMargin = dp(any ? 14 : 12);
+            dl.rightMargin = dp(6);
+            sr.addView(dot, dl);
+            sr.addView(XemsUi.text(a, DwModel.ZONE[z] + " " + lv + " %", 13, th.text, true));
+            any = true;
+        }
+        if (!any) sr.addView(XemsUi.text(a, "  —  избери зона", 13, th.hint, false));
+        c.addView(sr);
+        TextView why = XemsUi.text(a, known ? "85 % от запомненото — вълната стъпва меко, после се вдига по усещането"
+                : "първи път — меко начало, после се вдига по усещането", 11, th.hint, false);
+        why.setPadding(0, dp(3), 0, 0);
+        c.addView(why);
         return c;
     }
 
@@ -1055,6 +1143,7 @@ public final class DwScreen {
     /** Into the zones step with the program's zones (a lock leaves its zone out). */
     void toZones() {
         run.load(prog, uid);
+        java.util.Arrays.fill(prep, false);
         for (int z = 0; z < DwModel.ZONES; z++) if (zoneLock(z) != null) run.zoneOn[z] = false;
         go(ZONES);
     }
@@ -1483,7 +1572,7 @@ public final class DwScreen {
     static final int A_CLOSE = 1, A_INFO = 2, A_STEP = 3, A_CLIENT = 4, A_GUEST = 5, A_LETTER = 6, A_PROG = 7,
             A_PROG_INFO = 8, A_NEXT = 9, A_ZONE = 10, A_START = 11, A_PAUSE = 12, A_RESUME = 13, A_SKIP = 14,
             A_STOP = 15, A_CONTRA_LIST = 16, A_CONTRA_HIT = 17, A_PP = 18, A_CS = 19, A_TRAINING = 21,
-            A_AGAIN = 22, A_CONTRA_OK = 23, A_FEEL = 25;
+            A_AGAIN = 22, A_CONTRA_OK = 23, A_FEEL = 25, A_PREP = 26;
 
     void act(int what, int arg, View v) {
         XemsUi.haptic(v);
@@ -1590,6 +1679,10 @@ public final class DwScreen {
                 } catch (Throwable t) {
                     XemsGuard.report("DwScreen.training", t);
                 }
+                break;
+            case A_PREP:
+                prep[arg] = !prep[arg];
+                go(ZONES);
                 break;
             case A_FEEL:
                 feel(arg);

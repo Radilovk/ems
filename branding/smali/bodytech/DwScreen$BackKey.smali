@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 1905
+    .line 1998
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1906
+    .line 1999
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$BackKey;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
-    .line 1907
+    .line 2000
     return-void
 .end method
 
@@ -46,16 +46,16 @@
 
     const/4 v1, 0x1
 
-    .line 1911
+    .line 2004
     const/4 v2, 0x4
 
     if-eq p2, v2, :cond_6
 
-    .line 1917
+    .line 2010
     :goto_5
     return v0
 
-    .line 1912
+    .line 2005
     :cond_6
     invoke-virtual {p3}, Landroid/view/KeyEvent;->getAction()I
 
@@ -63,7 +63,7 @@
 
     if-ne v2, v1, :cond_17
 
-    .line 1913
+    .line 2006
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$BackKey;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget v2, v2, Lcom/isaigu/gymapp/bodytech/DwScreen;->step:I
@@ -78,10 +78,10 @@
     :goto_17
     move v0, v1
 
-    .line 1917
+    .line 2010
     goto :goto_5
 
-    .line 1914
+    .line 2007
     :cond_19
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$BackKey;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
@@ -106,7 +106,7 @@
 
     goto :goto_17
 
-    .line 1915
+    .line 2008
     :cond_2d
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$BackKey;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 

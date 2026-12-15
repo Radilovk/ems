@@ -324,7 +324,7 @@
     .registers 3
 
     .prologue
-    .line 548
+    .line 551
     if-eqz p0, :cond_a
 
     array-length v0, p0
@@ -511,7 +511,7 @@
     .registers 5
 
     .prologue
-    .line 636
+    .line 639
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->phase:I
 
     const/4 v1, 0x2
@@ -529,21 +529,21 @@
 
     move-result v0
 
-    .line 637
+    .line 640
     if-gtz v0, :cond_13
 
-    .line 639
+    .line 642
     :cond_10
     :goto_10
     return p2
 
-    .line 636
+    .line 639
     :cond_11
     const/4 v0, 0x0
 
     goto :goto_a
 
-    .line 638
+    .line 641
     :cond_13
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtSettings;->unlimited()Z
 
@@ -557,7 +557,7 @@
 
     goto :goto_10
 
-    .line 639
+    .line 642
     :cond_1e
     if-ge v0, p2, :cond_10
 
@@ -570,7 +570,7 @@
     .registers 5
 
     .prologue
-    .line 643
+    .line 646
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->phase:I
 
     const/4 v1, 0x2
@@ -584,21 +584,21 @@
 
     move-result v0
 
-    .line 644
+    .line 647
     if-gtz v0, :cond_f
 
-    .line 646
+    .line 649
     :cond_c
     :goto_c
     return p2
 
-    .line 643
+    .line 646
     :cond_d
     const/4 v0, 0x0
 
     goto :goto_6
 
-    .line 645
+    .line 648
     :cond_f
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtSettings;->unlimited()Z
 
@@ -612,7 +612,7 @@
 
     goto :goto_c
 
-    .line 646
+    .line 649
     :cond_1a
     if-ge v0, p2, :cond_c
 
@@ -685,12 +685,12 @@
     .registers 3
 
     .prologue
-    .line 671
+    .line 674
     invoke-static {p0}, Lcom/isaigu/gymapp/bodytech/BtSettings;->slider(I)I
 
     move-result v0
 
-    .line 672
+    .line 675
     if-ltz v0, :cond_c
 
     const/16 v1, 0xa
@@ -757,16 +757,16 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 613
+    .line 616
     invoke-direct {p0, p1}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->stopSlide(Ljava/util/List;)V
 
-    .line 614
+    .line 617
     iput-boolean v1, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->on:Z
 
-    .line 615
+    .line 618
     iput v1, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testCh:I
 
-    .line 616
+    .line 619
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devMask:I
 
     if-eqz v0, :cond_13
@@ -777,14 +777,14 @@
 
     invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 617
+    .line 620
     :cond_13
     iput v1, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devMask:I
 
-    .line 618
+    .line 621
     invoke-direct {p0, p1}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->restoreWave(Ljava/util/List;)V
 
-    .line 619
+    .line 622
     return-void
 .end method
 
@@ -809,35 +809,35 @@
 
     const/4 v4, 0x0
 
-    .line 553
+    .line 556
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->unsafe:Z
 
     if-eqz v0, :cond_15
 
-    .line 554
+    .line 557
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtProto;->allOff()[B
 
     move-result-object v0
 
     invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 555
+    .line 558
     iput v4, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devMask:I
 
-    .line 556
+    .line 559
     iput-boolean v4, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->unsafe:Z
 
-    .line 558
+    .line 561
     :cond_15
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->programmed:Z
 
     if-eqz v0, :cond_1a
 
-    .line 589
+    .line 592
     :goto_19
     return-void
 
-    .line 559
+    .line 562
     :cond_1a
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtProto;->batteryInit()[B
 
@@ -845,14 +845,14 @@
 
     invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 560
+    .line 563
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtProto;->batteryInit2()[B
 
     move-result-object v0
 
     invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 561
+    .line 564
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtProto;->reset()[B
 
     move-result-object v0
@@ -861,20 +861,20 @@
 
     move v0, v1
 
-    .line 562
+    .line 565
     :goto_30
     const/16 v2, 0x8
 
     if-gt v0, v2, :cond_dd
 
-    .line 563
+    .line 566
     invoke-static {v0, v7}, Lcom/isaigu/gymapp/bodytech/BtProto;->hz(II)[B
 
     move-result-object v2
 
     invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 564
+    .line 567
     const v2, 0x1010101
 
     invoke-static {v0, v2}, Lcom/isaigu/gymapp/bodytech/BtProto;->stepNor(II)[B
@@ -883,14 +883,14 @@
 
     invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 565
+    .line 568
     invoke-static {v0, v4}, Lcom/isaigu/gymapp/bodytech/BtProto;->intensity(II)[B
 
     move-result-object v2
 
     invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 566
+    .line 569
     const/16 v2, 0x168
 
     invoke-static {v0, v2}, Lcom/isaigu/gymapp/bodytech/BtProto;->width(II)[B
@@ -899,14 +899,14 @@
 
     invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 567
+    .line 570
     invoke-static {v0, v4}, Lcom/isaigu/gymapp/bodytech/BtProto;->tPeriod(II)[B
 
     move-result-object v2
 
     invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 568
+    .line 571
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->progT:[I
 
     aget v2, v2, v4
@@ -917,7 +917,7 @@
 
     invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 569
+    .line 572
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->progT:[I
 
     aget v2, v2, v1
@@ -928,7 +928,7 @@
 
     invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 570
+    .line 573
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->progT:[I
 
     aget v2, v2, v6
@@ -939,7 +939,7 @@
 
     invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 571
+    .line 574
     const/4 v2, 0x4
 
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->progT:[I
@@ -952,35 +952,35 @@
 
     invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 572
+    .line 575
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/bodytech/BtProto;->t1IntStep(II)[B
 
     move-result-object v2
 
     invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 573
+    .line 576
     invoke-static {v0, v4}, Lcom/isaigu/gymapp/bodytech/BtProto;->t1WidthStep(II)[B
 
     move-result-object v2
 
     invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 574
+    .line 577
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/bodytech/BtProto;->t3IntStep(II)[B
 
     move-result-object v2
 
     invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 575
+    .line 578
     invoke-static {v0, v4}, Lcom/isaigu/gymapp/bodytech/BtProto;->t3WidthStep(II)[B
 
     move-result-object v2
 
     invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 576
+    .line 579
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devWaveCh:[I
 
     aget v2, v2, v0
@@ -993,7 +993,7 @@
 
     invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 577
+    .line 580
     :cond_b2
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devWaveCh:[I
 
@@ -1001,24 +1001,24 @@
 
     aput v3, v2, v0
 
-    .line 578
+    .line 581
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devInt:[I
 
     aput v4, v2, v0
 
-    .line 579
+    .line 582
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devHz:[I
 
     aput v7, v2, v0
 
-    .line 580
+    .line 583
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devUs:[I
 
     const/16 v3, 0x168
 
     aput v3, v2, v0
 
-    .line 581
+    .line 584
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devOn:[I
 
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->progT:[I
@@ -1027,7 +1027,7 @@
 
     aput v3, v2, v0
 
-    .line 582
+    .line 585
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devOff:[I
 
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->progT:[I
@@ -1036,17 +1036,17 @@
 
     aput v3, v2, v0
 
-    .line 583
+    .line 586
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devStep:[I
 
     aput v1, v2, v0
 
-    .line 562
+    .line 565
     add-int/lit8 v0, v0, 0x1
 
     goto/16 :goto_30
 
-    .line 585
+    .line 588
     :cond_dd
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtProto;->allOff()[B
 
@@ -1054,13 +1054,13 @@
 
     invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 586
+    .line 589
     iput v4, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devMask:I
 
-    .line 587
+    .line 590
     iput-boolean v1, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->programmed:Z
 
-    .line 588
+    .line 591
     iput-boolean v4, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->used:Z
 
     goto/16 :goto_19
@@ -1079,7 +1079,7 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 604
+    .line 607
     const/4 v0, 0x1
 
     :goto_2
@@ -1087,32 +1087,32 @@
 
     if-gt v0, v1, :cond_1a
 
-    .line 605
+    .line 608
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devInt:[I
 
     aget v1, v1, v0
 
     if-eqz v1, :cond_17
 
-    .line 606
+    .line 609
     invoke-static {v0, v2}, Lcom/isaigu/gymapp/bodytech/BtProto;->intensity(II)[B
 
     move-result-object v1
 
     invoke-interface {p1, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 607
+    .line 610
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devInt:[I
 
     aput v2, v1, v0
 
-    .line 604
+    .line 607
     :cond_17
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_2
 
-    .line 610
+    .line 613
     :cond_1a
     return-void
 .end method
@@ -1128,12 +1128,12 @@
     .end annotation
 
     .prologue
-    .line 688
+    .line 691
     const/16 v0, 0x9
 
     new-array v10, v0, [I
 
-    .line 689
+    .line 692
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testCh:I
 
     if-nez v0, :cond_3c
@@ -1146,13 +1146,13 @@
 
     const/4 v0, 0x1
 
-    .line 690
+    .line 693
     :goto_f
     const/4 v2, 0x0
 
     const/4 v1, 0x0
 
-    .line 691
+    .line 694
     const/4 v3, 0x1
 
     move v4, v3
@@ -1162,14 +1162,14 @@
 
     if-gt v4, v3, :cond_45
 
-    .line 692
+    .line 695
     invoke-direct {p0, v4}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->target(I)I
 
     move-result v3
 
     aput v3, v10, v4
 
-    .line 693
+    .line 696
     aget v3, v10, v4
 
     if-gtz v3, :cond_29
@@ -1182,11 +1182,11 @@
 
     if-eqz v3, :cond_38
 
-    .line 694
+    .line 697
     :cond_29
     add-int/lit8 v1, v1, 0x1
 
-    .line 695
+    .line 698
     iget v3, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testCh:I
 
     if-eqz v3, :cond_3e
@@ -1195,7 +1195,7 @@
 
     aget v3, v3, v4
 
-    .line 696
+    .line 699
     :goto_33
     if-eqz v2, :cond_37
 
@@ -1204,7 +1204,7 @@
     :cond_37
     move v2, v3
 
-    .line 691
+    .line 694
     :cond_38
     add-int/lit8 v3, v4, 0x1
 
@@ -1212,13 +1212,13 @@
 
     goto :goto_13
 
-    .line 689
+    .line 692
     :cond_3c
     const/4 v0, 0x0
 
     goto :goto_f
 
-    .line 695
+    .line 698
     :cond_3e
     iget v3, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->hz:I
 
@@ -1228,7 +1228,7 @@
 
     goto :goto_33
 
-    .line 700
+    .line 703
     :cond_45
     iget v3, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testCh:I
 
@@ -1250,11 +1250,11 @@
 
     const/4 v1, 0x1
 
-    .line 708
+    .line 711
     :goto_57
     const/4 v3, 0x0
 
-    .line 709
+    .line 712
     const/4 v4, 0x1
 
     move v5, v4
@@ -1264,7 +1264,7 @@
 
     if-gt v5, v4, :cond_9d
 
-    .line 710
+    .line 713
     iget v4, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devMask:I
 
     const/4 v6, 0x1
@@ -1277,7 +1277,7 @@
 
     if-nez v4, :cond_6d
 
-    .line 709
+    .line 712
     :cond_67
     :goto_67
     add-int/lit8 v4, v5, 0x1
@@ -1286,19 +1286,19 @@
 
     goto :goto_5a
 
-    .line 700
+    .line 703
     :cond_6b
     const/4 v1, 0x0
 
     goto :goto_57
 
-    .line 711
+    .line 714
     :cond_6d
     aget v4, v10, v5
 
     if-lez v4, :cond_87
 
-    .line 712
+    .line 715
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devHz:[I
 
     aget v6, v4, v5
@@ -1329,7 +1329,7 @@
 
     goto :goto_78
 
-    .line 713
+    .line 716
     :cond_87
     if-eqz v0, :cond_67
 
@@ -1347,7 +1347,7 @@
 
     if-eq v4, v2, :cond_67
 
-    .line 714
+    .line 717
     const/4 v4, 0x1
 
     add-int/lit8 v6, v5, -0x1
@@ -1358,7 +1358,7 @@
 
     goto :goto_67
 
-    .line 719
+    .line 722
     :cond_9d
     const/4 v4, 0x1
 
@@ -1367,7 +1367,7 @@
 
     if-gt v4, v5, :cond_bc
 
-    .line 720
+    .line 723
     aget v5, v10, v4
 
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devInt:[I
@@ -1376,7 +1376,7 @@
 
     if-ge v5, v6, :cond_b9
 
-    .line 721
+    .line 724
     aget v5, v10, v4
 
     invoke-static {v4, v5}, Lcom/isaigu/gymapp/bodytech/BtProto;->intensity(II)[B
@@ -1385,52 +1385,52 @@
 
     invoke-interface {p1, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 722
+    .line 725
     iget-object v5, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devInt:[I
 
     aget v6, v10, v4
 
     aput v6, v5, v4
 
-    .line 719
+    .line 722
     :cond_b9
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_9e
 
-    .line 725
+    .line 728
     :cond_bc
     if-eqz v3, :cond_cb
 
-    .line 726
+    .line 729
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtProto;->allOff()[B
 
     move-result-object v4
 
     invoke-interface {p1, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 727
+    .line 730
     const/4 v4, 0x0
 
     iput v4, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devMask:I
 
-    .line 728
+    .line 731
     invoke-direct {p0, p1}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->stopSlide(Ljava/util/List;)V
 
-    .line 730
+    .line 733
     :cond_cb
     if-nez v1, :cond_d0
 
     invoke-direct {p0, p1}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->stopSlide(Ljava/util/List;)V
 
-    .line 731
+    .line 734
     :cond_d0
     const/4 v8, 0x0
 
-    .line 732
+    .line 735
     const/4 v4, 0x0
 
-    .line 733
+    .line 736
     const/4 v5, 0x1
 
     move v9, v5
@@ -1440,10 +1440,10 @@
 
     if-gt v9, v5, :cond_219
 
-    .line 734
+    .line 737
     aget v11, v10, v9
 
-    .line 735
+    .line 738
     if-nez v11, :cond_12c
 
     if-eqz v0, :cond_12c
@@ -1454,7 +1454,7 @@
 
     if-eqz v5, :cond_12c
 
-    .line 737
+    .line 740
     if-eqz v1, :cond_103
 
     iget-object v5, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devHz:[I
@@ -1463,19 +1463,19 @@
 
     if-eq v5, v2, :cond_103
 
-    .line 738
+    .line 741
     invoke-static {v9, v2}, Lcom/isaigu/gymapp/bodytech/BtProto;->hz(II)[B
 
     move-result-object v4
 
     invoke-interface {p1, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 739
+    .line 742
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devHz:[I
 
     aput v2, v4, v9
 
-    .line 740
+    .line 743
     iget v4, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slideMask:I
 
     const/4 v5, 0x1
@@ -1490,10 +1490,10 @@
 
     iput v4, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slideMask:I
 
-    .line 741
+    .line 744
     const/4 v4, 0x1
 
-    .line 743
+    .line 746
     :cond_103
     const/4 v5, 0x1
 
@@ -1503,7 +1503,7 @@
 
     or-int/2addr v5, v8
 
-    .line 777
+    .line 780
     :goto_108
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devInt:[I
 
@@ -1525,7 +1525,7 @@
 
     if-gez v6, :cond_127
 
-    .line 778
+    .line 781
     :cond_11c
     invoke-static {v9, v11}, Lcom/isaigu/gymapp/bodytech/BtProto;->intensity(II)[B
 
@@ -1533,12 +1533,12 @@
 
     invoke-interface {p1, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 779
+    .line 782
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devInt:[I
 
     aput v11, v6, v9
 
-    .line 733
+    .line 736
     :cond_127
     add-int/lit8 v6, v9, 0x1
 
@@ -1548,16 +1548,16 @@
 
     goto :goto_d4
 
-    .line 744
+    .line 747
     :cond_12c
     if-lez v11, :cond_2b3
 
-    .line 745
+    .line 748
     if-eqz v1, :cond_1d5
 
     move v5, v2
 
-    .line 746
+    .line 749
     :goto_131
     iget v6, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testCh:I
 
@@ -1565,7 +1565,7 @@
 
     iget v6, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->widthUs:I
 
-    .line 747
+    .line 750
     :goto_137
     const/16 v7, 0x32
 
@@ -1573,7 +1573,7 @@
 
     const/16 v6, 0x32
 
-    .line 748
+    .line 751
     :cond_13d
     iget v7, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testCh:I
 
@@ -1594,7 +1594,7 @@
 
     invoke-direct {p0, p1, v9, v7}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->sendWave(Ljava/util/List;II)V
 
-    .line 749
+    .line 752
     :cond_14e
     iget-object v7, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devHz:[I
 
@@ -1602,19 +1602,19 @@
 
     if-eq v7, v5, :cond_16b
 
-    .line 750
+    .line 753
     invoke-static {v9, v5}, Lcom/isaigu/gymapp/bodytech/BtProto;->hz(II)[B
 
     move-result-object v4
 
     invoke-interface {p1, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 751
+    .line 754
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devHz:[I
 
     aput v5, v4, v9
 
-    .line 752
+    .line 755
     iget v4, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slideMask:I
 
     const/4 v5, 0x1
@@ -1629,10 +1629,10 @@
 
     iput v4, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slideMask:I
 
-    .line 753
+    .line 756
     const/4 v4, 0x1
 
-    .line 755
+    .line 758
     :cond_16b
     iget-object v5, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devUs:[I
 
@@ -1640,7 +1640,7 @@
 
     if-eq v5, v6, :cond_180
 
-    .line 756
+    .line 759
     const/16 v5, 0x1ff
 
     if-le v6, v5, :cond_1f2
@@ -1652,12 +1652,12 @@
     :goto_179
     invoke-interface {p1, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 757
+    .line 760
     iget-object v5, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devUs:[I
 
     aput v6, v5, v9
 
-    .line 759
+    .line 762
     :cond_180
     iget v5, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testCh:I
 
@@ -1671,7 +1671,7 @@
 
     move v7, v5
 
-    .line 760
+    .line 763
     :goto_18a
     if-eqz v7, :cond_1fa
 
@@ -1679,13 +1679,13 @@
 
     move v6, v5
 
-    .line 761
+    .line 764
     :goto_18f
     if-eqz v7, :cond_20a
 
     iget v5, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testOffMs:I
 
-    .line 762
+    .line 765
     :goto_193
     iget-object v7, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devOn:[I
 
@@ -1693,7 +1693,7 @@
 
     if-eq v7, v6, :cond_1a5
 
-    .line 763
+    .line 766
     const/4 v7, 0x2
 
     invoke-static {v9, v7, v6}, Lcom/isaigu/gymapp/bodytech/BtProto;->t(III)[B
@@ -1702,12 +1702,12 @@
 
     invoke-interface {p1, v7}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 764
+    .line 767
     iget-object v7, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devOn:[I
 
     aput v6, v7, v9
 
-    .line 766
+    .line 769
     :cond_1a5
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devOff:[I
 
@@ -1715,7 +1715,7 @@
 
     if-eq v6, v5, :cond_1b7
 
-    .line 767
+    .line 770
     const/4 v6, 0x4
 
     invoke-static {v9, v6, v5}, Lcom/isaigu/gymapp/bodytech/BtProto;->t(III)[B
@@ -1724,12 +1724,12 @@
 
     invoke-interface {p1, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 768
+    .line 771
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devOff:[I
 
     aput v5, v6, v9
 
-    .line 770
+    .line 773
     :cond_1b7
     iget v5, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testCh:I
 
@@ -1737,7 +1737,7 @@
 
     iget v5, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testStep:I
 
-    .line 771
+    .line 774
     :goto_1bd
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devStep:[I
 
@@ -1745,19 +1745,19 @@
 
     if-eq v6, v5, :cond_1ce
 
-    .line 772
+    .line 775
     invoke-static {v9, v5}, Lcom/isaigu/gymapp/bodytech/BtProto;->stepNorByte(II)[B
 
     move-result-object v6
 
     invoke-interface {p1, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 773
+    .line 776
     iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devStep:[I
 
     aput v5, v6, v9
 
-    .line 775
+    .line 778
     :cond_1ce
     const/4 v5, 0x1
 
@@ -1769,7 +1769,7 @@
 
     goto/16 :goto_108
 
-    .line 745
+    .line 748
     :cond_1d5
     iget v5, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testCh:I
 
@@ -1790,7 +1790,7 @@
 
     goto/16 :goto_131
 
-    .line 746
+    .line 749
     :cond_1e7
     iget v6, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->widthUs:I
 
@@ -1800,13 +1800,13 @@
 
     goto/16 :goto_137
 
-    .line 748
+    .line 751
     :cond_1ef
     const/4 v7, 0x0
 
     goto/16 :goto_147
 
-    .line 756
+    .line 759
     :cond_1f2
     invoke-static {v9, v6}, Lcom/isaigu/gymapp/bodytech/BtProto;->width(II)[B
 
@@ -1814,7 +1814,7 @@
 
     goto :goto_179
 
-    .line 759
+    .line 762
     :cond_1f7
     const/4 v5, 0x0
 
@@ -1822,7 +1822,7 @@
 
     goto :goto_18a
 
-    .line 760
+    .line 763
     :cond_1fa
     iget v5, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testCh:I
 
@@ -1845,7 +1845,7 @@
 
     goto :goto_18f
 
-    .line 761
+    .line 764
     :cond_20a
     iget v5, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testCh:I
 
@@ -1864,25 +1864,25 @@
 
     goto/16 :goto_193
 
-    .line 770
+    .line 773
     :cond_217
     const/4 v5, 0x1
 
     goto :goto_1bd
 
-    .line 782
+    .line 785
     :cond_219
     iget-boolean v5, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->gating:Z
 
     if-eqz v5, :cond_256
 
-    .line 784
+    .line 787
     iput v8, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->gateMask:I
 
-    .line 785
+    .line 788
     invoke-direct {p0, p1}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->stopSlide(Ljava/util/List;)V
 
-    .line 786
+    .line 789
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->gateFresh:Z
 
     if-eqz v0, :cond_234
@@ -1891,25 +1891,25 @@
 
     if-eqz v0, :cond_234
 
-    .line 787
+    .line 790
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtProto;->allOff()[B
 
     move-result-object v0
 
     invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 788
+    .line 791
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devMask:I
 
-    .line 790
+    .line 793
     :cond_234
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->gateFresh:Z
 
-    .line 791
+    .line 794
     const/4 v0, 0x1
 
     :goto_238
@@ -1917,7 +1917,7 @@
 
     if-gt v0, v1, :cond_2b2
 
-    .line 792
+    .line 795
     aget v1, v10, v0
 
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devInt:[I
@@ -1926,7 +1926,7 @@
 
     if-eq v1, v2, :cond_253
 
-    .line 793
+    .line 796
     aget v1, v10, v0
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/bodytech/BtProto;->intensity(II)[B
@@ -1935,20 +1935,20 @@
 
     invoke-interface {p1, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 794
+    .line 797
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devInt:[I
 
     aget v2, v10, v0
 
     aput v2, v1, v0
 
-    .line 791
+    .line 794
     :cond_253
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_238
 
-    .line 799
+    .line 802
     :cond_256
     if-eqz v8, :cond_25b
 
@@ -1956,7 +1956,7 @@
 
     iput-boolean v5, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->used:Z
 
-    .line 800
+    .line 803
     :cond_25b
     if-eqz v1, :cond_2a4
 
@@ -1973,11 +1973,11 @@
 
     if-nez v0, :cond_2a4
 
-    .line 804
+    .line 807
     :cond_269
     invoke-direct {p0, p1}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->stopSlide(Ljava/util/List;)V
 
-    .line 805
+    .line 808
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devMask:I
 
     if-eqz v0, :cond_277
@@ -1988,7 +1988,7 @@
 
     invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 806
+    .line 809
     :cond_277
     invoke-static {v8}, Lcom/isaigu/gymapp/bodytech/BtProto;->enable(I)[B
 
@@ -1996,18 +1996,18 @@
 
     invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 807
+    .line 810
     iput v8, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devMask:I
 
-    .line 808
+    .line 811
     invoke-direct {p0, p1, v8, v2}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->startSlide(Ljava/util/List;II)V
 
-    .line 813
+    .line 816
     :cond_283
     :goto_283
     if-eqz v3, :cond_2b2
 
-    .line 816
+    .line 819
     const/4 v0, 0x1
 
     :goto_286
@@ -2015,7 +2015,7 @@
 
     if-gt v0, v1, :cond_2b2
 
-    .line 817
+    .line 820
     aget v1, v10, v0
 
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devInt:[I
@@ -2024,7 +2024,7 @@
 
     if-eq v1, v2, :cond_2a1
 
-    .line 818
+    .line 821
     aget v1, v10, v0
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/bodytech/BtProto;->intensity(II)[B
@@ -2033,38 +2033,38 @@
 
     invoke-interface {p1, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 819
+    .line 822
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devInt:[I
 
     aget v2, v10, v0
 
     aput v2, v1, v0
 
-    .line 816
+    .line 819
     :cond_2a1
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_286
 
-    .line 809
+    .line 812
     :cond_2a4
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devMask:I
 
     if-eq v8, v0, :cond_283
 
-    .line 810
+    .line 813
     invoke-static {v8}, Lcom/isaigu/gymapp/bodytech/BtProto;->enable(I)[B
 
     move-result-object v0
 
     invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 811
+    .line 814
     iput v8, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devMask:I
 
     goto :goto_283
 
-    .line 823
+    .line 826
     :cond_2b2
     return-void
 
@@ -2089,25 +2089,25 @@
 
     const/4 v4, 0x0
 
-    .line 531
+    .line 534
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->waveMask:I
 
     if-nez v0, :cond_7
 
-    .line 536
+    .line 539
     :goto_6
     return-void
 
     :cond_7
     move v0, v1
 
-    .line 532
+    .line 535
     :goto_8
     const/16 v2, 0x8
 
     if-gt v0, v2, :cond_1f
 
-    .line 533
+    .line 536
     iget v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->waveMask:I
 
     add-int/lit8 v3, v0, -0x1
@@ -2124,13 +2124,13 @@
 
     invoke-direct {p0, p1, v0, v2}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->sendWave(Ljava/util/List;II)V
 
-    .line 532
+    .line 535
     :cond_1c
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_8
 
-    .line 535
+    .line 538
     :cond_1f
     iput v4, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->waveMask:I
 
@@ -2150,38 +2150,38 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 623
+    .line 626
     if-ltz p3, :cond_18
 
     const/4 v0, 0x3
 
     if-gt p3, v0, :cond_18
 
-    .line 624
+    .line 627
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devWaveCh:[I
 
     aget v0, v0, p2
 
     if-eq v0, p3, :cond_17
 
-    .line 625
+    .line 628
     invoke-static {p2, p3}, Lcom/isaigu/gymapp/bodytech/BtProto;->waveform(II)[B
 
     move-result-object v0
 
     invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 626
+    .line 629
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devWaveCh:[I
 
     aput p3, v0, p2
 
-    .line 632
+    .line 635
     :cond_17
     :goto_17
     return-void
 
-    .line 628
+    .line 631
     :cond_18
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devWaveCh:[I
 
@@ -2189,14 +2189,14 @@
 
     if-lez v0, :cond_17
 
-    .line 629
+    .line 632
     invoke-static {p2, v1}, Lcom/isaigu/gymapp/bodytech/BtProto;->waveform(II)[B
 
     move-result-object v0
 
     invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 630
+    .line 633
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devWaveCh:[I
 
     aput v1, v0, p2
@@ -2219,31 +2219,31 @@
 
     const/4 v1, 0x1
 
-    .line 827
+    .line 830
     const v0, 0xf4240
 
     div-int v4, v0, p3
 
-    .line 828
+    .line 831
     invoke-static {p2}, Ljava/lang/Integer;->bitCount(I)I
 
     move-result v5
 
-    .line 829
+    .line 832
     const-wide v6, 0x413e848000000000L    # 2000000.0
 
-    .line 831
+    .line 834
     iput v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slideFrames:I
 
     move v3, v1
 
-    .line 832
+    .line 835
     :goto_13
     const/16 v0, 0x8
 
     if-gt v3, v0, :cond_52
 
-    .line 833
+    .line 836
     add-int/lit8 v0, v3, -0x1
 
     shl-int v0, v1, v0
@@ -2254,7 +2254,7 @@
 
     move v0, v2
 
-    .line 832
+    .line 835
     :goto_1f
     add-int/lit8 v3, v3, 0x1
 
@@ -2262,11 +2262,11 @@
 
     goto :goto_13
 
-    .line 834
+    .line 837
     :cond_23
     if-lez v2, :cond_4f
 
-    .line 836
+    .line 839
     int-to-double v8, v2
 
     int-to-double v10, v4
@@ -2277,7 +2277,7 @@
 
     div-double/2addr v8, v10
 
-    .line 837
+    .line 840
     int-to-double v10, v4
 
     mul-double/2addr v10, v8
@@ -2292,12 +2292,12 @@
 
     long-to-int v0, v8
 
-    .line 838
+    .line 841
     if-ge v0, v1, :cond_38
 
     move v0, v1
 
-    .line 839
+    .line 842
     :cond_38
     add-int/2addr v0, v4
 
@@ -2307,7 +2307,7 @@
 
     invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 840
+    .line 843
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slideMask:I
 
     add-int/lit8 v8, v3, -0x1
@@ -2318,38 +2318,38 @@
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slideMask:I
 
-    .line 841
+    .line 844
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slideFrames:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slideFrames:I
 
-    .line 843
+    .line 846
     :cond_4f
     add-int/lit8 v0, v2, 0x1
 
     goto :goto_1f
 
-    .line 845
+    .line 848
     :cond_52
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slideMask:I
 
     if-eqz v0, :cond_60
 
-    .line 846
+    .line 849
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slideGen:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slideGen:I
 
-    .line 847
+    .line 850
     const-wide/16 v0, 0x7d0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slidePending:J
 
-    .line 849
+    .line 852
     :cond_60
     return-void
 .end method
@@ -2367,25 +2367,25 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 853
+    .line 856
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slideMask:I
 
     if-nez v0, :cond_6
 
-    .line 860
+    .line 863
     :goto_5
     return-void
 
     :cond_6
     move v0, v1
 
-    .line 854
+    .line 857
     :goto_7
     const/16 v2, 0x8
 
     if-gt v0, v2, :cond_22
 
-    .line 855
+    .line 858
     iget v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slideMask:I
 
     add-int/lit8 v3, v0, -0x1
@@ -2406,26 +2406,26 @@
 
     invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 854
+    .line 857
     :cond_1f
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_7
 
-    .line 857
+    .line 860
     :cond_22
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slideMask:I
 
-    .line 858
+    .line 861
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slideGen:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slideGen:I
 
-    .line 859
+    .line 862
     const-wide/16 v0, -0x1
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slidePending:J
@@ -2445,7 +2445,7 @@
 
     const/4 v1, 0x0
 
-    .line 651
+    .line 654
     iget v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testCh:I
 
     if-eqz v2, :cond_e
@@ -2454,37 +2454,37 @@
 
     aget v1, v0, p1
 
-    .line 666
+    .line 669
     :cond_d
     :goto_d
     return v1
 
-    .line 652
+    .line 655
     :cond_e
     invoke-static {p1}, Lcom/isaigu/gymapp/bodytech/BtSettings;->slider(I)I
 
     move-result v4
 
-    .line 653
+    .line 656
     if-ltz v4, :cond_d
 
     const/16 v2, 0xa
 
     if-ge v4, v2, :cond_d
 
-    .line 654
+    .line 657
     invoke-static {p1}, Lcom/isaigu/gymapp/bodytech/BtSettings;->group(I)I
 
     move-result v2
 
-    .line 655
+    .line 658
     iget v5, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->phase:I
 
     if-ne v5, v7, :cond_22
 
     if-eq v2, v0, :cond_d
 
-    .line 656
+    .line 659
     :cond_22
     iget v5, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->phase:I
 
@@ -2492,7 +2492,7 @@
 
     if-eq v2, v7, :cond_d
 
-    .line 657
+    .line 660
     :cond_28
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->parts:[I
 
@@ -2500,7 +2500,7 @@
 
     int-to-float v2, v2
 
-    .line 658
+    .line 661
     const/4 v5, 0x4
 
     if-ne v4, v5, :cond_75
@@ -2513,7 +2513,7 @@
 
     if-ne v5, v6, :cond_75
 
-    .line 661
+    .line 664
     iget v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->phase:I
 
     if-ne v2, v7, :cond_6f
@@ -2531,7 +2531,7 @@
 
     move-result v0
 
-    .line 662
+    .line 665
     :goto_48
     iget v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->widthUs:I
 
@@ -2539,7 +2539,7 @@
 
     move v0, v1
 
-    .line 663
+    .line 666
     :cond_4d
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->parts:[I
 
@@ -2549,7 +2549,7 @@
 
     move-result v0
 
-    .line 665
+    .line 668
     :goto_55
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtSettings;->gain()I
 
@@ -2575,7 +2575,7 @@
 
     move-result v0
 
-    .line 666
+    .line 669
     if-ltz v0, :cond_d
 
     if-le v0, v3, :cond_73
@@ -2587,7 +2587,7 @@
     :cond_6f
     move v0, v1
 
-    .line 661
+    .line 664
     goto :goto_3c
 
     :cond_71
@@ -2598,7 +2598,7 @@
     :cond_73
     move v1, v0
 
-    .line 666
+    .line 669
     goto :goto_d
 
     :cond_75
@@ -2627,24 +2627,24 @@
 
     const/4 v0, 0x1
 
-    .line 677
+    .line 680
     invoke-static {p1}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->mapped(I)Z
 
     move-result v2
 
     if-nez v2, :cond_a
 
-    .line 679
+    .line 682
     :goto_9
     return v1
 
-    .line 678
+    .line 681
     :cond_a
     invoke-static {p1}, Lcom/isaigu/gymapp/bodytech/BtSettings;->group(I)I
 
     move-result v2
 
-    .line 679
+    .line 682
     iget v3, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->phase:I
 
     if-ne v3, v4, :cond_14
@@ -2683,10 +2683,10 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 593
+    .line 596
     invoke-direct {p0, p1}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->off(Ljava/util/List;)V
 
-    .line 594
+    .line 597
     const/4 v0, 0x1
 
     :goto_5
@@ -2694,32 +2694,32 @@
 
     if-gt v0, v1, :cond_1d
 
-    .line 595
+    .line 598
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devInt:[I
 
     aget v1, v1, v0
 
     if-eqz v1, :cond_1a
 
-    .line 596
+    .line 599
     invoke-static {v0, v2}, Lcom/isaigu/gymapp/bodytech/BtProto;->intensity(II)[B
 
     move-result-object v1
 
     invoke-interface {p1, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 597
+    .line 600
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->devInt:[I
 
     aput v2, v1, v0
 
-    .line 594
+    .line 597
     :cond_1a
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_5
 
-    .line 600
+    .line 603
     :cond_1d
     return-void
 .end method
@@ -4104,7 +4104,7 @@
     .end annotation
 
     .prologue
-    .line 540
+    .line 543
     monitor-enter p0
 
     :try_start_1
@@ -4112,7 +4112,7 @@
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 541
+    .line 544
     iget-boolean v1, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->on:Z
 
     if-eqz v1, :cond_13
@@ -4127,13 +4127,13 @@
     :try_end_13
     .catchall {:try_start_1 .. :try_end_13} :catchall_15
 
-    .line 542
+    .line 545
     :cond_13
     monitor-exit p0
 
     return-object v0
 
-    .line 540
+    .line 543
     :catchall_15
     move-exception v0
 
@@ -4433,7 +4433,7 @@
     .line 475
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->training()Z
     :try_end_9
-    .catchall {:try_start_1 .. :try_end_9} :catchall_123
+    .catchall {:try_start_1 .. :try_end_9} :catchall_124
 
     move-result v0
 
@@ -4446,7 +4446,7 @@
     :cond_10
     move-object v0, v1
 
-    .line 520
+    .line 523
     :goto_11
     monitor-exit p0
 
@@ -4462,7 +4462,7 @@
     :goto_15
     const/16 v3, 0x8
 
-    if-gt v0, v3, :cond_126
+    if-gt v0, v3, :cond_127
 
     .line 478
     :try_start_19
@@ -4563,162 +4563,164 @@
 
     goto :goto_4b
 
-    .line 495
+    .line 498
     :cond_5e
     iget v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->waveMask:I
 
-    if-eqz v2, :cond_6d
-
-    iget v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->waveMask:I
-
-    if-ne v2, v0, :cond_6a
+    if-eqz v2, :cond_6e
 
     iget v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->waveVal:I
 
-    if-eq p4, v2, :cond_6d
+    if-ne p4, v2, :cond_6b
 
-    :cond_6a
+    iget v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->waveMask:I
+
+    and-int/2addr v2, v0
+
+    if-nez v2, :cond_6e
+
+    :cond_6b
     invoke-direct {p0, v1}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->restoreWave(Ljava/util/List;)V
 
-    .line 496
-    :cond_6d
+    .line 499
+    :cond_6e
     const/4 v2, 0x1
 
     move v3, v2
 
-    :goto_6f
+    :goto_70
     const/16 v2, 0x8
 
-    if-gt v3, v2, :cond_a9
+    if-gt v3, v2, :cond_aa
 
-    .line 497
+    .line 500
     array-length v2, p1
 
-    if-ge v3, v2, :cond_9d
+    if-ge v3, v2, :cond_9e
 
     aget v2, p1, v3
 
-    .line 498
-    :goto_78
+    .line 501
+    :goto_79
     iget-object v5, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testPcts:[I
 
-    if-gez v2, :cond_9f
+    if-gez v2, :cond_a0
 
     const/4 v2, 0x0
 
-    :cond_7d
-    :goto_7d
+    :cond_7e
+    :goto_7e
     aput v2, v5, v3
 
-    .line 499
+    .line 502
     iget-object v5, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testHzs:[I
 
     array-length v2, p2
 
-    if-ge v3, v2, :cond_a6
+    if-ge v3, v2, :cond_a7
 
     aget v2, p2, v3
 
-    if-lez v2, :cond_a6
+    if-lez v2, :cond_a7
 
     aget v2, p2, v3
 
-    :goto_8a
+    :goto_8b
     invoke-static {v2}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->clampHz(I)I
 
     move-result v2
 
     aput v2, v5, v3
 
-    .line 500
+    .line 503
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testPcts:[I
 
     aget v2, v2, v3
 
-    if-lez v2, :cond_99
+    if-lez v2, :cond_9a
 
     invoke-direct {p0, v1, v3, p4}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->sendWave(Ljava/util/List;II)V
 
-    .line 496
-    :cond_99
+    .line 499
+    :cond_9a
     add-int/lit8 v2, v3, 0x1
 
     move v3, v2
 
-    goto :goto_6f
+    goto :goto_70
 
-    .line 497
-    :cond_9d
+    .line 500
+    :cond_9e
     const/4 v2, 0x0
 
-    goto :goto_78
+    goto :goto_79
 
-    .line 498
-    :cond_9f
+    .line 501
+    :cond_a0
     const/16 v6, 0x63
 
-    if-le v2, v6, :cond_7d
+    if-le v2, v6, :cond_7e
 
     const/16 v2, 0x63
 
-    goto :goto_7d
-
-    .line 499
-    :cond_a6
-    const/16 v2, 0x55
-
-    goto :goto_8a
+    goto :goto_7e
 
     .line 502
-    :cond_a9
-    if-ltz p4, :cond_b5
+    :cond_a7
+    const/16 v2, 0x55
+
+    goto :goto_8b
+
+    .line 505
+    :cond_aa
+    if-ltz p4, :cond_b6
 
     const/4 v2, 0x3
 
-    if-gt p4, v2, :cond_b5
+    if-gt p4, v2, :cond_b6
 
-    .line 503
+    .line 506
     iget v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->waveMask:I
 
     or-int/2addr v0, v2
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->waveMask:I
 
-    .line 504
+    .line 507
     iput p4, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->waveVal:I
 
-    .line 506
-    :cond_b5
+    .line 509
+    :cond_b6
     iput v4, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testCh:I
 
-    .line 507
+    .line 510
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testHzs:[I
 
     aget v0, v0, v4
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->hz:I
 
-    .line 508
+    .line 511
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->hz:I
 
     invoke-static {v0}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->maxUsAt(I)I
 
     move-result v0
 
-    .line 509
+    .line 512
     const/4 v2, 0x1
 
-    :goto_c4
+    :goto_c5
     const/16 v3, 0x8
 
-    if-gt v2, v3, :cond_e3
+    if-gt v2, v3, :cond_e4
 
-    .line 510
+    .line 513
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testPcts:[I
 
     aget v3, v3, v2
 
-    if-lez v3, :cond_e0
+    if-lez v3, :cond_e1
 
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testHzs:[I
 
@@ -4728,7 +4730,7 @@
 
     move-result v3
 
-    if-ge v3, v0, :cond_e0
+    if-ge v3, v0, :cond_e1
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testHzs:[I
 
@@ -4738,116 +4740,116 @@
 
     move-result v0
 
-    .line 509
-    :cond_e0
+    .line 512
+    :cond_e1
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_c4
+    goto :goto_c5
 
-    .line 512
-    :cond_e3
+    .line 515
+    :cond_e4
     const/16 v2, 0x32
 
-    if-ge p3, v2, :cond_116
+    if-ge p3, v2, :cond_117
 
     const/16 v0, 0x32
 
-    :cond_e9
-    :goto_e9
+    :cond_ea
+    :goto_ea
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->widthUs:I
 
-    .line 513
+    .line 516
     invoke-static {p5}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->clampMs(I)I
 
     move-result v0
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testOnMs:I
 
-    .line 514
+    .line 517
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testOnMs:I
 
-    if-lez v0, :cond_11a
+    if-lez v0, :cond_11b
 
     invoke-static {p6}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->clampMs(I)I
 
     move-result v0
 
-    :goto_f9
+    :goto_fa
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testOffMs:I
 
-    .line 515
+    .line 518
     const/4 v0, 0x1
 
-    if-ge p7, v0, :cond_11c
+    if-ge p7, v0, :cond_11d
 
     const/4 p7, 0x1
 
-    :cond_ff
-    :goto_ff
+    :cond_100
+    :goto_100
     iput p7, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testStep:I
 
-    .line 516
+    .line 519
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testPcts:[I
 
     aget v0, v0, v4
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testPct:I
 
-    .line 517
+    .line 520
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->on:Z
 
-    .line 518
+    .line 521
     const-wide/16 v2, 0x5dc
 
     add-long v2, v2, p8
 
     iput-wide v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->deadlineMs:J
 
-    .line 519
+    .line 522
     invoke-direct {p0, v1}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->reconcile(Ljava/util/List;)V
-    :try_end_113
-    .catchall {:try_start_19 .. :try_end_113} :catchall_123
+    :try_end_114
+    .catchall {:try_start_19 .. :try_end_114} :catchall_124
 
     move-object v0, v1
 
-    .line 520
+    .line 523
     goto/16 :goto_11
 
-    .line 512
-    :cond_116
-    if-gt p3, v0, :cond_e9
+    .line 515
+    :cond_117
+    if-gt p3, v0, :cond_ea
 
     move v0, p3
 
-    goto :goto_e9
+    goto :goto_ea
 
-    .line 514
-    :cond_11a
+    .line 517
+    :cond_11b
     const/4 v0, 0x0
 
-    goto :goto_f9
+    goto :goto_fa
 
-    .line 515
-    :cond_11c
+    .line 518
+    :cond_11d
     const/16 v0, 0x1f
 
-    if-le p7, v0, :cond_ff
+    if-le p7, v0, :cond_100
 
     const/16 p7, 0x1f
 
-    goto :goto_ff
+    goto :goto_100
 
     .line 474
-    :catchall_123
+    :catchall_124
     move-exception v0
 
     monitor-exit p0
 
     throw v0
 
-    :cond_126
+    :cond_127
     move v4, v2
 
     goto/16 :goto_21
@@ -5023,7 +5025,7 @@
     .end annotation
 
     .prologue
-    .line 875
+    .line 878
     monitor-enter p0
 
     :try_start_1
@@ -5031,7 +5033,7 @@
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 876
+    .line 879
     iget v1, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slideGen:I
     :try_end_8
     .catchall {:try_start_1 .. :try_end_8} :catchall_13
@@ -5042,13 +5044,13 @@
 
     if-eqz v1, :cond_f
 
-    .line 878
+    .line 881
     :goto_d
     monitor-exit p0
 
     return-object v0
 
-    .line 877
+    .line 880
     :cond_f
     :try_start_f
     invoke-direct {p0, v0}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->stopSlide(Ljava/util/List;)V
@@ -5057,7 +5059,7 @@
 
     goto :goto_d
 
-    .line 875
+    .line 878
     :catchall_13
     move-exception v0
 
@@ -5070,7 +5072,7 @@
     .registers 5
 
     .prologue
-    .line 867
+    .line 870
     monitor-enter p0
 
     :try_start_1
@@ -5086,13 +5088,13 @@
 
     const/4 v0, 0x0
 
-    .line 870
+    .line 873
     :goto_a
     monitor-exit p0
 
     return-object v0
 
-    .line 868
+    .line 871
     :cond_c
     const/4 v0, 0x3
 
@@ -5121,7 +5123,7 @@
 
     aput-wide v2, v0, v1
 
-    .line 869
+    .line 872
     const-wide/16 v2, -0x1
 
     iput-wide v2, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->slidePending:J
@@ -5130,7 +5132,7 @@
 
     goto :goto_a
 
-    .line 867
+    .line 870
     :catchall_25
     move-exception v0
 
@@ -5150,7 +5152,7 @@
     .end annotation
 
     .prologue
-    .line 524
+    .line 527
     monitor-enter p0
 
     :try_start_1
@@ -5158,7 +5160,7 @@
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 525
+    .line 528
     iget v1, p0, Lcom/isaigu/gymapp/bodytech/BtTranslator;->testCh:I
 
     if-eqz v1, :cond_d
@@ -5167,13 +5169,13 @@
     :try_end_d
     .catchall {:try_start_1 .. :try_end_d} :catchall_f
 
-    .line 526
+    .line 529
     :cond_d
     monitor-exit p0
 
     return-object v0
 
-    .line 524
+    .line 527
     :catchall_f
     move-exception v0
 

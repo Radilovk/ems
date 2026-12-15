@@ -492,7 +492,10 @@ public final class BtTranslator {
         prepare(out);
         int bits = 0;
         for (int ch = 1; ch <= BtSettings.CHANNELS; ch++) if (ch < pcts.length && pcts[ch] > 0) bits |= 1 << (ch - 1);
-        if (waveMask != 0 && (waveMask != bits || wave != waveVal)) restoreWave(out);
+        // a new waveform, or another set of channels altogether (a test moved to another channel), puts the owner's
+        // back first; a channel that only rests while others go on (Deep Wave's wave from the knee up) keeps the
+        // program's until the end (off) — no waveform frames on every zone change
+        if (waveMask != 0 && (wave != waveVal || (waveMask & bits) == 0)) restoreWave(out);
         for (int ch = 1; ch <= BtSettings.CHANNELS; ch++) {
             int v = ch < pcts.length ? pcts[ch] : 0;
             testPcts[ch] = v < 0 ? 0 : (v > TEST_MAX_PCT ? TEST_MAX_PCT : v);

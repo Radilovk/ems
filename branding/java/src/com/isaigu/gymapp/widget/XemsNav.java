@@ -215,6 +215,9 @@ public final class XemsNav {
     /** MASTOGO H-024B TENS / EMS unit (wearable/mastogo): a page of its own, apart from the suit (owner, 2026-10-27). */
     static final String K_MASTOGO = "mastogo";
     static final int MASTOGO_TINT = 0xFFA78BFA;
+    /** Deep Wave (bodytech/DwScreen): the passive Aussie procedures of a bodytech suit, its own page. */
+    static final String K_DEEPWAVE = "deepwave";
+    static final int DEEPWAVE_TINT = 0xFF00AEEF;
     private static final String PREFS = "xems_nav";
     private static final int BAR_MAX = 7;
     private static final int[] MOD_ORDER = {M_TIMER, M_MUSIC, M_PULSE, M_AUTO, M_AI, M_VR};
@@ -269,6 +272,7 @@ public final class XemsNav {
         if (bluetensAllowed()) {
             out.add(K_BLUETENS);
             out.add(K_MASTOGO);
+            out.add(K_DEEPWAVE);
         }
         for (int m : MOD_ORDER) {
             out.add("mod:" + m);
@@ -391,6 +395,11 @@ public final class XemsNav {
             label = "Mastogo";
             tint = MASTOGO_TINT;
             click = new MastogoClick();
+        } else if (K_DEEPWAVE.equals(k)) {
+            glyph = XemsIcon.WAVE;
+            label = "Deep Wave";
+            tint = DEEPWAVE_TINT;
+            click = new DeepWaveClick();
         } else {
             int i = Integer.parseInt(k.substring(5));
             View tab = mainRoot != null ? mainRoot.findViewById(ID_TAB_FIRST + i) : null;
@@ -478,6 +487,8 @@ public final class XemsNav {
                 row = extraRow(c, XemsIcon.PADS, "Bluetens", BLUETENS_TINT, new BluetensClick());
             } else if (K_MASTOGO.equals(k)) {
                 row = extraRow(c, XemsIcon.BOLT, "Mastogo", MASTOGO_TINT, new MastogoClick());
+            } else if (K_DEEPWAVE.equals(k)) {
+                row = extraRow(c, XemsIcon.WAVE, "Deep Wave", DEEPWAVE_TINT, new DeepWaveClick());
 
             } else {
                 row = moduleRow(c, Integer.parseInt(k.substring(4)));
@@ -1077,6 +1088,19 @@ public final class XemsNav {
             Activity a = com.isaigu.gymapp.ai.AiSession.activityOf(v);
             if (a != null) {
                 com.isaigu.gymapp.wearable.mastogo.MastogoScreen.open(a);
+            }
+        }
+    }
+
+    static final class DeepWaveClick implements View.OnClickListener {
+        @Override
+        public void onClick(View v) {
+            if (menu != null) {
+                menu.dismiss();
+            }
+            Activity a = com.isaigu.gymapp.ai.AiSession.activityOf(v);
+            if (a != null) {
+                com.isaigu.gymapp.bodytech.DwScreen.open(a);
             }
         }
     }

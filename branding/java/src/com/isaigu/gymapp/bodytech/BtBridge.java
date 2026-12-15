@@ -275,6 +275,27 @@ public final class BtBridge {
     }
 
     /**
+     * Deep Wave (DwScreen): the MAC of a connected bodytech suit — the wanted one if it is connected, else the first
+     * connected; null = none. {@code out[0]} (if given) = 1 while a training runs on it.
+     */
+    public static String connectedMac(String want, int[] out) {
+        try {
+            synchronized (BtBridge.class) {
+                Dev pick = null;
+                for (Dev x : DEVS.values()) {
+                    if (x.d == null || x.d.getMac() == null || !BleManager.getInstance().isConnected(x.d)) continue;
+                    if (pick == null || (want != null && want.equalsIgnoreCase(x.d.getMac()))) pick = x;
+                }
+                if (pick == null) return null;
+                if (out != null && out.length > 0) out[0] = pick.tr.training() ? 1 : 0;
+                return pick.d.getMac();
+            }
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /**
      * The suit's program is being written (connect / stop, ~3 s): percent done 0..99; −1 = not loading (or not a
      * bodytech suit). BtLoad holds a start until it is −1.
      */

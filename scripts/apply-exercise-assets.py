@@ -103,6 +103,16 @@ def main() -> int:
     fout.mkdir(parents=True, exist_ok=True)
     shutil.copy2(face, fout / face.name)
     print(f"assets/xems/face/face.webp ({face.stat().st_size} B)")
+    # Deep Wave: the vector logo and the hips band of the body figures (scripts/gen-deepwave-assets.py)
+    dw = ROOT / "branding" / "deepwave"
+    dfiles = sorted(dw.glob("*.webp")) + [dw / "logo.txt"]
+    if len(dfiles) != 9 or not (dw / "logo.txt").is_file():
+        raise SystemExit("branding/deepwave: expected logo.txt + 8 figures — run scripts/gen-deepwave-assets.py")
+    dout = DEST.parent / "deepwave"
+    dout.mkdir(parents=True, exist_ok=True)
+    for p in dfiles:
+        shutil.copy2(p, dout / p.name)
+    print(f"assets/xems/deepwave/ ({len(dfiles)} files, {sum(p.stat().st_size for p in dfiles)} B)")
     return 0
 
 

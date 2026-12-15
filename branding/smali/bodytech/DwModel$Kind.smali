@@ -1,0 +1,455 @@
+.class public final Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
+.super Ljava/lang/Object;
+.source "DwModel.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/isaigu/gymapp/bodytech/DwModel;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "Kind"
+.end annotation
+
+
+# instance fields
+.field public final burstHz:I
+
+.field public final burstMs:I
+
+.field public final carrier:I
+
+.field public final color:I
+
+.field public final cue:Z
+
+.field public final feel:Ljava/lang/String;
+
+.field public final id:I
+
+.field public final level:I
+
+.field public final mode:I
+
+.field public final name:Ljava/lang/String;
+
+.field public final offS:F
+
+.field public final onS:F
+
+.field public final rampS:F
+
+.field public final us:I
+
+.field public final why:Ljava/lang/String;
+
+
+# direct methods
+.method constructor <init>(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIIFFFIIIZ)V
+    .registers 16
+
+    .prologue
+    .line 64
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 65
+    iput p1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
+
+    .line 66
+    iput-object p2, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->name:Ljava/lang/String;
+
+    .line 67
+    iput-object p3, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->feel:Ljava/lang/String;
+
+    .line 68
+    iput-object p4, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->why:Ljava/lang/String;
+
+    .line 69
+    iput p5, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->carrier:I
+
+    .line 70
+    iput p6, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->us:I
+
+    .line 71
+    iput p7, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstHz:I
+
+    .line 72
+    iput p8, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstMs:I
+
+    .line 73
+    iput p9, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->onS:F
+
+    .line 74
+    iput p10, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->offS:F
+
+    .line 75
+    iput p11, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->rampS:F
+
+    .line 76
+    iput p12, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->mode:I
+
+    .line 77
+    iput p13, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->level:I
+
+    .line 78
+    iput p14, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->color:I
+
+    .line 79
+    iput-boolean p15, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->cue:Z
+
+    .line 80
+    return-void
+.end method
+
+
+# virtual methods
+.method public burst()[I
+    .registers 5
+
+    .prologue
+    .line 84
+    const/16 v0, 0x3e8
+
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstHz:I
+
+    div-int/2addr v0, v1
+
+    .line 85
+    const/4 v1, 0x2
+
+    new-array v1, v1, [I
+
+    const/4 v2, 0x0
+
+    iget v3, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstMs:I
+
+    aput v3, v1, v2
+
+    const/4 v2, 0x1
+
+    iget v3, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstMs:I
+
+    sub-int/2addr v0, v3
+
+    aput v0, v1, v2
+
+    return-object v1
+.end method
+
+.method public motor()Z
+    .registers 4
+
+    .prologue
+    const/4 v0, 0x1
+
+    .line 95
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
+
+    if-eq v1, v0, :cond_14
+
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
+
+    const/4 v2, 0x2
+
+    if-eq v1, v2, :cond_14
+
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
+
+    const/4 v2, 0x6
+
+    if-eq v1, v2, :cond_14
+
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
+
+    const/4 v2, 0x7
+
+    if-ne v1, v2, :cond_15
+
+    :cond_14
+    :goto_14
+    return v0
+
+    :cond_15
+    const/4 v0, 0x0
+
+    goto :goto_14
+.end method
+
+.method public pulses()I
+    .registers 4
+
+    .prologue
+    .line 90
+    const/4 v0, 0x1
+
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstMs:I
+
+    iget v2, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->carrier:I
+
+    mul-int/2addr v1, v2
+
+    div-int/lit16 v1, v1, 0x3e8
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public rhythm()Ljava/lang/String;
+    .registers 3
+
+    .prologue
+    .line 107
+    iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->mode:I
+
+    const/4 v1, 0x1
+
+    if-ne v0, v1, :cond_27
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "\u0432\u044a\u043b\u043d\u0430 \u043e\u0442 \u043a\u043e\u043b\u044f\u043d\u043e\u0442\u043e \u043d\u0430\u0433\u043e\u0440\u0435 \u00b7 "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-static {}, Lcom/isaigu/gymapp/bodytech/DwModel;->waveCycle()F
+
+    move-result v1
+
+    invoke-static {v1}, Lcom/isaigu/gymapp/bodytech/DwModel;->fmt(F)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " \u0441"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 109
+    :goto_26
+    return-object v0
+
+    .line 108
+    :cond_27
+    iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->mode:I
+
+    const/4 v1, 0x2
+
+    if-eq v0, v1, :cond_33
+
+    iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->offS:F
+
+    const/4 v1, 0x0
+
+    cmpg-float v0, v0, v1
+
+    if-gtz v0, :cond_36
+
+    :cond_33
+    const-string v0, "\u043d\u0435\u043f\u0440\u0435\u043a\u044a\u0441\u043d\u0430\u0442 \u0440\u0438\u0442\u044a\u043c"
+
+    goto :goto_26
+
+    .line 109
+    :cond_36
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->onS:F
+
+    invoke-static {v1}, Lcom/isaigu/gymapp/bodytech/DwModel;->fmt(F)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " \u0441 \u0440\u0430\u0431\u043e\u0442\u0430 \u00b7 "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->offS:F
+
+    invoke-static {v1}, Lcom/isaigu/gymapp/bodytech/DwModel;->fmt(F)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " \u0441 \u043f\u043e\u0447\u0438\u0432\u043a\u0430"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_26
+.end method
+
+.method public spec()Ljava/lang/String;
+    .registers 7
+
+    .prologue
+    .line 100
+    iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->carrier:I
+
+    const/16 v1, 0x3e8
+
+    if-lt v0, v1, :cond_6b
+
+    iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->carrier:I
+
+    rem-int/lit16 v0, v0, 0x3e8
+
+    if-nez v0, :cond_4f
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->carrier:I
+
+    div-int/lit16 v1, v1, 0x3e8
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " kHz"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 102
+    :goto_23
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " \u00b7 "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstHz:I
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " Hz \u00d7 "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstMs:I
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " ms"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+
+    .line 100
+    :cond_4f
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->carrier:I
+
+    div-int/lit8 v1, v1, 0x64
+
+    int-to-double v2, v1
+
+    const-wide/high16 v4, 0x4024000000000000L    # 10.0
+
+    div-double/2addr v2, v4
+
+    invoke-virtual {v0, v2, v3}, Ljava/lang/StringBuilder;->append(D)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " kHz"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_23
+
+    .line 101
+    :cond_6b
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->carrier:I
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " Hz"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_23
+.end method

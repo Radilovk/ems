@@ -394,34 +394,30 @@ public final class AutoViews {
         private int look = -1;
         private com.isaigu.gymapp.bodytech.FigureLook.Hold hold;
         private final RectF headRect = new RectF();
-        private android.graphics.Shader pool;
-        private float poolW, poolH;
-        private final Paint poolPaint = new Paint();
-        private int poolLook = -1;
-        private final Paint haloPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final android.graphics.Matrix haloM = new android.graphics.Matrix();
-        private final RectF haloR = new RectF();
-        private android.graphics.RadialGradient haloG;
-        private int haloCol;
+        private android.graphics.Bitmap field;
+        private int fieldLook = -1;
+        private final RectF fieldDst = new RectF();
+        private final Paint fieldPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
 
-        /** An elliptic soft light / shade (colour → clear) at cx, cy, radii rx, ry, kept inside the view. */
-        private void halo(Canvas c, float cx, float cy, float rx, float ry, int col) {
-            rx = Math.min(rx, Math.min(cx, getWidth() - cx));
-            ry = Math.min(ry, Math.min(cy, getHeight() - cy));
-            if (rx <= 0 || ry <= 0) return;
-            if (haloG == null || haloCol != col) {
-                int half = (col & 0xFFFFFF) | (((col >>> 24) / 2) << 24);
-                haloG = new android.graphics.RadialGradient(0, 0, 1f, new int[]{col, half, col & 0xFFFFFF},
-                        new float[]{0f, 0.45f, 1f}, android.graphics.Shader.TileMode.CLAMP);
-                haloCol = col;
+        /** A small soft rectangle (colour × the edge fade along x and along y), drawn stretched over the view. */
+        static android.graphics.Bitmap softRect(int col) {
+            int n = 96;
+            float[] f = new float[n];
+            for (int i = 0; i < n; i++) {
+                float t = (i + 0.5f) / n;
+                f[i] = smooth(Math.min(t, 1f - t) / 0.24f);
             }
-            haloM.setScale(rx, ry);
-            haloM.postTranslate(cx, cy);
-            haloG.setLocalMatrix(haloM);
-            haloPaint.setShader(haloG);
-            haloR.set(cx - rx, cy - ry, cx + rx, cy + ry);
-            c.drawOval(haloR, haloPaint);
-            haloPaint.setShader(null);
+            int a0 = col >>> 24, rgb = col & 0xFFFFFF;
+            int[] px = new int[n * n];
+            for (int y = 0; y < n; y++) {
+                for (int x = 0; x < n; x++) px[y * n + x] = ((int) (a0 * f[x] * f[y]) << 24) | rgb;
+            }
+            return android.graphics.Bitmap.createBitmap(px, n, n, android.graphics.Bitmap.Config.ARGB_8888);
+        }
+
+        private static float smooth(float t) {
+            t = Math.max(0f, Math.min(1f, t));
+            return t * t * (3f - 2f * t);
         }
         private boolean dirty = true;
         private boolean glowDirty = true;
@@ -880,37 +876,17 @@ public final class AutoViews {
                     repaint(f, f != null ? f.glow : null, true);
                 }
             }
-            // the ground under the figures, as on Deep Wave (owner, 1.1.661): anthracite stands in a soft wide light,
-            // glass in the mirror of it — a soft wide dark pool; both fade out well inside the view's edges
+            // the ground under the figures (owner, 1.1.662): a soft field that follows the figures' rectangle (this
+            // view), full in the middle and fading over the outer ~third to nothing at the edges — glass stands in
+            // a deep dark field, anthracite in a soft light one (the mirror of it)
             boolean glassLook = look == com.isaigu.gymapp.bodytech.FigureLook.GLASS;
             if ((glassLook || XemsUi.dark) && getWidth() > 0 && getHeight() > 0) {
-                float w = getWidth(), h = getHeight();
-                if (pool == null || poolW != w || poolH != h || poolLook != look) {
-                    int c0 = glassLook ? 0xC8000000 : 0x384D86C8;
-                    android.graphics.RadialGradient g = new android.graphics.RadialGradient(0, 0, 1f,
-                            new int[]{c0, (c0 & 0xFFFFFF) | (((c0 >>> 24) / 2) << 24), c0 & 0xFFFFFF},
-                            new float[]{0f, 0.55f, 1f}, android.graphics.Shader.TileMode.CLAMP);
-                    android.graphics.Matrix m = new android.graphics.Matrix();
-                    m.setScale(w * 0.5f, h * 0.52f);
-                    m.postTranslate(w / 2f, h / 2f);
-                    g.setLocalMatrix(m);
-                    pool = g;
-                    poolW = w;
-                    poolH = h;
-                    poolLook = look;
+                if (field == null || fieldLook != look) {
+                    field = softRect(glassLook ? 0xF0000000 : 0x604D86C8);
+                    fieldLook = look;
                 }
-                poolPaint.setShader(pool);
-                c.drawRect(0, 0, w, h, poolPaint);
-                for (int i = 0; i < 2; i++) {
-                    if (figs[i] == null || figs[i].art == null || !figRect(i, dst)) continue;
-                    if (glassLook) {
-                        halo(c, dst.centerX(), dst.top + dst.height() * 0.48f, dst.width() * 1.15f,
-                                dst.height() * 0.62f, 0x70000000);
-                    } else {
-                        halo(c, dst.centerX(), dst.top + dst.height() * 0.48f, dst.width() * 0.95f,
-                                dst.height() * 0.56f, 0x2C4D86C8);
-                    }
-                }
+                fieldDst.set(0, 0, getWidth(), getHeight());
+                c.drawBitmap(field, null, fieldDst, fieldPaint);
             }
             // the pulse: the working zones breathe between a faint and a strong glow
             double ph = (now % PULSE_MS) / (double) PULSE_MS;

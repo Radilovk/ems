@@ -206,3 +206,9 @@ anthracite stands in a soft wide light (`0x384D86C8` pool over the panel + a `0x
 theme only), glass in its mirror — a soft wide dark pool (`0xC8000000` + a `0x70000000` halo per figure). Every
 halo is clamped inside the view (no hard edge). `SimFocusPick` shoots both: `focus-lock-picked` (glass) and
 `focus-lock-classic` (anthracite).
+
+### The ground follows the figures' rectangle (owner, 1.1.662)
+Not a round pool: `BodyHeat.softRect` — a 96×96 field (colour × an edge fade along x × along y, smoothstep over
+the outer 24 %), drawn stretched over the whole view (the figures' rectangle). Full in the middle, fading to nothing
+at the edges. Glass: `0xF0000000` (deep dark); anthracite: `0x604D86C8` (soft light, dark theme only). No per-figure
+halos any more.

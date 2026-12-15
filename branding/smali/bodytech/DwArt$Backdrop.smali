@@ -361,12 +361,12 @@
     .line 309
     if-eqz v11, :cond_19c
 
-    const v6, 0x14c8e6ff
+    const v6, 0x1cb4c8e0
 
     :goto_7d
     if-eqz v11, :cond_1a7
 
-    const v7, 0xc8e6ff
+    const v7, 0xb4c8e0
 
     :goto_82
     sget-object v8, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
@@ -708,9 +708,9 @@
 
     :array_1b6
     .array-data 4
-        -0xfbfaf9
-        -0xf7f4f0
-        -0xfaf8f6
+        -0xefece8
+        -0xe8e4de
+        -0xf2efec
     .end array-data
 
     .line 301

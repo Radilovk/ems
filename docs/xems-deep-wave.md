@@ -242,6 +242,9 @@ Not a flat black / flat navy: `DwArt.Body.halo` lays, before each figure, a soft
 body (glass: cool grey-blue ~11 %; anthracite: lighter navy ~17 %) and, behind each chosen zone, a faint breath of
 the zone colour (stronger with the envelope). Every halo fades out inside the view (radii clamped to its edges —
 a cut light draws a hard line).
+Glass (light figure) gets the reverse (owner, 1.1.658): a graphite ground (`0xFF101318 → 0xFF171B22`), lifted
+further out by a wide cool light, and a deep near-black pool right behind each figure — the light glass reads
+against dark, the screen is not flat black.
 
 ## Evidence (what the texts may claim)
 

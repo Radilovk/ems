@@ -296,7 +296,7 @@ final class DwArt {
             boolean glass = FigureLook.glass(getContext());
             int lk = glass ? 1 : 0;
             if (bg == null || bgH != h || bgLook != lk) {
-                int[] cols = glass ? new int[]{0xFF040507, 0xFF080B10, 0xFF05070A}
+                int[] cols = glass ? new int[]{0xFF101318, 0xFF171B22, 0xFF0D1014}
                         : new int[]{th.bgTop, th.bgMid, th.bgBottom};
                 bg = new LinearGradient(0, 0, 0, h, cols, new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP);
                 bgH = h;
@@ -306,7 +306,7 @@ final class DwArt {
             c.drawRect(0, 0, w, h, fill);
             // a glow behind the content, low left (where the figures stand): cyan on navy, a cool white on obsidian
             RadialGradient glow = new RadialGradient(w * 0.24f, h * 0.58f, Math.max(w, h) * 0.42f,
-                    glass ? 0x14C8E6FF : alpha(CYAN, 0x30), glass ? 0x00C8E6FF : 0x0000AEEF, Shader.TileMode.CLAMP);
+                    glass ? 0x1CB4C8E0 : alpha(CYAN, 0x30), glass ? 0x00B4C8E0 : 0x0000AEEF, Shader.TileMode.CLAMP);
             fill.setShader(glow);
             c.drawRect(0, 0, w, h, fill);
             RadialGradient glow2 = new RadialGradient(w * 0.86f, h * 0.18f, Math.max(w, h) * 0.38f,
@@ -707,8 +707,14 @@ final class DwArt {
                 // the ground under the figure is not flat (owner, 1.1.657): a soft lift of light around the body and,
                 // behind a chosen zone, a faint breath of its colour — drawn first, the figure lies on it
                 boolean glassLook = look == FigureLook.GLASS;
-                halo(c, x0 + dw / 2f, y0 + dh * 0.48f, dw * 0.95f, dh * 0.56f,
-                        glassLook ? 0x1C9CC4EC : 0x2C4D86C8);
+                // dark figure → a light around it; light (glass) figure → the reverse: a deep pool right behind it
+                // on a graphite ground that is lifted further out (owner, 1.1.658)
+                if (glassLook) {
+                    halo(c, x0 + dw / 2f, y0 + dh * 0.48f, dw * 1.25f, dh * 0.62f, 0x26A8BCD8);
+                    halo(c, x0 + dw / 2f, y0 + dh * 0.47f, dw * 0.66f, dh * 0.52f, 0xF0000103);
+                } else {
+                    halo(c, x0 + dw / 2f, y0 + dh * 0.48f, dw * 0.95f, dh * 0.56f, 0x2C4D86C8);
+                }
                 for (int z = 0; z < DwModel.ZONES; z++) {
                     if (f.box[z] == null || !st.on[z] || st.locked[z]) continue;
                     RectF zb = at(dst, s, f.box[z]);

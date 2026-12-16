@@ -1669,14 +1669,14 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L105 ## XEMS side (1.1.480-ai) — `wearable/voice/`
   - L118 ## Phase 3 — learned model
 
-`docs/xems-vr-cheer.md` (40L)
+`docs/xems-vr-cheer.md` (37L)
   - L1 # VR cheer — encouraging notes in the headset during any game (spec, owner 2026-12)
   - L6 ## Channel
   - L11 ## What is counted
-  - L16 ## The ladder (owner: few types, a count that climbs — sweets, because that is what people come to burn)
-  - L24 ## Alongside (rotate with the ladder)
-  - L33 ## Rules
-  - L37 ## To build
+  - L16 ## The note: kcal (sweet)
+  - L22 ## Alongside (rotate with the ladder)
+  - L30 ## Rules
+  - L34 ## To build
 
 `docs/xems-vr-coach.md` (75L)
   - L1 # VR coach — the trainer leads a client in the headset (1.1.615-ai; boxing 1.1.616-ai)

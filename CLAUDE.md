@@ -106,7 +106,7 @@ Agent-facing files are in English on purpose (≈2–3× fewer tokens than Cyril
 | Quest 3 VR haptics → suit (OpenXR layer, UDP, manual mode, zones off) | `vr-bridge/README.md` |
 | VR coach: trainer's pult — the client live from above (game VIEW / layer pose in boxing), commands into the game, 📳 cue, round stats, Meta cast + floating pult | `docs/xems-vr-coach.md` |
 | The headset's sound → the suit (any game / music): listener capture → 8 bands → VrSound (beat prediction, accents, Hz by tone) | `docs/xems-vr-sound.md` |
-| Encouraging notes in the headset (any game): sweets ladder (biscuits → chocolate), walking km, fat g — no kcal | `docs/xems-vr-cheer.md` |
+| Encouraging notes in the headset (any game): kcal (biscuits · pizza · chocolate), walking km | `docs/xems-vr-cheer.md` |
 | License server | `server/CLAUDE.md`, `docs/xems-license-api.md`, `docs/xems-server-spec.md` |
 | XBody EMS unit OS (i.MX53 Yocto, Qt app), our mod → USB stick / SD image; XEMS panel + XIAO BLE bridge | `xbody/CLAUDE.md`, `docs/xbody-os.md`, `docs/xbody-xems-panel.md`, `docs/xbody-protocol.md` |
 

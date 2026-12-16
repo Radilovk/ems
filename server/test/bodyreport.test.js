@@ -23,6 +23,8 @@ test('validReport: a plain page passes; scripts, handlers, wrong size and t do n
   assert.equal(validReport(T, page('<script>alert(1)</script>')), 'active content');
   assert.equal(validReport(T, page('<img src=x onerror=alert(1)>')), 'active content');
   assert.equal(validReport(T, page('<iframe src=x>')), 'active content');
+  assert.equal(validReport(T, page('<a href="javascript:alert(1)">x</a>')), 'active content');
+  assert.equal(validReport(T, page('<p>It depends on = the scale, one=two</p>')), null);   // plain text is not a handler
   assert.equal(validReport(T, 'x'.repeat(300)), 'doctype');
   assert.equal(validReport(T, page('x'.repeat(REPORT_MAX_CHARS))), 'size');
   assert.equal(validReport(123, page()), 't');

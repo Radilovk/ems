@@ -10,7 +10,7 @@ export function validReport(t, html) {
   if (!Number.isInteger(t) || t < 1.5e12 || t > 4e12) return 't';
   if (typeof html !== 'string' || html.length < 200 || html.length > REPORT_MAX_CHARS) return 'size';
   if (!/^<!doctype html>/i.test(html)) return 'doctype';
-  if (/<script|<iframe|<object|<embed|\son[a-z]+\s*=/i.test(html)) return 'active content';
+  if (/<\s*(script|iframe|object|embed|link|base)\b|<meta\s+http-equiv|<[^>]*\son[a-z]+\s*=|javascript:/i.test(html)) return 'active content';
   return null;
 }
 

@@ -48,6 +48,8 @@
 
 .field public static final STOP:I = 0x6
 
+.field public static final WAVE:I = 0x17
+
 
 # instance fields
 .field private final fill:Landroid/graphics/Paint;
@@ -68,302 +70,466 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 57
+    .line 59
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 51
+    .line 53
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    .line 52
+    .line 54
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->fill:Landroid/graphics/Paint;
 
-    .line 53
+    .line 55
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
-    .line 54
+    .line 56
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
-    .line 58
+    .line 60
     iput p1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->type:I
 
-    .line 59
+    .line 61
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 60
+    .line 62
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 61
+    .line 63
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 62
+    .line 64
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->fill:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 63
+    .line 65
     invoke-virtual {p0, p2}, Lcom/isaigu/gymapp/widget/XemsIcon;->setColor(I)V
 
-    .line 64
+    .line 66
     return-void
 .end method
 
 
 # virtual methods
 .method public draw(Landroid/graphics/Canvas;)V
-    .registers 13
+    .registers 12
 
     .prologue
-    const/high16 v7, 0x41a00000    # 20.0f
-
-    const/high16 v8, 0x40a00000    # 5.0f
-
-    const/high16 v9, 0x40400000    # 3.0f
-
-    const/high16 v3, 0x41700000    # 15.0f
-
-    const/high16 v2, 0x41400000    # 12.0f
-
-    .line 81
+    .line 83
     invoke-virtual {p0}, Lcom/isaigu/gymapp/widget/XemsIcon;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v0
 
-    .line 82
+    .line 84
     invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
 
     move-result v1
 
     invoke-virtual {v0}, Landroid/graphics/Rect;->height()I
 
-    move-result v4
+    move-result v2
 
-    invoke-static {v1, v4}, Ljava/lang/Math;->min(II)I
+    invoke-static {v1, v2}, Ljava/lang/Math;->min(II)I
 
     move-result v1
 
     int-to-float v1, v1
 
-    .line 83
-    const/4 v4, 0x0
+    .line 85
+    const/4 v2, 0x0
 
-    cmpg-float v4, v1, v4
+    cmpg-float v2, v1, v2
 
-    if-gtz v4, :cond_21
+    if-gtz v2, :cond_17
 
-    .line 296
-    :goto_20
+    .line 315
+    :goto_16
     return-void
 
-    .line 86
-    :cond_21
-    const/high16 v4, 0x41c00000    # 24.0f
+    .line 88
+    :cond_17
+    const/high16 v2, 0x41c00000    # 24.0f
+
+    div-float v2, v1, v2
+
+    .line 89
+    invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
+
+    .line 90
+    invoke-virtual {v0}, Landroid/graphics/Rect;->exactCenterX()F
+
+    move-result v3
+
+    const/high16 v4, 0x40000000    # 2.0f
 
     div-float v4, v1, v4
 
-    .line 87
-    invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
-
-    .line 88
-    invoke-virtual {v0}, Landroid/graphics/Rect;->exactCenterX()F
-
-    move-result v5
-
-    const/high16 v6, 0x40000000    # 2.0f
-
-    div-float v6, v1, v6
-
-    sub-float/2addr v5, v6
+    sub-float/2addr v3, v4
 
     invoke-virtual {v0}, Landroid/graphics/Rect;->exactCenterY()F
 
     move-result v0
 
-    const/high16 v6, 0x40000000    # 2.0f
+    const/high16 v4, 0x40000000    # 2.0f
 
-    div-float/2addr v1, v6
+    div-float/2addr v1, v4
 
     sub-float/2addr v0, v1
 
-    invoke-virtual {p1, v5, v0}, Landroid/graphics/Canvas;->translate(FF)V
+    invoke-virtual {p1, v3, v0}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 89
-    invoke-virtual {p1, v4, v4}, Landroid/graphics/Canvas;->scale(FF)V
+    .line 91
+    invoke-virtual {p1, v2, v2}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 90
+    .line 92
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     const/high16 v1, 0x40000000    # 2.0f
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 91
+    .line 93
     iget v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->type:I
 
-    packed-switch v0, :pswitch_data_630
+    packed-switch v0, :pswitch_data_75e
 
-    .line 295
-    :cond_4b
-    :goto_4b
+    .line 314
+    :cond_41
+    :goto_41
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    goto :goto_20
+    goto :goto_16
 
-    .line 93
-    :pswitch_4f
+    .line 95
+    :pswitch_45
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x40200000    # 2.5f
 
-    const/high16 v4, 0x41000000    # 8.0f
+    const/high16 v2, 0x41000000    # 8.0f
 
-    const/high16 v5, 0x40d00000    # 6.5f
+    const/high16 v3, 0x40d00000    # 6.5f
 
-    const/high16 v6, 0x41800000    # 16.0f
+    const/high16 v4, 0x41800000    # 16.0f
 
-    invoke-virtual {v0, v1, v4, v5, v6}, Landroid/graphics/RectF;->set(FFFF)V
-
-    .line 94
-    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
-
-    const/high16 v1, 0x3fc00000    # 1.5f
-
-    const/high16 v4, 0x3fc00000    # 1.5f
-
-    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
-
-    invoke-virtual {p1, v0, v1, v4, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
-
-    .line 95
-    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
-
-    const/high16 v1, 0x418c0000    # 17.5f
-
-    const/high16 v4, 0x41000000    # 8.0f
-
-    const/high16 v5, 0x41ac0000    # 21.5f
-
-    const/high16 v6, 0x41800000    # 16.0f
-
-    invoke-virtual {v0, v1, v4, v5, v6}, Landroid/graphics/RectF;->set(FFFF)V
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
 
     .line 96
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x3fc00000    # 1.5f
 
-    const/high16 v4, 0x3fc00000    # 1.5f
+    const/high16 v2, 0x3fc00000    # 1.5f
 
-    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    invoke-virtual {p1, v0, v1, v4, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
     .line 97
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
-    const/high16 v1, 0x40d00000    # 6.5f
+    const/high16 v1, 0x418c0000    # 17.5f
 
-    const/high16 v4, 0x40c00000    # 6.0f
+    const/high16 v2, 0x41000000    # 8.0f
 
-    const/high16 v5, 0x41100000    # 9.0f
+    const/high16 v3, 0x41ac0000    # 21.5f
 
-    const/high16 v6, 0x41900000    # 18.0f
+    const/high16 v4, 0x41800000    # 16.0f
 
-    invoke-virtual {v0, v1, v4, v5, v6}, Landroid/graphics/RectF;->set(FFFF)V
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
 
     .line 98
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
-    const v1, 0x3f99999a    # 1.2f
+    const/high16 v1, 0x3fc00000    # 1.5f
 
-    const v4, 0x3f99999a    # 1.2f
+    const/high16 v2, 0x3fc00000    # 1.5f
 
-    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    invoke-virtual {p1, v0, v1, v4, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
     .line 99
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
-    const/high16 v1, 0x40c00000    # 6.0f
+    const/high16 v1, 0x40d00000    # 6.5f
 
-    const/high16 v4, 0x418c0000    # 17.5f
+    const/high16 v2, 0x40c00000    # 6.0f
 
-    const/high16 v5, 0x41900000    # 18.0f
+    const/high16 v3, 0x41100000    # 9.0f
 
-    invoke-virtual {v0, v3, v1, v4, v5}, Landroid/graphics/RectF;->set(FFFF)V
+    const/high16 v4, 0x41900000    # 18.0f
+
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
 
     .line 100
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const v1, 0x3f99999a    # 1.2f
 
-    const v4, 0x3f99999a    # 1.2f
+    const v2, 0x3f99999a    # 1.2f
 
-    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    invoke-virtual {p1, v0, v1, v4, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
     .line 101
+    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
+
+    const/high16 v1, 0x41700000    # 15.0f
+
+    const/high16 v2, 0x40c00000    # 6.0f
+
+    const/high16 v3, 0x418c0000    # 17.5f
+
+    const/high16 v4, 0x41900000    # 18.0f
+
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
+
+    .line 102
+    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
+
+    const v1, 0x3f99999a    # 1.2f
+
+    const v2, 0x3f99999a    # 1.2f
+
+    iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+
+    .line 103
     const/high16 v1, 0x41100000    # 9.0f
+
+    const/high16 v2, 0x41400000    # 12.0f
+
+    const/high16 v3, 0x41700000    # 15.0f
+
+    const/high16 v4, 0x41400000    # 12.0f
 
     iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     move-object v0, p1
 
-    move v4, v2
-
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    goto :goto_4b
+    goto :goto_41
 
-    .line 104
-    :pswitch_bb
+    .line 106
+    :pswitch_b8
+    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
+
+    invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
+
+    .line 107
+    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
+
+    const/high16 v1, 0x40400000    # 3.0f
+
+    const/high16 v2, 0x40400000    # 3.0f
+
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
+
+    .line 108
+    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
+
+    const/high16 v1, 0x41180000    # 9.5f
+
+    const/high16 v2, 0x40e00000    # 7.0f
+
+    const/high16 v3, 0x41500000    # 13.0f
+
+    const/high16 v4, 0x41180000    # 9.5f
+
+    const/high16 v5, 0x41500000    # 13.0f
+
+    const/high16 v6, 0x41400000    # 12.0f
+
+    invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
+
+    .line 109
+    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
+
+    const/high16 v1, 0x41500000    # 13.0f
+
+    const/high16 v2, 0x41680000    # 14.5f
+
+    const/high16 v3, 0x41180000    # 9.5f
+
+    const/high16 v4, 0x41880000    # 17.0f
+
+    const/high16 v5, 0x40400000    # 3.0f
+
+    const/high16 v6, 0x41a80000    # 21.0f
+
+    invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
+
+    .line 110
+    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
+
+    iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+
+    invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    .line 111
+    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
+
+    invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
+
+    .line 112
+    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
+
+    const/high16 v1, 0x40f00000    # 7.5f
+
+    const/high16 v2, 0x40600000    # 3.5f
+
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
+
+    .line 113
+    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
+
+    const/high16 v1, 0x41700000    # 15.0f
+
+    const/high16 v2, 0x40e00000    # 7.0f
+
+    const/high16 v3, 0x41900000    # 18.0f
+
+    const/high16 v4, 0x41180000    # 9.5f
+
+    const/high16 v5, 0x41900000    # 18.0f
+
+    const/high16 v6, 0x41400000    # 12.0f
+
+    invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
+
+    .line 114
+    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
+
+    const/high16 v1, 0x41900000    # 18.0f
+
+    const/high16 v2, 0x41680000    # 14.5f
+
+    const/high16 v3, 0x41700000    # 15.0f
+
+    const/high16 v4, 0x41880000    # 17.0f
+
+    const/high16 v5, 0x40f00000    # 7.5f
+
+    const/high16 v6, 0x41a40000    # 20.5f
+
+    invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
+
+    .line 115
+    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
+
+    iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+
+    invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    .line 116
+    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
+
+    invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
+
+    .line 117
+    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
+
+    const/high16 v1, 0x41100000    # 9.0f
+
+    const/high16 v2, 0x41400000    # 12.0f
+
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
+
+    .line 118
+    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
+
+    const/high16 v1, 0x41300000    # 11.0f
+
+    const/high16 v2, 0x41080000    # 8.5f
+
+    const/high16 v3, 0x41500000    # 13.0f
+
+    const/high16 v4, 0x41080000    # 8.5f
+
+    const/high16 v5, 0x41700000    # 15.0f
+
+    const/high16 v6, 0x41400000    # 12.0f
+
+    invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
+
+    .line 119
+    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
+
+    const/high16 v1, 0x41880000    # 17.0f
+
+    const/high16 v2, 0x41780000    # 15.5f
+
+    const/high16 v3, 0x41980000    # 19.0f
+
+    const/high16 v4, 0x41780000    # 15.5f
+
+    const/high16 v5, 0x41ac0000    # 21.5f
+
+    const/high16 v6, 0x41400000    # 12.0f
+
+    invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
+
+    .line 120
+    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
+
+    iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+
+    invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+
+    goto/16 :goto_41
+
+    .line 123
+    :pswitch_15f
     const/high16 v0, 0x40d00000    # 6.5f
 
     const/high16 v1, 0x418c0000    # 17.5f
 
     const v2, 0x40333333    # 2.8f
 
-    iget-object v4, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    invoke-virtual {p1, v0, v1, v2, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 105
+    .line 124
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
 
-    .line 106
+    .line 125
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const v1, 0x4114cccd    # 9.3f
@@ -372,7 +538,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 107
+    .line 126
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const v1, 0x4114cccd    # 9.3f
@@ -381,42 +547,50 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 108
+    .line 127
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41480000    # 12.5f
 
-    const/high16 v2, 0x41600000    # 14.0f
+    const/high16 v2, 0x40a00000    # 5.0f
+
+    const/high16 v3, 0x41600000    # 14.0f
 
     const/high16 v4, 0x41080000    # 8.5f
 
-    invoke-virtual {v0, v1, v8, v2, v4}, Landroid/graphics/Path;->quadTo(FFFF)V
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/Path;->quadTo(FFFF)V
 
-    .line 109
+    .line 128
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 110
+    .line 129
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
 
-    .line 111
+    .line 130
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41480000    # 12.5f
 
-    invoke-virtual {v0, v1, v3}, Landroid/graphics/Path;->moveTo(FF)V
+    const/high16 v2, 0x41700000    # 15.0f
 
-    .line 112
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
+
+    .line 131
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
-    invoke-virtual {v0, v3, v3}, Landroid/graphics/Path;->lineTo(FF)V
+    const/high16 v1, 0x41700000    # 15.0f
 
-    .line 113
+    const/high16 v2, 0x41700000    # 15.0f
+
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
+
+    .line 132
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41840000    # 16.5f
@@ -425,7 +599,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 114
+    .line 133
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41940000    # 18.5f
@@ -434,88 +608,102 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 115
+    .line 134
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
-    invoke-virtual {v0, v7, v3}, Landroid/graphics/Path;->lineTo(FF)V
+    const/high16 v1, 0x41a00000    # 20.0f
 
-    .line 116
+    const/high16 v2, 0x41700000    # 15.0f
+
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
+
+    .line 135
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41b00000    # 22.0f
 
-    invoke-virtual {v0, v1, v3}, Landroid/graphics/Path;->lineTo(FF)V
+    const/high16 v2, 0x41700000    # 15.0f
 
-    .line 117
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
+
+    .line 136
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    goto/16 :goto_41
 
-    .line 120
-    :pswitch_12a
+    .line 139
+    :pswitch_1dc
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x41100000    # 9.0f
 
-    const/high16 v4, 0x40200000    # 2.5f
+    const/high16 v2, 0x40200000    # 2.5f
 
-    const/high16 v5, 0x41680000    # 14.5f
+    const/high16 v3, 0x41700000    # 15.0f
 
-    invoke-virtual {v0, v1, v4, v3, v5}, Landroid/graphics/RectF;->set(FFFF)V
+    const/high16 v4, 0x41680000    # 14.5f
 
-    .line 121
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
+
+    .line 140
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
-    iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    const/high16 v1, 0x40400000    # 3.0f
 
-    invoke-virtual {p1, v0, v9, v9, v1}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+    const/high16 v2, 0x40400000    # 3.0f
 
-    .line 122
+    iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+
+    .line 141
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x40b00000    # 5.5f
 
-    const/high16 v3, 0x40c00000    # 6.0f
+    const/high16 v2, 0x40c00000    # 6.0f
 
-    const/high16 v4, 0x41940000    # 18.5f
+    const/high16 v3, 0x41940000    # 18.5f
 
-    const/high16 v5, 0x418c0000    # 17.5f
+    const/high16 v4, 0x418c0000    # 17.5f
 
-    invoke-virtual {v0, v1, v3, v4, v5}, Landroid/graphics/RectF;->set(FFFF)V
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 123
-    iget-object v4, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
+    .line 142
+    iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
-    const/4 v5, 0x0
+    const/4 v2, 0x0
 
-    const/high16 v6, 0x43340000    # 180.0f
+    const/high16 v3, 0x43340000    # 180.0f
 
-    const/4 v7, 0x0
+    const/4 v4, 0x0
 
-    iget-object v8, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    move-object v3, p1
+    move-object v0, p1
 
-    invoke-virtual/range {v3 .. v8}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
+    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
 
-    .line 124
-    const/high16 v3, 0x418c0000    # 17.5f
+    .line 143
+    const/high16 v1, 0x41400000    # 12.0f
 
-    const/high16 v5, 0x41a80000    # 21.0f
+    const/high16 v2, 0x418c0000    # 17.5f
 
-    iget-object v6, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    const/high16 v3, 0x41400000    # 12.0f
 
-    move-object v1, p1
+    const/high16 v4, 0x41a80000    # 21.0f
 
-    move v4, v2
+    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+    move-object v0, p1
 
-    .line 125
+    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+
+    .line 144
     const/high16 v1, 0x41080000    # 8.5f
 
     const/high16 v2, 0x41a80000    # 21.0f
@@ -530,15 +718,15 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    goto/16 :goto_41
 
-    .line 128
-    :pswitch_170
+    .line 147
+    :pswitch_22b
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
 
-    .line 129
+    .line 148
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41580000    # 13.5f
@@ -547,14 +735,16 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 130
+    .line 149
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
-    const/high16 v1, 0x41580000    # 13.5f
+    const/high16 v1, 0x40a00000    # 5.0f
 
-    invoke-virtual {v0, v8, v1}, Landroid/graphics/Path;->lineTo(FF)V
+    const/high16 v2, 0x41580000    # 13.5f
 
-    .line 131
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
+
+    .line 150
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41300000    # 11.0f
@@ -563,7 +753,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 132
+    .line 151
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41200000    # 10.0f
@@ -572,7 +762,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 133
+    .line 152
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41980000    # 19.0f
@@ -581,7 +771,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 134
+    .line 153
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41500000    # 13.0f
@@ -590,31 +780,33 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 135
+    .line 154
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->close()V
 
-    .line 136
+    .line 155
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    goto/16 :goto_41
 
-    .line 139
-    :pswitch_1b7
-    const/high16 v0, 0x41000000    # 8.0f
+    .line 158
+    :pswitch_274
+    const/high16 v0, 0x41400000    # 12.0f
 
-    const/high16 v1, 0x40800000    # 4.0f
+    const/high16 v1, 0x41000000    # 8.0f
+
+    const/high16 v2, 0x40800000    # 4.0f
 
     iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    invoke-virtual {p1, v2, v0, v1, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 140
+    .line 159
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x40900000    # 4.5f
@@ -627,7 +819,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 141
+    .line 160
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v2, 0x43340000    # 180.0f
@@ -642,143 +834,175 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    goto/16 :goto_41
 
-    .line 144
-    :pswitch_1dc
-    iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    .line 163
+    :pswitch_29b
+    const/high16 v0, 0x41400000    # 12.0f
 
-    invoke-virtual {p1, v2, v2, v9, v0}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    const/high16 v1, 0x41400000    # 12.0f
 
-    .line 145
-    const/high16 v0, 0x40e00000    # 7.0f
+    const/high16 v2, 0x40400000    # 3.0f
 
-    iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    invoke-virtual {p1, v2, v2, v0, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 146
+    .line 164
+    const/high16 v0, 0x41400000    # 12.0f
+
+    const/high16 v1, 0x41400000    # 12.0f
+
+    const/high16 v2, 0x40e00000    # 7.0f
+
+    iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    .line 165
     const/4 v0, 0x0
 
-    :goto_1e9
-    const/16 v1, 0x8
+    move v6, v0
 
-    if-ge v0, v1, :cond_4b
+    :goto_2b3
+    const/16 v0, 0x8
 
-    .line 147
-    const-wide v4, 0x400921fb54442d18L    # Math.PI
+    if-ge v6, v0, :cond_41
 
-    int-to-double v6, v0
+    .line 166
+    const-wide v0, 0x400921fb54442d18L    # Math.PI
 
-    mul-double/2addr v4, v6
+    int-to-double v2, v6
 
-    const-wide/high16 v6, 0x4010000000000000L    # 4.0
+    mul-double/2addr v0, v2
 
-    div-double v8, v4, v6
+    const-wide/high16 v2, 0x4010000000000000L    # 4.0
 
-    .line 148
-    invoke-static {v8, v9}, Ljava/lang/Math;->cos(D)D
+    div-double v4, v0, v2
 
-    move-result-wide v4
+    .line 167
+    const/high16 v0, 0x41400000    # 12.0f
 
-    double-to-float v1, v4
+    invoke-static {v4, v5}, Ljava/lang/Math;->cos(D)D
+
+    move-result-wide v2
+
+    double-to-float v1, v2
+
+    const/high16 v2, 0x40e00000    # 7.0f
+
+    mul-float/2addr v1, v2
+
+    add-float/2addr v1, v0
+
+    .line 168
+    const/high16 v0, 0x41400000    # 12.0f
+
+    invoke-static {v4, v5}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v2
+
+    double-to-float v2, v2
 
     const/high16 v3, 0x40e00000    # 7.0f
 
-    mul-float/2addr v1, v3
+    mul-float/2addr v2, v3
 
-    add-float v4, v2, v1
+    add-float/2addr v2, v0
 
-    .line 149
-    invoke-static {v8, v9}, Ljava/lang/Math;->sin(D)D
+    .line 169
+    const/high16 v0, 0x41400000    # 12.0f
 
-    move-result-wide v6
-
-    double-to-float v1, v6
-
-    const/high16 v3, 0x40e00000    # 7.0f
-
-    mul-float/2addr v1, v3
-
-    add-float v5, v2, v1
-
-    .line 150
-    invoke-static {v8, v9}, Ljava/lang/Math;->cos(D)D
-
-    move-result-wide v6
-
-    double-to-float v1, v6
-
-    const v3, 0x411ccccd    # 9.8f
-
-    mul-float/2addr v1, v3
-
-    add-float v6, v2, v1
-
-    .line 151
-    invoke-static {v8, v9}, Ljava/lang/Math;->sin(D)D
+    invoke-static {v4, v5}, Ljava/lang/Math;->cos(D)D
 
     move-result-wide v8
 
-    double-to-float v1, v8
+    double-to-float v3, v8
 
-    const v3, 0x411ccccd    # 9.8f
+    const v7, 0x411ccccd    # 9.8f
 
-    mul-float/2addr v1, v3
+    mul-float/2addr v3, v7
 
-    add-float v7, v2, v1
+    add-float/2addr v3, v0
 
-    .line 152
-    iget-object v8, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    .line 170
+    const/high16 v0, 0x41400000    # 12.0f
 
-    move-object v3, p1
+    invoke-static {v4, v5}, Ljava/lang/Math;->sin(D)D
 
-    invoke-virtual/range {v3 .. v8}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+    move-result-wide v4
 
-    .line 146
-    add-int/lit8 v0, v0, 0x1
+    double-to-float v4, v4
 
-    goto :goto_1e9
+    const v5, 0x411ccccd    # 9.8f
 
-    .line 156
-    :pswitch_22b
+    mul-float/2addr v4, v5
+
+    add-float/2addr v4, v0
+
+    .line 171
+    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+
+    move-object v0, p1
+
+    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+
+    .line 165
+    add-int/lit8 v0, v6, 0x1
+
+    move v6, v0
+
+    goto :goto_2b3
+
+    .line 175
+    :pswitch_2fa
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
-    const/high16 v1, 0x40800000    # 4.0f
+    const/high16 v1, 0x40400000    # 3.0f
+
+    const/high16 v2, 0x40800000    # 4.0f
 
     const/high16 v3, 0x41a80000    # 21.0f
 
-    invoke-virtual {v0, v9, v1, v3, v7}, Landroid/graphics/RectF;->set(FFFF)V
+    const/high16 v4, 0x41a00000    # 20.0f
 
-    .line 157
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
+
+    .line 176
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
-    iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    const/high16 v1, 0x40400000    # 3.0f
 
-    invoke-virtual {p1, v0, v9, v9, v1}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+    const/high16 v2, 0x40400000    # 3.0f
 
-    .line 158
+    iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+
+    .line 177
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
 
-    .line 159
+    .line 178
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41200000    # 10.0f
 
-    const/high16 v3, 0x41080000    # 8.5f
+    const/high16 v2, 0x41080000    # 8.5f
 
-    invoke-virtual {v0, v1, v3}, Landroid/graphics/Path;->moveTo(FF)V
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 160
+    .line 179
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41780000    # 15.5f
 
+    const/high16 v2, 0x41400000    # 12.0f
+
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 161
+    .line 180
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41200000    # 10.0f
@@ -787,105 +1011,113 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 162
+    .line 181
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->close()V
 
-    .line 163
+    .line 182
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->fill:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    goto/16 :goto_41
 
-    .line 166
-    :pswitch_267
+    .line 185
+    :pswitch_340
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x40600000    # 3.5f
+
+    const/high16 v2, 0x40a00000    # 5.0f
 
     const/high16 v3, 0x41a40000    # 20.5f
 
     const/high16 v4, 0x41a40000    # 20.5f
 
-    invoke-virtual {v0, v1, v8, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 167
+    .line 186
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
-    iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    const/high16 v1, 0x40400000    # 3.0f
 
-    invoke-virtual {p1, v0, v9, v9, v1}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+    const/high16 v2, 0x40400000    # 3.0f
 
-    .line 168
-    const/high16 v4, 0x40600000    # 3.5f
+    iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    const/high16 v5, 0x41200000    # 10.0f
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    const/high16 v6, 0x41a40000    # 20.5f
+    .line 187
+    const/high16 v1, 0x40600000    # 3.5f
 
-    const/high16 v7, 0x41200000    # 10.0f
+    const/high16 v2, 0x41200000    # 10.0f
 
-    iget-object v8, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    const/high16 v3, 0x41a40000    # 20.5f
 
-    move-object v3, p1
+    const/high16 v4, 0x41200000    # 10.0f
 
-    invoke-virtual/range {v3 .. v8}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    .line 169
-    const/high16 v4, 0x41000000    # 8.0f
+    move-object v0, p1
 
-    const/high16 v6, 0x41000000    # 8.0f
+    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    const/high16 v7, 0x40e00000    # 7.0f
+    .line 188
+    const/high16 v1, 0x41000000    # 8.0f
 
-    iget-object v8, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    const/high16 v2, 0x40400000    # 3.0f
 
-    move-object v3, p1
+    const/high16 v3, 0x41000000    # 8.0f
 
-    move v5, v9
+    const/high16 v4, 0x40e00000    # 7.0f
 
-    invoke-virtual/range {v3 .. v8}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    .line 170
-    const/high16 v4, 0x41800000    # 16.0f
+    move-object v0, p1
 
-    const/high16 v6, 0x41800000    # 16.0f
+    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    const/high16 v7, 0x40e00000    # 7.0f
+    .line 189
+    const/high16 v1, 0x41800000    # 16.0f
 
-    iget-object v8, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    const/high16 v2, 0x40400000    # 3.0f
 
-    move-object v3, p1
+    const/high16 v3, 0x41800000    # 16.0f
 
-    move v5, v9
+    const/high16 v4, 0x40e00000    # 7.0f
 
-    invoke-virtual/range {v3 .. v8}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    .line 171
+    move-object v0, p1
+
+    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+
+    .line 190
     const/high16 v0, 0x41080000    # 8.5f
 
     const/high16 v1, 0x41680000    # 14.5f
 
-    const v3, 0x3f8ccccd    # 1.1f
-
-    iget-object v4, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->fill:Landroid/graphics/Paint;
-
-    invoke-virtual {p1, v0, v1, v3, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
-
-    .line 172
-    const/high16 v0, 0x41680000    # 14.5f
-
-    const v1, 0x3f8ccccd    # 1.1f
+    const v2, 0x3f8ccccd    # 1.1f
 
     iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->fill:Landroid/graphics/Paint;
 
-    invoke-virtual {p1, v2, v0, v1, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 173
+    .line 191
+    const/high16 v0, 0x41400000    # 12.0f
+
+    const/high16 v1, 0x41680000    # 14.5f
+
+    const v2, 0x3f8ccccd    # 1.1f
+
+    iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->fill:Landroid/graphics/Paint;
+
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    .line 192
     const/high16 v0, 0x41780000    # 15.5f
 
     const/high16 v1, 0x41680000    # 14.5f
@@ -896,10 +1128,10 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    goto/16 :goto_41
 
-    .line 176
-    :pswitch_2c5
+    .line 195
+    :pswitch_3a8
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x40c00000    # 6.0f
@@ -912,7 +1144,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 177
+    .line 196
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x40200000    # 2.5f
@@ -923,31 +1155,33 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    goto/16 :goto_41
 
-    .line 180
-    :pswitch_2df
+    .line 199
+    :pswitch_3c2
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
 
-    .line 181
+    .line 200
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x40f00000    # 7.5f
 
-    const/high16 v3, 0x40900000    # 4.5f
+    const/high16 v2, 0x40900000    # 4.5f
 
-    invoke-virtual {v0, v1, v3}, Landroid/graphics/Path;->moveTo(FF)V
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 182
+    .line 201
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x419c0000    # 19.5f
 
+    const/high16 v2, 0x41400000    # 12.0f
+
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 183
+    .line 202
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x40f00000    # 7.5f
@@ -956,95 +1190,107 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 184
+    .line 203
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->close()V
 
-    .line 185
+    .line 204
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     const/high16 v1, 0x3fc00000    # 1.5f
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 186
+    .line 205
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->fill:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 187
+    .line 206
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    goto/16 :goto_41
 
-    .line 190
-    :pswitch_319
+    .line 209
+    :pswitch_3fe
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
 
-    .line 191
+    .line 210
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
-    invoke-virtual {v0, v8, v8}, Landroid/graphics/Path;->moveTo(FF)V
+    const/high16 v1, 0x40a00000    # 5.0f
 
-    .line 192
+    const/high16 v2, 0x40a00000    # 5.0f
+
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
+
+    .line 211
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
-    invoke-virtual {v0, v3, v2}, Landroid/graphics/Path;->lineTo(FF)V
+    const/high16 v1, 0x41700000    # 15.0f
 
-    .line 193
+    const/high16 v2, 0x41400000    # 12.0f
+
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
+
+    .line 212
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
-    const/high16 v1, 0x41980000    # 19.0f
+    const/high16 v1, 0x40a00000    # 5.0f
 
-    invoke-virtual {v0, v8, v1}, Landroid/graphics/Path;->lineTo(FF)V
+    const/high16 v2, 0x41980000    # 19.0f
 
-    .line 194
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
+
+    .line 213
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->close()V
 
-    .line 195
+    .line 214
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     const/high16 v1, 0x3fc00000    # 1.5f
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 196
+    .line 215
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->fill:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 197
+    .line 216
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 198
+    .line 217
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x41840000    # 16.5f
 
-    const/high16 v2, 0x419c0000    # 19.5f
+    const/high16 v2, 0x40a00000    # 5.0f
 
-    const/high16 v3, 0x41980000    # 19.0f
+    const/high16 v3, 0x419c0000    # 19.5f
 
-    invoke-virtual {v0, v1, v8, v2, v3}, Landroid/graphics/RectF;->set(FFFF)V
+    const/high16 v4, 0x41980000    # 19.0f
 
-    .line 199
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
+
+    .line 218
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const v1, 0x3f99999a    # 1.2f
@@ -1055,21 +1301,23 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    goto/16 :goto_41
 
-    .line 202
-    :pswitch_363
+    .line 221
+    :pswitch_454
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x40c00000    # 6.0f
 
-    const/high16 v2, 0x41200000    # 10.0f
+    const/high16 v2, 0x40a00000    # 5.0f
 
-    const/high16 v3, 0x41980000    # 19.0f
+    const/high16 v3, 0x41200000    # 10.0f
 
-    invoke-virtual {v0, v1, v8, v2, v3}, Landroid/graphics/RectF;->set(FFFF)V
+    const/high16 v4, 0x41980000    # 19.0f
 
-    .line 203
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
+
+    .line 222
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x3fc00000    # 1.5f
@@ -1080,18 +1328,20 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 204
+    .line 223
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x41600000    # 14.0f
 
-    const/high16 v2, 0x41900000    # 18.0f
+    const/high16 v2, 0x40a00000    # 5.0f
 
-    const/high16 v3, 0x41980000    # 19.0f
+    const/high16 v3, 0x41900000    # 18.0f
 
-    invoke-virtual {v0, v1, v8, v2, v3}, Landroid/graphics/RectF;->set(FFFF)V
+    const/high16 v4, 0x41980000    # 19.0f
 
-    .line 205
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
+
+    .line 224
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x3fc00000    # 1.5f
@@ -1102,126 +1352,142 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    goto/16 :goto_41
 
-    .line 208
-    :pswitch_391
+    .line 227
+    :pswitch_486
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     const v1, 0x40266666    # 2.6f
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 209
-    const/high16 v5, 0x41980000    # 19.0f
+    .line 228
+    const/high16 v1, 0x41400000    # 12.0f
 
-    iget-object v6, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    const/high16 v2, 0x40a00000    # 5.0f
 
-    move-object v1, p1
+    const/high16 v3, 0x41400000    # 12.0f
 
-    move v3, v8
-
-    move v4, v2
-
-    invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
-
-    .line 210
-    const/high16 v3, 0x41980000    # 19.0f
+    const/high16 v4, 0x41980000    # 19.0f
 
     iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     move-object v0, p1
 
-    move v1, v8
+    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    move v4, v2
+    .line 229
+    const/high16 v1, 0x40a00000    # 5.0f
+
+    const/high16 v2, 0x41400000    # 12.0f
+
+    const/high16 v3, 0x41980000    # 19.0f
+
+    const/high16 v4, 0x41400000    # 12.0f
+
+    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+
+    move-object v0, p1
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    goto/16 :goto_41
 
-    .line 213
-    :pswitch_3af
+    .line 232
+    :pswitch_4ac
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     const v1, 0x40266666    # 2.6f
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 214
+    .line 233
+    const/high16 v1, 0x40a00000    # 5.0f
+
+    const/high16 v2, 0x41400000    # 12.0f
+
     const/high16 v3, 0x41980000    # 19.0f
+
+    const/high16 v4, 0x41400000    # 12.0f
 
     iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     move-object v0, p1
 
-    move v1, v8
+    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    move v4, v2
+    goto/16 :goto_41
+
+    .line 236
+    :pswitch_4c4
+    const/high16 v1, 0x40800000    # 4.0f
+
+    const/high16 v2, 0x40e00000    # 7.0f
+
+    const/high16 v3, 0x41a00000    # 20.0f
+
+    const/high16 v4, 0x40e00000    # 7.0f
+
+    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+
+    move-object v0, p1
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    .line 237
+    const/high16 v1, 0x40800000    # 4.0f
 
-    .line 217
-    :pswitch_3c3
-    const/high16 v5, 0x40800000    # 4.0f
+    const/high16 v2, 0x41400000    # 12.0f
 
-    const/high16 v6, 0x40e00000    # 7.0f
+    const/high16 v3, 0x41a00000    # 20.0f
 
-    const/high16 v8, 0x40e00000    # 7.0f
+    const/high16 v4, 0x41400000    # 12.0f
 
-    iget-object v9, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    move-object v4, p1
+    move-object v0, p1
 
-    invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 218
-    const/high16 v5, 0x40800000    # 4.0f
+    .line 238
+    const/high16 v1, 0x40800000    # 4.0f
 
-    iget-object v9, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    const/high16 v2, 0x41880000    # 17.0f
 
-    move-object v4, p1
+    const/high16 v3, 0x41a00000    # 20.0f
 
-    move v6, v2
+    const/high16 v4, 0x41880000    # 17.0f
 
-    move v8, v2
+    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+    move-object v0, p1
 
-    .line 219
-    const/high16 v5, 0x40800000    # 4.0f
+    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    const/high16 v6, 0x41880000    # 17.0f
+    .line 239
+    const/high16 v0, 0x41700000    # 15.0f
 
-    const/high16 v8, 0x41880000    # 17.0f
+    const/high16 v1, 0x40e00000    # 7.0f
 
-    iget-object v9, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
-
-    move-object v4, p1
-
-    invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
-
-    .line 220
-    const/high16 v0, 0x40e00000    # 7.0f
-
-    const v1, 0x400ccccd    # 2.2f
-
-    iget-object v4, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->fill:Landroid/graphics/Paint;
-
-    invoke-virtual {p1, v3, v0, v1, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
-
-    .line 221
-    const/high16 v0, 0x41100000    # 9.0f
-
-    const v1, 0x400ccccd    # 2.2f
+    const v2, 0x400ccccd    # 2.2f
 
     iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->fill:Landroid/graphics/Paint;
 
-    invoke-virtual {p1, v0, v2, v1, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 222
+    .line 240
+    const/high16 v0, 0x41100000    # 9.0f
+
+    const/high16 v1, 0x41400000    # 12.0f
+
+    const v2, 0x400ccccd    # 2.2f
+
+    iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->fill:Landroid/graphics/Paint;
+
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+
+    .line 241
     const/high16 v0, 0x41500000    # 13.0f
 
     const/high16 v1, 0x41880000    # 17.0f
@@ -1232,28 +1498,30 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    goto/16 :goto_41
 
-    .line 225
-    :pswitch_407
-    const/high16 v6, 0x40800000    # 4.0f
+    .line 244
+    :pswitch_514
+    const/high16 v1, 0x40800000    # 4.0f
 
-    iget-object v10, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    const/high16 v2, 0x41a00000    # 20.0f
 
-    move-object v5, p1
+    const/high16 v3, 0x41a00000    # 20.0f
 
-    move v8, v7
+    const/high16 v4, 0x41a00000    # 20.0f
 
-    move v9, v7
+    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    invoke-virtual/range {v5 .. v10}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+    move-object v0, p1
 
-    .line 226
+    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+
+    .line 245
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
 
-    .line 227
+    .line 246
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x40900000    # 4.5f
@@ -1262,7 +1530,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 228
+    .line 247
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41180000    # 9.5f
@@ -1271,7 +1539,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 229
+    .line 248
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41500000    # 13.0f
@@ -1280,7 +1548,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 230
+    .line 249
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x419c0000    # 19.5f
@@ -1289,14 +1557,14 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 231
+    .line 250
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 232
+    .line 251
     const/high16 v0, 0x419c0000    # 19.5f
 
     const/high16 v1, 0x40d00000    # 6.5f
@@ -1307,28 +1575,34 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    goto/16 :goto_41
 
-    .line 235
-    :pswitch_44f
+    .line 254
+    :pswitch_560
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x40600000    # 3.5f
 
-    const/high16 v2, 0x41a40000    # 20.5f
+    const/high16 v2, 0x40a00000    # 5.0f
 
-    const/high16 v3, 0x41980000    # 19.0f
+    const/high16 v3, 0x41a40000    # 20.5f
 
-    invoke-virtual {v0, v1, v8, v2, v3}, Landroid/graphics/RectF;->set(FFFF)V
+    const/high16 v4, 0x41980000    # 19.0f
 
-    .line 236
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
+
+    .line 255
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
-    iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    const/high16 v1, 0x40400000    # 3.0f
 
-    invoke-virtual {p1, v0, v9, v9, v1}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+    const/high16 v2, 0x40400000    # 3.0f
 
-    .line 237
+    iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+
+    .line 256
     const/high16 v0, 0x41080000    # 8.5f
 
     const/high16 v1, 0x41280000    # 10.5f
@@ -1339,7 +1613,7 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 238
+    .line 257
     const/high16 v1, 0x40c00000    # 6.0f
 
     const/high16 v2, 0x41780000    # 15.5f
@@ -1354,7 +1628,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 239
+    .line 258
     const/high16 v1, 0x41580000    # 13.5f
 
     const/high16 v2, 0x41180000    # 9.5f
@@ -1369,7 +1643,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 240
+    .line 259
     const/high16 v1, 0x41580000    # 13.5f
 
     const/high16 v2, 0x41500000    # 13.0f
@@ -1384,7 +1658,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 241
+    .line 260
     const/high16 v1, 0x41580000    # 13.5f
 
     const v2, 0x41826666    # 16.3f
@@ -1399,133 +1673,139 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    goto/16 :goto_41
 
-    .line 244
-    :pswitch_4a8
+    .line 263
+    :pswitch_5bf
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x40800000    # 4.0f
 
-    const/high16 v4, 0x40800000    # 4.0f
+    const/high16 v2, 0x40800000    # 4.0f
 
-    invoke-virtual {v0, v1, v4, v7, v7}, Landroid/graphics/RectF;->set(FFFF)V
+    const/high16 v3, 0x41a00000    # 20.0f
 
-    .line 245
-    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
+    const/high16 v4, 0x41a00000    # 20.0f
 
-    const/high16 v6, 0x43480000    # 200.0f
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
 
-    const/high16 v7, 0x43910000    # 290.0f
+    .line 264
+    iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
-    const/4 v8, 0x0
+    const/high16 v2, 0x43480000    # 200.0f
 
-    iget-object v9, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    const/high16 v3, 0x43910000    # 290.0f
 
-    move-object v4, p1
+    const/4 v4, 0x0
 
-    invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
+    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    .line 246
+    move-object v0, p1
+
+    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
+
+    .line 265
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
 
-    .line 247
+    .line 266
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const v1, 0x404ccccd    # 3.2f
 
-    const v4, 0x40d9999a    # 6.8f
+    const v2, 0x40d9999a    # 6.8f
 
-    invoke-virtual {v0, v1, v4}, Landroid/graphics/Path;->moveTo(FF)V
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 248
+    .line 267
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const v1, 0x40933333    # 4.6f
 
-    const v4, 0x4129999a    # 10.6f
+    const v2, 0x4129999a    # 10.6f
 
-    invoke-virtual {v0, v1, v4}, Landroid/graphics/Path;->lineTo(FF)V
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 249
+    .line 268
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const v1, 0x41066666    # 8.4f
 
-    const v4, 0x41166666    # 9.4f
+    const v2, 0x41166666    # 9.4f
 
-    invoke-virtual {v0, v1, v4}, Landroid/graphics/Path;->lineTo(FF)V
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 250
+    .line 269
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 251
-    const/high16 v6, 0x41000000    # 8.0f
+    .line 270
+    const/high16 v1, 0x41400000    # 12.0f
 
-    const/high16 v8, 0x41480000    # 12.5f
+    const/high16 v2, 0x41000000    # 8.0f
 
-    iget-object v9, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    const/high16 v3, 0x41400000    # 12.0f
 
-    move-object v4, p1
+    const/high16 v4, 0x41480000    # 12.5f
 
-    move v5, v2
+    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    move v7, v2
+    move-object v0, p1
 
-    invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 252
-    const/high16 v6, 0x41480000    # 12.5f
+    .line 271
+    const/high16 v1, 0x41400000    # 12.0f
 
-    const/high16 v8, 0x41680000    # 14.5f
+    const/high16 v2, 0x41480000    # 12.5f
 
-    iget-object v9, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    const/high16 v3, 0x41700000    # 15.0f
 
-    move-object v4, p1
+    const/high16 v4, 0x41680000    # 14.5f
 
-    move v5, v2
+    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    move v7, v3
+    move-object v0, p1
 
-    invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    goto/16 :goto_41
 
-    .line 255
-    :pswitch_505
+    .line 274
+    :pswitch_624
     const/high16 v0, 0x41280000    # 10.5f
 
     const/high16 v1, 0x41280000    # 10.5f
 
     const/high16 v2, 0x40c00000    # 6.0f
 
-    iget-object v4, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    invoke-virtual {p1, v0, v1, v2, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 256
-    iget-object v6, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    .line 275
+    const/high16 v1, 0x41700000    # 15.0f
 
-    move-object v1, p1
+    const/high16 v2, 0x41700000    # 15.0f
 
-    move v2, v3
+    const/high16 v3, 0x41a00000    # 20.0f
 
-    move v4, v7
+    const/high16 v4, 0x41a00000    # 20.0f
 
-    move v5, v7
+    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+    move-object v0, p1
 
-    goto/16 :goto_4b
+    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 259
-    :pswitch_51b
+    goto/16 :goto_41
+
+    .line 278
+    :pswitch_63f
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x40600000    # 3.5f
@@ -1538,7 +1818,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 260
+    .line 279
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x40800000    # 4.0f
@@ -1549,7 +1829,7 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 261
+    .line 280
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x41000000    # 8.0f
@@ -1562,7 +1842,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 262
+    .line 281
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const v1, 0x3f99999a    # 1.2f
@@ -1573,7 +1853,7 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 263
+    .line 282
     const/high16 v1, 0x41080000    # 8.5f
 
     const/high16 v2, 0x41780000    # 15.5f
@@ -1588,7 +1868,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 264
+    .line 283
     const/high16 v1, 0x41780000    # 15.5f
 
     const/high16 v2, 0x41780000    # 15.5f
@@ -1603,113 +1883,117 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    goto/16 :goto_41
 
-    .line 267
-    :pswitch_56b
+    .line 286
+    :pswitch_68f
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x40200000    # 2.5f
 
-    const/high16 v4, 0x41500000    # 13.0f
+    const/high16 v2, 0x41500000    # 13.0f
 
-    const/high16 v5, 0x41180000    # 9.5f
+    const/high16 v3, 0x41180000    # 9.5f
 
-    const/high16 v6, 0x41a40000    # 20.5f
+    const/high16 v4, 0x41a40000    # 20.5f
 
-    invoke-virtual {v0, v1, v4, v5, v6}, Landroid/graphics/RectF;->set(FFFF)V
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 268
+    .line 287
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const v1, 0x400ccccd    # 2.2f
 
-    const v4, 0x400ccccd    # 2.2f
+    const v2, 0x400ccccd    # 2.2f
 
-    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    invoke-virtual {p1, v0, v1, v4, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 269
+    .line 288
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const/high16 v1, 0x41680000    # 14.5f
 
-    const/high16 v4, 0x41500000    # 13.0f
+    const/high16 v2, 0x41500000    # 13.0f
 
-    const/high16 v5, 0x41ac0000    # 21.5f
+    const/high16 v3, 0x41ac0000    # 21.5f
 
-    const/high16 v6, 0x41a40000    # 20.5f
+    const/high16 v4, 0x41a40000    # 20.5f
 
-    invoke-virtual {v0, v1, v4, v5, v6}, Landroid/graphics/RectF;->set(FFFF)V
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 270
+    .line 289
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->r:Landroid/graphics/RectF;
 
     const v1, 0x400ccccd    # 2.2f
 
-    const v4, 0x400ccccd    # 2.2f
+    const v2, 0x400ccccd    # 2.2f
 
-    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
+    iget-object v3, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
-    invoke-virtual {p1, v0, v1, v4, v5}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+    invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 271
+    .line 290
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
 
-    .line 272
+    .line 291
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x40c00000    # 6.0f
 
-    const/high16 v4, 0x41500000    # 13.0f
+    const/high16 v2, 0x41500000    # 13.0f
 
-    invoke-virtual {v0, v1, v4}, Landroid/graphics/Path;->moveTo(FF)V
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 273
+    .line 292
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x40c00000    # 6.0f
 
-    const/high16 v4, 0x41000000    # 8.0f
+    const/high16 v2, 0x41000000    # 8.0f
 
-    invoke-virtual {v0, v1, v4}, Landroid/graphics/Path;->lineTo(FF)V
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 274
+    .line 293
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41100000    # 9.0f
 
-    const/high16 v4, 0x41000000    # 8.0f
+    const/high16 v2, 0x41000000    # 8.0f
 
-    invoke-virtual {v0, v1, v4}, Landroid/graphics/Path;->lineTo(FF)V
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 275
+    .line 294
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41280000    # 10.5f
 
-    const/high16 v4, 0x40800000    # 4.0f
+    const/high16 v2, 0x40800000    # 4.0f
 
-    invoke-virtual {v0, v1, v4}, Landroid/graphics/Path;->lineTo(FF)V
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 276
+    .line 295
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41580000    # 13.5f
 
+    const/high16 v2, 0x41400000    # 12.0f
+
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 277
+    .line 296
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
-    const/high16 v1, 0x41000000    # 8.0f
+    const/high16 v1, 0x41700000    # 15.0f
 
-    invoke-virtual {v0, v3, v1}, Landroid/graphics/Path;->lineTo(FF)V
+    const/high16 v2, 0x41000000    # 8.0f
 
-    .line 278
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
+
+    .line 297
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41900000    # 18.0f
@@ -1718,7 +2002,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 279
+    .line 298
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41900000    # 18.0f
@@ -1727,52 +2011,58 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 280
+    .line 299
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    goto/16 :goto_41
 
-    .line 283
-    :pswitch_5f1
+    .line 302
+    :pswitch_719
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
 
-    .line 284
+    .line 303
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x40d00000    # 6.5f
 
-    const/high16 v3, 0x40e00000    # 7.0f
+    const/high16 v2, 0x40e00000    # 7.0f
 
-    invoke-virtual {v0, v1, v3}, Landroid/graphics/Path;->moveTo(FF)V
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 285
+    .line 304
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41880000    # 17.0f
 
-    const/high16 v3, 0x41840000    # 16.5f
+    const/high16 v2, 0x41840000    # 16.5f
 
-    invoke-virtual {v0, v1, v3}, Landroid/graphics/Path;->lineTo(FF)V
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 286
+    .line 305
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
-    const/high16 v1, 0x41a80000    # 21.0f
+    const/high16 v1, 0x41400000    # 12.0f
 
-    invoke-virtual {v0, v2, v1}, Landroid/graphics/Path;->lineTo(FF)V
+    const/high16 v2, 0x41a80000    # 21.0f
 
-    .line 287
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
+
+    .line 306
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
-    invoke-virtual {v0, v2, v9}, Landroid/graphics/Path;->lineTo(FF)V
+    const/high16 v1, 0x41400000    # 12.0f
 
-    .line 288
+    const/high16 v2, 0x40400000    # 3.0f
+
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
+
+    .line 307
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x41880000    # 17.0f
@@ -1781,7 +2071,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 289
+    .line 308
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     const/high16 v1, 0x40d00000    # 6.5f
@@ -1790,42 +2080,43 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 290
+    .line 309
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->path:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    goto/16 :goto_4b
+    goto/16 :goto_41
 
-    .line 91
+    .line 93
     nop
 
-    :pswitch_data_630
+    :pswitch_data_75e
     .packed-switch 0x1
-        :pswitch_170
-        :pswitch_1b7
-        :pswitch_1dc
         :pswitch_22b
-        :pswitch_267
-        :pswitch_2c5
-        :pswitch_2df
-        :pswitch_363
-        :pswitch_391
-        :pswitch_3af
-        :pswitch_3c3
-        :pswitch_407
-        :pswitch_44f
-        :pswitch_4a8
-        :pswitch_505
-        :pswitch_4f
-        :pswitch_319
-        :pswitch_51b
-        :pswitch_56b
-        :pswitch_5f1
-        :pswitch_12a
-        :pswitch_bb
+        :pswitch_274
+        :pswitch_29b
+        :pswitch_2fa
+        :pswitch_340
+        :pswitch_3a8
+        :pswitch_3c2
+        :pswitch_454
+        :pswitch_486
+        :pswitch_4ac
+        :pswitch_4c4
+        :pswitch_514
+        :pswitch_560
+        :pswitch_5bf
+        :pswitch_624
+        :pswitch_45
+        :pswitch_3fe
+        :pswitch_63f
+        :pswitch_68f
+        :pswitch_719
+        :pswitch_1dc
+        :pswitch_15f
+        :pswitch_b8
     .end packed-switch
 .end method
 
@@ -1833,7 +2124,7 @@
     .registers 2
 
     .prologue
-    .line 312
+    .line 331
     const/4 v0, -0x3
 
     return v0
@@ -1843,17 +2134,17 @@
     .registers 3
 
     .prologue
-    .line 300
+    .line 319
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 301
+    .line 320
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->fill:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 302
+    .line 321
     return-void
 .end method
 
@@ -1861,20 +2152,20 @@
     .registers 3
 
     .prologue
-    .line 74
+    .line 76
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 75
+    .line 77
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->fill:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 76
+    .line 78
     invoke-virtual {p0}, Lcom/isaigu/gymapp/widget/XemsIcon;->invalidateSelf()V
 
-    .line 77
+    .line 79
     return-void
 .end method
 
@@ -1882,17 +2173,17 @@
     .registers 3
 
     .prologue
-    .line 306
+    .line 325
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->stroke:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
 
-    .line 307
+    .line 326
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->fill:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
 
-    .line 308
+    .line 327
     return-void
 .end method
 
@@ -1900,18 +2191,18 @@
     .registers 3
 
     .prologue
-    .line 67
+    .line 69
     iget v0, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->type:I
 
     if-eq p1, v0, :cond_9
 
-    .line 68
+    .line 70
     iput p1, p0, Lcom/isaigu/gymapp/widget/XemsIcon;->type:I
 
-    .line 69
+    .line 71
     invoke-virtual {p0}, Lcom/isaigu/gymapp/widget/XemsIcon;->invalidateSelf()V
 
-    .line 71
+    .line 73
     :cond_9
     return-void
 .end method

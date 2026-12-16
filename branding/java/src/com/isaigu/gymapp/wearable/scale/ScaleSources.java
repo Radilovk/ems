@@ -77,8 +77,10 @@ public final class ScaleSources {
                 "Janssen I, Heymsfield SB, Baumgartner RN, Ross R. J Appl Physiol 2000;89:465–471",
                 "388 души · ЯМР на цялото тяло", "388 adults · whole-body MRI", 388, "10.1152/jappl.2000.89.2.465"));
         s.add(new Source(T_STUDY, "Нормата за мазнините", "The healthy fat range",
-                "Здравословният % мазнини по пол и възраст — средата на скалата и здравословното тегло.",
-                "The healthy body fat % by sex and age — the middle of the scale and the healthy weight.",
+                "Здравословният % мазнини по пол и възраст — по уравнението на изследването, плавно с годините "
+                        + "(без скок на 40 и 60); средата на скалата и здравословното тегло. Важи от 18 години.",
+                "The healthy body fat % by sex and age — from the study's equation, smooth with age (no jump at 40 "
+                        + "and 60); the middle of the scale and the healthy weight. Valid from 18.",
                 "Gallagher D, Heymsfield SB, Heo M et al. Am J Clin Nutr 2000;72:694–701",
                 "1 626 души · DXA и 4-компонентен модел · три етнически групи",
                 "1,626 adults · DXA and a 4-compartment model · three ethnic groups", 1626, "10.1093/ajcn/72.3.694"));
@@ -101,10 +103,16 @@ public final class ScaleSources {
                 "NHANES 1999–2004 · DXA · национална извадка на САЩ", "NHANES 1999–2004 · DXA · US national sample", 0,
                 "10.1371/journal.pone.0007038"));
         s.add(new Source(T_STUDY, "Възраст на тялото", "Body age",
-                "Мускулите на ръцете и краката и мазнините спрямо хората на твоята възраст (медиана и разсейване) — изразено в години.",
-                "Arm + leg muscle and fat against people of the client's own age (median and spread) — said in years.",
+                "Средните мазнини и мускули на ръцете и краката по възраст — на колко години хората обикновено имат такова тяло.",
+                "Median fat and arm + leg muscle by age — at what age people usually have such a body.",
                 "Imboden MT, Welch WA, Swartz AM et al. PLoS One 2017;12(4):e0175110 и e0176161",
                 "3 327 възрастни · DXA", "3,327 adults · DXA", 3327, "10.1371/journal.pone.0175110"));
+        s.add(new Source(T_STUDY, "Загуба на мускули с възрастта", "Muscle loss with age",
+                "Колко мускули губи тялото на година (около 1 %) — така разликата в мускулите става години.",
+                "How much muscle the body loses a year (about 1 %) — how a muscle difference becomes years.",
+                "Mitchell WK, Williams J, Atherton P et al. Front Physiol 2012;3:260",
+                "преглед на надлъжните изследвания", "a review of the longitudinal studies", 0,
+                "10.3389/fphys.2012.00260"));
         s.add(new Source(T_STUDY, "Пулс в покой — норма", "Resting pulse — norms",
                 "Пулсът в покой по пол и възраст (квартили) — третата част на възрастта на тялото, когато е измерен.",
                 "Resting pulse by sex and age (quartiles) — the third part of body age when measured.",
@@ -193,9 +201,24 @@ public final class ScaleSources {
                         + "left/right and upper/lower muscle difference, a score of 80 points ± the kg of fat and muscle "
                         + "against the norm. Computed from our own values, not the vendor's equations.",
                 "InBody 270 result sheet", "лист на производителя", "manufacturer's sheet", 0, ""));
-        s.add(new Source(T_VENDOR, "Норми на костите и подкожните мазнини", "Bone and subcutaneous ranges",
-                "Референтни таблици за костна маса и подкожни мазнини.",
-                "Reference tables for bone mass and subcutaneous fat.",
+        s.add(new Source(T_STUDY, "Висцерални мазнини при жени и мъже", "Visceral fat in women and men",
+                "При едни и същи мазнини жените имат около половината висцерални мазнини на мъжете — затова "
+                        + "степента за жени е по-ниска.",
+                "At the same total fat women carry about half the visceral fat of men — so the grade for women is lower.",
+                "Lemieux S, Prud'homme D, Bouchard C et al. Am J Clin Nutr 1993;58:463–467",
+                "мъже и жени · компютърна томография", "men and women · CT", 0,
+                "10.1093/ajcn/58.4.463"));
+        s.add(new Source(T_STUDY, "Висцерални мазнини след менопаузата", "Visceral fat after menopause",
+                "След менопаузата висцералните мазнини растат с около половина при същите общи мазнини.",
+                "After menopause visceral fat rises by about half at the same total fat.",
+                "Toth MJ, Tchernof A, Sites CK, Poehlman ET. Int J Obes 2000;24:226–231",
+                "жени преди и след менопаузата · КТ", "pre- and postmenopausal women · CT", 0,
+                ""));
+        s.add(new Source(T_VENDOR, "Подкожни мазнини и кост", "Subcutaneous fat and bone",
+                "Подкожните мазнини са част от общите — оценяват се по нормата на мазнините. Костната маса е оценка "
+                        + "от безмазнената маса (кантарът не мери костите), затова е без оценка „ниско / норма“.",
+                "Subcutaneous fat is a share of the total — judged by the fat norm. Bone mass is an estimate from the "
+                        + "fat-free mass (the scale does not measure bone), so it has no low / normal verdict.",
                 "Tanita / iComon", "таблици на производителите", "manufacturers' tables", 0,
                 ""));
         s.add(new Source(T_XEMS, "Готовност за тренировка", "Readiness for training",

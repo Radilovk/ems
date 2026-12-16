@@ -197,7 +197,7 @@ public final class ScaleBody {
         b.segMuscleKg[ScaleProtocol.RIGHT_LEG] = mrl;
 
         // whole body, from fat-free mass
-        int vis = (int) (fatKg * 0.502 + lean * -0.029 + -0.477);
+        int vis = (int) ((fatKg * 0.502 + lean * -0.029 + -0.477) * visceralSex(male, age));
         b.visceral = Math.max(1, Math.min(20, vis));
         double water = lean * 0.733;
         b.subcutPct = ceil1((fatPct * -0.0002 + 0.72) * fatPct);
@@ -210,6 +210,21 @@ public final class ScaleBody {
         b.bmr = (int) (lean * 21.6 + 370.0);
         b.bodyAge = bodyAge(age, fatPct, male);
         return b;
+    }
+
+    /**
+     * WLA25's visceral grade is fed by the fat kg alone — no sex, no age — so a woman with 35 % read "high"
+     * beside a man with 25 % "normal" (1.1.643-ai). At the same total fat women carry about half the visceral fat of
+     * men (Lemieux 1993, Am J Clin Nutr 58:463, CT), and after menopause about half again more than before
+     * (Toth 2000, Int J Obes 24:226: +49 % at matched fat mass). So the grade × 1 for men, × 0.5 for women up to 45,
+     * rising to × 0.75 at 55 and after. [D] The vendor's grade is taken as calibrated on men.
+     */
+    static double visceralSex(boolean male, int age) {
+        if (male) {
+            return 1;
+        }
+        double a = Math.max(45, Math.min(55, age));
+        return 0.5 + 0.25 * (a - 45) / 10;
     }
 
     static int bodyAge(int age, double bf, boolean male) {

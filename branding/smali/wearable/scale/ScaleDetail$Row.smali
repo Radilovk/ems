@@ -23,7 +23,7 @@
 
 .field public final key:Ljava/lang/String;
 
-.field public final status:I
+.field public status:I
 
 .field public textBg:Ljava/lang/String;
 

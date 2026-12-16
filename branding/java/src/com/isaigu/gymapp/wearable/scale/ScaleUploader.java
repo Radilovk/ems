@@ -179,7 +179,7 @@ public final class ScaleUploader {
         }
         o.put("nf", inner(ScaleInsight.fatNorm(Double.NaN, male, age, n5)));
         o.put("nm", inner(ScaleInsight.muscleNorm(Double.NaN, male, n5)));
-        o.put("nw", inner(ScaleInsight.waterNorm(Double.NaN, male, n5)));
+        o.put("nw", inner(ScaleInsight.waterNorm(m, male, n5)));
         if (m.optJSONArray("segMus") != null) {
             o.put("segMus", seg(m.optJSONArray("segMus")));
         }

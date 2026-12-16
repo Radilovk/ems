@@ -10,6 +10,7 @@
         Lcom/isaigu/gymapp/ai/AutoViews$Dots;,
         Lcom/isaigu/gymapp/ai/AutoViews$Vital;,
         Lcom/isaigu/gymapp/ai/AutoViews$PeakBar;,
+        Lcom/isaigu/gymapp/ai/AutoViews$Ground;,
         Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;,
         Lcom/isaigu/gymapp/ai/AutoViews$StagePair;,
         Lcom/isaigu/gymapp/ai/AutoViews$RingStage;,

@@ -1047,13 +1047,15 @@ public final class FocusBoard {
     /** Upright: the cycle over the figures (whole width), the ten muscles in two rows of five under them. */
     private static View figurePane(Context c) {
         LinearLayout pane = XemsUi.vertical(c);
-        pane.setBackgroundDrawable(XemsUi.glass(c, XemsUi.dp(c, 18)));
+        pane.setBackgroundDrawable(new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{
+                XemsUi.glass(c, XemsUi.dp(c, 18)), new AutoViews.Ground(c)}));
         int p = XemsUi.dp(c, 8);
         pane.setPadding(p, XemsUi.dp(c, 4), p, p);
         pane.addView(sessionRow(c), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 XemsUi.dp(c, SESSION_H)));
         body = new AutoViews.BodyHeat(c);
         body.setOnTouchListener(new BodyTap());
+        body.ground = pane;
         body.setContentDescription(AiText.t("Докосни мускул, за да го избереш", "Tap a muscle to pick it"));
         FrameLayout figs = new FrameLayout(c);
         figs.addView(body, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
@@ -1153,7 +1155,8 @@ public final class FocusBoard {
     private static View bodyPane(Context c) {
         LinearLayout pane = XemsUi.horizontal(c);
         pane.setGravity(Gravity.FILL_VERTICAL);
-        pane.setBackgroundDrawable(XemsUi.glass(c, XemsUi.dp(c, 18)));
+        pane.setBackgroundDrawable(new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{
+                XemsUi.glass(c, XemsUi.dp(c, 18)), new AutoViews.Ground(c)}));
         int p = XemsUi.dp(c, 8);
         pane.setPadding(p, p, p, p);
         pane.addView(chipColumn(c, LEFT), new LinearLayout.LayoutParams(XemsUi.dp(c, 168),
@@ -1163,6 +1166,7 @@ public final class FocusBoard {
                 XemsUi.dp(c, SESSION_H)));
         body = new AutoViews.BodyHeat(c);
         body.setOnTouchListener(new BodyTap());
+        body.ground = pane;
         body.setContentDescription(AiText.t("Докосни мускул, за да го избереш", "Tap a muscle to pick it"));
         LinearLayout.LayoutParams bodyLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
         bodyLp.topMargin = XemsUi.dp(c, 4);
@@ -2466,6 +2470,10 @@ public final class FocusBoard {
 
         @Override
         public boolean onTouch(View v, android.view.MotionEvent e) {
+            // a hold on a head switches the figures' material (owner, 1.1.651 — bodytech/FigureLook)
+            if (body != null && body.headTouch(e)) {
+                return true;
+            }
             int a = e.getActionMasked();
             if (a == android.view.MotionEvent.ACTION_DOWN) {
                 x0 = e.getX();

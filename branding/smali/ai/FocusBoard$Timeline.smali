@@ -45,52 +45,52 @@
     .prologue
     const/4 v2, 0x1
 
-    .line 2948
+    .line 2956
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 2935
+    .line 2943
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->bar:Landroid/graphics/Paint;
 
-    .line 2936
+    .line 2944
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->fill:Landroid/graphics/Paint;
 
-    .line 2937
+    .line 2945
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->tick:Landroid/graphics/Paint;
 
-    .line 2938
+    .line 2946
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->big:Landroid/graphics/Paint;
 
-    .line 2939
+    .line 2947
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->small:Landroid/graphics/Paint;
 
-    .line 2940
+    .line 2948
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->r:Landroid/graphics/RectF;
 
-    .line 2949
+    .line 2957
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->tick:Landroid/graphics/Paint;
 
     const/high16 v1, 0x3f800000    # 1.0f
@@ -103,7 +103,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 2950
+    .line 2958
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->big:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
@@ -114,7 +114,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 2951
+    .line 2959
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->big:Landroid/graphics/Paint;
 
     const/high16 v1, 0x41980000    # 19.0f
@@ -125,7 +125,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 2952
+    .line 2960
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->small:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
@@ -136,7 +136,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 2953
+    .line 2961
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->small:Landroid/graphics/Paint;
 
     const/high16 v1, 0x41400000    # 12.0f
@@ -147,14 +147,14 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 2954
+    .line 2962
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->small:Landroid/graphics/Paint;
 
     const v1, 0x3da3d70a    # 0.08f
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setLetterSpacing(F)V
 
-    .line 2955
+    .line 2963
     return-void
 .end method
 
@@ -162,12 +162,12 @@
     .registers 17
 
     .prologue
-    .line 3032
+    .line 3040
     const/high16 v0, 0x40000000    # 2.0f
 
     div-float v7, p5, v0
 
-    .line 3033
+    .line 3041
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->r:Landroid/graphics/RectF;
 
     add-float v1, p2, p4
@@ -176,7 +176,7 @@
 
     invoke-virtual {v0, p2, p3, v1, v2}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 3034
+    .line 3042
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->bar:Landroid/graphics/Paint;
 
     const/4 v0, 0x0
@@ -194,14 +194,14 @@
 
     invoke-virtual {v1, v0}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3035
+    .line 3043
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->r:Landroid/graphics/RectF;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->bar:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v7, v7, v1}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 3036
+    .line 3044
     const/4 v0, 0x1
 
     if-le p7, v0, :cond_53
@@ -210,7 +210,7 @@
 
     if-gt p7, v0, :cond_53
 
-    .line 3037
+    .line 3045
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->tick:Landroid/graphics/Paint;
 
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->BG:I
@@ -223,7 +223,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3038
+    .line 3046
     const/4 v0, 0x1
 
     move v6, v0
@@ -231,7 +231,7 @@
     :goto_3a
     if-ge v6, p7, :cond_53
 
-    .line 3039
+    .line 3047
     int-to-float v0, v6
 
     mul-float/2addr v0, p4
@@ -242,7 +242,7 @@
 
     add-float v1, p2, v0
 
-    .line 3040
+    .line 3048
     add-float v4, p3, p5
 
     iget-object v5, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->tick:Landroid/graphics/Paint;
@@ -255,20 +255,20 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 3038
+    .line 3046
     add-int/lit8 v0, v6, 0x1
 
     move v6, v0
 
     goto :goto_3a
 
-    .line 3034
+    .line 3042
     :cond_50
     const/16 v0, 0x26
 
     goto :goto_16
 
-    .line 3043
+    .line 3051
     :cond_53
     const/4 v0, 0x0
 
@@ -276,12 +276,12 @@
 
     if-ltz v0, :cond_a1
 
-    .line 3044
+    .line 3052
     mul-float v0, p4, p8
 
     add-float/2addr v0, p2
 
-    .line 3045
+    .line 3053
     const/high16 v1, 0x3f000000    # 0.5f
 
     add-float/2addr v1, p2
@@ -290,26 +290,26 @@
 
     if-lez v1, :cond_75
 
-    .line 3046
+    .line 3054
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->r:Landroid/graphics/RectF;
 
     add-float v2, p3, p5
 
     invoke-virtual {v1, p2, p3, v0, v2}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 3047
+    .line 3055
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->fill:Landroid/graphics/Paint;
 
     invoke-virtual {v1, p6}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3048
+    .line 3056
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->r:Landroid/graphics/RectF;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->fill:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v1, v7, v7, v2}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 3050
+    .line 3058
     :cond_75
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->fill:Landroid/graphics/Paint;
 
@@ -321,7 +321,7 @@
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3051
+    .line 3059
     const/high16 v1, 0x40000000    # 2.0f
 
     div-float v1, p5, v1
@@ -336,14 +336,14 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 3052
+    .line 3060
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->fill:Landroid/graphics/Paint;
 
     const/4 v2, -0x1
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3053
+    .line 3061
     const/high16 v1, 0x40000000    # 2.0f
 
     div-float v1, p5, v1
@@ -358,7 +358,7 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 3055
+    .line 3063
     :cond_a1
     return-void
 .end method
@@ -369,7 +369,7 @@
     .registers 25
 
     .prologue
-    .line 2968
+    .line 2976
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->getWidth()I
 
     move-result v2
@@ -378,14 +378,14 @@
 
     move/from16 v22, v0
 
-    .line 2969
+    .line 2977
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->getHeight()I
 
     move-result v2
 
     int-to-float v2, v2
 
-    .line 2970
+    .line 2978
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->getContext()Landroid/content/Context;
 
     move-result-object v3
@@ -398,7 +398,7 @@
 
     int-to-float v4, v3
 
-    .line 2971
+    .line 2979
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->getContext()Landroid/content/Context;
 
     move-result-object v3
@@ -411,7 +411,7 @@
 
     int-to-float v7, v3
 
-    .line 2972
+    .line 2980
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->getContext()Landroid/content/Context;
 
     move-result-object v3
@@ -424,7 +424,7 @@
 
     int-to-float v3, v3
 
-    .line 2973
+    .line 2981
     sub-float/2addr v2, v7
 
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->getContext()Landroid/content/Context;
@@ -441,7 +441,7 @@
 
     sub-float v5, v2, v5
 
-    .line 2974
+    .line 2982
     move-object/from16 v0, p0
 
     iget v2, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->t1:I
@@ -452,7 +452,7 @@
 
     add-int/2addr v6, v2
 
-    .line 2975
+    .line 2983
     if-lez v6, :cond_4b
 
     const/4 v2, 0x0
@@ -461,12 +461,12 @@
 
     if-gtz v2, :cond_4c
 
-    .line 3028
+    .line 3036
     :cond_4b
     :goto_4b
     return-void
 
-    .line 2978
+    .line 2986
     :cond_4c
     move-object/from16 v0, p0
 
@@ -476,7 +476,7 @@
 
     sget v14, Lcom/isaigu/gymapp/widget/XemsUi;->AMBER:I
 
-    .line 2979
+    .line 2987
     :goto_54
     move-object/from16 v0, p0
 
@@ -488,7 +488,7 @@
 
     move/from16 v21, v2
 
-    .line 2980
+    .line 2988
     :goto_5d
     const/high16 v2, 0x40000000    # 2.0f
 
@@ -503,7 +503,7 @@
     :goto_65
     sub-float v2, v8, v2
 
-    .line 2981
+    .line 2989
     move-object/from16 v0, p0
 
     iget v8, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->t1:I
@@ -516,24 +516,24 @@
 
     div-float v6, v8, v6
 
-    .line 2983
+    .line 2991
     add-float v8, v4, v6
 
     add-float v20, v8, v3
 
-    .line 2984
+    .line 2992
     sub-float v12, v2, v6
 
-    .line 2987
+    .line 2995
     const/4 v9, -0x1
 
-    .line 2988
+    .line 2996
     const/4 v8, 0x0
 
-    .line 2989
+    .line 2997
     const-wide/16 v2, 0x0
 
-    .line 2990
+    .line 2998
     move-object/from16 v0, p0
 
     iget-boolean v10, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->run:Z
@@ -560,7 +560,7 @@
 
     if-lez v10, :cond_25f
 
-    .line 2991
+    .line 2999
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->clk:[J
@@ -577,7 +577,7 @@
 
     const/4 v2, 0x0
 
-    .line 2992
+    .line 3000
     :goto_a1
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -593,7 +593,7 @@
 
     sub-long/2addr v8, v10
 
-    .line 2993
+    .line 3001
     const/4 v3, 0x0
 
     const/high16 v10, 0x3f800000    # 1.0f
@@ -622,7 +622,7 @@
 
     move-result v3
 
-    .line 2994
+    .line 3002
     const-wide/16 v10, 0x0
 
     move-object/from16 v0, p0
@@ -653,7 +653,7 @@
 
     move/from16 v17, v2
 
-    .line 2997
+    .line 3005
     :goto_e0
     sget v8, Lcom/isaigu/gymapp/widget/XemsUi;->ACCENT:I
 
@@ -672,10 +672,10 @@
 
     invoke-direct/range {v2 .. v10}, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->seg(Landroid/graphics/Canvas;FFFFIIF)V
 
-    .line 2998
+    .line 3006
     if-eqz v21, :cond_108
 
-    .line 2999
+    .line 3007
     move-object/from16 v0, p0
 
     iget v15, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->t2:I
@@ -701,7 +701,7 @@
 
     invoke-direct/range {v8 .. v16}, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->seg(Landroid/graphics/Canvas;FFFFIIF)V
 
-    .line 3003
+    .line 3011
     :cond_108
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->getContext()Landroid/content/Context;
 
@@ -717,17 +717,17 @@
 
     sub-float/2addr v5, v2
 
-    .line 3004
+    .line 3012
     if-nez v17, :cond_1b7
 
     sget v14, Lcom/isaigu/gymapp/widget/XemsUi;->ACCENT:I
 
-    .line 3006
+    .line 3014
     :cond_118
     :goto_118
     if-nez v17, :cond_1c0
 
-    .line 3007
+    .line 3015
     const-string v2, "\u0418\u041c\u041f\u0423\u041b\u0421 1"
 
     const-string v3, "IMPULSE 1"
@@ -736,7 +736,7 @@
 
     move-result-object v2
 
-    .line 3013
+    .line 3021
     :goto_122
     move-object/from16 v0, p0
 
@@ -744,7 +744,7 @@
 
     invoke-virtual {v3, v14}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3014
+    .line 3022
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->small:Landroid/graphics/Paint;
@@ -753,7 +753,7 @@
 
     invoke-virtual {v3, v7}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 3015
+    .line 3023
     const/4 v3, 0x1
 
     move/from16 v0, v17
@@ -762,7 +762,7 @@
 
     move/from16 v3, v20
 
-    .line 3016
+    .line 3024
     :goto_139
     new-instance v7, Ljava/lang/StringBuilder;
 
@@ -790,14 +790,14 @@
 
     invoke-virtual {v0, v2, v3, v5, v7}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 3017
+    .line 3025
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->big:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v14}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3018
+    .line 3026
     if-ltz v17, :cond_1fc
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -822,11 +822,11 @@
 
     move-object v3, v2
 
-    .line 3019
+    .line 3027
     :goto_174
     if-ltz v17, :cond_240
 
-    .line 3020
+    .line 3028
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->big:Landroid/graphics/Paint;
@@ -835,7 +835,7 @@
 
     invoke-virtual {v2, v7}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 3021
+    .line 3029
     const/4 v2, 0x1
 
     move/from16 v0, v17
@@ -867,18 +867,18 @@
 
     invoke-virtual {v0, v3, v2, v4, v5}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 3022
+    .line 3030
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->postInvalidateOnAnimation()V
 
     goto/16 :goto_4b
 
-    .line 2978
+    .line 2986
     :cond_1a0
     sget v14, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
     goto/16 :goto_54
 
-    .line 2979
+    .line 2987
     :cond_1a4
     const/4 v2, 0x0
 
@@ -886,31 +886,31 @@
 
     goto/16 :goto_5d
 
-    .line 2980
+    .line 2988
     :cond_1a9
     const/4 v2, 0x0
 
     goto/16 :goto_65
 
-    .line 2991
+    .line 2999
     :cond_1ac
     const/4 v2, 0x1
 
     goto/16 :goto_a1
 
-    .line 2997
+    .line 3005
     :cond_1af
     const/high16 v10, -0x40800000    # -1.0f
 
     goto/16 :goto_e9
 
-    .line 2999
+    .line 3007
     :cond_1b3
     const/high16 v16, -0x40800000    # -1.0f
 
     goto/16 :goto_fd
 
-    .line 3004
+    .line 3012
     :cond_1b7
     const/4 v2, 0x1
 
@@ -922,7 +922,7 @@
 
     goto/16 :goto_118
 
-    .line 3008
+    .line 3016
     :cond_1c0
     const/4 v2, 0x1
 
@@ -930,7 +930,7 @@
 
     if-ne v0, v2, :cond_1df
 
-    .line 3009
+    .line 3017
     move-object/from16 v0, p0
 
     iget-boolean v2, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->two:Z
@@ -958,7 +958,7 @@
 
     goto/16 :goto_122
 
-    .line 3011
+    .line 3019
     :cond_1df
     move-object/from16 v0, p0
 
@@ -990,10 +990,10 @@
     :cond_1f9
     move v3, v4
 
-    .line 3015
+    .line 3023
     goto/16 :goto_139
 
-    .line 3018
+    .line 3026
     :cond_1fc
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -1061,13 +1061,13 @@
 
     goto :goto_22e
 
-    .line 3021
+    .line 3029
     :cond_23c
     add-float v2, v4, v6
 
     goto/16 :goto_186
 
-    .line 3024
+    .line 3032
     :cond_240
     move-object/from16 v0, p0
 
@@ -1077,7 +1077,7 @@
 
     invoke-virtual {v2, v6}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 3025
+    .line 3033
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->small:Landroid/graphics/Paint;
@@ -1086,7 +1086,7 @@
 
     invoke-virtual {v2, v6}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 3026
+    .line 3034
     sub-float v2, v22, v4
 
     move-object/from16 v0, p0
@@ -1115,32 +1115,32 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 2958
+    .line 2966
     iput-boolean p1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->run:Z
 
-    .line 2959
+    .line 2967
     iput-object p2, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->clk:[J
 
-    .line 2960
+    .line 2968
     invoke-static {v1, p3}, Ljava/lang/Math;->max(II)I
 
     move-result v0
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->t1:I
 
-    .line 2961
+    .line 2969
     invoke-static {v1, p4}, Ljava/lang/Math;->max(II)I
 
     move-result v0
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->t2:I
 
-    .line 2962
+    .line 2970
     iput-boolean p5, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->two:Z
 
-    .line 2963
+    .line 2971
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/FocusBoard$Timeline;->invalidate()V
 
-    .line 2964
+    .line 2972
     return-void
 .end method

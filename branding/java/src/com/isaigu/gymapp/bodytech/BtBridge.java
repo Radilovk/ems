@@ -250,6 +250,12 @@ public final class BtBridge {
      */
     public static String program(String mac, int[] pcts, int[] hzs, int us, int wave, int onMs, int offMs, int step,
                                  boolean down) {
+        return program(mac, pcts, hzs, us, wave, onMs, offMs, step, 0, down);
+    }
+
+    /** {@code owned}: every channel of the program, resting ones too (BtTranslator#programOn). */
+    public static String program(String mac, int[] pcts, int[] hzs, int us, int wave, int onMs, int offMs, int step,
+                                 int owned, boolean down) {
         try {
             Dev v = null;
             synchronized (BtBridge.class) {
@@ -264,13 +270,34 @@ public final class BtBridge {
             if (v == null) return "no_suit";
             if (v.tr.training()) return "training";
             v.begin();
-            if (down) v.add(v.tr.programOn(pcts, hzs, us, wave, onMs, offMs, step, SystemClock.elapsedRealtime()),
+            if (down) v.add(v.tr.programOn(pcts, hzs, us, wave, onMs, offMs, step, owned, SystemClock.elapsedRealtime()),
                     null, null, false);
             else v.add(v.tr.testOff(), null, null, true);
             return "ok";
         } catch (Throwable t) {
             Log.e(TAG, "program: " + t);
             return "no_suit";
+        }
+    }
+
+    /**
+     * Deep Wave (DwScreen): the MAC of a connected bodytech suit — the wanted one if it is connected, else the first
+     * connected; null = none. {@code out[0]} (if given) = 1 while a training runs on it.
+     */
+    public static String connectedMac(String want, int[] out) {
+        try {
+            synchronized (BtBridge.class) {
+                Dev pick = null;
+                for (Dev x : DEVS.values()) {
+                    if (x.d == null || x.d.getMac() == null || !BleManager.getInstance().isConnected(x.d)) continue;
+                    if (pick == null || (want != null && want.equalsIgnoreCase(x.d.getMac()))) pick = x;
+                }
+                if (pick == null) return null;
+                if (out != null && out.length > 0) out[0] = pick.tr.training() ? 1 : 0;
+                return pick.d.getMac();
+            }
+        } catch (Throwable t) {
+            return null;
         }
     }
 

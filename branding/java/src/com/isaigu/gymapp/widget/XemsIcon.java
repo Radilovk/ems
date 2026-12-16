@@ -47,6 +47,8 @@ public final class XemsIcon extends Drawable {
     public static final int MIC = 21;
     /** A note with a pulse. */
     public static final int BEAT = 22;
+    /** Deep Wave: two arcs in front of a deep wave (the logo's mark). */
+    public static final int WAVE = 23;
 
     private final Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -99,6 +101,23 @@ public final class XemsIcon extends Drawable {
                 r.set(15f, 6f, 17.5f, 18f);
                 c.drawRoundRect(r, 1.2f, 1.2f, stroke);
                 c.drawLine(9f, 12f, 15f, 12f, stroke);
+                break;
+            case WAVE:
+                path.reset();
+                path.moveTo(3f, 3f);
+                path.cubicTo(9.5f, 7f, 13f, 9.5f, 13f, 12f);
+                path.cubicTo(13f, 14.5f, 9.5f, 17f, 3f, 21f);
+                c.drawPath(path, stroke);
+                path.reset();
+                path.moveTo(7.5f, 3.5f);
+                path.cubicTo(15f, 7f, 18f, 9.5f, 18f, 12f);
+                path.cubicTo(18f, 14.5f, 15f, 17f, 7.5f, 20.5f);
+                c.drawPath(path, stroke);
+                path.reset();
+                path.moveTo(9f, 12f);
+                path.cubicTo(11f, 8.5f, 13f, 8.5f, 15f, 12f);
+                path.cubicTo(17f, 15.5f, 19f, 15.5f, 21.5f, 12f);
+                c.drawPath(path, stroke);
                 break;
             case BEAT:
                 c.drawCircle(6.5f, 17.5f, 2.8f, stroke);

@@ -189,3 +189,49 @@ Idea: the BodyTech mock-ups (landscape) — one client fills the place of the ro
 - **Link key** in the top bar (Bluetooth rune): green = connected; amber "Свързвам… m:ss" while `SuitReconnect`
   waits for the suit (tap = an attempt now, the 5-minute wait starts again); "✓ Пак е свързан · ▶" when back;
   red "Няма връзка". The rows' banner was invisible under the board.
+
+## 1.1.651 — the figures' material (owner)
+- Hold a finger on a figure's head **3 s** → the figures switch between **glass** (fine slate-blue glass, the relief
+  and muscle lines kept; default) and the report's **anthracite**; a cyan ring fills around the head while held, a
+  toast names the material. One setting for the tablet (`bodytech/FigureLook`), shared with Deep Wave.
+- `AutoViews.BodyHeat`: art `xems/body/<key>-glass.webp` (made by `gen-deepwave-assets.py`) or `-art.webp`; on glass
+  a zone is the colour × the glass's own light + its sheen (`glassOf`), on anthracite the report's recolour
+  (`shadeOf`). `FocusBoard.BodyTap` asks `body.headTouch(e)` first.
+- 1.1.652: on glass a soft near-black pool is drawn behind the figures (`BodyHeat.pool`, fading out inside the view):
+  a light figure wants a dark, neutral ground; the anthracite stays on the theme's ground.
+
+### The ground under the figures, as on Deep Wave (owner, 1.1.661)
+`AutoViews.BodyHeat` lays the same ground as Deep Wave under both materials (the 3 s head hold switches them):
+anthracite stands in a soft wide light (`0x384D86C8` pool over the panel + a `0x2C4D86C8` halo per figure, dark
+theme only), glass in its mirror — a soft wide dark pool (`0xC8000000` + a `0x70000000` halo per figure). Every
+halo is clamped inside the view (no hard edge). `SimFocusPick` shoots both: `focus-lock-picked` (glass) and
+`focus-lock-classic` (anthracite).
+
+### The ground follows the figures' rectangle (owner, 1.1.662)
+Not a round pool: `BodyHeat.softRect` — a 96×96 field (colour × an edge fade along x × along y, smoothstep over
+the outer 24 %), drawn stretched over the whole view (the figures' rectangle). Full in the middle, fading to nothing
+at the edges. Glass: `0xF0000000` (deep dark); anthracite: `0x604D86C8` (soft light, dark theme only). No per-figure
+halos any more.
+
+### The ground: one soft spot on the whole panel (owner, 1.1.663)
+1.1.662's field was a failure (owner): drawn inside `BodyHeat`, so it was cut by that view's box (under the session
+row, above the cycle bar, beside the card columns) — straight hard edges; its shape was a product of two 1-D fades
+(rectangular iso-lines, corners); the fall took only the outer 24 % (an abrupt rim); the glass peak 0xF0 read as a
+black box. Now `AutoViews.Ground` is a layer of the panel's own background (`LayerDrawable(glass, Ground)` in both
+layouts), so it lies under the cards, the session row and the cycle bar and is never clipped. Shape: a superellipse
+(p = 2.6 — between an oval and the figures' rectangle, no corners), radii 47 % × 50 % of the panel; profile: full only
+in the core (d < 0.15), then a squared smoothstep fall to zero at d = 1, before the panel's edges; rendered at ¼ size
+and drawn with bitmap filtering + dither. Glass `0xB8000000`, anthracite `0x584D86C8` (dark theme). `BodyHeat.ground`
+→ the panel is invalidated when the material changes.
+1.1.664 (owner: spread it further sideways, gentler): radii 50 % × 52 % of the panel and one smoothstep fall from
+the centre (d = 0) to the panel's sides (d = 1), not squared — the widest, gentlest spread that still ends at zero.
+
+### Full-size figures and a deeper glass relief (owner, 1.1.665)
+`BodyHeat.load` takes the figure from Deep Wave's full-size art (`xems/deepwave/<key>-art.webp` glass,
+`-classic.webp` anthracite; the 640 px `xems/body/` art is the fallback) — sharp on the tablet in both materials.
+Zones, the map, anchors and taps stay on the 640 px map (`f.mw` is the geometry, not the art's size; the zone layers
+are drawn with a null source rect; the glass light under a zone pixel is sampled from the scaled art position).
+The glass itself (`gen-deepwave-assets.py glass()`) got its relief back (owner: homogeneous inside): shade =
+1.3·(0.65·the art's own shading at σ 0.8 + 0.35·the broad light) + 0.9·local contrast (σ 0.8 − σ 4), γ 0.9 —
+was 0.18 + 0.95·broad light (σ 7) + 0.9·muscle forms, where the broad light flattened everything.
+1.1.666: the spot lives in `FigureLook.spot` / `spotColor` and Deep Wave draws the same one (one ground on both screens).

@@ -53,6 +53,11 @@ public final class ScaleLink {
     static final long BACKOFF_MS = 120000;
     /** With a saved scale, another scale is taken only from this close (someone standing on it). */
     static final int OTHER_SCALE_RSSI = -70;
+    /**
+     * With known scales the page first listens for them alone (a hardware-filtered scan by address, 1.1.644-ai);
+     * the wide search for any scale starts after this, or at once when the trainer asks for the list.
+     */
+    static final long KNOWN_ONLY_MS = 20000;
 
     final Context app;
     final Listener listener;
@@ -78,6 +83,10 @@ public final class ScaleLink {
     int results;
     /** This page: a connection was tried, a result came, a Lefu link was made (→ the log to the server on close). */
     boolean tried, gotResult, everLefu;
+    /** The wide search (any scale) is on; false = only the known scales are listened for. */
+    boolean wide;
+    Object knownScan;
+    int widenToken;
     /** Live frames on FFB2 that were not the 12-byte weight (logged once: an unknown scale variant). */
     boolean oddLive;
     int state;
@@ -298,9 +307,26 @@ public final class ScaleLink {
 
     /** A scale is saved but has not been heard on this page (asleep, or held by the phone's Fitdays). */
     public boolean savedSilent() {
-        String saved = ScaleStore.mac(app);
-        return saved != null && saved.length() > 0 && !nearby.containsKey(saved.toUpperCase(Locale.ROOT))
-                && !nearby.containsKey(saved);
+        org.json.JSONArray k = ScaleStore.known(app);
+        if (k.length() == 0) {
+            return false;
+        }
+        for (int i = 0; i < k.length(); i++) {
+            String m = k.optJSONObject(i) != null ? k.optJSONObject(i).optString("mac") : "";
+            if (m.length() > 0 && (nearby.containsKey(m.toUpperCase(Locale.ROOT)) || nearby.containsKey(m))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** A scale this tablet has measured with (ScaleStore.known). */
+    boolean known(String mac) {
+        return ScaleStore.knownOf(app, mac) != null;
+    }
+
+    boolean anyKnown() {
+        return ScaleStore.known(app).length() > 0;
     }
 
     void startScan() {
@@ -308,6 +334,14 @@ public final class ScaleLink {
             return;
         }
         setState(SEARCHING);
+        if (!wide && Build.VERSION.SDK_INT >= 21 && anyKnown()) {
+            stopScan();
+            if (startKnownScan()) {
+                main.postDelayed(new Widen(this, ++widenToken), KNOWN_ONLY_MS);
+                return;
+            }
+            wide = true;
+        }
         try {
             stopScan();
             scan = new Scan(this);
@@ -329,6 +363,56 @@ public final class ScaleLink {
         } catch (Throwable ignored) {
         }
         scan = null;
+        try {
+            if (knownScan != null && adapter != null && Build.VERSION.SDK_INT >= 21
+                    && adapter.getBluetoothLeScanner() != null) {
+                adapter.getBluetoothLeScanner().stopScan((android.bluetooth.le.ScanCallback) knownScan);
+            }
+        } catch (Throwable ignored) {
+        }
+        knownScan = null;
+    }
+
+    /** Only the known scales, by address, in hardware: the others are not even heard. False = could not start. */
+    boolean startKnownScan() {
+        try {
+            android.bluetooth.le.BluetoothLeScanner sc = adapter.getBluetoothLeScanner();
+            org.json.JSONArray k = ScaleStore.known(app);
+            List<android.bluetooth.le.ScanFilter> f = new ArrayList<android.bluetooth.le.ScanFilter>();
+            StringBuilder macs = new StringBuilder();
+            for (int i = 0; i < k.length(); i++) {
+                String m = k.optJSONObject(i) != null ? k.optJSONObject(i).optString("mac") : "";
+                if (BluetoothAdapter.checkBluetoothAddress(m.toUpperCase(Locale.ROOT))) {
+                    f.add(new android.bluetooth.le.ScanFilter.Builder().setDeviceAddress(m.toUpperCase(Locale.ROOT))
+                            .build());
+                    macs.append(' ').append(m);
+                }
+            }
+            if (sc == null || f.isEmpty()) {
+                return false;
+            }
+            KnownScan cb = new KnownScan(this);
+            sc.startScan(f, new android.bluetooth.le.ScanSettings.Builder()
+                    .setScanMode(android.bluetooth.le.ScanSettings.SCAN_MODE_LOW_LATENCY).build(), cb);
+            knownScan = cb;
+            log("listening for the known scale(s):" + macs);
+            return true;
+        } catch (Throwable t) {
+            log("known scan: " + t);
+            return false;
+        }
+    }
+
+    /** The wide search for any scale (the trainer opened the list, or the known ones stayed silent). */
+    public void widen() {
+        if (wide || closed) {
+            return;
+        }
+        wide = true;
+        log("wide search");
+        if (gatt == null) {
+            startScan();
+        }
     }
 
     /** The scale: the address it had last time, its FFB0 service in the advert, or a scale-like name (either family). */
@@ -346,8 +430,8 @@ public final class ScaleLink {
             lefuAuthFlag.put(mac.toUpperCase(Locale.ROOT), la);
         }
         String saved = ScaleStore.mac(app);
-        if (mac.equalsIgnoreCase(saved)) {
-            // the saved scale connects at once — still read a Senssun XS advert, so an unnamed Senssun stays Senssun
+        if (mac.equalsIgnoreCase(saved) || known(mac)) {
+            // a known scale connects at once — still read a Senssun XS advert, so an unnamed Senssun stays Senssun
             int[] sx = ScaleSenssun.xsAdvert(adv, mac);
             if (sx != null) {
                 xsSeen.put(mac.toUpperCase(Locale.ROOT), sx);
@@ -358,7 +442,7 @@ public final class ScaleLink {
         if (until != null && System.currentTimeMillis() < until.longValue()) {
             return false;
         }
-        if (saved != null && saved.length() > 0 && rssi < OTHER_SCALE_RSSI) {
+        if ((saved != null && saved.length() > 0 || anyKnown()) && rssi < OTHER_SCALE_RSSI) {
             return false;         // the client's scale is known: a far one (the neighbour's, another room) is not it
         }
         if (advertisesFfb0(adv)) {
@@ -563,9 +647,9 @@ public final class ScaleLink {
             Seen seen = nearby.get(mac);
             name = seen != null ? seen.name : null;     // the advert's name: the GATT cache can be empty
         }
-        boolean savedHere = mac.equalsIgnoreCase(ScaleStore.mac(app));
+        boolean savedHere = mac.equalsIgnoreCase(ScaleStore.mac(app)) || known(mac);
         boolean named = looksLikeScale(name) || ScaleSenssun.looksLike(name) || ScaleLefu.looksLike(name)
-                || mac.equalsIgnoreCase(ScaleStore.mac(app));
+                || savedHere;
         // Lefu Torre (Webber PS577 / CF577, Unique Health): FFF0 with FFF1 + FFF2 + FFF3 — before Senssun, whose layout
         // A is FFF0 / FFF1 / FFF2 too. Only on proof: a Lefu model name, or the saved scale already known as Lefu. Not
         // a generic "scale" name, and a Senssun name always stays Senssun. The xs advert does not decide here:
@@ -579,9 +663,12 @@ public final class ScaleLink {
                 && notifies(lf.getCharacteristic(ScaleLefu.F1)) && writable(lf.getCharacteristic(ScaleLefu.F2))
                 && notifies(lf.getCharacteristic(ScaleLefu.F2)) && notifies(lf.getCharacteristic(ScaleLefu.F3));
         if (lefuGatt && !ScaleSenssun.looksLike(name) && (ScaleLefu.looksLike(name)
-                || savedHere && ScaleStore.kind(app) == 'L' || lefuProps && named)) {
+                || savedHere && (ScaleStore.knownKind(app, mac) == 'L'
+                || mac.equalsIgnoreCase(ScaleStore.mac(app)) && ScaleStore.kind(app) == 'L') || lefuProps && named)) {
             Integer v = lefuVariant.get(mac.toUpperCase(Locale.ROOT));
-            lefu.product = v != null ? v.intValue() : savedHere ? ScaleStore.lefuProduct(app) : 1;
+            org.json.JSONObject kn = ScaleStore.knownOf(app, mac);
+            lefu.product = v != null ? v.intValue() : kn != null ? kn.optInt("lfp", 1)
+                    : savedHere ? ScaleStore.lefuProduct(app) : 1;
             xs = null;
             ScaleStore.setMac(app, mac);
             ScaleStore.setKind(app, 'L', lefu.product);
@@ -623,7 +710,7 @@ public final class ScaleLink {
             return;
         }
         if (named) {
-            ScaleStore.setMac(app, mac);
+            // an unknown protocol is captured, not remembered: it must not take the known scale's place
             gen = 'X';
             log("gen X: unknown scale protocol, capturing " + name + " " + mac);
             logServices(g);
@@ -1244,6 +1331,19 @@ public final class ScaleLink {
         results++;
         gotResult = true;
         log("result " + results + ": " + r.weightKg + " kg, z20 " + java.util.Arrays.toString(r.z20));
+        if (gatt != null && gen != 'X') {
+            try {
+                String mac = gatt.getDevice().getAddress();
+                Seen seen = mac != null ? nearby.get(mac) : null;
+                String name = seen != null ? seen.name : null;
+                if (name == null) {
+                    name = gatt.getDevice().getName();
+                }
+                ScaleStore.remember(app, mac, gen, gen == 'L' ? lefu.product : 0, name);
+                wide = false;     // known now: the next listen on this page is for it first
+            } catch (Throwable ignored) {
+            }
+        }
         setState(DONE);
         listener.onResult(r);
     }
@@ -1395,6 +1495,53 @@ public final class ScaleLink {
         }
     }
 
+    static final class KnownScan extends android.bluetooth.le.ScanCallback {
+        final ScaleLink link;
+
+        KnownScan(ScaleLink link) {
+            this.link = link;
+        }
+
+        @Override
+        public void onScanResult(int callbackType, android.bluetooth.le.ScanResult res) {
+            try {
+                BluetoothDevice device = res.getDevice();
+                byte[] adv = res.getScanRecord() != null ? res.getScanRecord().getBytes() : new byte[0];
+                if (device != null) {
+                    link.saw(device, res.getRssi(), adv);
+                }
+                if (device != null && link.isScale(device, adv, res.getRssi())) {
+                    link.main.post(new Found(link, device));
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+
+        @Override
+        public void onScanFailed(int errorCode) {
+            ScaleLink.log("known scan failed " + errorCode);
+            link.main.post(new Widen(link, -1));
+        }
+    }
+
+    /** The known-only window is over (or the filtered scan failed): search wide. */
+    static final class Widen implements Runnable {
+        final ScaleLink link;
+        final int token;
+
+        Widen(ScaleLink link, int token) {
+            this.link = link;
+            this.token = token;
+        }
+
+        @Override
+        public void run() {
+            if (token < 0 || token == link.widenToken) {
+                link.widen();
+            }
+        }
+    }
+
     static final class Found implements Runnable {
         final ScaleLink link;
         final BluetoothDevice device;
@@ -1516,7 +1663,7 @@ public final class ScaleLink {
 
     /** A device that did not let us connect: skipped for a while — unless it is the saved scale. */
     void skip(String mac, String why) {
-        if (mac == null || mac.equalsIgnoreCase(ScaleStore.mac(app))) {
+        if (mac == null || mac.equalsIgnoreCase(ScaleStore.mac(app)) || known(mac)) {
             return;
         }
         backoff.put(mac, Long.valueOf(System.currentTimeMillis() + BACKOFF_MS));

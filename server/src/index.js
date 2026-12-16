@@ -36,6 +36,7 @@ import { putClients, pullClients, CLIENT_MAX_BYTES, CLIENTS_PUSH_MAX } from './c
 import {
   validMeasure, putMeasures, measuresJson, findBodyCard, MEASURE_MAX_BYTES, MEASURES_PUSH_MAX,
 } from './measures.js';
+import { validReport, putReport, dropReport, reportAt, getReport, REPORT_CSP, REPORT_MAX_CHARS, noReportPage } from './bodyreport.js';
 import {
   studioCode, isStudioCode, cleanProfile, publicProfile, allowHit,
   PROFILE_MAX_BYTES, INBOX_KEEP_SEC, INBOX_MAX_PER_STUDIO, INBOX_BATCH, INBOX_TOKEN_MAX_AGE_SEC,
@@ -124,12 +125,18 @@ export default {
       if (path === '/v1/measures' && request.method === 'POST') {
         return handleMeasuresPut(request, env);
       }
+      if (path === '/v1/measures/report' && request.method === 'POST') {
+        return handleReportPut(request, env);
+      }
       if (path.startsWith('/v1/history/')) {
         if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
         if (request.method === 'GET') return handleHistory(request, env, ctx, path.slice('/v1/history/'.length));
       }
       if (path.startsWith('/r/') && request.method === 'GET') {
         return serveReport(path.slice(3));
+      }
+      if (path.startsWith('/b/') && request.method === 'GET') {
+        return serveBodyReport(request, env, path.slice(3));
       }
       if (path.startsWith('/c/') && request.method === 'GET') {
         return serveCard(request, env, ctx, path.slice(3));
@@ -824,6 +831,9 @@ async function handleMeasuresPut(request, env) {
   if (!act || act.status !== 'active') return err('revoked', 'Device removed');
 
   await putMeasures(env.DB, licId, clientKey, items, now());
+  for (const m of items) {
+    if (m.del) { try { await dropReport(env.DB, licId, clientKey, m.t); } catch { /* table not migrated yet */ } }
+  }
   const card = await env.DB.prepare('SELECT id FROM client_cards WHERE license_id = ? AND client_key = ?')
     .bind(licId, clientKey).first();
   if (card) {
@@ -831,6 +841,60 @@ async function handleMeasuresPut(request, env) {
     try { await caches.default.delete(new Request(`${base}/v1/history/${card.id}`)); } catch { /* no cache API */ }
   }
   return json({ ok: true, n: items.length });
+}
+
+/** POST {token, device_id, client_key, t, html} → {ok}. The detailed body analysis of the latest weigh-in. */
+async function handleReportPut(request, env) {
+  const body = await readJsonBody(request, REPORT_MAX_CHARS * 3 + 4096);
+  if (!body) return err('unknown', 'Invalid JSON body');
+  const deviceId = normDevice(body.device_id);
+  const tokenBody = parseTokenBody(body.token);
+  const licId = tokenBody?.lic;
+  if (!licId || !deviceId || normDevice(tokenBody.dev) !== deviceId) return err('unknown', 'Invalid token');
+  if (!(await verifyToken(env.LICENSE_PRIVATE_KEY, body.token))) return err('unknown', 'Invalid token');
+  const clientKey = normClientKey(body.client_key);
+  if (!clientKey) return err('bad_request', 'client_key');
+  const bad = validReport(body.t, body.html);
+  if (bad) return err('bad_request', 'report: ' + bad);
+  if (!allowHit(`breport:dev:${deviceId}`, LIMITS.reportPerMinutePerDevice, 60, now())) {
+    return json({ ok: false, error: 'rate_limit', message: 'Too many reports' }, 429);
+  }
+  const lic = await env.DB.prepare('SELECT * FROM licenses WHERE id = ?').bind(licId).first();
+  if (!lic || lic.status === 'disabled' || lic.status === 'revoked') return err('revoked', 'License revoked');
+  if (lic.expires_at && lic.expires_at < now()) return err('expired', 'License expired');
+  const act = await env.DB.prepare(
+    'SELECT status FROM activations WHERE license_id = ? AND device_id = ?',
+  ).bind(licId, deviceId).first();
+  if (!act || act.status !== 'active') return err('revoked', 'Device removed');
+
+  await putReport(env.DB, licId, clientKey, body.t, body.html, now());
+  const card = await env.DB.prepare('SELECT id FROM client_cards WHERE license_id = ? AND client_key = ?')
+    .bind(licId, clientKey).first();
+  if (card) {
+    const base = (env.PUBLIC_URL || new URL(request.url).origin).replace(/\/+$/, '');
+    try { await caches.default.delete(new Request(`${base}/v1/history/${card.id}`)); } catch { /* no cache API */ }
+  }
+  return json({ ok: true });
+}
+
+/** The client's detailed body analysis, by their card id (no script runs in it). */
+async function serveBodyReport(request, env, id) {
+  const headers = {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': 'private, max-age=60',
+    'Content-Security-Policy': REPORT_CSP,
+    'X-Robots-Tag': 'noindex, nofollow',
+    'Referrer-Policy': 'no-referrer',
+  };
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (!allowHit(`history:ip:${ip}`, LIMITS.historyPerMinutePerIp, 60, now())) return new Response('rate limit', { status: 429 });
+  if (!isCardId(id)) return new Response(cardGonePage(), { status: 404, headers });
+  const card = await env.DB.prepare('SELECT license_id, client_key, expires_at FROM client_cards WHERE id = ?').bind(id).first();
+  if (!card || card.expires_at < now()) return new Response(cardGonePage(), { status: 404, headers });
+  let row = null;
+  try { row = await getReport(env.DB, card.license_id, card.client_key); } catch { /* table not migrated yet */ }
+  if (!row) return new Response(noReportPage(), { status: 404, headers });
+  return new Response(row.html, { headers });
 }
 
 const HISTORY_CACHE_SEC = 300;
@@ -865,7 +929,9 @@ async function handleHistory(request, env, ctx, cid) {
   // the scale's measurements ride along (the card's "Тяло" block): one more indexed read, same cache
   let bodyJson = '[]';
   try { bodyJson = await measuresJson(env.DB, card.license_id, card.client_key); } catch { /* table not migrated yet */ }
-  const body = hist.slice(0, -1) + ',"body":' + bodyJson + '}';
+  let rep = 0;
+  try { rep = await reportAt(env.DB, card.license_id, card.client_key); } catch { /* table not migrated yet */ }
+  const body = hist.slice(0, -1) + ',"body":' + bodyJson + ',"bodyReport":' + rep + '}';
   if (cache && ctx) {
     ctx.waitUntil(cache.put(key, new Response(body, {
       headers: { ...JSON_HEADERS, 'Cache-Control': `public, max-age=${HISTORY_CACHE_SEC}` },

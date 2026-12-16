@@ -275,7 +275,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 885
+    .line 900
     :try_start_1
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
@@ -291,16 +291,16 @@
 
     move-result-object v1
 
-    .line 886
+    .line 901
     iget v0, v1, Landroid/content/pm/PackageInfo;->versionCode:I
     :try_end_10
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_10} :catch_11
 
-    .line 888
+    .line 903
     :goto_10
     return v0
 
-    .line 887
+    .line 902
     :catch_11
     move-exception v1
 
@@ -349,7 +349,7 @@
     .registers 4
 
     .prologue
-    .line 894
+    .line 909
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
@@ -365,20 +365,20 @@
 
     move-result-object v0
 
-    .line 895
+    .line 910
     iget-object v0, v0, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
     :try_end_f
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_f} :catch_10
 
-    .line 897
+    .line 912
     :goto_f
     return-object v0
 
-    .line 896
+    .line 911
     :catch_10
     move-exception v0
 
-    .line 897
+    .line 912
     const-string v0, ""
 
     goto :goto_f
@@ -693,7 +693,7 @@
     .registers 4
 
     .prologue
-    .line 810
+    .line 825
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -748,7 +748,7 @@
 
     move-result-object v1
 
-    .line 811
+    .line 826
     invoke-static {v1}, Lcom/isaigu/gymapp/widget/XemsLicenseToken;->quote(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -775,7 +775,7 @@
 
     move-result-object v0
 
-    .line 813
+    .line 828
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->appVersion(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v1
@@ -794,7 +794,7 @@
 
     move-result-object v0
 
-    .line 814
+    .line 829
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->appCode(Landroid/content/Context;)I
 
     move-result v1
@@ -809,7 +809,7 @@
 
     move-result-object v1
 
-    .line 815
+    .line 830
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLang;->isBg()Z
 
     move-result v0
@@ -833,7 +833,7 @@
 
     move-result-object v0
 
-    .line 816
+    .line 831
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->isSetupMode()Z
 
     move-result v1
@@ -842,7 +842,7 @@
 
     move-result-object v1
 
-    .line 817
+    .line 832
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->setupDoneUntold()Z
 
     move-result v0
@@ -862,7 +862,7 @@
 
     move-result-object v0
 
-    .line 818
+    .line 833
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->pairedSuits(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v1
@@ -875,16 +875,16 @@
 
     move-result-object v0
 
-    .line 810
+    .line 825
     return-object v0
 
-    .line 815
+    .line 830
     :cond_af
     const-string v0, "en"
 
     goto :goto_7a
 
-    .line 817
+    .line 832
     :cond_b2
     const-string v0, ""
 
@@ -1053,7 +1053,7 @@
     .end annotation
 
     .prologue
-    .line 843
+    .line 858
     const-string v0, "GET"
 
     const/4 v1, 0x0
@@ -1071,12 +1071,12 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 902
+    .line 917
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 903
+    .line 918
     array-length v3, p0
 
     move v0, v1
@@ -1086,7 +1086,7 @@
 
     aget-byte v4, p0, v0
 
-    .line 904
+    .line 919
     const-string v5, "%02x"
 
     const/4 v6, 0x1
@@ -1107,12 +1107,12 @@
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 903
+    .line 918
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_8
 
-    .line 906
+    .line 921
     :cond_23
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -1130,7 +1130,7 @@
     .end annotation
 
     .prologue
-    .line 847
+    .line 862
     const/16 v0, 0x2710
 
     invoke-static {p0, p1, p2, v0}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->http(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;
@@ -1151,12 +1151,12 @@
     .prologue
     const/4 v4, 0x0
 
-    .line 851
+    .line 866
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->server()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 852
+    .line 867
     :goto_5
     const-string v1, "/"
 
@@ -1166,7 +1166,7 @@
 
     if-eqz v1, :cond_18
 
-    .line 853
+    .line 868
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v1
@@ -1179,7 +1179,7 @@
 
     goto :goto_5
 
-    .line 855
+    .line 870
     :cond_18
     new-instance v1, Ljava/net/URL;
 
@@ -1207,10 +1207,10 @@
 
     check-cast v0, Ljava/net/HttpURLConnection;
 
-    .line 856
+    .line 871
     invoke-virtual {v0, p0}, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V
 
-    .line 857
+    .line 872
     const/16 v1, 0x2710
 
     invoke-static {v1, p3}, Ljava/lang/Math;->min(II)I
@@ -1219,44 +1219,44 @@
 
     invoke-virtual {v0, v1}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    .line 858
+    .line 873
     invoke-virtual {v0, p3}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    .line 859
+    .line 874
     const-string v1, "Accept"
 
     const-string v2, "application/json"
 
     invoke-virtual {v0, v1, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 860
+    .line 875
     const-string v1, "User-Agent"
 
     const-string v2, "XEMS-Android"
 
     invoke-virtual {v0, v1, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 861
+    .line 876
     if-eqz p2, :cond_6e
 
-    .line 862
+    .line 877
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Ljava/net/HttpURLConnection;->setDoOutput(Z)V
 
-    .line 863
+    .line 878
     const-string v1, "Content-Type"
 
     const-string v2, "application/json; charset=utf-8"
 
     invoke-virtual {v0, v1, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 864
+    .line 879
     invoke-virtual {v0}, Ljava/net/HttpURLConnection;->getOutputStream()Ljava/io/OutputStream;
 
     move-result-object v1
 
-    .line 865
+    .line 880
     const-string v2, "UTF-8"
 
     invoke-virtual {p2, v2}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
@@ -1265,16 +1265,16 @@
 
     invoke-virtual {v1, v2}, Ljava/io/OutputStream;->write([B)V
 
-    .line 866
+    .line 881
     invoke-virtual {v1}, Ljava/io/OutputStream;->close()V
 
-    .line 868
+    .line 883
     :cond_6e
     invoke-virtual {v0}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v1
 
-    .line 869
+    .line 884
     const/16 v2, 0x190
 
     if-ge v1, v2, :cond_95
@@ -1283,11 +1283,11 @@
 
     move-result-object v0
 
-    .line 870
+    .line 885
     :goto_7a
     if-nez v0, :cond_9a
 
-    .line 871
+    .line 886
     new-instance v0, Ljava/lang/Exception;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -1312,7 +1312,7 @@
 
     throw v0
 
-    .line 869
+    .line 884
     :cond_95
     invoke-virtual {v0}, Ljava/net/HttpURLConnection;->getErrorStream()Ljava/io/InputStream;
 
@@ -1320,18 +1320,18 @@
 
     goto :goto_7a
 
-    .line 873
+    .line 888
     :cond_9a
     new-instance v1, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v1}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 874
+    .line 889
     const/16 v2, 0x2000
 
     new-array v2, v2, [B
 
-    .line 876
+    .line 891
     :goto_a3
     invoke-virtual {v0, v2}, Ljava/io/InputStream;->read([B)I
 
@@ -1339,16 +1339,16 @@
 
     if-lez v3, :cond_ad
 
-    .line 877
+    .line 892
     invoke-virtual {v1, v2, v4, v3}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 
     goto :goto_a3
 
-    .line 879
+    .line 894
     :cond_ad
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
 
-    .line 880
+    .line 895
     new-instance v0, Ljava/lang/String;
 
     invoke-virtual {v1}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
@@ -1989,14 +1989,14 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 823
+    .line 838
     new-instance v1, Ljava/lang/StringBuilder;
 
     const-string v2, "["
 
     invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    .line 825
+    .line 840
     :try_start_8
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
@@ -2006,7 +2006,7 @@
 
     const/4 v4, 0x0
 
-    .line 826
+    .line 841
     invoke-virtual {v2, v3, v4}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
 
     move-result-object v2
@@ -2015,12 +2015,12 @@
 
     const-string v4, ""
 
-    .line 827
+    .line 842
     invoke-interface {v2, v3, v4}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 828
+    .line 843
     const-string v3, ","
 
     invoke-virtual {v2, v3}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -2034,7 +2034,7 @@
 
     aget-object v4, v2, v0
 
-    .line 829
+    .line 844
     invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v5
@@ -2045,7 +2045,7 @@
 
     if-lez v5, :cond_47
 
-    .line 830
+    .line 845
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->length()I
 
     move-result v5
@@ -2054,12 +2054,12 @@
 
     if-le v5, v6, :cond_3c
 
-    .line 831
+    .line 846
     const/16 v5, 0x2c
 
     invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 833
+    .line 848
     :cond_3c
     invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -2073,17 +2073,17 @@
     :try_end_47
     .catch Ljava/lang/Throwable; {:try_start_8 .. :try_end_47} :catch_4a
 
-    .line 828
+    .line 843
     :cond_47
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_22
 
-    .line 836
+    .line 851
     :catch_4a
     move-exception v0
 
-    .line 838
+    .line 853
     :cond_4b
     const/16 v0, 0x5d
 
@@ -2102,14 +2102,14 @@
     .registers 5
 
     .prologue
-    .line 910
+    .line 925
     if-nez p0, :cond_3
 
-    .line 919
+    .line 934
     :goto_2
     return-void
 
-    .line 913
+    .line 928
     :cond_3
     sget-object v0, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->main:Landroid/os/Handler;
 
@@ -2120,6 +2120,193 @@
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
     goto :goto_2
+.end method
+
+.method public static postBodyReport(Landroid/content/Context;Ljava/lang/String;JLjava/lang/String;)V
+    .registers 9
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .prologue
+    .line 808
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->token()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 809
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->serverConfigured()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_12
+
+    if-eqz v0, :cond_12
+
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    if-nez v1, :cond_1a
+
+    .line 810
+    :cond_12
+    new-instance v0, Ljava/lang/IllegalStateException;
+
+    const-string v1, "no license server"
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    .line 812
+    :cond_1a
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "{"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->common(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, ",\"token\":"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsLicenseToken;->quote(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, ",\"client_key\":"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    .line 813
+    invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsLicenseToken;->quote(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, ",\"t\":"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p2, p3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, ",\"html\":"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    .line 814
+    invoke-static {p4}, Lcom/isaigu/gymapp/widget/XemsLicenseToken;->quote(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "}"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 815
+    const-string v1, "POST"
+
+    const-string v2, "/v1/measures/report"
+
+    invoke-static {v1, v2, v0}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->http(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsLicenseToken;->parseFlat(Ljava/lang/String;)Ljava/util/Map;
+
+    move-result-object v0
+
+    .line 816
+    sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    const-string v2, "ok"
+
+    invoke-interface {v0, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_a4
+
+    .line 817
+    new-instance v1, Ljava/lang/Exception;
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "report: "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, "error"
+
+    invoke-interface {v0, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {v1, v0}, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
+
+    throw v1
+
+    .line 819
+    :cond_a4
+    return-void
 .end method
 
 .method public static postBrief(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
@@ -3005,14 +3192,14 @@
     .registers 5
 
     .prologue
-    .line 922
+    .line 937
     if-nez p0, :cond_3
 
-    .line 931
+    .line 946
     :goto_2
     return-void
 
-    .line 925
+    .line 940
     :cond_3
     sget-object v0, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->main:Landroid/os/Handler;
 

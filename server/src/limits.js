@@ -23,6 +23,7 @@ export const LIMITS = {
   activityPerMinutePerStudio: 60,
   sessionPerMinutePerDevice: 20,
   measuresPerMinutePerDevice: 20,
+  reportPerMinutePerDevice: 20,
   clientsPerMinutePerDevice: 20,
   historyPerMinutePerIp: 60,
   rateLimitRetentionSec: 7 * 86400,

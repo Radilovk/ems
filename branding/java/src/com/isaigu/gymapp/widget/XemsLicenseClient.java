@@ -803,6 +803,21 @@ public final class XemsLicenseClient {
         }
     }
 
+    /** The detailed body analysis of the newest weigh-in (an HTML page, no script) → POST /v1/measures/report. */
+    public static void postBodyReport(Context c, String clientKey, long t, String html) throws Exception {
+        String token = XemsLicense.token();
+        if (!serverConfigured() || token == null || token.length() == 0) {
+            throw new IllegalStateException("no license server");
+        }
+        String body = "{" + common(c) + ",\"token\":" + XemsLicenseToken.quote(token)
+                + ",\"client_key\":" + XemsLicenseToken.quote(clientKey) + ",\"t\":" + t
+                + ",\"html\":" + XemsLicenseToken.quote(html) + "}";
+        Map<String, Object> r = XemsLicenseToken.parseFlat(http("POST", "/v1/measures/report", body));
+        if (!Boolean.TRUE.equals(r.get("ok"))) {
+            throw new Exception("report: " + r.get("error"));
+        }
+    }
+
     // ================================================================ plumbing
 
     /** Fields every request carries (the server's input data). */

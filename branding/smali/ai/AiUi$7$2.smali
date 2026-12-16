@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 751
+    .line 755
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/AiUi$7$2;->this$0:Lcom/isaigu/gymapp/ai/AiUi$7;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,18 +40,18 @@
     .registers 3
 
     .prologue
-    .line 754
+    .line 758
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiSession;->getRestHr()Lcom/isaigu/gymapp/ai/AiRestHr;
 
     move-result-object v0
 
-    .line 755
+    .line 759
     if-eqz v0, :cond_9
 
-    .line 756
+    .line 760
     invoke-virtual {v0}, Lcom/isaigu/gymapp/ai/AiRestHr;->acceptUnstable()V
 
-    .line 758
+    .line 762
     :cond_9
     return-void
 .end method

@@ -76,6 +76,9 @@ public final class AiModel {
         public java.util.Set<String> cond = new java.util.HashSet<String>();
         /** How the client is today (AiPersonal.TODAY): never blocks, quietly softens the session. */
         public java.util.Set<String> today = new java.util.HashSet<String>();
+        /** Today from the client's phone (AiProfile.phoneHints / phoneLine): pre-marks "Как е днес" at setup. */
+        public java.util.Set<String> phoneHints = new java.util.HashSet<String>();
+        public String phoneLine = "";
         /** Scale (fresh measurement), &lt; 0 = not measured: lean mass and skeletal muscle (kg). */
         public double leanKg = -1;
         public double skeletalKg = -1;

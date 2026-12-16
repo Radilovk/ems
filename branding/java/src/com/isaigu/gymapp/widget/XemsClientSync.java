@@ -153,7 +153,7 @@ public final class XemsClientSync {
                 long since = prefs(app).getLong("since", 0);
                 String body = "{\"token\":" + XemsLicenseToken.quote(token)
                         + ",\"device_id\":" + XemsLicenseToken.quote(XemsLicense.deviceId())
-                        + ",\"since\":" + since + XemsDossier.pullField() + "}";
+                        + ",\"since\":" + since + XemsDossier.pullField() + XemsPhoneActivity.pullField(app) + "}";
                 JSONObject r = new JSONObject(XemsLicenseClient.http("POST", "/v1/inbox", body));
                 if (!r.optBoolean("ok")) {
                     return;
@@ -162,6 +162,13 @@ public final class XemsClientSync {
                 prefs(app).edit().putLong("okAt", System.currentTimeMillis()).apply();
                 if (items != null && items.length() > 0) {
                     H.post(new Merge(items, r.optBoolean("more")));
+                }
+                JSONArray act = r.optJSONArray("activity");
+                if (act != null && act.length() > 0) {
+                    XemsPhoneActivity.apply(app, act);        // the clients' phones before the training (prefs only)
+                    if (act.length() >= 100) {
+                        H.post(new Again());                  // a full batch (a tablet long off): the rest now
+                    }
                 }
                 if (r.has("clients")) {
                     H.post(new Dossiers(r));                  // the studio's clients changed on other tablets
@@ -174,6 +181,14 @@ public final class XemsClientSync {
                     H.postDelayed(new Tick0(), gapMs);     // an event came while this pull ran
                 }
             }
+        }
+    }
+
+    static final class Again implements Runnable {
+        @Override
+        public void run() {
+            lastPoll = 0;
+            poke();
         }
     }
 

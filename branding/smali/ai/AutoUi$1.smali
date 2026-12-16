@@ -23,7 +23,7 @@
     .registers 3
 
     .prologue
-    .line 2276
+    .line 2280
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoModel$Goal;->values()[Lcom/isaigu/gymapp/ai/AutoModel$Goal;
 
     move-result-object v0

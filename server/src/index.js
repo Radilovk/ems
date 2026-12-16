@@ -40,6 +40,7 @@ import {
   studioCode, isStudioCode, cleanProfile, publicProfile, allowHit,
   PROFILE_MAX_BYTES, INBOX_KEEP_SEC, INBOX_MAX_PER_STUDIO, INBOX_BATCH, INBOX_TOKEN_MAX_AGE_SEC,
 } from './profile.js';
+import { ACTIVITY_MAX_BYTES, ACTIVITY_KEEP_SEC, ACTIVITY_BATCH, cleanActivity, todayHints, isDay } from './activity.js';
 import {
   now, normKey, normDevice, normMacList, parseMacList,
   parseTokenBody, parseTokenLic, isHttpsUrl,
@@ -143,6 +144,9 @@ export default {
       }
       if (path === '/v1/clients' && request.method === 'POST') {
         return handleClientsPut(request, env);
+      }
+      if (path === '/v1/activity' && request.method === 'POST') {
+        return handleActivityPut(request, env);
       }
       if (path === '/v1/inbox' && request.method === 'POST') {
         return handleInbox(request, env);
@@ -994,6 +998,19 @@ async function handleInbox(request, env) {
   ).bind(licId, Math.max(since, ts - INBOX_KEEP_SEC), INBOX_BATCH).all();
   const items = (results || []).map((r) => ({ k: r.pkey, t: r.updated_at, p: JSON.parse(r.data) }));
   const out = { ok: true, items, more: items.length === INBOX_BATCH };
+  // the phone's activity before a training rides on the same request too (src/activity.js; the tablet sends its cursor)
+  if (body.activity && typeof body.activity === 'object') {
+    const aSince = Number.isInteger(body.activity.since) && body.activity.since > 0 ? body.activity.since : 0;
+    const { results: acts } = await env.DB.prepare(
+      `SELECT ek, pk, day, data, checkin, updated_at FROM client_activity
+       WHERE license_id = ? AND updated_at > ? ORDER BY updated_at ASC, day = 'forget' DESC LIMIT ?`,
+    ).bind(licId, Math.max(aSince, ts - ACTIVITY_KEEP_SEC), ACTIVITY_BATCH).all();
+    out.activity = (acts || []).map((r) => {
+      if (r.day === 'forget') return { ek: r.ek, pk: r.pk, t: r.updated_at, forget: true };
+      const a = JSON.parse(r.data);
+      return { ek: r.ek, pk: r.pk, day: r.day, t: r.updated_at, checkin: r.checkin || 0, a, hints: todayHints(a, ts * 1000) };
+    });
+  }
   // the studio's client dossiers changed by other tablets ride on the same request (the tablet sends its cursor)
   if (body.clients && typeof body.clients === 'object') {
     const c = await pullClients(env.DB, licId, body.clients.since, body.clients.after);
@@ -1002,6 +1019,50 @@ async function handleInbox(request, env) {
     out.clients_more = c.more;
   }
   return json(out);
+}
+
+/**
+ * POST {studio, ek, pk, day, data, checkin} from the booking server (aidiet) when a client's phone sent its activity
+ * (src/activity.js) — or {studio, ek, pk, forget: true} when the client stopped it / deleted their data.
+ * One row per client and day, replaced; rows older than 3 days go with the next write.
+ */
+async function handleActivityPut(request, env) {
+  const ts = now();
+  const body = await readJsonBody(request, ACTIVITY_MAX_BYTES);
+  if (!body || !isStudioCode(body.studio)) return err('bad_request', 'studio');
+  const ek = lookupHash(body.ek) || '';
+  const pk = lookupHash(body.pk) || '';
+  if (!ek && !pk) return err('bad_request', 'ek / pk');
+  if (!allowHit(`activity:studio:${body.studio}`, LIMITS.activityPerMinutePerStudio, 60, ts)) {
+    return json({ ok: false, error: 'rate_limit' }, 429);
+  }
+  const lic = await env.DB.prepare('SELECT id, status, expires_at FROM licenses WHERE studio_code = ?').bind(body.studio).first();
+  if (!lic || lic.status !== 'active' || (lic.expires_at && lic.expires_at < ts)) {
+    return json({ ok: false, error: 'unknown_studio' }, 404);
+  }
+  if (body.forget === true) {
+    // the days go; a "forget" row (day = 'forget') tells the tablets that already took them to drop theirs too
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM client_activity WHERE license_id = ? AND ((? != \'\' AND ek = ?) OR (? != \'\' AND pk = ?))')
+        .bind(lic.id, ek, ek, pk, pk),
+      env.DB.prepare(
+        `INSERT INTO client_activity (license_id, ek, pk, day, data, checkin, updated_at) VALUES (?, ?, ?, 'forget', '{}', 0, ?)`,
+      ).bind(lic.id, ek, pk, ts),
+    ]);
+    return json({ ok: true });
+  }
+  if (!isDay(body.day)) return err('bad_request', 'day');
+  const data = cleanActivity(body.data);
+  if (!data) return err('bad_request', 'data');
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO client_activity (license_id, ek, pk, day, data, checkin, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT (license_id, ek, pk, day) DO UPDATE SET data = excluded.data,
+         checkin = MAX(client_activity.checkin, excluded.checkin), updated_at = excluded.updated_at`,
+    ).bind(lic.id, ek, pk, body.day, JSON.stringify(data), body.checkin === true ? ts : 0, ts),
+    env.DB.prepare('DELETE FROM client_activity WHERE license_id = ? AND updated_at < ?').bind(lic.id, ts - ACTIVITY_KEEP_SEC),
+  ]);
+  return json({ ok: true });
 }
 
 /** POST {token, device_id, clients:[…]} — the tablet's changed clients (only on a change). → {ok, ids:[{key, cid}]} */

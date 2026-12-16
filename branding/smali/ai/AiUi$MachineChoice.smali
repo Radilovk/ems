@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 951
+    .line 955
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 952
+    .line 956
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/AiUi$MachineChoice;->c:Landroid/content/Context;
 
-    .line 953
+    .line 957
     return-void
 .end method
 
@@ -44,7 +44,7 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 957
+    .line 961
     iget-object v2, p0, Lcom/isaigu/gymapp/ai/AiUi$MachineChoice;->c:Landroid/content/Context;
 
     if-nez p1, :cond_d
@@ -54,14 +54,14 @@
     :goto_6
     invoke-static {v2, v0}, Lcom/isaigu/gymapp/ai/AutoHistory;->setCardioMachine(Landroid/content/Context;Z)V
 
-    .line 958
+    .line 962
     # invokes: Lcom/isaigu/gymapp/ai/AiUi;->go(I)V
     invoke-static {v1}, Lcom/isaigu/gymapp/ai/AiUi;->access$400(I)V
 
-    .line 959
+    .line 963
     return-void
 
-    .line 957
+    .line 961
     :cond_d
     const/4 v0, 0x0
 

@@ -171,6 +171,7 @@ final class AiUi {
             healthOk = false;
             healthOpen = false;                        // contraindications belong to the registration, not here
             AiSession.getInput().today.clear();        // how the client is today: asked fresh each time
+            AiSession.getInput().today.addAll(AiSession.getInput().phoneHints);  // …from the client's phone, to confirm
             // the band connects now: the resting HR is measured while the goal and client are answered
             if (AiSession.isBandConfigured(activity) && !AiSession.isBandStreaming()) {
                 AiSession.acquireBand(activity);
@@ -597,6 +598,9 @@ final class AiUi {
 
         // How the client is today: one tap each, never stops the session — the plan quietly adapts (AiPersonal)
         col.addView(todayRow(a, in.today, in.sex, in.age, in.cond), matchWrap(a, 14));
+        if (in.phoneLine != null && in.phoneLine.length() > 0) {      // the client's phone (XemsPhoneActivity)
+            col.addView(text(a, in.phoneLine, 13, AiViews.MUTED, false), matchWrap(a, 6));
+        }
         if (in.age < 18) {
             col.addView(banner(a, AiViews.DANGER, AiText.t("AI сесията е само за пълнолетни.",
                     "AI sessions are for adults only.")), matchWrap(a, 14));

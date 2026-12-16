@@ -31,7 +31,7 @@
     .end annotation
 
     .prologue
-    .line 1210
+    .line 1214
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/AiUi$12;->val$e:Lcom/isaigu/gymapp/ai/AiEngine;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,7 +45,7 @@
     .registers 3
 
     .prologue
-    .line 1213
+    .line 1217
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AiUi$12;->val$e:Lcom/isaigu/gymapp/ai/AiEngine;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/ai/AiEngine;->isActivePauseOn()Z
@@ -59,10 +59,10 @@
     :goto_9
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/AiSession;->setActivePause(Z)V
 
-    .line 1214
+    .line 1218
     return-void
 
-    .line 1213
+    .line 1217
     :cond_d
     const/4 v0, 0x0
 

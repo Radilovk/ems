@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 741
+    .line 745
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/AiUi$7$1;->this$0:Lcom/isaigu/gymapp/ai/AiUi$7;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,13 +40,13 @@
     .registers 3
 
     .prologue
-    .line 744
+    .line 748
     invoke-static {p1}, Lcom/isaigu/gymapp/ai/AiSession;->activityOf(Landroid/view/View;)Landroid/app/Activity;
 
     move-result-object v0
 
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/AiSession;->reconnectBand(Landroid/app/Activity;)V
 
-    .line 745
+    .line 749
     return-void
 .end method

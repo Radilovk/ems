@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 828
+    .line 832
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -36,7 +36,7 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 831
+    .line 835
     # getter for: Lcom/isaigu/gymapp/ai/AiUi;->dialog:Landroid/app/Dialog;
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiUi;->access$900()Landroid/app/Dialog;
 
@@ -62,11 +62,11 @@
 
     if-ne v0, v1, :cond_1a
 
-    .line 832
+    .line 836
     # invokes: Lcom/isaigu/gymapp/ai/AiUi;->go(I)V
     invoke-static {v1}, Lcom/isaigu/gymapp/ai/AiUi;->access$400(I)V
 
-    .line 834
+    .line 838
     :cond_1a
     return-void
 .end method

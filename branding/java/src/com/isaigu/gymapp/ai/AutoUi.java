@@ -150,6 +150,7 @@ public final class AutoUi {
             healthOk = true;                          // contraindications belong to the registration, not here
             healthOpen = false;
             in.today.clear();                         // how the client is today: asked fresh each time
+            in.today.addAll(in.phoneHints);           // …starting from what the client's phone says (trainer confirms)
             details = false;
             show(a, STEP_PROGRAM);
             return;
@@ -1003,6 +1004,9 @@ public final class AutoUi {
             }
         }
         body.addView(todayGrid, XemsUi.matchWrap(c, 6));
+        if (in.phoneLine != null && in.phoneLine.length() > 0) {      // the client's phone (XemsPhoneActivity)
+            body.addView(XemsUi.text(c, in.phoneLine, 13, XemsUi.MUTED, false), XemsUi.matchWrap(c, 6));
+        }
 
         boolean ready = pb == null;
         footer(c, p != null && p.asksFace ? AiText.t("Към лицето  ›", "To the face  ›")

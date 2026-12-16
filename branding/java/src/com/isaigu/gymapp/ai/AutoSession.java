@@ -382,6 +382,8 @@ public final class AutoSession {
                 }
                 r.input.focus = new java.util.HashSet<String>(p.focus);
                 r.input.cond = new java.util.HashSet<String>(p.cond);
+                r.input.phoneHints = new java.util.HashSet<String>(p.phoneHints);
+                r.input.phoneLine = p.phoneLine;
                 if (p.cond.contains("diastasis")) {
                     r.input.extra.diastasis = true;
                 }
@@ -444,6 +446,8 @@ public final class AutoSession {
         to.extra = from.extra;
         to.focus = from.focus;
         to.cond = from.cond;
+        to.phoneHints = from.phoneHints;
+        to.phoneLine = from.phoneLine;
     }
 
     /** Session options (program, intensity, …) from the wizard → every row. */

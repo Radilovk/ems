@@ -19,6 +19,8 @@ export const LIMITS = {
   cardFindPerMinutePerIp: 20,
   profilePerMinutePerIp: 10,
   inboxPerMinutePerDevice: 6,
+  // the phone's activity, forwarded by the booking server (one Cloudflare address for all): per studio, a few per training
+  activityPerMinutePerStudio: 60,
   sessionPerMinutePerDevice: 20,
   measuresPerMinutePerDevice: 20,
   clientsPerMinutePerDevice: 20,

@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 845
+    .line 849
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,20 +34,20 @@
     .registers 3
 
     .prologue
-    .line 848
+    .line 852
     const/4 v0, 0x0
 
     sput-boolean v0, Lcom/isaigu/gymapp/ai/AiUi;->noBand:Z
 
-    .line 849
+    .line 853
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiSession;->restartRestHr()V
 
-    .line 850
+    .line 854
     const/4 v0, 0x1
 
     # invokes: Lcom/isaigu/gymapp/ai/AiUi;->go(I)V
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/AiUi;->access$400(I)V
 
-    .line 851
+    .line 855
     return-void
 .end method

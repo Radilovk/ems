@@ -43,29 +43,29 @@
     .prologue
     const/4 v2, 0x1
 
-    .line 152
+    .line 155
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 157
+    .line 160
     const-wide v0, 0x3fb999999999999aL    # 0.1
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AutoModel$Window;->hzShare:D
 
-    .line 158
+    .line 161
     iput v2, p0, Lcom/isaigu/gymapp/ai/AutoModel$Window;->onMinus:I
 
-    .line 159
+    .line 162
     iput v2, p0, Lcom/isaigu/gymapp/ai/AutoModel$Window;->onPlus:I
 
-    .line 160
+    .line 163
     iput v2, p0, Lcom/isaigu/gymapp/ai/AutoModel$Window;->offMinus:I
 
-    .line 161
+    .line 164
     const/4 v0, 0x2
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoModel$Window;->offPlus:I
 
-    .line 162
+    .line 165
     const/16 v0, 0x32
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoModel$Window;->pwDelta:I
@@ -77,7 +77,7 @@
     .registers 1
 
     .prologue
-    .line 165
+    .line 168
     new-instance v0, Lcom/isaigu/gymapp/ai/AutoModel$Window;
 
     invoke-direct {v0}, Lcom/isaigu/gymapp/ai/AutoModel$Window;-><init>()V
@@ -91,23 +91,23 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 169
+    .line 172
     new-instance v0, Lcom/isaigu/gymapp/ai/AutoModel$Window;
 
     invoke-direct {v0}, Lcom/isaigu/gymapp/ai/AutoModel$Window;-><init>()V
 
-    .line 170
+    .line 173
     iput-boolean v1, v0, Lcom/isaigu/gymapp/ai/AutoModel$Window;->hz:Z
 
-    .line 171
+    .line 174
     iput-boolean v1, v0, Lcom/isaigu/gymapp/ai/AutoModel$Window;->on:Z
 
-    .line 172
+    .line 175
     iput-boolean v1, v0, Lcom/isaigu/gymapp/ai/AutoModel$Window;->off:Z
 
-    .line 173
+    .line 176
     iput-boolean v1, v0, Lcom/isaigu/gymapp/ai/AutoModel$Window;->pw:Z
 
-    .line 174
+    .line 177
     return-object v0
 .end method

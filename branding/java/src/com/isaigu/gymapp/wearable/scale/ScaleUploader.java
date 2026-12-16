@@ -97,6 +97,54 @@ public final class ScaleUploader {
                 break;
             }
         }
+        report(c, p, cid, userId, male, age, heightCm);
+    }
+
+    /** The detailed page's version: a change of the page's content sends the newest weigh-in's page again. */
+    static final String REPORT = "rep";
+    static final int REPORT_V = 1;
+
+    /**
+     * The detailed body analysis of the newest weigh-in — the same page the summary shares as "Подробен", without
+     * the figure's picture and the raw readings (impedances) — to the server, once per weigh-in. The XB-Studio app
+     * shows it in "Моите цели и план" → "Телесен анализ". A failure is tried again with the next upload.
+     */
+    static void report(Context c, SharedPreferences p, String cid, long userId, boolean male, int age, int heightCm) {
+        try {
+            JSONArray hist = ScaleStore.list(c, userId);
+            int at = -1;
+            for (int i = hist.length() - 1; i >= 0; i--) {
+                JSONObject m = hist.optJSONObject(i);
+                if (m != null && m.has("fat")) {
+                    at = i;
+                    break;
+                }
+            }
+            if (at < 0) {
+                return;
+            }
+            long t = hist.optJSONObject(at).optLong("t");
+            String key = t + ":" + REPORT_V + ":" + (com.isaigu.gymapp.widget.XemsLang.isBg() ? "bg" : "en");
+            if (key.equals(p.getString(REPORT + userId, ""))) {
+                return;
+            }
+            String html = ScaleShare.page("", hist, at, male, age, heightCm, null, true);
+            int a = html.indexOf("<script");
+            while (a >= 0) {
+                int b = html.indexOf("</script>", a);
+                if (b < 0) {
+                    html = html.substring(0, a);
+                    break;
+                }
+                html = html.substring(0, a) + html.substring(b + 9);
+                a = html.indexOf("<script");
+            }
+            com.isaigu.gymapp.widget.XemsLicenseClient.postBodyReport(c, cid, t, html);
+            p.edit().putString(REPORT + userId, key).apply();
+            WearableBleDiagLog.log("scale", "report " + userId + " " + html.length() + " chars");
+        } catch (Throwable e) {
+            WearableBleDiagLog.log("scale", "report: " + e);
+        }
     }
 
     /** One request of unsent weigh-ins; false when there was nothing left. */

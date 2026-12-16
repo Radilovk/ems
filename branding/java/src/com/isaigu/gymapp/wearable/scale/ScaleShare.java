@@ -144,7 +144,7 @@ public final class ScaleShare {
         StringBuilder h = new StringBuilder(32 * 1024);
         h.append("<!doctype html><html lang=").append(bg ? "bg" : "en").append("><head><meta charset=utf-8>")
                 .append("<meta name=viewport content=\"width=device-width,initial-scale=1\"><title>")
-                .append(esc(tr("Анализ на тялото", "Body analysis"))).append(" · ").append(esc(name)).append("</title><style>")
+                .append(esc(tr("Анализ на тялото", "Body analysis"))).append(name.length() > 0 ? " · " + esc(name) : "").append("</title><style>")
                 .append(":root{--bg:#121212;--card:#1e1e1e;--t:#e8e8e8;--m:#9ca3af;--s:#2a2a2a}")
                 .append("@media (prefers-color-scheme:light){:root{--bg:#f4f5f7;--card:#fff;--t:#111827;--m:#6b7280;--s:#eef0f3}}")
                 .append("*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 system-ui,")
@@ -184,7 +184,7 @@ public final class ScaleShare {
                 .append("border-top:1px solid var(--s);font-weight:700}")
                 .append("footer{color:var(--m);font-size:12px;text-align:center;margin:18px 0}</style></head><body><main>");
         // header
-        h.append("<h1>").append(esc(name)).append("</h1><div style=\"color:var(--m)\">")
+        h.append("<h1>").append(esc(name.length() > 0 ? name : tr("Телесен анализ", "Body analysis"))).append("</h1><div style=\"color:var(--m)\">")
                 .append(esc((male ? tr("Мъж", "Male") : tr("Жена", "Female")) + " · " + age + tr(" г.", " y") + " · "
                         + heightCm + tr(" см", " cm") + " · " + num(m.optDouble("w"), 1) + tr(" кг", " kg") + " · "
                         + new SimpleDateFormat("d.MM.yyyy", Locale.US).format(new Date(m.optLong("t")))))

@@ -12,6 +12,11 @@ import java.util.Locale;
 public final class VrCheer {
     public static final int BISCUIT = 45;          // kcal, one plain biscuit
     public static final int STEP = 135;            // kcal: ¼ of a 100 g chocolate bar ≈ ½ slice of pizza
+    /**
+     * Owner 2026-12-16: off for now — without the game's own data (a Meta Store game, no HR band) the kcal of the
+     * movement are a guess, so nothing is shown in front of the client's eyes. The engine stays, ready to switch on.
+     */
+    public static final boolean NOTES_ON = false;
     public static final long MIN_GAP_MS = 60_000L;
     public static final long WALK_GAP_MS = 300_000L;
     /** The session is over when the kcal stop rising for this long. */
@@ -188,6 +193,7 @@ public final class VrCheer {
     }
 
     private static void show(String s) {
+        if (!NOTES_ON) return;
         if (s == null || !VrHeadset.INSTANCE.linked()) return;
         lastText = s;
         lastAtMs = System.currentTimeMillis();

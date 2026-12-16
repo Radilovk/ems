@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 195
+    .line 203
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,7 +34,7 @@
     .registers 11
 
     .prologue
-    .line 198
+    .line 206
     :goto_0
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCheer;->thread:Ljava/lang/Thread;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCheer;->access$100()Ljava/lang/Thread;
@@ -47,21 +47,21 @@
 
     if-ne v0, v1, :cond_45
 
-    .line 200
+    .line 208
     :try_start_a
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrHeadset;->INSTANCE:Lcom/isaigu/gymapp/wearable/vr/VrHeadset;
 
-    .line 201
+    .line 209
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/vr/VrHeadset;->linked()Z
 
     move-result v8
 
-    .line 202
+    .line 210
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v2
 
-    .line 203
+    .line 211
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/vr/VrHeadset;->playing()Ljava/lang/String;
 
     move-result-object v0
@@ -81,15 +81,15 @@
 
     sput-wide v0, Lcom/isaigu/gymapp/ai/AiEnergy;->vrMet:D
 
-    .line 204
+    .line 212
     sput-wide v2, Lcom/isaigu/gymapp/ai/AiEnergy;->vrMetAtMs:J
 
-    .line 205
+    .line 213
     invoke-static {}, Lcom/isaigu/gymapp/wearable/HrGuard;->liveKcal()D
 
     move-result-wide v4
 
-    .line 207
+    .line 215
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCheer;->CORE:Lcom/isaigu/gymapp/wearable/vr/VrCheer$Core;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCheer;->access$200()Lcom/isaigu/gymapp/wearable/vr/VrCheer$Core;
 
@@ -99,7 +99,7 @@
     :try_end_30
     .catch Ljava/lang/Throwable; {:try_start_a .. :try_end_30} :catch_4b
 
-    .line 208
+    .line 216
     :try_start_30
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrCheer;->CORE:Lcom/isaigu/gymapp/wearable/vr/VrCheer$Core;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCheer;->access$200()Lcom/isaigu/gymapp/wearable/vr/VrCheer$Core;
@@ -112,19 +112,19 @@
 
     move-result-object v0
 
-    .line 209
+    .line 217
     monitor-exit v9
     :try_end_3b
     .catchall {:try_start_30 .. :try_end_3b} :catchall_48
 
-    .line 210
+    .line 218
     :try_start_3b
     # invokes: Lcom/isaigu/gymapp/wearable/vr/VrCheer;->show(Ljava/lang/String;)V
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/vr/VrCheer;->access$300(Ljava/lang/String;)V
     :try_end_3e
     .catch Ljava/lang/Throwable; {:try_start_3b .. :try_end_3e} :catch_4b
 
-    .line 215
+    .line 223
     :goto_3e
     const-wide/16 v0, 0x3e8
 
@@ -135,21 +135,21 @@
 
     goto :goto_0
 
-    .line 216
+    .line 224
     :catch_44
     move-exception v0
 
-    .line 220
+    .line 228
     :cond_45
     return-void
 
-    .line 203
+    .line 211
     :cond_46
     const/4 v0, 0x0
 
     goto :goto_1f
 
-    .line 209
+    .line 217
     :catchall_48
     move-exception v0
 
@@ -163,11 +163,11 @@
     :try_end_4b
     .catch Ljava/lang/Throwable; {:try_start_4a .. :try_end_4b} :catch_4b
 
-    .line 211
+    .line 219
     :catch_4b
     move-exception v0
 
-    .line 212
+    .line 220
     const-string v1, "VrCheer.tick"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V

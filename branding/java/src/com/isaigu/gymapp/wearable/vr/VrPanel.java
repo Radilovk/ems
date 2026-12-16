@@ -282,7 +282,7 @@ public final class VrPanel {
             long min = (System.currentTimeMillis() - VrCheer.lastAtMs()) / 60000L;
             extra = (extra.isEmpty() ? "" : extra + "\n") + "💬 " + note + "  · " + (min < 1 ? tr("сега", "now")
                     : tr("преди " + min + " мин", min + " min ago"));
-        } else if (on) {
+        } else if (on && VrCheer.NOTES_ON) {
             extra = (extra.isEmpty() ? "" : extra + "\n") + tr("💬 Насърчаване в очилата — само, докато костюмът работи",
                     "💬 Encouraging notes in the headset — by themselves while the suit runs");
         }

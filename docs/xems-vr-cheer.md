@@ -1,5 +1,10 @@
 # VR cheer — encouraging notes in the headset during any game (spec, owner 2026-12)
 
+**Status (1.1.669-ai, owner 2026-12-16): the notes are OFF (`VrCheer.NOTES_ON = false`).** Without the game's own data
+(a Meta Store game such as a tennis sim, no HR band) the movement's kcal are a guess, so nothing is shown in front of
+the client's eyes for now. Still on: starting games from the tablet, what plays, the measured movement in the energy.
+Ways back on: a per-game MET table from published VR measurements, the HR band, the motion module (docs/xems-motion.md).
+
 Owner: the client in the Quest (EMS suit + the game's movement) gets short encouraging notes he understands at once —
 **kcal with a sweet in brackets** (owner 2026-12-16: grams of fat are too small to encourage). Only encouragement, never a warning or "less than last time". With or without the HR band.
 

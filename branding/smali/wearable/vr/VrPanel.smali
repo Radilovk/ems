@@ -2610,7 +2610,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1d2
+    if-eqz v0, :cond_19d
 
     :goto_14b
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setVisibility(I)V
@@ -2705,68 +2705,13 @@
     :cond_19a
     if-eqz v5, :cond_13e
 
-    .line 286
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v4
-
-    if-eqz v4, :cond_1be
-
-    const-string v0, ""
-
-    :goto_1a9
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v1, "\ud83d\udcac \u041d\u0430\u0441\u044a\u0440\u0447\u0430\u0432\u0430\u043d\u0435 \u0432 \u043e\u0447\u0438\u043b\u0430\u0442\u0430 \u2014 \u0441\u0430\u043c\u043e, \u0434\u043e\u043a\u0430\u0442\u043e \u043a\u043e\u0441\u0442\u044e\u043c\u044a\u0442 \u0440\u0430\u0431\u043e\u0442\u0438"
-
-    const-string v4, "\ud83d\udcac Encouraging notes in the headset \u2014 by themselves while the suit runs"
-
-    invoke-static {v1, v4}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
     goto :goto_13e
 
-    :cond_1be
-    new-instance v4, Ljava/lang/StringBuilder;
-
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v4, "\n"
-
-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    goto :goto_1a9
-
-    :cond_1d2
+    :cond_19d
     move v3, v2
 
     .line 290
-    goto/16 :goto_14b
+    goto :goto_14b
 .end method
 
 .method private static refreshNow()V

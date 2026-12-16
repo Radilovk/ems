@@ -42,7 +42,15 @@
 
 .field public static final SM_REF_KG:D = 28.5
 
+.field public static final VR_STALE_MS:J = 0x1388L
+
 .field public static volatile exerciseMet:D
+
+.field public static volatile lastWeightKg:D
+
+.field public static volatile vrMet:D
+
+.field public static volatile vrMetAtMs:J
 
 
 # instance fields
@@ -139,7 +147,7 @@
     .registers 12
 
     .prologue
-    .line 149
+    .line 169
     const/16 v2, 0x46
 
     const/16 v3, 0xb4
@@ -156,7 +164,7 @@
 
     invoke-direct/range {v1 .. v10}, Lcom/isaigu/gymapp/ai/AiEnergy;-><init>(IIDDDZ)V
 
-    .line 150
+    .line 170
     return-void
 .end method
 
@@ -164,7 +172,7 @@
     .registers 14
 
     .prologue
-    .line 153
+    .line 173
     const-wide v4, 0x4052c00000000000L    # 75.0
 
     const-wide/high16 v6, 0x400c000000000000L    # 3.5
@@ -181,7 +189,7 @@
 
     invoke-direct/range {v1 .. v10}, Lcom/isaigu/gymapp/ai/AiEnergy;-><init>(IIDDDZ)V
 
-    .line 154
+    .line 174
     return-void
 .end method
 
@@ -189,25 +197,25 @@
     .registers 15
 
     .prologue
-    .line 157
+    .line 177
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 120
+    .line 140
     const-wide/high16 v0, 0x3ff0000000000000L    # 1.0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->muscleScale:D
 
-    .line 144
+    .line 164
     const-wide/high16 v0, -0x4010000000000000L    # -1.0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->lastVo2:D
 
-    .line 145
+    .line 165
     const-wide/16 v0, -0x1
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->lastMs:J
 
-    .line 158
+    .line 178
     const-wide/high16 v0, 0x403e000000000000L    # 30.0
 
     cmpl-double v0, p3, v0
@@ -223,16 +231,16 @@
     :goto_1e
     iput-wide p3, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->weightKg:D
 
-    .line 159
+    .line 179
     iput-wide p5, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->vo2rest:D
 
-    .line 160
+    .line 180
     iput-wide p7, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->vo2maxPopulation:D
 
-    .line 161
+    .line 181
     iput-boolean p9, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->hrRatioValid:Z
 
-    .line 162
+    .line 182
     const-wide v0, 0x3fd6147ae147ae14L    # 0.345
 
     iget-wide v2, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->weightKg:D
@@ -245,13 +253,13 @@
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->muscleScale:D
 
-    .line 163
+    .line 183
     invoke-virtual {p0, p1, p2}, Lcom/isaigu/gymapp/ai/AiEnergy;->setHeart(II)V
 
-    .line 164
+    .line 184
     return-void
 
-    .line 158
+    .line 178
     :cond_3a
     const-wide p3, 0x4052c00000000000L    # 75.0
 
@@ -318,7 +326,7 @@
     .registers 6
 
     .prologue
-    .line 313
+    .line 334
     const/4 v0, 0x0
 
     invoke-static {p0, p1, p2, v0}, Lcom/isaigu/gymapp/ai/AiEnergy;->evokedVo2(Lcom/isaigu/gymapp/ai/AiEnergy$Stim;D[D)D
@@ -332,21 +340,21 @@
     .registers 23
 
     .prologue
-    .line 318
+    .line 339
     if-nez p0, :cond_5
 
-    .line 319
+    .line 340
     const-wide/16 v2, 0x0
 
-    .line 341
+    .line 362
     :goto_4
     return-wide v2
 
-    .line 321
+    .line 342
     :cond_5
     const-wide/16 v4, 0x0
 
-    .line 322
+    .line 343
     const/4 v2, 0x0
 
     :goto_8
@@ -356,7 +364,7 @@
 
     if-ge v2, v3, :cond_10d
 
-    .line 323
+    .line 344
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lcom/isaigu/gymapp/ai/AiEnergy$Stim;->disabled:[Z
@@ -379,13 +387,13 @@
 
     if-eqz v3, :cond_25
 
-    .line 322
+    .line 343
     :goto_22
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_8
 
-    .line 326
+    .line 347
     :cond_25
     move-object/from16 v0, p0
 
@@ -410,7 +418,7 @@
     :goto_38
     int-to-double v6, v3
 
-    .line 327
+    .line 348
     :goto_39
     const-wide/high16 v8, 0x4059000000000000L    # 100.0
 
@@ -431,7 +439,7 @@
     :goto_48
     mul-double v10, v8, v6
 
-    .line 328
+    .line 349
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lcom/isaigu/gymapp/ai/AiEnergy$Stim;->toleratedCharge:[D
@@ -452,11 +460,11 @@
 
     aget-wide v6, v3, v2
 
-    .line 329
+    .line 350
     :goto_5d
     const-wide/16 v8, 0x0
 
-    .line 330
+    .line 351
     move-object/from16 v0, p0
 
     iget-wide v12, v0, Lcom/isaigu/gymapp/ai/AiEnergy$Stim;->onShare:D
@@ -473,7 +481,7 @@
 
     if-lez v3, :cond_97
 
-    .line 331
+    .line 352
     move-object/from16 v0, p0
 
     iget-wide v12, v0, Lcom/isaigu/gymapp/ai/AiEnergy$Stim;->strengthPct:D
@@ -496,7 +504,7 @@
 
     mul-double/2addr v12, v14
 
-    .line 332
+    .line 353
     move-object/from16 v0, p0
 
     iget-wide v14, v0, Lcom/isaigu/gymapp/ai/AiEnergy$Stim;->onShare:D
@@ -519,7 +527,7 @@
 
     add-double/2addr v8, v12
 
-    .line 334
+    .line 355
     :cond_97
     move-object/from16 v0, p0
 
@@ -537,7 +545,7 @@
 
     if-lez v3, :cond_ce
 
-    .line 335
+    .line 356
     move-object/from16 v0, p0
 
     iget-wide v12, v0, Lcom/isaigu/gymapp/ai/AiEnergy$Stim;->pauseStrengthPct:D
@@ -560,7 +568,7 @@
 
     mul-double/2addr v10, v12
 
-    .line 336
+    .line 357
     move-object/from16 v0, p0
 
     iget-wide v12, v0, Lcom/isaigu/gymapp/ai/AiEnergy$Stim;->pauseShare:D
@@ -583,7 +591,7 @@
 
     add-double/2addr v8, v6
 
-    .line 338
+    .line 359
     :cond_ce
     if-eqz p3, :cond_10a
 
@@ -603,7 +611,7 @@
 
     aget-wide v6, p3, v2
 
-    .line 339
+    .line 360
     :goto_df
     sget-object v3, Lcom/isaigu/gymapp/ai/AiEnergy;->CH_MASS:[D
 
@@ -629,7 +637,7 @@
 
     goto/16 :goto_22
 
-    .line 326
+    .line 347
     :cond_f5
     const/4 v3, 0x0
 
@@ -640,7 +648,7 @@
 
     goto/16 :goto_39
 
-    .line 327
+    .line 348
     :cond_fc
     move-object/from16 v0, p0
 
@@ -652,19 +660,19 @@
 
     goto/16 :goto_48
 
-    .line 328
+    .line 349
     :cond_106
     const-wide/16 v6, 0x0
 
     goto/16 :goto_5d
 
-    .line 338
+    .line 359
     :cond_10a
     const-wide/high16 v6, 0x3ff0000000000000L    # 1.0
 
     goto :goto_df
 
-    .line 341
+    .line 362
     :cond_10d
     const-wide v2, 0x408f400000000000L    # 1000.0
 
@@ -681,16 +689,16 @@
 
     const-wide/high16 v6, 0x3ff0000000000000L    # 1.0
 
-    .line 113
+    .line 133
     cmpg-double v2, p0, v6
 
     if-gtz v2, :cond_9
 
-    .line 117
+    .line 137
     :goto_8
     return-wide v0
 
-    .line 116
+    .line 136
     :cond_9
     invoke-static {v6, v7, p4, p5}, Ljava/lang/Math;->min(DD)D
 
@@ -700,7 +708,7 @@
 
     move-result-wide v0
 
-    .line 117
+    .line 137
     sub-double v2, p0, v6
 
     const-wide/high16 v4, 0x400c000000000000L    # 3.5
@@ -730,25 +738,25 @@
     .registers 11
 
     .prologue
-    .line 232
+    .line 252
     sget-object v0, Lcom/isaigu/gymapp/ai/AiModel$Fitness;->LOW:Lcom/isaigu/gymapp/ai/AiModel$Fitness;
 
     if-ne p0, v0, :cond_29
 
     const-wide/high16 v0, 0x4041000000000000L    # 34.0
 
-    .line 233
+    .line 253
     :goto_6
     sget-object v2, Lcom/isaigu/gymapp/ai/AiModel$Sex;->FEMALE:Lcom/isaigu/gymapp/ai/AiModel$Sex;
 
     if-ne p1, v2, :cond_10
 
-    .line 234
+    .line 254
     const-wide v2, 0x3fea8f5c28f5c28fL    # 0.83
 
     mul-double/2addr v0, v2
 
-    .line 236
+    .line 256
     :cond_10
     const-wide/high16 v2, 0x3ff0000000000000L    # 1.0
 
@@ -770,7 +778,7 @@
 
     mul-double/2addr v0, v2
 
-    .line 237
+    .line 257
     const-wide/high16 v2, 0x4030000000000000L    # 16.0
 
     invoke-static {v2, v3, v0, v1}, Ljava/lang/Math;->max(DD)D
@@ -779,7 +787,7 @@
 
     return-wide v0
 
-    .line 232
+    .line 252
     :cond_29
     sget-object v0, Lcom/isaigu/gymapp/ai/AiModel$Fitness;->HIGH:Lcom/isaigu/gymapp/ai/AiModel$Fitness;
 
@@ -799,7 +807,7 @@
     .registers 33
 
     .prologue
-    .line 174
+    .line 194
     const-wide/high16 v4, 0x403e000000000000L    # 30.0
 
     cmpl-double v4, p2, v4
@@ -814,13 +822,13 @@
 
     move-wide/from16 v6, p2
 
-    .line 175
+    .line 195
     :goto_11
     if-lez p1, :cond_4e
 
     move/from16 v5, p1
 
-    .line 176
+    .line 196
     :goto_15
     new-instance v19, Lcom/isaigu/gymapp/ai/AiEnergy;
 
@@ -855,7 +863,7 @@
 
     invoke-direct/range {v9 .. v18}, Lcom/isaigu/gymapp/ai/AiEnergy;-><init>(IIDDDZ)V
 
-    .line 178
+    .line 198
     move-object/from16 v0, p0
 
     move-wide/from16 v1, p7
@@ -868,29 +876,29 @@
 
     iput-wide v4, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->muscleScale:D
 
-    .line 179
+    .line 199
     move-object/from16 v0, p9
 
     move-object/from16 v1, v19
 
     iput-object v0, v1, Lcom/isaigu/gymapp/ai/AiEnergy;->chMuscle:[D
 
-    .line 180
+    .line 200
     return-object v19
 
-    .line 174
+    .line 194
     :cond_48
     const-wide v6, 0x4052c00000000000L    # 75.0
 
     goto :goto_11
 
-    .line 175
+    .line 195
     :cond_4e
     const/16 v5, 0x23
 
     goto :goto_15
 
-    .line 176
+    .line 196
     :cond_51
     const/16 v18, 0x0
 
@@ -901,7 +909,7 @@
     .registers 20
 
     .prologue
-    .line 184
+    .line 204
     move-object/from16 v0, p0
 
     iget-wide v2, v0, Lcom/isaigu/gymapp/ai/AiModel$SessionInput;->weightKg:D
@@ -926,7 +934,7 @@
 
     iget-wide v4, v0, Lcom/isaigu/gymapp/ai/AiModel$SessionInput;->weightKg:D
 
-    .line 185
+    .line 205
     :goto_1b
     move-object/from16 v0, p0
 
@@ -946,7 +954,7 @@
 
     move v10, v2
 
-    .line 186
+    .line 206
     :goto_2b
     if-eqz p1, :cond_91
 
@@ -960,7 +968,7 @@
 
     iget v8, v0, Lcom/isaigu/gymapp/ai/AiModel$Profile;->hrRest:I
 
-    .line 187
+    .line 207
     :goto_37
     if-eqz p1, :cond_93
 
@@ -974,7 +982,7 @@
 
     iget v9, v0, Lcom/isaigu/gymapp/ai/AiModel$Profile;->hrMax:I
 
-    .line 188
+    .line 208
     :goto_43
     new-instance v17, Lcom/isaigu/gymapp/ai/AiEnergy;
 
@@ -1006,7 +1014,7 @@
 
     iget v6, v0, Lcom/isaigu/gymapp/ai/AiModel$SessionInput;->age:I
 
-    .line 189
+    .line 209
     invoke-static {v2, v3, v6}, Lcom/isaigu/gymapp/ai/AiEnergy;->fitnessVo2max(Lcom/isaigu/gymapp/ai/AiModel$Fitness;Lcom/isaigu/gymapp/ai/AiModel$Sex;I)D
 
     move-result-wide v14
@@ -1022,7 +1030,7 @@
 
     invoke-direct/range {v7 .. v16}, Lcom/isaigu/gymapp/ai/AiEnergy;-><init>(IIDDDZ)V
 
-    .line 190
+    .line 210
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/AiModel$SessionInput;->sex:Lcom/isaigu/gymapp/ai/AiModel$Sex;
@@ -1039,7 +1047,7 @@
 
     iput-wide v2, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->muscleScale:D
 
-    .line 191
+    .line 211
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/AiModel$SessionInput;->chMuscle:[D
@@ -1048,16 +1056,16 @@
 
     iput-object v2, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->chMuscle:[D
 
-    .line 192
+    .line 212
     return-object v17
 
-    .line 184
+    .line 204
     :cond_88
     const-wide v4, 0x4052c00000000000L    # 75.0
 
     goto :goto_1b
 
-    .line 185
+    .line 205
     :cond_8e
     const/4 v2, 0x0
 
@@ -1065,13 +1073,13 @@
 
     goto :goto_2b
 
-    .line 186
+    .line 206
     :cond_91
     const/4 v8, -0x1
 
     goto :goto_37
 
-    .line 187
+    .line 207
     :cond_93
     move-object/from16 v0, p0
 
@@ -1087,7 +1095,7 @@
 
     goto :goto_43
 
-    .line 189
+    .line 209
     :cond_a0
     const/16 v16, 0x0
 
@@ -1098,7 +1106,7 @@
     .registers 7
 
     .prologue
-    .line 365
+    .line 386
     int-to-double v0, p0
 
     int-to-double v2, p0
@@ -1122,7 +1130,7 @@
     .prologue
     const-wide v6, 0x3fc3333333333333L    # 0.15
 
-    .line 360
+    .line 381
     const-wide/16 v0, 0x0
 
     const-wide/high16 v2, 0x3ff0000000000000L    # 1.0
@@ -1156,7 +1164,7 @@
     .registers 8
 
     .prologue
-    .line 370
+    .line 391
     const-wide/high16 v0, 0x3fe8000000000000L    # 0.75
 
     const-wide/high16 v2, 0x3fd0000000000000L    # 0.25
@@ -1165,7 +1173,7 @@
 
     add-double/2addr v0, v2
 
-    .line 371
+    .line 392
     const-wide v2, 0x4012be76c8b43958L    # 4.686
 
     const-wide v4, 0x3fe6666666666666L    # 0.7
@@ -1191,7 +1199,7 @@
     .prologue
     const-wide v2, 0x403c800000000000L    # 28.5
 
-    .line 200
+    .line 220
     const-wide/high16 v0, 0x4024000000000000L    # 10.0
 
     cmpl-double v0, p3, v0
@@ -1204,10 +1212,10 @@
 
     if-gtz v0, :cond_14
 
-    .line 201
+    .line 221
     div-double v0, p3, v2
 
-    .line 203
+    .line 223
     :goto_13
     return-wide v0
 
@@ -1237,28 +1245,28 @@
     .prologue
     const-wide/16 v0, 0x0
 
-    .line 349
+    .line 370
     cmpg-double v2, p0, v0
 
     if-gtz v2, :cond_7
 
-    .line 355
+    .line 376
     :goto_6
     return-wide v0
 
-    .line 352
+    .line 373
     :cond_7
     cmpl-double v2, p2, v0
 
     if-lez v2, :cond_31
 
-    .line 353
+    .line 374
     :goto_b
     const-wide v2, 0x3fa999999999999aL    # 0.05
 
     mul-double/2addr v2, p2
 
-    .line 354
+    .line 375
     const-wide v4, 0x3fe6666666666666L    # 0.7
 
     sub-double v6, p0, v2
@@ -1275,7 +1283,7 @@
 
     div-double v2, v4, v2
 
-    .line 355
+    .line 376
     const-wide/high16 v4, 0x3ff0000000000000L    # 1.0
 
     invoke-static {v4, v5, v2, v3}, Ljava/lang/Math;->min(DD)D
@@ -1291,7 +1299,7 @@
     :cond_31
     move-wide p2, p0
 
-    .line 352
+    .line 373
     goto :goto_b
 .end method
 
@@ -1303,12 +1311,12 @@
 
     const/16 v1, 0x1e
 
-    .line 221
+    .line 241
     sget-object v0, Lcom/isaigu/gymapp/ai/AiModel$Sex;->FEMALE:Lcom/isaigu/gymapp/ai/AiModel$Sex;
 
     if-ne p0, v0, :cond_55
 
-    .line 222
+    .line 242
     if-ge p1, v1, :cond_39
 
     const-wide v0, 0x402da2d0e5604189L    # 14.818
@@ -1319,7 +1327,7 @@
 
     add-double/2addr v0, v2
 
-    .line 226
+    .line 246
     :goto_16
     const-wide v2, 0x4096800000000000L    # 1440.0
 
@@ -1329,7 +1337,7 @@
 
     div-double/2addr v0, v2
 
-    .line 227
+    .line 247
     const-wide v2, 0x4002666666666666L    # 2.3
 
     const-wide/high16 v4, 0x4012000000000000L    # 4.5
@@ -1350,7 +1358,7 @@
 
     return-wide v0
 
-    .line 222
+    .line 242
     :cond_39
     if-ge p1, v2, :cond_48
 
@@ -1375,7 +1383,7 @@
 
     goto :goto_16
 
-    .line 224
+    .line 244
     :cond_55
     if-ge p1, v1, :cond_64
 
@@ -1418,7 +1426,7 @@
     .registers 14
 
     .prologue
-    .line 211
+    .line 231
     const-wide/high16 v0, 0x4034000000000000L    # 20.0
 
     cmpl-double v0, p4, v0
@@ -1437,7 +1445,7 @@
 
     if-ltz v0, :cond_41
 
-    .line 212
+    .line 232
     const-wide v0, 0x4077200000000000L    # 370.0
 
     const-wide v2, 0x403599999999999aL    # 21.6
@@ -1446,7 +1454,7 @@
 
     add-double/2addr v0, v2
 
-    .line 213
+    .line 233
     const-wide v2, 0x4002666666666666L    # 2.3
 
     const-wide/high16 v4, 0x4012000000000000L    # 4.5
@@ -1473,7 +1481,7 @@
 
     move-result-wide v0
 
-    .line 215
+    .line 235
     :goto_40
     return-wide v0
 
@@ -1485,13 +1493,65 @@
     goto :goto_40
 .end method
 
+.method static vrVo2(DJ)D
+    .registers 12
+
+    .prologue
+    const-wide/high16 v6, 0x3ff0000000000000L    # 1.0
+
+    .line 121
+    sget-wide v0, Lcom/isaigu/gymapp/ai/AiEnergy;->vrMet:D
+
+    .line 122
+    cmpg-double v2, v0, v6
+
+    if-lez v2, :cond_16
+
+    sget-wide v2, Lcom/isaigu/gymapp/ai/AiEnergy;->vrMetAtMs:J
+
+    sub-long v2, p2, v2
+
+    invoke-static {v2, v3}, Ljava/lang/Math;->abs(J)J
+
+    move-result-wide v2
+
+    const-wide/16 v4, 0x1388
+
+    cmp-long v2, v2, v4
+
+    if-lez v2, :cond_19
+
+    .line 123
+    :cond_16
+    const-wide/16 v0, 0x0
+
+    .line 125
+    :goto_18
+    return-wide v0
+
+    :cond_19
+    sub-double/2addr v0, v6
+
+    const-wide/high16 v2, 0x400c000000000000L    # 3.5
+
+    mul-double/2addr v0, v2
+
+    mul-double/2addr v0, p0
+
+    const-wide v2, 0x408f400000000000L    # 1000.0
+
+    div-double/2addr v0, v2
+
+    goto :goto_18
+.end method
+
 
 # virtual methods
 .method public closeEpoc()V
     .registers 7
 
     .prologue
-    .line 379
+    .line 400
     iget-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->lastVo2:D
 
     iget-wide v2, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->vo2rest:D
@@ -1500,7 +1560,7 @@
 
     if-lez v0, :cond_27
 
-    .line 380
+    .line 401
     iget-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->kcal:D
 
     iget-wide v2, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->lastVo2:D
@@ -1533,13 +1593,13 @@
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->kcal:D
 
-    .line 382
+    .line 403
     :cond_27
     const-wide/high16 v0, -0x4010000000000000L    # -1.0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->lastVo2:D
 
-    .line 383
+    .line 404
     iget-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->kcal:D
 
     iget-wide v2, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->glyDebtL:D
@@ -1552,12 +1612,12 @@
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->kcal:D
 
-    .line 384
+    .line 405
     const-wide/16 v0, 0x0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->glyDebtL:D
 
-    .line 385
+    .line 406
     return-void
 .end method
 
@@ -1565,7 +1625,7 @@
     .registers 7
 
     .prologue
-    .line 394
+    .line 415
     const-wide/16 v0, 0x0
 
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AiEnergy;->getKcal()D
@@ -1587,7 +1647,7 @@
     .registers 5
 
     .prologue
-    .line 389
+    .line 410
     iget-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->glyDebtL:D
 
     const-wide/high16 v2, 0x4014000000000000L    # 5.0
@@ -1601,7 +1661,7 @@
     .registers 7
 
     .prologue
-    .line 402
+    .line 423
     iget-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->kcal:D
 
     iget-wide v2, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->glyDebtL:D
@@ -1619,7 +1679,7 @@
     .registers 3
 
     .prologue
-    .line 407
+    .line 428
     iget-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->kcalEms:D
 
     return-wide v0
@@ -1629,7 +1689,7 @@
     .registers 3
 
     .prologue
-    .line 412
+    .line 433
     iget-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->kcalEmsModel:D
 
     return-wide v0
@@ -1639,7 +1699,7 @@
     .registers 3
 
     .prologue
-    .line 416
+    .line 437
     iget-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->muscleScale:D
 
     return-wide v0
@@ -1649,7 +1709,7 @@
     .registers 3
 
     .prologue
-    .line 420
+    .line 441
     iget-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->vo2max:D
 
     return-wide v0
@@ -1659,7 +1719,7 @@
     .registers 3
 
     .prologue
-    .line 398
+    .line 419
     iget-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->vo2rest:D
 
     return-wide v0
@@ -1669,7 +1729,7 @@
     .registers 3
 
     .prologue
-    .line 424
+    .line 445
     iget-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->weightKg:D
 
     return-wide v0
@@ -1681,32 +1741,32 @@
     .prologue
     const-wide/16 v0, 0x0
 
-    .line 254
+    .line 274
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->kcal:D
 
-    .line 255
+    .line 275
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->kcalRest:D
 
-    .line 256
+    .line 276
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->kcalEms:D
 
-    .line 257
+    .line 277
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->kcalEmsModel:D
 
-    .line 258
+    .line 278
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->glyDebtL:D
 
-    .line 259
+    .line 279
     const-wide/high16 v0, -0x4010000000000000L    # -1.0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->lastVo2:D
 
-    .line 260
+    .line 280
     const-wide/16 v0, -0x1
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->lastMs:J
 
-    .line 261
+    .line 281
     return-void
 .end method
 
@@ -1716,7 +1776,7 @@
     .prologue
     const-wide/high16 v8, 0x3fe0000000000000L    # 0.5
 
-    .line 241
+    .line 261
     const/16 v0, 0x23
 
     if-lt p1, v0, :cond_4e
@@ -1727,14 +1787,14 @@
 
     const/4 v0, 0x1
 
-    .line 242
+    .line 262
     :goto_b
     if-eqz v0, :cond_50
 
     :goto_d
     iput p1, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->hrRest:I
 
-    .line 243
+    .line 263
     iget v1, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->hrRest:I
 
     add-int/lit8 v1, v1, 0x14
@@ -1744,14 +1804,14 @@
     :goto_15
     iput p2, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->hrMax:I
 
-    .line 244
+    .line 264
     if-eqz v0, :cond_56
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->hrRatioValid:Z
 
     if-eqz v0, :cond_56
 
-    .line 245
+    .line 265
     const-wide/high16 v0, 0x4032000000000000L    # 18.0
 
     const-wide v2, 0x4052c00000000000L    # 75.0
@@ -1778,7 +1838,7 @@
 
     move-result-wide v0
 
-    .line 246
+    .line 266
     mul-double/2addr v0, v8
 
     iget-wide v2, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->vo2maxPopulation:D
@@ -1789,7 +1849,7 @@
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->vo2max:D
 
-    .line 250
+    .line 270
     :goto_40
     iget-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->vo2max:D
 
@@ -1805,28 +1865,28 @@
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->vo2max:D
 
-    .line 251
+    .line 271
     return-void
 
-    .line 241
+    .line 261
     :cond_4e
     const/4 v0, 0x0
 
     goto :goto_b
 
-    .line 242
+    .line 262
     :cond_50
     const/16 p1, 0x46
 
     goto :goto_d
 
-    .line 243
+    .line 263
     :cond_53
     const/16 p2, 0xb4
 
     goto :goto_15
 
-    .line 248
+    .line 268
     :cond_56
     iget-wide v0, p0, Lcom/isaigu/gymapp/ai/AiEnergy;->vo2maxPopulation:D
 
@@ -1839,7 +1899,7 @@
     .registers 12
 
     .prologue
-    .line 265
+    .line 285
     const/4 v6, 0x0
 
     move-object v1, p0
@@ -1850,7 +1910,7 @@
 
     invoke-virtual/range {v1 .. v6}, Lcom/isaigu/gymapp/ai/AiEnergy;->tick(JDLcom/isaigu/gymapp/ai/AiEnergy$Stim;)V
 
-    .line 266
+    .line 286
     return-void
 .end method
 
@@ -1858,7 +1918,7 @@
     .registers 31
 
     .prologue
-    .line 275
+    .line 295
     move-object/from16 v0, p0
 
     iget-wide v4, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->lastMs:J
@@ -1869,19 +1929,19 @@
 
     if-gez v4, :cond_11
 
-    .line 276
+    .line 296
     move-wide/from16 v0, p1
 
     move-object/from16 v2, p0
 
     iput-wide v0, v2, Lcom/isaigu/gymapp/ai/AiEnergy;->lastMs:J
 
-    .line 305
+    .line 326
     :cond_10
     :goto_10
     return-void
 
-    .line 279
+    .line 299
     :cond_11
     const-wide/16 v4, 0x0
 
@@ -1907,19 +1967,19 @@
 
     div-double v10, v4, v6
 
-    .line 280
+    .line 300
     move-wide/from16 v0, p1
 
     move-object/from16 v2, p0
 
     iput-wide v0, v2, Lcom/isaigu/gymapp/ai/AiEnergy;->lastMs:J
 
-    .line 281
+    .line 301
     const-wide/16 v4, 0x0
 
     cmpl-double v4, p3, v4
 
-    if-lez v4, :cond_17d
+    if-lez v4, :cond_193
 
     move-object/from16 v0, p0
 
@@ -1943,7 +2003,7 @@
 
     div-double/2addr v4, v6
 
-    .line 282
+    .line 302
     :goto_49
     const-wide/16 v6, 0x0
 
@@ -1957,7 +2017,7 @@
 
     move-result-wide v12
 
-    .line 283
+    .line 303
     move-object/from16 v0, p0
 
     iget-wide v4, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->vo2rest:D
@@ -1972,7 +2032,7 @@
 
     div-double v14, v4, v6
 
-    .line 284
+    .line 304
     move-object/from16 v0, p0
 
     iget-wide v4, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->vo2rest:D
@@ -2001,10 +2061,10 @@
 
     div-double v16, v4, v6
 
-    .line 285
-    if-eqz p5, :cond_181
+    .line 305
+    if-eqz p5, :cond_197
 
-    .line 286
+    .line 306
     move-object/from16 v0, p0
 
     iget-wide v4, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->muscleScale:D
@@ -2013,7 +2073,7 @@
 
     iget-object v6, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->chMuscle:[D
 
-    .line 285
+    .line 305
     move-object/from16 v0, p5
 
     invoke-static {v0, v4, v5, v6}, Lcom/isaigu/gymapp/ai/AiEnergy;->evokedVo2(Lcom/isaigu/gymapp/ai/AiEnergy$Stim;D[D)D
@@ -2030,15 +2090,38 @@
 
     iget-wide v8, v0, Lcom/isaigu/gymapp/ai/AiEnergy$Stim;->onShare:D
 
-    .line 286
+    .line 306
     invoke-static/range {v4 .. v9}, Lcom/isaigu/gymapp/ai/AiEnergy;->exerciseVo2(DDD)D
+
+    move-result-wide v4
+
+    move-object/from16 v0, p0
+
+    iget-wide v6, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->weightKg:D
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v8
+
+    invoke-static {v6, v7, v8, v9}, Lcom/isaigu/gymapp/ai/AiEnergy;->vrVo2(DJ)D
+
+    move-result-wide v6
+
+    invoke-static {v4, v5, v6, v7}, Ljava/lang/Math;->max(DD)D
 
     move-result-wide v4
 
     add-double v4, v4, v18
 
-    .line 287
-    :goto_a0
+    .line 307
+    :goto_b0
+    move-object/from16 v0, p0
+
+    iget-wide v6, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->weightKg:D
+
+    sput-wide v6, Lcom/isaigu/gymapp/ai/AiEnergy;->lastWeightKg:D
+
+    .line 308
     add-double v6, v14, v4
 
     move-wide/from16 v0, v16
@@ -2047,7 +2130,7 @@
 
     move-result-wide v6
 
-    .line 289
+    .line 310
     sub-double v8, v6, v14
 
     const-wide v18, 0x3eb0c6f7a0b5ed8dL    # 1.0E-6
@@ -2088,7 +2171,7 @@
 
     move-result-wide v8
 
-    .line 290
+    .line 311
     const-wide/16 v12, 0x0
 
     const-wide/high16 v18, 0x3ff0000000000000L    # 1.0
@@ -2111,7 +2194,7 @@
 
     div-double/2addr v8, v12
 
-    .line 291
+    .line 312
     const-wide v12, 0x408f400000000000L    # 1000.0
 
     mul-double/2addr v12, v6
@@ -2128,7 +2211,7 @@
 
     iput-wide v12, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->lastVo2:D
 
-    .line 292
+    .line 313
     move-object/from16 v0, p0
 
     iget-wide v12, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->kcal:D
@@ -2143,7 +2226,7 @@
 
     iput-wide v6, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->kcal:D
 
-    .line 293
+    .line 314
     move-object/from16 v0, p0
 
     iget-wide v6, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->kcalRest:D
@@ -2164,7 +2247,7 @@
 
     iput-wide v6, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->kcalRest:D
 
-    .line 294
+    .line 315
     move-object/from16 v0, p0
 
     iget-wide v6, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->kcalEmsModel:D
@@ -2179,10 +2262,10 @@
 
     iput-wide v6, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->kcalEmsModel:D
 
-    .line 295
-    if-eqz p5, :cond_167
+    .line 316
+    if-eqz p5, :cond_17d
 
-    .line 297
+    .line 318
     move-object/from16 v0, p5
 
     iget-wide v6, v0, Lcom/isaigu/gymapp/ai/AiEnergy$Stim;->onShare:D
@@ -2191,20 +2274,20 @@
 
     cmpl-double v6, v6, v12
 
-    if-lez v6, :cond_185
+    if-lez v6, :cond_19b
 
     move-object/from16 v0, p5
 
     iget v6, v0, Lcom/isaigu/gymapp/ai/AiEnergy$Stim;->hz:I
 
-    if-lez v6, :cond_185
+    if-lez v6, :cond_19b
 
     move-object/from16 v0, p5
 
     iget v6, v0, Lcom/isaigu/gymapp/ai/AiEnergy$Stim;->hz:I
 
-    .line 298
-    :goto_13e
+    .line 319
+    :goto_154
     move-object/from16 v0, p0
 
     iget-wide v12, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->muscleScale:D
@@ -2219,12 +2302,12 @@
 
     move-result-wide v12
 
-    .line 299
+    .line 320
     invoke-static {v6}, Lcom/isaigu/gymapp/ai/AiEnergy;->glycolyticShare(I)D
 
     move-result-wide v6
 
-    .line 300
+    .line 321
     move-object/from16 v0, p0
 
     iget-wide v0, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->glyDebtL:D
@@ -2251,15 +2334,15 @@
 
     iput-wide v6, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->glyDebtL:D
 
-    .line 302
-    :cond_167
+    .line 323
+    :cond_17d
     add-double v6, v14, v4
 
     cmpl-double v6, v6, v16
 
     if-lez v6, :cond_10
 
-    .line 303
+    .line 324
     move-object/from16 v0, p0
 
     iget-wide v6, v0, Lcom/isaigu/gymapp/ai/AiEnergy;->kcalEms:D
@@ -2280,23 +2363,23 @@
 
     goto/16 :goto_10
 
-    .line 281
-    :cond_17d
+    .line 301
+    :cond_193
     const-wide/16 v4, 0x0
 
     goto/16 :goto_49
 
-    .line 286
-    :cond_181
+    .line 306
+    :cond_197
     const-wide/16 v4, 0x0
 
-    goto/16 :goto_a0
+    goto/16 :goto_b0
 
-    .line 297
-    :cond_185
+    .line 318
+    :cond_19b
     move-object/from16 v0, p5
 
     iget v6, v0, Lcom/isaigu/gymapp/ai/AiEnergy$Stim;->pauseHz:I
 
-    goto :goto_13e
+    goto :goto_154
 .end method

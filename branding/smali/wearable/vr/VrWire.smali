@@ -4,6 +4,12 @@
 
 
 # static fields
+.field public static final APP_HOME:I = 0x3
+
+.field public static final APP_LAUNCH:I = 0x2
+
+.field public static final APP_LIST:I = 0x1
+
 .field public static final CMD_FINISH:I = 0x4
 
 .field public static final CMD_LEVEL:I = 0x5
@@ -62,6 +68,14 @@
 
 .field public static final HF_PCM:I = 0x8
 
+.field public static final HS_LAUNCH:I = 0x1
+
+.field public static final HS_NOTES:I = 0x4
+
+.field public static final HS_USAGE:I = 0x2
+
+.field public static final LEN_APPCMD:I = 0xa0
+
 .field public static final LEN_AUDIO:I = 0x48
 
 .field public static final LEN_BUZZ:I = 0x24
@@ -73,6 +87,10 @@
 .field public static final LEN_HAPTIC:I = 0x28
 
 .field public static final LEN_HELLO:I = 0x78
+
+.field public static final LEN_NOTE:I = 0xa0
+
+.field public static final LEN_NOW:I = 0xa0
 
 .field public static final LEN_PONG:I = 0x28
 
@@ -104,7 +122,13 @@
 
 .field public static final ST_PAUSED:I = 0x4
 
+.field public static final TEXT_MAX:I = 0x80
+
 .field public static final T_ACK:I = 0x81
+
+.field public static final T_APPCMD:I = 0x87
+
+.field public static final T_APPS:I = 0xa
 
 .field public static final T_AUDIO:I = 0x9
 
@@ -117,6 +141,10 @@
 .field public static final T_HAPTIC:I = 0x1
 
 .field public static final T_HELLO:I = 0x3
+
+.field public static final T_NOTE:I = 0x86
+
+.field public static final T_NOW:I = 0xb
 
 .field public static final T_PING:I = 0x82
 

@@ -24,8 +24,25 @@ import java.util.List;
 final class TabletLink implements Runnable {
     static final int PORT = 47800;
     static final int MAGIC = 0x48525658;
-    static final int T_HELLO = 0x03, T_PONG = 0x04, T_ZHIT = 0x06, T_AUDIO = 0x09, T_ACK = 0x81, T_PING = 0x82;
-    static final int HEADER = 24, LEN_HELLO = 120, LEN_PONG = 40, LEN_ZHIT = 64, LEN_AUDIO = 72, LEVELS = 32;
+    static final int T_HELLO = 0x03, T_PONG = 0x04, T_ZHIT = 0x06, T_AUDIO = 0x09, T_APPS = 0x0A, T_NOW = 0x0B,
+        T_ACK = 0x81, T_PING = 0x82, T_NOTE = 0x86, T_APPCMD = 0x87;
+    static final int HEADER = 24, LEN_HELLO = 120, LEN_PONG = 40, LEN_ZHIT = 64, LEN_AUDIO = 72, LEVELS = 32,
+        LEN_NOW = 160, LEN_NOTE = 160, LEN_APPCMD = 160, TEXT_MAX = 128, APPS_MAX = 1200;
+    /** T_APPCMD ops. */
+    static final int APP_LIST = 1, APP_LAUNCH = 2, APP_HOME = 3;
+
+    /** What the tablet asks of the headset (1.5): a note to show, an app to start. */
+    interface Commands {
+        void onNote(int id, int kind, String text);
+
+        void onAppCmd(int op, int id, String arg);
+    }
+
+    private volatile Commands commands;
+
+    void setCommands(Commands c) {
+        commands = c;
+    }
 
     // body regions (VrWire.ZR_*)
     static final int ZR_UNKNOWN = 0, ZR_HAND_L = 1, ZR_HAND_R = 2, ZR_VEST_FRONT = 3, ZR_VEST_BACK = 4, ZR_HEAD = 5,
@@ -137,6 +154,75 @@ final class TabletLink implements Runnable {
         b.putFloat(64, total);
         b.putFloat(68, peak);
         return b.array();
+    }
+
+    static final Charset UTF8 = Charset.forName("UTF-8");
+
+    /** UTF-8 of {@code s} cut to at most {@code max} bytes on a character boundary. Pure. */
+    static byte[] utf8(String s, int max) {
+        byte[] b = (s == null ? "" : s).getBytes(UTF8);
+        if (b.length <= max) return b;
+        int n = max;
+        while (n > 0 && (b[n] & 0xC0) == 0x80) n--;               // do not split a character
+        byte[] o = new byte[n];
+        System.arraycopy(b, 0, o, 0, n);
+        return o;
+    }
+
+    /** What is in front + what the listener may do. <pre>24 flags u8 (Agent.F_*) · 25 len u8 · 28 "pkg\tlabel"</pre> */
+    static byte[] nowPacket(int session, int seq, int flags, String line) {
+        ByteBuffer b = packet(LEN_NOW, T_NOW, session, seq, System.nanoTime());
+        byte[] t = utf8(line, TEXT_MAX);
+        b.put(24, (byte) flags);
+        b.put(25, (byte) t.length);
+        for (int i = 0; i < t.length; i++) b.put(28 + i, t[i]);
+        return b.array();
+    }
+
+    /**
+     * The games, in parts that fit one datagram. <pre>24 part u8 · 25 parts u8 · 26 bytes u16 · 28 UTF-8 lines
+     * "pkg\tlabel\tvr\n"</pre> Pure.
+     */
+    static List<byte[]> appsPackets(int session, int firstSeq, List<String> lines) {
+        List<byte[]> bodies = new ArrayList<byte[]>();
+        java.io.ByteArrayOutputStream cur = new java.io.ByteArrayOutputStream();
+        for (String l : lines) {
+            byte[] e = utf8(l + "\n", APPS_MAX - 28);
+            if (cur.size() + e.length > APPS_MAX - 28 && cur.size() > 0) {
+                bodies.add(cur.toByteArray());
+                cur.reset();
+            }
+            cur.write(e, 0, e.length);
+        }
+        if (cur.size() > 0 || bodies.isEmpty()) bodies.add(cur.toByteArray());
+        List<byte[]> out = new ArrayList<byte[]>();
+        for (int i = 0; i < bodies.size(); i++) {
+            byte[] body = bodies.get(i);
+            ByteBuffer b = packet(28 + body.length, T_APPS, session, firstSeq + i, System.nanoTime());
+            b.put(24, (byte) i);
+            b.put(25, (byte) bodies.size());
+            b.putShort(26, (short) body.length);
+            for (int k = 0; k < body.length; k++) b.put(28 + k, body[k]);
+            out.add(b.array());
+        }
+        return out;
+    }
+
+    void now(int flags, String line) {
+        InetAddress p = peer;
+        if (p == null || !linked()) return;
+        send(nowPacket(session, nextSeq(), flags, line), p);
+    }
+
+    void apps(List<String> lines) {
+        InetAddress p = peer;
+        if (p == null || !linked()) return;
+        int first;
+        synchronized (this) {
+            first = seq + 1;
+            seq += 64;
+        }
+        for (byte[] d : appsPackets(session, first, lines)) send(d, p);
     }
 
     private synchronized int nextSeq() {
@@ -269,6 +355,18 @@ final class TabletLink implements Runnable {
                     o.putLong(32, t1);
                     send(o.array(), p.getAddress());
                     lastAckMs = System.currentTimeMillis();
+                } else if ((type == T_NOTE || type == T_APPCMD) && p.getLength() >= LEN_NOTE
+                        && p.getAddress().equals(peer)) {
+                    Commands c = commands;
+                    if (c != null) {
+                        if (type == T_NOTE) {
+                            int n = Math.min(rx[29] & 0xFF, TEXT_MAX);
+                            c.onNote(b.getInt(24), rx[28] & 0xFF, new String(rx, 32, n, UTF8));
+                        } else {
+                            int n = Math.min(rx[25] & 0xFF, TEXT_MAX);
+                            c.onAppCmd(rx[24] & 0xFF, b.getInt(28), new String(rx, 32, n, UTF8));
+                        }
+                    }
                 }
             } catch (SocketTimeoutException e) {
                 // loop: heartbeat

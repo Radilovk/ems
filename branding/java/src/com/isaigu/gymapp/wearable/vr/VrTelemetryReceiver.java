@@ -35,7 +35,7 @@ public final class VrTelemetryReceiver implements Runnable {
     private final Context context;
     private final VrClockSync clock = new VrClockSync();
 
-    private final byte[] rx = new byte[256];
+    private final byte[] rx = new byte[1500];            // T_APPS: the headset's games, up to 1200 B
     private final ByteBuffer rxb = ByteBuffer.wrap(rx).order(ByteOrder.LITTLE_ENDIAN);
     private final byte[] tx = new byte[VrWire.HEADER];
     private final ByteBuffer txb = ByteBuffer.wrap(tx).order(ByteOrder.LITTLE_ENDIAN);
@@ -49,6 +49,20 @@ public final class VrTelemetryReceiver implements Runnable {
     private volatile VrViewSink views;
     private volatile VrPoseSink poses;
     private volatile VrSoundSink sounds;
+    private volatile VrHeadsetSink headset;
+
+    /** HELLO name of the bHaptics listener (bhaptics-spy/): it may run beside a patched game's layer. */
+    public static final String LISTENER = "xems-bhaptics-spy";
+    // The listener as a second peer while the layer of a patched game is the main one — receiver thread only.
+    private InetAddress auxAddr;
+    private int auxPort;
+    private int auxSession;
+    private boolean auxUp;
+    private long auxLastRxNs;
+    private int auxLastSeq;
+    private boolean auxHaveSeq;
+    /** Where the listener answers (main peer or aux), for the tablet's notes and app commands; null = not linked. */
+    private volatile InetSocketAddress listenerTo;
 
     private volatile boolean running;
     private volatile DatagramSocket socket;
@@ -110,6 +124,16 @@ public final class VrTelemetryReceiver implements Runnable {
     /** The headset's sound, 8 bands every 10 ms (the bHaptics listener's SoundTap). */
     public void setSoundSink(VrSoundSink s) {
         sounds = s;
+    }
+
+    /** The headset agent (the listener's games, what is in front); optional. */
+    public void setHeadsetSink(VrHeadsetSink h) {
+        headset = h;
+    }
+
+    /** The listener's address while it is linked (main peer or beside a layer), else null. Any thread. */
+    public InetSocketAddress listener() {
+        return listenerTo;
     }
 
     /** One datagram to the game (the trainer's CMD) — any thread but the main one. */
@@ -190,6 +214,7 @@ public final class VrTelemetryReceiver implements Runnable {
         while (running) {
             long now = System.nanoTime();
             if (peerUp && now - lastRxNs > LINK_TIMEOUT_MS * 1000000L) linkDown();
+            if (auxUp && now - auxLastRxNs > LINK_TIMEOUT_MS * 1000000L) auxDown();
             if (peerUp && now >= nextPingNs) {
                 sendSmall(s, VrWire.T_PING, now);
                 nextPingNs = now + PING_INTERVAL_MS * 1000000L;
@@ -243,17 +268,40 @@ public final class VrTelemetryReceiver implements Runnable {
         }
         boolean fromPeer = peerUp && session == peerSession && fromPort == peerPort && from.equals(peerAddr);
         if (!fromPeer) {
+            if (auxUp && session == auxSession && fromPort == auxPort && from.equals(auxAddr)) {
+                handleAux(s, type, len, seq, t3);
+                return;
+            }
             // Only a HELLO opens a session (it carries the app name); anything else from a stranger is ignored.
             if (type != VrWire.T_HELLO || len < VrWire.LEN_HELLO) return;
+            String name = helloName();
+            if (LISTENER.equals(name) && peerUp && !LISTENER.equals(peerApp)) {
+                // a patched game's layer is paired: the listener runs beside it instead of taking its place
+                auxAddr = from;
+                auxPort = fromPort;
+                auxSession = session;
+                auxUp = true;
+                auxHaveSeq = false;
+                auxLastRxNs = t3;
+                listenerTo = new InetSocketAddress(from, fromPort);
+                Log.i(TAG, "listener beside " + peerApp + " @" + from.getHostAddress());
+                sendSmallTo(s, VrWire.T_ACK, t3, from, fromPort, session);
+                return;
+            }
             adopt(from, fromPort, session);
+            if (LISTENER.equals(name)) {
+                auxDown();
+                listenerTo = new InetSocketAddress(from, fromPort);
+            } else if (listenerTo != null && !auxUp) {
+                listenerTo = null;
+            }
         }
         lastRxNs = t3;
 
         switch (type) {
             case VrWire.T_HELLO:
                 if (!fromPeer) {
-                    int n = Math.min(rx[VrWire.HEADER + 2] & 0xFF, VrWire.LEN_HELLO - VrWire.HEADER - 3);
-                    peerApp = new String(rx, VrWire.HEADER + 3, n, java.nio.charset.Charset.forName("UTF-8"));
+                    peerApp = helloName();
                     peerUp = true;
                     Log.i(TAG, "link up " + peerApp + " @" + from.getHostAddress() + ":" + fromPort);
                     sink.onVrLink(true, peerApp);
@@ -292,6 +340,10 @@ public final class VrTelemetryReceiver implements Runnable {
                 if (len < VrWire.LEN_ZHIT || !inOrder(seq)) return;
                 onZoneHit(seq, tNs, t3);
                 return;
+            case VrWire.T_APPS:
+            case VrWire.T_NOW:
+                onHeadset(type, len);
+                return;
             case VrWire.T_STOP:
                 if (len < VrWire.LEN_STOP || !inOrder(seq)) return;
                 // Never dropped as stale: a late stop is still a stop.
@@ -304,6 +356,64 @@ public final class VrTelemetryReceiver implements Runnable {
                 }
                 return;
             default:
+        }
+    }
+
+    private String helloName() {
+        int n = Math.min(rx[VrWire.HEADER + 2] & 0xFF, VrWire.LEN_HELLO - VrWire.HEADER - 3);
+        return new String(rx, VrWire.HEADER + 3, n, java.nio.charset.Charset.forName("UTF-8"));
+    }
+
+    /** The listener beside a layer: its heartbeat, zone hits, sound and the headset agent. */
+    private void handleAux(DatagramSocket s, int type, int len, int seq, long t3) {
+        auxLastRxNs = t3;
+        switch (type) {
+            case VrWire.T_HELLO:
+                sendSmallTo(s, VrWire.T_ACK, t3, auxAddr, auxPort, auxSession);
+                return;
+            case VrWire.T_ZHIT:
+                if (len < VrWire.LEN_ZHIT) return;
+                if (auxHaveSeq && seq - auxLastSeq <= 0) return;
+                auxHaveSeq = true;
+                auxLastSeq = seq;
+                onZoneHit(seq, rxb.getLong(16), t3);
+                return;
+            case VrWire.T_AUDIO: {
+                VrSoundSink ss = sounds;
+                if (len < VrWire.LEN_AUDIO || ss == null) return;
+                float[] bands = new float[8];
+                for (int i = 0; i < 8; i++) bands[i] = rxb.getFloat(32 + i * 4);
+                // the clock is synced to the layer, not to the listener: ~15 ms on the way
+                ss.onVrSound(t3 - 15000000L, t3, rx[24] & 0xFF, rxb.getInt(28) & 0xFFFFFFFFL, bands,
+                        rxb.getFloat(64), rxb.getFloat(68));
+                return;
+            }
+            case VrWire.T_APPS:
+            case VrWire.T_NOW:
+                onHeadset(type, len);
+                return;
+            default:
+        }
+    }
+
+    private void auxDown() {
+        if (auxUp) Log.i(TAG, "listener gone");
+        auxUp = false;
+        if (!(peerUp && LISTENER.equals(peerApp))) listenerTo = null;
+    }
+
+    private void onHeadset(int type, int len) {
+        VrHeadsetSink h = headset;
+        if (h == null) return;
+        java.nio.charset.Charset u = java.nio.charset.Charset.forName("UTF-8");
+        if (type == VrWire.T_NOW) {
+            if (len < VrWire.LEN_NOW) return;
+            int n = Math.min(rx[25] & 0xFF, VrWire.TEXT_MAX);
+            h.onHeadsetNow(rx[24] & 0xFF, new String(rx, 28, n, u));
+        } else {
+            int n = Math.min(rxb.getShort(26) & 0xFFFF, len - 28);
+            if (n < 0) return;
+            h.onHeadsetApps(rx[24] & 0xFF, rx[25] & 0xFF, new String(rx, 28, n, u));
         }
     }
 
@@ -367,21 +477,27 @@ public final class VrTelemetryReceiver implements Runnable {
 
     private void linkDown() {
         peerUp = false;
+        if (LISTENER.equals(peerApp) && !auxUp) listenerTo = null;
+        auxUp = false;                         // the layer left: the listener's next HELLO makes it the main peer
         Log.i(TAG, "link down " + peerApp);
         sink.onVrStop(VrWire.HAND_BOTH, VrWire.SR_SHUTDOWN, System.nanoTime());
         sink.onVrLink(false, peerApp);
     }
 
     private void sendSmall(DatagramSocket s, int type, long tNs) {
+        sendSmallTo(s, type, tNs, peerAddr, peerPort, peerSession);
+    }
+
+    private void sendSmallTo(DatagramSocket s, int type, long tNs, InetAddress addr, int toPort, int session) {
         txb.putInt(0, VrWire.MAGIC);
         tx[4] = (byte) VrWire.VERSION;
         tx[5] = (byte) type;
         txb.putShort(6, (short) 0);
-        txb.putInt(8, peerSession);
+        txb.putInt(8, session);
         txb.putInt(12, txSeq++);
         txb.putLong(16, tNs);
-        txp.setAddress(peerAddr);
-        txp.setPort(peerPort);
+        txp.setAddress(addr);
+        txp.setPort(toPort);
         try {
             s.send(txp);
         } catch (Exception e) {

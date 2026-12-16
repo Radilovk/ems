@@ -6,7 +6,7 @@
 # static fields
 .field private static held:Z
 
-.field private static receiver:Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;
+.field private static volatile receiver:Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;
 
 .field private static trainingOpen:Z
 
@@ -62,13 +62,13 @@
     :cond_19
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrBridge;->receiver:Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;
     :try_end_1b
-    .catchall {:try_start_3 .. :try_end_1b} :catchall_67
+    .catchall {:try_start_3 .. :try_end_1b} :catchall_6f
 
     if-nez v0, :cond_1f
 
     if-nez p0, :cond_23
 
-    .line 57
+    .line 59
     :cond_1f
     :goto_1f
     monitor-exit v1
@@ -126,42 +126,50 @@
     invoke-virtual {v0, v2}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->setSoundSink(Lcom/isaigu/gymapp/wearable/vr/VrSoundSink;)V
 
     .line 50
-    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->start()V
+    sget-object v2, Lcom/isaigu/gymapp/wearable/vr/VrHeadset;->INSTANCE:Lcom/isaigu/gymapp/wearable/vr/VrHeadset;
+
+    invoke-virtual {v0, v2}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->setHeadsetSink(Lcom/isaigu/gymapp/wearable/vr/VrHeadsetSink;)V
 
     .line 51
-    sput-object v0, Lcom/isaigu/gymapp/wearable/vr/VrBridge;->receiver:Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->start()V
 
     .line 52
-    invoke-static {v0, p0}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->bind(Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;Landroid/content/Context;)V
+    sput-object v0, Lcom/isaigu/gymapp/wearable/vr/VrBridge;->receiver:Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;
 
     .line 53
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCheer;->start()V
+
+    .line 54
+    invoke-static {v0, p0}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->bind(Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;Landroid/content/Context;)V
+
+    .line 55
     const-string v0, "vr"
 
     const-string v2, "listening udp 47800"
 
     invoke-static {v0, v2}, Lcom/isaigu/gymapp/wearable/WearableBleDiagLog;->log(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_5f
-    .catch Ljava/lang/Throwable; {:try_start_23 .. :try_end_5f} :catch_60
-    .catchall {:try_start_23 .. :try_end_5f} :catchall_67
+    :try_end_67
+    .catch Ljava/lang/Throwable; {:try_start_23 .. :try_end_67} :catch_68
+    .catchall {:try_start_23 .. :try_end_67} :catchall_6f
 
     goto :goto_1f
 
-    .line 54
-    :catch_60
+    .line 56
+    :catch_68
     move-exception v0
 
-    .line 55
-    :try_start_61
+    .line 57
+    :try_start_69
     const-string v2, "VrBridge.attach"
 
     invoke-static {v2, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
-    :try_end_66
-    .catchall {:try_start_61 .. :try_end_66} :catchall_67
+    :try_end_6e
+    .catchall {:try_start_69 .. :try_end_6e} :catchall_6f
 
     goto :goto_1f
 
     .line 34
-    :catchall_67
+    :catchall_6f
     move-exception v0
 
     monitor-exit v1
@@ -173,7 +181,7 @@
     .registers 3
 
     .prologue
-    .line 60
+    .line 62
     const-class v1, Lcom/isaigu/gymapp/wearable/vr/VrBridge;
 
     monitor-enter v1
@@ -183,63 +191,66 @@
     :try_start_4
     sput-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrBridge;->trainingOpen:Z
 
-    .line 61
+    .line 63
     sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrBridge;->held:Z
     :try_end_8
-    .catchall {:try_start_4 .. :try_end_8} :catchall_21
+    .catchall {:try_start_4 .. :try_end_8} :catchall_24
 
     if-eqz v0, :cond_c
 
-    .line 75
+    .line 78
     :cond_a
     :goto_a
     monitor-exit v1
 
     return-void
 
-    .line 64
+    .line 66
     :cond_c
     :try_start_c
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrBridge;->receiver:Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;
 
-    .line 65
+    .line 67
     const/4 v2, 0x0
 
     sput-object v2, Lcom/isaigu/gymapp/wearable/vr/VrBridge;->receiver:Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;
 
-    .line 66
+    .line 68
     if-eqz v0, :cond_a
 
-    .line 69
-    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->unbind()V
-    :try_end_16
-    .catchall {:try_start_c .. :try_end_16} :catchall_21
-
     .line 71
-    :try_start_16
-    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->stop()V
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->unbind()V
+
+    .line 72
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCheer;->stop()V
     :try_end_19
-    .catch Ljava/lang/Throwable; {:try_start_16 .. :try_end_19} :catch_1a
-    .catchall {:try_start_16 .. :try_end_19} :catchall_21
+    .catchall {:try_start_c .. :try_end_19} :catchall_24
+
+    .line 74
+    :try_start_19
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->stop()V
+    :try_end_1c
+    .catch Ljava/lang/Throwable; {:try_start_19 .. :try_end_1c} :catch_1d
+    .catchall {:try_start_19 .. :try_end_1c} :catchall_24
 
     goto :goto_a
 
-    .line 72
-    :catch_1a
+    .line 75
+    :catch_1d
     move-exception v0
 
-    .line 73
-    :try_start_1b
+    .line 76
+    :try_start_1e
     const-string v2, "VrBridge.detach"
 
     invoke-static {v2, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
-    :try_end_20
-    .catchall {:try_start_1b .. :try_end_20} :catchall_21
+    :try_end_23
+    .catchall {:try_start_1e .. :try_end_23} :catchall_24
 
     goto :goto_a
 
-    .line 60
-    :catchall_21
+    .line 62
+    :catchall_24
     move-exception v0
 
     monitor-exit v1
@@ -284,7 +295,7 @@
     .registers 2
 
     .prologue
-    .line 86
+    .line 95
     const-class v1, Lcom/isaigu/gymapp/wearable/vr/VrBridge;
 
     monitor-enter v1
@@ -320,26 +331,39 @@
     .registers 2
 
     .prologue
-    .line 79
-    :try_start_0
-    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->onTrainingStopped()V
-    :try_end_3
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_3} :catch_4
+    .line 81
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCheer;->onTrainingStopped()V
 
     .line 83
-    :goto_3
+    :try_start_3
+    invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->onTrainingStopped()V
+    :try_end_6
+    .catch Ljava/lang/Throwable; {:try_start_3 .. :try_end_6} :catch_7
+
+    .line 87
+    :goto_6
     return-void
 
-    .line 80
-    :catch_4
+    .line 84
+    :catch_7
     move-exception v0
 
-    .line 81
+    .line 85
     const-string v1, "VrBridge.onTrainingStopped"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    goto :goto_3
+    goto :goto_6
+.end method
+
+.method static receiver()Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;
+    .registers 1
+
+    .prologue
+    .line 91
+    sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrBridge;->receiver:Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;
+
+    return-object v0
 .end method
 
 .method public static declared-synchronized unhold()V

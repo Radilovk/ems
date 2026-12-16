@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 1830
+    .line 1849
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1831
+    .line 1850
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Step;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
-    .line 1832
+    .line 1851
     iput p2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Step;->z:I
 
-    .line 1833
+    .line 1852
     return-void
 .end method
 
@@ -47,13 +47,13 @@
     .registers 4
 
     .prologue
-    .line 1837
+    .line 1856
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Step;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Step;->z:I
 
     invoke-virtual {v0, v1, p1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->adjust(II)V
 
-    .line 1838
+    .line 1857
     return-void
 .end method

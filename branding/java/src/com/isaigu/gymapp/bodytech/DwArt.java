@@ -400,6 +400,9 @@ final class DwArt {
             boolean flow;
             /** Speed of the rising light, cycles a second. */
             float speed = 0.6f;
+            /** How the movement inside a zone looks ({@link #flow}). */
+            static final int FLOW = 0, CONTRACT = 1, RIPPLE = 2, SETTLE = 3;
+            int mode = FLOW;
         }
 
         static final class Fig {
@@ -421,6 +424,14 @@ final class DwArt {
             /** Zone + 1 of each idx pixel (hit test), the map's width. */
             byte[] map;
             int mw, mh;
+            /**
+             * The same pictures pre-shrunk to the size they are drawn at (owner, 1.1.668: the full-size art drawn
+             * straight onto a ~3× smaller rect aliased — sharp, grainy, "pixelated"); remade when the scale changes.
+             */
+            int sk = -1;
+            Bitmap artS;
+            final Bitmap[] maskS = new Bitmap[DwModel.ZONES], glowS = new Bitmap[DwModel.ZONES];
+            final Bitmap[] shadeS = new Bitmap[DwModel.ZONES], sheenS = new Bitmap[DwModel.ZONES];
             final float[] cx = new float[DwModel.ZONES];
             final float[] cy = new float[DwModel.ZONES];
         }
@@ -555,6 +566,7 @@ final class DwArt {
                 }
                 for (int z = 0; z < DwModel.ZONES; z++) {
                     if (cov[z] == null || sn[z] < 50) continue;
+                    cov[z] = blur(cov[z], w, h, 1);     // a feathered edge, no cut-out rim (owner, 1.1.668)
                     f.cx[z] = (float) (sx[z] / sn[z]);
                     f.cy[z] = (float) (sy[z] / sn[z]);
                     int rad = Math.max(4, w / 60);
@@ -599,7 +611,9 @@ final class DwArt {
                     int c = cov[(b.top + y) * w + b.left + x] & 0xFF;
                     int p = px[i];
                     float lum = Math.max((p >> 16) & 0xFF, Math.max((p >> 8) & 0xFF, p & 0xFF)) / 255f;
-                    int g = (int) (255 * Math.max(0f, Math.min(1f, s0 + sk * lum)));
+                    // glass: lum^1.5 keeps the gradation in the bright glass (1.1.668: the linear map clipped to a flat fill)
+                    float lg = glass ? (float) Math.pow(lum, 1.5) : lum;
+                    int g = (int) (255 * Math.max(0f, Math.min(1f, s0 + sk * lg)));
                     float s = Math.max(0f, lum - sf) * sk2;
                     sh[i] = c << 24 | g << 16 | g << 8 | g;
                     sn[i] = ((int) (c * Math.min(1f, s))) << 24 | 0xFFFFFF;
@@ -615,7 +629,7 @@ final class DwArt {
          * Grey of a zone pixel = SHADE_0 + SHADE_K × the glass's brightness; the sheen starts at SHEEN_FROM. The
          * anthracite (darker art) uses 0.28 + 1.75 × brightness, sheen from 0.42 (owner, 1.1.652: relief on both).
          */
-        static final float SHADE_0 = 0.10f, SHADE_K = 1.12f, SHEEN_FROM = 0.62f, SHEEN_K = 0.55f;
+        static final float SHADE_0 = 0.06f, SHADE_K = 0.98f, SHEEN_FROM = 0.62f, SHEEN_K = 0.55f;
 
         /** The part {@code b} of a w-wide coverage map. */
         static byte[] cut(byte[] a, int w, Rect b) {
@@ -738,6 +752,7 @@ final class DwArt {
                 st.level[z] = -1;
             }
             st.flow = false;
+            st.mode = State.FLOW;
             if (source != null) source.fill(st, now);
             int w = getWidth(), h = getHeight();
             float gap = w * 0.02f;
@@ -761,6 +776,7 @@ final class DwArt {
                 fy[i] = y0;
                 fs[i] = s;
                 dst.set(x0, y0, x0 + dw, y0 + dh);
+                shrink(f, s);
                 // the ground under the figure is not flat (owner, 1.1.657): a soft lift of light around the body and,
                 // behind a chosen zone, a faint breath of its colour — drawn first, the figure lies on it
                 boolean glassLook = look == FigureLook.GLASS;
@@ -775,11 +791,11 @@ final class DwArt {
                 paint.setShader(null);
                 paint.setColorFilter(null);
                 paint.setAlpha(255);
-                c.drawBitmap(f.art, null, dst, paint);
+                c.drawBitmap(f.artS, null, dst, paint);
                 for (int z = 0; z < DwModel.ZONES; z++) {
                     if (f.mask[z] == null) continue;
                     if (st.locked[z]) {
-                        tint(c, f.mask[z], at(dst, s, f.box[z]), alpha(th.dark ? 0xFF000000 : 0xFFFFFFFF, 0x70), PorterDuff.Mode.SRC_ATOP);
+                        tint(c, f.maskS[z], at(dst, s, f.box[z]), alpha(th.dark ? 0xFF000000 : 0xFFFFFFFF, 0x70), PorterDuff.Mode.SRC_ATOP);
                         continue;
                     }
                     if (!st.on[z]) continue;
@@ -787,23 +803,24 @@ final class DwArt {
                     int col = zoneColor(female, lv);
                     // the zone itself (owner, 1.1.650): the glass's own light × the colour — the hue exact, every
                     // muscle line and sheen kept — over the glass, stronger with the envelope
-                    int k = (int) (255 * (0.62f + 0.36f * lv));
+                    int k = (int) (255 * (0.52f + 0.30f * lv));
                     RectF zr = at(dst, s, f.box[z]);
                     if (f.shade[z] != null) {
                         paint.setColorFilter(new android.graphics.PorterDuffColorFilter(col | 0xFF000000, PorterDuff.Mode.MULTIPLY));
                         paint.setAlpha(k);
-                        c.drawBitmap(f.shade[z], null, zr, paint);
+                        c.drawBitmap(f.shadeS[z], null, zr, paint);
                         paint.setColorFilter(null);
-                        c.drawBitmap(f.sheen[z], null, zr, paint);
+                        c.drawBitmap(f.sheenS[z], null, zr, paint);
                         paint.setAlpha(255);
                     } else {
-                        tint(c, f.mask[z], zr, alpha(col, (int) (90 + 140 * lv)), PorterDuff.Mode.SCREEN);
+                        tint(c, f.maskS[z], zr, alpha(col, (int) (90 + 140 * lv)), PorterDuff.Mode.SCREEN);
                     }
-                    // a soft glow around it, by the level
-                    tint(c, f.glow[z], at(dst, s, f.gbox[z]), alpha(col, (int) (30 + 110 * lv)), PorterDuff.Mode.SCREEN);
-                    // the rising band of light
+                    // a faint glow just around it, by the level (owner, 1.1.668: the old strong glow spilled past the
+                    // muscle and read as a sticker, not as part of the figure)
+                    tint(c, f.glowS[z], at(dst, s, f.gbox[z]), alpha(col, (int) (10 + 38 * lv)), PorterDuff.Mode.SCREEN);
+                    // the movement inside the zone, by what the current does now (st.mode)
                     if (st.flow) {
-                        flow(c, f.mask[z], at(dst, s, f.box[z]), dst, col, now, lv);
+                        flow(c, f.maskS[z], at(dst, s, f.box[z]), dst, col, now, lv);
                         anim = true;
                     }
                 }
@@ -813,6 +830,28 @@ final class DwArt {
             if (pills) drawPills(c);
             hold.draw(c);
             if (source != null && isShown()) postInvalidateDelayed(anim ? 40 : 120);
+        }
+
+        /** Pre-shrinks the figure's pictures to scale s (once per scale). */
+        private static void shrink(Fig f, float s) {
+            int key = Math.round(s * 2000);
+            if (f.sk == key && f.artS != null) return;
+            f.sk = key;
+            f.artS = fit(f.art, s);
+            for (int z = 0; z < DwModel.ZONES; z++) {
+                f.maskS[z] = fit(f.mask[z], s);
+                f.glowS[z] = fit(f.glow[z], s);
+                f.shadeS[z] = fit(f.shade[z], s);
+                f.sheenS[z] = fit(f.sheen[z], s);
+            }
+        }
+
+        /**
+         * A smooth downscale: halve with filtering (a 2×2 average each time) while still over twice the target,
+         * then one filtered step to the exact size — what a good image viewer does; no grain, no stair-steps.
+         */
+        static Bitmap fit(Bitmap b, float s) {
+            return FigureLook.fit(b, s);
         }
 
         private void tint(Canvas c, Bitmap mask, RectF d, int color, PorterDuff.Mode mode) {
@@ -826,25 +865,70 @@ final class DwArt {
             paint.setAlpha(255);
         }
 
-        /** Bands of light rising through the zone (the wave's direction), stronger while it works. */
+        /**
+         * The movement inside a working zone, by what the current does (owner, 1.1.668 — one rising band for
+         * everything said nothing and its bright edge looked cut out):
+         * CONTRACT (motor phases) — no travelling band: the muscle itself brightens softly with the envelope;
+         * FLOW (wave / pump, drainage) — one wide, soft band rising slowly toward the heart;
+         * RIPPLE (micro-massage) — fine, faint ripples, quick;
+         * SETTLE (release, done) — one very wide, very faint band sinking slowly.
+         * Always inside the muscle (SRC_IN on its mask), never a hard edge (the bands fade to clear at both sides).
+         */
         private void flow(Canvas c, Bitmap mask, RectF d, RectF fig, int col, long now, float lv) {
+            int mode = st.mode;
+            float band;
+            int a8;
+            float dir, speed;
+            float soft = 0.35f;     // how much white is mixed into the zone colour
+            switch (mode) {
+                case State.CONTRACT:
+                    band = 0;
+                    a8 = (int) (60 * lv);
+                    dir = 0;
+                    speed = 0;
+                    break;
+                case State.RIPPLE:
+                    band = fig.height() * 0.035f;
+                    a8 = (int) (26 + 40 * lv);
+                    dir = 1;
+                    speed = Math.max(1.2f, st.speed);
+                    break;
+                case State.SETTLE:
+                    band = fig.height() * 0.30f;
+                    a8 = (int) (18 + 30 * lv);
+                    dir = -1;
+                    speed = 0.12f;
+                    break;
+                default:
+                    band = fig.height() * 0.20f;
+                    a8 = (int) (30 + 70 * lv);
+                    dir = 1;
+                    speed = Math.min(0.5f, st.speed);
+                    break;
+            }
+            if (a8 <= 2) return;
             int save = c.saveLayer(d, null);
             paint.setColorFilter(null);
             paint.setAlpha(255);
             c.drawBitmap(mask, null, d, paint);
-            float band = fig.height() * 0.11f;
-            LinearGradient g = new LinearGradient(0, 0, 0, band,
-                    new int[]{0x00FFFFFF, alpha(mix(col, 0xFFFFFFFF, 0.55f), (int) (70 + 150 * lv)), 0x00FFFFFF},
-                    new float[]{0f, 0.5f, 1f}, Shader.TileMode.MIRROR);
-            float ph = ((now % 100000L) / 1000f * st.speed) % 1f;
-            sm.reset();
-            sm.setTranslate(0, fig.top - ph * band * 2);
-            g.setLocalMatrix(sm);
-            paint.setShader(g);
+            int lit = alpha(mix(col, 0xFFFFFFFF, soft), Math.min(255, a8));
+            if (band <= 0) {
+                paint.setColor(lit);
+            } else {
+                LinearGradient g = new LinearGradient(0, 0, 0, band,
+                        new int[]{0x00FFFFFF & lit, alpha(lit, a8 / 3), lit, alpha(lit, a8 / 3), 0x00FFFFFF & lit},
+                        new float[]{0f, 0.25f, 0.5f, 0.75f, 1f}, Shader.TileMode.MIRROR);
+                float ph = ((now % 1000000L) / 1000f * speed) % 2f;
+                sm.reset();
+                sm.setTranslate(0, fig.top - dir * ph * band);
+                g.setLocalMatrix(sm);
+                paint.setShader(g);
+            }
             paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
             c.drawRect(d, paint);
             paint.setShader(null);
             paint.setXfermode(null);
+            paint.setColor(0xFFFFFFFF);
             c.restoreToCount(save);
         }
 

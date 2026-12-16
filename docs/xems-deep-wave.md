@@ -285,3 +285,28 @@ blend with no rim. Colours `spotWideColor`: glass `0xD8000000`, anthracite `0x68
 
 Rules for texts: say "доказано" only for the rows marked RCT / meta / trial; collagen and cellulite are "непряко";
 no spot fat reduction; drainage of a lymphoedema is not a Deep Wave claim (medical).
+
+### 1.1.668 — one first screen, smooth figures, zones that belong to the figure
+- **First screen = client + goal.** The full-screen client list is gone. Steps are now two (`Клиент и цел` → `Зони и старт`).
+  Above the programs is one row of chips: Гост · жена, Гост · мъж, up to 5 clients (those in a course first), and
+  "Всички клиенти ›" (a sheet with letter filters) only when there are more. A man goes straight to the abdomen zones.
+- **Figures are no longer oversharp.** The art is pre-scaled once to its on-screen size with a smooth downscale
+  (`FigureLook.fit`: repeated filtered halving), so the GPU doesn't nearest-sample a 1400 px bitmap. The masks,
+  shade and sheen layers are pre-scaled the same way.
+- **Zones:** the mask edge is feathered (blur 1 at load). The glow is much weaker (10+38·lv). The glass shading now
+  uses lum^1.5 (`SHADE_0 0.06`, `SHADE_K 0.98`, strength 0.52+0.30·lv), so the muscle relief stays and the
+  colour no longer clips to a flat fill.
+- **The movement follows the procedure** (`DwScreen.motion`): MICRO → fine fast ripples; CALM / the release →
+  a wide band sinking slowly; WAVE / PUMP → a soft band rising; the rest (contractions) → an even veil that breathes
+  with the envelope. Every band fades to clear and stays inside the muscle.
+
+### 1.1.669 — matte glare on the glass
+Owner: the shine was too white. Only the glare changed (`gen-deepwave-assets.py`, `glass()`): the top of the ramp is
+bluer (`top` 140,176,216), the specular add is off, and the ridge is dimmed only where the shading is at its top
+(the glare streaks). The relief, the muscle lines and the outline are as before. The same art is used by Focus.
+
+### 1.1.670 — smooth glass (owner's own retouch as the reference)
+The glass no longer carries the source art's pen hatching: the shading is taken at blur 1.3 (was 0.8), the lines are
+the muscle separations only (`blur 0.9 − blur 2.6`, groove 0.45, ridge 0.22), and the ramp is a deeper, more
+saturated blue (`deep` 8,20,46 · `mid` 38,72,120 · `high` 104,146,198). The look is smooth, like rubber or clay.
+The muscles' volume and their separations stay. Focus uses the same art.

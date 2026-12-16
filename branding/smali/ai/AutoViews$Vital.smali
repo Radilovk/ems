@@ -37,31 +37,31 @@
     .prologue
     const/4 v2, 0x1
 
-    .line 1048
+    .line 1056
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1041
+    .line 1049
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->glow:Landroid/graphics/Paint;
 
-    .line 1042
+    .line 1050
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->heart:Landroid/graphics/Paint;
 
-    .line 1043
+    .line 1051
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->num:Landroid/graphics/Paint;
 
-    .line 1049
+    .line 1057
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->heart:Landroid/graphics/Paint;
 
     const v1, 0x400ccccd    # 2.2f
@@ -72,26 +72,26 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1050
+    .line 1058
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->heart:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 1051
+    .line 1059
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->num:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 1052
+    .line 1060
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->num:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setFakeBoldText(Z)V
 
-    .line 1053
+    .line 1061
     return-void
 .end method
 
@@ -109,12 +109,12 @@
 
     const v7, 0x3eae147b    # 0.34f
 
-    .line 1102
+    .line 1110
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
 
-    .line 1103
+    .line 1111
     mul-float v1, v8, p2
 
     add-float/2addr v1, p0
@@ -125,7 +125,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 1104
+    .line 1112
     const v1, 0x3dcccccd    # 0.1f
 
     mul-float/2addr v1, p2
@@ -162,7 +162,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1105
+    .line 1113
     mul-float v1, v7, p2
 
     add-float/2addr v1, p0
@@ -193,7 +193,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1106
+    .line 1114
     const v1, 0x3f07ae14    # 0.53f
 
     mul-float/2addr v1, p2
@@ -228,7 +228,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1107
+    .line 1115
     const v1, 0x3f828f5c    # 1.02f
 
     mul-float/2addr v1, p2
@@ -259,10 +259,10 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1108
+    .line 1116
     invoke-virtual {v0}, Landroid/graphics/Path;->close()V
 
-    .line 1109
+    .line 1117
     return-object v0
 .end method
 
@@ -272,12 +272,12 @@
     .registers 16
 
     .prologue
-    .line 1066
+    .line 1074
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->getWidth()I
 
     move-result v9
 
-    .line 1067
+    .line 1075
     int-to-float v0, v9
 
     const v1, 0x3f1eb852    # 0.62f
@@ -298,15 +298,15 @@
 
     move-result v10
 
-    .line 1068
+    .line 1076
     const/high16 v0, 0x3f800000    # 1.0f
 
-    .line 1069
+    .line 1077
     iget v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->hr:I
 
     if-lez v1, :cond_47
 
-    .line 1070
+    .line 1078
     const-wide/32 v0, 0xea60
 
     const/16 v2, 0x1e
@@ -321,7 +321,7 @@
 
     div-long/2addr v0, v2
 
-    .line 1071
+    .line 1079
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v2
@@ -334,7 +334,7 @@
 
     div-float v0, v2, v0
 
-    .line 1072
+    .line 1080
     const/high16 v1, 0x3f800000    # 1.0f
 
     const v2, 0x3df5c28f    # 0.12f
@@ -357,33 +357,33 @@
 
     add-float/2addr v0, v1
 
-    .line 1073
+    .line 1081
     const-wide/16 v2, 0x28
 
     invoke-virtual {p0, v2, v3}, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->postInvalidateDelayed(J)V
 
-    .line 1075
+    .line 1083
     :cond_47
     mul-float v7, v10, v0
 
-    .line 1076
+    .line 1084
     int-to-float v1, v9
 
     const/high16 v2, 0x40000000    # 2.0f
 
     div-float/2addr v1, v2
 
-    .line 1077
+    .line 1085
     const v2, 0x3f0ccccd    # 0.55f
 
     mul-float/2addr v2, v10
 
-    .line 1078
+    .line 1086
     iget v3, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->hr:I
 
     if-lez v3, :cond_9d
 
-    .line 1080
+    .line 1088
     const/high16 v3, 0x3f800000    # 1.0f
 
     sub-float/2addr v0, v3
@@ -392,7 +392,7 @@
 
     div-float v5, v0, v3
 
-    .line 1081
+    .line 1089
     const/high16 v0, 0x3f400000    # 0.75f
 
     const v3, 0x3eb33333    # 0.35f
@@ -403,7 +403,7 @@
 
     mul-float v3, v10, v0
 
-    .line 1082
+    .line 1090
     iget-object v8, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->glow:Landroid/graphics/Paint;
 
     new-instance v0, Landroid/graphics/RadialGradient;
@@ -430,7 +430,7 @@
 
     const/16 v13, 0x32
 
-    .line 1083
+    .line 1091
     invoke-static {v5, v11, v12, v13}, Landroid/graphics/Color;->argb(IIII)I
 
     move-result v5
@@ -459,15 +459,15 @@
 
     invoke-direct/range {v0 .. v6}, Landroid/graphics/RadialGradient;-><init>(FFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    .line 1082
+    .line 1090
     invoke-virtual {v8, v0}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 1085
+    .line 1093
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->glow:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v1, v2, v3, v0}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 1087
+    .line 1095
     :cond_9d
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->heart:Landroid/graphics/Paint;
 
@@ -480,7 +480,7 @@
     :goto_a6
     invoke-virtual {v1, v0}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1088
+    .line 1096
     const/4 v4, 0x7
 
     int-to-float v0, v9
@@ -503,26 +503,26 @@
 
     invoke-static/range {v3 .. v8}, Lcom/isaigu/gymapp/ai/ImpulseGlyph;->draw(Landroid/graphics/Canvas;IFFFLandroid/graphics/Paint;)V
 
-    .line 1089
+    .line 1097
     iget v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->hr:I
 
     if-lez v0, :cond_f0
 
-    .line 1090
+    .line 1098
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->heart:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1091
+    .line 1099
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->heart:Landroid/graphics/Paint;
 
     const/16 v1, 0x6e
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 1092
+    .line 1100
     int-to-float v0, v9
 
     sub-float/2addr v0, v7
@@ -545,21 +545,21 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 1093
+    .line 1101
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->heart:Landroid/graphics/Paint;
 
     const/16 v1, 0xff
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 1094
+    .line 1102
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->heart:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1096
+    .line 1104
     :cond_f0
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->num:Landroid/graphics/Paint;
 
@@ -572,7 +572,7 @@
     :goto_f8
     invoke-virtual {v1, v0}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1097
+    .line 1105
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->num:Landroid/graphics/Paint;
 
     const v1, 0x3f1eb852    # 0.62f
@@ -581,7 +581,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 1098
+    .line 1106
     iget v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->hr:I
 
     if-lez v0, :cond_127
@@ -613,22 +613,22 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 1099
+    .line 1107
     return-void
 
-    .line 1087
+    .line 1095
     :cond_121
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
     goto :goto_a6
 
-    .line 1096
+    .line 1104
     :cond_124
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
     goto :goto_f8
 
-    .line 1098
+    .line 1106
     :cond_127
     const-string v0, "\u2014"
 
@@ -639,7 +639,7 @@
     .registers 4
 
     .prologue
-    .line 1057
+    .line 1065
     iget v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->hr:I
 
     if-ne p1, v0, :cond_8
@@ -648,17 +648,17 @@
 
     if-eq p2, v0, :cond_f
 
-    .line 1058
+    .line 1066
     :cond_8
     iput p1, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->hr:I
 
-    .line 1059
+    .line 1067
     iput p2, p0, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->color:I
 
-    .line 1060
+    .line 1068
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AutoViews$Vital;->invalidate()V
 
-    .line 1062
+    .line 1070
     :cond_f
     return-void
 .end method

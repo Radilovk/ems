@@ -117,7 +117,12 @@ public class MainActivity extends Activity {
             boolean on = s.soundOn();
             soundBtn.setText(on ? "■ Спри звука" : "🔊 Звук към костюма");
             soundInfo.setText(on ? s.soundStatus() : "");
-            info.setText("Състояние: " + s.status() + "\nТаблет: " + s.tabletStatus() + "\n" + s.tabletDiag() + "\nОбаждания: " + s.calls() + "\nОт: " + s.callers()
+            Agent a = s.agent();
+            String hands = a == null ? "" : "Таблетът пуска игри: " + (a.canLaunch() ? "✓" : "✗ (инсталирай пак от таблета)")
+                + " · вижда коя игра: " + (a.usageAccess() ? "✓" : "✗") + " · известия: " + (a.notesOn() ? "✓" : "✗")
+                + (a.lastNote.isEmpty() ? "" : "\nПоследно: " + a.lastNote)
+                + (a.lastError.isEmpty() ? "" : "\n" + a.lastError) + "\n";
+            info.setText(hands + "Състояние: " + s.status() + "\nТаблет: " + s.tabletStatus() + "\n" + s.tabletDiag() + "\nОбаждания: " + s.calls() + "\nОт: " + s.callers()
                 + "\nКод на записа: " + s.code());
             h.postDelayed(this, 500);
         }

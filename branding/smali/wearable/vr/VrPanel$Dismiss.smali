@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 440
+    .line 512
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 441
+    .line 513
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/vr/VrPanel$Dismiss;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
-    .line 442
+    .line 514
     return-void
 .end method
 
@@ -44,7 +44,7 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 446
+    .line 518
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->shell:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$300()Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
@@ -54,35 +54,35 @@
 
     if-ne v0, v1, :cond_1e
 
-    .line 447
+    .line 519
     # setter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->shell:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$302(Lcom/isaigu/gymapp/widget/XemsUi$Shell;)Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
-    .line 448
+    .line 520
     # setter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->refresh:Lcom/isaigu/gymapp/wearable/vr/VrPanel$Refresh;
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$002(Lcom/isaigu/gymapp/wearable/vr/VrPanel$Refresh;)Lcom/isaigu/gymapp/wearable/vr/VrPanel$Refresh;
 
-    .line 449
+    .line 521
     # setter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->feel:Landroid/widget/LinearLayout;
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$402(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
 
-    .line 450
+    .line 522
     # setter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->floorStepper:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$502(Lcom/isaigu/gymapp/widget/XemsUi$Stepper;)Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
-    .line 451
+    .line 523
     # setter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->heroRow:Landroid/view/View;
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$602(Landroid/view/View;)Landroid/view/View;
 
-    .line 452
+    .line 524
     # setter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->levelBox:Landroid/view/View;
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$702(Landroid/view/View;)Landroid/view/View;
 
-    .line 453
+    .line 525
     # setter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->activity:Landroid/app/Activity;
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$802(Landroid/app/Activity;)Landroid/app/Activity;
 
-    .line 455
+    .line 527
     :cond_1e
     return-void
 .end method

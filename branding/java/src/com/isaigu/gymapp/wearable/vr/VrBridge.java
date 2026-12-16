@@ -10,7 +10,7 @@ import com.isaigu.gymapp.widget.XemsGuard;
  * (wearable/NotifyWearableBridge attach / detach), pulses off on a full training stop.
  */
 public final class VrBridge {
-    private static VrTelemetryReceiver receiver;
+    private static volatile VrTelemetryReceiver receiver;
     /** The Mastogo panel is open: the receiver stays up even when the training screen closes (owner's test). */
     private static boolean held;
     private static boolean trainingOpen;
@@ -47,8 +47,10 @@ public final class VrBridge {
             r.setViewSink(coach);                       // the trainer's pult: the game's VIEW in, CMDs out
             r.setPoseSink(coach);                       // any patched game (boxing): head + hands, the cue buzz
             r.setSoundSink(VrSound.INSTANCE);           // the headset's sound (the listener) → rhythm on the body
+            r.setHeadsetSink(VrHeadset.INSTANCE);       // the listener's games, what is in front (1.5)
             r.start();
             receiver = r;
+            VrCheer.start();                            // encouraging notes in the headset (docs/xems-vr-cheer.md)
             VrCoach.bind(r, context);
             WearableBleDiagLog.log("vr", "listening udp " + VrWire.PORT);
         } catch (Throwable t) {
@@ -67,6 +69,7 @@ public final class VrBridge {
             return;
         }
         VrCoach.unbind();
+        VrCheer.stop();
         try {
             r.stop();                                   // a linked headset → onVrLink(false) → suit to 0
         } catch (Throwable t) {
@@ -75,11 +78,17 @@ public final class VrBridge {
     }
 
     public static void onTrainingStopped() {
+        VrCheer.onTrainingStopped();
         try {
             VrDrive.onTrainingStopped();
         } catch (Throwable t) {
             XemsGuard.report("VrBridge.onTrainingStopped", t);
         }
+    }
+
+    /** The running receiver (null while not listening). */
+    static VrTelemetryReceiver receiver() {
+        return receiver;
     }
 
     public static synchronized boolean isListening() {

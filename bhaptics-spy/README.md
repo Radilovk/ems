@@ -23,6 +23,12 @@ maps zones to suit channels and the Mastogo unit (docs/xems-bhaptics-research.md
 Opening the app asks for the sound by itself (one system "start"); "🔊 Звук към костюма" on the screen: the headset's sound (playback capture, else the microphone) → 8 bands every
 10 ms → the tablet (T_AUDIO) → rhythm in the suit. `Bands`, `SoundTap`, `SoundService`; docs/xems-vr-sound.md.
 
+## The trainer's hands + encouraging notes (1.5)
+`Agent`: the games installed (VR first) → the tablet (`T_APPS`), what is in front every 2 s (`T_NOW`, usage access),
+start a game / the start screen on the tablet's tap (`T_APPCMD`; needs "display over other apps"), the tablet's notes
+(`T_NOTE`) as a system notification — the one thing Horizon OS draws over a running game. The Launcher's install
+grants all of it by adb (`xems_vr_patch.grant_listener`). docs/xems-vr-cheer.md.
+
 ## Build / test
 `bash scripts/setup-android-toolchain.sh` (once) → `bash bhaptics-spy/build.sh` → `bhaptics-spy/build/xems-bhaptics-spy.apk`.
 `bash bhaptics-spy/run-test.sh` — host test (decoding, masking, thinning, packing) and `check-table.py`, which compares

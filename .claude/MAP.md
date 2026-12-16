@@ -523,7 +523,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 **wearable/vr/** (`branding/java/src/com/isaigu/gymapp/wearable/vr/`)
 - `VrBox.java` (137L, compile:music-sync*,wearable) — The boxing round for the trainer (owner, 2026-12: "the boxing game too — we made a very good haptic sync there").
 - `VrBridge.java` (98L, compile:music-sync*,wearable) — Lifecycle of the Quest 3 haptic bridge (vr-bridge/): listening while the training screen is open (wearable/NotifyWearab…
-- `VrCheer.java` (225L, compile:music-sync*,wearable) — Encouraging notes in the headset during any game (docs/xems-vr-cheer.md, owner 2026-12): the kcal of the session (the s…
+- `VrCheer.java` (231L, compile:music-sync*,wearable) — Encouraging notes in the headset during any game (docs/xems-vr-cheer.md, owner 2026-12): the kcal of the session (the s…
 - `VrClockSync.java` (61L, compile:music-sync*,wearable) — Quest ↔ tablet monotonic clock offset from PING/PONG.
 - `VrCoach.java` (329L, compile:music-sync*,wearable) — The trainer's line to the client in VR (owner, 2026-12: "the trainer sees all the time what the client does and guides …
 - `VrCoachInfo.java` (80L, compile:music-sync*,wearable) — The ⓘ of "Пулт VR": what each part does, in a few lines (kept off the pult itself).
@@ -1716,18 +1716,18 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L105 ## XEMS side (1.1.480-ai) — `wearable/voice/`
   - L118 ## Phase 3 — learned model
 
-`docs/xems-vr-cheer.md` (74L)
+`docs/xems-vr-cheer.md` (79L)
   - L1 # VR cheer — encouraging notes in the headset during any game (spec, owner 2026-12)
-  - L6 ## Channel
-  - L11 ## What is counted
-  - L16 ## The note: kcal (sweet)
-  - L22 ## Alongside (rotate with the ladder)
-  - L30 ## Rules
-  - L34 ## Scenario (built, 1.1.668-ai + listener 1.5)
-  - L47 ## Movement in the energy (`VrMotion` → `AiEnergy.vrMet`)
-  - L57 ## Wire (UDP 47800, `VrWire`, `TabletLink`)
-  - L65 ## Not yet
-  - L70 ## Tests
+  - L11 ## Channel
+  - L16 ## What is counted
+  - L21 ## The note: kcal (sweet)
+  - L27 ## Alongside (rotate with the ladder)
+  - L35 ## Rules
+  - L39 ## Scenario (built, 1.1.668-ai + listener 1.5)
+  - L52 ## Movement in the energy (`VrMotion` → `AiEnergy.vrMet`)
+  - L62 ## Wire (UDP 47800, `VrWire`, `TabletLink`)
+  - L70 ## Not yet
+  - L75 ## Tests
 
 `docs/xems-vr-coach.md` (75L)
   - L1 # VR coach — the trainer leads a client in the headset (1.1.615-ai; boxing 1.1.616-ai)

@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 803
+    .line 805
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 804
+    .line 806
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Relook;->b:Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;
 
-    .line 805
+    .line 807
     return-void
 .end method
 
@@ -42,11 +42,11 @@
     .registers 3
 
     .prologue
-    .line 809
+    .line 811
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Relook;->b:Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->relook()V
 
-    .line 810
+    .line 812
     return-void
 .end method

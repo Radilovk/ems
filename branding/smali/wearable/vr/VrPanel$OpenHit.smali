@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 518
+    .line 590
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,7 +34,7 @@
     .registers 3
 
     .prologue
-    .line 521
+    .line 593
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->activity:Landroid/app/Activity;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$800()Landroid/app/Activity;
 
@@ -42,6 +42,6 @@
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/vr/VrHitPanel;->open(Landroid/app/Activity;)V
 
-    .line 522
+    .line 594
     return-void
 .end method

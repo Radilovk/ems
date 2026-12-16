@@ -14,6 +14,16 @@
 .end annotation
 
 
+# static fields
+.field static final CONTRACT:I = 0x1
+
+.field static final FLOW:I = 0x0
+
+.field static final RIPPLE:I = 0x2
+
+.field static final SETTLE:I = 0x3
+
+
 # instance fields
 .field color:I
 
@@ -24,6 +34,8 @@
 .field final live:[F
 
 .field final locked:[Z
+
+.field mode:I
 
 .field final on:[Z
 
@@ -69,6 +81,11 @@
     const v0, 0x3f19999a    # 0.6f
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->speed:F
+
+    .line 405
+    const/4 v0, 0x0
+
+    iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->mode:I
 
     return-void
 .end method

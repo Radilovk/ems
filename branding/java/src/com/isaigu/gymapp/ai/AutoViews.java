@@ -416,6 +416,8 @@ public final class AutoViews {
             byte[] cov;
             /** Glass only: the glass's brightness under each zone pixel (null = the anthracite). */
             byte[] glum;
+            Bitmap artS;
+            int artKey = -1;
             int[] px;
         }
 
@@ -878,8 +880,14 @@ public final class AutoViews {
                 if (f == null || f.art == null || !figRect(i, dst)) {
                     continue;
                 }
-                src.set(0, 0, f.art.getWidth(), f.art.getHeight());
-                c.drawBitmap(f.art, src, dst, paint);
+                // the full-size art pre-shrunk to the drawn size (smooth, no grain — owner, 1.1.668)
+                float sc = dst.height() / f.art.getHeight();
+                int key = Math.round(sc * 2000);
+                if (f.artS == null || f.artKey != key) {
+                    f.artS = com.isaigu.gymapp.bodytech.FigureLook.fit(f.art, sc);
+                    f.artKey = key;
+                }
+                c.drawBitmap(f.artS, null, dst, paint);
                 if (f.over != null) {
                     c.drawBitmap(f.over, null, dst, paint);     // the zone layers are at the map's size
                 }

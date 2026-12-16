@@ -215,4 +215,24 @@ public final class FigureLook {
         }
         return Bitmap.createBitmap(px, sw, sh, Bitmap.Config.ARGB_8888);
     }
+
+    /**
+     * A smooth downscale by s (owner, 1.1.668: full-size figures drawn straight onto a ~3× smaller rect aliased —
+     * sharp, grainy): halve with filtering (a 2×2 average each time) while still over twice the target, then one
+     * filtered step to the exact size. s ≥ 0.95 → the bitmap itself.
+     */
+    public static Bitmap fit(Bitmap b, float s) {
+        if (b == null || s >= 0.95f) return b;
+        int tw = Math.max(1, Math.round(b.getWidth() * s)), th = Math.max(1, Math.round(b.getHeight() * s));
+        Bitmap cur = b;
+        while (cur.getWidth() / 2 >= tw && cur.getHeight() / 2 >= th) {
+            Bitmap n = Bitmap.createScaledBitmap(cur, cur.getWidth() / 2, cur.getHeight() / 2, true);
+            if (cur != b) cur.recycle();
+            cur = n;
+        }
+        if (cur.getWidth() == tw && cur.getHeight() == th) return cur;
+        Bitmap out = Bitmap.createScaledBitmap(cur, tw, th, true);
+        if (cur != b && cur != out) cur.recycle();
+        return out;
+    }
 }

@@ -53,6 +53,145 @@
     return-void
 .end method
 
+.method public static fit(Landroid/graphics/Bitmap;F)Landroid/graphics/Bitmap;
+    .registers 8
+
+    .prologue
+    const/4 v5, 0x1
+
+    .line 225
+    if-eqz p0, :cond_a
+
+    const v0, 0x3f733333    # 0.95f
+
+    cmpl-float v0, p1, v0
+
+    if-ltz v0, :cond_c
+
+    :cond_a
+    move-object v0, p0
+
+    .line 236
+    :cond_b
+    :goto_b
+    return-object v0
+
+    .line 226
+    :cond_c
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    mul-float/2addr v0, p1
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v0
+
+    invoke-static {v5, v0}, Ljava/lang/Math;->max(II)I
+
+    move-result v2
+
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    mul-float/2addr v0, p1
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v0
+
+    invoke-static {v5, v0}, Ljava/lang/Math;->max(II)I
+
+    move-result v3
+
+    move-object v0, p0
+
+    .line 228
+    :goto_29
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v1
+
+    div-int/lit8 v1, v1, 0x2
+
+    if-lt v1, v2, :cond_50
+
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v1
+
+    div-int/lit8 v1, v1, 0x2
+
+    if-lt v1, v3, :cond_50
+
+    .line 229
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v1
+
+    div-int/lit8 v1, v1, 0x2
+
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v4
+
+    div-int/lit8 v4, v4, 0x2
+
+    invoke-static {v0, v1, v4, v5}, Landroid/graphics/Bitmap;->createScaledBitmap(Landroid/graphics/Bitmap;IIZ)Landroid/graphics/Bitmap;
+
+    move-result-object v1
+
+    .line 230
+    if-eq v0, p0, :cond_4e
+
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->recycle()V
+
+    :cond_4e
+    move-object v0, v1
+
+    .line 232
+    goto :goto_29
+
+    .line 233
+    :cond_50
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v1
+
+    if-ne v1, v2, :cond_5c
+
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v1
+
+    if-eq v1, v3, :cond_b
+
+    .line 234
+    :cond_5c
+    invoke-static {v0, v2, v3, v5}, Landroid/graphics/Bitmap;->createScaledBitmap(Landroid/graphics/Bitmap;IIZ)Landroid/graphics/Bitmap;
+
+    move-result-object v1
+
+    .line 235
+    if-eq v0, p0, :cond_67
+
+    if-eq v0, v1, :cond_67
+
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->recycle()V
+
+    :cond_67
+    move-object v0, v1
+
+    .line 236
+    goto :goto_b
+.end method
+
 .method public static get(Landroid/content/Context;)I
     .registers 5
 

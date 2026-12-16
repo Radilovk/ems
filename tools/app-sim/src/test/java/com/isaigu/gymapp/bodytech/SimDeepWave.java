@@ -33,6 +33,15 @@ public class SimDeepWave {
         Ui.shot(Ui.root(act), "dw-1-client");
         Ui.dump(top(), "dw-1-client");
         DwScreen s = currentScreen();
+        s.users = DwScreen.allUsers();
+        s.clientsSheet();
+        Ui.real(600);
+        System.out.println("SIM clients sheet showing=" + (s.clientSheet != null && s.clientSheet.dialog.isShowing()) + " windows=" + Ui.windows().size());
+        Ui.shot(s.clientSheet.dialog.getWindow().getDecorView(), "dw-1b-clients");
+        if (s.clientSheet != null) s.clientSheet.dialog.dismiss();
+        s.clientSheet = null;
+        s.clientList = null;
+        Ui.real(300);
         s.pickClient(null);
         Ui.real(600);
         Ui.shot(Ui.root(act), "dw-2-goal");

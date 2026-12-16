@@ -91,6 +91,7 @@ public final class VrCoach implements VrViewSink, VrPoseSink {
 
     @Override
     public void onVrView(VrView v, InetAddress from, int port) {
+        VrMotion.onView(v);                             // the client's movement → the session's energy
         boolean wasLinked = linked();
         VrView prev = last;
         if (prev == null || v.atMs - prev.atMs > NEW_LINK_MS) {
@@ -145,6 +146,7 @@ public final class VrCoach implements VrViewSink, VrPoseSink {
         }
         last = v;
         VrBox.onPose(v);
+        VrMotion.onView(v);
         if (!wasLinked) {
             MAIN.post(new OnLink());
         }

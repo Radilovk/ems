@@ -64,8 +64,8 @@ def grab(html: str, kind: str, key: str) -> Image.Image:
 
 # the glass (owner, 1.1.650): colours of the light ramp, relief and edge strengths
 GLASS = dict(
-    deep=(9, 26, 54), mid=(40, 78, 124), high=(118, 160, 204), top=(196, 224, 246),
-    groove=0.55, ridge=0.42, fres=0.32, glow=0.10, alpha=0.80,
+    deep=(8, 20, 46), mid=(38, 72, 120), high=(104, 146, 198), top=(140, 176, 216),
+    groove=0.45, ridge=0.22, fres=0.32, glow=0.10, alpha=0.80,
 )
 
 
@@ -105,16 +105,19 @@ def glass(art: Image.Image) -> Image.Image:
     # relief (owner, 1.1.665: the glass looked homogeneous inside, the muscles' volumes lost): the art's own
     # shading nearly at full detail + a local-contrast boost, the broad light only a third of it
     form = blur(lum, 7)                         # the broad light
-    det = blur(lum, 0.8)                        # the art's shading, near full detail
-    loc = det - blur(lum, 4)                    # each muscle's volume against its surroundings
-    fine = lum - blur(lum, 1.6)                 # the fine separations
+    det = blur(lum, 1.3)                        # the art's shading, without its pen hatching (owner, 1.1.670: smooth)
+    loc = det - blur(lum, 5)                    # each muscle's volume against its surroundings
+    fine = blur(lum, 0.9) - blur(lum, 2.6)      # the muscle separations, not the pen strokes
     shade = np.clip(1.3 * (0.65 * det + 0.35 * form) + 0.9 * loc, 0, 1) ** 0.9
     rgb = ramp(shade, [(0, p["deep"]), (0.45, p["mid"]), (0.8, p["high"]), (1, p["top"])])
     groove = np.clip(-fine * 3.2, 0, 1)[..., None]
-    ridge = np.clip(fine * 3.0, 0, 1)[..., None]
+    ridge = np.clip(fine * 3.0, 0, 1)
+    # on the lit tops the ridge is the glare streak: dimmed there only, the lines in the body kept (1.1.669)
+    ridge = (ridge * (1 - 0.75 * np.clip((shade - 0.72) / 0.22, 0, 1)))[..., None]
     rgb = rgb * (1 - p["groove"] * groove) + np.array([0.80, 0.92, 1.0]) * p["ridge"] * ridge
     spec = np.clip((lum - 0.82) / 0.18, 0, 1)[..., None] ** 1.5
-    rgb = rgb + np.array([0.75, 0.9, 1.0]) * 0.22 * spec
+    # matte glare (owner, 1.1.669): the shading and the lines as before, only the shine dimmed
+    rgb = rgb + np.array([0.75, 0.9, 1.0]) * 0.0 * spec
     edge = np.clip((al - blur(al, 1.4)) * 2.0, 0, 1)
     rgb = rgb + np.array([0.55, 0.88, 1.0]) * p["fres"] * edge[..., None]
     alpha = al * np.clip(p["alpha"] + 0.18 * shade + edge * 0.5, 0, 1)

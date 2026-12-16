@@ -195,13 +195,13 @@
     .registers 8
 
     .prologue
-    .line 173
+    .line 175
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->layerAddr:Ljava/net/InetAddress;
 
-    .line 174
+    .line 176
     sget-object v1, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->receiver:Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;
 
-    .line 175
+    .line 177
     if-eqz v0, :cond_e
 
     if-eqz v1, :cond_e
@@ -212,15 +212,15 @@
 
     if-nez v1, :cond_10
 
-    .line 176
+    .line 178
     :cond_e
     const/4 v0, 0x0
 
-    .line 180
+    .line 182
     :goto_f
     return v0
 
-    .line 178
+    .line 180
     :cond_10
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->txHandler()Landroid/os/Handler;
 
@@ -244,7 +244,7 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 179
+    .line 181
     const-string v0, "vr"
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -277,7 +277,7 @@
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/wearable/WearableBleDiagLog;->log(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 180
+    .line 182
     const/4 v0, 0x1
 
     goto :goto_f
@@ -287,7 +287,7 @@
     .registers 1
 
     .prologue
-    .line 280
+    .line 282
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrDrive;->isDriving()Z
 
     move-result v0
@@ -311,27 +311,27 @@
     .registers 1
 
     .prologue
-    .line 161
+    .line 163
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->layerOnly()Z
 
     move-result v0
 
     if-nez v0, :cond_8
 
-    .line 162
+    .line 164
     const/4 v0, 0x0
 
-    .line 165
+    .line 167
     :goto_7
     return v0
 
-    .line 164
+    .line 166
     :cond_8
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->TWIN:Lcom/isaigu/gymapp/wearable/vr/VrPoseTwin;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/vr/VrPoseTwin;->recentre()V
 
-    .line 165
+    .line 167
     const/4 v0, 0x1
 
     goto :goto_7
@@ -341,13 +341,13 @@
     .registers 3
 
     .prologue
-    .line 258
+    .line 260
     :try_start_0
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiSession;->getEngine()Lcom/isaigu/gymapp/ai/AiEngine;
 
     move-result-object v0
 
-    .line 259
+    .line 261
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiSession;->getStage()Lcom/isaigu/gymapp/ai/AiSession$Stage;
 
     move-result-object v1
@@ -358,7 +358,7 @@
 
     if-eqz v0, :cond_32
 
-    .line 260
+    .line 262
     invoke-virtual {v0}, Lcom/isaigu/gymapp/ai/AiEngine;->getState()Lcom/isaigu/gymapp/ai/AiEngine$State;
 
     move-result-object v1
@@ -373,10 +373,10 @@
 
     if-eqz v0, :cond_27
 
-    .line 261
+    .line 263
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiSession;->continueBlock()V
 
-    .line 268
+    .line 270
     :goto_1f
     const-string v0, "vr"
 
@@ -384,11 +384,11 @@
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/wearable/WearableBleDiagLog;->log(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 272
+    .line 274
     :goto_26
     return-void
 
-    .line 263
+    .line 265
     :cond_27
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiSession;->togglePause()V
     :try_end_2a
@@ -396,18 +396,18 @@
 
     goto :goto_1f
 
-    .line 269
+    .line 271
     :catch_2b
     move-exception v0
 
-    .line 270
+    .line 272
     const-string v1, "VrCoach.ems"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto :goto_26
 
-    .line 266
+    .line 268
     :cond_32
     const/4 v0, 0x0
 
@@ -423,12 +423,12 @@
     .registers 3
 
     .prologue
-    .line 248
+    .line 250
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiSession;->getEngine()Lcom/isaigu/gymapp/ai/AiEngine;
 
     move-result-object v0
 
-    .line 249
+    .line 251
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiSession;->getStage()Lcom/isaigu/gymapp/ai/AiSession$Stage;
 
     move-result-object v1
@@ -439,7 +439,7 @@
 
     if-eqz v0, :cond_22
 
-    .line 250
+    .line 252
     invoke-virtual {v0}, Lcom/isaigu/gymapp/ai/AiEngine;->getState()Lcom/isaigu/gymapp/ai/AiEngine$State;
 
     move-result-object v1
@@ -459,17 +459,17 @@
     :cond_1e
     const/4 v0, 0x1
 
-    .line 252
+    .line 254
     :goto_1f
     return v0
 
-    .line 250
+    .line 252
     :cond_20
     const/4 v0, 0x0
 
     goto :goto_1f
 
-    .line 252
+    .line 254
     :cond_22
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsPanel;->isRunning()Z
 
@@ -482,12 +482,12 @@
     .registers 1
 
     .prologue
-    .line 155
+    .line 157
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->view()Lcom/isaigu/gymapp/wearable/vr/VrView;
 
     move-result-object v0
 
-    .line 156
+    .line 158
     if-eqz v0, :cond_c
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/vr/VrView;->layer:Z
@@ -533,7 +533,7 @@
     .prologue
     const v1, 0xffff
 
-    .line 231
+    .line 233
     and-int v0, p0, v1
 
     and-int/2addr v1, p1
@@ -542,7 +542,7 @@
 
     or-int/2addr v0, v1
 
-    .line 232
+    .line 234
     const/16 v1, 0x9
 
     const/4 v2, 0x0
@@ -576,7 +576,7 @@
     .registers 2
 
     .prologue
-    .line 287
+    .line 289
     sget-boolean v0, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->openedThisLink:Z
 
     if-nez v0, :cond_10
@@ -593,12 +593,12 @@
 
     if-eqz v0, :cond_11
 
-    .line 296
+    .line 298
     :cond_10
     :goto_10
     return-void
 
-    .line 290
+    .line 292
     :cond_11
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->activity:Ljava/lang/ref/WeakReference;
 
@@ -608,7 +608,7 @@
 
     check-cast v0, Landroid/app/Activity;
 
-    .line 291
+    .line 293
     if-eqz v0, :cond_10
 
     invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
@@ -623,12 +623,12 @@
 
     if-eqz v1, :cond_10
 
-    .line 294
+    .line 296
     const/4 v1, 0x1
 
     sput-boolean v1, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->openedThisLink:Z
 
-    .line 295
+    .line 297
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/vr/VrCoachScreen;->open(Landroid/app/Activity;)V
 
     goto :goto_10
@@ -640,7 +640,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 226
+    .line 228
     const/4 v0, 0x6
 
     invoke-static {v0, v1, v1, p0}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->send(IIILjava/lang/String;)Z
@@ -654,15 +654,15 @@
     .registers 14
 
     .prologue
-    .line 187
+    .line 189
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->view()Lcom/isaigu/gymapp/wearable/vr/VrView;
 
     move-result-object v0
 
-    .line 188
+    .line 190
     sget-object v4, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->gameAddr:Ljava/net/InetAddress;
 
-    .line 189
+    .line 191
     if-eqz v0, :cond_12
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/vr/VrView;->layer:Z
@@ -675,15 +675,15 @@
 
     if-nez v0, :cond_14
 
-    .line 190
+    .line 192
     :cond_12
     const/4 v0, 0x0
 
-    .line 222
+    .line 224
     :goto_13
     return v0
 
-    .line 192
+    .line 194
     :cond_14
     if-nez p3, :cond_30
 
@@ -691,7 +691,7 @@
 
     new-array v0, v0, [B
 
-    .line 193
+    .line 195
     :goto_19
     array-length v1, v0
 
@@ -701,7 +701,7 @@
 
     move-result v1
 
-    .line 194
+    .line 196
     :goto_20
     if-lez v1, :cond_37
 
@@ -721,7 +721,7 @@
 
     goto :goto_20
 
-    .line 192
+    .line 194
     :cond_30
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->UTF8:Ljava/nio/charset/Charset;
 
@@ -731,13 +731,13 @@
 
     goto :goto_19
 
-    .line 195
+    .line 197
     :cond_37
     const/16 v2, 0x64
 
     new-array v5, v2, [B
 
-    .line 196
+    .line 198
     invoke-static {v5}, Ljava/nio/ByteBuffer;->wrap([B)Ljava/nio/ByteBuffer;
 
     move-result-object v2
@@ -748,12 +748,12 @@
 
     move-result-object v6
 
-    .line 198
+    .line 200
     const-class v7, Lcom/isaigu/gymapp/wearable/vr/VrCoach;
 
     monitor-enter v7
 
-    .line 199
+    .line 201
     :try_start_48
     sget v2, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->nextId:I
 
@@ -767,7 +767,7 @@
 
     and-long/2addr v2, v8
 
-    .line 200
+    .line 202
     const-wide/16 v8, 0x0
 
     cmp-long v8, v2, v8
@@ -786,48 +786,48 @@
 
     and-long/2addr v2, v8
 
-    .line 201
+    .line 203
     :cond_68
     monitor-exit v7
     :try_end_69
     .catchall {:try_start_48 .. :try_end_69} :catchall_11b
 
-    .line 202
+    .line 204
     const/4 v7, 0x0
 
     const v8, 0x48525658    # 215385.38f
 
     invoke-virtual {v6, v7, v8}, Ljava/nio/ByteBuffer;->putInt(II)Ljava/nio/ByteBuffer;
 
-    .line 203
+    .line 205
     const/4 v7, 0x4
 
     const/4 v8, 0x1
 
     aput-byte v8, v5, v7
 
-    .line 204
+    .line 206
     const/4 v7, 0x5
 
     const/16 v8, -0x7c
 
     aput-byte v8, v5, v7
 
-    .line 205
+    .line 207
     const/16 v7, 0x8
 
     const/4 v8, 0x0
 
     invoke-virtual {v6, v7, v8}, Ljava/nio/ByteBuffer;->putInt(II)Ljava/nio/ByteBuffer;
 
-    .line 206
+    .line 208
     const/16 v7, 0xc
 
     long-to-int v8, v2
 
     invoke-virtual {v6, v7, v8}, Ljava/nio/ByteBuffer;->putInt(II)Ljava/nio/ByteBuffer;
 
-    .line 207
+    .line 209
     const/16 v7, 0x10
 
     invoke-static {}, Ljava/lang/System;->nanoTime()J
@@ -836,76 +836,76 @@
 
     invoke-virtual {v6, v7, v8, v9}, Ljava/nio/ByteBuffer;->putLong(IJ)Ljava/nio/ByteBuffer;
 
-    .line 208
+    .line 210
     const/16 v7, 0x18
 
     int-to-byte v8, p0
 
     aput-byte v8, v5, v7
 
-    .line 209
+    .line 211
     const/16 v7, 0x19
 
     int-to-byte v8, p1
 
     aput-byte v8, v5, v7
 
-    .line 210
+    .line 212
     const/16 v7, 0x1c
 
     long-to-int v8, v2
 
     invoke-virtual {v6, v7, v8}, Ljava/nio/ByteBuffer;->putInt(II)Ljava/nio/ByteBuffer;
 
-    .line 211
+    .line 213
     const/16 v7, 0x20
 
     invoke-virtual {v6, v7, p2}, Ljava/nio/ByteBuffer;->putInt(II)Ljava/nio/ByteBuffer;
 
-    .line 212
+    .line 214
     const/16 v6, 0x24
 
     int-to-byte v7, v1
 
     aput-byte v7, v5, v6
 
-    .line 213
+    .line 215
     const/4 v6, 0x0
 
     const/16 v7, 0x25
 
     invoke-static {v0, v6, v5, v7, v1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 214
+    .line 216
     const-class v6, Lcom/isaigu/gymapp/wearable/vr/VrCoach;
 
     monitor-enter v6
 
-    .line 215
+    .line 217
     :try_start_b1
     sput-object v5, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->pending:[B
 
-    .line 216
+    .line 218
     sput-wide v2, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->pendingId:J
 
-    .line 217
+    .line 219
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->nowMs()J
 
     move-result-wide v2
 
     sput-wide v2, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->pendingAt:J
 
-    .line 218
+    .line 220
     const/4 v0, 0x0
 
     sput v0, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->pendingTries:I
 
-    .line 219
+    .line 221
     monitor-exit v6
     :try_end_bf
     .catchall {:try_start_b1 .. :try_end_bf} :catchall_11e
 
-    .line 220
+    .line 222
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->txHandler()Landroid/os/Handler;
 
     move-result-object v0
@@ -918,7 +918,7 @@
 
     invoke-virtual {v0, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 221
+    .line 223
     const-string v2, "vr"
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -992,12 +992,12 @@
 
     invoke-static {v2, v0}, Lcom/isaigu/gymapp/wearable/WearableBleDiagLog;->log(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 222
+    .line 224
     const/4 v0, 0x1
 
     goto/16 :goto_13
 
-    .line 201
+    .line 203
     :catchall_11b
     move-exception v0
 
@@ -1008,7 +1008,7 @@
 
     throw v0
 
-    .line 219
+    .line 221
     :catchall_11e
     move-exception v0
 
@@ -1019,7 +1019,7 @@
 
     throw v0
 
-    .line 221
+    .line 223
     :cond_121
     const-string v0, ""
 
@@ -1030,14 +1030,14 @@
     .registers 3
 
     .prologue
-    .line 276
+    .line 278
     const/4 v0, 0x2
 
     const/4 v1, 0x0
 
     invoke-static {v0, v1, p0}, Lcom/isaigu/gymapp/wearable/vr/VrControl;->apply(III)V
 
-    .line 277
+    .line 279
     return-void
 .end method
 
@@ -1045,7 +1045,7 @@
     .registers 3
 
     .prologue
-    .line 236
+    .line 238
     const-class v1, Lcom/isaigu/gymapp/wearable/vr/VrCoach;
 
     monitor-enter v1
@@ -1055,17 +1055,17 @@
 
     if-nez v0, :cond_1c
 
-    .line 237
+    .line 239
     new-instance v0, Landroid/os/HandlerThread;
 
     const-string v2, "xems-vr-coach-tx"
 
     invoke-direct {v0, v2}, Landroid/os/HandlerThread;-><init>(Ljava/lang/String;)V
 
-    .line 238
+    .line 240
     invoke-virtual {v0}, Landroid/os/HandlerThread;->start()V
 
-    .line 239
+    .line 241
     new-instance v2, Landroid/os/Handler;
 
     invoke-virtual {v0}, Landroid/os/HandlerThread;->getLooper()Landroid/os/Looper;
@@ -1076,7 +1076,7 @@
 
     sput-object v2, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->tx:Landroid/os/Handler;
 
-    .line 241
+    .line 243
     :cond_1c
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->tx:Landroid/os/Handler;
     :try_end_1e
@@ -1086,7 +1086,7 @@
 
     return-object v0
 
-    .line 236
+    .line 238
     :catchall_20
     move-exception v0
 
@@ -1169,16 +1169,16 @@
     .registers 10
 
     .prologue
-    .line 131
+    .line 132
     sput-object p2, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->layerAddr:Ljava/net/InetAddress;
 
-    .line 132
+    .line 133
     sput p3, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->layerPort:I
 
-    .line 133
+    .line 134
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->last:Lcom/isaigu/gymapp/wearable/vr/VrView;
 
-    .line 134
+    .line 135
     if-eqz v0, :cond_19
 
     iget-boolean v1, v0, Lcom/isaigu/gymapp/wearable/vr/VrView;->layer:Z
@@ -1197,12 +1197,12 @@
 
     if-gez v0, :cond_19
 
-    .line 151
+    .line 153
     :cond_18
     :goto_18
     return-void
 
-    .line 137
+    .line 138
     :cond_19
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->TWIN:Lcom/isaigu/gymapp/wearable/vr/VrPoseTwin;
 
@@ -1210,18 +1210,18 @@
 
     move-result-object v0
 
-    .line 138
+    .line 139
     if-eqz v0, :cond_18
 
-    .line 141
+    .line 142
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->linked()Z
 
     move-result v1
 
-    .line 142
+    .line 143
     sget-object v2, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->last:Lcom/isaigu/gymapp/wearable/vr/VrView;
 
-    .line 143
+    .line 144
     if-eqz v2, :cond_36
 
     iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/vr/VrView;->atMs:J
@@ -1236,23 +1236,26 @@
 
     if-lez v2, :cond_39
 
-    .line 144
+    .line 145
     :cond_36
     const/4 v2, 0x0
 
     sput-boolean v2, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->openedThisLink:Z
 
-    .line 146
+    .line 147
     :cond_39
     sput-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->last:Lcom/isaigu/gymapp/wearable/vr/VrView;
 
-    .line 147
+    .line 148
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/vr/VrBox;->onPose(Lcom/isaigu/gymapp/wearable/vr/VrView;)V
 
-    .line 148
+    .line 149
+    invoke-static {v0}, Lcom/isaigu/gymapp/wearable/vr/VrMotion;->onView(Lcom/isaigu/gymapp/wearable/vr/VrView;)V
+
+    .line 150
     if-nez v1, :cond_18
 
-    .line 149
+    .line 151
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->MAIN:Landroid/os/Handler;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/vr/VrCoach$OnLink;
@@ -1271,15 +1274,18 @@
     const/4 v0, 0x0
 
     .line 94
+    invoke-static {p1}, Lcom/isaigu/gymapp/wearable/vr/VrMotion;->onView(Lcom/isaigu/gymapp/wearable/vr/VrView;)V
+
+    .line 95
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->linked()Z
 
     move-result v1
 
-    .line 95
+    .line 96
     sget-object v2, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->last:Lcom/isaigu/gymapp/wearable/vr/VrView;
 
-    .line 96
-    if-eqz v2, :cond_16
+    .line 97
+    if-eqz v2, :cond_19
 
     iget-wide v4, p1, Lcom/isaigu/gymapp/wearable/vr/VrView;->atMs:J
 
@@ -1291,72 +1297,72 @@
 
     cmp-long v2, v2, v4
 
-    if-lez v2, :cond_19
+    if-lez v2, :cond_1c
 
-    .line 97
-    :cond_16
+    .line 98
+    :cond_19
     const/4 v2, 0x0
 
     sput-boolean v2, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->openedThisLink:Z
 
-    .line 99
-    :cond_19
+    .line 100
+    :cond_1c
     sput-object p1, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->last:Lcom/isaigu/gymapp/wearable/vr/VrView;
 
-    .line 100
+    .line 101
     sput-object p2, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->gameAddr:Ljava/net/InetAddress;
 
-    .line 101
+    .line 102
     sput p3, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->gamePort:I
 
-    .line 103
+    .line 104
     const-class v2, Lcom/isaigu/gymapp/wearable/vr/VrCoach;
 
     monitor-enter v2
 
-    .line 104
-    :try_start_22
+    .line 105
+    :try_start_25
     sget-object v3, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->pending:[B
 
-    if-eqz v3, :cond_31
+    if-eqz v3, :cond_34
 
-    .line 105
+    .line 106
     iget-wide v4, p1, Lcom/isaigu/gymapp/wearable/vr/VrView;->ack:J
 
     sget-wide v6, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->pendingId:J
 
     cmp-long v3, v4, v6
 
-    if-nez v3, :cond_48
+    if-nez v3, :cond_4b
 
-    .line 106
+    .line 107
     const/4 v3, 0x0
 
     sput-object v3, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->pending:[B
 
-    .line 117
-    :cond_31
-    :goto_31
-    monitor-exit v2
-    :try_end_32
-    .catchall {:try_start_22 .. :try_end_32} :catchall_80
-
     .line 118
-    if-eqz v0, :cond_3b
+    :cond_34
+    :goto_34
+    monitor-exit v2
+    :try_end_35
+    .catchall {:try_start_25 .. :try_end_35} :catchall_83
 
     .line 119
-    sget-object v2, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->receiver:Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;
+    if-eqz v0, :cond_3e
 
     .line 120
-    if-eqz v2, :cond_3b
+    sget-object v2, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->receiver:Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;
+
+    .line 121
+    if-eqz v2, :cond_3e
 
     invoke-virtual {v2, v0, p2, p3}, Lcom/isaigu/gymapp/wearable/vr/VrTelemetryReceiver;->sendRaw([BLjava/net/InetAddress;I)V
 
-    .line 122
-    :cond_3b
-    if-nez v1, :cond_47
-
     .line 123
+    :cond_3e
+    if-nez v1, :cond_4a
+
+    .line 124
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->MAIN:Landroid/os/Handler;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/vr/VrCoach$OnLink;
@@ -1365,13 +1371,13 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 125
-    :cond_47
+    .line 126
+    :cond_4a
     return-void
 
-    .line 107
-    :cond_48
-    :try_start_48
+    .line 108
+    :cond_4b
+    :try_start_4b
     iget-wide v4, p1, Lcom/isaigu/gymapp/wearable/vr/VrView;->atMs:J
 
     sget-wide v6, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->pendingAt:J
@@ -1382,9 +1388,9 @@
 
     cmp-long v3, v4, v6
 
-    if-ltz v3, :cond_31
+    if-ltz v3, :cond_34
 
-    .line 108
+    .line 109
     sget v3, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->pendingTries:I
 
     add-int/lit8 v3, v3, 0x1
@@ -1393,9 +1399,9 @@
 
     const/4 v4, 0x6
 
-    if-le v3, v4, :cond_83
+    if-le v3, v4, :cond_86
 
-    .line 109
+    .line 110
     const-string v3, "vr"
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -1426,34 +1432,34 @@
 
     invoke-static {v3, v4}, Lcom/isaigu/gymapp/wearable/WearableBleDiagLog;->log(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 110
+    .line 111
     const/4 v3, 0x0
 
     sput-object v3, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->pending:[B
 
-    goto :goto_31
+    goto :goto_34
 
-    .line 117
-    :catchall_80
+    .line 118
+    :catchall_83
     move-exception v0
 
     monitor-exit v2
-    :try_end_82
-    .catchall {:try_start_48 .. :try_end_82} :catchall_80
+    :try_end_85
+    .catchall {:try_start_4b .. :try_end_85} :catchall_83
 
     throw v0
 
-    .line 112
-    :cond_83
-    :try_start_83
+    .line 113
+    :cond_86
+    :try_start_86
     iget-wide v4, p1, Lcom/isaigu/gymapp/wearable/vr/VrView;->atMs:J
 
     sput-wide v4, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->pendingAt:J
 
-    .line 113
+    .line 114
     sget-object v0, Lcom/isaigu/gymapp/wearable/vr/VrCoach;->pending:[B
-    :try_end_89
-    .catchall {:try_start_83 .. :try_end_89} :catchall_80
+    :try_end_8c
+    .catchall {:try_start_86 .. :try_end_8c} :catchall_83
 
-    goto :goto_31
+    goto :goto_34
 .end method

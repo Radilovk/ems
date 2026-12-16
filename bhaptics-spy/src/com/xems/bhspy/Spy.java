@@ -41,13 +41,16 @@ final class Spy {
     private Spy(Context c) {
         ctx = c.getApplicationContext();
         prefs = ctx.getSharedPreferences("spy", Context.MODE_PRIVATE);
+        agentRef = new Agent(ctx);
         leftover();
         newSession();
         try {
             tablet = new TabletLink(java.net.InetAddress.getByName("255.255.255.255"), TabletLink.PORT);
             tablet.setManualIp(prefs.getString("tablet_ip", ""));
+            tablet.setCommands(new FromTablet());
             tablet.start();
             main.postDelayed(linkLog, 5000);
+            main.postDelayed(nowTick, 2000);
         } catch (IOException e) {
             tablet = null;
         }
@@ -264,6 +267,64 @@ final class Spy {
             main.postDelayed(this, 5000);
         }
     }
+
+    // ---------------------------------------------------------------- the trainer's hands (1.5, Agent)
+
+    private final Runnable nowTick = new NowTick();
+    private boolean wasLinked;
+
+    Agent agent() {
+        return agentRef;
+    }
+
+    private Agent agentRef;
+
+    /** Every 2 s while linked: what is in front and what the listener may do; the games once on each new link. */
+    private final class NowTick implements Runnable {
+        @Override
+        public void run() {
+            TabletLink t = tablet;
+            Agent a = agentRef;
+            if (t != null && a != null) {
+                boolean l = t.linked();
+                if (l) {
+                    t.now(a.flags(), a.foreground());
+                    if (!wasLinked) new Thread(new SendGames(), "spy-games").start();
+                }
+                wasLinked = l;
+            }
+            main.postDelayed(this, 2000);
+        }
+    }
+
+    private final class SendGames implements Runnable {
+        @Override
+        public void run() {
+            TabletLink t = tablet;
+            Agent a = agentRef;
+            if (t != null && a != null) t.apps(a.games());
+        }
+    }
+
+    private final class FromTablet implements TabletLink.Commands {
+        @Override
+        public void onNote(int id, int kind, String text) {
+            Agent a = agentRef;
+            if (a != null) a.note(id, text);
+        }
+
+        @Override
+        public void onAppCmd(int op, int id, String arg) {
+            Agent a = agentRef;
+            if (a == null || id == lastCmd) return;            // the tablet repeats a command: do it once
+            lastCmd = id;
+            if (op == TabletLink.APP_LAUNCH) a.launch(arg);
+            else if (op == TabletLink.APP_HOME) a.home();
+            else if (op == TabletLink.APP_LIST) new SendGames().run();
+        }
+    }
+
+    private volatile int lastCmd = -1;
 
     private final class IdleUpload implements Runnable {
         @Override

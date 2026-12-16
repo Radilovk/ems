@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 537
+    .line 609
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,7 +34,7 @@
     .registers 6
 
     .prologue
-    .line 540
+    .line 612
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->activity:Landroid/app/Activity;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$800()Landroid/app/Activity;
 
@@ -50,7 +50,7 @@
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/wearable/vr/VrSettings;->setNudgeMs(Landroid/content/Context;I)V
 
-    .line 541
+    .line 613
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->nudgeStepper:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$1200()Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
@@ -58,7 +58,7 @@
 
     if-eqz v0, :cond_27
 
-    .line 542
+    .line 614
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->nudgeStepper:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$1200()Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
 
@@ -80,11 +80,11 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/isaigu/gymapp/widget/XemsUi$Stepper;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 544
+    .line 616
     :cond_27
     # invokes: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->updateReset()V
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$1100()V
 
-    .line 545
+    .line 617
     return-void
 .end method

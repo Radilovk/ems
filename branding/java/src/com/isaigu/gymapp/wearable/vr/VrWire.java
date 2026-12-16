@@ -21,6 +21,17 @@ public final class VrWire {
     public static final int T_CMD = 0x84;
     public static final int T_POSE = 0x08;   // the layer's head + hands, any game (VrPose), 15 Hz
     public static final int T_AUDIO = 0x09;  // the headset's sound, 8 bands per 10 ms (bhaptics-spy SoundTap → VrSound)
+    public static final int T_APPS = 0x0A;   // the listener's games (VrHeadset): part u8, parts u8, bytes u16, "pkg\tlabel\tvr\n"…
+    public static final int T_NOW = 0x0B;    // the listener: what is in front + what it may do (flags), every 2 s
+    public static final int T_NOTE = 0x86;   // tablet → listener: an encouraging note → system notification (VrCheer)
+    public static final int T_APPCMD = 0x87; // tablet → listener: list / start a game / start screen
+    public static final int LEN_NOW = 160;   // + flags u8, len u8, res u16, "pkg\tlabel" ≤ 128 B
+    public static final int LEN_NOTE = 160;  // + id u32, kind u8, len u8, res u16, text ≤ 128 B UTF-8
+    public static final int LEN_APPCMD = 160; // + op u8, len u8, res u16, id u32, package ≤ 128 B
+    public static final int TEXT_MAX = 128;
+    public static final int APP_LIST = 1, APP_LAUNCH = 2, APP_HOME = 3;
+    /** T_NOW flags (bhaptics-spy Agent.F_*). */
+    public static final int HS_LAUNCH = 0x01, HS_USAGE = 0x02, HS_NOTES = 0x04;
     public static final int T_BUZZ = 0x85;   // the trainer's cue to the layer: a controller vibrates    // the trainer's command to the game (VrCoach), repeated until a VIEW acks it
 
     public static final int HAND_UNKNOWN = 0;

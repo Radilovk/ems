@@ -105,6 +105,26 @@ public final class AiEnergy {
 
     /** MET of the exercise done now (0 = none); set every tick by the Smart Session (AiSession). */
     public static volatile double exerciseMet;
+    /**
+     * MET of the client's movement in a VR game (wearable/vr/VrMotion: punches, hands, head; a game in front),
+     * 0 = none; set every second by VrCheer, stale after {@link #VR_STALE_MS}. Continuous (no pause share); the
+     * larger of it and {@link #exerciseMet} counts. [D]
+     */
+    public static volatile double vrMet;
+    public static volatile long vrMetAtMs;
+    public static final long VR_STALE_MS = 5000L;
+    /** Weight of the person the last energy tick counted for (kg) — VrCheer's walking distance. */
+    public static volatile double lastWeightKg;
+
+    /** Oxygen cost of the VR movement (L/min) now, 0 when none or stale. */
+    static double vrVo2(double weightKg, long nowMs) {
+        double m = vrMet;
+        if (m <= 1 || Math.abs(nowMs - vrMetAtMs) > VR_STALE_MS) {
+            return 0;
+        }
+        return (m - 1) * 3.5 * weightKg / 1000.0;
+    }
+
     /** Share of the exercise's cost in the pause of the cycle. [D] */
     public static final double EXERCISE_PAUSE_SHARE = 0.3;
 
@@ -283,7 +303,8 @@ public final class AiEnergy {
         double restL = vo2rest * weightKg / 1000.0;
         double hrL = (vo2rest + hrr * (vo2max - vo2rest)) * weightKg / 1000.0;
         double emsL = stim != null ? evokedVo2(stim, muscleScale, chMuscle)
-                + exerciseVo2(exerciseMet, weightKg, stim.onShare) : 0;
+                + Math.max(exerciseVo2(exerciseMet, weightKg, stim.onShare), vrVo2(weightKg, System.currentTimeMillis())) : 0;
+        lastWeightKg = weightKg;
         double totalL = Math.max(hrL, restL + emsL);
         // RER from the effective intensity (either branch).
         double intensity = Math.max(hrr, (totalL - restL) / Math.max(1e-6, (vo2max - vo2rest) * weightKg / 1000.0));

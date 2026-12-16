@@ -10,7 +10,7 @@ ROOT="$(cd .. && pwd)"; V="$ROOT/branding/java/src/com/isaigu/gymapp/wearable/vr
 if [[ -s "$JAR" ]]; then
   O2=$(mktemp -d)
   javac -source 8 -target 8 -nowarn -d "$O2" -cp "$JAR" "$ROOT"/vr-bridge/test/stubs/android/*/*.java \
-    test/stubs/com/isaigu/gymapp/widget/XemsGuard.java "$V"/{VrWire,VrHapticEvent,VrHapticSink,VrControlSink,VrClockSync,VrTelemetryReceiver,VrSoundSink,VrPoseSink,VrPose,VrViewSink,VrView,VrZoneHit,VrZoneSink,VrZoneMap,VrZoneFocus,VrHitParams,VrHitSettings}.java \
+    test/stubs/com/isaigu/gymapp/widget/XemsGuard.java "$V"/{VrWire,VrHapticEvent,VrHapticSink,VrControlSink,VrClockSync,VrTelemetryReceiver,VrSoundSink,VrHeadsetSink,VrPoseSink,VrPose,VrViewSink,VrView,VrZoneHit,VrZoneSink,VrZoneMap,VrZoneFocus,VrHitParams,VrHitSettings}.java \
     src/com/xems/bhspy/{TabletLink,Regions,Sig}.java test/ZoneLinkTest.java test/FocusTest.java test/HitSettingsTest.java 2>&1 | grep -v -E 'bootstrap classpath|^Note|Picked up' || true
   java -cp "$O2:$JAR" com.isaigu.gymapp.wearable.vr.FocusTest 2>&1 | grep -v 'Picked up'
   java -cp "$O2:$JAR" com.isaigu.gymapp.wearable.vr.HitSettingsTest 2>&1 | grep -v 'Picked up'

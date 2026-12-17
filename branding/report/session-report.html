@@ -280,6 +280,7 @@ html.printing .guide{grid-template-columns:minmax(0,1fr)}
 .gtip:hover,.gtip[aria-expanded="true"]{background:var(--card)}
 .gtip:focus-visible{outline:2px solid var(--gc);outline-offset:1px}
 .gtip .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:color-mix(in srgb,var(--gc) 16%,transparent)}
+.gtip .ic svg,.gwarn-ic svg,.gsend svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gtip .ic{color:var(--gc)}.gsend svg{width:16px;height:16px}
 .gtip .t{font:500 14px/1.35 var(--f-body);color:var(--text);padding-top:7px}
 .gtip .w{grid-column:2/3;font-size:13px;line-height:1.4;color:var(--muted);max-height:0;overflow:hidden;transition:max-height .25s ease}
 .gtip[aria-expanded="true"] .w{max-height:120px;margin-top:6px}
@@ -291,6 +292,7 @@ html.printing .gtip .w{max-height:none;margin-top:4px}
 .gnext .d{font:500 15px/1.3 var(--f-body)}
 .gwarn{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--amber) 12%,transparent);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent);font-size:13px;color:var(--text)}
 .gwarn b{color:var(--amber)}
+.gwarn-ic{color:var(--amber);display:flex;padding-top:1px}
 /* motion: cards rise into view, bars grow, the ring and the charts draw themselves */
 @media (prefers-reduced-motion:no-preference){
   html:not(.printing) .report>.card.pend,html:not(.printing) .rail>.card.pend{opacity:0;transform:translateY(18px)}
@@ -441,7 +443,7 @@ html.printing .gtip .w{max-height:none;margin-top:4px}
     <section class="card pad" id="guideCard" aria-label="Насоки">
       <div class="guide-h">
         <div><h3 id="gTitle">Насоки след тренировката</h3><div class="sub" id="gSub"></div></div>
-        <button type="button" class="gsend" id="gSend">➤ <span id="gSendT">Изпрати на клиента</span></button>
+        <button type="button" class="gsend" id="gSend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span id="gSendT">Изпрати на клиента</span></button>
       </div>
       <div class="guide" id="guide"></div>
       <div class="gwarn" id="gWarn" hidden></div>
@@ -1286,10 +1288,41 @@ function figAsync(key,lv,w){return new Promise(res=>{const c=document.createElem
 /* ---------------- advice after the session (owner, 1.1.516 — docs/xems-program-info.md) ----------------
    What the client does today, until the next session and when that is — by the program that ran (the automatic
    program's id) or else by the goal. Plain words; a tap on a tip says why. Shared as its own picture. */
-const T=(i,bg,en,wbg,wen)=>({i,t:tr(bg,en),w:tr(wbg,wen)});
+const T=(i,bg,en,wbg,wen)=>({e:i,i:gIc(i),t:tr(bg,en),w:tr(wbg,wen)});
 // the tips, the programs and the families: xems-advice.js (aidiet — the same as the client's app; synced into the block above)
 const XA=window.XemsAdvice;
-const tipOf=k=>{const x=XA.TIP[k];return{i:x.e,t:tr(x.bg[0],x.en[0]),w:tr(x.bg[1],x.en[1])};};
+const CLIENT_COPY=/^\/r\//.test(location.pathname);   // the client's copy on the server (server/src/report.js), not the tablet
+/* one line-icon set, as in the client's app (owner, 2026-12: no emoji next to flat icons) — by the tip's emoji */
+const GP={
+ drop:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+ egg:'<path d="M12 22c6.23-.05 7.87-5.57 7.5-10-.36-4.34-3.95-9.96-7.5-10-3.55.04-7.14 5.66-7.5 10-.37 4.43 1.27 9.95 7.5 10z"/>',
+ feet:'<path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/>',
+ moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+ fork:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+ alarm:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/>',
+ timer:'<path d="M10 2h4"/><path d="m12 14 3-3"/><circle cx="12" cy="14" r="8"/>',
+ leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+ apple:'<path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/>',
+ cup:'<path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"/><path d="M5 8h14"/><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/><path d="m12 8 1-6h2"/>',
+ less:'<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>',
+ dumbbell:'<path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M6.5 4v16"/><path d="M17.5 4v16"/><path d="M3 9v6"/><path d="M21 9v6"/>',
+ bag:'<path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 10h8"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>',
+ flower:'<circle cx="12" cy="12" r="3"/><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/>',
+ chair:'<path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/>',
+ repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+ warn:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>'};
+const GE={"💧":"drop","🥤":"cup","🧴":"drop","🍳":"egg","🥚":"egg","🚶":"feet","👟":"feet","🌳":"leaf","🧘":"leaf","🌙":"moon","🛋":"chair","🪑":"chair",
+ "🍽":"fork","🥗":"apple","⏰":"alarm","⏱":"timer","🧂":"less","🍬":"less","💪":"dumbbell","🎒":"bag","🌸":"flower","🔁":"repeat"};
+const gIc=e=>`<svg viewBox="0 0 24 24" aria-hidden="true">${GP[GE[e]]||GP.check}</svg>`;
+/* the same icon on the shared picture (canvas): the paths and circles of GP, scaled from 24 px */
+function gDraw(x,e,cx,cy,size,color){
+  const src=GP[GE[e]]||GP.check,k=size/24;x.save();x.translate(cx-size/2,cy-size/2);x.scale(k,k);
+  x.strokeStyle=color;x.lineWidth=2;x.lineCap="round";x.lineJoin="round";
+  src.replace(/<path d="([^"]+)"\/>/g,(m,d)=>{try{x.stroke(new Path2D(d));}catch(err){}return"";})
+     .replace(/<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"\/>/g,(m,a,b,r)=>{x.beginPath();x.arc(+a,+b,+r,0,Math.PI*2);x.stroke();return"";});
+  x.restore();}
+const tipOf=k=>{const x=XA.TIP[k];return{e:x.e,i:gIc(x.e),t:tr(x.bg[0],x.en[0]),w:tr(x.bg[1],x.en[1])};};
 function guideFor(s){
   const m=s.meta||{};let id=XA.pidOf({pid:m.programId||"",p:m.program||""});if(DEMO){const h=/prog=([a-z_]+)/.exec(location.hash);if(h)id=h[1];}
   const a=XA.forSession(id,(m.modes|0)||(s.goal==="massage"?8:0),s.goal);
@@ -1299,18 +1332,18 @@ function nextDate(s,gap){const d=new Date(s.date);d.setDate(d.getDate()+gap[0]);
 function guideNextText(s,g){const d=nextDate(s,g.gap);return{days:g.gap[0]===g.gap[1]?String(g.gap[0]):g.gap[0]+"–"+g.gap[1],
   when:`${tr("около ","around ")}${WD[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`};}
 function guideWarn(g){if(g.warn==="back")return tr("<b>Към лекар,</b> ако болката се засилва или слиза към крака.","<b>See a doctor</b> if the pain grows or runs down the leg.");
-  return g.active?tr("<b>Рядко, но важно:</b> силна болка в мускулите повече от 3 дни или тъмна урина — свържи се с лекар.","<b>Rare but important:</b> strong muscle pain for over 3 days or dark urine — call a doctor."):"";}
+  return g.active?tr(`<b>Рядко, но важно:</b> силна болка в мускулите повече от 3 дни или тъмна урина — ${CLIENT_COPY?"свържете се":"свържи се"} с лекар.`,"<b>Rare but important:</b> strong muscle pain for over 3 days or dark urine — call a doctor."):"";}
 function renderGuide(s){
   const g=guideFor(s),n=guideNextText(s,g);
   $("#gTitle").textContent=g.active?tr("Насоки след тренировката","Advice after the training"):tr("Насоки след процедурата","Advice after the treatment");
-  $("#gSub").textContent=tr("Докосни съвет — ще видиш защо.","Tap a tip to see why.");
+  $("#gSub").textContent=CLIENT_COPY?tr("Докоснете съвет — ще видите защо.","Tap a tip to see why."):tr("Докосни съвет — ще видиш защо.","Tap a tip to see why.");
   const col=(c,title,tips,extra)=>`<div class="gcol" style="--gc:var(${c})"><div class="eyebrow">${title}</div>${extra||""}${tips.map((t,i)=>`<button type="button" class="gtip" aria-expanded="false"><span class="ic" aria-hidden="true">${t.i}</span><span class="t">${t.t}</span><span class="ar" aria-hidden="true">▾</span><span class="w">${t.w}</span></button>`).join("")}</div>`;
   const next=`<div class="gnext"><span class="num">${n.days}</span><span class="d">${tr("дни почивка","days of rest")}<br><span class="hint">${tr("следващата: ","next: ")}${n.when}</span></span></div>`;
   const nextTips=g.active?[T("🧘","В почивните дни — лека пасивна процедура","On rest days — a light passive treatment","Дренаж или регенерация ускоряват възстановяването и не натоварват.","Drainage or recovery speed up the recovery and add no load.")]
-    :[T("🔁","Курсът дава ефект — не пропускай","The course gives the effect — keep it up","Резултатът идва от редовните процедури, не от една.","The result comes from regular treatments, not from one.")];
-  $("#guide").innerHTML=col("--accent",tr("Днес","Today"),g.today)+col("--stim",tr("До следващата","Until the next one"),g.between)
-    +col("--go",tr("Следващата","The next one"),nextTips,next);
-  const w=guideWarn(g);$("#gWarn").innerHTML=w?`<span aria-hidden="true">⚠</span><span>${w}</span>`:"";$("#gWarn").hidden=!w;
+    :[T("🔁",CLIENT_COPY?"Курсът дава ефект — не пропускайте":"Курсът дава ефект — не пропускай","The course gives the effect — keep it up","Резултатът идва от редовните процедури, не от една.","The result comes from regular treatments, not from one.")];
+  $("#guide").innerHTML=col("--go",tr("Днес","Today"),g.today)+col("--stim",tr("До следващата","Until the next one"),g.between)
+    +col("--amber",tr("Следващата","The next one"),nextTips,next);
+  const w=guideWarn(g);$("#gWarn").innerHTML=w?`<span class="gwarn-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${GP.warn}</svg></span><span>${w}</span>`:"";$("#gWarn").hidden=!w;
   document.querySelectorAll("#guide .gtip").forEach(b=>b.onclick=()=>b.setAttribute("aria-expanded",String(b.getAttribute("aria-expanded")!=="true")));
 }
 $("#gSend").onclick=e=>{e.stopPropagation();shareGuide();};
@@ -1338,7 +1371,7 @@ function shareGuide(){
     round(M-16,y,CW+32,h,28,P.card);round(M-16,y,10,h,5,col);
     x.fillStyle=col;x.font=F(700,26);x.fillText(title.toUpperCase(),M+16,y+50);
     let yy=y+96;tips.forEach((t,i)=>{const [a,b]=L[i];
-      x.beginPath();x.arc(M+44,yy-2,30,0,Math.PI*2);x.fillStyle=col+"2E";x.fill();x.font="30px sans-serif";x.textAlign="center";x.fillStyle=P.text;x.fillText(t.i,M+44,yy+9);x.textAlign="left";
+      x.beginPath();x.arc(M+44,yy-2,30,0,Math.PI*2);x.fillStyle=col+"2E";x.fill();gDraw(x,t.e,M+44,yy-2,30,col);
       x.fillStyle=P.text;x.font=F(500,32);a.forEach((l,k)=>x.fillText(l,M+100,yy+k*40));
       x.fillStyle=P.muted;x.font=F(400,25);b.forEach((l,k)=>x.fillText(l,M+100,yy+a.length*40+k*33));
       yy+=a.length*40+b.length*33+28;});

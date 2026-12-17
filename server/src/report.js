@@ -7,7 +7,7 @@
 // received (IndexedDB, the phone is the archive), so an older training opens in full on the phone that saw it;
 // anything older than both shows as a short report from its summary under "История" (olderScript).
 
-const STYLE = '<style>#delBtn,#shareBtn,#rotBtn,#demoBtn,#demoTag,#vShort,#vFull,#cardSub,#sheet{display:none!important}'
+const STYLE = '<style>#delBtn,#shareBtn,#rotBtn,#demoBtn,#demoTag,#vShort,#vFull,#cardSub,#sheet,#gSend{display:none!important}'   // #gSend: the trainer's „Изпрати на клиента“
   + '#older{margin-top:14px;display:grid;gap:8px}#older .sec-h{margin:0}#older .sess{cursor:default;grid-template-columns:44px 1fr auto}'
   + '#older .e{font:700 17px var(--f-cond,inherit);white-space:nowrap}#older .e small{font-size:11px;font-weight:500;margin-left:1px}'
   + '#older .more{all:unset;cursor:pointer;justify-self:center;padding:8px 16px;border-radius:999px;border:1px solid var(--stroke);font-size:13px;color:var(--muted)}'

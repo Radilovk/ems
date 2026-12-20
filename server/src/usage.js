@@ -112,9 +112,13 @@ export function usageCsv(rows) {
   return '\uFEFF' + [head.join(','), ...lines].join('\r\n') + '\r\n';
 }
 
+/** The studio key: short enough to type (owner: no 24 characters), safe because wrong tries are capped (index.js). */
+export const KEY_MIN = 8;
+export const KEY_FAILS_PER_HOUR = 20;
+
 /** Constant-time compare of the studio key (server-to-server). */
 export function keyOk(given, expected) {
-  if (typeof given !== 'string' || typeof expected !== 'string' || expected.length < 24) return false;
+  if (typeof given !== 'string' || typeof expected !== 'string' || expected.length < KEY_MIN) return false;
   if (given.length !== expected.length) return false;
   let d = 0;
   for (let i = 0; i < given.length; i++) d |= given.charCodeAt(i) ^ expected.charCodeAt(i);

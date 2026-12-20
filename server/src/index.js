@@ -42,7 +42,7 @@ import {
   PROFILE_MAX_BYTES, INBOX_KEEP_SEC, INBOX_MAX_PER_STUDIO, INBOX_BATCH, INBOX_TOKEN_MAX_AGE_SEC,
 } from './profile.js';
 import {
-  putUsage, usageFilter, queryUsage, usageCsv, keyOk, USAGE_MAX_BYTES, STUDIO_MAX_DAYS,
+  putUsage, usageFilter, queryUsage, usageCsv, keyOk, KEY_FAILS_PER_HOUR, USAGE_MAX_BYTES, STUDIO_MAX_DAYS,
 } from './usage.js';
 import {
   helloHeadset, headsetFor, putVrUsage, vrFilter, queryVr, listHeadsets, vrCsv, VR_HEADSET_RE, VR_MAX_BYTES,
@@ -463,7 +463,15 @@ async function handleUsagePut(request, env) {
  */
 async function handleUsageStudio(request, env, url) {
   const auth = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
-  if (!keyOk(auth, env.STUDIO_USAGE_KEY)) return json({ ok: false, error: 'unauthorized' }, 401);
+  // a short key (8+ characters) is safe only with few tries: after KEY_FAILS_PER_HOUR wrong ones, nobody gets in for the hour
+  const fails = await env.DB.prepare('SELECT count, window_start FROM rate_limits WHERE key = ?').bind('usagestudio:fail').first();
+  if (fails && now() - fails.window_start < 3600 && fails.count >= KEY_FAILS_PER_HOUR) {
+    return json({ ok: false, error: 'rate_limit' }, 429);
+  }
+  if (!keyOk(auth, env.STUDIO_USAGE_KEY)) {
+    await rateLimit(env, 'usagestudio:fail', KEY_FAILS_PER_HOUR, 3600);
+    return json({ ok: false, error: 'unauthorized' }, 401);
+  }
   const code = String(url.searchParams.get('studio') || '').toLowerCase();
   if (!isStudioCode(code)) return err('bad_request', 'studio');
   const lic = await env.DB.prepare('SELECT id FROM licenses WHERE studio_code = ?').bind(code).first();

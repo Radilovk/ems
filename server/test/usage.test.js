@@ -73,7 +73,9 @@ test('filters and totals: tests left out unless asked, search by client', async 
   assert.ok(usageCsv([{ ...row(), end_ms: T0, client: '=cmd()' }]).includes(`"'=cmd()"`), 'no formula injection');
 });
 
-test('the studio key compares exactly and needs a real secret', () => {
+test('the studio key compares exactly and needs 8+ characters', () => {
+  assert.ok(keyOk('ab12cd34', 'ab12cd34'));
+  assert.ok(!keyOk('ab12cd3', 'ab12cd3'), 'under 8 is refused');
   const k = 'x'.repeat(32);
   assert.ok(keyOk(k, k));
   assert.ok(!keyOk(k + 'y', k));

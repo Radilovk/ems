@@ -16,7 +16,7 @@ program, which client — and for the VR headsets' real use. Nothing in the log 
 | Studio admin (aidiet `studio-platform/usage.js`, admin → **Отчет**) | Reads its studio's log (`GET /v1/usage/studio?studio=<xems code>&from&to`, `Authorization: Bearer STUDIO_USAGE_KEY`) and matches it with its bookings: a procedure starting 30 min before … 30 min after the booked hour = held; booked with no procedure; procedures with no booking; no-shows; tests; VR games. Read only. |
 
 ## Deploy (not done by the agent)
-1. XEMS server: `npm run db:migrate` (0024), deploy; secret `STUDIO_USAGE_KEY` (≥ 24 random chars).
+1. XEMS server: `npm run db:migrate` (0024), deploy; secret `STUDIO_USAGE_KEY` (8+ characters; 20 wrong tries lock it for an hour).
 2. aidiet worker: the same `STUDIO_USAGE_KEY` secret; deploy; the studio sets its XEMS code (Настройки).
 3. Tablet: XEMS ≥ 1.1.675-ai; admin → Таблети → tick **Отчетен**. Deep Wave's own menu entry is unchanged.
 4. Headset: Launcher → catalog → "XEMS VR отчет" (by cable, Developer Mode); then admin → Отчет → VR очила → studio.

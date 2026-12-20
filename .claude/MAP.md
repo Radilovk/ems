@@ -761,14 +761,14 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 `AGENTS.md` (5L)
   - L1 # Agents
 
-`CLAUDE.md` (117L)
+`CLAUDE.md` (118L)
   - L1 # XEMS — agent guide
   - L8 ## Token protocol — always
   - L26 ## How it fits together
   - L45 ## Invariants (breaking one = broken release)
   - L60 ## UI standard (owner's requirement — every screen, every level: tablet, band, report, card, PWA)
   - L74 ## Deeper context (read only the section you need — headings/lines are in MAP)
-  - L114 ## Keeping the map true
+  - L115 ## Keeping the map true
 
 `PORTFOLIO.md` (353L)
   - L1 # XEMS Pro — продажбено портфолио и техническа визия
@@ -1384,7 +1384,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L229 ### Full-size figures and a deeper glass relief (owner, 1.1.665)
   - L239 ### 1.1.668 — smooth figure
 
-`docs/xems-license-api.md` (238L)
+`docs/xems-license-api.md` (245L)
   - L1 # XEMS — лиценз, отключване на модули и обновяване (клиент v1.1.85)
   - L5 ## Модули
   - L24 ## Настройка на таблет (админ) и потребителски режим
@@ -1401,6 +1401,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L216 ## Проверки (без Android)
   - L222 ## Обновяване на таблета (1.1.588-ai, owner 2026-11-26)
   - L232 ### Какво вижда заключен таблет в Настройки (owner, 2026-11-26, 1.1.589-ai)
+  - L239 ## Отчет за ползването (1.1.675-ai, docs/xems-usage-log.md)
 
 `docs/xems-mastogo.md` (233L)
   - L1 # MASTOGO H-024B (DOMAS / PNrelief) — BLE protocol
@@ -1702,6 +1703,12 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 
 `docs/xems-ui-shots.md` (15L)
   - L1 # Off-device screenshots of our own screens (`tools/ui-shot`)
+
+`docs/xems-usage-log.md` (29L)
+  - L1 # The machine's use — accounting for studios (owner, 2026-12)
+  - L6 ## Pieces
+  - L18 ## Deploy (not done by the agent)
+  - L24 ## Limits
 
 `docs/xems-ux-golden-rules.md` (73L)
   - L1 # UX golden rules — every screen, every level (tablet, band, report, card, PWA)

@@ -108,6 +108,7 @@ Agent-facing files are in English on purpose (≈2–3× fewer tokens than Cyril
 | VR coach: trainer's pult — the client live from above (game VIEW / layer pose in boxing), commands into the game, 📳 cue, round stats, Meta cast + floating pult | `docs/xems-vr-coach.md` |
 | The headset's sound → the suit (any game / music): listener capture → 8 bands → VrSound (beat prediction, accents, Hz by tone) | `docs/xems-vr-sound.md` |
 | Encouraging notes in the headset (any game): kcal (biscuits · pizza · chocolate), walking km; the trainer starts games from the tablet; the game's movement in the energy | `docs/xems-vr-cheer.md` |
+| Accounting: every procedure (Отчетен tablet, daily, append-only), VR headsets' own use report (vr-report/), XEMS admin Отчет, studio admin match with bookings | `docs/xems-usage-log.md` |
 | License server | `server/CLAUDE.md`, `docs/xems-license-api.md`, `docs/xems-server-spec.md` |
 | XBody EMS unit OS (i.MX53 Yocto, Qt app), our mod → USB stick / SD image; XEMS panel + XIAO BLE bridge | `xbody/CLAUDE.md`, `docs/xbody-os.md`, `docs/xbody-xems-panel.md`, `docs/xbody-protocol.md` |
 

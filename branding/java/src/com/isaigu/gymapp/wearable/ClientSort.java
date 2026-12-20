@@ -432,6 +432,12 @@ public final class ClientSort {
                     lp.leftMargin = XemsUi.dp(c, 10);
                     lp.gravity = Gravity.CENTER_VERTICAL;
                     parent.addView(b, parent.indexOfChild(et) + 1, lp);
+                    if (owner == null) {
+                        LinearLayout.LayoutParams gl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, h);
+                        gl.leftMargin = XemsUi.dp(c, 10);
+                        gl.gravity = Gravity.CENTER_VERTICAL;
+                        parent.addView(guestChip(c), parent.indexOfChild(b) + 1, gl);
+                    }
                 } else if (parent instanceof RelativeLayout) {
                     // right of the field, left of ↻ (QuickStart) when it is there
                     View refresh = parent.findViewWithTag(QuickStart.REFRESH_TAG);
@@ -443,9 +449,21 @@ public final class ClientSort {
                     lp.addRule(RelativeLayout.CENTER_VERTICAL);
                     lp.rightMargin = right;
                     parent.addView(b, lp);
+                    int gw = 0;
+                    if (owner == null) {
+                        // "⚖ Гост" left of ⇅: a weigh-in without a client, its analysis to the phone by QR
+                        TextView g = guestChip(c);
+                        g.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+                        gw = g.getMeasuredWidth() + XemsUi.dp(c, 10);
+                        RelativeLayout.LayoutParams gl = new RelativeLayout.LayoutParams(g.getMeasuredWidth(), h);
+                        gl.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+                        gl.addRule(RelativeLayout.CENTER_VERTICAL);
+                        gl.rightMargin = right + w + XemsUi.dp(c, 10);
+                        parent.addView(g, gl);
+                    }
                     if (et.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
                         ViewGroup.MarginLayoutParams m = (ViewGroup.MarginLayoutParams) et.getLayoutParams();
-                        m.rightMargin = m.rightMargin + w + XemsUi.dp(c, 10);
+                        m.rightMargin = m.rightMargin + w + gw + XemsUi.dp(c, 10);
                         et.setLayoutParams(m);
                     }
                 }
@@ -453,6 +471,20 @@ public final class ClientSort {
                 XemsGuard.report("ClientSort.bar", t);
             }
         }
+    }
+
+    static final String GUEST_TAG = "xems_guest_scale";
+
+    /** "⚖ Гост": the scale for someone without a profile (GuestWeigh). */
+    static TextView guestChip(Context c) {
+        TextView g = XemsUi.chip(c, "⚖  " + tr("Гост", "Guest"), false, XemsUi.ACCENT);
+        g.setTag(GUEST_TAG);
+        g.setSingleLine(true);
+        g.setGravity(Gravity.CENTER);
+        g.setPadding(XemsUi.dp(c, 14), 0, XemsUi.dp(c, 14), 0);
+        g.setContentDescription(tr("Кантар за гост без профил", "Scale for a guest without a profile"));
+        g.setOnClickListener(new com.isaigu.gymapp.wearable.scale.GuestWeigh.Open());
+        return g;
     }
 
     /** "⇅ А–Я", "⇅ Последна · 2": the order, and how many filters are on (green while any is). */

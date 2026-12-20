@@ -128,23 +128,27 @@ public final class ScaleUploader {
             if (key.equals(p.getString(REPORT + userId, ""))) {
                 return;
             }
-            String html = ScaleShare.page("", hist, at, male, age, heightCm, null, true);
-            int a = html.indexOf("<script");
-            while (a >= 0) {
-                int b = html.indexOf("</script>", a);
-                if (b < 0) {
-                    html = html.substring(0, a);
-                    break;
-                }
-                html = html.substring(0, a) + html.substring(b + 9);
-                a = html.indexOf("<script");
-            }
+            String html = noScript(ScaleShare.page("", hist, at, male, age, heightCm, null, true));
             com.isaigu.gymapp.widget.XemsLicenseClient.postBodyReport(c, cid, t, html);
             p.edit().putString(REPORT + userId, key).apply();
             WearableBleDiagLog.log("scale", "report " + userId + " " + html.length() + " chars");
         } catch (Throwable e) {
             WearableBleDiagLog.log("scale", "report: " + e);
         }
+    }
+
+    /** The page for the server: without its script blocks (the raw readings) — the server takes no script. */
+    static String noScript(String html) {
+        int a = html.indexOf("<script");
+        while (a >= 0) {
+            int b = html.indexOf("</script>", a);
+            if (b < 0) {
+                return html.substring(0, a);
+            }
+            html = html.substring(0, a) + html.substring(b + 9);
+            a = html.indexOf("<script");
+        }
+        return html;
     }
 
     /** One request of unsent weigh-ins; false when there was nothing left. */

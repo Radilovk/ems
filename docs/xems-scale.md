@@ -218,7 +218,11 @@ The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, n
   on the unit (`F2 050306 …` + user id, end `050107`, 8-electrode only) and `deviceBindStatus` (`1C0201..`). If after
   `accepted (C3)` the unit still sends no weight, the user step is next. **Guest / new client:** the scale page opens
   only from a client row (`ClientRow` / `ReportBridge`, keyed by `TrainUser.id`); a guest (`AutoSession.isGuest()`,
-  `userId 0`) has no row, so no scale path yet.
+  `userId 0`) has no row, so no scale path from the training. **Since 1.1.677-ai: Потребители → "⚖ Гост"** (`GuestWeigh`,
+  id −8): sex, age, height, goal → the scale page → on close "Анализът за клиента": the detailed page (`ScaleShare.page`)
+  + the numbers (`ScaleUploader.item`) → `POST /v1/guest/report` → a QR (`QrCode`, own encoder) of `/g/<id>` (30 days),
+  the page with "Създай безплатен профил" into the studio on XB-Studio (`studio.html?s=…&g=<id>`, data: `GET /v1/guest/<id>`).
+  The weigh-in is wiped from the tablet when the sheet closes.
 - **First working weigh-in (1.1.625-ai, owner's log 2026-12-02 20:47):** handshake `C1` → `C2` → `C3 01 00 01 00` accepted,
   then the unit streams FFF3 by itself after `24 00`. **The weight frame is type `01`** (`01 0d s s2 kg_lo kg_hi … hr@7`),
   not `11` — the reader ignored it, so no result. State bits as documented (s: `05` settled, `15` impedance measuring,

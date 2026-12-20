@@ -30,19 +30,19 @@
     .registers 4
 
     .prologue
-    .line 600
+    .line 632
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 601
+    .line 633
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/ClientSort$Pick;->sheet:Lcom/isaigu/gymapp/wearable/ClientSort$Sheet;
 
-    .line 602
+    .line 634
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/ClientSort$Pick;->key:Ljava/lang/String;
 
-    .line 603
+    .line 635
     iput p3, p0, Lcom/isaigu/gymapp/wearable/ClientSort$Pick;->value:I
 
-    .line 604
+    .line 636
     return-void
 .end method
 
@@ -52,10 +52,10 @@
     .registers 5
 
     .prologue
-    .line 608
+    .line 640
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 609
+    .line 641
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/ClientSort$Pick;->sheet:Lcom/isaigu/gymapp/wearable/ClientSort$Sheet;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/ClientSort$Pick;->key:Ljava/lang/String;
@@ -64,6 +64,6 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/isaigu/gymapp/wearable/ClientSort$Sheet;->set(Ljava/lang/String;I)V
 
-    .line 610
+    .line 642
     return-void
 .end method

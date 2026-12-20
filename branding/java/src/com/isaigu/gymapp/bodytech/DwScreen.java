@@ -594,6 +594,13 @@ public final class DwScreen {
         return s;
     }
 
+    /** The chosen client's name for the machine's log ("" = a guest). */
+    String whoName() {
+        if (uid == 0 || users == null) return "";
+        for (int i = 0; i < users.size(); i++) if (users.get(i).id == uid) return name(users.get(i));
+        return "";
+    }
+
     static String name(TrainUser u) {
         String n = u.name;
         if (n == null || n.trim().length() == 0) n = u.nickName;
@@ -1067,6 +1074,7 @@ public final class DwScreen {
     /** Into the zones step with the program's zones (a lock leaves its zone out). */
     void toZones() {
         run.load(prog, uid);
+        run.who = whoName();
         for (int z = 0; z < DwModel.ZONES; z++) if (zoneLock(z) != null) run.zoneOn[z] = false;
         go(ZONES);
     }
@@ -1604,6 +1612,7 @@ public final class DwScreen {
                 break;
             case A_AGAIN:
                 run.load(prog, uid);
+                run.who = whoName();
                 run.state = DwRun.IDLE;
                 chosen = false;
                 prog = null;

@@ -47,6 +47,10 @@ final class DwRun implements Runnable {
     boolean smooth = true;
     private long last, softFrom;
     private boolean sentOff;
+    /** For the studio's accounting (XemsUsageLog): when this session started (wall clock), the client's name. */
+    long wallStart;
+    String who = "";
+    private boolean logged;
 
     DwRun(DwStore store, Runnable ui) {
         this.store = store;
@@ -134,6 +138,8 @@ final class DwRun implements Runnable {
             elapsed = 0;
             cur = -1;
             recorded = false;
+            wallStart = System.currentTimeMillis();
+            logged = false;
             try {
                 BtBeep.start();
             } catch (Throwable ignored) {
@@ -162,6 +168,7 @@ final class DwRun implements Runnable {
         halt();
         if (was) {
             recordIfDone();
+            logUse(true);
             try {
                 BtBeep.stop();
             } catch (Throwable ignored) {
@@ -218,6 +225,18 @@ final class DwRun implements Runnable {
         }
     }
 
+    /** Every session that ran goes to the machine's log (a short one is marked a test by the server). */
+    private void logUse(boolean stoppedEarly) {
+        if (logged || wallStart <= 0 || elapsed < 1 || prog == null) return;
+        logged = true;
+        try {
+            com.isaigu.gymapp.widget.XemsUsageLog.record(null, wallStart, System.currentTimeMillis(),
+                    (int) Math.round(elapsed), "deepwave", prog.name, uid, who, "bodytech",
+                    stoppedEarly && elapsed < totalSec() - 30);
+        } catch (Throwable ignored) {
+        }
+    }
+
     private void halt() {
         for (int ch = 1; ch <= BtSettings.CHANNELS; ch++) pcts[ch] = 0;
         for (int z = 0; z < DwModel.ZONES; z++) live[z] = 0;
@@ -254,6 +273,7 @@ final class DwRun implements Runnable {
             elapsed = totalSec();
             halt();
             recordIfDone();
+            logUse(false);
             state = DONE;
             try {
                 BtBeep.stop();

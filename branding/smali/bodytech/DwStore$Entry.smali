@@ -29,25 +29,25 @@
     .registers 6
 
     .prologue
-    .line 33
+    .line 34
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 31
+    .line 32
     const/4 v0, 0x3
 
     new-array v0, v0, [I
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;->levels:[I
 
-    .line 34
+    .line 35
     iput-wide p1, p0, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;->t:J
 
-    .line 35
+    .line 36
     iput-object p3, p0, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;->prog:Ljava/lang/String;
 
-    .line 36
+    .line 37
     iput p4, p0, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;->minutes:I
 
-    .line 37
+    .line 38
     return-void
 .end method

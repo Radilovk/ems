@@ -21,6 +21,7 @@ final class DwStore {
 
     DwStore(Context c) {
         p = c.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        com.isaigu.gymapp.widget.XemsUsageLog.init(c);
     }
 
     /** One finished session. */

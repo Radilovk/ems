@@ -41,58 +41,58 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 208
+    .line 229
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 197
+    .line 218
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->paint:Landroid/graphics/Paint;
 
-    .line 198
+    .line 219
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->shine:Landroid/graphics/Paint;
 
-    .line 199
+    .line 220
     new-instance v0, Landroid/graphics/Matrix;
 
     invoke-direct {v0}, Landroid/graphics/Matrix;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->m:Landroid/graphics/Matrix;
 
-    .line 200
+    .line 221
     new-instance v0, Landroid/graphics/Matrix;
 
     invoke-direct {v0}, Landroid/graphics/Matrix;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->sm:Landroid/graphics/Matrix;
 
-    .line 201
+    .line 222
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->letters:I
 
-    .line 204
+    .line 225
     iput-boolean v1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->animate:Z
 
-    .line 209
+    .line 230
     iput p2, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->letters:I
 
-    .line 210
+    .line 231
     iput-boolean p3, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->mark:Z
 
-    .line 211
+    .line 232
     iput-boolean p4, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->centre:Z
 
-    .line 212
+    .line 233
     invoke-static {p1}, Lcom/isaigu/gymapp/bodytech/DwArt;->loadLogo(Landroid/content/Context;)Z
 
-    .line 213
+    .line 234
     return-void
 .end method
 
@@ -110,7 +110,7 @@
 
     const/4 v1, 0x0
 
-    .line 222
+    .line 243
     # getter for: Lcom/isaigu/gymapp/bodytech/DwArt;->logoPaths:[Landroid/graphics/Path;
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/DwArt;->access$000()[Landroid/graphics/Path;
 
@@ -118,12 +118,12 @@
 
     if-nez v0, :cond_d
 
-    .line 264
+    .line 285
     :cond_c
     :goto_c
     return-void
 
-    .line 223
+    .line 244
     :cond_d
     new-instance v9, Landroid/graphics/RectF;
 
@@ -134,7 +134,7 @@
 
     invoke-direct {v9, v0}, Landroid/graphics/RectF;-><init>(Landroid/graphics/RectF;)V
 
-    .line 224
+    .line 245
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->mark:Z
 
     if-eqz v0, :cond_22
@@ -147,7 +147,7 @@
 
     iput v0, v9, Landroid/graphics/RectF;->right:F
 
-    .line 225
+    .line 246
     :cond_22
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->getWidth()I
 
@@ -177,7 +177,7 @@
 
     move-result v2
 
-    .line 226
+    .line 247
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->centre:Z
 
     if-eqz v0, :cond_a2
@@ -198,7 +198,7 @@
 
     div-float/2addr v0, v6
 
-    .line 227
+    .line 248
     :goto_4a
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->getHeight()I
 
@@ -216,16 +216,16 @@
 
     div-float/2addr v4, v6
 
-    .line 228
+    .line 249
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 229
+    .line 250
     invoke-virtual {p1, v0, v4}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 230
+    .line 251
     invoke-virtual {p1, v2, v2}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 231
+    .line 252
     iget v0, v9, Landroid/graphics/RectF;->left:F
 
     neg-float v0, v0
@@ -236,20 +236,20 @@
 
     invoke-virtual {p1, v0, v2}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 232
+    .line 253
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->mark:Z
 
     if-eqz v0, :cond_6f
 
     invoke-virtual {p1, v9}, Landroid/graphics/Canvas;->clipRect(Landroid/graphics/RectF;)Z
 
-    .line 233
+    .line 254
     :cond_6f
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v10
 
-    .line 234
+    .line 255
     const/4 v0, 0x0
 
     move v8, v0
@@ -264,7 +264,7 @@
 
     if-ge v8, v0, :cond_126
 
-    .line 235
+    .line 256
     # getter for: Lcom/isaigu/gymapp/bodytech/DwArt;->logoRoles:[C
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/DwArt;->access$200()[C
 
@@ -272,26 +272,26 @@
 
     aget-char v0, v0, v8
 
-    .line 236
+    .line 257
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->paint:Landroid/graphics/Paint;
 
     const/4 v4, 0x0
 
     invoke-virtual {v2, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 237
+    .line 258
     const/16 v2, 0x4c
 
     if-ne v0, v2, :cond_a4
 
-    .line 238
+    .line 259
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->paint:Landroid/graphics/Paint;
 
     iget v2, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->letters:I
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 239
+    .line 260
     # getter for: Lcom/isaigu/gymapp/bodytech/DwArt;->logoPaths:[Landroid/graphics/Path;
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/DwArt;->access$000()[Landroid/graphics/Path;
 
@@ -303,7 +303,7 @@
 
     invoke-virtual {p1, v0, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 234
+    .line 255
     :cond_9e
     :goto_9e
     add-int/lit8 v0, v8, 0x1
@@ -315,23 +315,23 @@
     :cond_a2
     move v0, v1
 
-    .line 226
+    .line 247
     goto :goto_4a
 
-    .line 240
+    .line 261
     :cond_a4
     const/16 v2, 0x41
 
     if-ne v0, v2, :cond_bc
 
-    .line 241
+    .line 262
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->paint:Landroid/graphics/Paint;
 
     const v2, -0x29e074
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 242
+    .line 263
     # getter for: Lcom/isaigu/gymapp/bodytech/DwArt;->logoPaths:[Landroid/graphics/Path;
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/DwArt;->access$000()[Landroid/graphics/Path;
 
@@ -345,7 +345,7 @@
 
     goto :goto_9e
 
-    .line 244
+    .line 265
     :cond_bc
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->paint:Landroid/graphics/Paint;
 
@@ -353,7 +353,7 @@
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 245
+    .line 266
     # getter for: Lcom/isaigu/gymapp/bodytech/DwArt;->logoPaths:[Landroid/graphics/Path;
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/DwArt;->access$000()[Landroid/graphics/Path;
 
@@ -365,26 +365,26 @@
 
     invoke-virtual {p1, v0, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 246
+    .line 267
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->animate:Z
 
     if-eqz v0, :cond_9e
 
-    .line 248
+    .line 269
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->grad:Landroid/graphics/LinearGradient;
 
     if-nez v0, :cond_ec
 
-    .line 249
+    .line 270
     new-instance v0, Landroid/graphics/LinearGradient;
 
     new-array v5, v12, [I
 
-    fill-array-data v5, :array_13a
+    fill-array-data v5, :array_140
 
     new-array v6, v12, [F
 
-    fill-array-data v6, :array_144
+    fill-array-data v6, :array_14a
 
     sget-object v7, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
@@ -396,7 +396,7 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->grad:Landroid/graphics/LinearGradient;
 
-    .line 252
+    .line 273
     :cond_ec
     const-wide/16 v4, 0x1194
 
@@ -408,7 +408,7 @@
 
     div-float/2addr v0, v2
 
-    .line 253
+    .line 274
     iget v2, v9, Landroid/graphics/RectF;->left:F
 
     sub-float/2addr v2, v3
@@ -425,31 +425,31 @@
 
     add-float/2addr v0, v2
 
-    .line 254
+    .line 275
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->sm:Landroid/graphics/Matrix;
 
     invoke-virtual {v2}, Landroid/graphics/Matrix;->reset()V
 
-    .line 255
+    .line 276
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->sm:Landroid/graphics/Matrix;
 
     invoke-virtual {v2, v0, v1}, Landroid/graphics/Matrix;->setTranslate(FF)V
 
-    .line 256
+    .line 277
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->grad:Landroid/graphics/LinearGradient;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->sm:Landroid/graphics/Matrix;
 
     invoke-virtual {v0, v2}, Landroid/graphics/LinearGradient;->setLocalMatrix(Landroid/graphics/Matrix;)V
 
-    .line 257
+    .line 278
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->shine:Landroid/graphics/Paint;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->grad:Landroid/graphics/LinearGradient;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 258
+    .line 279
     # getter for: Lcom/isaigu/gymapp/bodytech/DwArt;->logoPaths:[Landroid/graphics/Path;
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/DwArt;->access$000()[Landroid/graphics/Path;
 
@@ -463,11 +463,11 @@
 
     goto/16 :goto_9e
 
-    .line 262
+    .line 283
     :cond_126
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 263
+    .line 284
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->animate:Z
 
     if-eqz v0, :cond_c
@@ -478,21 +478,27 @@
 
     if-eqz v0, :cond_c
 
-    const-wide/16 v0, 0x28
+    invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/isaigu/gymapp/bodytech/DwArt;->frameMs(Landroid/content/Context;)J
+
+    move-result-wide v0
 
     invoke-virtual {p0, v0, v1}, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->postInvalidateDelayed(J)V
 
     goto/16 :goto_c
 
-    .line 249
-    :array_13a
+    .line 270
+    :array_140
     .array-data 4
         0xaeef
         -0x33000001    # -1.3421772E8f
         0xaeef
     .end array-data
 
-    :array_144
+    :array_14a
     .array-data 4
         0x0
         0x3f000000    # 0.5f
@@ -504,12 +510,12 @@
     .registers 2
 
     .prologue
-    .line 216
+    .line 237
     iput p1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->letters:I
 
-    .line 217
+    .line 238
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwArt$Logo;->invalidate()V
 
-    .line 218
+    .line 239
     return-void
 .end method

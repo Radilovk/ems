@@ -137,6 +137,7 @@ public final class XemsLicenseClient {
                         XemsLicense.applyPhase(r.get("phase"));
                         saveStudio(c, r.get("studio"));
                         saveLatest(r.get("app_latest"));
+                        XemsUsageLog.onRefresh(c, r.get("reporting"));
                     } else if ("revoked".equals(r.get("error")) || "unknown".equals(r.get("error"))) {
                         XemsLicense.revoke();
                     } else {
@@ -753,6 +754,19 @@ public final class XemsLicenseClient {
             return String.valueOf(url);
         }
         throw new Exception("card: " + r.get("error"));
+    }
+
+    /**
+     * The day's procedures (XemsUsageLog → POST /v1/usage): {@code rowsJson} a JSON array of entries. Call it off
+     * the main thread. Returns the server's answer ({ok, stored, reporting}).
+     */
+    static Map<String, Object> postUsage(Context c, String rowsJson) throws Exception {
+        String token = XemsLicense.token();
+        if (!serverConfigured() || token == null || token.length() == 0) {
+            throw new IllegalStateException("no license server");
+        }
+        String body = "{" + common(c) + ",\"token\":" + XemsLicenseToken.quote(token) + ",\"rows\":" + rowsJson + "}";
+        return XemsLicenseToken.parseFlat(http("POST", "/v1/usage", body));
     }
 
     /**

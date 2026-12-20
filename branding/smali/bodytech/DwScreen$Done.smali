@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 2058
+    .line 2067
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2059
+    .line 2068
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Done;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
-    .line 2060
+    .line 2069
     return-void
 .end method
 
@@ -44,7 +44,7 @@
     .prologue
     const/4 v8, 0x3
 
-    .line 2064
+    .line 2073
     const/4 v0, 0x0
 
     move v1, v0
@@ -52,7 +52,7 @@
     :goto_3
     if-ge v1, v8, :cond_39
 
-    .line 2065
+    .line 2074
     iget-object v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->on:[Z
 
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Done;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
@@ -65,7 +65,7 @@
 
     aput-boolean v2, v0, v1
 
-    .line 2066
+    .line 2075
     iget-object v2, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->live:[F
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Done;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
@@ -101,20 +101,20 @@
     :goto_31
     aput v0, v2, v1
 
-    .line 2064
+    .line 2073
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0
 
     goto :goto_3
 
-    .line 2066
+    .line 2075
     :cond_37
     const/4 v0, 0x0
 
     goto :goto_31
 
-    .line 2068
+    .line 2077
     :cond_39
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Done;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
@@ -131,23 +131,23 @@
     :goto_45
     iput v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->color:I
 
-    .line 2069
+    .line 2078
     const/4 v0, 0x1
 
     iput-boolean v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->flow:Z
 
-    .line 2070
+    .line 2079
     iput v8, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->mode:I
 
-    .line 2071
+    .line 2080
     const v0, 0x3e99999a    # 0.3f
 
     iput v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->speed:F
 
-    .line 2072
+    .line 2081
     return-void
 
-    .line 2068
+    .line 2077
     :cond_52
     const v0, -0xff5111
 

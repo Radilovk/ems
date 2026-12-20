@@ -38,6 +38,27 @@ import java.io.InputStreamReader;
  * </ul>
  */
 final class DwArt {
+    /**
+     * Frame time of the moving parts (owner, 2026-12: lighter on an 8" Lenovo Tab M8): 40 ms (25 fps) normally,
+     * 66 ms (15 fps) on a tablet with ≤ 3 GB RAM or a low-RAM flag. The wave moves slowly; it looks the same.
+     */
+    private static long frameMs;
+
+    static long frameMs(Context c) {
+        if (frameMs == 0) {
+            long ms = 40L;
+            try {
+                android.app.ActivityManager am = (android.app.ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
+                android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
+                am.getMemoryInfo(mi);
+                if (am.isLowRamDevice() || mi.totalMem <= 3L * 1024L * 1024L * 1024L) ms = 66L;
+            } catch (Throwable ignored) {
+            }
+            frameMs = ms;
+        }
+        return frameMs;
+    }
+
     private DwArt() {}
 
     static final int NAVY = 0xFF0B2348, CYAN = 0xFF00AEEF, MAGENTA = 0xFFD61F8C;
@@ -260,7 +281,7 @@ final class DwArt {
                 }
             }
             c.restore();
-            if (animate && isShown()) postInvalidateDelayed(40);
+            if (animate && isShown()) postInvalidateDelayed(frameMs(getContext()));
         }
     }
 
@@ -829,7 +850,7 @@ final class DwArt {
             paint.setShader(null);
             if (pills) drawPills(c);
             hold.draw(c);
-            if (source != null && isShown()) postInvalidateDelayed(anim ? 40 : 120);
+            if (source != null && isShown()) postInvalidateDelayed(anim ? frameMs(getContext()) : 120);
         }
 
         /** Pre-shrinks the figure's pictures to scale s (once per scale). */
@@ -1323,7 +1344,7 @@ final class DwArt {
                 }
                 txt.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
             }
-            if (running && isShown()) postInvalidateOnAnimation();
+            if (running && isShown()) postInvalidateDelayed(frameMs(getContext()));
         }
     }
 

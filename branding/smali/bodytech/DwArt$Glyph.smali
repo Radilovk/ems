@@ -37,65 +37,65 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 1378
+    .line 1399
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1369
+    .line 1390
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->s:Landroid/graphics/Paint;
 
-    .line 1370
+    .line 1391
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->disc:Landroid/graphics/Paint;
 
-    .line 1371
+    .line 1392
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
-    .line 1372
+    .line 1393
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->r:Landroid/graphics/RectF;
 
-    .line 1379
+    .line 1400
     iput p2, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->type:I
 
-    .line 1380
+    .line 1401
     iput p3, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->color:I
 
-    .line 1381
+    .line 1402
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->s:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1382
+    .line 1403
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->s:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 1383
+    .line 1404
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->s:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 1384
+    .line 1405
     return-void
 .end method
 
@@ -103,17 +103,17 @@
     .registers 9
 
     .prologue
-    .line 1410
+    .line 1431
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
 
-    .line 1411
+    .line 1432
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->type:I
 
     packed-switch v0, :pswitch_data_3c4
 
-    .line 1483
+    .line 1504
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41000000    # 8.0f
@@ -122,7 +122,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 1484
+    .line 1505
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41000000    # 8.0f
@@ -139,7 +139,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1485
+    .line 1506
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41180000    # 9.5f
@@ -156,7 +156,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1486
+    .line 1507
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41800000    # 16.0f
@@ -165,7 +165,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 1487
+    .line 1508
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41800000    # 16.0f
@@ -182,7 +182,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1488
+    .line 1509
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41680000    # 14.5f
@@ -199,14 +199,14 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1489
+    .line 1510
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->s:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 1490
+    .line 1511
     const/high16 v1, 0x40200000    # 2.5f
 
     const/high16 v2, 0x41400000    # 12.0f
@@ -221,7 +221,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1491
+    .line 1512
     const/high16 v1, 0x40900000    # 4.5f
 
     const/high16 v2, 0x41200000    # 10.0f
@@ -236,7 +236,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1492
+    .line 1513
     const/high16 v1, 0x40900000    # 4.5f
 
     const/high16 v2, 0x41600000    # 14.0f
@@ -251,7 +251,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1493
+    .line 1514
     const/high16 v1, 0x41ac0000    # 21.5f
 
     const/high16 v2, 0x41400000    # 12.0f
@@ -266,7 +266,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1494
+    .line 1515
     const/high16 v1, 0x419c0000    # 19.5f
 
     const/high16 v2, 0x41200000    # 10.0f
@@ -281,7 +281,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1495
+    .line 1516
     const/high16 v1, 0x419c0000    # 19.5f
 
     const/high16 v2, 0x41600000    # 14.0f
@@ -296,11 +296,11 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1498
+    .line 1519
     :goto_bb
     return-void
 
-    .line 1413
+    .line 1434
     :pswitch_bc
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
@@ -310,7 +310,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 1414
+    .line 1435
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x40400000    # 3.0f
@@ -327,7 +327,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1415
+    .line 1436
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41500000    # 13.0f
@@ -344,7 +344,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1416
+    .line 1437
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41a80000    # 21.0f
@@ -361,7 +361,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1417
+    .line 1438
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41000000    # 8.0f
@@ -378,14 +378,14 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1418
+    .line 1439
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->s:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 1419
+    .line 1440
     const/high16 v1, 0x41400000    # 12.0f
 
     const/high16 v2, 0x41000000    # 8.0f
@@ -400,7 +400,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1420
+    .line 1441
     const/high16 v1, 0x41180000    # 9.5f
 
     const/high16 v2, 0x40a00000    # 5.0f
@@ -415,7 +415,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1421
+    .line 1442
     const/high16 v1, 0x41680000    # 14.5f
 
     const/high16 v2, 0x40a00000    # 5.0f
@@ -432,7 +432,7 @@
 
     goto :goto_bb
 
-    .line 1424
+    .line 1445
     :pswitch_13b
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
@@ -442,7 +442,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 1425
+    .line 1446
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x40e00000    # 7.0f
@@ -459,7 +459,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1426
+    .line 1447
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41200000    # 10.0f
@@ -476,7 +476,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1427
+    .line 1448
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41880000    # 17.0f
@@ -485,7 +485,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 1428
+    .line 1449
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41880000    # 17.0f
@@ -502,7 +502,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1429
+    .line 1450
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41600000    # 14.0f
@@ -519,7 +519,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1430
+    .line 1451
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->s:Landroid/graphics/Paint;
@@ -528,7 +528,7 @@
 
     goto/16 :goto_bb
 
-    .line 1433
+    .line 1454
     :pswitch_19a
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
@@ -538,7 +538,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 1434
+    .line 1455
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41000000    # 8.0f
@@ -555,7 +555,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1435
+    .line 1456
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x40f00000    # 7.5f
@@ -572,7 +572,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1436
+    .line 1457
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41680000    # 14.5f
@@ -589,7 +589,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1437
+    .line 1458
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41840000    # 16.5f
@@ -606,14 +606,14 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1438
+    .line 1459
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->s:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 1439
+    .line 1460
     const/high16 v0, 0x41980000    # 19.0f
 
     const v1, 0x400ccccd    # 2.2f
@@ -622,7 +622,7 @@
 
     goto/16 :goto_bb
 
-    .line 1442
+    .line 1463
     :pswitch_1f8
     const/high16 v0, 0x41100000    # 9.0f
 
@@ -630,21 +630,21 @@
 
     invoke-direct {p0, p1, v0, v1}, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->wave(Landroid/graphics/Canvas;FF)V
 
-    .line 1443
+    .line 1464
     const/high16 v0, 0x41600000    # 14.0f
 
     const v1, 0x3fcccccd    # 1.6f
 
     invoke-direct {p0, p1, v0, v1}, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->wave(Landroid/graphics/Canvas;FF)V
 
-    .line 1444
+    .line 1465
     const/high16 v0, 0x41980000    # 19.0f
 
     const v1, 0x3fcccccd    # 1.6f
 
     invoke-direct {p0, p1, v0, v1}, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->wave(Landroid/graphics/Canvas;FF)V
 
-    .line 1445
+    .line 1466
     const/high16 v1, 0x41940000    # 18.5f
 
     const/high16 v2, 0x40200000    # 2.5f
@@ -659,7 +659,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1446
+    .line 1467
     const/high16 v1, 0x41840000    # 16.5f
 
     const/high16 v2, 0x40900000    # 4.5f
@@ -676,7 +676,7 @@
 
     goto/16 :goto_bb
 
-    .line 1449
+    .line 1470
     :pswitch_22e
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->r:Landroid/graphics/RectF;
 
@@ -690,7 +690,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 1450
+    .line 1471
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->r:Landroid/graphics/RectF;
 
     const/high16 v2, -0x3d900000    # -60.0f
@@ -705,7 +705,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
 
-    .line 1451
+    .line 1472
     const v1, 0x41966666    # 18.8f
 
     const/high16 v2, 0x40b00000    # 5.5f
@@ -720,7 +720,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1452
+    .line 1473
     const v1, 0x41966666    # 18.8f
 
     const/high16 v2, 0x40b00000    # 5.5f
@@ -735,7 +735,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1453
+    .line 1474
     const/high16 v1, 0x41400000    # 12.0f
 
     const/high16 v2, 0x41100000    # 9.0f
@@ -750,7 +750,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1454
+    .line 1475
     const/high16 v1, 0x41100000    # 9.0f
 
     const/high16 v2, 0x41400000    # 12.0f
@@ -767,7 +767,7 @@
 
     goto/16 :goto_bb
 
-    .line 1457
+    .line 1478
     :pswitch_286
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
@@ -777,7 +777,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 1458
+    .line 1479
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x40a00000    # 5.0f
@@ -794,7 +794,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1459
+    .line 1480
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x40200000    # 2.5f
@@ -811,7 +811,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1460
+    .line 1481
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41180000    # 9.5f
@@ -828,7 +828,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1461
+    .line 1482
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41500000    # 13.0f
@@ -845,7 +845,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1462
+    .line 1483
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41980000    # 19.0f
@@ -862,7 +862,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1463
+    .line 1484
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41ac0000    # 21.5f
@@ -879,19 +879,19 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1464
+    .line 1485
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->s:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 1465
+    .line 1486
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
 
-    .line 1466
+    .line 1487
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41400000    # 12.0f
@@ -900,7 +900,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 1467
+    .line 1488
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41180000    # 9.5f
@@ -917,7 +917,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1468
+    .line 1489
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const v1, 0x410ccccd    # 8.8f
@@ -934,7 +934,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1469
+    .line 1490
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const v1, 0x41566666    # 13.4f
@@ -951,7 +951,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1470
+    .line 1491
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const v1, 0x41733333    # 15.2f
@@ -968,7 +968,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1471
+    .line 1492
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->s:Landroid/graphics/Paint;
@@ -977,7 +977,7 @@
 
     goto/16 :goto_bb
 
-    .line 1474
+    .line 1495
     :pswitch_366
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
@@ -987,7 +987,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 1475
+    .line 1496
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x40400000    # 3.0f
@@ -1004,7 +1004,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1476
+    .line 1497
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41880000    # 17.0f
@@ -1021,14 +1021,14 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1477
+    .line 1498
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->s:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 1478
+    .line 1499
     const/high16 v1, 0x41400000    # 12.0f
 
     const/high16 v2, 0x41800000    # 16.0f
@@ -1043,7 +1043,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1479
+    .line 1500
     const/high16 v1, 0x41180000    # 9.5f
 
     const/high16 v2, 0x41180000    # 9.5f
@@ -1058,7 +1058,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 1480
+    .line 1501
     const/high16 v1, 0x41680000    # 14.5f
 
     const/high16 v2, 0x41180000    # 9.5f
@@ -1075,7 +1075,7 @@
 
     goto/16 :goto_bb
 
-    .line 1411
+    .line 1432
     :pswitch_data_3c4
     .packed-switch 0x0
         :pswitch_bc
@@ -1094,19 +1094,19 @@
     .prologue
     const/high16 v7, 0x40000000    # 2.0f
 
-    .line 1501
+    .line 1522
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     invoke-virtual {v0}, Landroid/graphics/Path;->reset()V
 
-    .line 1502
+    .line 1523
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x40200000    # 2.5f
 
     invoke-virtual {v0, v1, p2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 1503
+    .line 1524
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x40b00000    # 5.5f
@@ -1127,7 +1127,7 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1504
+    .line 1525
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     const/high16 v1, 0x41780000    # 15.5f
@@ -1148,14 +1148,14 @@
 
     invoke-virtual/range {v0 .. v6}, Landroid/graphics/Path;->cubicTo(FFFFFF)V
 
-    .line 1505
+    .line 1526
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->p:Landroid/graphics/Path;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->s:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 1506
+    .line 1527
     return-void
 .end method
 
@@ -1173,7 +1173,7 @@
 
     const/high16 v11, 0x40000000    # 2.0f
 
-    .line 1388
+    .line 1409
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->getWidth()I
 
     move-result v0
@@ -1188,7 +1188,7 @@
 
     int-to-float v8, v0
 
-    .line 1389
+    .line 1410
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->getWidth()I
 
     move-result v0
@@ -1205,7 +1205,7 @@
 
     div-float v9, v0, v11
 
-    .line 1390
+    .line 1411
     iget-object v10, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->disc:Landroid/graphics/Paint;
 
     new-instance v0, Landroid/graphics/RadialGradient;
@@ -1231,7 +1231,7 @@
 
     iget v6, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->color:I
 
-    .line 1391
+    .line 1412
     iget-boolean v5, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->solid:Z
 
     if-eqz v5, :cond_bc
@@ -1247,31 +1247,31 @@
 
     invoke-direct/range {v0 .. v6}, Landroid/graphics/RadialGradient;-><init>(FFFIILandroid/graphics/Shader$TileMode;)V
 
-    .line 1390
+    .line 1411
     invoke-virtual {v10, v0}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 1392
+    .line 1413
     div-float v0, v8, v11
 
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->disc:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v1, v9, v0, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 1393
+    .line 1414
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->disc:Landroid/graphics/Paint;
 
     const/4 v2, 0x0
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 1394
+    .line 1415
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->disc:Landroid/graphics/Paint;
 
     sget-object v2, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1395
+    .line 1416
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->disc:Landroid/graphics/Paint;
 
     const v2, 0x3cf5c28f    # 0.03f
@@ -1280,7 +1280,7 @@
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1396
+    .line 1417
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->disc:Landroid/graphics/Paint;
 
     iget v2, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->color:I
@@ -1293,7 +1293,7 @@
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1397
+    .line 1418
     div-float v0, v8, v11
 
     const v2, 0x3ca3d70a    # 0.02f
@@ -1306,24 +1306,24 @@
 
     invoke-virtual {p1, v1, v9, v0, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 1398
+    .line 1419
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->disc:Landroid/graphics/Paint;
 
     sget-object v2, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 1399
+    .line 1420
     mul-float v0, v8, v12
 
     const/high16 v2, 0x41c00000    # 24.0f
 
     div-float/2addr v0, v2
 
-    .line 1400
+    .line 1421
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 1401
+    .line 1422
     mul-float v2, v13, v0
 
     sub-float/2addr v1, v2
@@ -1334,17 +1334,17 @@
 
     invoke-virtual {p1, v1, v2}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 1402
+    .line 1423
     invoke-virtual {p1, v0, v0}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 1403
+    .line 1424
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->s:Landroid/graphics/Paint;
 
     const v1, 0x3fe66666    # 1.8f
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 1404
+    .line 1425
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->s:Landroid/graphics/Paint;
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->solid:Z
@@ -1356,28 +1356,28 @@
     :goto_ae
     invoke-virtual {v1, v0}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1405
+    .line 1426
     invoke-direct {p0, p1}, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->glyph(Landroid/graphics/Canvas;)V
 
-    .line 1406
+    .line 1427
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 1407
+    .line 1428
     return-void
 
-    .line 1390
+    .line 1411
     :cond_b8
     const/16 v4, 0x55
 
     goto/16 :goto_35
 
-    .line 1391
+    .line 1412
     :cond_bc
     const/16 v5, 0x14
 
     goto :goto_41
 
-    .line 1404
+    .line 1425
     :cond_bf
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Glyph;->color:I
 

@@ -102,12 +102,12 @@ public final class ScaleShare {
     static String bar(String title, ScaleInsight.Norm n) {
         StringBuilder b = new StringBuilder();
         int now = n.sector();
-        b.append("<div class=nb><div class=nt><span>").append(esc(title)).append("</span><b style=\"color:")
+        b.append("<div class=\"nb").append(now >= 0 && warm(n.colors[now]) ? " loud" : "").append("\" style=\"--c:")
+                .append(now >= 0 ? hex(n.colors[now]) : "#999").append("\"><div class=nt><span>").append(esc(title)).append("</span><b style=\"color:")
                 .append(now >= 0 ? hex(n.colors[now]) : "#999").append("\">").append(num(n.value, n.decimals))
                 .append(esc(n.unit)).append(now >= 0 ? " · " + esc(n.names[now]) : "").append("</b></div><div class=bar>");
         for (int i = 0; i < 5; i++) {
-            b.append("<i style=\"background:").append(hex(n.colors[i])).append(";opacity:").append(i == now ? "1" : ".3")
-                    .append("\"></i>");
+            b.append("<i").append(i == now ? " class=on" : "").append(" style=\"background:").append(hex(n.colors[i])).append("\"></i>");
         }
         if (!Double.isNaN(n.value)) {
             double[] e = n.edges;
@@ -165,13 +165,13 @@ public final class ScaleShare {
                 .append(".k{font-size:11px;font-weight:800}.ad b{display:block;font-size:16px;margin:2px 0}")
                 .append(".ad span{color:var(--m)}.d{display:flex;gap:16px;flex-wrap:wrap;font-size:20px;font-weight:800}")
                 .append(".cb{display:flex;gap:3px;height:30px;margin:6px 0 8px}.cb i{border-radius:9px;min-width:6px}")
-                .append(".cl{display:flex;gap:3px}.cl span{min-width:92px}.cl b{display:block;font-size:17px}.cl em{font-style:normal;")
+                .append(".cl{display:flex;gap:3px;flex-wrap:wrap}.cl span{min-width:72px}.cl b{display:block;font-size:17px}.cl em{font-style:normal;")
                 .append("font-size:12px;font-weight:700}.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}")
                 .append(".gg{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0}.gg .card{margin:0}")
                 .append("@media(min-width:760px){.gg{grid-template-columns:1fr 1fr}}")
                 .append(".tl{background:var(--s);border-radius:14px;padding:10px 12px;border:1px solid transparent}")
                 .append(".tl[open]{border-color:#22C55E;grid-column:1/-1}.tl summary{list-style:none;cursor:pointer;display:block}")
-                .append(".tl summary::-webkit-details-marker{display:none}.tn{display:block;color:var(--m);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}")
+                .append(".tl summary::-webkit-details-marker{display:none}.tn{display:block;color:var(--m);font-size:12px;line-height:1.25;min-height:2.5em;overflow-wrap:anywhere;hyphens:auto}")
                 .append(".tv{display:block;font-size:22px;font-weight:800;white-space:nowrap}.tv small{font-size:12px;color:var(--m);margin-left:2px}")
                 .append(".ts{display:block;font-size:12px;font-weight:700}.mn{position:relative;display:flex;gap:2px;margin:8px 4px 2px}")
                 .append(".mn i{flex:1;height:6px;border-radius:3px}.mn em{position:absolute;top:-4px;width:14px;height:14px;")
@@ -182,7 +182,8 @@ public final class ScaleShare {
                 .append(".src small{color:var(--m)}.src a{color:#38BDF8;font-size:12px}summary{cursor:pointer}")
                 .append(".zt th{color:var(--m);font-size:12px;text-align:left;padding:6px}.zt td{padding:8px 6px;")
                 .append("border-top:1px solid var(--s);font-weight:700}")
-                .append("footer{color:var(--m);font-size:12px;text-align:center;margin:18px 0}</style></head><body><main>");
+                .append("footer{color:var(--m);font-size:12px;text-align:center;margin:18px 0}")
+                .append(MOTION).append("</style></head><body><main>");
         // header
         h.append("<h1>").append(esc(name.length() > 0 ? name : tr("Телесен анализ", "Body analysis"))).append("</h1><div style=\"color:var(--m)\">")
                 .append(esc((male ? tr("Мъж", "Male") : tr("Жена", "Female")) + " · " + age + tr(" г.", " y") + " · "
@@ -190,14 +191,15 @@ public final class ScaleShare {
                         + new SimpleDateFormat("d.MM.yyyy", Locale.US).format(new Date(m.optLong("t")))))
                 .append("</div>");
         // profile + figure
-        h.append("<div class=grid><div class=card>");
+        h.append("<div class=grid>");
         if (figure != null) {
+            h.append("<div class=card>");
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             figure.compress(Bitmap.CompressFormat.PNG, 100, out);
             h.append("<img class=fig alt=\"\" src=\"data:image/png;base64,")
-                    .append(Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)).append("\">");
+                    .append(Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)).append("\"></div>");
         }
-        h.append("</div><div class=card><h2>").append(esc(tr("Профил", "Profile"))).append("</h2>");
+        h.append("<div class=\"card").append(figure == null ? " solo" : "").append("\"><h2>").append(esc(tr("Профил", "Profile"))).append("</h2>");
         String[] type = typeName(b);
         h.append("<span class=chip style=\"color:").append(type[1]).append(";background:").append(type[1])
                 .append("22\">").append(esc(type[0])).append("</span>");
@@ -259,7 +261,10 @@ public final class ScaleShare {
                         continue;
                     }
                     String col = hex(ScaleDetail.statusColor(x.status));
-                    h.append("<details class=tl><summary><span class=tn>").append(esc(bg ? x.bg : x.en))
+                    boolean loudT = x.status == ScaleDetail.S_VERY_HIGH || x.status == ScaleDetail.S_HIGH
+                            || (x.status == ScaleDetail.S_LOW && warm(ScaleDetail.statusColor(x.status)));
+                    h.append("<details class=\"tl").append(loudT ? " loud" : "").append("\" style=\"--c:").append(col)
+                            .append("\"><summary><span class=tn>").append(esc(bg ? x.bg : x.en))
                             .append("</span><span class=tv>").append(esc(x.text())).append("<small>").append(esc(x.unit))
                             .append("</small></span><span class=ts style=\"color:").append(col).append("\">")
                             .append(esc(x.status >= 0 ? (bg ? ScaleDetail.statusBg(x.status) : ScaleDetail.statusEn(x.status))
@@ -394,6 +399,37 @@ public final class ScaleShare {
                 "8-electrode bioimpedance analysis · not a medical diagnosis"))).append("</footer></main></body></html>");
         return h.toString();
     }
+
+    /** Red, orange or amber: a value that needs attention (the page makes it loud). */
+    static boolean warm(int c) {
+        int r = (c >> 16) & 0xFF, g = (c >> 8) & 0xFF, bl = c & 0xFF;
+        return r > 200 && bl < 120 && g < 200;
+    }
+
+    /**
+     * The page comes alive with CSS only (the server serves it with no script): the cards rise one after another, the
+     * markers slide to their place, the composition fills, the values that need attention glow in their colour.
+     */
+    static final String MOTION = "@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}"
+            + "@keyframes slide{from{left:0}}@keyframes grow{from{transform:scaleX(0)}to{transform:none}}"
+            + "@keyframes pop{0%{opacity:0;transform:scale(.7)}70%{transform:scale(1.06)}100%{opacity:1;transform:none}}"
+            + "@keyframes glow{0%{box-shadow:0 0 0 0 var(--c)}70%,100%{box-shadow:0 0 0 9px transparent}}"
+            + "main>*,.gg>.card,.tg>.tl{animation:up .55s cubic-bezier(.2,.8,.2,1) both}"
+            + "main>:nth-child(2){animation-delay:.05s}main>:nth-child(3){animation-delay:.12s}main>:nth-child(4){animation-delay:.2s}"
+            + ".tg>.tl:nth-child(2){animation-delay:.06s}.tg>.tl:nth-child(3){animation-delay:.12s}.tg>.tl:nth-child(4){animation-delay:.18s}"
+            + ".tg>.tl:nth-child(n+5){animation-delay:.24s}"
+            + ".solo{grid-column:1/-1}.age{display:inline-block;animation:pop .8s .25s both}"
+            + ".bar em,.mn em{animation:slide 1.3s .35s cubic-bezier(.2,.8,.2,1) both}"
+            + ".bar i{opacity:.28;transition:opacity .3s}.bar i.on{opacity:1}"
+            + ".cb{transform-origin:left;animation:grow 1.1s .3s cubic-bezier(.2,.8,.2,1) both}"
+            + ".nb.loud .bar em{animation:slide 1.3s .35s cubic-bezier(.2,.8,.2,1) both,glow 2.2s 1.7s infinite;background:var(--c)!important}"
+            + ".nb.loud .nt b{font-size:18px}"
+            + ".tl.loud{border-color:var(--c);animation:up .55s both,glow 2.4s 1s infinite}"
+            + ".tl.loud .ts{display:inline-block;background:var(--c);color:#fff!important;border-radius:8px;padding:1px 7px;margin-top:2px}"
+            + ".tl summary{position:relative}.tl summary:after{content:'i';position:absolute;bottom:-4px;right:-2px;width:16px;height:16px;"
+            + "border-radius:50%;border:1px solid var(--m);color:var(--m);font:italic 700 10px/14px serif;text-align:center;opacity:.6}"
+            + ".tl .mn{margin-right:22px}.tl[open] summary:after{content:'×';font:700 12px/14px system-ui}"
+            + "@media (prefers-reduced-motion:reduce){*{animation:none!important}}";
 
     /** A tile's 5-segment norm with the marker (HTML). */
     static String mini(ScaleInsight.Norm n) {

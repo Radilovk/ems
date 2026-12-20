@@ -36,6 +36,7 @@ import { putClients, pullClients, CLIENT_MAX_BYTES, CLIENTS_PUSH_MAX } from './c
 import {
   validMeasure, putMeasures, measuresJson, findBodyCard, MEASURE_MAX_BYTES, MEASURES_PUSH_MAX,
 } from './measures.js';
+import { putGuest, getGuest, cleanGuestData, withSignUp, guestGonePage } from './guest.js';
 import { validReport, putReport, dropReport, reportAt, getReport, REPORT_CSP, REPORT_MAX_CHARS, noReportPage } from './bodyreport.js';
 import {
   studioCode, isStudioCode, cleanProfile, publicProfile, allowHit,
@@ -134,12 +135,22 @@ export default {
       if (path === '/v1/measures/report' && request.method === 'POST') {
         return handleReportPut(request, env);
       }
+      if (path === '/v1/guest/report' && request.method === 'POST') {
+        return handleGuestPut(request, env);
+      }
+      if (path.startsWith('/v1/guest/')) {
+        if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
+        if (request.method === 'GET') return handleGuestData(request, env, path.slice('/v1/guest/'.length));
+      }
       if (path.startsWith('/v1/history/')) {
         if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
         if (request.method === 'GET') return handleHistory(request, env, ctx, path.slice('/v1/history/'.length));
       }
       if (path.startsWith('/r/') && request.method === 'GET') {
         return serveReport(path.slice(3));
+      }
+      if (path.startsWith('/g/') && request.method === 'GET') {
+        return serveGuest(request, env, path.slice(3));
       }
       if (path.startsWith('/b/') && request.method === 'GET') {
         return serveBodyReport(request, env, path.slice(3));
@@ -965,6 +976,70 @@ async function handleReportPut(request, env) {
     try { await caches.default.delete(new Request(`${base}/v1/history/${card.id}`)); } catch { /* no cache API */ }
   }
   return json({ ok: true });
+}
+
+/** POST {token, device_id, t, html, data} → {ok, id, url}. A guest's weigh-in (no client): the page + the numbers. */
+async function handleGuestPut(request, env) {
+  const body = await readJsonBody(request, REPORT_MAX_CHARS * 3 + 16384);
+  if (!body) return err('unknown', 'Invalid JSON body');
+  const deviceId = normDevice(body.device_id);
+  const tokenBody = parseTokenBody(body.token);
+  const licId = tokenBody?.lic;
+  if (!licId || !deviceId || normDevice(tokenBody.dev) !== deviceId) return err('unknown', 'Invalid token');
+  if (!(await verifyToken(env.LICENSE_PRIVATE_KEY, body.token))) return err('unknown', 'Invalid token');
+  const bad = validReport(body.t, body.html);
+  if (bad) return err('bad_request', 'report: ' + bad);
+  const data = cleanGuestData(body.data);
+  if (!data) return err('bad_request', 'data');
+  if (!allowHit(`guest:dev:${deviceId}`, LIMITS.reportPerMinutePerDevice, 60, now())) {
+    return json({ ok: false, error: 'rate_limit', message: 'Too many reports' }, 429);
+  }
+  const lic = await env.DB.prepare('SELECT * FROM licenses WHERE id = ?').bind(licId).first();
+  if (!lic || lic.status === 'disabled' || lic.status === 'revoked') return err('revoked', 'License revoked');
+  if (lic.expires_at && lic.expires_at < now()) return err('expired', 'License expired');
+  const act = await env.DB.prepare('SELECT status FROM activations WHERE license_id = ? AND device_id = ?').bind(licId, deviceId).first();
+  if (!act || act.status !== 'active') return err('revoked', 'Device removed');
+  const id = await putGuest(env.DB, licId, body.t, body.html, data, now());
+  const base = (env.PUBLIC_URL || new URL(request.url).origin).replace(/\/+$/, '');
+  return json({ ok: true, id, url: `${base}/g/${id}` });
+}
+
+/** The studio on XB-Studio that has this tablet's studio code (its id), for the sign-up link; '' when none. */
+async function studioOf(env, code) {
+  if (!code) return '';
+  try {
+    const r = await fetch(`${(env.STUDIO_API || 'https://aidiet.radilov-k.workers.dev').replace(/\/+$/, '')}/api/s/by-xems?code=${encodeURIComponent(code)}`,
+      { cf: { cacheTtl: 300, cacheEverything: true } });
+    if (!r.ok) return '';
+    const d = await r.json();
+    return typeof d?.id === 'string' && /^[a-z0-9-]{2,40}$/.test(d.id) ? d.id : '';
+  } catch { return ''; }
+}
+
+/** The guest's page from the QR: the tablet's detailed analysis + "Създай безплатен профил" (no script runs in it). */
+async function serveGuest(request, env, id) {
+  const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, max-age=60', 'Content-Security-Policy': REPORT_CSP,
+    'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' };
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (!allowHit(`history:ip:${ip}`, LIMITS.historyPerMinutePerIp, 60, now())) return new Response('rate limit', { status: 429 });
+  let row = null;
+  try { row = await getGuest(env.DB, id, now()); } catch { /* table not migrated yet */ }
+  if (!row) return new Response(guestGonePage(), { status: 404, headers });
+  const studio = await studioOf(env, row.studio_code);
+  let goal = '';
+  try { goal = JSON.parse(row.data).goal || ''; } catch { /* old row */ }
+  const href = studio ? `${(env.STUDIO_PAGE || 'https://biocode.website/studio.html')}?s=${studio}&g=${id}` : '';
+  return new Response(withSignUp(row.html, href, goal), { headers });
+}
+
+/** The numbers of a guest's weigh-in, for the studio's sign-up (XB-Studio): who, the goal, the measurement. */
+async function handleGuestData(request, env, id) {
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (!allowHit(`history:ip:${ip}`, LIMITS.historyPerMinutePerIp, 60, now())) return cors(json({ ok: false, error: 'rate_limit' }, 429));
+  let row = null;
+  try { row = await getGuest(env.DB, id, now()); } catch { /* table not migrated yet */ }
+  if (!row) return cors(json({ ok: false, error: 'not_found' }, 404));
+  return cors(json({ ok: true, t: row.t, studio: row.studio_code || '', ...JSON.parse(row.data) }));
 }
 
 /** The client's detailed body analysis, by their card id (no script runs in it). */

@@ -22,6 +22,8 @@ export const LIMITS = {
   // the phone's activity, forwarded by the booking server (one Cloudflare address for all): per studio, a few per training
   activityPerMinutePerStudio: 60,
   sessionPerMinutePerDevice: 20,
+  // the daily log of procedures / a VR headset's usage (a few requests a day; more only while catching up)
+  usagePerMinutePerDevice: 10,
   measuresPerMinutePerDevice: 20,
   reportPerMinutePerDevice: 20,
   clientsPerMinutePerDevice: 20,

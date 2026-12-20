@@ -41,6 +41,12 @@ import {
   studioCode, isStudioCode, cleanProfile, publicProfile, allowHit,
   PROFILE_MAX_BYTES, INBOX_KEEP_SEC, INBOX_MAX_PER_STUDIO, INBOX_BATCH, INBOX_TOKEN_MAX_AGE_SEC,
 } from './profile.js';
+import {
+  putUsage, usageFilter, queryUsage, usageCsv, keyOk, USAGE_MAX_BYTES, STUDIO_MAX_DAYS,
+} from './usage.js';
+import {
+  helloHeadset, headsetFor, putVrUsage, vrFilter, queryVr, listHeadsets, vrCsv, VR_HEADSET_RE, VR_MAX_BYTES,
+} from './vrusage.js';
 import { ACTIVITY_MAX_BYTES, ACTIVITY_KEEP_SEC, ACTIVITY_BATCH, cleanActivity, todayHints, isDay } from './activity.js';
 import {
   now, normKey, normDevice, normMacList, parseMacList,
@@ -172,6 +178,13 @@ export default {
       if (path === '/v1/unit/log' && request.method === 'POST') {
         return handleUnitLog(request, env, url, (k, max, sec) => rateLimit(env, k, max, sec));
       }
+      // The machine's use for the studio's accounting (src/usage.js, src/vrusage.js): append-only.
+      if (path === '/v1/usage' && request.method === 'POST') return handleUsagePut(request, env);
+      if (path === '/v1/usage/studio' && request.method === 'GET') return handleUsageStudio(request, env, url);
+      if (path === '/v1/vr/hello' && request.method === 'POST') {
+        return handleVrHello(request, env, (k, max, sec) => rateLimit(env, k, max, sec));
+      }
+      if (path === '/v1/vr/usage' && request.method === 'POST') return handleVrUsage(request, env);
       // The VR game's leg recordings, under a code the player passes on (src/vrlog.js).
       if (path === '/v1/vrlog' && request.method === 'POST') {
         return handleVrlogPut(request, env, url, (k, max, sec) => rateLimit(env, k, max, sec));
@@ -418,7 +431,76 @@ async function handleRefresh(request, env) {
   return json({
     ok: true, token: newToken, phase: phaseAfter(act, body),
     studio: await ensureStudioCode(env, lic), app_latest: await latestFor(env, body.app_code),
+    reporting: act.reporting ? 1 : 0,
   });
+}
+
+// ─── The machine's use (src/usage.js, src/vrusage.js) ─────────────────────────
+
+/** POST {token, device_id, rows:[…]} → {ok, stored, reporting}. A tablet's procedures, about once a day. */
+async function handleUsagePut(request, env) {
+  const body = await readJsonBody(request, USAGE_MAX_BYTES);
+  if (!body) return err('unknown', 'Invalid JSON body');
+  const deviceId = normDevice(body.device_id);
+  const tokenBody = parseTokenBody(body.token);
+  const licId = tokenBody?.lic;
+  if (!licId || !deviceId || normDevice(tokenBody.dev) !== deviceId) return err('unknown', 'Invalid token');
+  if (!(await verifyToken(env.LICENSE_PRIVATE_KEY, body.token))) return err('unknown', 'Invalid token');
+  if (!allowHit(`usage:dev:${deviceId}`, LIMITS.usagePerMinutePerDevice, 60, now())) {
+    return json({ ok: false, error: 'rate_limit', message: 'Too many' }, 429);
+  }
+  // an expired or stopped license still reports what was done: the log is the studio's accounting, not a feature
+  const act = await env.DB.prepare('SELECT status, reporting FROM activations WHERE license_id = ? AND device_id = ?')
+    .bind(licId, deviceId).first();
+  if (!act) return err('revoked', 'Device removed');
+  const stored = await putUsage(env.DB, licId, deviceId, body.rows, now(), Date.now());
+  return json({ ok: true, stored, reporting: act.reporting ? 1 : 0 });
+}
+
+/**
+ * The booking server (aidiet, the studio's admin) reads its studio's use: GET /v1/usage/studio?studio=<code>&from&to
+ * with `Authorization: Bearer <STUDIO_USAGE_KEY>` (a secret both workers hold). At most STUDIO_MAX_DAYS days.
+ */
+async function handleUsageStudio(request, env, url) {
+  const auth = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!keyOk(auth, env.STUDIO_USAGE_KEY)) return json({ ok: false, error: 'unauthorized' }, 401);
+  const code = String(url.searchParams.get('studio') || '').toLowerCase();
+  if (!isStudioCode(code)) return err('bad_request', 'studio');
+  const lic = await env.DB.prepare('SELECT id FROM licenses WHERE studio_code = ?').bind(code).first();
+  if (!lic) return json({ ok: false, error: 'not_found' }, 404);
+  const q = new URLSearchParams(url.searchParams);
+  q.set('lic', lic.id);
+  q.delete('dev');
+  q.set('tests', '1');
+  const f = usageFilter(q);
+  if (f.from === null || f.to === null || f.to - f.from > STUDIO_MAX_DAYS * 86400000) return err('bad_request', 'range');
+  const vq = new URLSearchParams({ lic: lic.id, from: q.get('from'), to: q.get('to') });
+  const [u, v] = await Promise.all([queryUsage(env.DB, f), queryVr(env.DB, vrFilter(vq))]);
+  return json({ ok: true, usage: u.rows, vr: v.rows });
+}
+
+/** POST {id, model, serial, agent} → {ok, key}. The VR agent's first run. */
+async function handleVrHello(request, env, limit) {
+  const body = await readJsonBody(request, 4096);
+  if (!body) return err('unknown', 'Invalid JSON body');
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (!(await limit(`vrhello:${ip}`, 10, 3600))) return json({ ok: false, error: 'rate_limit' }, 429);
+  const r = await helloHeadset(env.DB, body, now());
+  if (r.error) return err('bad_request', r.error);
+  return json({ ok: true, key: r.key });
+}
+
+/** POST {id, key, rows:[{kind, id, end, pkg?, label?}], covered, gap?, agent} → {ok, stored}. */
+async function handleVrUsage(request, env) {
+  const body = await readJsonBody(request, VR_MAX_BYTES);
+  if (!body) return err('unknown', 'Invalid JSON body');
+  if (!allowHit(`vrusage:${String(body.id).slice(0, 16)}`, LIMITS.usagePerMinutePerDevice, 60, now())) {
+    return json({ ok: false, error: 'rate_limit' }, 429);
+  }
+  const h = await headsetFor(env.DB, body.id, body.key);
+  if (!h) return json({ ok: false, error: 'unknown_headset' }, 401);
+  const stored = await putVrUsage(env.DB, h, body, now(), Date.now());
+  return json({ ok: true, stored });
 }
 
 // ─── Client card (a phone page the studio sends to its client) ───────────────
@@ -1485,6 +1567,52 @@ async function adminApi(request, env, path) {
        ORDER BY a.last_seen DESC LIMIT 300`,
     ).all();
     return json({ ok: true, devices: rows.results });
+  }
+
+  if (route.match(/^activations\/[^/]+\/[^/]+\/reporting$/) && request.method === 'POST') {
+    const [, licId, deviceId] = route.split('/');
+    const b = (await readJsonBody(request)) || {};
+    const on = b.on ? 1 : 0;
+    await env.DB.prepare('UPDATE activations SET reporting = ? WHERE license_id = ? AND device_id = ?')
+      .bind(on, licId, deviceId).run();
+    await audit(env, on ? 'reporting_on' : 'reporting_off', licId, deviceId, null);
+    return json({ ok: true });
+  }
+
+  if ((route === 'usage' || route === 'usage.csv') && request.method === 'GET') {
+    const params = new URL(request.url).searchParams;
+    const r = await queryUsage(env.DB, usageFilter(params));
+    if (route === 'usage.csv') {
+      return new Response(usageCsv(r.rows), { headers: {
+        'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="xems-usage.csv"' } });
+    }
+    return json({ ok: true, ...r });
+  }
+
+  if ((route === 'vr' || route === 'vr.csv') && request.method === 'GET') {
+    const params = new URL(request.url).searchParams;
+    const r = await queryVr(env.DB, vrFilter(params));
+    if (route === 'vr.csv') {
+      return new Response(vrCsv(r.rows), { headers: {
+        'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="xems-vr.csv"' } });
+    }
+    return json({ ok: true, ...r });
+  }
+
+  if (route === 'vr/headsets' && request.method === 'GET') {
+    return json({ ok: true, headsets: await listHeadsets(env.DB, now()) });
+  }
+
+  if (route.match(/^vr\/headsets\/[0-9a-f]{16}$/) && request.method === 'POST') {
+    const id = route.split('/')[2];
+    if (!VR_HEADSET_RE.test(id)) return err('bad_request', 'id');
+    const b = (await readJsonBody(request)) || {};
+    const lic = b.license_id ? await env.DB.prepare('SELECT id FROM licenses WHERE id = ?').bind(String(b.license_id)).first() : null;
+    if (b.license_id && !lic) return json({ ok: false, error: 'not_found', message: 'Няма такъв ключ' }, 404);
+    await env.DB.prepare('UPDATE vr_headsets SET license_id = ?, label = ? WHERE id = ?')
+      .bind(lic ? lic.id : null, String(b.label || '').slice(0, 40), id).run();
+    await audit(env, 'vr_headset', lic ? lic.id : null, id, String(b.label || '').slice(0, 40));
+    return json({ ok: true });
   }
 
   if (route === 'audit' && request.method === 'GET') {

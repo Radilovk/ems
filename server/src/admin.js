@@ -43,7 +43,7 @@ th{color:#8b949e;font-weight:500}
 .tabs{display:flex;gap:.35rem;margin-bottom:.75rem}
 .tabs button{padding:.35rem .7rem;font-size:.8rem}
 .tabs button.on{background:#238636;border-color:#238636}
-#stats{display:flex;gap:.75rem;flex-wrap:wrap}
+#stats,.stats{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.5rem}
 .stat{background:#21262d;padding:.7rem .9rem;border-radius:6px;min-width:110px}
 .stat span{font-size:.75rem;color:#8b949e}
 .stat b{display:block;font-size:1.25rem;color:#58a6ff;margin-top:.15rem}
@@ -82,6 +82,7 @@ code{background:#21262d;padding:.1rem .3rem;border-radius:3px;font-size:.78rem;w
   <button data-tab="svc" onclick="tab('svc')">Модули & костюми</button>
   <button data-tab="rel" onclick="tab('rel')">Нова версия (APK)</button>
   <button data-tab="xb" onclick="tab('xb')">XBody</button>
+  <button data-tab="use" onclick="tab('use')">Отчет</button>
   <button data-tab="log" onclick="tab('log')">Журнал</button>
   <button onclick="location.href='/admin/exercises'">Упражнения ↗</button>
 </nav>
@@ -211,7 +212,7 @@ code{background:#21262d;padding:.1rem .3rem;border-radius:3px;font-size:.78rem;w
   <div class="card">
     <h2>Активни таблети</h2>
     <table id="dev_table"><thead><tr>
-      <th>ID на таблета</th><th>Клиент</th><th>Модел</th><th>Версия на приложението</th><th>Последно онлайн</th><th>В настройка?</th><th>Действие</th>
+      <th>ID на таблета</th><th>Клиент</th><th>Модел</th><th>Версия на приложението</th><th>Последно онлайн</th><th>В настройка?</th><th title="Таблетът праща дневника на всички процедури веднъж на ден">Отчетен</th><th>Действие</th>
     </tr></thead><tbody></tbody></table>
   </div>
 </section>
@@ -293,6 +294,45 @@ code{background:#21262d;padding:.1rem .3rem;border-radius:3px;font-size:.78rem;w
   </div>
 </section>
 
+<section id="use" class="panel">
+  <div class="intro">
+    <b>Какво е правено на машините и в очилата.</b> Отчетните таблети (отметка в „Таблети“) пращат всяка процедура
+    веднъж на ден: кога, колко, коя програма, кой клиент. VR очилата с отчетчика пращат игрите и времето сами.
+    Записите не могат да се променят или трият. Процедури под 2 минути са тестове — броят се само с отметката.
+  </div>
+  <div class="card">
+    <div class="row">
+      <label>Студио<br><select id="u_lic"><option value="">всички</option></select></label>
+      <label>От<br><input type="date" id="u_from"></label>
+      <label>До<br><input type="date" id="u_to"></label>
+      <label>Вид<br><select id="u_mode">
+        <option value="">всички процедури</option><option value="deepwave">Deep Wave</option><option value="manual">ръчна</option>
+        <option value="auto">автоматична</option><option value="ai">AI</option><option value="face">лице</option>
+        <option value="massage">масаж</option><option value="other">друго</option><option value="vr">VR очила</option>
+      </select></label>
+      <label>Клиент / програма / игра<br><input id="u_q" placeholder="търси…"></label>
+      <label style="align-self:center"><input type="checkbox" id="u_tests"> и тестовете</label>
+      <button onclick="loadUsage()">Покажи</button>
+      <button class="secondary" onclick="usageCsv()">CSV</button>
+    </div>
+    <div id="u_stats" class="stats"></div>
+  </div>
+  <div class="card">
+    <h2 id="u_by_title">По програми</h2>
+    <table id="u_by"><thead></thead><tbody></tbody></table>
+  </div>
+  <div class="card">
+    <h2>Записи <span id="u_count" style="color:#8b949e;font-weight:normal"></span></h2>
+    <table id="u_rows"><thead></thead><tbody></tbody></table>
+  </div>
+  <div class="card">
+    <h2>VR очила</h2>
+    <table id="vr_table"><thead><tr>
+      <th>Очила</th><th>Модел</th><th>Студио</th><th>Име</th><th>Последно обаждане</th><th>История до</th><th>Състояние</th><th></th>
+    </tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
 <section id="log" class="panel">
   <div class="intro">
     <b>История на действията</b> — създаване на ключове, активиране на таблети, спиране, обновявания.
@@ -371,6 +411,9 @@ const ACTION_LABELS={
   delete_ems_device:'Премахнат EMS костюм',
   approve_paired_ems:'Одобрени сдвоени костюми',
   update_entitlements:'Променени модули',
+  reporting_on:'Таблетът е отчетен',
+  reporting_off:'Таблетът вече не е отчетен',
+  vr_headset:'VR очила — студио / име',
 };
 const EMS_STATUS={active:'активен',pending:'чака клиента',revoked:'спрян'};
 
@@ -388,6 +431,7 @@ function tab(id){
   document.getElementById(id).classList.add('on');
   if(id==='dev') loadDevices();
   if(id==='log') loadAudit();
+  if(id==='use') openUsage();
   if(id==='svc') loadCatalog();
   if(id==='xb') loadUnits();
   window.scrollTo({top:0,behavior:'smooth'});
@@ -440,10 +484,10 @@ async function load(){
 
 async function loadDevices(){
   const d=await api('devices');
-  document.querySelector('#dev_table tbody').innerHTML=(d.devices||[]).map(x=>'<tr><td><code>'+fmtDev(x.device_id)+'</code></td><td>'+(x.customer||'—')+'</td><td>'+(x.device_model||'—')+'</td><td>'+(x.app_version||'?')+' <span style="color:#8b949e">('+x.app_code+')</span></td><td>'+fmtTs(x.last_seen)+'</td><td>'+(x.setup?'<span class="tag active">да — админ</span>':'не')+'</td><td>'+
+  document.querySelector('#dev_table tbody').innerHTML=(d.devices||[]).map(x=>'<tr><td><code>'+fmtDev(x.device_id)+'</code></td><td>'+(x.customer||'—')+'</td><td>'+(x.device_model||'—')+'</td><td>'+(x.app_version||'?')+' <span style="color:#8b949e">('+x.app_code+')</span></td><td>'+fmtTs(x.last_seen)+'</td><td>'+(x.setup?'<span class="tag active">да — админ</span>':'не')+'</td><td>'+(x.status==='active'?'<input type="checkbox" data-lic="'+x.license_id+'" data-dev="'+x.device_id+'" onchange="setReporting(this)"'+(x.reporting?' checked':'')+'>':'—')+'</td><td>'+
     (x.status==='pending'?'<span class="tag disabled">чака одобрение</span> <select id="ap_'+x.device_id+'" title="Към кое студио принадлежи">'+(window._licenses||[]).map(l=>'<option value="'+l.id+'"'+(l.id===x.license_id?' selected':'')+'>'+(l.customer||l.id)+'</option>').join('')+'</select> <button onclick="approveDevice(\\''+x.license_id+'\\',\\''+x.device_id+'\\')">Одобри</button>':
      x.status==='active'?(x.setup?'':'<button class="secondary" onclick="openSetup(\\''+x.license_id+'\\',\\''+x.device_id+'\\')" title="Таблетът влиза в настройка при следващото опресняване">Отвори настройка</button> ')+'<button class="danger" onclick="removeDevice(\\''+x.license_id+'\\',\\''+x.device_id+'\\')" title="Освобождава слот за нов таблет">Премахни таблет</button>':'<span class="tag removed">премахнат</span>')+
-    '</td></tr>').join('')||'<tr><td colspan="7" class="empty">Няма активирани таблети. Ключът още не е ползван.</td></tr>';
+    '</td></tr>').join('')||'<tr><td colspan="8" class="empty">Няма активирани таблети. Ключът още не е ползван.</td></tr>';
 }
 
 async function loadAudit(){
@@ -708,6 +752,90 @@ async function setStudio(id,cur){
 
 async function enable(id){
   await api('licenses/'+id,{method:'PATCH',body:JSON.stringify({status:'active'})});load();
+}
+
+async function setReporting(el){
+  el.disabled=true;
+  try{await api('activations/'+el.dataset.lic+'/'+el.dataset.dev+'/reporting',{method:'POST',body:JSON.stringify({on:el.checked})});}
+  catch(e){el.checked=!el.checked;alert(e.message);}
+  el.disabled=false;
+}
+
+const MODE_LABEL={manual:'ръчна',auto:'автоматична',ai:'AI',deepwave:'Deep Wave',face:'лице',massage:'масаж',other:'друго'};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fmtMs(t){return t?new Date(t).toLocaleString('bg-BG',{dateStyle:'short',timeStyle:'short'}):'—'}
+function fmtDur(s){s=Math.round(+s||0);const h=Math.floor(s/3600),m=Math.round((s%3600)/60);return h?h+' ч '+m+' мин':m+' мин'}
+function day(d){return d.toISOString().slice(0,10)}
+function licName(id){const l=(window._licenses||[]).find(x=>x.id===id);return l?(l.customer||l.id):(id||'— (не е зачислен)')}
+
+function openUsage(){
+  const sel=document.getElementById('u_lic');
+  if(sel.options.length<2) sel.innerHTML='<option value="">всички</option>'+(window._licenses||[]).map(l=>'<option value="'+esc(l.id)+'">'+esc(l.customer||l.id)+'</option>').join('');
+  if(!document.getElementById('u_from').value){
+    const t=new Date();document.getElementById('u_to').value=day(t);
+    document.getElementById('u_from').value=day(new Date(t.getTime()-29*86400000));
+  }
+  loadUsage();loadHeadsets();
+}
+
+function usageQuery(){
+  const q=new URLSearchParams();
+  const v=k=>document.getElementById(k).value.trim();
+  if(v('u_lic'))q.set('lic',v('u_lic'));
+  if(v('u_from'))q.set('from',v('u_from'));
+  if(v('u_to'))q.set('to',v('u_to'));
+  if(v('u_mode')&&v('u_mode')!=='vr')q.set('mode',v('u_mode'));
+  if(v('u_q'))q.set('q',v('u_q'));
+  if(document.getElementById('u_tests').checked)q.set('tests','1');
+  return q;
+}
+
+async function loadUsage(){
+  const vr=document.getElementById('u_mode').value==='vr';
+  const st=document.getElementById('u_stats');
+  st.innerHTML='<div class="msg">Зареждам…</div>';
+  try{
+    const r=await api((vr?'vr?':'usage?')+usageQuery().toString());
+    const by=document.getElementById('u_by'),rows=document.getElementById('u_rows');
+    if(vr){
+      st.innerHTML='<div class="stat"><span>Сесии в игри</span><b>'+r.total.n+'</b></div><div class="stat"><span>Време в игри</span><b>'+fmtDur(r.total.secs)+'</b></div>';
+      document.getElementById('u_by_title').textContent='По игри';
+      by.tHead.innerHTML='<tr><th>Игра</th><th>Пакет</th><th>Сесии</th><th>Време</th></tr>';
+      by.tBodies[0].innerHTML=r.byApp.map(x=>'<tr><td>'+esc(x.label||'—')+'</td><td><code>'+esc(x.pkg)+'</code></td><td>'+x.n+'</td><td>'+fmtDur(x.secs)+'</td></tr>').join('')||'<tr><td colspan="4" class="empty">Няма записи.</td></tr>';
+      rows.tHead.innerHTML='<tr><th>Начало</th><th>Край</th><th>Време</th><th>Игра</th><th>Студио</th><th>Очила</th></tr>';
+      rows.tBodies[0].innerHTML=r.rows.map(x=>'<tr><td>'+fmtMs(x.id)+'</td><td>'+fmtMs(x.end_ms)+'</td><td>'+fmtDur((x.end_ms-x.id)/1000)+'</td><td>'+esc(x.label||x.pkg)+'</td><td>'+esc(licName(x.license_id))+'</td><td>'+esc(x.headset_label||x.headset_id)+'</td></tr>').join('')||'<tr><td colspan="6" class="empty">Няма записи за този период.</td></tr>';
+    }else{
+      st.innerHTML='<div class="stat"><span>Процедури</span><b>'+r.total.n+'</b></div><div class="stat"><span>Време на машината</span><b>'+fmtDur(r.total.work)+'</b></div><div class="stat"><span>Клиенти</span><b>'+r.total.clients+'</b></div><div class="stat"><span>Гости</span><b>'+r.total.guests+'</b></div>';
+      document.getElementById('u_by_title').textContent='По програми';
+      by.tHead.innerHTML='<tr><th>Програма</th><th>Вид</th><th>Брой</th><th>Време</th></tr>';
+      by.tBodies[0].innerHTML=r.byProgram.map(x=>'<tr><td>'+esc(x.program||'—')+'</td><td>'+esc(MODE_LABEL[x.mode]||x.mode)+'</td><td>'+x.n+'</td><td>'+fmtDur(x.work)+'</td></tr>').join('')||'<tr><td colspan="4" class="empty">Няма записи.</td></tr>';
+      rows.tHead.innerHTML='<tr><th>Начало</th><th>Работа</th><th>Вид</th><th>Програма</th><th>Клиент</th><th>Студио</th><th>Таблет</th><th></th></tr>';
+      rows.tBodies[0].innerHTML=r.rows.map(x=>'<tr><td>'+fmtMs(x.id)+'</td><td>'+fmtDur(x.work_s)+'</td><td>'+esc(MODE_LABEL[x.mode]||x.mode)+'</td><td>'+esc(x.program||'—')+'</td><td>'+(x.client_id?esc(x.client):'<i>гост</i>')+'</td><td>'+esc(licName(x.license_id))+'</td><td><code>'+fmtDev(x.device_id)+'</code></td><td>'+(x.short?'<span class="tag disabled">тест</span> ':'')+(x.stopped?'<span class="tag removed">прекъсната</span>':'')+'</td></tr>').join('')||'<tr><td colspan="8" class="empty">Няма записи за този период.</td></tr>';
+    }
+    document.getElementById('u_count').textContent=r.rows.length>=2000?'(първите 2000 — стесни периода или свали CSV)':'('+r.rows.length+')';
+  }catch(e){st.innerHTML='<div class="msg err">'+esc(e.message)+'</div>';}
+}
+
+async function usageCsv(){
+  const vr=document.getElementById('u_mode').value==='vr';
+  const r=await fetch('/admin/api/'+(vr?'vr.csv?':'usage.csv?')+usageQuery().toString());
+  if(!r.ok){alert('Грешка '+r.status);return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());
+  a.download=(vr?'xems-vr-':'xems-usage-')+day(new Date())+'.csv';a.click();
+}
+
+async function loadHeadsets(){
+  const h=await api('vr/headsets');
+  const opts=id=>'<option value="">— избери студио —</option>'+(window._licenses||[]).map(l=>'<option value="'+esc(l.id)+'"'+(l.id===id?' selected':'')+'>'+esc(l.customer||l.id)+'</option>').join('');
+  document.querySelector('#vr_table tbody').innerHTML=(h.headsets||[]).map(x=>'<tr><td><code>'+esc(x.id)+'</code></td><td>'+esc(x.model||'—')+'</td><td><select id="hs_l_'+x.id+'">'+opts(x.license_id)+'</select></td><td><input id="hs_n_'+x.id+'" value="'+esc(x.label)+'" placeholder="напр. Ерголайн 1" style="width:9rem"></td><td>'+fmtTs(x.last_seen)+'</td><td>'+fmtMs(x.covered_to)+'</td><td>'+
+    (x.silent?'<span class="tag removed">не се обажда над 2 дни</span> ':'')+(x.gap?'<span class="tag disabled">дупка в историята</span> ':'')+(!x.license_id?'<span class="tag disabled">чака студио</span>':'')+(!x.silent&&!x.gap&&x.license_id?'<span class="tag active">наред</span>':'')+
+    '</td><td><button class="secondary" data-id="'+x.id+'" onclick="saveHeadset(this)">Запази</button></td></tr>').join('')||'<tr><td colspan="8" class="empty">Още няма очила с отчетчик.</td></tr>';
+}
+
+async function saveHeadset(b){
+  const id=b.dataset.id;
+  try{await api('vr/headsets/'+id,{method:'POST',body:JSON.stringify({license_id:document.getElementById('hs_l_'+id).value,label:document.getElementById('hs_n_'+id).value})});loadHeadsets();}
+  catch(e){alert(e.message);}
 }
 
 load();

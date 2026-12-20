@@ -13,11 +13,11 @@ program, which client — and for the VR headsets' real use. Nothing in the log 
 | Install on the headset | Launcher catalog "XEMS VR отчет" → `xems_vr_patch.py --install` → `grant_report`: usage access (appops), idle whitelist, `am start …/.Hello` (leaves the stopped state, sets the job). |
 | Server `src/vrusage.js` | `vr_headsets` (key hash only; the admin assigns a studio once), `vr_usage` append-only. A headset silent > 2 days or with a hole in its history is flagged. |
 | XEMS admin → **Отчет** | Filters (studio, days, kind incl. VR, client / program / game, tests), totals, by program / game, rows, CSV. VR headsets: studio + name, last word, history up to, state. **Таблети** → "Отчетен" tick. |
-| Studio admin (aidiet `studio-platform/usage.js`, admin → **Отчет**) | Reads its studio's log (`GET /v1/usage/studio?studio=<xems code>&from&to`, `Authorization: Bearer STUDIO_USAGE_KEY`) and matches it with its bookings: a procedure starting 30 min before … 30 min after the booked hour = held; booked with no procedure; procedures with no booking; no-shows; tests; VR games. Read only. |
+| Studio admin (aidiet `studio-platform/usage.js`, admin → **Отчет**) | Reads its studio's log (`GET /v1/usage/studio?studio=<xems code>&from&to`, `Authorization: Bearer <the studio's report code>` — 8 characters made by the XEMS server per studio (`licenses.usage_key`, shown in the XEMS admin next to the studio code); the studio types it once in its Настройки) and matches it with its bookings: a procedure starting 30 min before … 30 min after the booked hour = held; booked with no procedure; procedures with no booking; no-shows; tests; VR games. Read only. |
 
 ## Deploy (not done by the agent)
-1. XEMS server: `npm run db:migrate` (0024), deploy; secret `STUDIO_USAGE_KEY` (8+ characters; 20 wrong tries lock it for an hour).
-2. aidiet worker: the same `STUDIO_USAGE_KEY` secret; deploy; the studio sets its XEMS code (Настройки).
+1. XEMS server: `npm run db:migrate` (0024), deploy. No secret to set.
+2. Studio admin (aidiet) → Настройки: the XEMS code (already there) + **Код за отчета** from the XEMS admin (Ключове → studio column, "отчет: …"). 20 wrong codes in an hour close that studio's report for the hour.
 3. Tablet: XEMS ≥ 1.1.675-ai; admin → Таблети → tick **Отчетен**. Deep Wave's own menu entry is unchanged.
 4. Headset: Launcher → catalog → "XEMS VR отчет" (by cable, Developer Mode); then admin → Отчет → VR очила → studio.
 

@@ -1,7 +1,7 @@
 // The machine's use, for the studio's accounting (docs/xems-usage-log.md): every procedure a tablet ran, sent once a
 // day in one request (POST /v1/usage). Append-only in D1 (migration 0024: triggers refuse UPDATE / DELETE, a resend
 // is ignored by the primary key). Read by the XEMS admin (all studios, filters, CSV) and by the studio's own admin
-// in the booking app (aidiet, server-to-server: GET /v1/usage/studio with the shared key), which matches it against
+// in the booking app (aidiet, server-to-server: GET /v1/usage/studio with the studio's report code), which matches it against
 // its booked hours.
 
 export const USAGE_MAX_BYTES = 256 * 1024;
@@ -112,8 +112,20 @@ export function usageCsv(rows) {
   return '\uFEFF' + [head.join(','), ...lines].join('\r\n') + '\r\n';
 }
 
-/** The studio key: short enough to type (owner: no 24 characters), safe because wrong tries are capped (index.js). */
+/**
+ * The studio's report code: made by the server per studio (licenses.usage_key), shown in the XEMS admin, typed once
+ * into the studio's own admin. Short (owner: no long keys), safe because wrong tries are capped (index.js).
+ */
 export const KEY_MIN = 8;
+const KEY_ABC = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+
+export function newUsageKey() {
+  const b = new Uint8Array(KEY_MIN);
+  crypto.getRandomValues(b);
+  let s = '';
+  for (const x of b) s += KEY_ABC[x % KEY_ABC.length];
+  return s;
+}
 export const KEY_FAILS_PER_HOUR = 20;
 
 /** Constant-time compare of the studio key (server-to-server). */

@@ -240,5 +240,5 @@ signature = ECDSA P-256, SHA-256, DER; подписва се ASCII низът ba
 - `POST /v1/usage {token, device_id, rows:[{id, end, work, mode, program, cid, client, suit, stopped}]}` → `{ok, stored, reporting}` — дневникът на таблета, веднъж на ден; записите не се променят (append-only).
 - `POST /v1/license/refresh` → вече връща и `reporting: 0|1` (отметката „Отчетен“ в админа).
 - `POST /v1/vr/hello {id, model, serial, agent}` → `{ok, key}`; `POST /v1/vr/usage {id, key, rows:[{kind, id, end, pkg?, label?}], covered, gap?, agent}` → `{ok, stored}` — отчетчикът на очилата.
-- `GET /v1/usage/studio?studio=<код>&from=YYYY-MM-DD&to=YYYY-MM-DD` + `Authorization: Bearer STUDIO_USAGE_KEY` → `{ok, usage, vr}` — за админа на студиото (aidiet), до 93 дни.
+- `GET /v1/usage/studio?studio=<код>&from=YYYY-MM-DD&to=YYYY-MM-DD` + `Authorization: Bearer <кодът за отчета на студиото>` (8 знака, прави го сървърът, вижда се в админа; 20 грешни за час → затворено за часа) → `{ok, usage, vr}` — за админа на студиото (aidiet), до 93 дни.
 - Админ: `GET /admin/api/usage[.csv]`, `GET /admin/api/vr[.csv]`, `GET /admin/api/vr/headsets`, `POST /admin/api/vr/headsets/<id> {license_id, label}`, `POST /admin/api/activations/<lic>/<dev>/reporting {on}`.

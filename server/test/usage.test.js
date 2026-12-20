@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { normRow, putUsage, usageFilter, queryUsage, usageCsv, keyOk, SHORT_S } from '../src/usage.js';
+import { normRow, putUsage, usageFilter, queryUsage, usageCsv, keyOk, newUsageKey, SHORT_S } from '../src/usage.js';
 import {
   normVrRow, helloHeadset, headsetFor, putVrUsage, vrFilter, queryVr, listHeadsets, vrCsv,
 } from '../src/vrusage.js';
@@ -76,6 +76,9 @@ test('filters and totals: tests left out unless asked, search by client', async 
 test('the studio key compares exactly and needs 8+ characters', () => {
   assert.ok(keyOk('ab12cd34', 'ab12cd34'));
   assert.ok(!keyOk('ab12cd3', 'ab12cd3'), 'under 8 is refused');
+  const nk = newUsageKey();
+  assert.match(nk, /^[2-9A-HJ-NP-Z]{8}$/, 'eight easy characters, no 0/O/1/I');
+  assert.notEqual(nk, newUsageKey());
   const k = 'x'.repeat(32);
   assert.ok(keyOk(k, k));
   assert.ok(!keyOk(k + 'y', k));

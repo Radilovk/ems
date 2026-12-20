@@ -42,7 +42,7 @@ import {
   PROFILE_MAX_BYTES, INBOX_KEEP_SEC, INBOX_MAX_PER_STUDIO, INBOX_BATCH, INBOX_TOKEN_MAX_AGE_SEC,
 } from './profile.js';
 import {
-  putUsage, usageFilter, queryUsage, usageCsv, keyOk, KEY_FAILS_PER_HOUR, USAGE_MAX_BYTES, STUDIO_MAX_DAYS,
+  putUsage, usageFilter, queryUsage, usageCsv, keyOk, newUsageKey, KEY_FAILS_PER_HOUR, USAGE_MAX_BYTES, STUDIO_MAX_DAYS,
 } from './usage.js';
 import {
   helloHeadset, headsetFor, putVrUsage, vrFilter, queryVr, listHeadsets, vrCsv, VR_HEADSET_RE, VR_MAX_BYTES,
@@ -459,23 +459,23 @@ async function handleUsagePut(request, env) {
 
 /**
  * The booking server (aidiet, the studio's admin) reads its studio's use: GET /v1/usage/studio?studio=<code>&from&to
- * with `Authorization: Bearer <STUDIO_USAGE_KEY>` (a secret both workers hold). At most STUDIO_MAX_DAYS days.
+ * with `Authorization: Bearer <the studio's report code>` (licenses.usage_key, shown in the XEMS admin and typed once
+ * into the studio's settings). After KEY_FAILS_PER_HOUR wrong codes for a studio it is closed for the hour.
  */
 async function handleUsageStudio(request, env, url) {
-  const auth = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
-  // a short key (8+ characters) is safe only with few tries: after KEY_FAILS_PER_HOUR wrong ones, nobody gets in for the hour
-  const fails = await env.DB.prepare('SELECT count, window_start FROM rate_limits WHERE key = ?').bind('usagestudio:fail').first();
+  const auth = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').trim().toUpperCase();
+  const code = String(url.searchParams.get('studio') || '').toLowerCase();
+  if (!isStudioCode(code)) return err('bad_request', 'studio');
+  const failKey = `usagestudio:fail:${code}`;
+  const fails = await env.DB.prepare('SELECT count, window_start FROM rate_limits WHERE key = ?').bind(failKey).first();
   if (fails && now() - fails.window_start < 3600 && fails.count >= KEY_FAILS_PER_HOUR) {
     return json({ ok: false, error: 'rate_limit' }, 429);
   }
-  if (!keyOk(auth, env.STUDIO_USAGE_KEY)) {
-    await rateLimit(env, 'usagestudio:fail', KEY_FAILS_PER_HOUR, 3600);
-    return json({ ok: false, error: 'unauthorized' }, 401);
+  const lic = await env.DB.prepare('SELECT id, usage_key FROM licenses WHERE studio_code = ?').bind(code).first();
+  if (!lic || !keyOk(auth, lic.usage_key || '')) {
+    await rateLimit(env, failKey, KEY_FAILS_PER_HOUR, 3600);
+    return json({ ok: false, error: lic ? 'unauthorized' : 'not_found' }, lic ? 401 : 404);
   }
-  const code = String(url.searchParams.get('studio') || '').toLowerCase();
-  if (!isStudioCode(code)) return err('bad_request', 'studio');
-  const lic = await env.DB.prepare('SELECT id FROM licenses WHERE studio_code = ?').bind(code).first();
-  if (!lic) return json({ ok: false, error: 'not_found' }, 404);
   const q = new URLSearchParams(url.searchParams);
   q.set('lic', lic.id);
   q.delete('dev');
@@ -1330,6 +1330,10 @@ async function adminApi(request, env, path) {
     // the studio code (for the booking page) is made here too, so the admin sees it before any tablet refreshes
     for (const lic of rows.results) {
       if (!lic.studio_code) lic.studio_code = await ensureStudioCode(env, lic);
+      if (!lic.usage_key) {
+        lic.usage_key = newUsageKey();
+        await env.DB.prepare('UPDATE licenses SET usage_key = ? WHERE id = ? AND usage_key IS NULL').bind(lic.usage_key, lic.id).run();
+      }
       // the key itself is opened one at a time (licenses/:id/key), never sent with the whole list
       lic.key_viewable = Boolean(lic.key_enc);
       delete lic.key_enc;

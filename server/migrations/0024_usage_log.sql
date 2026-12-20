@@ -28,6 +28,10 @@ BEGIN SELECT RAISE(ABORT, 'usage_log is append-only'); END;
 -- The admin's tick on a tablet ("Отчетен таблет"): the tablet learns it at its daily refresh and sends its log.
 ALTER TABLE activations ADD COLUMN reporting INTEGER NOT NULL DEFAULT 0;
 
+-- The studio's report code (8 characters, made by the server, shown in the admin next to the studio code): the
+-- studio's own admin (aidiet) enters it once in its settings to read its log. No shared secret in any worker.
+ALTER TABLE licenses ADD COLUMN usage_key TEXT;
+
 -- VR headsets with the XEMS VR report agent (vr-report/): the agent registers itself on its first run and gets a
 -- random key (only its SHA-256 is kept); the admin assigns it to a studio once. Rows arrive before that too.
 CREATE TABLE IF NOT EXISTS vr_headsets (

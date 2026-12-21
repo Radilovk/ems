@@ -946,18 +946,32 @@ public final class DwScreen {
                 : "Докосни зона на фигурата или тук. Силата на всяка се вдига отделно, по усещането.");
         s.setPadding(0, dp(6), 0, dp(14));
         right.addView(s);
-        LinearLayout zr = XemsUi.horizontal(a);
-        boolean firstZ = true;
+        // up to three tiles in a row: five zones (legs and calves left / right) take two rows of 3 + 2
+        int perRow = nz > 3 ? (nz + 1) / 2 : nz;
+        LinearLayout zr = null;
+        int inRow = 0;
         for (int z = 0; z < DwModel.ZONES; z++) {
             if (!prog.allowed[z]) continue;      // a zone the program never uses is not shown at all
+            if (zr == null || inRow == perRow) {
+                zr = XemsUi.horizontal(a);
+                LinearLayout.LayoutParams rl0 = new LinearLayout.LayoutParams(-1, -2);
+                if (inRow > 0) rl0.topMargin = dp(10);
+                right.addView(zr, rl0);
+                inRow = 0;
+            }
             // one zone: a tile of a third's width, not a band across the column
             LinearLayout.LayoutParams l = nz == 1 ? new LinearLayout.LayoutParams(dp(220), dp(96))
                     : new LinearLayout.LayoutParams(0, dp(96), 1f);
-            if (!firstZ) l.leftMargin = dp(10);
-            firstZ = false;
+            if (inRow > 0) l.leftMargin = dp(10);
+            inRow++;
             zr.addView(zoneToggle(z), l);
         }
-        right.addView(zr);
+        // the short last row keeps the tiles' width: an empty weight fills the rest
+        if (zr != null && nz > 3) for (; inRow < perRow; inRow++) {
+            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, dp(96), 1f);
+            l.leftMargin = dp(10);
+            zr.addView(new View(a), l);
+        }
         if (prog.postpartum) right.addView(postpartumCard(), XemsUi.matchWrap(a, 14));
         right.addView(planCard(), XemsUi.matchWrap(a, 14));
         right.addView(contraLine(), XemsUi.matchWrap(a, 12));
@@ -1266,8 +1280,8 @@ public final class DwScreen {
         int shownZ = 0;
         int allowedZ = 0;
         for (int z = 0; z < DwModel.ZONES; z++) if (prog.allowed[z]) allowedZ++;
-        // four zones (with the calves) on a short screen (an 8" tablet): smaller cards; a 10" tablet keeps the full size
-        compactZ = allowedZ >= 4 && a.getResources().getConfiguration().screenHeightDp < 700;
+        // five zones always, four on a short screen (an 8" tablet): smaller cards; fewer keep the full size
+        compactZ = allowedZ >= 5 || (allowedZ >= 4 && a.getResources().getConfiguration().screenHeightDp < 700);
         for (int z = 0; z < DwModel.ZONES; z++) {
             View zc = zoneControl(z);
             if (!prog.allowed[z]) continue;      // built (the updater keeps its views) but not shown
@@ -1459,7 +1473,7 @@ public final class DwScreen {
         tvTotal.setTextColor(run.state == DwRun.PAUSE ? th.amber : th.muted);
         tvPhase.setText(run.cur < 0 ? "Старт…" : k.name);
         tvPhase.setTextColor(DwArt.mix(k.color, th.text, th.dark ? 0.25f : 0.35f));
-        tvSpec.setText("още " + clock(run.phaseLeft()) + "  ·  " + k.rhythm(run.zoneCount(), run.smooth) + "  ·  " + k.spec());
+        tvSpec.setText("още " + clock(run.phaseLeft()) + "  ·  " + k.rhythm(DwModel.turns(run.zoneOn), run.smooth) + "  ·  " + k.spec());
         tvFeel.setText(k.feel);
         if (rhythm != null) {
             rhythm.set(k.id, run.zoneOn, run.smooth, Math.max(0, run.inPhase()), run.phaseLeft(),
@@ -1751,14 +1765,14 @@ public final class DwScreen {
     // ================================================================ sheets
 
     void info() {
-        XemsUi.Shell s = XemsUi.shell(a, "Deep Wave — как действа", "Aussie ток · корем, седалище, бедра · пасивно", 940);
+        XemsUi.Shell s = XemsUi.shell(a, "Deep Wave — как действа", "Aussie ток · корем, крака, прасци · пасивно", 940);
         sheetText(s, "Токът", "Синусоидален ток с честота 1 kHz (4 kHz в отпускането), подаден на кратки пакети — "
                 + "австралийският (Aussie) ток на Alex Ward, La Trobe University. При kHz кожата пропуска тока по-лесно, "
                 + "а пакетите от 2–4 ms дават най-голямата сила (4 ms) или най-голям комфорт (2 ms) от kHz токовете. "
                 + "Ритъмът на пакетите (2–80 в секунда) решава какво прави мускулът: потрепване, вибрация или пълно "
                 + "съкращение. Костюмът дава една форма на тока на всички зони, а силата — на всяка отделно.");
-        sheetText(s, "Една зона наведнъж", "Зоните никога не работят едновременно: редуват се отдолу нагоре — прасци, бедра, "
-                + "седалище, корем — с половин секунда пауза между тях, а почиващата зона е изключена. Костюмът няма "
+        sheetText(s, "Една зона наведнъж", "Зоните никога не работят едновременно: редуват се отдолу нагоре — двата прасеца, "
+                + "двата крака, корем — с половин секунда пауза между тях, а почиващата зона е изключена. Костюмът няма "
                 + "галванично разделяне между каналите и при Aussie тока пакетите на зоните, пуснати заедно, се "
                 + "застъпват през цялото време — токът би минавал и между електроди на различни зони (парене в една "
                 + "точка, неравна сила). На смени всеки ток се затваря само между своите два електрода. Всяка зона "
@@ -1788,7 +1802,7 @@ public final class DwScreen {
         StringBuilder ph = new StringBuilder();
         for (DwModel.Ph x : p.ph) {
             ph.append(x.minutes).append(" мин  ").append(x.k().name).append("  —  ").append(x.k().spec()).append(", ")
-                    .append(x.k().rhythm(DwModel.count(p.zones), store.smooth())).append('\n');
+                    .append(x.k().rhythm(DwModel.turns(p.zones), store.smooth())).append('\n');
         }
         sheetText(s, "Фази · " + p.minutes + " мин", ph.toString().trim());
         sheetText(s, "Какво е доказано", p.evidence);
@@ -2143,7 +2157,7 @@ public final class DwScreen {
             for (int z = 0; z < DwModel.ZONES; z++) onZones[z] = s.step == ZONES ? s.run.zoneOn[z] : p.zones[z];
             // a round longer than the 12 s (steady blocks of 15–20 s per zone, four zones) is played faster, so every
             // zone takes its turn on the preview — not only the first one
-            double cyc = DwModel.cycle(k.id, Math.max(1, DwModel.count(onZones)), s.store.smooth());
+            double cyc = DwModel.cycle(k.id, Math.max(1, DwModel.turns(onZones)), s.store.smooth());
             double t = (now % 12000L) / 12000.0 * Math.max(12.0, cyc);
             for (int z = 0; z < DwModel.ZONES; z++) {
                 boolean on = s.step == ZONES ? s.run.zoneOn[z] : p.zones[z];

@@ -25,16 +25,16 @@
     .registers 3
 
     .prologue
-    .line 321
+    .line 347
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 322
+    .line 348
     iput p1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Ph;->kind:I
 
-    .line 323
+    .line 349
     iput p2, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Ph;->minutes:I
 
-    .line 324
+    .line 350
     return-void
 .end method
 
@@ -44,7 +44,7 @@
     .registers 3
 
     .prologue
-    .line 327
+    .line 353
     sget-object v0, Lcom/isaigu/gymapp/bodytech/DwModel;->KIND:[Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
     iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Ph;->kind:I

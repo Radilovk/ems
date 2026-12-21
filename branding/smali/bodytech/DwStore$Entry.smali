@@ -33,7 +33,7 @@
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 32
-    const/4 v0, 0x4
+    const/4 v0, 0x5
 
     new-array v0, v0, [I
 

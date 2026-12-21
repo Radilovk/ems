@@ -568,11 +568,24 @@ final class DwArt {
                 java.util.Arrays.fill(y0, Integer.MAX_VALUE);
                 java.util.Arrays.fill(x1, -1);
                 java.util.Arrays.fill(y1, -1);
+                // left / right (owner, 1.1.682: each leg and each calf its own zone): the figure's axis = the middle
+                // of its zone pixels; on the front view the client's left is the picture's right
+                double ax = 0;
+                int an = 0;
+                for (int i = 0; i < px.length; i++) {
+                    if ((px[i] & 0xFF) > 8 && ((px[i] >> 16) & 0xFF) != 0) {
+                        ax += i % w;
+                        an++;
+                    }
+                }
+                float axis = an > 0 ? (float) (ax / an) : w / 2f;
+                boolean front = key.endsWith("front");
                 for (int i = 0; i < px.length; i++) {
                     int p = px[i];
                     int b = p & 0xFF;
                     if (b <= 8) continue;
-                    int z = zoneOfIdx((p >> 16) & 0xFF);
+                    boolean picLeft = i % w < axis;
+                    int z = zoneOfIdx((p >> 16) & 0xFF, front ? !picLeft : picLeft);
                     if (z < 0) continue;
                     if (cov[z] == null) cov[z] = new byte[w * h];
                     cov[z][i] = (byte) b;
@@ -609,12 +622,11 @@ final class DwArt {
             return f;
         }
 
-        /** idx R (suit channel + 1) → Deep Wave zone. */
-        static int zoneOfIdx(int r) {
+        /** idx R (suit channel + 1) and the client's side → Deep Wave zone: a leg = thigh (front, back) + glute. */
+        static int zoneOfIdx(int r, boolean left) {
             if (r == 2) return DwModel.ABS;
-            if (r == 9) return DwModel.GLUTES;
-            if (r == 3 || r == 10) return DwModel.THIGHS;
-            if (r == 4) return DwModel.CALVES;
+            if (r == 9 || r == 3 || r == 10) return left ? DwModel.LEG_L : DwModel.LEG_R;
+            if (r == 4) return left ? DwModel.CALF_L : DwModel.CALF_R;
             return -1;
         }
 
@@ -980,7 +992,7 @@ final class DwArt {
             float dens = getResources().getDisplayMetrics().density;
             txt.setTextSize(13 * dens);
             // one pill per zone: abdomen on the front, glutes on the back, thighs on the front, calves on the back
-            int[][] at = {{0, DwModel.ABS}, {1, DwModel.GLUTES}, {0, DwModel.THIGHS}, {1, DwModel.CALVES}};
+            int[][] at = {{0, DwModel.ABS}, {1, DwModel.LEG_L}, {1, DwModel.LEG_R}, {1, DwModel.CALF_L}, {1, DwModel.CALF_R}};
             for (int[] a : at) {
                 Fig f = figs[a[0]];
                 int z = a[1];
@@ -1231,19 +1243,18 @@ final class DwArt {
         /** The line above the lanes: now and next. */
         private String caption(double now) {
             int cur = working(now);
-            int n = 0;
-            for (boolean b : on) if (b) n++;
+            int n = DwModel.turns(on);             // both calves are one turn
             double lim = Math.min(left, 60);
             for (double d = 0.1; d < lim; d += 0.1) {
                 int w = working(now + d);
                 if (w != cur) {
                     int s = (int) Math.ceil(d);
-                    if (w < 0) return cur >= 0 ? DwModel.ZONE[cur] + " стяга · още " + s + " с" : "";
+                    if (w < 0) return cur >= 0 ? DwModel.turnName(cur) + " стяга · още " + s + " с" : "";
                     if (n == 1 || cur < 0) return (cur < 0 ? "почивка · " : "") + "следващо стягане след " + s + " с";
-                    return DwModel.ZONE[cur] + " · следва " + DwModel.ZONE[w].toLowerCase() + " след " + s + " с";
+                    return DwModel.turnName(cur) + " · следва " + DwModel.turnName(w).toLowerCase() + " след " + s + " с";
                 }
             }
-            return cur >= 0 ? DwModel.ZONE[cur] + " работи" : "почивка";
+            return cur >= 0 ? DwModel.turnName(cur) + " работи" : "почивка";
         }
 
         @Override

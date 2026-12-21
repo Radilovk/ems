@@ -20,9 +20,11 @@
 
 .field public static final BLOCK_RAMP:F = 1.0f
 
-.field public static final CALM:I = 0x8
+.field public static final CALF_L:I = 0x3
 
-.field public static final CALVES:I = 0x3
+.field public static final CALF_R:I = 0x4
+
+.field public static final CALM:I = 0x8
 
 .field public static final CONTRA:Ljava/lang/String; = "\u041f\u0435\u0439\u0441\u043c\u0435\u0439\u043a\u044a\u0440, \u0434\u0435\u0444\u0438\u0431\u0440\u0438\u043b\u0430\u0442\u043e\u0440 \u0438\u043b\u0438 \u0434\u0440\u0443\u0433 \u0438\u043c\u043f\u043b\u0430\u043d\u0442\u0438\u0440\u0430\u043d \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u0435\u043d \u0443\u0440\u0435\u0434\n\u0411\u0440\u0435\u043c\u0435\u043d\u043d\u043e\u0441\u0442\n\u0415\u043f\u0438\u043b\u0435\u043f\u0441\u0438\u044f\n\u0422\u0440\u043e\u043c\u0431\u043e\u0437\u0430 \u0441\u0435\u0433\u0430 \u0438\u043b\u0438 \u0432 \u043c\u0438\u043d\u0430\u043b\u043e\u0442\u043e (\u043a\u0440\u0430\u043a\u0430\u0442\u0430)\n\u0410\u043a\u0442\u0438\u0432\u043d\u043e \u043e\u043d\u043a\u043e\u043b\u043e\u0433\u0438\u0447\u043d\u043e \u0437\u0430\u0431\u043e\u043b\u044f\u0432\u0430\u043d\u0435\n\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u043e\u0441\u0442\u0440\u043e \u0432\u044a\u0437\u043f\u0430\u043b\u0435\u043d\u0438\u0435 \u0438\u043b\u0438 \u0438\u043d\u0444\u0435\u043a\u0446\u0438\u044f\n\u041c\u0435\u0442\u0430\u043b\u0435\u043d \u0438\u043c\u043f\u043b\u0430\u043d\u0442 \u0432 \u0437\u043e\u043d\u0430\u0442\u0430 \u043d\u0430 \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u0434\u0438\u0442\u0435\n\u0420\u0430\u043d\u0430, \u0435\u043a\u0437\u0435\u043c\u0430, \u0438\u0437\u0433\u0430\u0440\u044f\u043d\u0435 \u0438\u043b\u0438 \u043f\u0440\u044f\u0441\u043d\u0430 \u043e\u043f\u0435\u0440\u0430\u0446\u0438\u044f \u0432 \u0437\u043e\u043d\u0430\u0442\u0430\n\u041d\u0435\u043a\u043e\u043d\u0442\u0440\u043e\u043b\u0438\u0440\u0430\u043d\u043e \u0432\u0438\u0441\u043e\u043a\u043e \u043a\u0440\u044a\u0432\u043d\u043e \u0438\u043b\u0438 \u0441\u044a\u0440\u0434\u0435\u0447\u043d\u043e \u0437\u0430\u0431\u043e\u043b\u044f\u0432\u0430\u043d\u0435\n\u041d\u0430\u0440\u0443\u0448\u0435\u043d\u0430 \u0447\u0443\u0432\u0441\u0442\u0432\u0438\u0442\u0435\u043b\u043d\u043e\u0441\u0442 \u043d\u0430 \u043a\u043e\u0436\u0430\u0442\u0430 \u0432 \u0437\u043e\u043d\u0430\u0442\u0430"
 
@@ -52,8 +54,6 @@
 
 .field public static final GAP_S:F = 0.5f
 
-.field public static final GLUTES:I = 0x1
-
 .field public static final G_CORE:I = 0x6
 
 .field public static final G_DRAIN:I = 0x2
@@ -75,6 +75,10 @@
 .field public static final KIND:[Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
 .field public static final KINDS:I = 0x9
+
+.field public static final LEG_L:I = 0x1
+
+.field public static final LEG_R:I = 0x2
 
 .field public static final LIFT:I = 0x2
 
@@ -112,9 +116,9 @@
 
 .field public static final STEADY:I = 0x2
 
-.field public static final THIGHS:I = 0x2
-
 .field public static final TOGETHER:I = 0x0
+
+.field public static final TURNS:I = 0x3
 
 .field public static final WAKE:I = 0x0
 
@@ -128,7 +132,7 @@
 
 .field public static final ZONE:[Ljava/lang/String;
 
-.field public static final ZONES:I = 0x4
+.field public static final ZONES:I = 0x5
 
 .field static final ZONE_SLIDERS:[[I
 
@@ -138,8 +142,8 @@
     .registers 24
 
     .prologue
-    .line 23
-    const/4 v1, 0x4
+    .line 27
+    const/4 v1, 0x5
 
     new-array v1, v1, [Ljava/lang/String;
 
@@ -151,26 +155,32 @@
 
     const/4 v2, 0x1
 
-    const-string v3, "\u0421\u0435\u0434\u0430\u043b\u0438\u0449\u0435"
+    const-string v3, "\u041b\u044f\u0432 \u043a\u0440\u0430\u043a"
 
     aput-object v3, v1, v2
 
     const/4 v2, 0x2
 
-    const-string v3, "\u0411\u0435\u0434\u0440\u0430"
+    const-string v3, "\u0414\u0435\u0441\u0435\u043d \u043a\u0440\u0430\u043a"
 
     aput-object v3, v1, v2
 
     const/4 v2, 0x3
 
-    const-string v3, "\u041f\u0440\u0430\u0441\u0446\u0438"
+    const-string v3, "\u041b\u044f\u0432 \u043f\u0440\u0430\u0441\u0435\u0446"
+
+    aput-object v3, v1, v2
+
+    const/4 v2, 0x4
+
+    const-string v3, "\u0414\u0435\u0441\u0435\u043d \u043f\u0440\u0430\u0441\u0435\u0446"
 
     aput-object v3, v1, v2
 
     sput-object v1, Lcom/isaigu/gymapp/bodytech/DwModel;->ZONE:[Ljava/lang/String;
 
-    .line 30
-    const/4 v1, 0x4
+    .line 34
+    const/4 v1, 0x5
 
     new-array v1, v1, [[I
 
@@ -196,7 +206,7 @@
 
     const/4 v4, 0x0
 
-    const/16 v5, 0x8
+    const/4 v5, 0x6
 
     aput v5, v3, v4
 
@@ -204,28 +214,50 @@
 
     const/4 v2, 0x2
 
-    const/4 v3, 0x2
+    const/4 v3, 0x1
 
     new-array v3, v3, [I
 
-    fill-array-data v3, :array_622
+    const/4 v4, 0x0
+
+    const/16 v5, 0x8
+
+    aput v5, v3, v4
 
     aput-object v3, v1, v2
 
     const/4 v2, 0x3
 
-    const/4 v3, 0x2
+    const/4 v3, 0x1
 
     new-array v3, v3, [I
 
-    fill-array-data v3, :array_62a
+    const/4 v4, 0x0
+
+    const/4 v5, 0x4
+
+    aput v5, v3, v4
+
+    aput-object v3, v1, v2
+
+    const/4 v2, 0x4
+
+    const/4 v3, 0x1
+
+    new-array v3, v3, [I
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x5
+
+    aput v5, v3, v4
 
     aput-object v3, v1, v2
 
     sput-object v1, Lcom/isaigu/gymapp/bodytech/DwModel;->ZONE_SLIDERS:[[I
 
-    .line 32
-    const/4 v1, 0x4
+    .line 41
+    const/4 v1, 0x5
 
     new-array v1, v1, [I
 
@@ -233,7 +265,7 @@
 
     sput-object v1, Lcom/isaigu/gymapp/bodytech/DwModel;->WAVE_ORDER:[I
 
-    .line 146
+    .line 172
     const/16 v1, 0x9
 
     new-array v0, v1, [Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
@@ -364,7 +396,7 @@
 
     const-string v4, "\u0421\u0442\u044f\u0433\u0430\u043d\u0435, \u043a\u043e\u0435\u0442\u043e \u0442\u0440\u044a\u0433\u0432\u0430 \u043e\u0442 \u043f\u0440\u0430\u0441\u0446\u0438\u0442\u0435 \u0438 \u0441\u0435 \u043a\u0430\u0447\u0432\u0430 \u043a\u044a\u043c \u043a\u043e\u0440\u0435\u043c\u0430 \u2014 \u043a\u0430\u0442\u043e \u0432\u044a\u043b\u043d\u0430."
 
-    const-string v5, "\u0417\u043e\u043d\u0438\u0442\u0435 \u0441\u0435 \u0441\u0442\u044f\u0433\u0430\u0442 \u0435\u0434\u043d\u0430 \u0441\u043b\u0435\u0434 \u0434\u0440\u0443\u0433\u0430 \u043e\u0442 \u0433\u043b\u0435\u0437\u0435\u043d\u0430 \u043d\u0430\u0433\u043e\u0440\u0435: \u043f\u0440\u0430\u0441\u0446\u0438 \u2192 \u0431\u0435\u0434\u0440\u0430 \u2192 \u0441\u0435\u0434\u0430\u043b\u0438\u0449\u0435 \u2192 \u043a\u043e\u0440\u0435\u043c, \u043f\u043e\u0441\u043b\u0435 \u043f\u043e\u0447\u0438\u0432\u043a\u0430. \u0412\u0441\u044f\u043a\u043e \u0441\u044a\u043a\u0440\u0430\u0449\u0435\u043d\u0438\u0435 \u043f\u0440\u0438\u0442\u0438\u0441\u043a\u0430 \u0432\u0435\u043d\u0438\u0442\u0435 \u0438 \u043b\u0438\u043c\u0444\u043d\u0438\u0442\u0435 \u0441\u044a\u0434\u043e\u0432\u0435 \u0438 \u0433\u0438 \u0438\u0437\u043f\u0440\u0430\u0437\u0432\u0430 \u043d\u0430\u0433\u043e\u0440\u0435, \u0432\u0441\u044f\u043a\u043e \u043e\u0442\u043f\u0443\u0441\u043a\u0430\u043d\u0435 \u0433\u0438 \u043f\u044a\u043b\u043d\u0438 \u043e\u0442\u043d\u043e\u0432\u043e \u2014 \u043c\u0443\u0441\u043a\u0443\u043b\u043d\u0430 \u043f\u043e\u043c\u043f\u0430 \u0432 \u043f\u043e\u0441\u043e\u043a\u0430\u0442\u0430 \u043d\u0430 \u043e\u0442\u0442\u043e\u043a\u0430 (\u043a\u0430\u0442\u043e \u043f\u0440\u0435\u0441\u043e\u0442\u0435\u0440\u0430\u043f\u0438\u044f, \u043d\u043e \u043e\u0442\u0432\u044a\u0442\u0440\u0435). 30 \u043f\u0430\u043a\u0435\u0442\u0430 \u0432 \u0441\u0435\u043a\u0443\u043d\u0434\u0430 \u2014 \u0433\u043b\u0430\u0434\u043a\u043e, \u043f\u043e-\u043c\u0430\u043b\u043a\u043e \u0443\u043c\u043e\u0440\u044f\u0432\u0430\u0449\u043e \u0441\u0442\u044f\u0433\u0430\u043d\u0435."
+    const-string v5, "\u0417\u043e\u043d\u0438\u0442\u0435 \u0441\u0435 \u0441\u0442\u044f\u0433\u0430\u0442 \u0435\u0434\u043d\u0430 \u0441\u043b\u0435\u0434 \u0434\u0440\u0443\u0433\u0430 \u043e\u0442 \u0433\u043b\u0435\u0437\u0435\u043d\u0430 \u043d\u0430\u0433\u043e\u0440\u0435: \u043f\u0440\u0430\u0441\u0446\u0438 \u2192 \u043a\u0440\u0430\u043a\u0430 \u2192 \u043a\u043e\u0440\u0435\u043c, \u043f\u043e\u0441\u043b\u0435 \u043f\u043e\u0447\u0438\u0432\u043a\u0430. \u0412\u0441\u044f\u043a\u043e \u0441\u044a\u043a\u0440\u0430\u0449\u0435\u043d\u0438\u0435 \u043f\u0440\u0438\u0442\u0438\u0441\u043a\u0430 \u0432\u0435\u043d\u0438\u0442\u0435 \u0438 \u043b\u0438\u043c\u0444\u043d\u0438\u0442\u0435 \u0441\u044a\u0434\u043e\u0432\u0435 \u0438 \u0433\u0438 \u0438\u0437\u043f\u0440\u0430\u0437\u0432\u0430 \u043d\u0430\u0433\u043e\u0440\u0435, \u0432\u0441\u044f\u043a\u043e \u043e\u0442\u043f\u0443\u0441\u043a\u0430\u043d\u0435 \u0433\u0438 \u043f\u044a\u043b\u043d\u0438 \u043e\u0442\u043d\u043e\u0432\u043e \u2014 \u043c\u0443\u0441\u043a\u0443\u043b\u043d\u0430 \u043f\u043e\u043c\u043f\u0430 \u0432 \u043f\u043e\u0441\u043e\u043a\u0430\u0442\u0430 \u043d\u0430 \u043e\u0442\u0442\u043e\u043a\u0430 (\u043a\u0430\u0442\u043e \u043f\u0440\u0435\u0441\u043e\u0442\u0435\u0440\u0430\u043f\u0438\u044f, \u043d\u043e \u043e\u0442\u0432\u044a\u0442\u0440\u0435). 30 \u043f\u0430\u043a\u0435\u0442\u0430 \u0432 \u0441\u0435\u043a\u0443\u043d\u0434\u0430 \u2014 \u0433\u043b\u0430\u0434\u043a\u043e, \u043f\u043e-\u043c\u0430\u043b\u043a\u043e \u0443\u043c\u043e\u0440\u044f\u0432\u0430\u0449\u043e \u0441\u0442\u044f\u0433\u0430\u043d\u0435."
 
     const/16 v6, 0x3e8
 
@@ -478,7 +510,7 @@
 
     const-string v4, "\u0421\u0442\u044f\u0433\u0430\u043d\u0435 \u043e\u0442\u0434\u043e\u043b\u0443 \u0438 \u043d\u0430\u0432\u044a\u0442\u0440\u0435, \u0437\u0430\u0434\u044a\u0440\u0436\u0430\u043d\u043e. \u041a\u043b\u0438\u0435\u043d\u0442\u043a\u0430\u0442\u0430 \u0441\u0442\u044f\u0433\u0430 \u0437\u0430\u0435\u0434\u043d\u043e \u0441 \u0438\u043c\u043f\u0443\u043b\u0441\u0430."
 
-    const-string v5, "20 \u043f\u0430\u043a\u0435\u0442\u0430 \u0432 \u0441\u0435\u043a\u0443\u043d\u0434\u0430, 8 \u0441 \u0437\u0430\u0434\u044a\u0440\u0436\u0430\u043d\u0435 / 10 \u0441 \u043f\u043e\u0447\u0438\u0432\u043a\u0430 \u2014 \u0440\u0438\u0442\u044a\u043c\u044a\u0442 \u043d\u0430 \u0431\u0430\u0432\u043d\u0438\u0442\u0435 \u0432\u043b\u0430\u043a\u043d\u0430, \u043a\u043e\u0438\u0442\u043e \u0441\u0430 ~70 % \u043e\u0442 \u0442\u0430\u0437\u043e\u0432\u043e\u0442\u043e \u0434\u044a\u043d\u043e. \u041a\u043e\u0440\u0435\u043c\u044a\u0442 \u0438\u043b\u0438 \u0441\u0435\u0434\u0430\u043b\u0438\u0449\u0435\u0442\u043e (\u0440\u0435\u0434\u0443\u0432\u0430\u0442 \u0441\u0435) \u0441\u0435 \u0441\u0442\u044f\u0433\u0430 \u0438 \u043c\u0443\u0441\u043a\u0443\u043b\u0438\u0442\u0435 \u043d\u0430 \u0442\u0430\u0437\u043e\u0432\u043e\u0442\u043e \u0434\u044a\u043d\u043e \u0441\u0435 \u0432\u043a\u043b\u044e\u0447\u0432\u0430\u0442 \u0437\u0430\u0435\u0434\u043d\u043e \u0441 \u043d\u0435\u0433\u043e (\u043a\u043e-\u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u044f); \u0441\u044a\u0437\u043d\u0430\u0442\u0435\u043b\u043d\u043e\u0442\u043e \u0441\u0442\u044f\u0433\u0430\u043d\u0435 \u0432 \u0442\u0430\u043a\u0442 \u0441 \u0438\u043c\u043f\u0443\u043b\u0441\u0430 \u0435 \u043d\u0430\u0439-\u0435\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0442\u043e."
+    const-string v5, "20 \u043f\u0430\u043a\u0435\u0442\u0430 \u0432 \u0441\u0435\u043a\u0443\u043d\u0434\u0430, 8 \u0441 \u0437\u0430\u0434\u044a\u0440\u0436\u0430\u043d\u0435 / 10 \u0441 \u043f\u043e\u0447\u0438\u0432\u043a\u0430 \u2014 \u0440\u0438\u0442\u044a\u043c\u044a\u0442 \u043d\u0430 \u0431\u0430\u0432\u043d\u0438\u0442\u0435 \u0432\u043b\u0430\u043a\u043d\u0430, \u043a\u043e\u0438\u0442\u043e \u0441\u0430 ~70 % \u043e\u0442 \u0442\u0430\u0437\u043e\u0432\u043e\u0442\u043e \u0434\u044a\u043d\u043e. \u041a\u043e\u0440\u0435\u043c\u044a\u0442 \u0438\u043b\u0438 \u043a\u0440\u0430\u043a\u0430\u0442\u0430 (\u0440\u0435\u0434\u0443\u0432\u0430\u0442 \u0441\u0435) \u0441\u0435 \u0441\u0442\u044f\u0433\u0430\u0442 \u0438 \u043c\u0443\u0441\u043a\u0443\u043b\u0438\u0442\u0435 \u043d\u0430 \u0442\u0430\u0437\u043e\u0432\u043e\u0442\u043e \u0434\u044a\u043d\u043e \u0441\u0435 \u0432\u043a\u043b\u044e\u0447\u0432\u0430\u0442 \u0437\u0430\u0435\u0434\u043d\u043e \u0441 \u043d\u0435\u0433\u043e (\u043a\u043e-\u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u044f); \u0441\u044a\u0437\u043d\u0430\u0442\u0435\u043b\u043d\u043e\u0442\u043e \u0441\u0442\u044f\u0433\u0430\u043d\u0435 \u0432 \u0442\u0430\u043a\u0442 \u0441 \u0438\u043c\u043f\u0443\u043b\u0441\u0430 \u0435 \u043d\u0430\u0439-\u0435\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0442\u043e."
 
     const/16 v6, 0x3e8
 
@@ -584,7 +616,7 @@
 
     sput-object v17, Lcom/isaigu/gymapp/bodytech/DwModel;->KIND:[Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
-    .line 247
+    .line 273
     const/16 v1, 0x9
 
     new-array v1, v1, [[F
@@ -595,7 +627,7 @@
 
     new-array v3, v3, [F
 
-    fill-array-data v3, :array_63e
+    fill-array-data v3, :array_640
 
     aput-object v3, v1, v2
 
@@ -605,7 +637,7 @@
 
     new-array v3, v3, [F
 
-    fill-array-data v3, :array_64a
+    fill-array-data v3, :array_64c
 
     aput-object v3, v1, v2
 
@@ -615,7 +647,7 @@
 
     new-array v3, v3, [F
 
-    fill-array-data v3, :array_656
+    fill-array-data v3, :array_658
 
     aput-object v3, v1, v2
 
@@ -625,7 +657,7 @@
 
     new-array v3, v3, [F
 
-    fill-array-data v3, :array_662
+    fill-array-data v3, :array_664
 
     aput-object v3, v1, v2
 
@@ -635,7 +667,7 @@
 
     new-array v3, v3, [F
 
-    fill-array-data v3, :array_66e
+    fill-array-data v3, :array_670
 
     aput-object v3, v1, v2
 
@@ -645,7 +677,7 @@
 
     new-array v3, v3, [F
 
-    fill-array-data v3, :array_67a
+    fill-array-data v3, :array_67c
 
     aput-object v3, v1, v2
 
@@ -655,7 +687,7 @@
 
     new-array v3, v3, [F
 
-    fill-array-data v3, :array_686
+    fill-array-data v3, :array_688
 
     aput-object v3, v1, v2
 
@@ -665,7 +697,7 @@
 
     new-array v3, v3, [F
 
-    fill-array-data v3, :array_692
+    fill-array-data v3, :array_694
 
     aput-object v3, v1, v2
 
@@ -675,31 +707,31 @@
 
     new-array v3, v3, [F
 
-    fill-array-data v3, :array_69e
+    fill-array-data v3, :array_6a0
 
     aput-object v3, v1, v2
 
     sput-object v1, Lcom/isaigu/gymapp/bodytech/DwModel;->SMOOTH_ENV:[[F
 
-    .line 267
+    .line 293
     const/16 v1, 0x9
 
     new-array v1, v1, [F
 
-    fill-array-data v1, :array_6aa
+    fill-array-data v1, :array_6ac
 
     sput-object v1, Lcom/isaigu/gymapp/bodytech/DwModel;->MAX_ON:[F
 
-    .line 405
-    const/4 v1, 0x4
+    .line 427
+    const/4 v1, 0x5
 
     new-array v1, v1, [Z
 
-    fill-array-data v1, :array_6c0
+    fill-array-data v1, :array_6c2
 
     sput-object v1, Lcom/isaigu/gymapp/bodytech/DwModel;->ALL:[Z
 
-    .line 410
+    .line 432
     const/16 v1, 0x9
 
     new-array v0, v1, [Lcom/isaigu/gymapp/bodytech/DwModel$Program;
@@ -728,12 +760,10 @@
 
     const/4 v10, 0x1
 
-    const/4 v11, 0x1
+    const/4 v11, 0x0
 
-    const/4 v12, 0x0
-
-    .line 414
-    invoke-static {v9, v10, v11, v12}, Lcom/isaigu/gymapp/bodytech/DwModel;->z(ZZZZ)[Z
+    .line 436
+    invoke-static {v9, v10, v11}, Lcom/isaigu/gymapp/bodytech/DwModel;->z(ZZZ)[Z
 
     move-result-object v9
 
@@ -749,7 +779,7 @@
 
     const/4 v15, 0x0
 
-    const-string v16, "\u0414\u044a\u043b\u0431\u043e\u043a\u043e\u0442\u043e Aussie \u0441\u0442\u044f\u0433\u0430\u043d\u0435 \u043d\u0430\u0442\u043e\u0432\u0430\u0440\u0432\u0430 \u0441\u0435\u0434\u0430\u043b\u0438\u0449\u043d\u0438\u0442\u0435 \u043c\u0443\u0441\u043a\u0443\u043b\u0438 \u0441 \u043f\u044a\u043b\u043d\u0430 \u0441\u0438\u043b\u0430, \u0434\u043e\u043a\u0430\u0442\u043e \u043a\u043b\u0438\u0435\u043d\u0442\u044a\u0442 \u043b\u0435\u0436\u0438. \u0411\u044a\u0440\u0437\u0438\u0442\u0435 \u0432\u043b\u0430\u043a\u043d\u0430 \u0442\u0438\u043f II (\u0442\u0435 \u0434\u044a\u0440\u0436\u0430\u0442 \u043f\u043b\u044a\u0442\u043d\u043e\u0441\u0442\u0442\u0430 \u0438 \u0444\u043e\u0440\u043c\u0430\u0442\u0430 \u0438 \u043f\u044a\u0440\u0432\u0438 \u043d\u0430\u043c\u0430\u043b\u044f\u0432\u0430\u0442 \u0441\u043b\u0435\u0434 25 \u0433.) \u0441\u0435 \u0432\u043a\u043b\u044e\u0447\u0432\u0430\u0442 \u043e\u0449\u0435 \u043e\u0442 \u043f\u044a\u0440\u0432\u0438\u0442\u0435 \u043c\u0438\u043d\u0443\u0442\u0438. \u0420\u0438\u0442\u044a\u043c 6 \u0441 \u0440\u0430\u0431\u043e\u0442\u0430 / 12 \u0441 \u043f\u043e\u0447\u0438\u0432\u043a\u0430 \u2014 \u043f\u044a\u043b\u043d\u0438 \u0441\u044a\u043a\u0440\u0430\u0449\u0435\u043d\u0438\u044f \u0431\u0435\u0437 \u0438\u0437\u0442\u043e\u0449\u0430\u0432\u0430\u043d\u0435. \u041d\u0430\u043a\u0440\u0430\u044f \u0432\u044a\u043b\u043d\u0430\u0442\u0430 \u0438\u0437\u0442\u0435\u0433\u043b\u044f \u043c\u0435\u0442\u0430\u0431\u043e\u043b\u0438\u0442\u0438\u0442\u0435 \u0438 \u0432\u043e\u0434\u0430\u0442\u0430, \u043e\u0442\u043f\u0443\u0441\u043a\u0430\u043d\u0435\u0442\u043e \u0443\u0441\u043f\u043e\u043a\u043e\u044f\u0432\u0430."
+    const-string v16, "\u0414\u044a\u043b\u0431\u043e\u043a\u043e\u0442\u043e Aussie \u0441\u0442\u044f\u0433\u0430\u043d\u0435 \u043d\u0430\u0442\u043e\u0432\u0430\u0440\u0432\u0430 \u0441\u0435\u0434\u0430\u043b\u0438\u0449\u043d\u0438\u0442\u0435 \u043c\u0443\u0441\u043a\u0443\u043b\u0438 \u0438 \u0431\u0435\u0434\u0440\u043e\u0442\u043e \u043d\u0430 \u0432\u0441\u0435\u043a\u0438 \u043a\u0440\u0430\u043a \u0441 \u043f\u044a\u043b\u043d\u0430 \u0441\u0438\u043b\u0430, \u0434\u043e\u043a\u0430\u0442\u043e \u043a\u043b\u0438\u0435\u043d\u0442\u044a\u0442 \u043b\u0435\u0436\u0438. \u0411\u044a\u0440\u0437\u0438\u0442\u0435 \u0432\u043b\u0430\u043a\u043d\u0430 \u0442\u0438\u043f II (\u0442\u0435 \u0434\u044a\u0440\u0436\u0430\u0442 \u043f\u043b\u044a\u0442\u043d\u043e\u0441\u0442\u0442\u0430 \u0438 \u0444\u043e\u0440\u043c\u0430\u0442\u0430 \u0438 \u043f\u044a\u0440\u0432\u0438 \u043d\u0430\u043c\u0430\u043b\u044f\u0432\u0430\u0442 \u0441\u043b\u0435\u0434 25 \u0433.) \u0441\u0435 \u0432\u043a\u043b\u044e\u0447\u0432\u0430\u0442 \u043e\u0449\u0435 \u043e\u0442 \u043f\u044a\u0440\u0432\u0438\u0442\u0435 \u043c\u0438\u043d\u0443\u0442\u0438. \u0420\u0438\u0442\u044a\u043c 6 \u0441 \u0440\u0430\u0431\u043e\u0442\u0430 / 12 \u0441 \u043f\u043e\u0447\u0438\u0432\u043a\u0430 \u2014 \u043f\u044a\u043b\u043d\u0438 \u0441\u044a\u043a\u0440\u0430\u0449\u0435\u043d\u0438\u044f \u0431\u0435\u0437 \u0438\u0437\u0442\u043e\u0449\u0430\u0432\u0430\u043d\u0435. \u041d\u0430\u043a\u0440\u0430\u044f \u0432\u044a\u043b\u043d\u0430\u0442\u0430 \u0438\u0437\u0442\u0435\u0433\u043b\u044f \u043c\u0435\u0442\u0430\u0431\u043e\u043b\u0438\u0442\u0438\u0442\u0435 \u0438 \u0432\u043e\u0434\u0430\u0442\u0430, \u043e\u0442\u043f\u0443\u0441\u043a\u0430\u043d\u0435\u0442\u043e \u0443\u0441\u043f\u043e\u043a\u043e\u044f\u0432\u0430."
 
     const-string v17, "\u041c\u0443\u0441\u043a\u0443\u043b\u043d\u0430 \u0445\u0438\u043f\u0435\u0440\u0442\u0440\u043e\u0444\u0438\u044f \u043e\u0442 \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u0441\u0442\u0438\u043c\u0443\u043b\u0430\u0446\u0438\u044f: \u0434\u043e\u043a\u0430\u0437\u0430\u043d\u0430 (\u043f\u043e\u0432\u0435\u0447\u0435 \u0441\u0438\u043d\u0442\u0435\u0437 \u043d\u0430 \u043c\u0443\u0441\u043a\u0443\u043b\u0435\u043d \u043f\u0440\u043e\u0442\u0435\u0438\u043d, \u043f\u043e-\u0433\u043e\u043b\u044f\u043c \u043d\u0430\u043f\u0440\u0435\u0447\u0435\u043d \u0441\u0440\u0435\u0437 \u043f\u0440\u0438 \u043a\u0443\u0440\u0441 6\u20138 \u0441\u0435\u0434\u043c\u0438\u0446\u0438). Aussie 1 kHz / 4 ms \u0434\u0430\u0432\u0430 \u043d\u0430\u0439-\u0433\u043e\u043b\u044f\u043c\u0430\u0442\u0430 \u0441\u0438\u043b\u0430 \u043e\u0442 kHz \u0442\u043e\u043a\u043e\u0432\u0435\u0442\u0435 (Ward); \u0441\u043f\u0440\u044f\u043c\u043e \u043e\u0431\u0438\u043a\u043d\u043e\u0432\u0435\u043d\u0438 \u0438\u043c\u043f\u0443\u043b\u0441\u0438 \u2014 \u0441\u0440\u0430\u0432\u043d\u0438\u043c\u043e. \u0412\u0438\u0434\u0438\u043c\u0438\u044f\u0442 \u043b\u0438\u0444\u0442 \u0438\u0434\u0432\u0430 \u043e\u0442 \u043f\u043e-\u043f\u043b\u044a\u0442\u043d\u0438\u044f \u043c\u0443\u0441\u043a\u0443\u043b; \u0440\u0435\u0437\u0443\u043b\u0442\u0430\u0442\u044a\u0442 \u0437\u0430\u0432\u0438\u0441\u0438 \u0438 \u043e\u0442 \u0445\u0440\u0430\u043d\u0435\u043d\u0435\u0442\u043e."
 
@@ -767,7 +797,7 @@
 
     const/16 v23, 0x3
 
-    .line 425
+    .line 447
     invoke-static/range {v22 .. v23}, Lcom/isaigu/gymapp/bodytech/DwModel;->ph(II)Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
 
     move-result-object v22
@@ -858,7 +888,7 @@
 
     const/4 v15, 0x0
 
-    const-string v16, "\u0417\u043e\u043d\u0438\u0442\u0435 \u0440\u0430\u0431\u043e\u0442\u044f\u0442 \u043d\u0430 \u0441\u043c\u0435\u043d\u0438, \u043e\u0442 \u043f\u0440\u0430\u0441\u0446\u0438\u0442\u0435 \u043d\u0430\u0433\u043e\u0440\u0435: \u043f\u044a\u0440\u0432\u043e \u0441\u0442\u044f\u0433\u0430\u043d\u0435 \u0432 \u0440\u0438\u0442\u044a\u043c (\u0442\u043e\u043d\u0443\u0441, \u043f\u043b\u044a\u0442\u043d\u043e\u0441\u0442), \u043f\u043e\u0441\u043b\u0435 \u0441\u0438\u043b\u0435\u043d \u043b\u0438\u0444\u0442, \u043d\u0430\u043a\u0440\u0430\u044f \u0432\u044a\u043b\u043d\u0430 \u043e\u0442 \u043f\u0440\u0430\u0441\u0446\u0438\u0442\u0435 \u043d\u0430\u0433\u043e\u0440\u0435. \u0421\u0438\u043b\u0430\u0442\u0430 \u043d\u0430 \u0432\u0441\u044f\u043a\u0430 \u0437\u043e\u043d\u0430 \u0435 \u043e\u0442\u0434\u0435\u043b\u043d\u0430 \u2014 \u0438\u0437\u0431\u0438\u0440\u0430\u0442\u0435\u043b\u043d\u043e \u0442\u043e\u0447\u043d\u043e \u0442\u0430\u043c, \u043a\u044a\u0434\u0435\u0442\u043e \u0442\u0440\u044f\u0431\u0432\u0430, \u0431\u0435\u0437 \u043e\u0431\u0435\u043c\u0430, \u043a\u043e\u0439\u0442\u043e \u0434\u0430\u0432\u0430 \u0442\u0435\u0436\u043a\u0430\u0442\u0430 \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 \u043d\u0430 \u0431\u0435\u0434\u0440\u0430\u0442\u0430."
+    const-string v16, "\u0417\u043e\u043d\u0438\u0442\u0435 \u0440\u0430\u0431\u043e\u0442\u044f\u0442 \u043d\u0430 \u0441\u043c\u0435\u043d\u0438, \u043e\u0442 \u043f\u0440\u0430\u0441\u0446\u0438\u0442\u0435 \u043d\u0430\u0433\u043e\u0440\u0435, \u0432\u0441\u0435\u043a\u0438 \u043a\u0440\u0430\u043a \u043e\u0442\u0434\u0435\u043b\u043d\u043e: \u043f\u044a\u0440\u0432\u043e \u0441\u0442\u044f\u0433\u0430\u043d\u0435 \u0432 \u0440\u0438\u0442\u044a\u043c (\u0442\u043e\u043d\u0443\u0441, \u043f\u043b\u044a\u0442\u043d\u043e\u0441\u0442), \u043f\u043e\u0441\u043b\u0435 \u0441\u0438\u043b\u0435\u043d \u043b\u0438\u0444\u0442, \u043d\u0430\u043a\u0440\u0430\u044f \u0432\u044a\u043b\u043d\u0430 \u043e\u0442 \u043f\u0440\u0430\u0441\u0446\u0438\u0442\u0435 \u043d\u0430\u0433\u043e\u0440\u0435. \u0421\u0438\u043b\u0430\u0442\u0430 \u043d\u0430 \u0432\u0441\u044f\u043a\u0430 \u0437\u043e\u043d\u0430 \u0435 \u043e\u0442\u0434\u0435\u043b\u043d\u0430 \u2014 \u0438\u0437\u0431\u0438\u0440\u0430\u0442\u0435\u043b\u043d\u043e \u0442\u043e\u0447\u043d\u043e \u0442\u0430\u043c, \u043a\u044a\u0434\u0435\u0442\u043e \u0442\u0440\u044f\u0431\u0432\u0430, \u0431\u0435\u0437 \u043e\u0431\u0435\u043c\u0430, \u043a\u043e\u0439\u0442\u043e \u0434\u0430\u0432\u0430 \u0442\u0435\u0436\u043a\u0430\u0442\u0430 \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 \u043d\u0430 \u0431\u0435\u0434\u0440\u0430\u0442\u0430."
 
     const-string v17, "\u0422\u043e\u043d\u0443\u0441 \u0438 \u0441\u0438\u043b\u0430 \u043e\u0442 \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u0441\u0442\u0438\u043c\u0443\u043b\u0430\u0446\u0438\u044f: \u0434\u043e\u043a\u0430\u0437\u0430\u043d\u0438. \u041e\u0444\u043e\u0440\u043c\u044f\u043d\u0435\u0442\u043e \u0435 \u0440\u0435\u0437\u0443\u043b\u0442\u0430\u0442 \u043e\u0442 \u043f\u043e-\u043f\u043b\u044a\u0442\u043d\u0438\u044f \u043c\u0443\u0441\u043a\u0443\u043b \u0438 \u043f\u043e-\u043c\u0430\u043b\u043a\u043e \u0437\u0430\u0434\u044a\u0440\u0436\u0430\u043d\u0430 \u0432\u043e\u0434\u0430; \u043c\u0430\u0437\u043d\u0438\u043d\u0438\u0442\u0435 \u0441\u0435 \u0442\u043e\u043f\u044f\u0442 \u043e\u0442 \u043e\u0431\u0449\u0438\u044f \u0440\u0430\u0437\u0445\u043e\u0434 \u0438 \u0445\u0440\u0430\u043d\u0435\u043d\u0435\u0442\u043e, \u043d\u0435 \u043b\u043e\u043a\u0430\u043b\u043d\u043e."
 
@@ -876,7 +906,7 @@
 
     const/16 v23, 0x3
 
-    .line 436
+    .line 458
     invoke-static/range {v22 .. v23}, Lcom/isaigu/gymapp/bodytech/DwModel;->ph(II)Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
 
     move-result-object v22
@@ -967,7 +997,7 @@
 
     const/4 v15, 0x0
 
-    const-string v16, "\u041c\u0443\u0441\u043a\u0443\u043b\u043d\u0430\u0442\u0430 \u043f\u043e\u043c\u043f\u0430 \u043d\u0430 \u0446\u0435\u043b\u0438\u044f \u043a\u0440\u0430\u043a: \u0432\u044a\u043b\u043d\u0430 \u043e\u0442 \u0433\u043b\u0435\u0437\u0435\u043d\u0430 \u043d\u0430\u0433\u043e\u0440\u0435 (\u043f\u0440\u0430\u0441\u0446\u0438 \u2192 \u0431\u0435\u0434\u0440\u0430 \u2192 \u0441\u0435\u0434\u0430\u043b\u0438\u0449\u0435 \u2192 \u043a\u043e\u0440\u0435\u043c) \u0438 \u0431\u0430\u0432\u043d\u0438 \u0440\u0438\u0442\u043c\u0438\u0447\u043d\u0438 \u043f\u043e\u0442\u0440\u0435\u043f\u0432\u0430\u043d\u0438\u044f. \u0412\u0441\u044f\u043a\u043e \u0441\u044a\u043a\u0440\u0430\u0449\u0435\u043d\u0438\u0435 \u043f\u0440\u0438\u0442\u0438\u0441\u043a\u0430 \u0432\u0435\u043d\u0438\u0442\u0435 \u0438 \u043b\u0438\u043c\u0444\u043d\u0438\u0442\u0435 \u0441\u044a\u0434\u043e\u0432\u0435 \u0438 \u0433\u0438 \u0438\u0437\u043f\u0440\u0430\u0437\u0432\u0430 \u043a\u044a\u043c \u0441\u044a\u0440\u0446\u0435\u0442\u043e; \u0440\u0430\u0431\u043e\u0442\u0438 \u043e\u0442\u0432\u044a\u0442\u0440\u0435, \u043a\u0430\u0442\u043e \u043f\u0440\u0435\u0441\u043e\u0442\u0435\u0440\u0430\u043f\u0438\u044f. \u041c\u0435\u043a\u0430, \u043f\u0440\u0438\u044f\u0442\u043d\u0430 \u2014 \u043f\u043e\u0434\u0445\u043e\u0434\u044f\u0449\u0430 \u0437\u0430 \u043d\u0430\u0447\u0430\u043b\u043e \u043d\u0430 \u043a\u0443\u0440\u0441. \u041a\u0440\u0430\u043a\u0430\u0442\u0430 \u043b\u0435\u043a\u043e \u043f\u043e\u0432\u0434\u0438\u0433\u043d\u0430\u0442\u0438; \u0432\u043e\u0434\u0430 \u0441\u043b\u0435\u0434 \u043f\u0440\u043e\u0446\u0435\u0434\u0443\u0440\u0430\u0442\u0430."
+    const-string v16, "\u041c\u0443\u0441\u043a\u0443\u043b\u043d\u0430\u0442\u0430 \u043f\u043e\u043c\u043f\u0430 \u043d\u0430 \u0446\u0435\u043b\u0438\u044f \u043a\u0440\u0430\u043a: \u0432\u044a\u043b\u043d\u0430 \u043e\u0442 \u0433\u043b\u0435\u0437\u0435\u043d\u0430 \u043d\u0430\u0433\u043e\u0440\u0435 (\u043f\u0440\u0430\u0441\u0446\u0438 \u2192 \u043a\u0440\u0430\u043a\u0430 \u2192 \u043a\u043e\u0440\u0435\u043c) \u0438 \u0431\u0430\u0432\u043d\u0438 \u0440\u0438\u0442\u043c\u0438\u0447\u043d\u0438 \u043f\u043e\u0442\u0440\u0435\u043f\u0432\u0430\u043d\u0438\u044f. \u0412\u0441\u044f\u043a\u043e \u0441\u044a\u043a\u0440\u0430\u0449\u0435\u043d\u0438\u0435 \u043f\u0440\u0438\u0442\u0438\u0441\u043a\u0430 \u0432\u0435\u043d\u0438\u0442\u0435 \u0438 \u043b\u0438\u043c\u0444\u043d\u0438\u0442\u0435 \u0441\u044a\u0434\u043e\u0432\u0435 \u0438 \u0433\u0438 \u0438\u0437\u043f\u0440\u0430\u0437\u0432\u0430 \u043a\u044a\u043c \u0441\u044a\u0440\u0446\u0435\u0442\u043e; \u0440\u0430\u0431\u043e\u0442\u0438 \u043e\u0442\u0432\u044a\u0442\u0440\u0435, \u043a\u0430\u0442\u043e \u043f\u0440\u0435\u0441\u043e\u0442\u0435\u0440\u0430\u043f\u0438\u044f. \u041c\u0435\u043a\u0430, \u043f\u0440\u0438\u044f\u0442\u043d\u0430 \u2014 \u043f\u043e\u0434\u0445\u043e\u0434\u044f\u0449\u0430 \u0437\u0430 \u043d\u0430\u0447\u0430\u043b\u043e \u043d\u0430 \u043a\u0443\u0440\u0441. \u041a\u0440\u0430\u043a\u0430\u0442\u0430 \u043b\u0435\u043a\u043e \u043f\u043e\u0432\u0434\u0438\u0433\u043d\u0430\u0442\u0438; \u0432\u043e\u0434\u0430 \u0441\u043b\u0435\u0434 \u043f\u0440\u043e\u0446\u0435\u0434\u0443\u0440\u0430\u0442\u0430."
 
     const-string v17, "\u0415\u043b\u0435\u043a\u0442\u0440\u043e\u0441\u0442\u0438\u043c\u0443\u043b\u0430\u0446\u0438\u044f\u0442\u0430 \u0443\u0441\u0438\u043b\u0432\u0430 \u0432\u0435\u043d\u043e\u0437\u043d\u0438\u044f \u0438 \u043b\u0438\u043c\u0444\u043d\u0438\u044f \u043e\u0442\u043e\u043a (\u0434\u043e\u043a\u0430\u0437\u0430\u043d\u043e \u0437\u0430 \u043f\u0440\u0430\u0441\u0435\u0446\u0430 \u0438 \u0431\u0435\u0434\u0440\u043e\u0442\u043e; \u043f\u043e-\u043c\u0430\u043b\u043a\u043e \u0438\u0437\u0441\u043b\u0435\u0434\u0432\u0430\u043d\u043e \u0437\u0430 \u0441\u0435\u0434\u0430\u043b\u0438\u0449\u0435\u0442\u043e). \u041e\u0431\u0438\u043a\u043e\u043b\u043a\u0438\u0442\u0435 \u0441\u0435 \u043f\u0440\u0438\u0431\u0438\u0440\u0430\u0442 \u043e\u0442 \u0438\u0437\u0432\u0435\u0434\u0435\u043d\u0430\u0442\u0430 \u0432\u043e\u0434\u0430 \u2014 \u0431\u044a\u0440\u0437, \u043d\u043e \u0432\u0440\u0435\u043c\u0435\u043d\u0435\u043d \u0435\u0444\u0435\u043a\u0442, \u043a\u043e\u0439\u0442\u043e \u0441\u0435 \u043f\u043e\u0434\u0434\u044a\u0440\u0436\u0430 \u0441 \u043a\u0443\u0440\u0441 \u0438 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u0435. \u041d\u0435 \u0435 \u043b\u0435\u0447\u0435\u043d\u0438\u0435 \u043d\u0430 \u043b\u0438\u043c\u0444\u0435\u0434\u0435\u043c."
 
@@ -985,7 +1015,7 @@
 
     const/16 v23, 0x2
 
-    .line 449
+    .line 471
     invoke-static/range {v22 .. v23}, Lcom/isaigu/gymapp/bodytech/DwModel;->ph(II)Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
 
     move-result-object v22
@@ -1066,12 +1096,10 @@
 
     const/4 v10, 0x1
 
-    const/4 v11, 0x1
+    const/4 v11, 0x0
 
-    const/4 v12, 0x0
-
-    .line 453
-    invoke-static {v9, v10, v11, v12}, Lcom/isaigu/gymapp/bodytech/DwModel;->z(ZZZZ)[Z
+    .line 475
+    invoke-static {v9, v10, v11}, Lcom/isaigu/gymapp/bodytech/DwModel;->z(ZZZ)[Z
 
     move-result-object v9
 
@@ -1105,7 +1133,7 @@
 
     const/16 v23, 0x2
 
-    .line 462
+    .line 484
     invoke-static/range {v22 .. v23}, Lcom/isaigu/gymapp/bodytech/DwModel;->ph(II)Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
 
     move-result-object v22
@@ -1226,7 +1254,7 @@
 
     const/16 v23, 0x3
 
-    .line 476
+    .line 498
     invoke-static/range {v22 .. v23}, Lcom/isaigu/gymapp/bodytech/DwModel;->ph(II)Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
 
     move-result-object v22
@@ -1347,7 +1375,7 @@
 
     const/16 v23, 0x3
 
-    .line 490
+    .line 512
     invoke-static/range {v22 .. v23}, Lcom/isaigu/gymapp/bodytech/DwModel;->ph(II)Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
 
     move-result-object v22
@@ -1442,7 +1470,7 @@
 
     const/4 v11, 0x0
 
-    .line 494
+    .line 516
     invoke-static {v9, v10, v11}, Lcom/isaigu/gymapp/bodytech/DwModel;->z(ZZZ)[Z
 
     move-result-object v9
@@ -1467,7 +1495,7 @@
 
     const/4 v15, 0x0
 
-    const-string v16, "\u041a\u043e\u0440\u0435\u043c\u044a\u0442 \u0438 \u0441\u0435\u0434\u0430\u043b\u0438\u0449\u0435\u0442\u043e \u0441\u0435 \u0440\u0435\u0434\u0443\u0432\u0430\u0442 \u0432 \u0440\u0438\u0442\u044a\u043c\u0430 \u043d\u0430 \u0442\u0430\u0437\u043e\u0432\u043e\u0442\u043e \u0434\u044a\u043d\u043e: \u0434\u044a\u043b\u0433\u0438 \u0437\u0430\u0434\u044a\u0440\u0436\u0430\u043d\u0438\u044f \u0437\u0430 \u0431\u0430\u0432\u043d\u0438\u0442\u0435 \u0432\u043b\u0430\u043a\u043d\u0430 \u0438 \u043a\u0440\u0430\u0442\u043a\u0438 \u0431\u044a\u0440\u0437\u0438 \u0441\u0442\u044f\u0433\u0430\u043d\u0438\u044f \u0437\u0430 \u0440\u0435\u0444\u043b\u0435\u043a\u0441\u0430. \u041a\u043b\u0438\u0435\u043d\u0442\u044a\u0442 \u0441\u0442\u044f\u0433\u0430 \u201e\u043e\u0442\u0434\u043e\u043b\u0443 \u0438 \u043d\u0430\u0432\u044a\u0442\u0440\u0435\u201c \u0437\u0430\u0435\u0434\u043d\u043e \u0441 \u0432\u0441\u0435\u043a\u0438 \u0438\u043c\u043f\u0443\u043b\u0441 \u2014 \u043d\u0430 \u0435\u043a\u0440\u0430\u043d\u0430 \u0441\u0435 \u0432\u0438\u0436\u0434\u0430 \u043a\u043e\u0433\u0430 (\u0421\u0422\u0415\u0413\u041d\u0418 / \u041e\u0422\u041f\u0423\u0421\u041d\u0418)."
+    const-string v16, "\u041a\u043e\u0440\u0435\u043c\u044a\u0442 \u0438 \u043a\u0440\u0430\u043a\u0430\u0442\u0430 (\u0441\u044a\u0441 \u0441\u0435\u0434\u0430\u043b\u0438\u0449\u043d\u0438\u0442\u0435 \u043c\u0443\u0441\u043a\u0443\u043b\u0438) \u0441\u0435 \u0440\u0435\u0434\u0443\u0432\u0430\u0442 \u0432 \u0440\u0438\u0442\u044a\u043c\u0430 \u043d\u0430 \u0442\u0430\u0437\u043e\u0432\u043e\u0442\u043e \u0434\u044a\u043d\u043e: \u0434\u044a\u043b\u0433\u0438 \u0437\u0430\u0434\u044a\u0440\u0436\u0430\u043d\u0438\u044f \u0437\u0430 \u0431\u0430\u0432\u043d\u0438\u0442\u0435 \u0432\u043b\u0430\u043a\u043d\u0430 \u0438 \u043a\u0440\u0430\u0442\u043a\u0438 \u0431\u044a\u0440\u0437\u0438 \u0441\u0442\u044f\u0433\u0430\u043d\u0438\u044f \u0437\u0430 \u0440\u0435\u0444\u043b\u0435\u043a\u0441\u0430. \u041a\u043b\u0438\u0435\u043d\u0442\u044a\u0442 \u0441\u0442\u044f\u0433\u0430 \u201e\u043e\u0442\u0434\u043e\u043b\u0443 \u0438 \u043d\u0430\u0432\u044a\u0442\u0440\u0435\u201c \u0437\u0430\u0435\u0434\u043d\u043e \u0441 \u0432\u0441\u0435\u043a\u0438 \u0438\u043c\u043f\u0443\u043b\u0441 \u2014 \u043d\u0430 \u0435\u043a\u0440\u0430\u043d\u0430 \u0441\u0435 \u0432\u0438\u0436\u0434\u0430 \u043a\u043e\u0433\u0430 (\u0421\u0422\u0415\u0413\u041d\u0418 / \u041e\u0422\u041f\u0423\u0421\u041d\u0418)."
 
     const-string v17, "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430\u0442\u0430 \u043d\u0430 \u0442\u0430\u0437\u043e\u0432\u043e\u0442\u043e \u0434\u044a\u043d\u043e \u0435 \u0434\u043e\u043a\u0430\u0437\u0430\u043d\u0430\u0442\u0430 \u043f\u044a\u0440\u0432\u0430 \u0441\u0442\u044a\u043f\u043a\u0430; \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u0441\u0442\u0438\u043c\u0443\u043b\u0430\u0446\u0438\u044f\u0442\u0430 \u043f\u043e\u043c\u0430\u0433\u0430 \u043f\u043e\u0432\u0435\u0447\u0435, \u043a\u043e\u0433\u0430\u0442\u043e \u043a\u043b\u0438\u0435\u043d\u0442\u044a\u0442 \u0441\u0442\u044f\u0433\u0430 \u0437\u0430\u0435\u0434\u043d\u043e \u0441 \u043d\u0435\u044f. \u041a\u043e\u0441\u0442\u044e\u043c\u044a\u0442 \u043d\u0435 \u0441\u0442\u0438\u043c\u0443\u043b\u0438\u0440\u0430 \u0442\u0430\u0437\u043e\u0432\u043e\u0442\u043e \u0434\u044a\u043d\u043e \u043f\u0440\u044f\u043a\u043e \u2014 \u0442\u043e \u0441\u0435 \u0432\u043a\u043b\u044e\u0447\u0432\u0430 \u0437\u0430\u0435\u0434\u043d\u043e \u0441 \u043a\u043e\u0440\u0435\u043c\u0430 (\u043a\u043e-\u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u044f) \u0438 \u0441\u044a\u0441 \u0441\u044a\u0437\u043d\u0430\u0442\u0435\u043b\u043d\u043e\u0442\u043e \u0441\u0442\u044f\u0433\u0430\u043d\u0435."
 
@@ -1485,7 +1513,7 @@
 
     const/16 v23, 0x2
 
-    .line 502
+    .line 524
     invoke-static/range {v22 .. v23}, Lcom/isaigu/gymapp/bodytech/DwModel;->ph(II)Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
 
     move-result-object v22
@@ -1580,7 +1608,7 @@
 
     const/4 v11, 0x0
 
-    .line 506
+    .line 528
     invoke-static {v9, v10, v11}, Lcom/isaigu/gymapp/bodytech/DwModel;->z(ZZZ)[Z
 
     move-result-object v9
@@ -1623,7 +1651,7 @@
 
     const/16 v23, 0x2
 
-    .line 514
+    .line 536
     invoke-static/range {v22 .. v23}, Lcom/isaigu/gymapp/bodytech/DwModel;->ph(II)Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
 
     move-result-object v22
@@ -1706,7 +1734,7 @@
 
     const/4 v11, 0x0
 
-    .line 519
+    .line 541
     invoke-static {v9, v10, v11}, Lcom/isaigu/gymapp/bodytech/DwModel;->z(ZZZ)[Z
 
     move-result-object v9
@@ -1749,7 +1777,7 @@
 
     const/16 v23, 0x2
 
-    .line 530
+    .line 552
     invoke-static/range {v22 .. v23}, Lcom/isaigu/gymapp/bodytech/DwModel;->ph(II)Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
 
     move-result-object v22
@@ -1810,33 +1838,23 @@
 
     sput-object v19, Lcom/isaigu/gymapp/bodytech/DwModel;->PROGRAMS:[Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
-    .line 410
+    .line 432
     return-void
 
-    .line 30
-    :array_622
-    .array-data 4
-        0x7
-        0x6
-    .end array-data
+    .line 41
+    nop
 
-    :array_62a
-    .array-data 4
-        0x4
-        0x5
-    .end array-data
-
-    .line 32
     :array_632
     .array-data 4
         0x3
-        0x2
+        0x4
         0x1
+        0x2
         0x0
     .end array-data
 
-    .line 247
-    :array_63e
+    .line 273
+    :array_640
     .array-data 4
         0x3fc00000    # 1.5f
         0x41400000    # 12.0f
@@ -1844,7 +1862,7 @@
         0x0
     .end array-data
 
-    :array_64a
+    :array_64c
     .array-data 4
         0x3f800000    # 1.0f
         0x40400000    # 3.0f
@@ -1852,7 +1870,7 @@
         0x40a00000    # 5.0f
     .end array-data
 
-    :array_656
+    :array_658
     .array-data 4
         0x3fc00000    # 1.5f
         0x40a00000    # 5.0f
@@ -1860,7 +1878,7 @@
         0x41700000    # 15.0f
     .end array-data
 
-    :array_662
+    :array_664
     .array-data 4
         0x3f800000    # 1.0f
         0x40000000    # 2.0f
@@ -1868,7 +1886,7 @@
         0x0
     .end array-data
 
-    :array_66e
+    :array_670
     .array-data 4
         0x3fc00000    # 1.5f
         0x41880000    # 17.0f
@@ -1876,7 +1894,7 @@
         0x0
     .end array-data
 
-    :array_67a
+    :array_67c
     .array-data 4
         0x3fc00000    # 1.5f
         0x41880000    # 17.0f
@@ -1884,7 +1902,7 @@
         0x0
     .end array-data
 
-    :array_686
+    :array_688
     .array-data 4
         0x3fc00000    # 1.5f
         0x40a00000    # 5.0f
@@ -1892,7 +1910,7 @@
         0x41400000    # 12.0f
     .end array-data
 
-    :array_692
+    :array_694
     .array-data 4
         0x3f800000    # 1.0f
         0x40000000    # 2.0f
@@ -1900,7 +1918,7 @@
         0x41000000    # 8.0f
     .end array-data
 
-    :array_69e
+    :array_6a0
     .array-data 4
         0x3fc00000    # 1.5f
         0x41880000    # 17.0f
@@ -1908,8 +1926,8 @@
         0x0
     .end array-data
 
-    .line 267
-    :array_6aa
+    .line 293
+    :array_6ac
     .array-data 4
         0x42c60000    # 99.0f
         0x40e00000    # 7.0f
@@ -1922,9 +1940,10 @@
         0x42c60000    # 99.0f
     .end array-data
 
-    .line 405
-    :array_6c0
+    .line 427
+    :array_6c2
     .array-data 1
+        0x1t
         0x1t
         0x1t
         0x1t
@@ -1946,7 +1965,7 @@
     .registers 3
 
     .prologue
-    .line 724
+    .line 752
     if-eqz p1, :cond_6
 
     const/16 v0, 0xc
@@ -1971,15 +1990,15 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 548
+    .line 570
     if-nez p0, :cond_4
 
-    .line 552
+    .line 574
     :cond_3
     :goto_3
     return-object v0
 
-    .line 549
+    .line 571
     :cond_4
     sget-object v3, Lcom/isaigu/gymapp/bodytech/DwModel;->PROGRAMS:[Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
@@ -1994,7 +2013,7 @@
 
     aget-object v1, v3, v2
 
-    .line 550
+    .line 572
     iget-object v5, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->id:Ljava/lang/String;
 
     invoke-virtual {v5, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2007,7 +2026,7 @@
 
     goto :goto_3
 
-    .line 549
+    .line 571
     :cond_17
     add-int/lit8 v1, v2, 0x1
 
@@ -2022,8 +2041,8 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 644
-    .line 645
+    .line 672
+    .line 673
     array-length v3, p0
 
     move v1, v2
@@ -2044,7 +2063,7 @@
 
     goto :goto_4
 
-    .line 646
+    .line 674
     :cond_f
     return v0
 .end method
@@ -2053,7 +2072,7 @@
     .registers 8
 
     .prologue
-    .line 664
+    .line 692
     const/4 v0, 0x0
 
     aget v0, p0, v0
@@ -2093,7 +2112,7 @@
     .registers 4
 
     .prologue
-    .line 677
+    .line 705
     const/4 v0, 0x0
 
     invoke-static {p0, p1, p2, v0}, Lcom/isaigu/gymapp/bodytech/DwModel;->cueLeft(IDZ)I
@@ -2107,12 +2126,12 @@
     .registers 11
 
     .prologue
-    .line 669
+    .line 697
     invoke-static {p0, p3}, Lcom/isaigu/gymapp/bodytech/DwModel;->env(IZ)[F
 
     move-result-object v0
 
-    .line 670
+    .line 698
     invoke-static {v0}, Lcom/isaigu/gymapp/bodytech/DwModel;->on([F)F
 
     move-result v1
@@ -2125,15 +2144,15 @@
 
     float-to-double v2, v1
 
-    .line 671
+    .line 699
     rem-double v4, p1, v2
 
-    .line 672
+    .line 700
     invoke-static {v0, p3}, Lcom/isaigu/gymapp/bodytech/DwModel;->cueEdge([FZ)D
 
     move-result-wide v0
 
-    .line 673
+    .line 701
     cmpg-double v6, v4, v0
 
     if-gez v6, :cond_1e
@@ -2159,7 +2178,7 @@
     .registers 4
 
     .prologue
-    .line 307
+    .line 333
     const/4 v0, 0x0
 
     invoke-static {p0, p1, v0}, Lcom/isaigu/gymapp/bodytech/DwModel;->cycle(IIZ)D
@@ -2179,33 +2198,33 @@
 
     const/high16 v5, 0x3f000000    # 0.5f
 
-    .line 291
+    .line 317
     invoke-static {p0}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
     move-result-object v1
 
-    .line 292
+    .line 318
     invoke-static {p0, p2}, Lcom/isaigu/gymapp/bodytech/DwModel;->env(IZ)[F
 
     move-result-object v2
 
-    .line 293
+    .line 319
     invoke-static {v2}, Lcom/isaigu/gymapp/bodytech/DwModel;->on([F)F
 
     move-result v3
 
-    .line 294
+    .line 320
     if-ge p1, v0, :cond_13
 
     move p1, v0
 
-    .line 295
+    .line 321
     :cond_13
     iget v4, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->mode:I
 
     packed-switch v4, :pswitch_data_42
 
-    .line 301
+    .line 327
     iget-boolean v0, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->cue:Z
 
     if-eqz v0, :cond_34
@@ -2216,11 +2235,11 @@
 
     float-to-double v0, v0
 
-    .line 302
+    .line 328
     :goto_20
     return-wide v0
 
-    .line 297
+    .line 323
     :pswitch_21
     if-ne p1, v0, :cond_25
 
@@ -2239,7 +2258,7 @@
 
     goto :goto_20
 
-    .line 299
+    .line 325
     :pswitch_2b
     int-to-float v0, p1
 
@@ -2255,7 +2274,7 @@
 
     goto :goto_20
 
-    .line 302
+    .line 328
     :cond_34
     int-to-float v0, p1
 
@@ -2275,7 +2294,7 @@
 
     goto :goto_20
 
-    .line 295
+    .line 321
     nop
 
     :pswitch_data_42
@@ -2299,12 +2318,12 @@
 
     const/high16 v4, 0x40000000    # 2.0f
 
-    .line 274
+    .line 300
     invoke-static {p0}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
     move-result-object v2
 
-    .line 275
+    .line 301
     if-eqz p1, :cond_1a
 
     sget-object v0, Lcom/isaigu/gymapp/bodytech/DwModel;->SMOOTH_ENV:[[F
@@ -2319,17 +2338,17 @@
 
     check-cast v0, [F
 
-    .line 281
+    .line 307
     :goto_19
     return-object v0
 
-    .line 276
+    .line 302
     :cond_1a
     iget v0, v2, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->mode:I
 
     if-ne v0, v5, :cond_37
 
-    .line 277
+    .line 303
     sget-object v0, Lcom/isaigu/gymapp/bodytech/DwModel;->SMOOTH_ENV:[[F
 
     iget v1, v2, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
@@ -2340,7 +2359,7 @@
 
     move-result v1
 
-    .line 278
+    .line 304
     const/4 v0, 0x4
 
     new-array v0, v0, [F
@@ -2361,7 +2380,7 @@
 
     goto :goto_19
 
-    .line 280
+    .line 306
     :cond_37
     iget v0, v2, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->rampS:F
 
@@ -2377,7 +2396,7 @@
 
     div-float/2addr v0, v4
 
-    .line 281
+    .line 307
     :goto_43
     const/4 v1, 0x4
 
@@ -2405,7 +2424,7 @@
 
     goto :goto_19
 
-    .line 280
+    .line 306
     :cond_57
     iget v0, v2, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->rampS:F
 
@@ -2416,7 +2435,7 @@
     .registers 12
 
     .prologue
-    .line 624
+    .line 646
     const/4 v6, 0x0
 
     move v1, p0
@@ -2442,12 +2461,12 @@
 
     const/4 v2, 0x0
 
-    .line 603
+    .line 625
     invoke-static {p0}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
     move-result-object v3
 
-    .line 604
+    .line 626
     const-wide/16 v4, 0x0
 
     cmpg-double v4, p3, v4
@@ -2460,12 +2479,12 @@
 
     if-lt p1, p2, :cond_13
 
-    .line 619
+    .line 641
     :cond_12
     :goto_12
     return v2
 
-    .line 605
+    .line 627
     :cond_13
     move/from16 v0, p5
 
@@ -2473,7 +2492,7 @@
 
     move-result-object v4
 
-    .line 606
+    .line 628
     invoke-static {v4}, Lcom/isaigu/gymapp/bodytech/DwModel;->on([F)F
 
     move-result v5
@@ -2482,19 +2501,19 @@
 
     add-float/2addr v5, v6
 
-    .line 607
+    .line 629
     move/from16 v0, p5
 
     invoke-static {p0, p2, v0}, Lcom/isaigu/gymapp/bodytech/DwModel;->cycle(IIZ)D
 
     move-result-wide v6
 
-    .line 608
+    .line 630
     iget v8, v3, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->mode:I
 
     packed-switch v8, :pswitch_data_8c
 
-    .line 618
+    .line 640
     iget-boolean v3, v3, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->cue:Z
 
     if-eqz v3, :cond_7f
@@ -2527,18 +2546,18 @@
 
     goto :goto_12
 
-    .line 610
+    .line 632
     :pswitch_45
     if-ne p2, v9, :cond_65
 
-    .line 611
+    .line 633
     if-eqz p5, :cond_5f
 
     const/4 v3, 0x0
 
     aget v3, v4, v3
 
-    .line 612
+    .line 634
     :goto_4c
     cmpl-float v2, v3, v2
 
@@ -2562,19 +2581,19 @@
 
     goto :goto_12
 
-    .line 611
+    .line 633
     :cond_5f
     iget v3, v3, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->rampS:F
 
     goto :goto_4c
 
-    .line 612
+    .line 634
     :cond_62
     const/high16 v2, 0x3f800000    # 1.0f
 
     goto :goto_12
 
-    .line 614
+    .line 636
     :cond_65
     rem-double v2, p3, v6
 
@@ -2594,7 +2613,7 @@
 
     goto :goto_12
 
-    .line 616
+    .line 638
     :pswitch_72
     rem-double v2, p3, v6
 
@@ -2614,7 +2633,7 @@
 
     goto :goto_12
 
-    .line 619
+    .line 641
     :cond_7f
     rem-double v2, p3, v6
 
@@ -2634,7 +2653,7 @@
 
     goto :goto_12
 
-    .line 608
+    .line 630
     :pswitch_data_8c
     .packed-switch 0x1
         :pswitch_72
@@ -2648,7 +2667,7 @@
     .prologue
     const/4 v1, 0x2
 
-    .line 544
+    .line 566
     if-eqz p0, :cond_f
 
     if-eqz p1, :cond_b
@@ -2678,7 +2697,7 @@
     .registers 4
 
     .prologue
-    .line 137
+    .line 163
     float-to-int v0, p0
 
     int-to-float v0, v0
@@ -2727,12 +2746,12 @@
     .prologue
     const/4 v6, 0x2
 
-    .line 535
+    .line 557
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 536
+    .line 558
     sget-object v2, Lcom/isaigu/gymapp/bodytech/DwModel;->PROGRAMS:[Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
     array-length v3, v2
@@ -2744,7 +2763,7 @@
 
     aget-object v4, v2, v0
 
-    .line 537
+    .line 559
     if-eqz p0, :cond_1a
 
     iget v5, v4, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->sex:I
@@ -2754,13 +2773,13 @@
     :goto_14
     invoke-interface {v1, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 536
+    .line 558
     :cond_17
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_a
 
-    .line 537
+    .line 559
     :cond_1a
     iget v5, v4, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->sex:I
 
@@ -2768,7 +2787,7 @@
 
     goto :goto_14
 
-    .line 539
+    .line 561
     :cond_1f
     return-object v1
 .end method
@@ -2777,7 +2796,7 @@
     .registers 3
 
     .prologue
-    .line 205
+    .line 231
     sget-object v0, Lcom/isaigu/gymapp/bodytech/DwModel;->KIND:[Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
     if-gez p0, :cond_8
@@ -2804,7 +2823,7 @@
     .registers 3
 
     .prologue
-    .line 286
+    .line 312
     const/4 v0, 0x0
 
     aget v0, p0, v0
@@ -2832,7 +2851,7 @@
 
     const/4 v1, 0x1
 
-    .line 682
+    .line 710
     int-to-float v2, p0
 
     mul-float/2addr v2, p1
@@ -2849,7 +2868,7 @@
 
     move-result v2
 
-    .line 683
+    .line 711
     const/4 v3, 0x0
 
     cmpl-float v3, p1, v3
@@ -2862,7 +2881,7 @@
 
     if-lez p2, :cond_21
 
-    .line 684
+    .line 712
     :goto_19
     if-gez v1, :cond_1d
 
@@ -2889,7 +2908,7 @@
     .registers 3
 
     .prologue
-    .line 332
+    .line 358
     new-instance v0, Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
 
     invoke-direct {v0, p0, p1}, Lcom/isaigu/gymapp/bodytech/DwModel$Ph;-><init>(II)V
@@ -2907,25 +2926,25 @@
 
     const/4 v1, 0x0
 
-    .line 559
+    .line 581
     move v0, v1
 
     move v2, v1
 
-    .line 560
+    .line 582
     :goto_5
     array-length v3, p0
 
     if-ge v0, v3, :cond_1e
 
-    .line 561
+    .line 583
     aget v3, p0, v0
 
     mul-int/lit8 v3, v3, 0x3c
 
     add-int/2addr v3, v2
 
-    .line 562
+    .line 584
     int-to-double v4, v3
 
     cmpg-double v4, p1, v4
@@ -2940,11 +2959,11 @@
 
     move-object v0, v3
 
-    .line 565
+    .line 587
     :goto_19
     return-object v0
 
-    .line 560
+    .line 582
     :cond_1a
     add-int/lit8 v0, v0, 0x1
 
@@ -2952,7 +2971,7 @@
 
     goto :goto_5
 
-    .line 565
+    .line 587
     :cond_1e
     new-array v0, v7, [I
 
@@ -2969,16 +2988,16 @@
     .registers 3
 
     .prologue
-    .line 718
+    .line 746
     if-gez p0, :cond_5
 
     const-string v0, "\u041a\u043e\u0433\u0430 \u0431\u0435\u0448\u0435 \u0440\u0430\u0436\u0434\u0430\u043d\u0435\u0442\u043e?"
 
-    .line 720
+    .line 748
     :goto_4
     return-object v0
 
-    .line 719
+    .line 747
     :cond_5
     const/4 v0, 0x6
 
@@ -2988,7 +3007,7 @@
 
     goto :goto_4
 
-    .line 720
+    .line 748
     :cond_b
     const/4 v0, 0x0
 
@@ -3003,7 +3022,7 @@
 
     const/high16 v2, 0x40000000    # 2.0f
 
-    .line 570
+    .line 592
     mul-float v0, p1, v2
 
     cmpl-float v0, v0, p0
@@ -3012,7 +3031,7 @@
 
     div-float p1, p0, v2
 
-    .line 571
+    .line 593
     :cond_b
     const/4 v0, 0x4
 
@@ -3051,7 +3070,7 @@
     .prologue
     const-wide/high16 v2, 0x3fe0000000000000L    # 0.5
 
-    .line 576
+    .line 598
     const-wide/16 v0, 0x0
 
     cmpg-double v0, p0, v0
@@ -3060,11 +3079,11 @@
 
     const/4 v0, 0x0
 
-    .line 578
+    .line 600
     :goto_9
     return v0
 
-    .line 577
+    .line 599
     :cond_a
     const-wide/high16 v0, 0x3ff0000000000000L    # 1.0
 
@@ -3076,7 +3095,7 @@
 
     goto :goto_9
 
-    .line 578
+    .line 600
     :cond_13
     if-eqz p2, :cond_24
 
@@ -3114,12 +3133,12 @@
 
     const/4 v6, 0x0
 
-    .line 583
+    .line 605
     invoke-static {p0}, Lcom/isaigu/gymapp/bodytech/DwModel;->on([F)F
 
     move-result v2
 
-    .line 584
+    .line 606
     const-wide/16 v4, 0x0
 
     cmpg-double v3, p1, v4
@@ -3135,12 +3154,12 @@
     :cond_14
     move v0, v1
 
-    .line 587
+    .line 609
     :cond_15
     :goto_15
     return v0
 
-    .line 585
+    .line 607
     :cond_16
     aget v3, p0, v6
 
@@ -3162,7 +3181,7 @@
 
     goto :goto_15
 
-    .line 586
+    .line 608
     :cond_27
     aget v3, p0, v6
 
@@ -3178,7 +3197,7 @@
 
     if-ltz v3, :cond_15
 
-    .line 587
+    .line 609
     aget v3, p0, v7
 
     cmpl-float v1, v3, v1
@@ -3206,7 +3225,7 @@
     .registers 4
 
     .prologue
-    .line 659
+    .line 687
     const/4 v0, 0x0
 
     invoke-static {p0, p1, p2, v0}, Lcom/isaigu/gymapp/bodytech/DwModel;->squeeze(IDZ)Z
@@ -3222,28 +3241,28 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 651
+    .line 679
     invoke-static {p0}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
     move-result-object v1
 
-    .line 652
+    .line 680
     iget-boolean v1, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->cue:Z
 
     if-nez v1, :cond_a
 
-    .line 655
+    .line 683
     :cond_9
     :goto_9
     return v0
 
-    .line 653
+    .line 681
     :cond_a
     invoke-static {p0, p3}, Lcom/isaigu/gymapp/bodytech/DwModel;->env(IZ)[F
 
     move-result-object v1
 
-    .line 654
+    .line 682
     invoke-static {v1}, Lcom/isaigu/gymapp/bodytech/DwModel;->on([F)F
 
     move-result v2
@@ -3258,7 +3277,7 @@
 
     rem-double v2, p1, v2
 
-    .line 655
+    .line 683
     invoke-static {v1, p3}, Lcom/isaigu/gymapp/bodytech/DwModel;->cueEdge([FZ)D
 
     move-result-wide v4
@@ -3278,22 +3297,22 @@
     .prologue
     const/16 v1, 0x63
 
-    .line 692
+    .line 720
     invoke-static {p1}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
     move-result-object v0
 
     iget v0, v0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->level:I
 
-    .line 693
+    .line 721
     if-gtz p0, :cond_b
 
-    .line 695
+    .line 723
     :cond_a
     :goto_a
     return v0
 
-    .line 694
+    .line 722
     :cond_b
     int-to-float v2, p0
 
@@ -3305,7 +3324,7 @@
 
     move-result v2
 
-    .line 695
+    .line 723
     if-lt v2, v0, :cond_a
 
     if-le v2, v1, :cond_1a
@@ -3326,20 +3345,20 @@
     .prologue
     const/16 v0, 0x63
 
-    .line 700
+    .line 728
     const/16 v1, 0xf
 
     if-ge p0, v1, :cond_d
 
     const/4 v1, 0x1
 
-    .line 701
+    .line 729
     :goto_7
     mul-int/2addr v1, p1
 
     add-int/2addr v1, p0
 
-    .line 702
+    .line 730
     if-gez v1, :cond_15
 
     const/4 v0, 0x0
@@ -3348,7 +3367,7 @@
     :goto_c
     return v0
 
-    .line 700
+    .line 728
     :cond_d
     const/16 v1, 0x28
 
@@ -3363,7 +3382,7 @@
 
     goto :goto_7
 
-    .line 702
+    .line 730
     :cond_15
     if-gt v1, v0, :cond_c
 
@@ -3372,18 +3391,134 @@
     goto :goto_c
 .end method
 
-.method public static waveCycle()F
+.method public static turn(I)I
     .registers 3
 
     .prologue
-    .line 312
+    const/4 v0, 0x2
+
+    const/4 v1, 0x1
+
+    .line 45
+    if-nez p0, :cond_5
+
+    :goto_4
+    return v0
+
+    :cond_5
+    if-eq p0, v1, :cond_9
+
+    if-ne p0, v0, :cond_b
+
+    :cond_9
+    move v0, v1
+
+    goto :goto_4
+
+    :cond_b
+    const/4 v0, 0x0
+
+    goto :goto_4
+.end method
+
+.method public static turnName(I)Ljava/lang/String;
+    .registers 2
+
+    .prologue
+    .line 57
     const/4 v0, 0x3
 
-    const/4 v1, 0x4
+    if-eq p0, v0, :cond_6
 
-    const/4 v2, 0x0
+    const/4 v0, 0x4
 
-    invoke-static {v0, v1, v2}, Lcom/isaigu/gymapp/bodytech/DwModel;->cycle(IIZ)D
+    if-ne p0, v0, :cond_9
+
+    :cond_6
+    const-string v0, "\u041f\u0440\u0430\u0441\u0446\u0438"
+
+    :goto_8
+    return-object v0
+
+    :cond_9
+    const/4 v0, 0x1
+
+    if-eq p0, v0, :cond_f
+
+    const/4 v0, 0x2
+
+    if-ne p0, v0, :cond_12
+
+    :cond_f
+    const-string v0, "\u041a\u0440\u0430\u043a\u0430"
+
+    goto :goto_8
+
+    :cond_12
+    sget-object v0, Lcom/isaigu/gymapp/bodytech/DwModel;->ZONE:[Ljava/lang/String;
+
+    aget-object v0, v0, p0
+
+    goto :goto_8
+.end method
+
+.method public static turns([Z)I
+    .registers 5
+
+    .prologue
+    .line 50
+    const/4 v0, 0x3
+
+    new-array v1, v0, [Z
+
+    .line 51
+    const/4 v0, 0x0
+
+    :goto_4
+    const/4 v2, 0x5
+
+    if-ge v0, v2, :cond_18
+
+    array-length v2, p0
+
+    if-ge v0, v2, :cond_18
+
+    aget-boolean v2, p0, v0
+
+    if-eqz v2, :cond_15
+
+    invoke-static {v0}, Lcom/isaigu/gymapp/bodytech/DwModel;->turn(I)I
+
+    move-result v2
+
+    const/4 v3, 0x1
+
+    aput-boolean v3, v1, v2
+
+    :cond_15
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_4
+
+    .line 52
+    :cond_18
+    invoke-static {v1}, Lcom/isaigu/gymapp/bodytech/DwModel;->count([Z)I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public static waveCycle()F
+    .registers 2
+
+    .prologue
+    const/4 v1, 0x3
+
+    .line 338
+    const/4 v0, 0x0
+
+    invoke-static {v1, v1, v0}, Lcom/isaigu/gymapp/bodytech/DwModel;->cycle(IIZ)D
 
     move-result-wide v0
 
@@ -3396,8 +3531,8 @@
     .registers 5
 
     .prologue
-    .line 398
-    const/4 v0, 0x4
+    .line 424
+    const/4 v0, 0x5
 
     new-array v0, v0, [Z
 
@@ -3411,39 +3546,15 @@
 
     const/4 v1, 0x2
 
-    aput-boolean p2, v0, v1
-
-    const/4 v1, 0x3
-
-    aput-boolean p2, v0, v1
-
-    return-object v0
-.end method
-
-.method private static z(ZZZZ)[Z
-    .registers 6
-
-    .prologue
-    .line 402
-    const/4 v0, 0x4
-
-    new-array v0, v0, [Z
-
-    const/4 v1, 0x0
-
-    aput-boolean p0, v0, v1
-
-    const/4 v1, 0x1
-
     aput-boolean p1, v0, v1
 
-    const/4 v1, 0x2
+    const/4 v1, 0x3
 
     aput-boolean p2, v0, v1
 
-    const/4 v1, 0x3
+    const/4 v1, 0x4
 
-    aput-boolean p3, v0, v1
+    aput-boolean p2, v0, v1
 
     return-object v0
 .end method
@@ -3452,7 +3563,7 @@
     .registers 12
 
     .prologue
-    .line 639
+    .line 667
     const/4 v6, 0x0
 
     move v1, p0
@@ -3471,61 +3582,101 @@
 .end method
 
 .method public static zoneFactor(II[ZDZ)F
-    .registers 13
+    .registers 15
 
     .prologue
-    const/4 v1, 0x0
+    const/4 v7, 0x5
 
-    .line 629
-    const/4 v2, -0x1
-
-    .line 630
-    sget-object v4, Lcom/isaigu/gymapp/bodytech/DwModel;->WAVE_ORDER:[I
-
-    array-length v5, v4
-
-    move v0, v1
-
-    move v3, v1
-
-    :goto_7
-    if-ge v0, v5, :cond_18
-
-    aget v1, v4, v0
-
-    .line 631
-    aget-boolean v6, p2, v1
-
-    if-nez v6, :cond_12
-
-    .line 630
-    :goto_f
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_7
-
-    .line 632
-    :cond_12
-    if-ne v1, p1, :cond_15
-
-    move v2, v3
-
-    .line 633
-    :cond_15
-    add-int/lit8 v3, v3, 0x1
-
-    goto :goto_f
-
-    .line 635
-    :cond_18
-    if-gez v2, :cond_1c
+    const/4 v6, 0x3
 
     const/4 v0, 0x0
 
-    :goto_1b
+    const/4 v4, 0x0
+
+    .line 654
+    if-ltz p1, :cond_c
+
+    if-ge p1, v7, :cond_c
+
+    aget-boolean v1, p2, p1
+
+    if-nez v1, :cond_d
+
+    .line 663
+    :cond_c
+    :goto_c
     return v0
 
-    :cond_1c
+    .line 655
+    :cond_d
+    new-array v5, v6, [Z
+
+    move v1, v4
+
+    .line 656
+    :goto_10
+    if-ge v1, v7, :cond_20
+
+    aget-boolean v2, p2, v1
+
+    if-eqz v2, :cond_1d
+
+    invoke-static {v1}, Lcom/isaigu/gymapp/bodytech/DwModel;->turn(I)I
+
+    move-result v2
+
+    const/4 v3, 0x1
+
+    aput-boolean v3, v5, v2
+
+    :cond_1d
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_10
+
+    .line 657
+    :cond_20
+    const/4 v2, -0x1
+
+    move v1, v4
+
+    move v3, v4
+
+    .line 658
+    :goto_23
+    if-ge v1, v6, :cond_36
+
+    .line 659
+    aget-boolean v4, v5, v1
+
+    if-nez v4, :cond_2c
+
+    .line 658
+    :goto_29
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_23
+
+    .line 660
+    :cond_2c
+    invoke-static {p1}, Lcom/isaigu/gymapp/bodytech/DwModel;->turn(I)I
+
+    move-result v4
+
+    if-ne v1, v4, :cond_33
+
+    move v2, v3
+
+    .line 661
+    :cond_33
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_29
+
+    .line 663
+    :cond_36
+    if-ltz v2, :cond_c
+
     move v1, p0
 
     move-wide v4, p3
@@ -3536,7 +3687,7 @@
 
     move-result v0
 
-    goto :goto_1b
+    goto :goto_c
 .end method
 
 .method public static zoneOfSlider(I)I
@@ -3545,15 +3696,15 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 36
+    .line 62
     move v0, v2
 
     :goto_2
-    const/4 v1, 0x4
+    const/4 v1, 0x5
 
     if-ge v0, v1, :cond_18
 
-    .line 37
+    .line 63
     sget-object v1, Lcom/isaigu/gymapp/bodytech/DwModel;->ZONE_SLIDERS:[[I
 
     aget-object v3, v1, v0
@@ -3567,26 +3718,26 @@
 
     aget v5, v3, v1
 
-    .line 38
+    .line 64
     if-ne v5, p0, :cond_12
 
-    .line 41
+    .line 67
     :goto_11
     return v0
 
-    .line 37
+    .line 63
     :cond_12
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_b
 
-    .line 36
+    .line 62
     :cond_15
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_2
 
-    .line 41
+    .line 67
     :cond_18
     const/4 v0, -0x1
 

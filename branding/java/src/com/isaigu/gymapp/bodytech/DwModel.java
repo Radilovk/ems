@@ -19,17 +19,43 @@ public final class DwModel {
 
     // ------------------------------------------------------------------ zones
 
-    public static final int ABS = 0, GLUTES = 1, THIGHS = 2, CALVES = 3, ZONES = 4;
-    public static final String[] ZONE = {"Корем", "Седалище", "Бедра", "Прасци"};
     /**
-     * XEMS slider indexes (BtSettings.SLIDERS) whose bodytech channels feed the zone in Deep Wave (owner, 1.1.676:
-     * the pads are placed for Deep Wave, not by the XEMS labels): Корем → abdomen, Седалище → glutes, Кръст (left) +
-     * Гръб (right) → thighs, Ръце (left) + Трапец (right) → calves. The legs' own sliders (the bodytech C5 / C7
-     * "Бедра") are not used in Deep Wave.
+     * The zones (owner, 1.1.682): the abdomen, each leg whole (thigh + its glute, one channel) and each calf — every
+     * one its own channel and its own strength.
      */
-    static final int[][] ZONE_SLIDERS = {{1}, {8}, {7, 6}, {4, 5}};
-    /** The wave's order: from the ankle up (calves → thighs → glutes → abdomen), the way the lymph and the veins drain. */
-    public static final int[] WAVE_ORDER = {CALVES, THIGHS, GLUTES, ABS};
+    public static final int ABS = 0, LEG_L = 1, LEG_R = 2, CALF_L = 3, CALF_R = 4, ZONES = 5;
+    public static final String[] ZONE = {"Корем", "Ляв крак", "Десен крак", "Ляв прасец", "Десен прасец"};
+    /**
+     * XEMS slider indexes (BtSettings.SLIDERS) whose bodytech channel feeds the zone in Deep Wave (the pads are placed
+     * for Deep Wave, not by the XEMS labels): Корем → abdomen, Гръб → left leg (left thigh + left glute), Седалище →
+     * right leg (right thigh + right glute), Ръце → left calf, Трапец → right calf. Кръст and the bodytech «Бедра»
+     * (C5 / C7) are not used in Deep Wave.
+     */
+    static final int[][] ZONE_SLIDERS = {{1}, {6}, {8}, {4}, {5}};
+    /**
+     * The turns, from the ankle up (the way the lymph and the veins drain): the two calves together (far apart — no
+     * current between them), then the two legs together, then the abdomen. One turn at a time (§One zone at a time).
+     */
+    public static final int TURNS = 3;
+    /** The zones in the wave's order (calves → legs → abdomen). */
+    public static final int[] WAVE_ORDER = {CALF_L, CALF_R, LEG_L, LEG_R, ABS};
+
+    /** The turn of zone z (0 = calves, 1 = legs, 2 = abdomen). */
+    public static int turn(int z) {
+        return z == ABS ? 2 : z == LEG_L || z == LEG_R ? 1 : 0;
+    }
+
+    /** Turns taken by the zones on[] (both calves count once, both legs once). */
+    public static int turns(boolean[] on) {
+        boolean[] t = new boolean[TURNS];
+        for (int z = 0; z < ZONES && z < on.length; z++) if (on[z]) t[turn(z)] = true;
+        return count(t);
+    }
+
+    /** The name of a zone's turn ("Прасци" for both calves, "Крака" for both legs). */
+    public static String turnName(int z) {
+        return z == CALF_L || z == CALF_R ? "Прасци" : z == LEG_L || z == LEG_R ? "Крака" : ZONE[z];
+    }
 
     /** Zone of a XEMS slider (−1 = not a Deep Wave zone). */
     public static int zoneOfSlider(int s) {
@@ -113,7 +139,7 @@ public final class DwModel {
 
         /** The rhythm in words for the info sheet (zones unknown): every zone on, firm. */
         public String rhythm() {
-            return rhythm(ZONES, false);
+            return rhythm(TURNS, false);
         }
 
         public String rhythm(int n) {
@@ -165,7 +191,7 @@ public final class DwModel {
                     1000, 500, 50, 4, 6, 12, 1.5f, TOGETHER, 8, C_LIFT, false),
             new Kind(WAVE, "Вълна",
                     "Стягане, което тръгва от прасците и се качва към корема — като вълна.",
-                    "Зоните се стягат една след друга от глезена нагоре: прасци → бедра → седалище → корем, после почивка. "
+                    "Зоните се стягат една след друга от глезена нагоре: прасци → крака → корем, после почивка. "
                             + "Всяко съкращение притиска вените и лимфните съдове и ги изпразва нагоре, всяко "
                             + "отпускане ги пълни отново — мускулна помпа в посоката на оттока (като пресотерапия, но "
                             + "отвътре). 30 пакета в секунда — гладко, по-малко уморяващо стягане.",
@@ -185,7 +211,7 @@ public final class DwModel {
             new Kind(HOLD, "Тазово дъно · задържане",
                     "Стягане отдолу и навътре, задържано. Клиентката стяга заедно с импулса.",
                     "20 пакета в секунда, 8 с задържане / 10 с почивка — ритъмът на бавните влакна, които са ~70 % "
-                            + "от тазовото дъно. Коремът или седалището (редуват се) се стяга и мускулите на тазовото дъно "
+                            + "от тазовото дъно. Коремът или краката (редуват се) се стягат и мускулите на тазовото дъно "
                             + "се включват заедно с него (ко-активация); съзнателното стягане в такт с импулса е "
                             + "най-ефективното.",
                     1000, 500, 20, 4, 8, 10, 1.5f, TOGETHER, 6, C_PELVIC, true),
@@ -309,7 +335,7 @@ public final class DwModel {
 
     /** The wave's cycle with every zone on. */
     public static float waveCycle() {
-        return (float) cycle(WAVE, ZONES, false);
+        return (float) cycle(WAVE, TURNS, false);
     }
 
     // ------------------------------------------------------------------ the programs
@@ -393,16 +419,12 @@ public final class DwModel {
         }
     }
 
-    /** The calves go with the thighs (the legs: the same programs use them). */
-    private static boolean[] z(boolean abs, boolean glutes, boolean thighs) {
-        return new boolean[]{abs, glutes, thighs, thighs};
+    /** Both legs and both calves go together in a program's choice (the trainer may switch one side off). */
+    private static boolean[] z(boolean abs, boolean legs, boolean calves) {
+        return new boolean[]{abs, legs, legs, calves, calves};
     }
 
-    private static boolean[] z(boolean abs, boolean glutes, boolean thighs, boolean calves) {
-        return new boolean[]{abs, glutes, thighs, calves};
-    }
-
-    private static final boolean[] ALL = {true, true, true, true};
+    private static final boolean[] ALL = {true, true, true, true, true};
 
     public static final int G_LIFT = 0, G_SHAPE = 1, G_DRAIN = 2, G_SMOOTH = 3, G_RENEW = 4, G_MAMA = 5, G_CORE = 6,
             G_FLAT = 7;
@@ -411,9 +433,9 @@ public final class DwModel {
             new Program("lift", "Лифт на седалището", "Lift",
                     "Повдигнато, стегнато, заоблено седалище",
                     "Увиснало или „плоско“ седалище; форма без тренировка.", C_LIFT, G_LIFT,
-                    z(false, true, true, false), ALL, 10, 48, "2 пъти седмично",
+                    z(false, true, false), ALL, 10, 48, "2 пъти седмично",
                     SEX_ANY, false,
-                    "Дълбокото Aussie стягане натоварва седалищните мускули с пълна сила, докато клиентът лежи. "
+                    "Дълбокото Aussie стягане натоварва седалищните мускули и бедрото на всеки крак с пълна сила, докато клиентът лежи. "
                             + "Бързите влакна тип II (те държат плътността и формата и първи намаляват след 25 г.) "
                             + "се включват още от първите минути. Ритъм 6 с работа / 12 с почивка — пълни "
                             + "съкращения без изтощаване. Накрая вълната изтегля метаболитите и водата, отпускането "
@@ -428,7 +450,7 @@ public final class DwModel {
                     "Форма, а не просто по-малко килограми; стягане след отслабване.", C_FIRM, G_SHAPE,
                     ALL, ALL, 10, 48, "2 пъти седмично",
                     SEX_ANY, false,
-                    "Зоните работят на смени, от прасците нагоре: първо стягане в ритъм (тонус, плътност), после силен лифт, накрая "
+                    "Зоните работят на смени, от прасците нагоре, всеки крак отделно: първо стягане в ритъм (тонус, плътност), после силен лифт, накрая "
                             + "вълна от прасците нагоре. Силата на всяка зона е отделна — избирателно точно там, "
                             + "където трябва, без обема, който дава тежката тренировка на бедрата.",
                     "Тонус и сила от електростимулация: доказани. Оформянето е резултат от по-плътния мускул и по-малко "
@@ -439,7 +461,7 @@ public final class DwModel {
                     "Задържана вода, тежки и подути крака, дълго седене или стоене.", C_WAVE, G_DRAIN,
                     ALL, ALL, 8, 24, "2–3 пъти седмично",
                     SEX_ANY, false,
-                    "Мускулната помпа на целия крак: вълна от глезена нагоре (прасци → бедра → седалище → корем) и бавни "
+                    "Мускулната помпа на целия крак: вълна от глезена нагоре (прасци → крака → корем) и бавни "
                             + "ритмични потрепвания. Всяко съкращение притиска вените и лимфните съдове и ги изпразва "
                             + "към сърцето; работи отвътре, като пресотерапия. Мека, приятна — подходяща за начало на "
                             + "курс. Краката леко повдигнати; вода след процедурата.",
@@ -450,7 +472,7 @@ public final class DwModel {
             new Program("smooth", "Гладка кожа · антицелулит", "Smooth",
                     "По-гладка, плътна кожа; колаген и по-малко целулит",
                     "Целулит, неравна и отпусната кожа на седалището и бедрата.", C_MICRO, G_SMOOTH,
-                    z(false, true, true, false), ALL, 10, 48, "2 пъти седмично",
+                    z(false, true, false), ALL, 10, 48, "2 пъти седмично",
                     SEX_ANY, false,
                     "Три механизма в една процедура: микромасаж (8 Hz — най-силният прилив на кръв, затопляне, "
                             + "механичен стимул за фибробластите, които правят колаген), вълна (изтегля задържаната "
@@ -493,7 +515,7 @@ public final class DwModel {
                     "Отпуснато тазово дъно, след раждане, след 40, при спорт с подскоци.", 0xFFB56BFF, G_CORE,
                     z(true, true, false), z(true, true, true), 12, 48, "2–3 пъти седмично",
                     SEX_ANY, false,
-                    "Коремът и седалището се редуват в ритъма на тазовото дъно: дълги задържания за бавните влакна и "
+                    "Коремът и краката (със седалищните мускули) се редуват в ритъма на тазовото дъно: дълги задържания за бавните влакна и "
                             + "кратки бързи стягания за рефлекса. Клиентът стяга „отдолу и навътре“ заедно с всеки "
                             + "импулс — на екрана се вижда кога (СТЕГНИ / ОТПУСНИ).",
                     "Тренировката на тазовото дъно е доказаната първа стъпка; електростимулацията помага повече, когато "
@@ -624,12 +646,18 @@ public final class DwModel {
         return factor(kind, u, n, t, false);
     }
 
-    /** {@link #factor(int, int, int, double, boolean)} for zone z, the zones on[] taking turns. */
+    /**
+     * {@link #factor(int, int, int, double, boolean)} for zone z, the turns of the zones on[] taking turns (both calves
+     * share theirs).
+     */
     public static float zoneFactor(int kind, int z, boolean[] on, double t, boolean smooth) {
+        if (z < 0 || z >= ZONES || !on[z]) return 0f;
+        boolean[] tk = new boolean[TURNS];
+        for (int w = 0; w < ZONES; w++) if (on[w]) tk[turn(w)] = true;
         int u = -1, n = 0;
-        for (int w : WAVE_ORDER) {
-            if (!on[w]) continue;
-            if (w == z) u = n;
+        for (int k = 0; k < TURNS; k++) {
+            if (!tk[k]) continue;
+            if (k == turn(z)) u = n;
             n++;
         }
         return u < 0 ? 0f : factor(kind, u, n, t, smooth);

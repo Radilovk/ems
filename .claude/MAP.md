@@ -365,11 +365,11 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `BtTest.java` (193L, compile:music-sync*) — Feel a channel in Settings → Костюм bodytech: hold ▶ on a channel and the plain EMS impulse (85 Hz, 360 µs) runs on it …
 - `BtTranslator.java` (897L, compile:music-sync*) — XEMS suit commands → bodytech frames (bodytech/PROTOCOL.md) for ONE suit.
 - `DeviceAlias.java` (140L, compile:music-sync*) — Own names for the suits in the device list (owner, 1.1.353): long-press a row (or tap its "i") → a name of one's own.
-- `DwArt.java` (1626L, compile:music-sync*) — Deep Wave's drawn parts (docs/xems-deep-wave.md §UI), all native, no bitmaps of text: <ul> <li>{@link Theme} — the bran…
-- `DwModel.java` (741L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): passive body procedures of the Australian current (Aussie, Ward…
+- `DwArt.java` (1637L, compile:music-sync*) — Deep Wave's drawn parts (docs/xems-deep-wave.md §UI), all native, no bitmaps of text: <ul> <li>{@link Theme} — the bran…
+- `DwModel.java` (769L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): passive body procedures of the Australian current (Aussie, Ward…
 - `DwRun.java` (335L, compile:music-sync*) — Runs one Deep Wave program ({@link DwModel}) on a bodytech suit: every {@link #TICK_MS} it works out the phase, each zo…
-- `DwScreen.java` (2268L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): its own full-screen page, menu ☰ → "Deep Wave", for the passive…
-- `DwStore.java` (195L, compile:music-sync*) — Deep Wave's memory on this tablet (prefs "xems_deepwave"), per client (TrainUser.id; 0 = a guest, nothing kept): the se…
+- `DwScreen.java` (2282L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): its own full-screen page, menu ☰ → "Deep Wave", for the passive…
+- `DwStore.java` (207L, compile:music-sync*) — Deep Wave's memory on this tablet (prefs "xems_deepwave"), per client (TrainUser.id; 0 = a guest, nothing kept): the se…
 - `FigureLook.java` (240L, compile:music-sync*) — The material of the body figures (owner, 1.1.651): the report's anthracite or Deep Wave's fine glass, one choice for th…
 - `SuitStandard.java` (425L, compile:music-sync*) — The suit's channel standard, per suit (owner, 1.1.421 / 1.1.422): XEMS (the stock wiring) or X-Body.
 - `WiBridge.java` (485L, compile:music-sync*) — A WiEMS unit ("WIEMS - EMS Device", WiemsPro) driven from the stock XEMS training row — docs/xems-wiems.md.
@@ -1285,30 +1285,31 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L11 ## Текст (bg)
   - L25 ## Защо така (правни бележки — не е правен съвет; препоръчва се преглед от юрист)
 
-`docs/xems-deep-wave.md` (354L)
+`docs/xems-deep-wave.md` (365L)
   - L1 # Deep Wave — passive Aussie-current procedures on the bodytech suit
   - L12 ## Files
   - L22 ## The suit's limits (they shape the design)
   - L38 ## One zone at a time (owner, 1.1.647)
-  - L89 ## Smooth wave (owner, 1.1.648)
-  - L118 ## Phase kinds
-  - L139 ## Programs
-  - L166 ## Levels (strength)
-  - L175 ## Safety
-  - L186 ## UI (landscape)
-  - L225 ### Run screen: no stretched controls (owner, 1.1.653)
-  - L233 ### Zones screen: calm, no filler (owner, 1.1.655)
-  - L242 ### No labels on the figures (owner, 1.1.656)
-  - L246 ### A ground with depth (owner, 1.1.657)
-  - L256 ### Glass relief (owner, 1.1.665)
-  - L261 ### One ground, shared with the focus board (owner, 1.1.666)
-  - L268 ### The wider spot (owner, 1.1.667)
-  - L276 ## Evidence (what the texts may claim)
-  - L295 ### 1.1.668 — one first screen, smooth figures, zones that belong to the figure
-  - L309 ### 1.1.669 — matte glare on the glass
-  - L314 ### 1.1.670 — smooth glass (owner's own retouch as the reference)
-  - L320 ### 1.1.680 — anthracite zones with the focus board's relief
-  - L327 ## Deep Wave per tablet (owner, 1.1.681)
+  - L91 ## Smooth wave (owner, 1.1.648)
+  - L120 ## Phase kinds
+  - L141 ## Programs
+  - L168 ## Levels (strength)
+  - L177 ## Safety
+  - L188 ## UI (landscape)
+  - L227 ### Run screen: no stretched controls (owner, 1.1.653)
+  - L235 ### Zones screen: calm, no filler (owner, 1.1.655)
+  - L244 ### No labels on the figures (owner, 1.1.656)
+  - L248 ### A ground with depth (owner, 1.1.657)
+  - L258 ### Glass relief (owner, 1.1.665)
+  - L263 ### One ground, shared with the focus board (owner, 1.1.666)
+  - L270 ### The wider spot (owner, 1.1.667)
+  - L278 ## Evidence (what the texts may claim)
+  - L297 ### 1.1.668 — one first screen, smooth figures, zones that belong to the figure
+  - L311 ### 1.1.669 — matte glare on the glass
+  - L316 ### 1.1.670 — smooth glass (owner's own retouch as the reference)
+  - L322 ### 1.1.680 — anthracite zones with the focus board's relief
+  - L329 ## Deep Wave per tablet (owner, 1.1.681)
+  - L357 ## Left / right legs and calves (owner, 1.1.682)
 
 `docs/xems-ems-physiology.md` (269L)
   - L1 # EMS physiology — the knowledge the algorithms stand on

@@ -40,14 +40,16 @@ final class DwStore {
 
     // ------------------------------------------------------------------ levels
 
+    // "lv2": the zones of 1.1.682 (abdomen, left / right leg, left / right calf) — the levels of the old zones
+    // (abdomen, glutes, thighs, calves) belong to other pads: every zone starts afresh from the kind's first level
     int level(long uid, int kind, int zone) {
         if (uid <= 0) return 0;
-        return p.getInt("lv:" + uid + ":" + kind + ":" + zone, 0);
+        return p.getInt("lv2:" + uid + ":" + kind + ":" + zone, 0);
     }
 
     void setLevel(long uid, int kind, int zone, int v) {
         if (uid <= 0) return;
-        p.edit().putInt("lv:" + uid + ":" + kind + ":" + zone, v).apply();
+        p.edit().putInt("lv2:" + uid + ":" + kind + ":" + zone, v).apply();
     }
 
     // ------------------------------------------------------------------ sessions
@@ -63,7 +65,17 @@ final class DwStore {
                 Entry e = new Entry(Long.parseLong(f[0]), f[1], Integer.parseInt(f[2]));
                 if (f.length > 3) {
                     String[] l = f[3].split(",");
-                    for (int z = 0; z < DwModel.ZONES && z < l.length; z++) e.levels[z] = Integer.parseInt(l[z]);
+                    if (l.length == 4) {
+                        // a session of the old zones (abdomen, glutes, thighs, calves): the legs' top, the calves'
+                        int leg = Math.max(Integer.parseInt(l[1]), Integer.parseInt(l[2])), calf = Integer.parseInt(l[3]);
+                        e.levels[DwModel.ABS] = Integer.parseInt(l[0]);
+                        e.levels[DwModel.LEG_L] = leg;
+                        e.levels[DwModel.LEG_R] = leg;
+                        e.levels[DwModel.CALF_L] = calf;
+                        e.levels[DwModel.CALF_R] = calf;
+                    } else {
+                        for (int z = 0; z < DwModel.ZONES && z < l.length; z++) e.levels[z] = Integer.parseInt(l[z]);
+                    }
                 }
                 out.add(e);
             } catch (NumberFormatException ignored) {

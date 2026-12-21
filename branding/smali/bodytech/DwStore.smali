@@ -61,12 +61,12 @@
 
     const/16 v2, 0x7c
 
-    .line 89
+    .line 101
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 90
+    .line 102
     invoke-virtual {v3, p0, p1}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -91,20 +91,20 @@
 
     move v2, v1
 
-    .line 91
+    .line 103
     :goto_20
-    const/4 v0, 0x4
+    const/4 v0, 0x5
 
     if-ge v2, v0, :cond_3a
 
-    .line 92
+    .line 104
     if-lez v2, :cond_2a
 
     const/16 v0, 0x2c
 
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 93
+    .line 105
     :cond_2a
     if-eqz p4, :cond_38
 
@@ -117,7 +117,7 @@
     :goto_31
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    .line 91
+    .line 103
     add-int/lit8 v0, v2, 0x1
 
     move v2, v0
@@ -127,10 +127,10 @@
     :cond_38
     move v0, v1
 
-    .line 93
+    .line 105
     goto :goto_31
 
-    .line 95
+    .line 107
     :cond_3a
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -145,7 +145,7 @@
     .registers 8
 
     .prologue
-    .line 142
+    .line 154
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -183,17 +183,17 @@
 
     const-wide/16 v4, 0x0
 
-    .line 136
+    .line 148
     cmp-long v1, p1, v4
 
     if-gtz v1, :cond_8
 
-    .line 138
+    .line 150
     :cond_7
     :goto_7
     return v0
 
-    .line 137
+    .line 149
     :cond_8
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
@@ -219,7 +219,7 @@
 
     move-result-wide v2
 
-    .line 138
+    .line 150
     cmp-long v1, v2, v4
 
     if-lez v1, :cond_7
@@ -245,10 +245,10 @@
     .registers 7
 
     .prologue
-    .line 100
+    .line 112
     const/4 v0, 0x0
 
-    .line 101
+    .line 113
     invoke-virtual {p0, p1, p2}, Lcom/isaigu/gymapp/bodytech/DwStore;->sessions(J)Ljava/util/List;
 
     move-result-object v1
@@ -287,7 +287,7 @@
 
     goto :goto_a
 
-    .line 102
+    .line 114
     :cond_22
     return v1
 
@@ -301,12 +301,12 @@
     .registers 6
 
     .prologue
-    .line 106
+    .line 118
     invoke-virtual {p0, p1, p2}, Lcom/isaigu/gymapp/bodytech/DwStore;->sessions(J)Ljava/util/List;
 
     move-result-object v0
 
-    .line 107
+    .line 119
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v1
@@ -338,7 +338,7 @@
     .registers 8
 
     .prologue
-    .line 129
+    .line 141
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -374,14 +374,14 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 44
+    .line 46
     const-wide/16 v2, 0x0
 
     cmp-long v1, p1, v2
 
     if-gtz v1, :cond_8
 
-    .line 45
+    .line 47
     :goto_7
     return v0
 
@@ -392,7 +392,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "lv:"
+    const-string v3, "lv2:"
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -439,20 +439,20 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 112
+    .line 124
     invoke-virtual {p0, p1, p2}, Lcom/isaigu/gymapp/bodytech/DwStore;->last(J)Lcom/isaigu/gymapp/bodytech/DwStore$Entry;
 
     move-result-object v0
 
-    .line 113
+    .line 125
     if-nez v0, :cond_8
 
-    .line 116
+    .line 128
     :cond_7
     :goto_7
     return-object v1
 
-    .line 114
+    .line 126
     :cond_8
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;->prog:Ljava/lang/String;
 
@@ -460,10 +460,10 @@
 
     move-result-object v0
 
-    .line 115
+    .line 127
     if-eqz v0, :cond_7
 
-    .line 116
+    .line 128
     iget-object v2, v0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->id:Ljava/lang/String;
 
     invoke-virtual {p0, p1, p2, v2}, Lcom/isaigu/gymapp/bodytech/DwStore;->count(JLjava/lang/String;)I
@@ -489,7 +489,7 @@
     .registers 6
 
     .prologue
-    .line 158
+    .line 170
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -525,7 +525,7 @@
     .prologue
     const-wide/16 v4, 0x0
 
-    .line 152
+    .line 164
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -550,14 +550,14 @@
 
     move-result-wide v0
 
-    .line 153
+    .line 165
     cmp-long v2, v0, v4
 
     if-gtz v2, :cond_21
 
     const/4 v0, -0x1
 
-    .line 154
+    .line 166
     :goto_20
     return v0
 
@@ -581,21 +581,21 @@
     .registers 10
 
     .prologue
-    .line 121
+    .line 133
     invoke-virtual {p0, p1, p2}, Lcom/isaigu/gymapp/bodytech/DwStore;->last(J)Lcom/isaigu/gymapp/bodytech/DwStore$Entry;
 
     move-result-object v1
 
-    .line 122
+    .line 134
     if-nez v1, :cond_9
 
     const-wide/16 v0, 0x0
 
-    .line 125
+    .line 137
     :goto_8
     return-wide v0
 
-    .line 123
+    .line 135
     :cond_9
     iget-object v0, v1, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;->prog:Ljava/lang/String;
 
@@ -603,12 +603,12 @@
 
     move-result-object v0
 
-    .line 124
+    .line 136
     if-eqz v0, :cond_1e
 
     iget v0, v0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->gapH:I
 
-    .line 125
+    .line 137
     :goto_13
     iget-wide v2, v1, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;->t:J
 
@@ -626,7 +626,7 @@
 
     goto :goto_8
 
-    .line 124
+    .line 136
     :cond_1e
     const/16 v0, 0x30
 
@@ -637,29 +637,29 @@
     .registers 15
 
     .prologue
-    .line 76
+    .line 88
     const-wide/16 v0, 0x0
 
     cmp-long v0, p1, v0
 
     if-gtz v0, :cond_7
 
-    .line 86
+    .line 98
     :goto_6
     return-void
 
-    .line 77
+    .line 89
     :cond_7
     invoke-virtual {p0, p1, p2}, Lcom/isaigu/gymapp/bodytech/DwStore;->sessions(J)Ljava/util/List;
 
     move-result-object v2
 
-    .line 78
+    .line 90
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 79
+    .line 91
     const/4 v0, 0x0
 
     invoke-interface {v2}, Ljava/util/List;->size()I
@@ -674,7 +674,7 @@
 
     move v1, v0
 
-    .line 80
+    .line 92
     :goto_1c
     invoke-interface {v2}, Ljava/util/List;->size()I
 
@@ -682,14 +682,14 @@
 
     if-ge v1, v0, :cond_41
 
-    .line 81
+    .line 93
     invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;
 
-    .line 82
+    .line 94
     iget-wide v4, v0, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;->t:J
 
     iget-object v6, v0, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;->prog:Ljava/lang/String;
@@ -710,14 +710,14 @@
 
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 80
+    .line 92
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0
 
     goto :goto_1c
 
-    .line 84
+    .line 96
     :cond_41
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -729,7 +729,7 @@
 
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 85
+    .line 97
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -794,7 +794,7 @@
 .end method
 
 .method sessions(J)Ljava/util/List;
-    .registers 16
+    .registers 14
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(J)",
@@ -806,190 +806,272 @@
     .end annotation
 
     .prologue
-    const/4 v11, 0x3
-
-    const/4 v2, 0x0
-
-    .line 56
+    .line 58
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 57
-    const-wide/16 v4, 0x0
+    .line 59
+    const-wide/16 v2, 0x0
 
-    cmp-long v1, p1, v4
+    cmp-long v1, p1, v2
 
-    if-gtz v1, :cond_e
+    if-gtz v1, :cond_c
 
-    .line 72
-    :cond_d
+    .line 84
+    :cond_b
     return-object v0
 
-    .line 58
-    :cond_e
+    .line 60
+    :cond_c
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
-    new-instance v3, Ljava/lang/StringBuilder;
+    new-instance v2, Ljava/lang/StringBuilder;
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "h:"
+    const-string v3, "h:"
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v3
+    move-result-object v2
 
-    invoke-virtual {v3, p1, p2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, p1, p2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    move-result-object v3
+    move-result-object v2
 
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v2
 
-    const-string v4, ""
+    const-string v3, ""
 
-    invoke-interface {v1, v3, v4}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    .line 59
-    const-string v3, "\n"
-
-    invoke-virtual {v1, v3}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
-
-    move-result-object v4
-
-    array-length v5, v4
-
-    move v3, v2
-
-    :goto_31
-    if-ge v3, v5, :cond_d
-
-    aget-object v1, v4, v3
-
-    .line 60
-    const-string v6, "\\|"
-
-    invoke-virtual {v1, v6}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+    invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
     .line 61
-    array-length v6, v1
+    const-string v2, "\n"
 
-    if-ge v6, v11, :cond_42
+    invoke-virtual {v1, v2}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
-    .line 59
-    :goto_3e
-    add-int/lit8 v1, v3, 0x1
+    move-result-object v3
 
-    move v3, v1
+    array-length v4, v3
 
-    goto :goto_31
+    const/4 v1, 0x0
+
+    move v2, v1
+
+    :goto_30
+    if-ge v2, v4, :cond_b
+
+    aget-object v1, v3, v2
+
+    .line 62
+    const-string v5, "\\|"
+
+    invoke-virtual {v1, v5}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v1
 
     .line 63
-    :cond_42
-    :try_start_42
-    new-instance v6, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;
+    array-length v5, v1
 
-    const/4 v7, 0x0
+    const/4 v6, 0x3
 
-    aget-object v7, v1, v7
+    if-ge v5, v6, :cond_42
 
-    invoke-static {v7}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
+    .line 61
+    :goto_3e
+    add-int/lit8 v1, v2, 0x1
 
-    move-result-wide v8
+    move v2, v1
 
-    const/4 v7, 0x1
-
-    aget-object v7, v1, v7
-
-    const/4 v10, 0x2
-
-    aget-object v10, v1, v10
-
-    invoke-static {v10}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
-    move-result v10
-
-    invoke-direct {v6, v8, v9, v7, v10}, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;-><init>(JLjava/lang/String;I)V
-
-    .line 64
-    array-length v7, v1
-
-    if-le v7, v11, :cond_78
+    goto :goto_30
 
     .line 65
-    const/4 v7, 0x3
+    :cond_42
+    :try_start_42
+    new-instance v5, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;
 
-    aget-object v1, v1, v7
+    const/4 v6, 0x0
 
-    const-string v7, ","
+    aget-object v6, v1, v6
 
-    invoke-virtual {v1, v7}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+    invoke-static {v6}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
 
-    move-result-object v7
+    move-result-wide v6
 
-    move v1, v2
+    const/4 v8, 0x1
 
-    .line 66
-    :goto_65
-    const/4 v8, 0x4
+    aget-object v8, v1, v8
 
-    if-ge v1, v8, :cond_78
+    const/4 v9, 0x2
 
-    array-length v8, v7
-
-    if-ge v1, v8, :cond_78
-
-    iget-object v8, v6, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;->levels:[I
-
-    aget-object v9, v7, v1
+    aget-object v9, v1, v9
 
     invoke-static {v9}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result v9
 
-    aput v9, v8, v1
+    invoke-direct {v5, v6, v7, v8, v9}, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;-><init>(JLjava/lang/String;I)V
 
-    add-int/lit8 v1, v1, 0x1
+    .line 66
+    array-length v6, v1
 
-    goto :goto_65
+    const/4 v7, 0x3
+
+    if-le v6, v7, :cond_a2
+
+    .line 67
+    const/4 v6, 0x3
+
+    aget-object v1, v1, v6
+
+    const-string v6, ","
+
+    invoke-virtual {v1, v6}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v6
 
     .line 68
-    :cond_78
-    invoke-interface {v0, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-    :try_end_7b
-    .catch Ljava/lang/NumberFormatException; {:try_start_42 .. :try_end_7b} :catch_7c
+    array-length v1, v6
+
+    const/4 v7, 0x4
+
+    if-ne v1, v7, :cond_a8
+
+    .line 70
+    const/4 v1, 0x1
+
+    aget-object v1, v6, v1
+
+    invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v1
+
+    const/4 v7, 0x2
+
+    aget-object v7, v6, v7
+
+    invoke-static {v7}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v7
+
+    invoke-static {v1, v7}, Ljava/lang/Math;->max(II)I
+
+    move-result v1
+
+    const/4 v7, 0x3
+
+    aget-object v7, v6, v7
+
+    invoke-static {v7}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v7
+
+    .line 71
+    iget-object v8, v5, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;->levels:[I
+
+    const/4 v9, 0x0
+
+    const/4 v10, 0x0
+
+    aget-object v6, v6, v10
+
+    invoke-static {v6}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v6
+
+    aput v6, v8, v9
+
+    .line 72
+    iget-object v6, v5, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;->levels:[I
+
+    const/4 v8, 0x1
+
+    aput v1, v6, v8
+
+    .line 73
+    iget-object v6, v5, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;->levels:[I
+
+    const/4 v8, 0x2
+
+    aput v1, v6, v8
+
+    .line 74
+    iget-object v1, v5, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;->levels:[I
+
+    const/4 v6, 0x3
+
+    aput v7, v1, v6
+
+    .line 75
+    iget-object v1, v5, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;->levels:[I
+
+    const/4 v6, 0x4
+
+    aput v7, v1, v6
+
+    .line 80
+    :cond_a2
+    invoke-interface {v0, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_3e
 
-    .line 69
-    :catch_7c
+    .line 81
+    :catch_a6
     move-exception v1
 
     goto :goto_3e
+
+    .line 77
+    :cond_a8
+    const/4 v1, 0x0
+
+    :goto_a9
+    const/4 v7, 0x5
+
+    if-ge v1, v7, :cond_a2
+
+    array-length v7, v6
+
+    if-ge v1, v7, :cond_a2
+
+    iget-object v7, v5, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;->levels:[I
+
+    aget-object v8, v6, v1
+
+    invoke-static {v8}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v8
+
+    aput v8, v7, v1
+    :try_end_b9
+    .catch Ljava/lang/NumberFormatException; {:try_start_42 .. :try_end_b9} :catch_a6
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_a9
 .end method
 
 .method setBirth(JIZ)V
     .registers 14
 
     .prologue
-    .line 163
+    .line 175
     const-wide/16 v0, 0x0
 
     cmp-long v0, p1, v0
 
     if-gtz v0, :cond_7
 
-    .line 166
+    .line 178
     :goto_6
     return-void
 
-    .line 164
+    .line 176
     :cond_7
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
@@ -1051,7 +1133,7 @@
 
     move-result-object v1
 
-    .line 165
+    .line 177
     invoke-interface {v0, v1, p4}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
@@ -1065,18 +1147,18 @@
     .registers 8
 
     .prologue
-    .line 146
+    .line 158
     const-wide/16 v0, 0x0
 
     cmp-long v0, p1, v0
 
     if-gtz v0, :cond_7
 
-    .line 148
+    .line 160
     :goto_6
     return-void
 
-    .line 147
+    .line 159
     :cond_7
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
@@ -1119,18 +1201,18 @@
     .registers 7
 
     .prologue
-    .line 169
+    .line 181
     const-wide/16 v0, 0x0
 
     cmp-long v0, p1, v0
 
     if-gtz v0, :cond_7
 
-    .line 171
+    .line 183
     :goto_6
     return-void
 
-    .line 170
+    .line 182
     :cond_7
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
@@ -1169,18 +1251,18 @@
     .registers 9
 
     .prologue
-    .line 49
+    .line 51
     const-wide/16 v0, 0x0
 
     cmp-long v0, p1, v0
 
     if-gtz v0, :cond_7
 
-    .line 51
+    .line 53
     :goto_6
     return-void
 
-    .line 50
+    .line 52
     :cond_7
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
@@ -1192,7 +1274,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "lv:"
+    const-string v2, "lv2:"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1239,7 +1321,7 @@
     .registers 4
 
     .prologue
-    .line 192
+    .line 204
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -1254,7 +1336,7 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 193
+    .line 205
     return-void
 .end method
 
@@ -1262,7 +1344,7 @@
     .registers 4
 
     .prologue
-    .line 188
+    .line 200
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
     const-string v1, "smooth"
@@ -1280,7 +1362,7 @@
     .registers 2
 
     .prologue
-    .line 180
+    .line 192
     const/4 v0, 0x1
 
     return v0

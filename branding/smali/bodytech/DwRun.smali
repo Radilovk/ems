@@ -89,7 +89,7 @@
 
     const/16 v3, 0x9
 
-    const/4 v2, 0x4
+    const/4 v2, 0x5
 
     .line 55
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -333,7 +333,7 @@
     move v1, v0
 
     :goto_10
-    const/4 v0, 0x4
+    const/4 v0, 0x5
 
     if-ge v1, v0, :cond_36
 
@@ -437,7 +437,7 @@
 
     .line 254
     :goto_10
-    const/4 v2, 0x4
+    const/4 v2, 0x5
 
     if-ge v0, v2, :cond_1b
 
@@ -763,7 +763,7 @@
     .line 209
     if-ltz p1, :cond_b
 
-    const/4 v0, 0x4
+    const/4 v0, 0x5
 
     if-ge p1, v0, :cond_b
 
@@ -806,7 +806,7 @@
     const/4 v0, 0x0
 
     :goto_1
-    const/4 v1, 0x4
+    const/4 v1, 0x5
 
     if-ge v0, v1, :cond_10
 
@@ -856,7 +856,7 @@
     const/4 v0, 0x0
 
     :goto_1
-    const/4 v1, 0x4
+    const/4 v1, 0x5
 
     if-ge v0, v1, :cond_10
 
@@ -944,7 +944,7 @@
 
     .line 65
     :goto_13
-    const/4 v0, 0x4
+    const/4 v0, 0x5
 
     if-ge v3, v0, :cond_3a
 
@@ -1366,7 +1366,7 @@
 
     .line 302
     :goto_7c
-    const/4 v0, 0x4
+    const/4 v0, 0x5
 
     if-ge v2, v0, :cond_9a
 
@@ -1981,7 +1981,7 @@
 
     .line 118
     :goto_3
-    const/4 v2, 0x4
+    const/4 v2, 0x5
 
     if-ge v1, v2, :cond_11
 

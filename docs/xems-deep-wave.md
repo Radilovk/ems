@@ -23,23 +23,25 @@ Test: `bash bodytech/xems/test/run.sh` (DwModelTest). Screens off-device: `sh to
 
 - One **carrier, width, waveform and burst** (T2 / T4 ms) for **all channels**; strength and Hz per channel.
   ⇒ a phase has one impulse; the zones differ by **strength over time** (the tablet's envelope), never by impulse.
-- Zones → bodytech channels via `BtSettings.slider(ch)` (`DwModel.ZONE_SLIDERS`; owner, 1.1.676 — the pads are
-  placed for Deep Wave, not by the XEMS labels): abdomen = Корем (C8), glutes = Седалище (C2), thighs = Кръст (C1,
-  left) + Гръб (C4, right), calves = Ръце (C6, left) + Трапец (C3, right). The bodytech «Бедра» channels C5 / C7 are
-  not used in Deep Wave. Four zones (Корем, Седалище, Бедра, Прасци); a zone with no channel is locked ("няма
-  канал"). The calves go with the thighs in every program (`z(...)`), on by default except in lift and smooth
-  (glutes / thighs work: calves allowed, off). Cards show where the pads go: «C1 ляво · C4 дясно». With four zones
-  on a short screen (< 700 dp, an 8" tablet) the run screen's cards are compact (keys 44 dp); a 10" tablet keeps
-  the full size. The figure's calf region = idx R 4 (gen-deepwave-assets.py).
+- Zones → bodytech channels via `BtSettings.slider(ch)` (`DwModel.ZONE_SLIDERS`; owner, 1.1.682 — the channel names
+  are those of the Xbody standard suit; the pads are placed for Deep Wave): abdomen = Корем (C8), **left leg** (left
+  thigh + left glute) = Гръб (C4), **right leg** (right thigh + right glute) = Седалище (C2), **left calf** = Ръце (C6),
+  **right calf** = Трапец (C3). Кръст (C1) and «Бедра» (C5 / C7) are not used. Five zones, each its own strength; a
+  zone with no channel is locked ("няма канал"). Legs on in every program but men; calves on by default except in lift
+  and smooth (allowed, off). Five zones ⇒ the run screen's cards are compact; the zones step shows tiles 3 + 2.
+  The figure: idx R 3 / 9 / 10 → the leg of that side, R 4 → the calf of that side (side from the figure's axis,
+  mirrored on the front view; `DwArt.zoneOfIdx`).
 - `BtTranslator.programOn` restores the waveform only when it really changed or the channel set changed
   (no waveform frames on every zone change of the wave).
 - Burst T2 / T4 ≤ 1000 ms (`BURST_MAX_MS`); width ≤ `maxUsAt(carrier)`.
 
 ## One zone at a time (owner, 1.1.647)
 
-The zones **never work at the same moment**; they take turns from the ankle up (calves → thighs → glutes → abdomen), with
-`GAP_S` 0.5 s of nothing between two of them; a resting zone's channels are at 0 → **SEL off** on the suit
-(program mode has no "keep on"). Thighs = C1 + C4 together, calves = C6 + C3 together (the two legs: far apart, no shared neighbour electrode).
+The zones **never work at the same moment**; they take turns from the ankle up — **3 turns** since 1.1.682: both calves
+(C6 + C3) → both legs (C4 + C2) → abdomen — with `GAP_S` 0.5 s of nothing between two turns; a resting zone's
+channels are at 0 → **SEL off** on the suit (program mode has no "keep on"). The left / right pair of a turn works
+together, each at its own strength (owner: the pads are placed for it; no left ↔ right alternation, also not in the
+drain). `DwModel.turn(z)` / `turns(on)` / `turnName(z)` ("Прасци", "Крака").
 
 Why (owner's question: does the Aussie current leak less between non-paired electrodes?):
 - The leak comes from the **circuit**, not from the waveform: the suit has no galvanic isolation (8 boost converters +
@@ -127,7 +129,7 @@ variant of it. So there is no sine / square choice anywhere (`DwStore.wave()` = 
 | WAKE · Събуждане | 6 Hz × 4 ms | steady, ramp 4 s | twitches: warm-up, blood flow, skin impedance down |
 | FIRM · Стягане | 50 Hz × 2 ms | 4 s per zone (alone: 4 s / 4 s) | tetanic but comfortable (2 ms = Ward's comfort optimum): tone, type IIa |
 | LIFT · Лифт | 50 Hz × 4 ms | 6 s per zone, rest ≥ 12 s, ramp 1.5 s | max torque (4 ms = Ward's force optimum): type II, hypertrophy stimulus |
-| WAVE · Вълна | 30 Hz × 4 ms | thighs → glutes → abdomen, 3.5 s (smooth 4 s) each + 0.5 s gap, rest 4.5 s | muscle pump in the drainage direction |
+| WAVE · Вълна | 30 Hz × 4 ms | calves → legs → abdomen, 3.5 s (smooth 4 s) each + 0.5 s gap, rest 4.5 s | muscle pump in the drainage direction |
 | PUMP · Помпа | 2 Hz × 4 ms | steady | venous / lymph pump with least fatigue |
 | MICRO · Микромасаж | 8 Hz × 4 ms | steady | biggest blood-flow rise from rhythmic stimulation; mechanical stimulus |
 | HOLD · Тазово дъно задържане | 20 Hz × 4 ms | 8 s / 10 s + cue | slow fibres (~70 % of the pelvic floor) through co-activation |
@@ -150,14 +152,14 @@ cards); with one zone the run has no «Всички зони» row.
 
 | id | Name | Phases (min) | Zones on / may add | Course · gap |
 |---|---|---|---|---|
-| lift | Лифт на седалището | WAKE 3 · FIRM 4 · LIFT 12 · WAVE 4 · CALM 2 = 25 | glutes, thighs / all | 10 · 48 h |
+| lift | Лифт на седалището | WAKE 3 · FIRM 4 · LIFT 12 · WAVE 4 · CALM 2 = 25 | legs / all | 10 · 48 h |
 | shape | Оформяне и стягане | WAKE 3 · FIRM 8 · LIFT 8 · WAVE 4 · CALM 2 = 25 | all | 10 · 48 h |
 | drain | Дренаж | WAKE 2 · PUMP 4 · WAVE 15 · PUMP 2 · CALM 2 = 25 | all | 8 · 24 h |
-| smooth | Гладка кожа · антицелулит | WAKE 2 · MICRO 6 · WAVE 6 · FIRM 5 · LIFT 4 · CALM 2 = 25 | glutes, thighs / all | 10 · 48 h |
+| smooth | Гладка кожа · антицелулит | WAKE 2 · MICRO 6 · WAVE 6 · FIRM 5 · LIFT 4 · CALM 2 = 25 | legs / all | 10 · 48 h |
 | renew | Антиейджинг 40+ | WAKE 3 · FIRM 4 · LIFT 10 · MICRO 3 · WAVE 3 · CALM 2 = 25 | all | 10 · 72 h |
 | mama | След раждане (women only) | WAKE 3 · HOLD 5 · FIRM 6 · QUICK 3 · WAVE 5 · CALM 3 = 25 | all | 12 · 48 h |
-| core | Тазово дъно | WAKE 2 · HOLD 6 · QUICK 4 · HOLD 4 · QUICK 2 · CALM 2 = 20 | abdomen, glutes / + thighs | 12 · 48 h |
-| flat | Стегнат корем | WAKE 2 · FIRM 6 · LIFT 12 · MICRO 3 · CALM 2 = 25 | abdomen / + glutes | 10 · 48 h |
+| core | Тазово дъно | WAKE 2 · HOLD 6 · QUICK 4 · HOLD 4 · QUICK 2 · CALM 2 = 20 | abdomen, legs / + calves | 12 · 48 h |
+| flat | Стегнат корем | WAKE 2 · FIRM 6 · LIFT 12 · MICRO 3 · CALM 2 = 25 | abdomen / + legs | 10 · 48 h |
 
 Every program starts with WAKE and ends with CALM (test). Collagen + drainage = **smooth** (micro + wave); a
 stretched abdomen after pregnancy / weight loss = **flat** (or **mama** when postpartum). Each program carries
@@ -351,3 +353,12 @@ still be allowed on the license by MAC (admin → Ключове → Управ�
 4. Deep Wave has no ✕; back / «Затвори» never close it — a finished page goes to the first step («Следващ клиент»).
 5. The owner's way out: hold the Deep Wave logo **5 s** → «Сервизен режим» — the whole app (settings, Костюм
    bodytech, clients) until the app restarts (`XemsDwMode.service`, memory only). Not during a running session.
+
+## Left / right legs and calves (owner, 1.1.682)
+
+The glutes and thighs are no longer separate zones: **Ляв крак** (Гръб C4) and **Десен крак** (Седалище C2), each the
+thigh and the glute of its side; **Ляв прасец** (Ръце C6) and **Десен прасец** (Трапец C3) separate as well — 5 zones.
+Programs: lift / smooth = the legs (calves allowed), core = abdomen + legs (+ calves), flat = abdomen (+ legs), drain /
+shape = all, men = abdomen. Older data: a 4-value session line (abdomen, glutes, thighs, calves) is read as abdomen,
+legs = max(glutes, thighs), calves; the per-kind remembered levels moved to the key `lv2:` (the old ones belonged to
+other pads — every zone starts again from the kind's first level).

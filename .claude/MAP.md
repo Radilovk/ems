@@ -366,9 +366,9 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `BtTranslator.java` (897L, compile:music-sync*) — XEMS suit commands → bodytech frames (bodytech/PROTOCOL.md) for ONE suit.
 - `DeviceAlias.java` (140L, compile:music-sync*) — Own names for the suits in the device list (owner, 1.1.353): long-press a row (or tap its "i") → a name of one's own.
 - `DwArt.java` (1637L, compile:music-sync*) — Deep Wave's drawn parts (docs/xems-deep-wave.md §UI), all native, no bitmaps of text: <ul> <li>{@link Theme} — the bran…
-- `DwModel.java` (769L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): passive body procedures of the Australian current (Aussie, Ward…
+- `DwModel.java` (772L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): passive body procedures of the Australian current (Aussie, Ward…
 - `DwRun.java` (335L, compile:music-sync*) — Runs one Deep Wave program ({@link DwModel}) on a bodytech suit: every {@link #TICK_MS} it works out the phase, each zo…
-- `DwScreen.java` (2282L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): its own full-screen page, menu ☰ → "Deep Wave", for the passive…
+- `DwScreen.java` (2283L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): its own full-screen page, menu ☰ → "Deep Wave", for the passive…
 - `DwStore.java` (207L, compile:music-sync*) — Deep Wave's memory on this tablet (prefs "xems_deepwave"), per client (TrainUser.id; 0 = a guest, nothing kept): the se…
 - `FigureLook.java` (240L, compile:music-sync*) — The material of the body figures (owner, 1.1.651): the report's anthracite or Deep Wave's fine glass, one choice for th…
 - `SuitStandard.java` (425L, compile:music-sync*) — The suit's channel standard, per suit (owner, 1.1.421 / 1.1.422): XEMS (the stock wiring) or X-Body.
@@ -1285,7 +1285,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L11 ## Текст (bg)
   - L25 ## Защо така (правни бележки — не е правен съвет; препоръчва се преглед от юрист)
 
-`docs/xems-deep-wave.md` (373L)
+`docs/xems-deep-wave.md` (379L)
   - L1 # Deep Wave — passive Aussie-current procedures on the bodytech suit
   - L12 ## Files
   - L22 ## The suit's limits (they shape the design)
@@ -1311,6 +1311,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L329 ## Deep Wave per tablet (owner, 1.1.681)
   - L357 ## Left / right legs and calves (owner, 1.1.682)
   - L366 ### Set on the tablet, suits allowed by themselves (owner, 1.1.683)
+  - L374 ### Лифтинг, the calves at rest (owner, 1.1.684)
 
 `docs/xems-ems-physiology.md` (269L)
   - L1 # EMS physiology — the knowledge the algorithms stand on

@@ -128,7 +128,7 @@ variant of it. So there is no sine / square choice anywhere (`DwStore.wave()` = 
 |---|---|---|---|
 | WAKE · Събуждане | 6 Hz × 4 ms | steady, ramp 4 s | twitches: warm-up, blood flow, skin impedance down |
 | FIRM · Стягане | 50 Hz × 2 ms | 4 s per zone (alone: 4 s / 4 s) | tetanic but comfortable (2 ms = Ward's comfort optimum): tone, type IIa |
-| LIFT · Лифт | 50 Hz × 4 ms | 6 s per zone, rest ≥ 12 s, ramp 1.5 s | max torque (4 ms = Ward's force optimum): type II, hypertrophy stimulus |
+| LIFT · Лифтинг | 50 Hz × 4 ms | 6 s per zone, rest ≥ 12 s, ramp 1.5 s | max torque (4 ms = Ward's force optimum): type II, hypertrophy stimulus |
 | WAVE · Вълна | 30 Hz × 4 ms | calves → legs → abdomen, 3.5 s (smooth 4 s) each + 0.5 s gap, rest 4.5 s | muscle pump in the drainage direction |
 | PUMP · Помпа | 2 Hz × 4 ms | steady | venous / lymph pump with least fatigue |
 | MICRO · Микромасаж | 8 Hz × 4 ms | steady | biggest blood-flow rise from rhythmic stimulation; mechanical stimulus |
@@ -152,7 +152,7 @@ cards); with one zone the run has no «Всички зони» row.
 
 | id | Name | Phases (min) | Zones on / may add | Course · gap |
 |---|---|---|---|---|
-| lift | Лифт на седалището | WAKE 3 · FIRM 4 · LIFT 12 · WAVE 4 · CALM 2 = 25 | legs / all | 10 · 48 h |
+| lift | Лифтинг на седалището | WAKE 3 · FIRM 4 · LIFT 12 · WAVE 4 · CALM 2 = 25 | legs / all | 10 · 48 h |
 | shape | Оформяне и стягане | WAKE 3 · FIRM 8 · LIFT 8 · WAVE 4 · CALM 2 = 25 | all | 10 · 48 h |
 | drain | Дренаж | WAKE 2 · PUMP 4 · WAVE 15 · PUMP 2 · CALM 2 = 25 | all | 8 · 24 h |
 | smooth | Гладка кожа · антицелулит | WAKE 2 · MICRO 6 · WAVE 6 · FIRM 5 · LIFT 4 · CALM 2 = 25 | legs / all | 10 · 48 h |
@@ -370,3 +370,9 @@ Deep Wave (shown in the admin setup, or once Deep Wave is on). «Само Deep W
 opens Deep Wave. On a «Само Deep Wave» tablet every suit found is shown and the one connected is paired at once
 (`XemsLocalStore.pairsAny`) — no MAC on the server. The admin's Таблети still works: the last change wins (a refresh
 changes the mode only when the server's value itself changed; `XemsDwMode` keeps it as `srv`). Sim: `SimDwChoice`.
+
+### Лифтинг, the calves at rest (owner, 1.1.684)
+
+«Лифтинг на седалището» (not «Лифт»), the phase «Лифтинг». The texts speak of thigh and glute of each side as one
+(one channel, its own strength). The calves are **off by default in every program** (allowed where they were): the
+usual set is the left and the right leg (+ abdomen where the program has it); the zones step decides before the start.

@@ -255,7 +255,11 @@ public class DwModelTest {
         DwModel.Program lp = DwModel.byId("lift");
         eq("lift: both legs on", true, lp.zones[DwModel.LEG_L] && lp.zones[DwModel.LEG_R]);
         eq("lift: calves off, allowed", true, !lp.zones[DwModel.CALF_L] && lp.allowed[DwModel.CALF_R]);
-        eq("drain: calves on", true, DwModel.byId("drain").zones[DwModel.CALF_L] && DwModel.byId("drain").zones[DwModel.CALF_R]);
+        // owner, 1.1.684: the calves mostly rest — off by default in every program, allowed where they were
+        for (DwModel.Program p : DwModel.PROGRAMS) eq(p.id + ": calves off by default", false, p.zones[DwModel.CALF_L] || p.zones[DwModel.CALF_R]);
+        eq("drain: calves allowed", true, DwModel.byId("drain").allowed[DwModel.CALF_L] && DwModel.byId("drain").allowed[DwModel.CALF_R]);
+        eq("drain: both legs on", true, DwModel.byId("drain").zones[DwModel.LEG_L] && DwModel.byId("drain").zones[DwModel.LEG_R]);
+        eq("lift's name", "Лифтинг на седалището", DwModel.byId("lift").name);
         eq("men: calves never", false, DwModel.byId("men").allowed[DwModel.CALF_L]);
 
         if (fails > 0) {

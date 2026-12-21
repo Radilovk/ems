@@ -560,6 +560,7 @@ final class DwArt {
                 f.mh = h;
                 f.map = new byte[w * h];
                 byte[][] cov = new byte[DwModel.ZONES][];
+                byte[] gsh = new byte[w * h];      // the report's muscle shading (idx G), the focus board's relief
                 double[] sx = new double[DwModel.ZONES], sy = new double[DwModel.ZONES];
                 int[] sn = new int[DwModel.ZONES];
                 int[] x0 = new int[DwModel.ZONES], y0 = new int[DwModel.ZONES], x1 = new int[DwModel.ZONES], y1 = new int[DwModel.ZONES];
@@ -575,6 +576,7 @@ final class DwArt {
                     if (z < 0) continue;
                     if (cov[z] == null) cov[z] = new byte[w * h];
                     cov[z][i] = (byte) b;
+                    gsh[i] = (byte) ((p >> 8) & 0xFF);
                     f.map[i] = (byte) (z + 1);
                     int x = i % w, y = i / w;
                     sx[z] += x;
@@ -599,7 +601,7 @@ final class DwArt {
                     f.mask[z] = alphaBitmap(cut(cov[z], w, b), b.width(), b.height());
                     byte[] gc = cut(cov[z], w, g);
                     f.glow[z] = alphaBitmap(blur(gc, g.width(), g.height(), rad), g.width(), g.height());
-                    light(f, z, cov[z], w, glass);
+                    light(f, z, cov[z], gsh, w, glass);
                 }
             } catch (Throwable t) {
                 com.isaigu.gymapp.widget.XemsGuard.report("DwArt.body", t);
@@ -617,12 +619,23 @@ final class DwArt {
         }
 
         /** The glass's light under zone z (art and idx have one size): its grey shade and its sheen. */
-        static void light(Fig f, int z, byte[] cov, int w, boolean glass) {
+        static void light(Fig f, int z, byte[] cov, byte[] gsh, int w, boolean glass) {
             float s0 = glass ? SHADE_0 : 0.28f, sk = glass ? SHADE_K : 1.75f;
             float sf = glass ? SHEEN_FROM : 0.42f, sk2 = glass ? SHEEN_K : 0.6f;
             Rect b = f.box[z];
             if (f.art.getWidth() != w) return;
             int bw = b.width(), bh = b.height();
+            // anthracite: the focus board's colouring (owner, 1.1.680 — AutoViews.BodyHeat.shadeOf): the report's own
+            // muscle shading l (idx G, 0.5 neutral) — below 0.5 the colour darkened (× 2l), above it lifted toward
+            // white ((2l − 1) × 0.55): round volumes, darker edges, a light on top. Older maps (no G): the art's light.
+            boolean report = false;
+            if (!glass && gsh != null) {
+                for (int y = b.top; y < b.bottom && !report; y++) {
+                    for (int x = b.left; x < b.right; x++) {
+                        if ((gsh[y * w + x] & 0xFF) > 16) { report = true; break; }
+                    }
+                }
+            }
             int[] px = new int[bw * bh];
             f.art.getPixels(px, 0, bw, b.left, b.top, bw, bh);
             int[] sh = new int[bw * bh];
@@ -631,6 +644,14 @@ final class DwArt {
                 for (int x = 0; x < bw; x++) {
                     int i = y * bw + x;
                     int c = cov[(b.top + y) * w + b.left + x] & 0xFF;
+                    if (report) {
+                        float l = (gsh[(b.top + y) * w + b.left + x] & 0xFF) / 255f;
+                        int g = (int) (255 * Math.min(1f, 2f * l));
+                        float k2 = Math.max(0f, (2f * l - 1f) * 0.55f);
+                        sh[i] = c << 24 | g << 16 | g << 8 | g;
+                        sn[i] = ((int) (c * k2)) << 24 | 0xFFFFFF;
+                        continue;
+                    }
                     int p = px[i];
                     float lum = Math.max((p >> 16) & 0xFF, Math.max((p >> 8) & 0xFF, p & 0xFF)) / 255f;
                     // glass: lum^1.5 keeps the gradation in the bright glass (1.1.668: the linear map clipped to a flat fill)
@@ -825,7 +846,8 @@ final class DwArt {
                     int col = zoneColor(female, lv);
                     // the zone itself (owner, 1.1.650): the glass's own light × the colour — the hue exact, every
                     // muscle line and sheen kept — over the glass, stronger with the envelope
-                    int k = (int) (255 * (0.52f + 0.30f * lv));
+                    // anthracite: the zone's own shading carries the relief, so it may cover more (focus: full at the target)
+                    int k = (int) (255 * (glassLook ? 0.52f + 0.30f * lv : 0.66f + 0.34f * lv));
                     RectF zr = at(dst, s, f.box[z]);
                     if (f.shade[z] != null) {
                         paint.setColorFilter(new android.graphics.PorterDuffColorFilter(col | 0xFF000000, PorterDuff.Mode.MULTIPLY));

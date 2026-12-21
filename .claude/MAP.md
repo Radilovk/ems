@@ -122,7 +122,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/compile-interval-timer-java.sh` (103L, build:L113[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile interval timer + block program classes from Java to smali.
 - `scripts/compile-music-sync-java.sh` (221L, build:L103[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile BETA music-sync classes from Java to smali (avoids hand-written branch bugs).
 - `scripts/compile-softramp-java.sh` (44L, build:L83[SKIP_JAVA_RECOMPILE]) — Compile train/model/SoftRamp.java (the tablet-side ramp + the safety guard hook) to branding/smali/softramp/
-- `scripts/compile-wearable-java.sh` (342L, build:L118[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile the wearable bridge + band UI, the Smart Session and the automatic mode (ai package) from Java to smali.
+- `scripts/compile-wearable-java.sh` (344L, build:L118[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile the wearable bridge + band UI, the Smart Session and the automatic mode (ai package) from Java to smali.
 - `scripts/compile-xems-license-java.sh` (62L, build:L80[SKIP_JAVA_RECOMPILE]) — Compile XemsLicense*.java to branding/smali/widget/
 - `scripts/compile-xems-local-java.sh` (86L, build:L128[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile XemsLocal*.java to branding/smali/widget/
 - `scripts/design-apply.sh` (96L) — Sync studio → validate → apply train design → optional APK build
@@ -141,7 +141,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/fix-body-holes.py` (39L) — Close a gap in the body figures' art (branding/body/*-art.webp) that is not a real gap of the body: male_back had a tra…
 - `scripts/gen-body-figures.py` (54L) — The body figures of the Auto live board (ai/BodyHeatView): the report's anatomical art and channel maps (branding/repor…
 - `scripts/gen-card-art.py` (249L) — Client card figures from the illustrated art in branding/report/figures/.
-- `scripts/gen-deepwave-assets.py` (210L) — Deep Wave's assets (docs/xems-deep-wave.md) → branding/deepwave/, shipped by apply-exercise-assets.py to assets/xems/de…
+- `scripts/gen-deepwave-assets.py` (216L) — Deep Wave's assets (docs/xems-deep-wave.md) → branding/deepwave/, shipped by apply-exercise-assets.py to assets/xems/de…
 - `scripts/gen-exercise-library.py` (117L) — branding/exercises/library-src.json (all 302 exercises: names, steps, muscles, pattern) → library.json, the library the…
 - `scripts/gen-exercises.py` (97L) — branding/exercises/{programs,exercises}.json → ai/AutoTemplateData.java (the template data as plain Java, so the logic …
 - `scripts/gen-program-art.py` (152L) — Program pictures for the tablet (ai/ProgramArt): branding/programs/src/*.webp (full resolution, transparent) → branding…
@@ -365,12 +365,12 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `BtTest.java` (193L, compile:music-sync*) — Feel a channel in Settings → Костюм bodytech: hold ▶ on a channel and the plain EMS impulse (85 Hz, 360 µs) runs on it …
 - `BtTranslator.java` (897L, compile:music-sync*) — XEMS suit commands → bodytech frames (bodytech/PROTOCOL.md) for ONE suit.
 - `DeviceAlias.java` (140L, compile:music-sync*) — Own names for the suits in the device list (owner, 1.1.353): long-press a row (or tap its "i") → a name of one's own.
-- `DwArt.java` (1604L, compile:music-sync*) — Deep Wave's drawn parts (docs/xems-deep-wave.md §UI), all native, no bitmaps of text: <ul> <li>{@link Theme} — the bran…
-- `DwModel.java` (740L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): passive body procedures of the Australian current (Aussie, Ward…
-- `DwRun.java` (330L, compile:music-sync*) — Runs one Deep Wave program ({@link DwModel}) on a bodytech suit: every {@link #TICK_MS} it works out the phase, each zo…
-- `DwScreen.java` (2151L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): its own full-screen page, menu ☰ → "Deep Wave", for the passive…
+- `DwArt.java` (1626L, compile:music-sync*) — Deep Wave's drawn parts (docs/xems-deep-wave.md §UI), all native, no bitmaps of text: <ul> <li>{@link Theme} — the bran…
+- `DwModel.java` (741L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): passive body procedures of the Australian current (Aussie, Ward…
+- `DwRun.java` (335L, compile:music-sync*) — Runs one Deep Wave program ({@link DwModel}) on a bodytech suit: every {@link #TICK_MS} it works out the phase, each zo…
+- `DwScreen.java` (2155L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): its own full-screen page, menu ☰ → "Deep Wave", for the passive…
 - `DwStore.java` (195L, compile:music-sync*) — Deep Wave's memory on this tablet (prefs "xems_deepwave"), per client (TrainUser.id; 0 = a guest, nothing kept): the se…
-- `FigureLook.java` (239L, compile:music-sync*) — The material of the body figures (owner, 1.1.651): the report's anthracite or Deep Wave's fine glass, one choice for th…
+- `FigureLook.java` (240L, compile:music-sync*) — The material of the body figures (owner, 1.1.651): the report's anthracite or Deep Wave's fine glass, one choice for th…
 - `SuitStandard.java` (411L, compile:music-sync*) — The suit's channel standard, per suit (owner, 1.1.421 / 1.1.422): XEMS (the stock wiring) or X-Body.
 - `WiBridge.java` (485L, compile:music-sync*) — A WiEMS unit ("WIEMS - EMS Device", WiemsPro) driven from the stock XEMS training row — docs/xems-wiems.md.
 - `WiProto.java` (187L, compile:music-sync*) — WiEMS unit (WiemsPro "WIEMS - EMS Device", app com.medcab.wiems 1.8.45) — frames as wiems/PROTOCOL.md decoded them from…
@@ -418,7 +418,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `CardPublisher.java` (137L, compile:music-sync*,wearable) — The client's card goes up the moment a training is saved — no timer, no opened report needed.
 - `ClientPrograms.java` (162L, compile:music-sync*,wearable) — The client's own settings per program ("Иван · Test"): written by the row's diskette and by the row's ⚙ save, loaded wh…
 - `ClientRow.java` (558L, compile:music-sync*,wearable) — One row of the client list (Потребители), made for the trainer's glance: photo, the two names, the goal, then compact i…
-- `ClientSort.java` (798L, compile:music-sync*,wearable) — Order and filters of the client lists — the Потребители tab and the client / program / device picker.
+- `ClientSort.java` (830L, compile:music-sync*,wearable) — Order and filters of the client lists — the Потребители tab and the client / program / device picker.
 - `DoubleImpulse.java` (1437L, compile:music-sync*,wearable) — The row's yellow double-impulse button (owner, 1.1.383 — in the place of the diskette; the row's settings are saved fro…
 - `EmsBleCoexist.java` (39L, compile:music-sync*,wearable) — Pause EMS suit BLE scan while the band HR session is active (same radio).
 - `HrChartView.java` (298L, compile:music-sync*,wearable) — Live HR chart: faint zone bands, the HR line in zone colours with a soft fill, the rest / limit / ceiling lines, a puls…
@@ -498,6 +498,8 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `MastogoStore.java` (141L, compile:music-sync*) — The trainer's own MASTOGO combinations and program notes (owner, 2026-10-27: "combinations and notes") — pure Java, the…
 
 **wearable/scale/** (`branding/java/src/com/isaigu/gymapp/wearable/scale/`)
+- `GuestWeigh.java` (531L, compile:music-sync*,wearable) — A guest on the scale (Потребители → "⚖ Гост"): sex, age, height and the goal — one tap each — then the scale page as fo…
+- `QrCode.java` (348L, compile:music-sync*,wearable) — A QR code (ISO/IEC 18004) of a short text in byte mode, error correction M, versions 1–10 (up to 213 bytes — a link).
 - `RestHrStore.java` (84L, compile:music-sync*,wearable) — The client's resting heart rate as it was measured on this tablet (prefs "xems_heart", key r&lt;userId&gt; = JSON array…
 - `ScaleAnalysis.java` (639L, compile:music-sync*,wearable) — "Анализ" — every value of a weigh-in, explorable (Fitdays' list of values is the checklist, not the design): <ul> <li><…
 - `ScaleBody.java` (249L, compile:music-sync*,wearable) — Body composition from one scale measurement — iCOMON's WLA25, the algorithm Fitdays uses for these scales, so the numbe…
@@ -512,12 +514,12 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `ScaleScreen.java` (2988L, compile:music-sync*,wearable) — The scale page of one client (client row → scale icon) — a full-screen work surface, landscape, two views behind one sw…
 - `ScaleSenssun.java` (672L, compile:music-sync*,wearable) — The Senssun / MovingLife scale family (Senssun "Fat", IF_xx; Klausberg KB-7853 and the other scales sold for the Moving…
 - `ScaleSession.java` (207L, compile:music-sync*,wearable) — One measuring session = one time on the scale.
-- `ScaleShare.java` (484L, compile:music-sync*,wearable) — Sharing the scale's result from the summary: as an image (the sheet as it is on the screen, PNG) or as one HTML file th…
+- `ScaleShare.java` (520L, compile:music-sync*,wearable) — Sharing the scale's result from the summary: as an image (the sheet as it is on the screen, PNG) or as one HTML file th…
 - `ScaleSources.java` (563L, compile:music-sync*,wearable) — "Научна основа" — where every number of the scale module comes from, said plainly: each source with what we take from i…
 - `ScaleStage.java` (768L, compile:music-sync*,wearable) — The measuring stage — what the client sees from "step on" to "done", one standing, no step-off: <ul> <li><b>Left</b> — …
 - `ScaleStore.java` (377L, compile:music-sync*,wearable) — The client's scale measurements on this tablet (prefs "xems_scale", key m&lt;userId&gt; = JSON array, oldest first, at …
 - `ScaleTest.java` (657L, compile:music-sync*,wearable) — The hidden test mode of the scale page (1.1.634-ai, owner: "a hidden test mode where I mark the situation — before / af…
-- `ScaleUploader.java` (289L, compile:music-sync*,wearable) — The client's scale measurements → the server, filed under the client's dossier id (XemsDossier.cidFor) like the trainin…
+- `ScaleUploader.java` (293L, compile:music-sync*,wearable) — The client's scale measurements → the server, filed under the client's dossier id (XemsDossier.cidFor) like the trainin…
 - `ScaleViews.java` (2037L, compile:music-sync*,wearable) — The drawn parts of the scale's result page: the body figure painted by segment, the radar of the five segments against …
 
 **wearable/vr/** (`branding/java/src/com/isaigu/gymapp/wearable/vr/`)
@@ -607,7 +609,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `XemsIcon.java` (334L, compile:music-sync*) — Line icons drawn in code (one stroke weight, rounded caps) so the menu and the control panel look like one family and s…
 - `XemsLang.java` (114L, compile:music-sync*,xems-license,xems-local) — The app's own language (Settings → language: "bg" / "en", prefs setting_share/language), not the tablet's system langua…
 - `XemsLicense.java` (449L, compile:music-sync,xems-license) — Which XEMS modules this installation may use.
-- `XemsLicenseClient.java` (962L, compile:music-sync,xems-license) — Talks to the XEMS license / update server (HTTPS, JSON).
+- `XemsLicenseClient.java` (978L, compile:music-sync,xems-license) — Talks to the XEMS license / update server (HTTPS, JSON).
 - `XemsLicenseSection.java` (391L, compile:music-sync*) — Settings → "Access & license": what is unlocked, the user key, this device's id (for support / the server) and the upda…
 - `XemsLicenseToken.java` (319L, compile:music-sync,xems-license) — License token issued by the XEMS license server (no Android classes: unit-testable).
 - `XemsLocalApi.java` (223L, compile:xems-local) — The tablet as the app's backend: ApiMgr's calls for customers, programs and training history land here; nothing goes to…
@@ -677,8 +679,9 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `server/src/devlog.js` (24L) — The row to store, or null when the body is not a log we keep.
 - `server/src/ems.js` (136L) — MAC адреси, които влизат в жетона (активни + чакащи дистанционно сдвояване).
 - `server/src/exercises.js` (89L) — The picker groups the admin may give an exercise ('' = the library's own).
+- `server/src/guest.js` (88L) — A guest on the studio's scale (the tablet's Потребители → "⚖ Гост"): no client, no card. After the weigh-in the
 - `server/src/history.js` (77L) — A training id is its start time in ms: digits only, else null.
-- `server/src/index.js` (1917L) — Worker entry: routes /v1/license/activate|refresh, /v1/app/update, releases, admin API, rate limits
+- `server/src/index.js` (2004L) — Worker entry: routes /v1/license/activate|refresh, /v1/app/update, releases, admin API, rate limits
 - `server/src/limits.js` (43L) — Caps and rate-limit settings — stay safe on Workers free tier.
 - `server/src/measures.js` (110L) — The client's scale measurements: the tablet sends each weigh-in's compact result (no impedances, no name);
 - `server/src/plans.js` (28L) — Plan presets → mods / feat arrays (applied at license creation).
@@ -706,6 +709,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `server/test/devlog.test.js` (18L) — 
 - `server/test/ems.test.js` (15L) — 
 - `server/test/exercises.test.js` (78L) — 
+- `server/test/guest.test.js` (48L) — 
 - `server/test/history.test.js` (97L) — D1-shaped wrapper over node:sqlite with the real migration.
 - `server/test/measures.test.js` (116L) — 
 - `server/test/plans.test.js` (30L) — 
@@ -743,6 +747,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `server/migrations/0022_client_activity.sql` (15L) — 
 - `server/migrations/0023_body_report.sql` (12L) — 
 - `server/migrations/0024_usage_log.sql` (68L) — 
+- `server/migrations/0025_guest_reports.sql` (14L) — 
 - `server/scripts/ai-smoke.mjs` (115L) — A real call to Gemini with the server's own prompts and schemas (CI, the GEMINI_API_KEY secret): proves the key,
 - `server/scripts/seed-release.sh` (25L) — Register current APK as a release on the license server.
 
@@ -1278,28 +1283,29 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L11 ## Текст (bg)
   - L25 ## Защо така (правни бележки — не е правен съвет; препоръчва се преглед от юрист)
 
-`docs/xems-deep-wave.md` (318L)
+`docs/xems-deep-wave.md` (326L)
   - L1 # Deep Wave — passive Aussie-current procedures on the bodytech suit
   - L12 ## Files
   - L22 ## The suit's limits (they shape the design)
-  - L37 ## One zone at a time (owner, 1.1.647)
-  - L88 ## Smooth wave (owner, 1.1.648)
-  - L117 ## Phase kinds
-  - L138 ## Programs
-  - L165 ## Levels (strength)
-  - L174 ## Safety
-  - L185 ## UI (landscape)
-  - L224 ### Run screen: no stretched controls (owner, 1.1.653)
-  - L232 ### Zones screen: calm, no filler (owner, 1.1.655)
-  - L241 ### No labels on the figures (owner, 1.1.656)
-  - L245 ### A ground with depth (owner, 1.1.657)
-  - L255 ### Glass relief (owner, 1.1.665)
-  - L260 ### One ground, shared with the focus board (owner, 1.1.666)
-  - L267 ### The wider spot (owner, 1.1.667)
-  - L275 ## Evidence (what the texts may claim)
-  - L294 ### 1.1.668 — one first screen, smooth figures, zones that belong to the figure
-  - L308 ### 1.1.669 — matte glare on the glass
-  - L313 ### 1.1.670 — smooth glass (owner's own retouch as the reference)
+  - L38 ## One zone at a time (owner, 1.1.647)
+  - L89 ## Smooth wave (owner, 1.1.648)
+  - L118 ## Phase kinds
+  - L139 ## Programs
+  - L166 ## Levels (strength)
+  - L175 ## Safety
+  - L186 ## UI (landscape)
+  - L225 ### Run screen: no stretched controls (owner, 1.1.653)
+  - L233 ### Zones screen: calm, no filler (owner, 1.1.655)
+  - L242 ### No labels on the figures (owner, 1.1.656)
+  - L246 ### A ground with depth (owner, 1.1.657)
+  - L256 ### Glass relief (owner, 1.1.665)
+  - L261 ### One ground, shared with the focus board (owner, 1.1.666)
+  - L268 ### The wider spot (owner, 1.1.667)
+  - L276 ## Evidence (what the texts may claim)
+  - L295 ### 1.1.668 — one first screen, smooth figures, zones that belong to the figure
+  - L309 ### 1.1.669 — matte glare on the glass
+  - L314 ### 1.1.670 — smooth glass (owner's own retouch as the reference)
+  - L320 ### 1.1.680 — anthracite zones with the focus board's relief
 
 `docs/xems-ems-physiology.md` (269L)
   - L1 # EMS physiology — the knowledge the algorithms stand on
@@ -1580,42 +1586,42 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L52 ## 3. UI / UX
   - L65 ## 4. Какво да се провери на първото истинско мерене
 
-`docs/xems-scale.md` (864L)
+`docs/xems-scale.md` (868L)
   - L1 # Body-composition scale (Lepulse Lescale P1) — direct BLE, no Fitdays
   - L47 ## Code (`branding/java/src/com/isaigu/gymapp/wearable/scale/`, compile:wearable)
   - L66 ## Senssun / MovingLife scales — Klausberg KB-7853 (1.1.306–307-ai, `ScaleSenssun`)
   - L120 ## Lefu / Unique Health — Webber PS577 "Liora" (1.1.618-ai, `ScaleLefu`)
   - L165 ### BH270 read statically — what was taken, what was left (1.1.619-ai)
   - L186 ### Lefu without disturbing the other scales (1.1.620-ai)
-  - L354 ## Test mode — hidden (1.1.634-ai, `ScaleTest`)
-  - L371 ## Guest with the scale (1.1.624-ai)
-  - L380 ## EMS use (1.1.286-ai)
-  - L391 ## Where the scale's data goes — every algorithm that uses the body (1.1.292-ai)
-  - L415 ### Readiness and focus, second pass (1.1.311-ai)
-  - L429 ### Client card — "Тяло" (1.1.310-ai)
-  - L443 ### Weight: the newest entry wins — typed or weighed (1.1.458-ai, owner)
-  - L450 ### Strength is never derived from the body (1.1.458-ai, owner)
-  - L456 ### Weight: the scale wins over the card (1.1.315-ai, owner; superseded by "newest entry wins" above)
-  - L463 ### Trend: tap a dot (1.1.315-ai)
-  - L467 ## Body type, physical age — what the fitness apps get wrong (1.1.287-ai)
-  - L486 ## XEMS model — sex-aware, steady (1.1.295-ai, `ScaleModel`)
-  - L512 ## Physiological limit between weigh-ins (1.1.342-ai, owner: "fat can't change that much in minutes")
-  - L522 ## State vs trait — why physical age jumped (1.1.300-ai)
-  - L536 ## One session must be enough — per-value stability (1.1.301-ai)
-  - L581 ## Body age = the age of a typical body like this (1.1.642-ai)
-  - L600 ## Principles by sex, age and input (1.1.643-ai)
-  - L626 ## Each scale in its own terms; the known scale first (1.1.644-ai)
-  - L649 ## Owner's Fitdays report = test vector (1.1.288-ai)
-  - L656 ## Figures (1.1.288-ai)
-  - L661 ## Measuring — the stage and the session (1.1.301-ai, owner: "why does it make me step off?")
-  - L693 ## Scientific basis — "Научна основа" (1.1.298-ai, `ScaleSources`)
-  - L706 ## Result page (`ScaleScreen`) — two views
-  - L803 ## What the hardware is
-  - L814 ## Two verified open-source decoders (both MIT — portable to Java)
-  - L835 ## Measuring protocol (owner: no suit, thin clothes)
-  - L843 ## Validation path
-  - L848 ## Gemini / LLM
-  - L853 ## Licences of the ported code
+  - L358 ## Test mode — hidden (1.1.634-ai, `ScaleTest`)
+  - L375 ## Guest with the scale (1.1.624-ai)
+  - L384 ## EMS use (1.1.286-ai)
+  - L395 ## Where the scale's data goes — every algorithm that uses the body (1.1.292-ai)
+  - L419 ### Readiness and focus, second pass (1.1.311-ai)
+  - L433 ### Client card — "Тяло" (1.1.310-ai)
+  - L447 ### Weight: the newest entry wins — typed or weighed (1.1.458-ai, owner)
+  - L454 ### Strength is never derived from the body (1.1.458-ai, owner)
+  - L460 ### Weight: the scale wins over the card (1.1.315-ai, owner; superseded by "newest entry wins" above)
+  - L467 ### Trend: tap a dot (1.1.315-ai)
+  - L471 ## Body type, physical age — what the fitness apps get wrong (1.1.287-ai)
+  - L490 ## XEMS model — sex-aware, steady (1.1.295-ai, `ScaleModel`)
+  - L516 ## Physiological limit between weigh-ins (1.1.342-ai, owner: "fat can't change that much in minutes")
+  - L526 ## State vs trait — why physical age jumped (1.1.300-ai)
+  - L540 ## One session must be enough — per-value stability (1.1.301-ai)
+  - L585 ## Body age = the age of a typical body like this (1.1.642-ai)
+  - L604 ## Principles by sex, age and input (1.1.643-ai)
+  - L630 ## Each scale in its own terms; the known scale first (1.1.644-ai)
+  - L653 ## Owner's Fitdays report = test vector (1.1.288-ai)
+  - L660 ## Figures (1.1.288-ai)
+  - L665 ## Measuring — the stage and the session (1.1.301-ai, owner: "why does it make me step off?")
+  - L697 ## Scientific basis — "Научна основа" (1.1.298-ai, `ScaleSources`)
+  - L710 ## Result page (`ScaleScreen`) — two views
+  - L807 ## What the hardware is
+  - L818 ## Two verified open-source decoders (both MIT — portable to Java)
+  - L839 ## Measuring protocol (owner: no suit, thin clothes)
+  - L847 ## Validation path
+  - L852 ## Gemini / LLM
+  - L857 ## Licences of the ported code
 
 `docs/xems-server-spec.md` (287L)
   - L1 # XEMS сървър — задание за доразработка (лицензи, функции, обновяване)

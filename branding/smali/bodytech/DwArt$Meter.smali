@@ -33,10 +33,10 @@
     .registers 5
 
     .prologue
-    .line 1361
+    .line 1383
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1354
+    .line 1376
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -45,22 +45,22 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
 
-    .line 1355
+    .line 1377
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->r:Landroid/graphics/RectF;
 
-    .line 1356
+    .line 1378
     const v0, -0xff5111
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->color:I
 
-    .line 1362
+    .line 1384
     iput-object p2, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
-    .line 1363
+    .line 1385
     return-void
 .end method
 
@@ -78,7 +78,7 @@
 
     const/4 v1, 0x0
 
-    .line 1367
+    .line 1389
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->getHeight()I
 
     move-result v0
@@ -95,17 +95,17 @@
 
     div-float v8, v2, v0
 
-    .line 1368
+    .line 1390
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->r:Landroid/graphics/RectF;
 
     invoke-virtual {v0, v1, v1, v3, v2}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 1369
+    .line 1391
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v10}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 1370
+    .line 1392
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
@@ -119,14 +119,14 @@
     :goto_28
     invoke-virtual {v4, v0}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1371
+    .line 1393
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->r:Landroid/graphics/RectF;
 
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v8, v8, v4}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 1372
+    .line 1394
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->level:F
 
     invoke-static {v6, v0}, Ljava/lang/Math;->min(FF)F
@@ -139,12 +139,12 @@
 
     move-result v0
 
-    .line 1373
+    .line 1395
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->r:Landroid/graphics/RectF;
 
     invoke-virtual {v3, v1, v1, v0, v2}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 1374
+    .line 1396
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
 
     iget v4, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->color:I
@@ -157,14 +157,14 @@
 
     invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1375
+    .line 1397
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->r:Landroid/graphics/RectF;
 
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v3, v8, v8, v4}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 1376
+    .line 1398
     iget v3, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->live:F
 
     invoke-static {v6, v3}, Ljava/lang/Math;->min(FF)F
@@ -173,7 +173,7 @@
 
     mul-float/2addr v3, v0
 
-    .line 1377
+    .line 1399
     const/high16 v0, 0x3f000000    # 0.5f
 
     mul-float/2addr v0, v2
@@ -182,12 +182,12 @@
 
     if-lez v0, :cond_95
 
-    .line 1378
+    .line 1400
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->r:Landroid/graphics/RectF;
 
     invoke-virtual {v0, v1, v1, v3, v2}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 1379
+    .line 1401
     iget-object v9, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
 
     new-instance v0, Landroid/graphics/LinearGradient;
@@ -218,23 +218,23 @@
 
     invoke-virtual {v9, v0}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 1381
+    .line 1403
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->r:Landroid/graphics/RectF;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v8, v8, v1}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 1382
+    .line 1404
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v10}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 1384
+    .line 1406
     :cond_95
     return-void
 
-    .line 1370
+    .line 1392
     :cond_96
     const v0, 0x140b2348
 

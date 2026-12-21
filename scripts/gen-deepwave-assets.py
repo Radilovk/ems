@@ -158,13 +158,18 @@ def mirror(m: np.ndarray, ax: float) -> np.ndarray:
 def zones_map(idx: Image.Image) -> Image.Image:
     """The zone map Deep Wave draws (owner, 1.1.652): each zone whole — the grooves between the muscles filled (the
     relief comes from the figure's own light, not from holes), the abdomen mirror-symmetric about its own axis (the
-    report's map reached the ribs on one side only); soft edges. R = channel + 1, B = coverage."""
+    report's map reached the ribs on one side only); soft edges. R = channel + 1, B = coverage, G = the report's own
+    muscle shading (0.5 neutral, darker toward the edges, lighter on the volumes — what the focus board colours the
+    anthracite with, owner 1.1.680), the filled grooves taking their neighbours' shade a touch darker."""
     a = np.asarray(idx.convert("RGB")).astype(int)
     out = np.zeros(a.shape, np.uint8)
     for rs in ((2,), (9,), (3,), (10,), (4,)):
         m = np.isin(a[..., 0], rs) & (a[..., 2] > 8)
         if m.sum() < 50:
             continue
+        g = a[..., 1].astype(float)
+        gm, mm = blur(g * m, 2.0), blur(m.astype(float), 2.0)
+        shade = np.where(m, g, np.where(mm > 0.01, gm / np.maximum(mm, 1e-3) * 0.85, 96))
         f = fill_holes(m)
         if rs == (2,):
             ax = float(np.median([(np.nonzero(r)[0].min() + np.nonzero(r)[0].max()) / 2 for r in f if r.any()]))
@@ -172,6 +177,7 @@ def zones_map(idx: Image.Image) -> Image.Image:
         cov = np.clip(blur(f.astype(float), 0.8), 0, 1)
         sel = cov > 0.03
         out[..., 0][sel] = rs[0]
+        out[..., 1][sel] = np.clip(shade[sel], 0, 255).astype(np.uint8)
         out[..., 2][sel] = np.maximum(out[..., 2][sel], (cov[sel] * 255).astype(np.uint8))
     return Image.fromarray(out, "RGB")
 

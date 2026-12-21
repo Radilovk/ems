@@ -316,3 +316,10 @@ The glass no longer carries the source art's pen hatching: the shading is taken 
 the muscle separations only (`blur 0.9 − blur 2.6`, groove 0.45, ridge 0.22), and the ramp is a deeper, more
 saturated blue (`deep` 8,20,46 · `mid` 38,72,120 · `high` 104,146,198). The look is smooth, like rubber or clay.
 The muscles' volume and their separations stay. Focus uses the same art.
+
+### 1.1.680 — anthracite zones with the focus board's relief
+Owner: the zones on the black figures read flat, like a translucent layer. On anthracite a zone is now coloured
+exactly as the focus board does it (`AutoViews.BodyHeat.shadeOf`): the report's own muscle shading `l` — kept in the
+zone map's G channel by `gen-deepwave-assets.py` (filled grooves take their neighbours' shade × 0.85) — darkens the
+colour below 0.5 (× 2l) and lifts it toward white above ((2l − 1) × 0.55): round volumes, darker edges, the abdomen's
+blocks. The zone covers more (0.66 + 0.34 × level, was 0.52 + 0.30). Glass is unchanged (its own light).

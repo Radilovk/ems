@@ -21,6 +21,7 @@ import { decodeAudio, secondsOf, takeSeconds, azureHear, STT_MAX_BYTES, STT_RATE
 import { cleanText, pickVoice, pickRate, cacheKey, takeChars, usedChars, azureSpeak, FREE_CHARS, STOP_SHARE, isChirp, azureTwin,
   googleSpeak, googleKey } from './tts.js';
 import certHtml from '../../branding/certificate/index.html';
+import { joinByStudioCode } from './studiojoin.js';
 import { handleWiemsUpdate, handleWiemsApk, handleWiemsSeen } from './wiemsapp.js';
 import {
   sessionId, validSummary, validRec, putSession, historyJson, SESSION_MAX_BYTES,
@@ -289,6 +290,10 @@ async function handleActivate(request, env) {
       studio: await ensureStudioCode(env, owned),
     });
   }
+
+  // the studio's id on XB-Studio typed instead of a key (e.g. "ergoline"): the studio's own licence, the tablet on it
+  const joined = await joinByStudioCode(env, body, deviceId, { studioById, mintToken, touchActivation, audit, uniqueLicenseId, json, err });
+  if (joined) return joined;
 
   const keyHash = await sha256Hex(key);
   const lic = await env.DB.prepare('SELECT * FROM licenses WHERE key_hash = ?').bind(keyHash).first();
@@ -1040,7 +1045,8 @@ async function serveGuest(request, env, id) {
   if (!row) return new Response(guestGonePage(), { status: 404, headers });
   let goal = '', own = '';
   try { const d = JSON.parse(row.data); goal = d.goal || ''; own = d.studio || ''; } catch { /* old row */ }
-  const studio = (own && (await studioById(env, own))) || (await studioOf(env, row.studio_code));   // the tablet's studio first
+  const studio = (own && (await studioById(env, own))) || (await studioOf(env, row.studio_code))   // the tablet's studio first
+    || (await studioById(env, row.studio_code));   // a studio's own licence (joined by its code): its code is the studio's id
   const href = studio ? `${(env.STUDIO_PAGE || 'https://biocode.website/studio.html')}?s=${studio}&g=${id}` : '';
   return new Response(withSignUp(row.html, href, goal), { headers });
 }

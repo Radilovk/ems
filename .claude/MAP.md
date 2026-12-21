@@ -365,10 +365,10 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `BtTest.java` (193L, compile:music-sync*) — Feel a channel in Settings → Костюм bodytech: hold ▶ on a channel and the plain EMS impulse (85 Hz, 360 µs) runs on it …
 - `BtTranslator.java` (897L, compile:music-sync*) — XEMS suit commands → bodytech frames (bodytech/PROTOCOL.md) for ONE suit.
 - `DeviceAlias.java` (140L, compile:music-sync*) — Own names for the suits in the device list (owner, 1.1.353): long-press a row (or tap its "i") → a name of one's own.
-- `DwArt.java` (1603L, compile:music-sync*) — Deep Wave's drawn parts (docs/xems-deep-wave.md §UI), all native, no bitmaps of text: <ul> <li>{@link Theme} — the bran…
-- `DwModel.java` (730L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): passive body procedures of the Australian current (Aussie, Ward…
-- `DwRun.java` (323L, compile:music-sync*) — Runs one Deep Wave program ({@link DwModel}) on a bodytech suit: every {@link #TICK_MS} it works out the phase, each zo…
-- `DwScreen.java` (2142L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): its own full-screen page, menu ☰ → "Deep Wave", for the passive…
+- `DwArt.java` (1604L, compile:music-sync*) — Deep Wave's drawn parts (docs/xems-deep-wave.md §UI), all native, no bitmaps of text: <ul> <li>{@link Theme} — the bran…
+- `DwModel.java` (740L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): passive body procedures of the Australian current (Aussie, Ward…
+- `DwRun.java` (330L, compile:music-sync*) — Runs one Deep Wave program ({@link DwModel}) on a bodytech suit: every {@link #TICK_MS} it works out the phase, each zo…
+- `DwScreen.java` (2151L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): its own full-screen page, menu ☰ → "Deep Wave", for the passive…
 - `DwStore.java` (195L, compile:music-sync*) — Deep Wave's memory on this tablet (prefs "xems_deepwave"), per client (TrainUser.id; 0 = a guest, nothing kept): the se…
 - `FigureLook.java` (239L, compile:music-sync*) — The material of the body figures (owner, 1.1.651): the report's anthracite or Deep Wave's fine glass, one choice for th…
 - `SuitStandard.java` (411L, compile:music-sync*) — The suit's channel standard, per suit (owner, 1.1.421 / 1.1.422): XEMS (the stock wiring) or X-Body.
@@ -678,7 +678,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `server/src/ems.js` (136L) — MAC адреси, които влизат в жетона (активни + чакащи дистанционно сдвояване).
 - `server/src/exercises.js` (89L) — The picker groups the admin may give an exercise ('' = the library's own).
 - `server/src/history.js` (77L) — A training id is its start time in ms: digits only, else null.
-- `server/src/index.js` (1905L) — Worker entry: routes /v1/license/activate|refresh, /v1/app/update, releases, admin API, rate limits
+- `server/src/index.js` (1917L) — Worker entry: routes /v1/license/activate|refresh, /v1/app/update, releases, admin API, rate limits
 - `server/src/limits.js` (43L) — Caps and rate-limit settings — stay safe on Workers free tier.
 - `server/src/measures.js` (110L) — The client's scale measurements: the tablet sends each weigh-in's compact result (no impedances, no name);
 - `server/src/plans.js` (28L) — Plan presets → mods / feat arrays (applied at license creation).
@@ -688,7 +688,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `server/src/sweep.js` (21L) — Nightly sweep (wrangler.toml crons): the tables that only grow.
 - `server/src/tts.js` (170L) — 24 kHz, 16-bit, mono: what the tablet's AudioTrack plays as it arrives.
 - `server/src/units.js` (165L) — Units without a license — the XBody unit's XEMS mod (xbody/overlay/opt/xems/bin/xems-net). The unit calls only
-- `server/src/usage.js` (123L) — The machine's use, for the studio's accounting (docs/xems-usage-log.md): every procedure a tablet ran, sent once a
+- `server/src/usage.js` (139L) — The machine's use, for the studio's accounting (docs/xems-usage-log.md): every procedure a tablet ran, sent once a
 - `server/src/utils.js` (130L) — Shared helpers for license server (testable, no Worker bindings).
 - `server/src/vrlog.js` (69L) — The VR game's leg recordings (owner 2026-11-10: "the legs in the game are bad — record, find the cause"): the game
 - `server/src/vrusage.js` (138L) — VR headsets' use (docs/xems-usage-log.md §VR): the XEMS VR report agent on the headset (vr-report/) reads the
@@ -715,7 +715,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `server/test/sweep.test.js` (54L) — D1-shaped wrapper over node:sqlite with the real migrations.
 - `server/test/tts.test.js` (100L) — 
 - `server/test/units.test.js` (125L) — 
-- `server/test/usage.test.js` (114L) — 
+- `server/test/usage.test.js` (119L) — 
 - `server/test/utils.test.js` (115L) — 
 - `server/test/vrlog.test.js` (71L) — 
 - `server/test/wiemsapp.test.js` (67L) — 
@@ -742,7 +742,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `server/migrations/0021_device_log.sql` (12L) — 
 - `server/migrations/0022_client_activity.sql` (15L) — 
 - `server/migrations/0023_body_report.sql` (12L) — 
-- `server/migrations/0024_usage_log.sql` (64L) — 
+- `server/migrations/0024_usage_log.sql` (68L) — 
 - `server/scripts/ai-smoke.mjs` (115L) — A real call to Gemini with the server's own prompts and schemas (CI, the GEMINI_API_KEY secret): proves the key,
 - `server/scripts/seed-release.sh` (25L) — Register current APK as a release on the license server.
 
@@ -1278,28 +1278,28 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L11 ## Текст (bg)
   - L25 ## Защо така (правни бележки — не е правен съвет; препоръчва се преглед от юрист)
 
-`docs/xems-deep-wave.md` (313L)
+`docs/xems-deep-wave.md` (318L)
   - L1 # Deep Wave — passive Aussie-current procedures on the bodytech suit
   - L12 ## Files
   - L22 ## The suit's limits (they shape the design)
-  - L32 ## One zone at a time (owner, 1.1.647)
-  - L83 ## Smooth wave (owner, 1.1.648)
-  - L112 ## Phase kinds
-  - L133 ## Programs
-  - L160 ## Levels (strength)
-  - L169 ## Safety
-  - L180 ## UI (landscape)
-  - L219 ### Run screen: no stretched controls (owner, 1.1.653)
-  - L227 ### Zones screen: calm, no filler (owner, 1.1.655)
-  - L236 ### No labels on the figures (owner, 1.1.656)
-  - L240 ### A ground with depth (owner, 1.1.657)
-  - L250 ### Glass relief (owner, 1.1.665)
-  - L255 ### One ground, shared with the focus board (owner, 1.1.666)
-  - L262 ### The wider spot (owner, 1.1.667)
-  - L270 ## Evidence (what the texts may claim)
-  - L289 ### 1.1.668 — one first screen, smooth figures, zones that belong to the figure
-  - L303 ### 1.1.669 — matte glare on the glass
-  - L308 ### 1.1.670 — smooth glass (owner's own retouch as the reference)
+  - L37 ## One zone at a time (owner, 1.1.647)
+  - L88 ## Smooth wave (owner, 1.1.648)
+  - L117 ## Phase kinds
+  - L138 ## Programs
+  - L165 ## Levels (strength)
+  - L174 ## Safety
+  - L185 ## UI (landscape)
+  - L224 ### Run screen: no stretched controls (owner, 1.1.653)
+  - L232 ### Zones screen: calm, no filler (owner, 1.1.655)
+  - L241 ### No labels on the figures (owner, 1.1.656)
+  - L245 ### A ground with depth (owner, 1.1.657)
+  - L255 ### Glass relief (owner, 1.1.665)
+  - L260 ### One ground, shared with the focus board (owner, 1.1.666)
+  - L267 ### The wider spot (owner, 1.1.667)
+  - L275 ## Evidence (what the texts may claim)
+  - L294 ### 1.1.668 — one first screen, smooth figures, zones that belong to the figure
+  - L308 ### 1.1.669 — matte glare on the glass
+  - L313 ### 1.1.670 — smooth glass (owner's own retouch as the reference)
 
 `docs/xems-ems-physiology.md` (269L)
   - L1 # EMS physiology — the knowledge the algorithms stand on

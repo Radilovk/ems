@@ -23,17 +23,22 @@ Test: `bash bodytech/xems/test/run.sh` (DwModelTest). Screens off-device: `sh to
 
 - One **carrier, width, waveform and burst** (T2 / T4 ms) for **all channels**; strength and Hz per channel.
   ⇒ a phase has one impulse; the zones differ by **strength over time** (the tablet's envelope), never by impulse.
-- Zones → bodytech channels via `BtSettings.slider(ch)`: abdomen = slider 1, glutes = slider 8, thighs = sliders
-  0, 2, 9 (front / back thigh). A zone with no channel is locked ("няма канал").
+- Zones → bodytech channels via `BtSettings.slider(ch)` (`DwModel.ZONE_SLIDERS`; owner, 1.1.676 — the pads are
+  placed for Deep Wave, not by the XEMS labels): abdomen = Корем (C8), glutes = Седалище (C2), thighs = Кръст (C1,
+  left) + Гръб (C4, right), calves = Ръце (C6, left) + Трапец (C3, right). The bodytech «Бедра» channels C5 / C7 are
+  not used in Deep Wave. Four zones (Корем, Седалище, Бедра, Прасци); a zone with no channel is locked ("няма
+  канал"). The calves go with the thighs in every program (`z(...)`), on by default except in lift and smooth
+  (glutes / thighs work: calves allowed, off). Cards show where the pads go: «C1 ляво · C4 дясно». With four zones
+  the run screen's cards are compact (keys 44 dp). The figure's calf region = idx R 4 (gen-deepwave-assets.py).
 - `BtTranslator.programOn` restores the waveform only when it really changed or the channel set changed
   (no waveform frames on every zone change of the wave).
 - Burst T2 / T4 ≤ 1000 ms (`BURST_MAX_MS`); width ≤ `maxUsAt(carrier)`.
 
 ## One zone at a time (owner, 1.1.647)
 
-The zones **never work at the same moment**; they take turns from the knee up (thighs → glutes → abdomen), with
+The zones **never work at the same moment**; they take turns from the ankle up (calves → thighs → glutes → abdomen), with
 `GAP_S` 0.5 s of nothing between two of them; a resting zone's channels are at 0 → **SEL off** on the suit
-(program mode has no "keep on"). Thighs = C5 + C7 together (the two legs: far apart, no shared neighbour electrode).
+(program mode has no "keep on"). Thighs = C1 + C4 together, calves = C6 + C3 together (the two legs: far apart, no shared neighbour electrode).
 
 Why (owner's question: does the Aussie current leak less between non-paired electrodes?):
 - The leak comes from the **circuit**, not from the waveform: the suit has no galvanic isolation (8 boost converters +

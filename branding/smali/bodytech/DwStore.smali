@@ -93,7 +93,7 @@
 
     .line 91
     :goto_20
-    const/4 v0, 0x3
+    const/4 v0, 0x4
 
     if-ge v2, v0, :cond_3a
 
@@ -806,9 +806,9 @@
     .end annotation
 
     .prologue
-    const/4 v2, 0x0
-
     const/4 v11, 0x3
+
+    const/4 v2, 0x0
 
     .line 56
     new-instance v0, Ljava/util/ArrayList;
@@ -920,7 +920,7 @@
     .line 64
     array-length v7, v1
 
-    if-le v7, v11, :cond_77
+    if-le v7, v11, :cond_78
 
     .line 65
     const/4 v7, 0x3
@@ -937,11 +937,13 @@
 
     .line 66
     :goto_65
-    if-ge v1, v11, :cond_77
+    const/4 v8, 0x4
+
+    if-ge v1, v8, :cond_78
 
     array-length v8, v7
 
-    if-ge v1, v8, :cond_77
+    if-ge v1, v8, :cond_78
 
     iget-object v8, v6, Lcom/isaigu/gymapp/bodytech/DwStore$Entry;->levels:[I
 
@@ -958,15 +960,15 @@
     goto :goto_65
 
     .line 68
-    :cond_77
+    :cond_78
     invoke-interface {v0, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-    :try_end_7a
-    .catch Ljava/lang/NumberFormatException; {:try_start_42 .. :try_end_7a} :catch_7b
+    :try_end_7b
+    .catch Ljava/lang/NumberFormatException; {:try_start_42 .. :try_end_7b} :catch_7c
 
     goto :goto_3e
 
     .line 69
-    :catch_7b
+    :catch_7c
     move-exception v1
 
     goto :goto_3e

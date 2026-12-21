@@ -57,7 +57,7 @@
     .registers 3
 
     .prologue
-    const/4 v1, 0x3
+    const/4 v1, 0x4
 
     .line 429
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V

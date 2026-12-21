@@ -6,7 +6,7 @@ import android.os.SystemClock;
 
 /**
  * Runs one Deep Wave program ({@link DwModel}) on a bodytech suit: every {@link #TICK_MS} it works out the phase, each
- * zone's envelope (together / the wave from the knee up / steady) and sends every channel of a chosen zone its strength
+ * zone's envelope (together / the wave from the ankle up / steady) and sends every channel of a chosen zone its strength
  * — the zone's level × the envelope × the channel's own gain (Settings → Костюм bodytech) — through
  * {@link BtBridge#program}, held like a test (renewed each tick; the suit switches off by itself 1.5 s after the
  * tablet stops renewing). A new phase starts soft at the client's remembered level for that kind and zone
@@ -90,13 +90,20 @@ final class DwRun implements Runnable {
         return false;
     }
 
-    /** "C2" / "C5 · C7" */
+    /**
+     * "C2" / "C1 ляво · C4 дясно" — where the pads go (owner, 1.1.676: a pair zone's first slider is the left side,
+     * DwModel.ZONE_SLIDERS).
+     */
     static String channels(int z) {
         StringBuilder sb = new StringBuilder();
-        for (int ch = 1; ch <= BtSettings.CHANNELS; ch++) {
-            if (!inZone(ch, z)) continue;
-            if (sb.length() > 0) sb.append(" · ");
-            sb.append('C').append(ch);
+        int[] sl = DwModel.ZONE_SLIDERS[z];
+        for (int i = 0; i < sl.length; i++) {
+            for (int ch = 1; ch <= BtSettings.CHANNELS; ch++) {
+                if (BtSettings.slider(ch) != sl[i]) continue;
+                if (sb.length() > 0) sb.append(" · ");
+                sb.append('C').append(ch);
+                if (sl.length == 2) sb.append(i == 0 ? " ляво" : " дясно");
+            }
         }
         return sb.toString();
     }

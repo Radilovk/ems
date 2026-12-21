@@ -933,7 +933,8 @@ public final class DwScreen {
         String lock = zoneLock(z);
         boolean on = run.zoneOn[z] && lock == null;
         LinearLayout c = XemsUi.vertical(a);
-        c.setPadding(dp(16), dp(14), dp(16), dp(12));
+        int ph = DwModel.count(prog.allowed) >= 4 ? 12 : 16;
+        c.setPadding(dp(ph), dp(14), dp(ph), dp(12));
         c.setBackground(XemsUi.ripple(glass(18, on, zoneCol()), th.text, dp(18)));
         LinearLayout top = XemsUi.horizontal(a);
         TextView n = XemsUi.text(a, DwModel.ZONE[z], 17, lock != null ? th.hint : th.text, true);
@@ -946,7 +947,7 @@ public final class DwScreen {
             line = lock;
         } else {
             int last = lastLevel(z);
-            line = DwRun.channels(z) + (last > 0 ? "  ·  миналия път " + last + " %" : "");
+            line = DwRun.channels(z) + (last > 0 ? "\nминалия път " + last + " %" : "");   // narrow tiles: two lines
         }
         TextView l = XemsUi.text(a, line, 12, th.muted, false);
         l.setMaxLines(2);
@@ -1153,11 +1154,14 @@ public final class DwScreen {
         // the right: one card per zone, its level and − / +
         LinearLayout right = XemsUi.vertical(a);
         int shownZ = 0;
+        int allowedZ = 0;
+        for (int z = 0; z < DwModel.ZONES; z++) if (prog.allowed[z]) allowedZ++;
+        compactZ = allowedZ >= 4;       // four zones (with the calves) fit the column of a landscape 8" tablet
         for (int z = 0; z < DwModel.ZONES; z++) {
             View zc = zoneControl(z);
             if (!prog.allowed[z]) continue;      // built (the updater keeps its views) but not shown
             LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(-1, -2);
-            if (shownZ > 0) l.topMargin = dp(10);
+            if (shownZ > 0) l.topMargin = dp(compactZ ? 8 : 10);
             shownZ++;
             right.addView(zc, l);
         }
@@ -1183,12 +1187,13 @@ public final class DwScreen {
         all.setBackground(XemsUi.rounded(th.card, dp(18), th.stroke, dp(1)));
         TextView al = XemsUi.text(a, "Всички зони", 15, th.muted, true);
         all.addView(al, new LinearLayout.LayoutParams(0, -2, 1f));
-        all.addView(stepBtn("−", -1, -1), new LinearLayout.LayoutParams(dp(64), dp(48)));
-        LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(dp(64), dp(48));
+        int ah = compactZ ? 44 : 48;
+        all.addView(stepBtn("−", -1, -1), new LinearLayout.LayoutParams(dp(64), dp(ah)));
+        LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(dp(64), dp(ah));
         pl.leftMargin = dp(8);
         all.addView(stepBtn("+", -1, 1), pl);
-        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(-1, dp(64));
-        alp.topMargin = dp(10);
+        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(-1, dp(compactZ ? 56 : 64));
+        alp.topMargin = dp(compactZ ? 8 : 10);
         if (shownZ > 1) right.addView(all, alp);     // one zone (a man's abdomen): its own − / + is all
         LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(dp(340), -1);
         rl.leftMargin = dp(18);
@@ -1215,9 +1220,13 @@ public final class DwScreen {
         return col;
     }
 
+    /** Four zones on the run screen: smaller cards (keys 44 dp, the kit's minimum touch). */
+    boolean compactZ;
+
     View zoneControl(int z) {
         LinearLayout c = XemsUi.vertical(a);
-        c.setPadding(dp(16), dp(10), dp(12), dp(10));
+        int pv = compactZ ? 6 : 10, kb = compactZ ? 44 : 52;
+        c.setPadding(dp(16), dp(pv), dp(12), dp(pv));
         c.setBackground(XemsUi.rounded(th.card, dp(18), th.stroke, dp(1)));
         zoneCard[z] = c;
         LinearLayout top = XemsUi.horizontal(a);
@@ -1235,17 +1244,17 @@ public final class DwScreen {
         // owner, 1.1.653: keys of the kit's size in one row with the level, never stretched to fill the column
         LinearLayout btns = XemsUi.horizontal(a);
         btns.setGravity(Gravity.CENTER_VERTICAL);
-        btns.addView(stepBtn("−", z, -1), new LinearLayout.LayoutParams(dp(52), dp(52)));
-        tvLevel[z] = XemsUi.text(a, "", 28, th.text, true);
+        btns.addView(stepBtn("−", z, -1), new LinearLayout.LayoutParams(dp(kb), dp(kb)));
+        tvLevel[z] = XemsUi.text(a, "", compactZ ? 24 : 28, th.text, true);
         tvLevel[z].setGravity(Gravity.CENTER);
         btns.addView(tvLevel[z], new LinearLayout.LayoutParams(dp(84), -2));
-        btns.addView(stepBtn("+", z, 1), new LinearLayout.LayoutParams(dp(52), dp(52)));
+        btns.addView(stepBtn("+", z, 1), new LinearLayout.LayoutParams(dp(kb), dp(kb)));
         top.addView(btns);
         zoneBtns[z] = btns;
         c.addView(top);
         meter[z] = new DwArt.Meter(a, th);
-        LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(-1, dp(6));
-        ml.topMargin = dp(8);
+        LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(-1, dp(compactZ ? 5 : 6));
+        ml.topMargin = dp(compactZ ? 6 : 8);
         c.addView(meter[z], ml);
         return c;
     }
@@ -1634,7 +1643,7 @@ public final class DwScreen {
                 + "а пакетите от 2–4 ms дават най-голямата сила (4 ms) или най-голям комфорт (2 ms) от kHz токовете. "
                 + "Ритъмът на пакетите (2–80 в секунда) решава какво прави мускулът: потрепване, вибрация или пълно "
                 + "съкращение. Костюмът дава една форма на тока на всички зони, а силата — на всяка отделно.");
-        sheetText(s, "Една зона наведнъж", "Зоните никога не работят едновременно: редуват се от коляното нагоре — бедра, "
+        sheetText(s, "Една зона наведнъж", "Зоните никога не работят едновременно: редуват се отдолу нагоре — прасци, бедра, "
                 + "седалище, корем — с половин секунда пауза между тях, а почиващата зона е изключена. Костюмът няма "
                 + "галванично разделяне между каналите и при Aussie тока пакетите на зоните, пуснати заедно, се "
                 + "застъпват през цялото време — токът би минавал и между електроди на различни зони (парене в една "

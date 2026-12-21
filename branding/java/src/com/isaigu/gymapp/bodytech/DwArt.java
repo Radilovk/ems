@@ -612,6 +612,7 @@ final class DwArt {
             if (r == 2) return DwModel.ABS;
             if (r == 9) return DwModel.GLUTES;
             if (r == 3 || r == 10) return DwModel.THIGHS;
+            if (r == 4) return DwModel.CALVES;
             return -1;
         }
 
@@ -956,8 +957,8 @@ final class DwArt {
         private void drawPills(Canvas c) {
             float dens = getResources().getDisplayMetrics().density;
             txt.setTextSize(13 * dens);
-            // one pill per zone: abdomen on the front, glutes on the back, thighs on the front (outer side)
-            int[][] at = {{0, DwModel.ABS}, {1, DwModel.GLUTES}, {0, DwModel.THIGHS}};
+            // one pill per zone: abdomen on the front, glutes on the back, thighs on the front, calves on the back
+            int[][] at = {{0, DwModel.ABS}, {1, DwModel.GLUTES}, {0, DwModel.THIGHS}, {1, DwModel.CALVES}};
             for (int[] a : at) {
                 Fig f = figs[a[0]];
                 int z = a[1];

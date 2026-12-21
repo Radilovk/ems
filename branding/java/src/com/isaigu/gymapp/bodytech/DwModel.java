@@ -11,7 +11,7 @@ import java.util.List;
  * <p>
  * The suit gives ONE carrier / width / waveform / burst to every channel at a time (bodytech/PROTOCOL.md), but its own
  * strength to each — so a phase is one kind of impulse for all zones, and the tablet shapes each zone's strength in
- * time ({@link #factor}): together (lift, firm, pelvic), one after the other from the knee up (the wave — the drainage
+ * time ({@link #factor}): together (lift, firm, pelvic), one after the other from the ankle up (the wave — the drainage
  * direction), or steady (twitch rhythms, calm). Each zone has its own level, set by the trainer by the client's feel.
  */
 public final class DwModel {
@@ -19,12 +19,17 @@ public final class DwModel {
 
     // ------------------------------------------------------------------ zones
 
-    public static final int ABS = 0, GLUTES = 1, THIGHS = 2, ZONES = 3;
-    public static final String[] ZONE = {"Корем", "Седалище", "Бедра"};
-    /** XEMS slider indexes (BtSettings.SLIDERS) whose bodytech channels belong to the zone (thighs: the legs' sliders). */
-    static final int[][] ZONE_SLIDERS = {{1}, {8}, {0, 2, 9}};
-    /** The wave's order: from the knee up (thighs → glutes → abdomen), the way the lymph and the veins drain. */
-    public static final int[] WAVE_ORDER = {THIGHS, GLUTES, ABS};
+    public static final int ABS = 0, GLUTES = 1, THIGHS = 2, CALVES = 3, ZONES = 4;
+    public static final String[] ZONE = {"Корем", "Седалище", "Бедра", "Прасци"};
+    /**
+     * XEMS slider indexes (BtSettings.SLIDERS) whose bodytech channels feed the zone in Deep Wave (owner, 1.1.676:
+     * the pads are placed for Deep Wave, not by the XEMS labels): Корем → abdomen, Седалище → glutes, Кръст (left) +
+     * Гръб (right) → thighs, Ръце (left) + Трапец (right) → calves. The legs' own sliders (the bodytech C5 / C7
+     * "Бедра") are not used in Deep Wave.
+     */
+    static final int[][] ZONE_SLIDERS = {{1}, {8}, {7, 6}, {4, 5}};
+    /** The wave's order: from the ankle up (calves → thighs → glutes → abdomen), the way the lymph and the veins drain. */
+    public static final int[] WAVE_ORDER = {CALVES, THIGHS, GLUTES, ABS};
 
     /** Zone of a XEMS slider (−1 = not a Deep Wave zone). */
     public static int zoneOfSlider(int s) {
@@ -119,7 +124,7 @@ public final class DwModel {
             float[] e = env(id, smooth);
             float on = on(e);
             String shape = smooth ? "↑" + fmt(e[0]) + " · " + fmt(e[1]) + " с · ↓" + fmt(e[2]) : fmt(on) + " с";
-            if (mode == WAVE_UP) return "вълна от коляното нагоре, " + shape + " на зона";
+            if (mode == WAVE_UP) return "вълна от прасците нагоре, " + shape + " на зона";
             if (mode == STEADY) return n <= 1 ? "непрекъснат ритъм" : shape + " на зона, редуват се";
             if (cue) return shape + " стягане · " + fmt(e[3]) + " с почивка" + (n > 1 ? " · по " + CUE_SET + " на зона" : "");
             return n <= 1 ? shape + " · почивка " + fmt(e[3]) + " с"
@@ -158,8 +163,8 @@ public final class DwModel {
                             + "възстановяват и всяко съкращение е пълно.",
                     1000, 500, 50, 4, 6, 12, 1.5f, TOGETHER, 8, C_LIFT, false),
             new Kind(WAVE, "Вълна",
-                    "Стягане, което тръгва от бедрата и се качва към корема — като вълна.",
-                    "Зоните се стягат една след друга от коляното нагоре: бедра → седалище → корем, после почивка. "
+                    "Стягане, което тръгва от прасците и се качва към корема — като вълна.",
+                    "Зоните се стягат една след друга от глезена нагоре: прасци → бедра → седалище → корем, после почивка. "
                             + "Всяко съкращение притиска вените и лимфните съдове и ги изпразва нагоре, всяко "
                             + "отпускане ги пълни отново — мускулна помпа в посоката на оттока (като пресотерапия, но "
                             + "отвътре). 30 пакета в секунда — гладко, по-малко уморяващо стягане.",
@@ -206,7 +211,7 @@ public final class DwModel {
      * channels on together leak into each other's electrodes (the owner felt it on a person — docs/xems-bodytech.md
      * «Pulse slots»), and the Aussie carrier is on for the whole burst (1 kHz, 500 µs phases = no gap), so bursts that
      * start together overlap all the time — the slots that keep plain EMS pulses apart cannot work here. So the zones
-     * take turns, from the knee up (thighs → glutes → abdomen), with a gap between two of them; a zone that rests is
+     * take turns, from the ankle up (calves → thighs → glutes → abdomen), with a gap between two of them; a zone that rests is
      * switched off on the suit (SEL off). Docs: docs/xems-deep-wave.md «One zone at a time».
      */
 
@@ -387,11 +392,16 @@ public final class DwModel {
         }
     }
 
+    /** The calves go with the thighs (the legs: the same programs use them). */
     private static boolean[] z(boolean abs, boolean glutes, boolean thighs) {
-        return new boolean[]{abs, glutes, thighs};
+        return new boolean[]{abs, glutes, thighs, thighs};
     }
 
-    private static final boolean[] ALL = {true, true, true};
+    private static boolean[] z(boolean abs, boolean glutes, boolean thighs, boolean calves) {
+        return new boolean[]{abs, glutes, thighs, calves};
+    }
+
+    private static final boolean[] ALL = {true, true, true, true};
 
     public static final int G_LIFT = 0, G_SHAPE = 1, G_DRAIN = 2, G_SMOOTH = 3, G_RENEW = 4, G_MAMA = 5, G_CORE = 6,
             G_FLAT = 7;
@@ -400,7 +410,7 @@ public final class DwModel {
             new Program("lift", "Лифт на седалището", "Lift",
                     "Повдигнато, стегнато, заоблено седалище",
                     "Увиснало или „плоско“ седалище; форма без тренировка.", C_LIFT, G_LIFT,
-                    z(false, true, true), ALL, 10, 48, "2 пъти седмично",
+                    z(false, true, true, false), ALL, 10, 48, "2 пъти седмично",
                     SEX_ANY, false,
                     "Дълбокото Aussie стягане натоварва седалищните мускули с пълна сила, докато клиентът лежи. "
                             + "Бързите влакна тип II (те държат плътността и формата и първи намаляват след 25 г.) "
@@ -417,8 +427,8 @@ public final class DwModel {
                     "Форма, а не просто по-малко килограми; стягане след отслабване.", C_FIRM, G_SHAPE,
                     ALL, ALL, 10, 48, "2 пъти седмично",
                     SEX_ANY, false,
-                    "Трите зони работят на смени, от коляното нагоре: първо стягане в ритъм (тонус, плътност), после силен лифт, накрая "
-                            + "вълна от коляното нагоре. Силата на всяка зона е отделна — избирателно точно там, "
+                    "Зоните работят на смени, от прасците нагоре: първо стягане в ритъм (тонус, плътност), после силен лифт, накрая "
+                            + "вълна от прасците нагоре. Силата на всяка зона е отделна — избирателно точно там, "
                             + "където трябва, без обема, който дава тежката тренировка на бедрата.",
                     "Тонус и сила от електростимулация: доказани. Оформянето е резултат от по-плътния мускул и по-малко "
                             + "задържана вода; мазнините се топят от общия разход и храненето, не локално.",
@@ -428,7 +438,7 @@ public final class DwModel {
                     "Задържана вода, тежки и подути крака, дълго седене или стоене.", C_WAVE, G_DRAIN,
                     ALL, ALL, 8, 24, "2–3 пъти седмично",
                     SEX_ANY, false,
-                    "Мускулната помпа на целия крак: вълна от коляното нагоре (бедра → седалище → корем) и бавни "
+                    "Мускулната помпа на целия крак: вълна от глезена нагоре (прасци → бедра → седалище → корем) и бавни "
                             + "ритмични потрепвания. Всяко съкращение притиска вените и лимфните съдове и ги изпразва "
                             + "към сърцето; работи отвътре, като пресотерапия. Мека, приятна — подходяща за начало на "
                             + "курс. Краката леко повдигнати; вода след процедурата.",
@@ -439,7 +449,7 @@ public final class DwModel {
             new Program("smooth", "Гладка кожа · антицелулит", "Smooth",
                     "По-гладка, плътна кожа; колаген и по-малко целулит",
                     "Целулит, неравна и отпусната кожа на седалището и бедрата.", C_MICRO, G_SMOOTH,
-                    z(false, true, true), ALL, 10, 48, "2 пъти седмично",
+                    z(false, true, true, false), ALL, 10, 48, "2 пъти седмично",
                     SEX_ANY, false,
                     "Три механизма в една процедура: микромасаж (8 Hz — най-силният прилив на кръв, затопляне, "
                             + "механичен стимул за фибробластите, които правят колаген), вълна (изтегля задържаната "
@@ -584,7 +594,7 @@ public final class DwModel {
      * <li>rhythmic (FIRM, LIFT): zone after zone, each its ON, a {@link #GAP_S} between; the round is stretched to
      * the kind's ON + OFF so each zone rests at least its OFF;</li>
      * <li>pelvic (cue): the kind's own cycle, one zone per cycle (the client's squeeze keeps its rhythm);</li>
-     * <li>wave: zone after zone from the knee up, then {@link #WAVE_REST};</li>
+     * <li>wave: zone after zone from the ankle up, then {@link #WAVE_REST};</li>
      * <li>steady: blocks per zone with soft edges.</li>
      * </ul>
      */

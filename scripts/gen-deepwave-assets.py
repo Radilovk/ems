@@ -14,7 +14,7 @@ assets/xems/deepwave/:
   1.1.651: hold a figure's head 3 s to switch).
 - ../body/<sex>_<side>-glass.webp — the same glass at the focus board's size (gen-body-figures.py HEIGHT), the glass
   look of ai/AutoViews.BodyHeat.: idx R = suit channel + 1 (2 abdomen, 3 front thigh,
-  9 glutes, 10 back thigh), B = coverage; R nearest, never blended.
+  4 calf, 9 glutes, 10 back thigh), B = coverage; R nearest, never blended.
 Run after the logo or the report's figures change.
 """
 
@@ -35,7 +35,7 @@ BODY_H = 640                         # gen-body-figures.py HEIGHT
 SRC = ROOT / "branding" / "report" / "session-report.html"
 KEYS = ("female_front", "female_back", "male_front", "male_back")
 TOP, BOTTOM = 0.0, 1.0             # share of the figure's height: the whole figure (owner, 1.1.649)
-ZONE_R = {2, 3, 9, 10}              # idx R of the abdomen, front thigh, glutes, back thigh
+ZONE_R = {2, 3, 4, 9, 10}           # idx R of the abdomen, front thigh, calf, glutes, back thigh
 ROLES = {"#0B2348": "L", "#FFFFFF": "L", "#D61F8C": "A", "#00AEEF": "W"}
 
 
@@ -161,7 +161,7 @@ def zones_map(idx: Image.Image) -> Image.Image:
     report's map reached the ribs on one side only); soft edges. R = channel + 1, B = coverage."""
     a = np.asarray(idx.convert("RGB")).astype(int)
     out = np.zeros(a.shape, np.uint8)
-    for rs in ((2,), (9,), (3,), (10,)):
+    for rs in ((2,), (9,), (3,), (10,), (4,)):
         m = np.isin(a[..., 0], rs) & (a[..., 2] > 8)
         if m.sum() < 50:
             continue

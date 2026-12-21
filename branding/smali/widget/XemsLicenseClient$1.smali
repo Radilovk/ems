@@ -131,7 +131,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_af
+    if-eqz v0, :cond_c2
 
     const-string v0, "token"
 
@@ -139,7 +139,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_af
+    if-eqz v0, :cond_c2
 
     .line 96
     const-string v0, "setup"
@@ -154,7 +154,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_a5
+    if-eqz v0, :cond_b8
 
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -168,13 +168,13 @@
 
     move-result v0
 
-    if-eqz v0, :cond_a5
+    if-eqz v0, :cond_b8
 
     move v3, v1
 
     .line 98
     :goto_70
-    if-eqz v3, :cond_a7
+    if-eqz v3, :cond_ba
 
     const/4 v0, 0x0
 
@@ -194,7 +194,7 @@
     move-result-object v0
 
     .line 99
-    if-nez v0, :cond_97
+    if-nez v0, :cond_aa
 
     .line 100
     const-string v5, "phase"
@@ -212,57 +212,76 @@
 
     invoke-interface {v4, v6}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v4
+    move-result-object v6
 
-    invoke-static {v5, v4}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->saveStudio(Landroid/content/Context;Ljava/lang/Object;)V
+    invoke-static {v5, v6}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->saveStudio(Landroid/content/Context;Ljava/lang/Object;)V
 
     .line 103
-    :cond_97
+    const-string v5, "deepwave"
+
+    invoke-interface {v4, v5}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_aa
+
+    iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$1;->val$c:Landroid/content/Context;
+
+    const-string v6, "deepwave"
+
+    invoke-interface {v4, v6}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    invoke-static {v5, v4}, Lcom/isaigu/gymapp/widget/XemsDwMode;->onRefresh(Landroid/content/Context;Ljava/lang/Object;)V
+
+    .line 105
+    :cond_aa
     iget-object v4, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$1;->val$cb:Lcom/isaigu/gymapp/widget/XemsLicenseClient$Done;
 
-    if-nez v0, :cond_aa
+    if-nez v0, :cond_bd
 
-    :goto_9b
-    if-nez v0, :cond_a1
+    :goto_ae
+    if-nez v0, :cond_b4
 
-    if-eqz v3, :cond_ac
+    if-eqz v3, :cond_bf
 
     const-string v0, "setup"
 
-    :cond_a1
-    :goto_a1
+    :cond_b4
+    :goto_b4
     # invokes: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->post(Lcom/isaigu/gymapp/widget/XemsLicenseClient$Done;ZLjava/lang/String;)V
     invoke-static {v4, v1, v0}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$000(Lcom/isaigu/gymapp/widget/XemsLicenseClient$Done;ZLjava/lang/String;)V
 
-    .line 110
-    :goto_a4
+    .line 112
+    :goto_b7
     return-void
 
-    :cond_a5
+    :cond_b8
     move v3, v2
 
     .line 96
     goto :goto_70
 
     .line 98
-    :cond_a7
+    :cond_ba
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$1;->val$k:Ljava/lang/String;
 
     goto :goto_73
 
-    :cond_aa
+    :cond_bd
     move v1, v2
 
-    .line 103
-    goto :goto_9b
+    .line 105
+    goto :goto_ae
 
-    :cond_ac
+    :cond_bf
     const-string v0, "server"
 
-    goto :goto_a1
+    goto :goto_b4
 
-    .line 105
-    :cond_af
+    .line 107
+    :cond_c2
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$1;->val$cb:Lcom/isaigu/gymapp/widget/XemsLicenseClient$Done;
 
     const/4 v1, 0x0
@@ -279,16 +298,16 @@
 
     # invokes: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->post(Lcom/isaigu/gymapp/widget/XemsLicenseClient$Done;ZLjava/lang/String;)V
     invoke-static {v0, v1, v3}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$000(Lcom/isaigu/gymapp/widget/XemsLicenseClient$Done;ZLjava/lang/String;)V
-    :try_end_bf
-    .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_bf} :catch_c0
+    :try_end_d2
+    .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_d2} :catch_d3
 
-    goto :goto_a4
+    goto :goto_b7
 
-    .line 107
-    :catch_c0
+    .line 109
+    :catch_d3
     move-exception v0
 
-    .line 108
+    .line 110
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$1;->val$cb:Lcom/isaigu/gymapp/widget/XemsLicenseClient$Done;
 
     const-string v1, "offline"
@@ -296,5 +315,5 @@
     # invokes: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->post(Lcom/isaigu/gymapp/widget/XemsLicenseClient$Done;ZLjava/lang/String;)V
     invoke-static {v0, v2, v1}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$000(Lcom/isaigu/gymapp/widget/XemsLicenseClient$Done;ZLjava/lang/String;)V
 
-    goto :goto_a4
+    goto :goto_b7
 .end method

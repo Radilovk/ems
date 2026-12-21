@@ -419,6 +419,7 @@ const ACTION_LABELS={
   deepwave_off:'Deep Wave е скрит на таблета',
   deepwave_menu:'Deep Wave е в менюто на таблета',
   deepwave_only:'Таблетът е само за Deep Wave',
+  deepwave_studio:'Таблетът е на студио: Клиенти · Deep Wave · Настройки',
   vr_headset:'VR очила — студио / име',
 };
 const EMS_STATUS={active:'активен',pending:'чака клиента',revoked:'спрян'};
@@ -490,7 +491,7 @@ async function load(){
 
 async function loadDevices(){
   const d=await api('devices');
-  document.querySelector('#dev_table tbody').innerHTML=(d.devices||[]).map(x=>'<tr><td><code>'+fmtDev(x.device_id)+'</code></td><td>'+(x.customer||'—')+'</td><td>'+(x.device_model||'—')+'</td><td>'+(x.app_version||'?')+' <span style="color:#8b949e">('+x.app_code+')</span></td><td>'+fmtTs(x.last_seen)+'</td><td>'+(x.setup?'<span class="tag active">да — админ</span>':'не')+'</td><td>'+(x.status==='active'?'<input type="checkbox" data-lic="'+x.license_id+'" data-dev="'+x.device_id+'" onchange="setReporting(this)"'+(x.reporting?' checked':'')+'>':'—')+'</td><td>'+(x.status==='active'?'<select data-lic="'+x.license_id+'" data-dev="'+x.device_id+'" onchange="setDeepWave(this)">'+[['0','—'],['1','В менюто'],['2','Само Deep Wave']].map(o=>'<option value="'+o[0]+'"'+(String(x.deepwave||0)===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>':'—')+'</td><td>'+
+  document.querySelector('#dev_table tbody').innerHTML=(d.devices||[]).map(x=>'<tr><td><code>'+fmtDev(x.device_id)+'</code></td><td>'+(x.customer||'—')+'</td><td>'+(x.device_model||'—')+'</td><td>'+(x.app_version||'?')+' <span style="color:#8b949e">('+x.app_code+')</span></td><td>'+fmtTs(x.last_seen)+'</td><td>'+(x.setup?'<span class="tag active">да — админ</span>':'не')+'</td><td>'+(x.status==='active'?'<input type="checkbox" data-lic="'+x.license_id+'" data-dev="'+x.device_id+'" onchange="setReporting(this)"'+(x.reporting?' checked':'')+'>':'—')+'</td><td>'+(x.status==='active'?'<select data-lic="'+x.license_id+'" data-dev="'+x.device_id+'" onchange="setDeepWave(this)">'+[['0','—'],['1','В менюто'],['2','Само Deep Wave'],['3','Студио']].map(o=>'<option value="'+o[0]+'"'+(String(x.deepwave||0)===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>':'—')+'</td><td>'+
     (x.status==='pending'?'<span class="tag disabled">чака одобрение</span> <select id="ap_'+x.device_id+'" title="Към кое студио принадлежи">'+(window._licenses||[]).map(l=>'<option value="'+l.id+'"'+(l.id===x.license_id?' selected':'')+'>'+(l.customer||l.id)+'</option>').join('')+'</select> <button onclick="approveDevice(\\''+x.license_id+'\\',\\''+x.device_id+'\\')">Одобри</button>':
      x.status==='active'?(x.setup?'':'<button class="secondary" onclick="openSetup(\\''+x.license_id+'\\',\\''+x.device_id+'\\')" title="Таблетът влиза в настройка при следващото опресняване">Отвори настройка</button> ')+'<button class="danger" onclick="removeDevice(\\''+x.license_id+'\\',\\''+x.device_id+'\\')" title="Освобождава слот за нов таблет">Премахни таблет</button>':'<span class="tag removed">премахнат</span>')+
     '</td></tr>').join('')||'<tr><td colspan="9" class="empty">Няма активирани таблети. Ключът още не е ползван.</td></tr>';

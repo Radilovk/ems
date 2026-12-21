@@ -30,19 +30,19 @@
     .registers 4
 
     .prologue
-    .line 1954
+    .line 1961
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1955
+    .line 1962
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
-    .line 1956
+    .line 1963
     iput p2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;->what:I
 
-    .line 1957
+    .line 1964
     iput p3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;->arg:I
 
-    .line 1958
+    .line 1965
     return-void
 .end method
 
@@ -52,7 +52,7 @@
     .registers 5
 
     .prologue
-    .line 1963
+    .line 1970
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Click;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
@@ -64,15 +64,15 @@
     :try_end_9
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_9} :catch_a
 
-    .line 1967
+    .line 1974
     :goto_9
     return-void
 
-    .line 1964
+    .line 1971
     :catch_a
     move-exception v0
 
-    .line 1965
+    .line 1972
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V

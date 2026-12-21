@@ -138,6 +138,7 @@ public final class XemsLicenseClient {
                         saveStudio(c, r.get("studio"));
                         saveLatest(r.get("app_latest"));
                         XemsUsageLog.onRefresh(c, r.get("reporting"));
+                        XemsDwMode.onRefresh(c, r.get("deepwave"));
                     } else if ("revoked".equals(r.get("error")) || "unknown".equals(r.get("error"))) {
                         XemsLicense.revoke();
                     } else {

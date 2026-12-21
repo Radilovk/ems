@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 529
+    .line 700
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -42,23 +42,23 @@
 
     const/high16 v4, 0x3f800000    # 1.0f
 
-    .line 532
+    .line 703
     invoke-virtual {p2}, Landroid/view/DragEvent;->getLocalState()Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 533
+    .line 704
     instance-of v3, v0, Ljava/lang/String;
 
     if-nez v3, :cond_11
 
     move v0, v1
 
-    .line 556
+    .line 727
     :goto_10
     return v0
 
-    .line 536
+    .line 707
     :cond_11
     invoke-virtual {p2}, Landroid/view/DragEvent;->getAction()I
 
@@ -69,10 +69,10 @@
     :pswitch_18
     move v0, v2
 
-    .line 556
+    .line 727
     goto :goto_10
 
-    .line 538
+    .line 709
     :pswitch_1a
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
@@ -90,26 +90,26 @@
 
     goto :goto_10
 
-    .line 540
+    .line 711
     :pswitch_29
     invoke-virtual {p1, v5}, Landroid/view/View;->setScaleX(F)V
 
-    .line 541
+    .line 712
     invoke-virtual {p1, v5}, Landroid/view/View;->setScaleY(F)V
 
     move v0, v2
 
-    .line 542
+    .line 713
     goto :goto_10
 
-    .line 545
+    .line 716
     :pswitch_31
     invoke-virtual {p1, v4}, Landroid/view/View;->setScaleX(F)V
 
-    .line 546
+    .line 717
     invoke-virtual {p1, v4}, Landroid/view/View;->setScaleY(F)V
 
-    .line 547
+    .line 718
     invoke-virtual {p2}, Landroid/view/DragEvent;->getAction()I
 
     move-result v0
@@ -118,24 +118,24 @@
 
     if-ne v0, v1, :cond_41
 
-    .line 548
+    .line 719
     # invokes: Lcom/isaigu/gymapp/widget/XemsNav;->restoreAlpha()V
-    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$000()V
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$500()V
 
     :cond_41
     move v0, v2
 
-    .line 550
+    .line 721
     goto :goto_10
 
-    .line 552
+    .line 723
     :pswitch_43
     invoke-virtual {p1, v4}, Landroid/view/View;->setScaleX(F)V
 
-    .line 553
+    .line 724
     invoke-virtual {p1, v4}, Landroid/view/View;->setScaleY(F)V
 
-    .line 554
+    .line 725
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v2
@@ -150,7 +150,7 @@
 
     goto :goto_10
 
-    .line 536
+    .line 707
     nop
 
     :pswitch_data_58

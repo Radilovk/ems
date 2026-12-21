@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 393
+    .line 407
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 394
+    .line 408
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/SuitStandard$Pick;->col:Lcom/isaigu/gymapp/bodytech/SuitStandard$Col;
 
-    .line 395
+    .line 409
     iput p2, p0, Lcom/isaigu/gymapp/bodytech/SuitStandard$Pick;->std:I
 
-    .line 396
+    .line 410
     return-void
 .end method
 
@@ -47,7 +47,7 @@
     .registers 5
 
     .prologue
-    .line 401
+    .line 415
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/SuitStandard$Pick;->col:Lcom/isaigu/gymapp/bodytech/SuitStandard$Col;
 
@@ -71,16 +71,16 @@
 
     if-nez v0, :cond_17
 
-    .line 408
+    .line 422
     :cond_16
     :goto_16
     return-void
 
-    .line 402
+    .line 416
     :cond_17
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 403
+    .line 417
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/SuitStandard$Pick;->col:Lcom/isaigu/gymapp/bodytech/SuitStandard$Col;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/SuitStandard$Col;->c:Landroid/content/Context;
@@ -93,7 +93,7 @@
 
     invoke-static {v0, v1, v2}, Lcom/isaigu/gymapp/bodytech/SuitStandard;->set(Landroid/content/Context;Ljava/lang/String;I)V
 
-    .line 404
+    .line 418
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/SuitStandard$Pick;->col:Lcom/isaigu/gymapp/bodytech/SuitStandard$Col;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/SuitStandard$Col;->render()V
@@ -102,11 +102,11 @@
 
     goto :goto_16
 
-    .line 405
+    .line 419
     :catch_2d
     move-exception v0
 
-    .line 406
+    .line 420
     const-string v1, "SuitStandard.pick"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V

@@ -185,6 +185,57 @@ public final class XemsNav {
 
         bar.addOnAttachStateChangeListener(new BarAttach());
         refreshTiles();
+        XemsDwMode.onChange = new DwModeChanged();
+        if (dwOnly() && c instanceof android.app.Activity) {
+            // the studio's Deep Wave tablet: the app opens straight into Deep Wave
+            bar.postDelayed(new OpenDeepWave((android.app.Activity) c), 700);
+        }
+    }
+
+    /** Deep Wave may be opened here (the admin: «В менюто» / «Само Deep Wave»). */
+    static boolean dwVisible() {
+        return mainRoot != null && XemsDwMode.visible(mainRoot.getContext());
+    }
+
+    /** The studio's Deep Wave tablet, not in the owner's service. */
+    static boolean dwOnly() {
+        return mainRoot != null && XemsDwMode.only(mainRoot.getContext());
+    }
+
+    /** The admin changed this tablet's Deep Wave (refresh) or the owner opened the service: the bar again. */
+    static final class DwModeChanged implements Runnable {
+        @Override
+        public void run() {
+            try {
+                if (menu != null && menu.isShowing()) {
+                    menu.dismiss();
+                }
+                if (barView != null) {
+                    fillBar(barView);
+                    refreshTiles();
+                }
+                if (dwOnly() && mainRoot != null && mainRoot.getContext() instanceof android.app.Activity) {
+                    com.isaigu.gymapp.bodytech.DwScreen.open((android.app.Activity) mainRoot.getContext());
+                }
+            } catch (Throwable t) {
+                XemsGuard.report("XemsNav.dwMode", t);
+            }
+        }
+    }
+
+    static final class OpenDeepWave implements Runnable {
+        final android.app.Activity a;
+
+        OpenDeepWave(android.app.Activity a) {
+            this.a = a;
+        }
+
+        @Override
+        public void run() {
+            if (dwOnly() && !a.isFinishing()) {
+                com.isaigu.gymapp.bodytech.DwScreen.open(a);
+            }
+        }
     }
 
     private static View buildModuleBar(Context c) {
@@ -272,7 +323,9 @@ public final class XemsNav {
         if (bluetensAllowed()) {
             out.add(K_BLUETENS);
             out.add(K_MASTOGO);
-            out.add(K_DEEPWAVE);
+        }
+        if (dwVisible()) {
+            out.add(K_DEEPWAVE);               // only where the admin shows it (XemsDwMode, owner 1.1.681)
         }
         for (int m : MOD_ORDER) {
             out.add("mod:" + m);
@@ -297,6 +350,12 @@ public final class XemsNav {
 
     /** The bar's items in order (the modes by default). */
     static List<String> barKeys(Context c) {
+        if (dwOnly()) {
+            // the studio's Deep Wave tablet: the bar holds Deep Wave alone (nothing saved — the arrangement stays)
+            List<String> only = new ArrayList<String>();
+            only.add(K_DEEPWAVE);
+            return only;
+        }
         StringBuilder def = new StringBuilder();
         for (int m : BAR_DEFAULT) {
             def.append(def.length() > 0 ? "," : "").append("mod:").append(m);
@@ -325,6 +384,9 @@ public final class XemsNav {
     static List<String> menuKeys(Context c) {
         List<String> bar = barKeys(c);
         List<String> out = new ArrayList<String>();
+        if (dwOnly()) {
+            return out;
+        }
         for (String k : read(c, "menu", "")) {
             if (!bar.contains(k)) {
                 out.add(k);
@@ -355,7 +417,9 @@ public final class XemsNav {
         bar.removeAllViews();
         bar.setTag(null);                               // new tiles: compact() applies again
         java.util.Arrays.fill(tiles, null);
-        addMenuTile(bar);
+        if (!dwOnly()) {
+            addMenuTile(bar);
+        }
         for (String k : barKeys(c)) {
             if (k.startsWith("mod:")) {
                 int m = Integer.parseInt(k.substring(4));
@@ -521,6 +585,9 @@ public final class XemsNav {
         @Override
         @SuppressWarnings("deprecation")
         public boolean onLongClick(View v) {
+            if (dwOnly()) {
+                return false;                    // the Deep Wave tablet's bar is fixed
+            }
             try {
                 v.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
                 android.content.ClipData data = android.content.ClipData.newPlainText("xems_nav", key);

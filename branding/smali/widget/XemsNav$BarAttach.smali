@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 1272
+    .line 1544
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,11 +34,11 @@
     .registers 2
 
     .prologue
-    .line 1275
+    .line 1547
     # invokes: Lcom/isaigu/gymapp/widget/XemsNav;->startTicking()V
-    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$1000()V
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$1300()V
 
-    .line 1276
+    .line 1548
     return-void
 .end method
 
@@ -46,20 +46,20 @@
     .registers 3
 
     .prologue
-    .line 1280
+    .line 1552
     # invokes: Lcom/isaigu/gymapp/widget/XemsNav;->stopTicking()V
-    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$1100()V
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$1400()V
 
-    .line 1281
+    .line 1553
     # getter for: Lcom/isaigu/gymapp/widget/XemsNav;->menu:Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
-    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$300()Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$000()Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
 
     move-result-object v0
 
     if-eqz v0, :cond_1a
 
     # getter for: Lcom/isaigu/gymapp/widget/XemsNav;->menu:Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
-    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$300()Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$000()Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
 
     move-result-object v0
 
@@ -69,10 +69,10 @@
 
     if-eqz v0, :cond_1a
 
-    .line 1283
+    .line 1555
     :try_start_13
     # getter for: Lcom/isaigu/gymapp/widget/XemsNav;->menu:Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
-    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$300()Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$000()Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
 
     move-result-object v0
 
@@ -80,12 +80,12 @@
     :try_end_1a
     .catch Ljava/lang/Throwable; {:try_start_13 .. :try_end_1a} :catch_1b
 
-    .line 1287
+    .line 1559
     :cond_1a
     :goto_1a
     return-void
 
-    .line 1284
+    .line 1556
     :catch_1b
     move-exception v0
 

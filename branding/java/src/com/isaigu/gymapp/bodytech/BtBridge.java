@@ -341,7 +341,7 @@ public final class BtBridge {
 
     /** Is the suit with this MAC a bodytech one (seen as such when it was connected)? */
     public static synchronized boolean isBodytechMac(String mac) {
-        if (mac == null || !SuitStandard.unlocked()) return false;
+        if (mac == null || !SuitStandard.bodytech()) return false;
         for (Map.Entry<String, Boolean> e : KIND.entrySet()) {
             if (e.getKey().equalsIgnoreCase(mac)) return e.getValue().booleanValue();
         }
@@ -461,7 +461,7 @@ public final class BtBridge {
      */
     public static synchronized boolean isBodytech(BleDevice d) {
         // a locked tablet (customer) knows no bodytech suit at all: no translation, no menus (owner, 1.1.422)
-        if (!SuitStandard.unlocked()) return false;
+        if (!SuitStandard.bodytech()) return false;
         if (WiBridge.isWiems(d)) return false;              // WiEMS: its own driver
         String mac = d.getMac();
         if (mac == null) return false;

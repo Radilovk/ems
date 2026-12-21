@@ -323,3 +323,31 @@ exactly as the focus board does it (`AutoViews.BodyHeat.shadeOf`): the report's 
 zone map's G channel by `gen-deepwave-assets.py` (filled grooves take their neighbours' shade × 0.85) — darkens the
 colour below 0.5 (× 2l) and lifts it toward white above ((2l − 1) × 0.55): round volumes, darker edges, the abdomen's
 blocks. The zone covers more (0.66 + 0.34 × level, was 0.52 + 0.30). Glass is unchanged (its own light).
+
+## Deep Wave per tablet (owner, 1.1.681)
+Set in the XEMS admin → Таблети → column **Deep Wave** (`activations.deepwave`, migration 0026), sent with every
+license refresh (`deepwave`), kept on the tablet by `widget/XemsDwMode` (prefs `xems_deepwave_mode`):
+
+| Value | Admin label | The tablet |
+|---|---|---|
+| 0 | — | no Deep Wave anywhere (every tablet by default) |
+| 1 | В менюто | Deep Wave in the menu / bar (the owner's tablet) |
+| 2 | Само Deep Wave | the studio's Deep Wave tablet (Ergoline) — see below |
+
+Either value 1 / 2 also lets the tablet drive a bodytech suit without the admin's setup (`SuitStandard.bodytech()` =
+setup **or** Deep Wave given; used by `BtBridge.isBodytech / isBodytechMac`, `BtSettingsSection`). The suit itself must
+still be allowed on the license by MAC (admin → Ключове → Управление → Костюми), as every suit.
+
+**Само Deep Wave — the practical day:**
+1. The app starts (license, splash) → Deep Wave opens by itself (`XemsNav.attachImpl` → `OpenDeepWave`, 0.7 s).
+   A change in the admin reaches the tablet with its next refresh and applies at once (`XemsDwMode.onChange` →
+   `XemsNav.DwModeChanged`: the bar rebuilt, Deep Wave opened).
+2. Clients: the license's own clients (the Ergoline tablet is on Ergoline's own license — clients, accounting and the
+   studio report all go per license); Deep Wave pulls the booking app's new profiles when it opens
+   (`XemsClientSync.poke`); the tablet's Demo is hidden; a walk-in is «Гост · жена / мъж».
+3. No suit yet → «Към Тренировка ›»: the training page, where the suit is connected as always; its bar holds only
+   «Deep Wave» (no menu, no other tiles, the bar can't be rearranged). Once a suit is connected Deep Wave comes back by
+   itself (`DwScreen.SuitWatch`, every 1 s, up to 15 min; else the Deep Wave tile).
+4. Deep Wave has no ✕; back / «Затвори» never close it — a finished page goes to the first step («Следващ клиент»).
+5. The owner's way out: hold the Deep Wave logo **5 s** → «Сервизен режим» — the whole app (settings, Костюм
+   bodytech, clients) until the app restarts (`XemsDwMode.service`, memory only). Not during a running session.

@@ -38,30 +38,30 @@
     .registers 5
 
     .prologue
-    .line 196
+    .line 210
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 194
+    .line 208
     const/4 v0, 0x2
 
     new-array v0, v0, [Landroid/widget/TextView;
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/SuitStandard$Mini;->tiles:[Landroid/widget/TextView;
 
-    .line 197
+    .line 211
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/SuitStandard$Mini;->c:Landroid/content/Context;
 
-    .line 198
+    .line 212
     iput-object p2, p0, Lcom/isaigu/gymapp/bodytech/SuitStandard$Mini;->mac:Ljava/lang/String;
 
-    .line 199
+    .line 213
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p3}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/SuitStandard$Mini;->item:Ljava/lang/ref/WeakReference;
 
-    .line 200
+    .line 214
     return-void
 .end method
 
@@ -73,14 +73,14 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 203
+    .line 217
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/SuitStandard$Mini;->mac:Ljava/lang/String;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/bodytech/SuitStandard;->get(Ljava/lang/String;)I
 
     move-result v4
 
-    .line 204
+    .line 218
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/SuitStandard$Mini;->c:Landroid/content/Context;
 
     const/high16 v2, 0x41600000    # 14.0f
@@ -93,18 +93,18 @@
 
     move v3, v1
 
-    .line 205
+    .line 219
     :goto_11
     const/4 v0, 0x2
 
     if-ge v3, v0, :cond_79
 
-    .line 206
+    .line 220
     if-ne v3, v4, :cond_5d
 
     const/4 v0, 0x1
 
-    .line 207
+    .line 221
     :goto_17
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/SuitStandard$Mini;->tiles:[Landroid/widget/TextView;
 
@@ -138,7 +138,7 @@
 
     invoke-virtual {v6, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 208
+    .line 222
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/SuitStandard$Mini;->tiles:[Landroid/widget/TextView;
 
     aget-object v6, v2, v3
@@ -150,7 +150,7 @@
     :goto_3f
     invoke-virtual {v6, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 209
+    .line 223
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/SuitStandard$Mini;->tiles:[Landroid/widget/TextView;
 
     aget-object v2, v2, v3
@@ -165,18 +165,18 @@
 
     move-result-object v0
 
-    .line 210
+    .line 224
     :goto_50
     sget v6, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
 
-    .line 209
+    .line 223
     invoke-static {v0, v6, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->ripple(Landroid/graphics/drawable/Drawable;IF)Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
     invoke-virtual {v2, v0}, Landroid/widget/TextView;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 205
+    .line 219
     add-int/lit8 v0, v3, 0x1
 
     move v3, v0
@@ -186,10 +186,10 @@
     :cond_5d
     move v0, v1
 
-    .line 206
+    .line 220
     goto :goto_17
 
-    .line 207
+    .line 221
     :cond_5f
     const-string v2, ""
 
@@ -200,13 +200,13 @@
 
     goto :goto_2c
 
-    .line 208
+    .line 222
     :cond_65
     sget v2, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
 
     goto :goto_3f
 
-    .line 210
+    .line 224
     :cond_68
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
 
@@ -226,7 +226,7 @@
 
     goto :goto_50
 
-    .line 212
+    .line 226
     :cond_79
     return-void
 .end method

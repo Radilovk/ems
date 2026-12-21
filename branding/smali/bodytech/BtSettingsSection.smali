@@ -90,7 +90,7 @@
 
     .line 37
     :cond_8
-    invoke-static {}, Lcom/isaigu/gymapp/bodytech/SuitStandard;->unlocked()Z
+    invoke-static {}, Lcom/isaigu/gymapp/bodytech/SuitStandard;->bodytech()Z
 
     move-result v0
 

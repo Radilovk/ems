@@ -14,7 +14,7 @@ D8="${ROOT}/android-sdk/build-tools/30.0.3/d8"
 BAKSMALI="${ROOT}/tools/baksmali.jar"
 
 SOURCES=(
-  XemsLang.java XemsLicense.java XemsLicenseToken.java XemsLicenseClient.java XemsDossier.java XemsClientMatch.java XemsPhoneActivity.java XemsUsageLog.java
+  XemsLang.java XemsLicense.java XemsLicenseToken.java XemsLicenseClient.java XemsDossier.java XemsClientMatch.java XemsPhoneActivity.java XemsUsageLog.java XemsDwMode.java
 )
 
 mkdir -p "${CLASSES_DIR}" "${SMALI_OUT}" "${BRANDING_SMALI}"
@@ -41,10 +41,11 @@ if (
   "${D8}" --min-api 21 --lib "${ANDROID_JAR}" --output "${DEX_DIR}" \
     com/isaigu/gymapp/widget/XemsLicense*.class com/isaigu/gymapp/widget/XemsDossier*.class \
     com/isaigu/gymapp/widget/XemsClientMatch*.class com/isaigu/gymapp/widget/XemsPhoneActivity*.class \
-    com/isaigu/gymapp/widget/XemsUsageLog*.class
+    com/isaigu/gymapp/widget/XemsUsageLog*.class \
+    com/isaigu/gymapp/widget/XemsDwMode*.class
 ); then
   java -jar "${BAKSMALI}" d "${DEX_DIR}/classes.dex" -o "${SMALI_OUT}"
-  for f in XemsLicense XemsLicenseToken XemsLicenseClient XemsDossier XemsClientMatch XemsPhoneActivity XemsUsageLog; do
+  for f in XemsLicense XemsLicenseToken XemsLicenseClient XemsDossier XemsClientMatch XemsPhoneActivity XemsUsageLog XemsDwMode; do
     src="${SMALI_OUT}/com/isaigu/gymapp/widget/${f}.smali"
     [[ -f "$src" ]] && cp "$src" "${BRANDING_SMALI}/${f}.smali"
     rm -f "${BRANDING_SMALI}/${f}"\$*.smali   # inner classes the Java no longer has

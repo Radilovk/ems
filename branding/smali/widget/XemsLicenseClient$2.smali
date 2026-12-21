@@ -123,7 +123,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_8e
+    if-eqz v1, :cond_99
 
     const-string v1, "token"
 
@@ -131,7 +131,7 @@
 
     move-result-object v1
 
-    if-eqz v1, :cond_8e
+    if-eqz v1, :cond_99
 
     .line 136
     const/4 v1, 0x0
@@ -184,25 +184,36 @@
 
     invoke-interface {v0, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
+    move-result-object v2
+
+    invoke-static {v1, v2}, Lcom/isaigu/gymapp/widget/XemsUsageLog;->onRefresh(Landroid/content/Context;Ljava/lang/Object;)V
+
+    .line 141
+    iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$2;->val$c:Landroid/content/Context;
+
+    const-string v2, "deepwave"
+
+    invoke-interface {v0, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
     move-result-object v0
 
-    invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsUsageLog;->onRefresh(Landroid/content/Context;Ljava/lang/Object;)V
-    :try_end_8a
-    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_8a} :catch_ae
-    .catchall {:try_start_1 .. :try_end_8a} :catchall_b7
+    invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsDwMode;->onRefresh(Landroid/content/Context;Ljava/lang/Object;)V
+    :try_end_95
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_95} :catch_b9
+    .catchall {:try_start_1 .. :try_end_95} :catchall_c2
 
-    .line 149
-    :goto_8a
+    .line 150
+    :goto_95
     # setter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->refreshing:Z
     invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$102(Z)Z
 
-    .line 151
-    :goto_8d
+    .line 152
+    :goto_98
     return-void
 
-    .line 141
-    :cond_8e
-    :try_start_8e
+    .line 142
+    :cond_99
+    :try_start_99
     const-string v1, "revoked"
 
     const-string v2, "error"
@@ -215,7 +226,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_aa
+    if-nez v1, :cond_b5
 
     const-string v1, "unknown"
 
@@ -229,44 +240,44 @@
 
     move-result v0
 
-    if-eqz v0, :cond_b3
+    if-eqz v0, :cond_be
 
-    .line 142
-    :cond_aa
+    .line 143
+    :cond_b5
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->revoke()V
-    :try_end_ad
-    .catch Ljava/lang/Throwable; {:try_start_8e .. :try_end_ad} :catch_ae
-    .catchall {:try_start_8e .. :try_end_ad} :catchall_b7
+    :try_end_b8
+    .catch Ljava/lang/Throwable; {:try_start_99 .. :try_end_b8} :catch_b9
+    .catchall {:try_start_99 .. :try_end_b8} :catchall_c2
 
-    goto :goto_8a
+    goto :goto_95
 
-    .line 146
-    :catch_ae
+    .line 147
+    :catch_b9
     move-exception v0
-
-    .line 149
-    # setter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->refreshing:Z
-    invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$102(Z)Z
-
-    goto :goto_8d
-
-    .line 144
-    :cond_b3
-    :try_start_b3
-    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->markChecked()V
-    :try_end_b6
-    .catch Ljava/lang/Throwable; {:try_start_b3 .. :try_end_b6} :catch_ae
-    .catchall {:try_start_b3 .. :try_end_b6} :catchall_b7
-
-    goto :goto_8a
-
-    .line 149
-    :catchall_b7
-    move-exception v0
-
-    # setter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->refreshing:Z
-    invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$102(Z)Z
 
     .line 150
+    # setter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->refreshing:Z
+    invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$102(Z)Z
+
+    goto :goto_98
+
+    .line 145
+    :cond_be
+    :try_start_be
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->markChecked()V
+    :try_end_c1
+    .catch Ljava/lang/Throwable; {:try_start_be .. :try_end_c1} :catch_b9
+    .catchall {:try_start_be .. :try_end_c1} :catchall_c2
+
+    goto :goto_95
+
+    .line 150
+    :catchall_c2
+    move-exception v0
+
+    # setter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->refreshing:Z
+    invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$102(Z)Z
+
+    .line 151
     throw v0
 .end method

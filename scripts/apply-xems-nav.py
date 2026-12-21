@@ -29,7 +29,7 @@ def install() -> None:
         SRC.glob("XemsIcon*.smali")) + sorted(SRC.glob("XemsFullscreen*.smali")) + sorted(
         SRC.glob("XemsLicense*.smali")) + sorted(SRC.glob("XemsLocal*.smali")) + sorted(
         SRC.glob("XemsModuleInfo*.smali")) + sorted(SRC.glob("XemsExercisePage*.smali")) + sorted(SRC.glob("XemsDossier*.smali")) + sorted(
-        SRC.glob("XemsClientMatch*.smali")) + sorted(SRC.glob("XemsSearch*.smali")) + sorted(SRC.glob("XemsPhoneActivity*.smali")) + sorted(SRC.glob("XemsUsageLog*.smali"))
+        SRC.glob("XemsClientMatch*.smali")) + sorted(SRC.glob("XemsSearch*.smali")) + sorted(SRC.glob("XemsPhoneActivity*.smali")) + sorted(SRC.glob("XemsUsageLog*.smali")) + sorted(SRC.glob("XemsDwMode*.smali"))
     if not files:
         raise SystemExit("Missing branding/smali/widget/XemsNav.smali — run compile-music-sync-java.sh")
     DEST.mkdir(parents=True, exist_ok=True)

@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 197
+    .line 198
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 198
+    .line 199
     iput-object p1, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$AutoRun;->c:Landroid/content/Context;
 
-    .line 199
+    .line 200
     return-void
 .end method
 
@@ -46,10 +46,10 @@
 
     const-wide/16 v2, 0x0
 
-    .line 203
+    .line 204
     const-wide/32 v0, 0x1499700
 
-    .line 205
+    .line 206
     :try_start_6
     const-string v4, "POST"
 
@@ -93,7 +93,7 @@
 
     move-result-object v4
 
-    .line 206
+    .line 207
     sget-object v5, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     const-string v6, "ok"
@@ -116,7 +116,7 @@
 
     if-eqz v5, :cond_aa
 
-    .line 207
+    .line 208
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->source()Ljava/lang/String;
 
     move-result-object v5
@@ -131,7 +131,7 @@
 
     const-string v6, "token"
 
-    .line 208
+    .line 209
     invoke-interface {v4, v6}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v6
@@ -146,7 +146,7 @@
 
     if-nez v5, :cond_aa
 
-    .line 209
+    .line 210
     iget-object v5, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$AutoRun;->c:Landroid/content/Context;
 
     const-string v6, "studio"
@@ -157,7 +157,7 @@
 
     invoke-static {v5, v6}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->saveStudio(Landroid/content/Context;Ljava/lang/Object;)V
 
-    .line 210
+    .line 211
     const-string v5, "app_latest"
 
     invoke-interface {v4, v5}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -166,7 +166,7 @@
 
     invoke-static {v5}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->saveLatest(Ljava/lang/Object;)V
 
-    .line 211
+    .line 212
     const-string v5, "phase"
 
     invoke-interface {v4, v5}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -178,7 +178,7 @@
     .catch Ljava/lang/Throwable; {:try_start_6 .. :try_end_7f} :catch_cc
     .catchall {:try_start_6 .. :try_end_7f} :catchall_ee
 
-    .line 213
+    .line 214
     :try_start_7f
     # getter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->main:Landroid/os/Handler;
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$200()Landroid/os/Handler;
@@ -196,7 +196,7 @@
 
     move-wide v0, v2
 
-    .line 222
+    .line 223
     :cond_8c
     :goto_8c
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->prefs()Landroid/content/SharedPreferences;
@@ -226,15 +226,15 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 223
+    .line 224
     # setter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->autoRunning:Z
     invoke-static {v8}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$302(Z)Z
 
-    .line 225
+    .line 226
     :goto_a9
     return-void
 
-    .line 214
+    .line 215
     :cond_aa
     :try_start_aa
     const-string v5, "pending"
@@ -251,15 +251,15 @@
 
     if-eqz v4, :cond_8c
 
-    .line 215
+    .line 216
     const/4 v4, 0x1
 
     invoke-static {v4}, Lcom/isaigu/gymapp/widget/XemsLicense;->setPending(Z)V
 
-    .line 216
+    .line 217
     const-wide/32 v0, 0x1d4c0
 
-    .line 217
+    .line 218
     # getter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->main:Landroid/os/Handler;
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$200()Landroid/os/Handler;
 
@@ -276,14 +276,14 @@
 
     goto :goto_8c
 
-    .line 219
+    .line 220
     :catch_cc
     move-exception v0
 
-    .line 220
+    .line 221
     const-wide/32 v0, 0x927c0
 
-    .line 222
+    .line 223
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->prefs()Landroid/content/SharedPreferences;
 
     move-result-object v4
@@ -311,13 +311,13 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 223
+    .line 224
     # setter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->autoRunning:Z
     invoke-static {v8}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$302(Z)Z
 
     goto :goto_a9
 
-    .line 222
+    .line 223
     :catchall_ee
     move-exception v4
 
@@ -351,14 +351,14 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 223
+    .line 224
     # setter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->autoRunning:Z
     invoke-static {v8}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$302(Z)Z
 
-    .line 224
+    .line 225
     throw v4
 
-    .line 222
+    .line 223
     :catchall_10e
     move-exception v0
 

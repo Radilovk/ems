@@ -73,9 +73,21 @@ public final class DwScreen {
             BtSettings.load(a);
             current = new DwScreen(a);
             current.show();
+            if (com.isaigu.gymapp.widget.XemsDwMode.only(a)) {
+                // the studio's Deep Wave tablet never opens the client list: bring in the studio's clients here
+                try {
+                    Class.forName("com.isaigu.gymapp.widget.XemsClientSync").getMethod("poke").invoke(null);
+                } catch (Throwable ignored) {
+                }
+            }
         } catch (Throwable t) {
             XemsGuard.report("DwScreen.open", t);
         }
+    }
+
+    /** The studio's Deep Wave tablet (admin: «Само Deep Wave»), not in the owner's service. */
+    boolean kiosk() {
+        return com.isaigu.gymapp.widget.XemsDwMode.only(a);
     }
 
     /** A Deep Wave session runs (or is paused) — the menu row says so. */
@@ -226,11 +238,99 @@ public final class DwScreen {
     }
 
     void closeTapped() {
-        if (step == RUN && (run.state == DwRun.RUN || run.state == DwRun.PAUSE)) {
+        boolean live = step == RUN && (run.state == DwRun.RUN || run.state == DwRun.PAUSE);
+        if (kiosk()) {
+            // nothing behind Deep Wave on this tablet: never closed — a finished page goes back to the first step
+            if (!live && step != CLIENT && step != GOAL) go(CLIENT);
+            return;
+        }
+        if (live) {
             hide();
             return;
         }
         close();
+    }
+
+    /** The owner held the logo {@link LogoHold#MS}: the whole app until it restarts (setup, settings). */
+    void service() {
+        if (step == RUN && (run.state == DwRun.RUN || run.state == DwRun.PAUSE)) return;
+        com.isaigu.gymapp.widget.XemsDwMode.service = true;
+        try {
+            android.widget.Toast.makeText(a, "Сервизен режим — цялото приложение до рестарт", android.widget.Toast.LENGTH_LONG).show();
+        } catch (Throwable ignored) {
+        }
+        Runnable r = com.isaigu.gymapp.widget.XemsDwMode.onChange;
+        if (r != null) main.post(r);
+        close();
+    }
+
+    /** After «Към Тренировка» on the Deep Wave tablet: the page comes back once a suit is connected. */
+    void watchSuit() {
+        main.removeCallbacks(suitWatch);
+        suitWatch.left = SuitWatch.TRIES;
+        main.postDelayed(suitWatch, SuitWatch.EVERY_MS);
+    }
+
+    final SuitWatch suitWatch = new SuitWatch(this);
+
+    static final class SuitWatch implements Runnable {
+        static final long EVERY_MS = 1000L;
+        static final int TRIES = 15 * 60;       // a quarter of an hour, then the Deep Wave tile brings it back
+        final DwScreen s;
+        int left;
+
+        SuitWatch(DwScreen s) {
+            this.s = s;
+        }
+
+        @Override
+        public void run() {
+            if (s.closed || !s.kiosk() || (s.d != null && s.d.isShowing()) || --left < 0) return;
+            if (BtBridge.connectedMac(null, null) != null) {
+                s.main.postDelayed(new Reshow(s), 1500L);       // the row settles first (the program written)
+                return;
+            }
+            s.main.postDelayed(this, EVERY_MS);
+        }
+    }
+
+    static final class Reshow implements Runnable {
+        final DwScreen s;
+
+        Reshow(DwScreen s) {
+            this.s = s;
+        }
+
+        @Override
+        public void run() {
+            if (!s.closed && s.kiosk()) s.reshow(s.a);
+        }
+    }
+
+    /** A finger held on the logo for 5 s: the owner's way out of the Deep Wave tablet's mode. */
+    static final class LogoHold implements View.OnTouchListener, Runnable {
+        static final long MS = 5000L;
+        final DwScreen s;
+
+        LogoHold(DwScreen s) {
+            this.s = s;
+        }
+
+        @Override
+        public boolean onTouch(View v, android.view.MotionEvent e) {
+            int act = e.getActionMasked();
+            if (act == android.view.MotionEvent.ACTION_DOWN) {
+                s.main.postDelayed(this, MS);
+            } else if (act == android.view.MotionEvent.ACTION_UP || act == android.view.MotionEvent.ACTION_CANCEL) {
+                s.main.removeCallbacks(this);
+            }
+            return true;
+        }
+
+        @Override
+        public void run() {
+            s.service();
+        }
     }
 
     // ================================================================ header
@@ -238,6 +338,7 @@ public final class DwScreen {
     void buildHeader() {
         header.removeAllViews();
         DwArt.Logo logo = new DwArt.Logo(a, th.letters, false, false);
+        if (kiosk()) logo.setOnTouchListener(new LogoHold(this));
         header.addView(logo, new LinearLayout.LayoutParams(dp(176), dp(46)));
         View bar = new View(a);
         bar.setBackgroundColor(th.stroke);
@@ -259,11 +360,13 @@ public final class DwScreen {
         LinearLayout.LayoutParams il = new LinearLayout.LayoutParams(dp(44), dp(44));
         il.leftMargin = dp(12);
         header.addView(info, il);
-        TextView x = round("✕");
-        x.setOnClickListener(new Click(this, A_CLOSE, 0));
-        LinearLayout.LayoutParams xl = new LinearLayout.LayoutParams(dp(44), dp(44));
-        xl.leftMargin = dp(8);
-        header.addView(x, xl);
+        if (!kiosk()) {          // the Deep Wave tablet: nothing to go back to
+            TextView x = round("✕");
+            x.setOnClickListener(new Click(this, A_CLOSE, 0));
+            LinearLayout.LayoutParams xl = new LinearLayout.LayoutParams(dp(44), dp(44));
+            xl.leftMargin = dp(8);
+            header.addView(x, xl);
+        }
         updateHeader();
     }
 
@@ -613,6 +716,13 @@ public final class DwScreen {
         try {
             DataMgr dm = DataMgr.getInstance();
             if (dm != null && dm.trainUsers != null) out.addAll(dm.trainUsers);
+            // the studio's Deep Wave tablet: its clients only — the tablet's own Demo (id −1) is not one of them
+            android.content.Context c = BtBridge.app();
+            if (c != null && com.isaigu.gymapp.widget.XemsDwMode.only(c)) {
+                for (int i = out.size() - 1; i >= 0; i--) {
+                    if (out.get(i) == null || out.get(i).id < 0) out.remove(i);
+                }
+            }
         } catch (Throwable ignored) {
         }
         Collections.sort(out, new ByName());
@@ -1485,9 +1595,11 @@ public final class DwScreen {
         row.addView(right, rl);
 
         hintView().setText(who);
-        TextView close = button("Затвори", B_GHOST);
-        close.setOnClickListener(new Click(this, A_CLOSE, 0));
-        addButton(close);
+        if (!kiosk()) {
+            TextView close = button("Затвори", B_GHOST);
+            close.setOnClickListener(new Click(this, A_CLOSE, 0));
+            addButton(close);
+        }
         TextView next = button("Следващ клиент  ›", B_PRIMARY);
         next.setOnClickListener(new Click(this, A_AGAIN, 0));
         addButton(next);
@@ -1616,6 +1728,7 @@ public final class DwScreen {
                 } catch (Throwable t) {
                     XemsGuard.report("DwScreen.training", t);
                 }
+                if (kiosk()) watchSuit();
                 break;
             case A_FEEL:
                 feel(arg);

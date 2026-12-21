@@ -1152,7 +1152,7 @@
     monitor-enter v3
 
     :try_start_5
-    invoke-static {}, Lcom/isaigu/gymapp/bodytech/SuitStandard;->unlocked()Z
+    invoke-static {}, Lcom/isaigu/gymapp/bodytech/SuitStandard;->bodytech()Z
     :try_end_8
     .catchall {:try_start_5 .. :try_end_8} :catchall_51
 
@@ -1320,7 +1320,7 @@
     if-eqz p0, :cond_b
 
     :try_start_5
-    invoke-static {}, Lcom/isaigu/gymapp/bodytech/SuitStandard;->unlocked()Z
+    invoke-static {}, Lcom/isaigu/gymapp/bodytech/SuitStandard;->bodytech()Z
     :try_end_8
     .catchall {:try_start_5 .. :try_end_8} :catchall_40
 

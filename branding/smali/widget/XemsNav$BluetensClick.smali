@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 1029
+    .line 1136
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,35 +34,35 @@
     .registers 3
 
     .prologue
-    .line 1032
+    .line 1139
     # getter for: Lcom/isaigu/gymapp/widget/XemsNav;->menu:Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
-    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$300()Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$000()Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
 
     move-result-object v0
 
     if-eqz v0, :cond_d
 
-    .line 1033
+    .line 1140
     # getter for: Lcom/isaigu/gymapp/widget/XemsNav;->menu:Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
-    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$300()Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$000()Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
 
     move-result-object v0
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;->dismiss()V
 
-    .line 1035
+    .line 1142
     :cond_d
     invoke-static {p1}, Lcom/isaigu/gymapp/ai/AiSession;->activityOf(Landroid/view/View;)Landroid/app/Activity;
 
     move-result-object v0
 
-    .line 1036
+    .line 1143
     if-eqz v0, :cond_16
 
-    .line 1037
+    .line 1144
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen;->open(Landroid/app/Activity;)V
 
-    .line 1039
+    .line 1146
     :cond_16
     return-void
 .end method

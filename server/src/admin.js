@@ -212,7 +212,7 @@ code{background:#21262d;padding:.1rem .3rem;border-radius:3px;font-size:.78rem;w
   <div class="card">
     <h2>Активни таблети</h2>
     <table id="dev_table"><thead><tr>
-      <th>ID на таблета</th><th>Клиент</th><th>Модел</th><th>Версия на приложението</th><th>Последно онлайн</th><th>В настройка?</th><th title="Таблетът праща дневника на всички процедури веднъж на ден">Отчетен</th><th>Действие</th>
+      <th>ID на таблета</th><th>Клиент</th><th>Модел</th><th>Версия на приложението</th><th>Последно онлайн</th><th>В настройка?</th><th title="Таблетът праща дневника на всички процедури веднъж на ден">Отчетен</th><th title="Deep Wave на този таблет: скрит, в менюто, или само Deep Wave (приложението се отваря направо в него)">Deep Wave</th><th>Действие</th>
     </tr></thead><tbody></tbody></table>
   </div>
 </section>
@@ -413,6 +413,9 @@ const ACTION_LABELS={
   update_entitlements:'Променени модули',
   reporting_on:'Таблетът е отчетен',
   reporting_off:'Таблетът вече не е отчетен',
+  deepwave_off:'Deep Wave е скрит на таблета',
+  deepwave_menu:'Deep Wave е в менюто на таблета',
+  deepwave_only:'Таблетът е само за Deep Wave',
   vr_headset:'VR очила — студио / име',
 };
 const EMS_STATUS={active:'активен',pending:'чака клиента',revoked:'спрян'};
@@ -484,10 +487,10 @@ async function load(){
 
 async function loadDevices(){
   const d=await api('devices');
-  document.querySelector('#dev_table tbody').innerHTML=(d.devices||[]).map(x=>'<tr><td><code>'+fmtDev(x.device_id)+'</code></td><td>'+(x.customer||'—')+'</td><td>'+(x.device_model||'—')+'</td><td>'+(x.app_version||'?')+' <span style="color:#8b949e">('+x.app_code+')</span></td><td>'+fmtTs(x.last_seen)+'</td><td>'+(x.setup?'<span class="tag active">да — админ</span>':'не')+'</td><td>'+(x.status==='active'?'<input type="checkbox" data-lic="'+x.license_id+'" data-dev="'+x.device_id+'" onchange="setReporting(this)"'+(x.reporting?' checked':'')+'>':'—')+'</td><td>'+
+  document.querySelector('#dev_table tbody').innerHTML=(d.devices||[]).map(x=>'<tr><td><code>'+fmtDev(x.device_id)+'</code></td><td>'+(x.customer||'—')+'</td><td>'+(x.device_model||'—')+'</td><td>'+(x.app_version||'?')+' <span style="color:#8b949e">('+x.app_code+')</span></td><td>'+fmtTs(x.last_seen)+'</td><td>'+(x.setup?'<span class="tag active">да — админ</span>':'не')+'</td><td>'+(x.status==='active'?'<input type="checkbox" data-lic="'+x.license_id+'" data-dev="'+x.device_id+'" onchange="setReporting(this)"'+(x.reporting?' checked':'')+'>':'—')+'</td><td>'+(x.status==='active'?'<select data-lic="'+x.license_id+'" data-dev="'+x.device_id+'" onchange="setDeepWave(this)">'+[['0','—'],['1','В менюто'],['2','Само Deep Wave']].map(o=>'<option value="'+o[0]+'"'+(String(x.deepwave||0)===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>':'—')+'</td><td>'+
     (x.status==='pending'?'<span class="tag disabled">чака одобрение</span> <select id="ap_'+x.device_id+'" title="Към кое студио принадлежи">'+(window._licenses||[]).map(l=>'<option value="'+l.id+'"'+(l.id===x.license_id?' selected':'')+'>'+(l.customer||l.id)+'</option>').join('')+'</select> <button onclick="approveDevice(\\''+x.license_id+'\\',\\''+x.device_id+'\\')">Одобри</button>':
      x.status==='active'?(x.setup?'':'<button class="secondary" onclick="openSetup(\\''+x.license_id+'\\',\\''+x.device_id+'\\')" title="Таблетът влиза в настройка при следващото опресняване">Отвори настройка</button> ')+'<button class="danger" onclick="removeDevice(\\''+x.license_id+'\\',\\''+x.device_id+'\\')" title="Освобождава слот за нов таблет">Премахни таблет</button>':'<span class="tag removed">премахнат</span>')+
-    '</td></tr>').join('')||'<tr><td colspan="8" class="empty">Няма активирани таблети. Ключът още не е ползван.</td></tr>';
+    '</td></tr>').join('')||'<tr><td colspan="9" class="empty">Няма активирани таблети. Ключът още не е ползван.</td></tr>';
 }
 
 async function loadAudit(){
@@ -754,6 +757,12 @@ async function enable(id){
   await api('licenses/'+id,{method:'PATCH',body:JSON.stringify({status:'active'})});load();
 }
 
+async function setDeepWave(el){
+  el.disabled=true;
+  try{await api('activations/'+el.dataset.lic+'/'+el.dataset.dev+'/deepwave',{method:'POST',body:JSON.stringify({mode:Number(el.value)})});}
+  catch(e){alert(e.message);loadDevices();}
+  el.disabled=false;
+}
 async function setReporting(el){
   el.disabled=true;
   try{await api('activations/'+el.dataset.lic+'/'+el.dataset.dev+'/reporting',{method:'POST',body:JSON.stringify({on:el.checked})});}

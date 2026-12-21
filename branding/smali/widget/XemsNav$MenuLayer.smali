@@ -27,21 +27,21 @@
     .registers 4
 
     .prologue
-    .line 786
+    .line 962
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 784
+    .line 960
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;->showing:Z
 
-    .line 787
+    .line 963
     iput-object p1, p0, Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;->host:Landroid/view/ViewGroup;
 
-    .line 788
+    .line 964
     iput-object p2, p0, Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;->layer:Landroid/view/View;
 
-    .line 789
+    .line 965
     return-void
 .end method
 
@@ -51,22 +51,22 @@
     .registers 3
 
     .prologue
-    .line 796
+    .line 972
     iget-boolean v0, p0, Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;->showing:Z
 
     if-nez v0, :cond_5
 
-    .line 806
+    .line 982
     :goto_4
     return-void
 
-    .line 799
+    .line 975
     :cond_5
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;->showing:Z
 
-    .line 801
+    .line 977
     :try_start_8
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;->host:Landroid/view/ViewGroup;
 
@@ -76,24 +76,24 @@
     :try_end_f
     .catch Ljava/lang/Throwable; {:try_start_8 .. :try_end_f} :catch_1b
 
-    .line 804
+    .line 980
     :goto_f
     const/4 v0, 0x0
 
     # setter for: Lcom/isaigu/gymapp/widget/XemsNav;->menuBox:Landroid/widget/LinearLayout;
-    invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsNav;->access$102(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
+    invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsNav;->access$602(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
 
-    .line 805
+    .line 981
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
     # setter for: Lcom/isaigu/gymapp/widget/XemsNav;->menuClosedAt:J
-    invoke-static {v0, v1}, Lcom/isaigu/gymapp/widget/XemsNav;->access$202(J)J
+    invoke-static {v0, v1}, Lcom/isaigu/gymapp/widget/XemsNav;->access$702(J)J
 
     goto :goto_4
 
-    .line 802
+    .line 978
     :catch_1b
     move-exception v0
 
@@ -104,7 +104,7 @@
     .registers 2
 
     .prologue
-    .line 792
+    .line 968
     iget-boolean v0, p0, Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;->showing:Z
 
     if-eqz v0, :cond_e

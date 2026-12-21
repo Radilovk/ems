@@ -52,6 +52,20 @@ public final class SuitStandard {
 
     private SuitStandard() {}
 
+    /**
+     * A bodytech suit may be driven here: the admin's setup, or a tablet the admin gave Deep Wave (owner, 1.1.681 —
+     * «В менюто» / «Само Deep Wave» in Таблети: the studio's Deep Wave tablet runs as a customer, not in setup).
+     */
+    public static boolean bodytech() {
+        if (unlocked()) return true;
+        try {
+            Context c = app != null ? app : BtBridge.app();
+            return c != null && com.isaigu.gymapp.widget.XemsDwMode.visible(c);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     /** The admin's setup (not locked). Everything here — and every bodytech feature — exists only then. */
     public static boolean unlocked() {
         try {

@@ -29,7 +29,8 @@ Test: `bash bodytech/xems/test/run.sh` (DwModelTest). Screens off-device: `sh to
   not used in Deep Wave. Four zones (Корем, Седалище, Бедра, Прасци); a zone with no channel is locked ("няма
   канал"). The calves go with the thighs in every program (`z(...)`), on by default except in lift and smooth
   (glutes / thighs work: calves allowed, off). Cards show where the pads go: «C1 ляво · C4 дясно». With four zones
-  the run screen's cards are compact (keys 44 dp). The figure's calf region = idx R 4 (gen-deepwave-assets.py).
+  on a short screen (< 700 dp, an 8" tablet) the run screen's cards are compact (keys 44 dp); a 10" tablet keeps
+  the full size. The figure's calf region = idx R 4 (gen-deepwave-assets.py).
 - `BtTranslator.programOn` restores the waveform only when it really changed or the channel set changed
   (no waveform frames on every zone change of the wave).
 - Burst T2 / T4 ≤ 1000 ms (`BURST_MAX_MS`); width ≤ `maxUsAt(carrier)`.
@@ -211,7 +212,7 @@ stretched abdomen after pregnancy / weight loss = **flat** (or **mama** when pos
 - **Always dark** (owner, 1.1.651: no light theme) — `DwArt.Theme(true)`, whatever the app's theme.
 - **Material switch (owner, 1.1.651):** hold a finger on a figure's head **3 s** (`FigureLook.HOLD_MS`; a cyan ring
   fills around the head from 0.35 s) → glass ↔ anthracite, a toast names it. One setting for the tablet
-  (`bodytech/FigureLook`, prefs `xems_figure`, glass by default), shared with the focus board. Assets: glass
+  (`bodytech/FigureLook`, prefs `xems_figure`, anthracite by default since 1.1.678 — the owner's reference look), shared with the focus board. Assets: glass
   `<key>-art.webp`, anthracite `<key>-classic.webp`; only the current material is kept in memory.
 - **Ground follows the material (owner, 1.1.652):** a light figure wants a dark neutral ground, a dark figure the
   blue one. Glass → obsidian (`#040507 → #080B10`, a faint cool light behind the figures, quieter ribbons);

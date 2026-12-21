@@ -1156,7 +1156,8 @@ public final class DwScreen {
         int shownZ = 0;
         int allowedZ = 0;
         for (int z = 0; z < DwModel.ZONES; z++) if (prog.allowed[z]) allowedZ++;
-        compactZ = allowedZ >= 4;       // four zones (with the calves) fit the column of a landscape 8" tablet
+        // four zones (with the calves) on a short screen (an 8" tablet): smaller cards; a 10" tablet keeps the full size
+        compactZ = allowedZ >= 4 && a.getResources().getConfiguration().screenHeightDp < 700;
         for (int z = 0; z < DwModel.ZONES; z++) {
             View zc = zoneControl(z);
             if (!prog.allowed[z]) continue;      // built (the updater keeps its views) but not shown
@@ -1234,7 +1235,7 @@ public final class DwScreen {
         LinearLayout names = XemsUi.vertical(a);
         TextView n = XemsUi.text(a, DwModel.ZONE[z], 17, th.text, true);
         names.addView(n);
-        TextView ch = XemsUi.text(a, DwRun.channels(z), 11, th.hint, false);
+        TextView ch = XemsUi.text(a, DwRun.channels(z, false), 11, th.hint, false);
         ch.setPadding(0, dp(2), 0, 0);
         names.addView(ch);
         zoneSub[z] = ch;
@@ -1380,7 +1381,7 @@ public final class DwScreen {
                 zl.height = -2;
                 zl.weight = 0f;
                 zoneCard[z].setLayoutParams(zl);
-                zoneSub[z].setText(on ? DwRun.channels(z) : (can ? "изключена · докосни, за да я включиш"
+                zoneSub[z].setText(on ? DwRun.channels(z, false) : (can ? "изключена · докосни, за да я включиш"
                         : (prog.allowed[z] ? "няма канал" : "не е в тази програма")));
                 if (on) zoneCard[z].setOnClickListener(null);
                 else if (can) zoneCard[z].setOnClickListener(new Click(this, A_ZONE, z));
@@ -1388,7 +1389,7 @@ public final class DwScreen {
             if (on) {
                 // the zones take turns: which one works now, which one waits
                 boolean now = run.live[z] > 0.02f;
-                zoneSub[z].setText((now ? "●  работи сега" : "почива") + "  ·  " + DwRun.channels(z));
+                zoneSub[z].setText((now ? "●  работи сега" : "почива") + "  ·  " + DwRun.channels(z, false));
                 zoneSub[z].setTextColor(now ? DwArt.mix(k.color, th.text, th.dark ? 0.2f : 0.4f) : th.hint);
             }
             tvLevel[z].setText(on ? run.level[z] + "%" : (can ? "+" : ""));
@@ -2025,9 +2026,12 @@ public final class DwScreen {
             // each phase 12 s on the preview: long enough to see the zones take turns
             int i = (int) ((now / 12000L) % p.ph.length);
             DwModel.Kind k = p.ph[i].k();
-            double t = (now % 12000L) / 1000.0;
             boolean[] onZones = new boolean[DwModel.ZONES];
             for (int z = 0; z < DwModel.ZONES; z++) onZones[z] = s.step == ZONES ? s.run.zoneOn[z] : p.zones[z];
+            // a round longer than the 12 s (steady blocks of 15–20 s per zone, four zones) is played faster, so every
+            // zone takes its turn on the preview — not only the first one
+            double cyc = DwModel.cycle(k.id, Math.max(1, DwModel.count(onZones)), s.store.smooth());
+            double t = (now % 12000L) / 12000.0 * Math.max(12.0, cyc);
             for (int z = 0; z < DwModel.ZONES; z++) {
                 boolean on = s.step == ZONES ? s.run.zoneOn[z] : p.zones[z];
                 st.on[z] = on;

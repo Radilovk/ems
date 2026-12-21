@@ -14,7 +14,8 @@ import android.widget.Toast;
  * The material of the body figures (owner, 1.1.651): the report's anthracite or Deep Wave's fine glass, one choice
  * for the tablet, shared by the focus board (ai/AutoViews.BodyHeat) and Deep Wave (DwArt.Body). Switched by holding a
  * finger on a figure's head for {@link #HOLD_MS} — a ring fills around the head while it is held (no menu: a test
- * switch for the owner). Prefs "xems_figure", key "look"; glass by default.
+ * switch for the owner). Prefs "xems_figure", key "look"; anthracite by default (owner, 1.1.678: the black figures
+ * with the bluish light under them, as on the focus board — the reference look).
  */
 public final class FigureLook {
     public static final int CLASSIC = 0, GLASS = 1;
@@ -30,9 +31,9 @@ public final class FigureLook {
     public static int get(Context c) {
         if (cached < 0) {
             try {
-                cached = c.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt("look", GLASS);
+                cached = c.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt("look", CLASSIC);
             } catch (Throwable t) {
-                cached = GLASS;
+                cached = CLASSIC;
             }
         }
         return cached;

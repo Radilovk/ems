@@ -95,6 +95,11 @@ final class DwRun implements Runnable {
      * DwModel.ZONE_SLIDERS).
      */
     static String channels(int z) {
+        return channels(z, true);
+    }
+
+    /** sides = false: "C1 · C4" (the run's cards: short, one line beside the level). */
+    static String channels(int z, boolean sides) {
         StringBuilder sb = new StringBuilder();
         int[] sl = DwModel.ZONE_SLIDERS[z];
         for (int i = 0; i < sl.length; i++) {
@@ -102,7 +107,7 @@ final class DwRun implements Runnable {
                 if (BtSettings.slider(ch) != sl[i]) continue;
                 if (sb.length() > 0) sb.append(" · ");
                 sb.append('C').append(ch);
-                if (sl.length == 2) sb.append(i == 0 ? " ляво" : " дясно");
+                if (sides && sl.length == 2) sb.append(i == 0 ? " ляво" : " дясно");
             }
         }
         return sb.toString();

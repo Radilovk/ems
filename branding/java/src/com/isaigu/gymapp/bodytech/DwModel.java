@@ -105,9 +105,10 @@ public final class DwModel {
 
         /** "1 kHz · 50 Hz × 4 ms" */
         public String spec() {
-            String c = carrier >= 1000 ? (carrier % 1000 == 0 ? (carrier / 1000) + " kHz" : (carrier / 100) / 10.0 + " kHz")
-                    : carrier + " Hz";
-            return c + " · " + burstHz + " Hz × " + burstMs + " ms";
+            // no-break spaces inside a value: a line never breaks between "30" and "Hz"
+            String c = carrier >= 1000 ? (carrier % 1000 == 0 ? (carrier / 1000) + "\u00A0kHz" : (carrier / 100) / 10.0 + "\u00A0kHz")
+                    : carrier + "\u00A0Hz";
+            return c + " · " + burstHz + "\u00A0Hz\u00A0×\u00A0" + burstMs + "\u00A0ms";
         }
 
         /** The rhythm in words for the info sheet (zones unknown): every zone on, firm. */

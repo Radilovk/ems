@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 489
+    .line 521
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 490
+    .line 522
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/ClientSort$Open;->et:Landroid/widget/EditText;
 
-    .line 491
+    .line 523
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/ClientSort$Open;->owner:Ljava/lang/Object;
 
-    .line 492
+    .line 524
     return-void
 .end method
 
@@ -47,10 +47,10 @@
     .registers 5
 
     .prologue
-    .line 496
+    .line 528
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 497
+    .line 529
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -59,10 +59,10 @@
 
     move-result-object v0
 
-    .line 498
+    .line 530
     if-eqz v0, :cond_16
 
-    .line 499
+    .line 531
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/ClientSort$Open;->et:Landroid/widget/EditText;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/ClientSort$Open;->owner:Ljava/lang/Object;
@@ -71,7 +71,7 @@
 
     invoke-static {v0, v1, v2, p1}, Lcom/isaigu/gymapp/wearable/ClientSort;->sheet(Landroid/app/Activity;Landroid/widget/EditText;Ljava/lang/Object;Landroid/widget/TextView;)V
 
-    .line 501
+    .line 533
     :cond_16
     return-void
 .end method

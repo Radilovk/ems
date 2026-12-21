@@ -832,6 +832,22 @@ public final class XemsLicenseClient {
         }
     }
 
+    /** A guest's weigh-in (no client): the page + the numbers → POST /v1/guest/report → the page's link (/g/<id>). */
+    public static String postGuest(Context c, long t, String html, String dataJson) throws Exception {
+        String token = XemsLicense.token();
+        if (!serverConfigured() || token == null || token.length() == 0) {
+            throw new IllegalStateException("no license server");
+        }
+        String body = "{" + common(c) + ",\"token\":" + XemsLicenseToken.quote(token) + ",\"t\":" + t
+                + ",\"html\":" + XemsLicenseToken.quote(html) + ",\"data\":" + dataJson + "}";
+        Map<String, Object> r = XemsLicenseToken.parseFlat(http("POST", "/v1/guest/report", body));
+        Object u = r.get("url");
+        if (!Boolean.TRUE.equals(r.get("ok")) || !(u instanceof String) || !((String) u).startsWith("https://")) {
+            throw new Exception("guest: " + r.get("error"));
+        }
+        return (String) u;
+    }
+
     // ================================================================ plumbing
 
     /** Fields every request carries (the server's input data). */

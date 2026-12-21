@@ -147,6 +147,8 @@ WEARABLE_JAVA=(
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/scale/ScaleModel.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/scale/ScaleDetail.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/scale/ScaleAnalysis.java"
+  "${JAVA_SRC}/com/isaigu/gymapp/wearable/scale/QrCode.java"
+  "${JAVA_SRC}/com/isaigu/gymapp/wearable/scale/GuestWeigh.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/scale/ScaleSession.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/scale/ScaleStage.java"
   "${JAVA_SRC}/com/isaigu/gymapp/wearable/scale/ScaleSources.java"

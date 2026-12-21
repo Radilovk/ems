@@ -28,6 +28,8 @@ export function cleanGuestData(d) {
   const m = d.m;
   if (!m || typeof m !== 'object' || !(Number(m.w) >= 25 && Number(m.w) <= 300)) return null;
   const out = { male: d.male === true, age, h, goal: GOALS.includes(d.goal) ? d.goal : '', m };
+  // the studio the tablet stands in (typed once on it): one license can serve tablets in several studios
+  if (typeof d.studio === 'string' && /^[a-z0-9-]{2,40}$/.test(d.studio)) out.studio = d.studio;
   return JSON.stringify(out).length <= GUEST_DATA_MAX ? out : null;
 }
 

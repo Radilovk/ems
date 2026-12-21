@@ -22,6 +22,8 @@ test('guest data: who, the goal and the weigh-in; nonsense refused; an unknown g
   assert.equal(cleanGuestData({ ...data, age: 7 }), null);
   assert.equal(cleanGuestData({ ...data, m: { w: 3 } }), null);
   assert.equal(cleanGuestData({ ...data, goal: '<x>' }).goal, '');
+  assert.equal(cleanGuestData({ ...data, studio: 'ergoline' }).studio, 'ergoline');   // the tablet's studio
+  assert.equal(cleanGuestData({ ...data, studio: 'Ergo line!' }).studio, undefined);
   assert.equal(cleanGuestData({ ...data, m: { w: 70, x: 'y'.repeat(9000) } }), null);
 });
 

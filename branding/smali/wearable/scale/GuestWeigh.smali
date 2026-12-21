@@ -18,6 +18,7 @@
         Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Pick;,
         Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Step;,
         Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Sex;,
+        Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Change;,
         Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Ask;,
         Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Open;
     }
@@ -32,6 +33,8 @@
 .field static final GOAL_EN:[Ljava/lang/String;
 
 .field static final ID:J = -0x8L
+
+.field static final PREFS:Ljava/lang/String; = "xems_guest"
 
 
 # direct methods
@@ -49,7 +52,7 @@
 
     const/4 v3, 0x0
 
-    .line 40
+    .line 43
     const/16 v0, 0xa
 
     new-array v0, v0, [Ljava/lang/String;
@@ -106,7 +109,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh;->GOALS:[Ljava/lang/String;
 
-    .line 41
+    .line 44
     const/16 v0, 0xa
 
     new-array v0, v0, [Ljava/lang/String;
@@ -163,7 +166,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh;->GOAL_BG:[Ljava/lang/String;
 
-    .line 43
+    .line 46
     const/16 v0, 0xa
 
     new-array v0, v0, [Ljava/lang/String;
@@ -227,7 +230,7 @@
     .registers 1
 
     .prologue
-    .line 36
+    .line 39
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -239,7 +242,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 444
+    .line 511
     array-length v5, p0
 
     add-int/lit8 v0, v5, 0x8
@@ -254,25 +257,25 @@
 
     mul-int v7, v0, v6
 
-    .line 445
+    .line 512
     mul-int v0, v7, v7
 
     new-array v8, v0, [I
 
     move v0, v1
 
-    .line 446
+    .line 513
     :goto_12
     array-length v2, v8
 
     if-ge v0, v2, :cond_1b
 
-    .line 447
+    .line 514
     const/4 v2, -0x1
 
     aput v2, v8, v0
 
-    .line 446
+    .line 513
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_12
@@ -280,17 +283,17 @@
     :cond_1b
     move v4, v1
 
-    .line 449
+    .line 516
     :goto_1c
     if-ge v4, v5, :cond_4b
 
     move v3, v1
 
-    .line 450
+    .line 517
     :goto_1f
     if-ge v3, v5, :cond_47
 
-    .line 451
+    .line 518
     aget-object v0, p0, v4
 
     aget-boolean v0, v0, v3
@@ -299,11 +302,11 @@
 
     move v2, v1
 
-    .line 452
+    .line 519
     :goto_28
     if-ge v2, v6, :cond_43
 
-    .line 453
+    .line 520
     add-int/lit8 v0, v4, 0x4
 
     mul-int/2addr v0, v6
@@ -320,23 +323,23 @@
 
     move v0, v1
 
-    .line 454
+    .line 521
     :goto_34
     if-ge v0, v6, :cond_3f
 
-    .line 455
+    .line 522
     add-int v10, v9, v0
 
     const/high16 v11, -0x1000000
 
     aput v11, v8, v10
 
-    .line 454
+    .line 521
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_34
 
-    .line 452
+    .line 519
     :cond_3f
     add-int/lit8 v0, v2, 0x1
 
@@ -344,7 +347,7 @@
 
     goto :goto_28
 
-    .line 450
+    .line 517
     :cond_43
     add-int/lit8 v0, v3, 0x1
 
@@ -352,7 +355,7 @@
 
     goto :goto_1f
 
-    .line 449
+    .line 516
     :cond_47
     add-int/lit8 v0, v4, 0x1
 
@@ -360,7 +363,7 @@
 
     goto :goto_1c
 
-    .line 461
+    .line 528
     :cond_4b
     sget-object v0, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
@@ -371,11 +374,64 @@
     return-object v0
 .end method
 
+.method static setStudio(Landroid/content/Context;Ljava/lang/String;)V
+    .registers 4
+
+    .prologue
+    .line 62
+    const-string v0, "xems_guest"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    .line 63
+    const-string v1, "studio"
+
+    invoke-interface {v0, v1, p1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    .line 64
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    .line 65
+    return-void
+.end method
+
+.method static studio(Landroid/content/Context;)Ljava/lang/String;
+    .registers 4
+
+    .prologue
+    .line 58
+    const-string v0, "xems_guest"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    const-string v1, "studio"
+
+    const-string v2, ""
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
 .method static tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
     .prologue
-    .line 47
+    .line 50
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/widget/XemsLang;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0

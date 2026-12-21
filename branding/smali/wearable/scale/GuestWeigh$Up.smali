@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 322
+    .line 385
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 323
+    .line 386
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Up;->s:Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;
 
-    .line 324
+    .line 387
     return-void
 .end method
 
@@ -44,14 +44,14 @@
     .prologue
     const/4 v8, 0x0
 
-    .line 328
-    .line 330
+    .line 391
+    .line 393
     :try_start_1
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Up;->s:Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;
 
     iget-object v9, v0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->d:Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Done;
 
-    .line 331
+    .line 394
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Up;->s:Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
@@ -62,10 +62,10 @@
 
     move-result-object v1
 
-    .line 332
+    .line 395
     const/4 v0, -0x1
 
-    .line 333
+    .line 396
     invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
 
     move-result v2
@@ -73,14 +73,14 @@
     add-int/lit8 v2, v2, -0x1
 
     :goto_16
-    if-ltz v2, :cond_c4
+    if-ltz v2, :cond_d8
 
-    .line 334
+    .line 397
     invoke-virtual {v1, v2}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v3
 
-    .line 335
+    .line 398
     if-eqz v3, :cond_63
 
     const-string v4, "fat"
@@ -91,11 +91,11 @@
 
     if-eqz v3, :cond_63
 
-    .line 340
+    .line 403
     :goto_26
     if-gez v2, :cond_66
 
-    .line 341
+    .line 404
     new-instance v0, Ljava/lang/IllegalStateException;
 
     const-string v1, "no weigh-in"
@@ -106,18 +106,18 @@
     :try_end_30
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_30} :catch_30
 
-    .line 348
+    .line 415
     :catch_30
     move-exception v0
 
     move-object v1, v0
 
-    .line 349
+    .line 416
     invoke-static {v1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 350
+    .line 417
     const-string v2, "scale"
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -142,7 +142,7 @@
 
     move-object v1, v8
 
-    .line 352
+    .line 419
     :goto_4f
     new-instance v2, Landroid/os/Handler;
 
@@ -160,16 +160,16 @@
 
     invoke-virtual {v2, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 353
+    .line 420
     return-void
 
-    .line 333
+    .line 396
     :cond_63
     add-int/lit8 v2, v2, -0x1
 
     goto :goto_16
 
-    .line 343
+    .line 406
     :cond_66
     :try_start_66
     const-string v0, ""
@@ -192,12 +192,12 @@
 
     move-result-object v0
 
-    .line 344
+    .line 407
     new-instance v3, Lorg/json/JSONObject;
 
     invoke-direct {v3}, Lorg/json/JSONObject;-><init>()V
 
-    .line 345
+    .line 408
     const-string v4, "male"
 
     iget-boolean v5, v9, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Done;->male:Z
@@ -238,14 +238,36 @@
 
     iget v9, v9, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Done;->height:I
 
-    .line 346
+    .line 409
     invoke-static {v1, v2, v6, v7, v9}, Lcom/isaigu/gymapp/wearable/scale/ScaleUploader;->item(Lorg/json/JSONArray;IZII)Lorg/json/JSONObject;
 
     move-result-object v6
 
     invoke-virtual {v4, v5, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 347
+    .line 410
+    iget-object v4, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Up;->s:Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;
+
+    iget-object v4, v4, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
+
+    invoke-static {v4}, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh;->studio(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 411
+    invoke-virtual {v4}, Ljava/lang/String;->length()I
+
+    move-result v5
+
+    if-lez v5, :cond_bf
+
+    .line 412
+    const-string v5, "studio"
+
+    invoke-virtual {v3, v5, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 414
+    :cond_bf
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Up;->s:Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;
 
     iget-object v4, v4, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
@@ -265,17 +287,17 @@
     move-result-object v1
 
     invoke-static {v4, v6, v7, v0, v1}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->postGuest(Landroid/content/Context;JLjava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    :try_end_c1
-    .catch Ljava/lang/Throwable; {:try_start_66 .. :try_end_c1} :catch_30
+    :try_end_d4
+    .catch Ljava/lang/Throwable; {:try_start_66 .. :try_end_d4} :catch_30
 
     move-result-object v1
 
     move-object v0, v8
 
-    .line 351
-    goto :goto_4f
+    .line 418
+    goto/16 :goto_4f
 
-    :cond_c4
+    :cond_d8
     move v2, v0
 
     goto/16 :goto_26

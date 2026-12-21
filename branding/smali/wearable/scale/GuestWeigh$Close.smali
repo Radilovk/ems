@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 417
+    .line 484
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 418
+    .line 485
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Close;->s:Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;
 
-    .line 419
+    .line 486
     return-void
 .end method
 
@@ -42,10 +42,10 @@
     .registers 3
 
     .prologue
-    .line 423
+    .line 490
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 424
+    .line 491
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Close;->s:Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
@@ -54,6 +54,6 @@
 
     invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
 
-    .line 425
+    .line 492
     return-void
 .end method

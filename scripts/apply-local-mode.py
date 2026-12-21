@@ -81,7 +81,8 @@ LICENSE_HOOK = (
 
 
 def install_smali() -> None:
-    files = sorted(SRC.glob("XemsLocal*.smali")) + sorted(SRC.glob("XemsClientSync*.smali"))
+    files = (sorted(SRC.glob("XemsLocal*.smali")) + sorted(SRC.glob("XemsClientSync*.smali"))
+             + sorted(SRC.glob("XemsSnapshot*.smali")))
     if not files:
         raise SystemExit("Missing branding/smali/widget/XemsLocal*.smali — run compile-xems-local-java.sh")
     DEST.mkdir(parents=True, exist_ok=True)

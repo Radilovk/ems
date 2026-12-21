@@ -32,6 +32,7 @@ import {
 import cardTemplate from '../../branding/report/client-card.html';
 import reportTemplate from '../../branding/report/session-report.html';
 import { renderReport } from './report.js';
+import { putPart, listSnaps, getPart, SNAP_PART_MAX } from './snapshot.js';
 import { putClients, pullClients, CLIENT_MAX_BYTES, CLIENTS_PUSH_MAX } from './clients.js';
 import {
   validMeasure, putMeasures, measuresJson, findBodyCard, MEASURE_MAX_BYTES, MEASURES_PUSH_MAX,
@@ -132,6 +133,10 @@ export default {
       if (path === '/v1/measures' && request.method === 'POST') {
         return handleMeasuresPut(request, env);
       }
+      // A tablet's whole data for another tablet of the studio (src/snapshot.js, docs/xems-tablet-transfer.md)
+      if (path === '/v1/snapshot/put' && request.method === 'POST') return handleSnapshot(request, env, 'put');
+      if (path === '/v1/snapshot/list' && request.method === 'POST') return handleSnapshot(request, env, 'list');
+      if (path === '/v1/snapshot/get' && request.method === 'POST') return handleSnapshot(request, env, 'get');
       if (path === '/v1/measures/report' && request.method === 'POST') {
         return handleReportPut(request, env);
       }
@@ -902,6 +907,38 @@ async function handleSessionPut(request, env) {
     try { await caches.default.delete(new Request(`${base}/v1/history/${card.id}`)); } catch { /* no cache API */ }
   }
   return json({ ok: true });
+}
+
+/**
+ * POST /v1/snapshot/put  {token, device_id, part, parts, sha, clients, app_version, data} → {ok, done}
+ * POST /v1/snapshot/list {token, device_id} → {ok, items:[{device, mine, model, created_at, size, clients}]}
+ * POST /v1/snapshot/get  {token, device_id, from, part} → {ok, parts, sha, size, data}
+ * Any active tablet of the licence; the snapshots never leave it.
+ */
+async function handleSnapshot(request, env, op) {
+  const body = await readJsonBody(request, SNAP_PART_MAX + 4096);
+  if (!body) return err('unknown', 'Invalid JSON body');
+  const deviceId = normDevice(body.device_id);
+  const tokenBody = parseTokenBody(body.token);
+  const licId = tokenBody?.lic;
+  if (!licId || !deviceId || normDevice(tokenBody.dev) !== deviceId) return err('unknown', 'Invalid token');
+  if (!(await verifyToken(env.LICENSE_PRIVATE_KEY, body.token))) return err('unknown', 'Invalid token');
+  if (!allowHit(`snap:dev:${deviceId}`, 240, 60, now())) {
+    return json({ ok: false, error: 'rate_limit', message: 'Too many requests' }, 429);
+  }
+  const lic = await env.DB.prepare('SELECT * FROM licenses WHERE id = ?').bind(licId).first();
+  if (!lic || lic.status === 'disabled' || lic.status === 'revoked') return err('revoked', 'License revoked');
+  if (lic.expires_at && lic.expires_at < now()) return err('expired', 'License expired');
+  const act = await env.DB.prepare(
+    'SELECT status FROM activations WHERE license_id = ? AND device_id = ?',
+  ).bind(licId, deviceId).first();
+  if (!act || act.status !== 'active') return err('revoked', 'Device removed');
+  let r;
+  if (op === 'put') r = await putPart(env.DB, licId, deviceId, body, now());
+  else if (op === 'list') r = { ok: true, items: await listSnaps(env.DB, licId, deviceId) };
+  else r = await getPart(env.DB, licId, normDevice(body.from), body.part);
+  if (r.error) return err(r.error === 'not_found' ? 'not_found' : 'bad_request', r.error);
+  return json(r);
 }
 
 /** POST {token, device_id, client_key, items:[weigh-in…]} → {ok, n}. The client's scale measurements. */

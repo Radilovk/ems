@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 351
+    .line 357
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 352
+    .line 358
     iput-object p1, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$AutoDone;->a:Landroid/app/Activity;
 
-    .line 353
+    .line 359
     return-void
 .end method
 
@@ -44,21 +44,21 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 357
+    .line 363
     if-eqz p2, :cond_4
 
-    .line 378
+    .line 384
     :cond_3
     :goto_3
     return-void
 
-    .line 360
+    .line 366
     :cond_4
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->prefs()Landroid/content/SharedPreferences;
 
     move-result-object v0
 
-    .line 361
+    .line 367
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v1
@@ -75,26 +75,26 @@
 
     invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 362
+    .line 368
     if-nez p1, :cond_1f
 
-    .line 363
+    .line 369
     # invokes: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->clearMandatory(Landroid/content/SharedPreferences;)V
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$600(Landroid/content/SharedPreferences;)V
 
     goto :goto_3
 
-    .line 366
+    .line 372
     :cond_1f
     iget-boolean v1, p1, Lcom/isaigu/gymapp/widget/XemsLicenseClient$Update;->mandatory:Z
 
     if-eqz v1, :cond_42
 
-    .line 367
+    .line 373
     # invokes: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->rememberMandatory(Landroid/content/SharedPreferences;Lcom/isaigu/gymapp/widget/XemsLicenseClient$Update;)V
     invoke-static {v0, p1}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$700(Landroid/content/SharedPreferences;Lcom/isaigu/gymapp/widget/XemsLicenseClient$Update;)V
 
-    .line 371
+    .line 377
     :goto_26
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$AutoDone;->a:Landroid/app/Activity;
 
@@ -104,7 +104,7 @@
 
     if-nez v1, :cond_3
 
-    .line 374
+    .line 380
     iget-boolean v1, p1, Lcom/isaigu/gymapp/widget/XemsLicenseClient$Update;->mandatory:Z
 
     if-nez v1, :cond_3c
@@ -119,7 +119,7 @@
 
     if-eq v0, v1, :cond_3
 
-    .line 377
+    .line 383
     :cond_3c
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$AutoDone;->a:Landroid/app/Activity;
 
@@ -127,7 +127,7 @@
 
     goto :goto_3
 
-    .line 369
+    .line 375
     :cond_42
     # invokes: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->clearMandatory(Landroid/content/SharedPreferences;)V
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$600(Landroid/content/SharedPreferences;)V

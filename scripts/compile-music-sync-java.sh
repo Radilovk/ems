@@ -46,6 +46,7 @@ mapfile -t JAVA_FILES < <(find "${JAVA_SRC}" -name '*.java' \
   ! -path '*/widget/XemsUsageLog.java' \
   ! -path '*/widget/XemsDwMode.java' \
   ! -path '*/widget/XemsLocal*.java' \
+  ! -path '*/widget/XemsSnapshot.java' \
   ! -path '*/widget/XemsClientSync.java' | sort)
 mapfile -t STUB_FILES < <(find "${JAVA_STUBS}" -name '*.java' | sort)
 

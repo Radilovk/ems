@@ -128,6 +128,30 @@ public final class XemsLocalSection {
         }
         card.addView(row, matchWrap(a, 0));
 
+        if (XemsLicense.token() != null && XemsLicense.token().length() > 0) {
+            // the whole tablet on the server, for another tablet of the studio (owner, 1.1.685: XemsSnapshot)
+            card.addView(text(a, "Всичко на сървъра", 15, true), matchWrap(a, 16));
+            String last = XemsSnapshot.lastLine(a);
+            TextView si = text(a, "Клиентите, историята, програмите и настройките се копират на сървъра сами. "
+                    + "Нов таблет с ключа на студиото ги взима с едно докосване. Последно копие: "
+                    + (last.length() > 0 ? last : "още няма") + ".", 12, false);
+            si.setTextColor(0xFFB0B0B0);
+            card.addView(si, matchWrap(a, 2));
+            LinearLayout sr = new LinearLayout(a);
+            sr.setOrientation(LinearLayout.HORIZONTAL);
+            Button upBtn = button(a, "Качи копие сега", 0xFF1E88E5);
+            upBtn.setOnClickListener(new SnapUp(a, root));
+            sr.addView(upBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            if (setup) {                               // replacing the tablet's data: the admin's setup only
+                Button take = button(a, "Вземи всичко от друг таблет на студиото", 0xFF00ACC1);
+                take.setOnClickListener(new SnapTake(a));
+                LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.6f);
+                tl.leftMargin = dp(a, 8);
+                sr.addView(take, tl);
+            }
+            card.addView(sr, matchWrap(a, 8));
+        }
+
         if (setup || XemsDwMode.visible(a)) {
             // Deep Wave on this tablet, one tap (owner, 1.1.683): the studio's Deep Wave tablet is set here, and every
             // suit it connects is allowed at once — nothing to do on the server
@@ -244,6 +268,39 @@ public final class XemsLocalSection {
             if (XemsLocalStore.isAdminSession()) XemsLocalStore.finishSetup();
             XemsDwMode.set(a, XemsDwMode.ONLY);
             attach(a, root);
+        }
+    }
+
+    static final class SnapUp implements View.OnClickListener, Runnable {
+        private final Activity a;
+        private final View root;
+
+        SnapUp(Activity a, View root) {
+            this.a = a;
+            this.root = root;
+        }
+
+        @Override
+        public void onClick(View v) {
+            XemsSnapshot.now(a, this);
+        }
+
+        @Override
+        public void run() {
+            build(a, root);                             // the "last copy" line
+        }
+    }
+
+    static final class SnapTake implements View.OnClickListener {
+        private final Activity a;
+
+        SnapTake(Activity a) {
+            this.a = a;
+        }
+
+        @Override
+        public void onClick(View v) {
+            XemsSnapshot.pick(a);
         }
     }
 

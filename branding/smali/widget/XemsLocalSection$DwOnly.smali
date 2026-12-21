@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 237
+    .line 261
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 238
+    .line 262
     iput-object p1, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$DwOnly;->a:Landroid/app/Activity;
 
-    .line 239
+    .line 263
     iput-object p2, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$DwOnly;->root:Landroid/view/View;
 
-    .line 240
+    .line 264
     return-void
 .end method
 
@@ -47,7 +47,7 @@
     .registers 5
 
     .prologue
-    .line 244
+    .line 268
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->isAdminSession()Z
 
     move-result v0
@@ -56,7 +56,7 @@
 
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->finishSetup()V
 
-    .line 245
+    .line 269
     :cond_9
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$DwOnly;->a:Landroid/app/Activity;
 
@@ -64,13 +64,13 @@
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/widget/XemsDwMode;->set(Landroid/content/Context;I)V
 
-    .line 246
+    .line 270
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$DwOnly;->a:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$DwOnly;->root:Landroid/view/View;
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->attach(Landroid/app/Activity;Landroid/view/View;)V
 
-    .line 247
+    .line 271
     return-void
 .end method

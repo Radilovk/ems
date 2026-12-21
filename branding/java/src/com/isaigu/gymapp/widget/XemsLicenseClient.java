@@ -139,6 +139,12 @@ public final class XemsLicenseClient {
                         saveLatest(r.get("app_latest"));
                         XemsUsageLog.onRefresh(c, r.get("reporting"));
                         XemsDwMode.onRefresh(c, r.get("deepwave"));
+                        try {
+                            // the whole tablet on the server when something changed (XemsSnapshot, compiled apart)
+                            Class.forName("com.isaigu.gymapp.widget.XemsSnapshot").getMethod("auto", Context.class)
+                                    .invoke(null, c);
+                        } catch (Throwable ignored) {
+                        }
                     } else if ("revoked".equals(r.get("error")) || "unknown".equals(r.get("error"))) {
                         XemsLicense.revoke();
                     } else {

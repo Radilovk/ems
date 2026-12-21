@@ -243,3 +243,4 @@ signature = ECDSA P-256, SHA-256, DER; подписва се ASCII низът ba
 - `POST /v1/vr/hello {id, model, serial, agent}` → `{ok, key}`; `POST /v1/vr/usage {id, key, rows:[{kind, id, end, pkg?, label?}], covered, gap?, agent}` → `{ok, stored}` — отчетчикът на очилата.
 - `GET /v1/usage/studio?studio=<код>&from=YYYY-MM-DD&to=YYYY-MM-DD` + `Authorization: Bearer <кодът за отчета на студиото>` (8 знака, прави го сървърът, вижда се в админа; 20 грешни за час → затворено за часа) → `{ok, usage, vr}` — за админа на студиото (aidiet), до 93 дни.
 - Админ: `GET /admin/api/usage[.csv]`, `GET /admin/api/vr[.csv]`, `GET /admin/api/vr/headsets`, `POST /admin/api/vr/headsets/<id> {license_id, label}`, `POST /admin/api/activations/<lic>/<dev>/reporting {on}`.
+- `POST /v1/snapshot/put|list|get` — the whole tablet for another tablet of the licence (`docs/xems-tablet-transfer.md`).

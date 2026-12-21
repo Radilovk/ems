@@ -30,19 +30,19 @@
     .registers 4
 
     .prologue
-    .line 209
+    .line 233
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 210
+    .line 234
     iput-object p1, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$DwPick;->a:Landroid/app/Activity;
 
-    .line 211
+    .line 235
     iput-object p2, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$DwPick;->root:Landroid/view/View;
 
-    .line 212
+    .line 236
     iput p3, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$DwPick;->mode:I
 
-    .line 213
+    .line 237
     return-void
 .end method
 
@@ -54,7 +54,7 @@
     .prologue
     const/4 v1, 0x2
 
-    .line 217
+    .line 241
     iget v0, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$DwPick;->mode:I
 
     if-ne v0, v1, :cond_d
@@ -67,7 +67,7 @@
 
     if-ne v0, v1, :cond_1c
 
-    .line 218
+    .line 242
     :cond_d
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$DwPick;->a:Landroid/app/Activity;
 
@@ -75,7 +75,7 @@
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/widget/XemsDwMode;->set(Landroid/content/Context;I)V
 
-    .line 219
+    .line 243
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$DwPick;->a:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$DwPick;->root:Landroid/view/View;
@@ -83,11 +83,11 @@
     # invokes: Lcom/isaigu/gymapp/widget/XemsLocalSection;->build(Landroid/app/Activity;Landroid/view/View;)V
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->access$400(Landroid/app/Activity;Landroid/view/View;)V
 
-    .line 230
+    .line 254
     :goto_1b
     return-void
 
-    .line 223
+    .line 247
     :cond_1c
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
@@ -97,14 +97,14 @@
 
     const-string v1, "\u0422\u0430\u0431\u043b\u0435\u0442 \u0441\u0430\u043c\u043e \u0437\u0430 Deep Wave?"
 
-    .line 224
+    .line 248
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
     const-string v1, "\u041e\u0442\u0432\u0430\u0440\u044f \u0441\u0435 \u043d\u0430\u043f\u0440\u0430\u0432\u043e Deep Wave, \u0434\u0440\u0443\u0433\u0438\u0442\u0435 \u0440\u0435\u0436\u0438\u043c\u0438 \u0441\u0435 \u0441\u043a\u0440\u0438\u0432\u0430\u0442. \u041a\u043e\u0441\u0442\u044e\u043c\u044a\u0442, \u043a\u043e\u0439\u0442\u043e \u0441\u0432\u044a\u0440\u0436\u0435\u0448, \u0441\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0430\u0432\u0430 \u0441\u0430\u043c. \u0426\u0435\u043b\u0438\u044f\u0442 \u0442\u0430\u0431\u043b\u0435\u0442 \u2014 \u0441\u044a\u0441 \u0437\u0430\u0434\u044a\u0440\u0436\u0430\u043d\u0435 \u043d\u0430 \u043b\u043e\u0433\u043e\u0442\u043e Deep Wave 5 \u0441\u0435\u043a\u0443\u043d\u0434\u0438."
 
-    .line 225
+    .line 249
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
@@ -119,7 +119,7 @@
 
     invoke-direct {v2, v3, v4}, Lcom/isaigu/gymapp/widget/XemsLocalSection$DwOnly;-><init>(Landroid/app/Activity;Landroid/view/View;)V
 
-    .line 227
+    .line 251
     invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
@@ -128,12 +128,12 @@
 
     const/4 v2, 0x0
 
-    .line 228
+    .line 252
     invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
-    .line 229
+    .line 253
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     goto :goto_1b

@@ -42,10 +42,10 @@
 
 # virtual methods
 .method public run()V
-    .registers 5
+    .registers 7
 
     .prologue
-    const/4 v3, 0x0
+    const/4 v5, 0x0
 
     .line 133
     :try_start_1
@@ -123,7 +123,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_99
+    if-eqz v1, :cond_b9
 
     const-string v1, "token"
 
@@ -131,7 +131,7 @@
 
     move-result-object v1
 
-    if-eqz v1, :cond_99
+    if-eqz v1, :cond_b9
 
     .line 136
     const/4 v1, 0x0
@@ -199,21 +199,63 @@
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsDwMode;->onRefresh(Landroid/content/Context;Ljava/lang/Object;)V
     :try_end_95
-    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_95} :catch_b9
-    .catchall {:try_start_1 .. :try_end_95} :catchall_c2
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_95} :catch_d9
+    .catchall {:try_start_1 .. :try_end_95} :catchall_e2
 
-    .line 150
-    :goto_95
+    .line 144
+    :try_start_95
+    const-string v0, "com.isaigu.gymapp.widget.XemsSnapshot"
+
+    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v0
+
+    const-string v1, "auto"
+
+    const/4 v2, 0x1
+
+    new-array v2, v2, [Ljava/lang/Class;
+
+    const/4 v3, 0x0
+
+    const-class v4, Landroid/content/Context;
+
+    aput-object v4, v2, v3
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x1
+
+    new-array v2, v2, [Ljava/lang/Object;
+
+    const/4 v3, 0x0
+
+    iget-object v4, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$2;->val$c:Landroid/content/Context;
+
+    aput-object v4, v2, v3
+
+    .line 145
+    invoke-virtual {v0, v1, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_b5
+    .catch Ljava/lang/Throwable; {:try_start_95 .. :try_end_b5} :catch_e7
+    .catchall {:try_start_95 .. :try_end_b5} :catchall_e2
+
+    .line 156
+    :goto_b5
     # setter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->refreshing:Z
-    invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$102(Z)Z
+    invoke-static {v5}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$102(Z)Z
 
-    .line 152
-    :goto_98
+    .line 158
+    :goto_b8
     return-void
 
-    .line 142
-    :cond_99
-    :try_start_99
+    .line 148
+    :cond_b9
+    :try_start_b9
     const-string v1, "revoked"
 
     const-string v2, "error"
@@ -226,7 +268,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_b5
+    if-nez v1, :cond_d5
 
     const-string v1, "unknown"
 
@@ -240,44 +282,50 @@
 
     move-result v0
 
-    if-eqz v0, :cond_be
+    if-eqz v0, :cond_de
 
-    .line 143
-    :cond_b5
+    .line 149
+    :cond_d5
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->revoke()V
-    :try_end_b8
-    .catch Ljava/lang/Throwable; {:try_start_99 .. :try_end_b8} :catch_b9
-    .catchall {:try_start_99 .. :try_end_b8} :catchall_c2
+    :try_end_d8
+    .catch Ljava/lang/Throwable; {:try_start_b9 .. :try_end_d8} :catch_d9
+    .catchall {:try_start_b9 .. :try_end_d8} :catchall_e2
 
-    goto :goto_95
+    goto :goto_b5
 
-    .line 147
-    :catch_b9
+    .line 153
+    :catch_d9
     move-exception v0
 
-    .line 150
+    .line 156
     # setter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->refreshing:Z
-    invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$102(Z)Z
+    invoke-static {v5}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$102(Z)Z
 
-    goto :goto_98
-
-    .line 145
-    :cond_be
-    :try_start_be
-    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->markChecked()V
-    :try_end_c1
-    .catch Ljava/lang/Throwable; {:try_start_be .. :try_end_c1} :catch_b9
-    .catchall {:try_start_be .. :try_end_c1} :catchall_c2
-
-    goto :goto_95
-
-    .line 150
-    :catchall_c2
-    move-exception v0
-
-    # setter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->refreshing:Z
-    invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$102(Z)Z
+    goto :goto_b8
 
     .line 151
+    :cond_de
+    :try_start_de
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->markChecked()V
+    :try_end_e1
+    .catch Ljava/lang/Throwable; {:try_start_de .. :try_end_e1} :catch_d9
+    .catchall {:try_start_de .. :try_end_e1} :catchall_e2
+
+    goto :goto_b5
+
+    .line 156
+    :catchall_e2
+    move-exception v0
+
+    # setter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->refreshing:Z
+    invoke-static {v5}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$102(Z)Z
+
+    .line 157
     throw v0
+
+    .line 146
+    :catch_e7
+    move-exception v0
+
+    goto :goto_b5
 .end method

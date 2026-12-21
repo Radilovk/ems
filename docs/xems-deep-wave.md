@@ -335,6 +335,7 @@ license refresh (`deepwave`), kept on the tablet by `widget/XemsDwMode` (prefs `
 | 0 | — | no Deep Wave anywhere (every tablet by default) |
 | 1 | В менюто | Deep Wave in the menu / bar (the owner's tablet) |
 | 2 | Само Deep Wave | the studio's Deep Wave tablet (Ergoline) — see below |
+| 3 | Студио | the studio's tablet by the studio code (1.1.685) — Клиенти · Deep Wave · Настройки, see below |
 
 Either value 1 / 2 also lets the tablet drive a bodytech suit without the admin's setup (`SuitStandard.bodytech()` =
 setup **or** Deep Wave given; used by `BtBridge.isBodytech / isBodytechMac`, `BtSettingsSection`). The suit itself must
@@ -353,6 +354,17 @@ still be allowed on the license by MAC (admin → Ключове → Управ�
 4. Deep Wave has no ✕; back / «Затвори» never close it — a finished page goes to the first step («Следващ клиент»).
 5. The owner's way out: hold the Deep Wave logo **5 s** → «Сервизен режим» — the whole app (settings, Костюм
    bodytech, clients) until the app restarts (`XemsDwMode.service`, memory only). Not during a running session.
+
+**Студио (3) — a tablet activated with the studio code** (e.g. `ergoline` in „Потребителски ключ“, 1.1.685):
+- the server's join (`server/src/studiojoin.js`) gives the row `deepwave = 3` (an active row with none gets it too;
+  the owner's choice in Таблети stays) and sends `deepwave` in the activate answer — `XemsLicenseClient.activate`
+  applies it at once, not at the next daily refresh;
+- the bar is fixed: **Клиенти** (the scale «⚖ Гост», body analysis) · **Deep Wave** · **Настройки** — no menu, no
+  other modes (`XemsNav.dwStudio`); the app opens into Deep Wave with Клиенти behind it; Deep Wave has its ✕ and
+  «Затвори», both go to Клиенти (`XemsNav.goClients`); «Към Тренировка ›» works as in 2 (the suit, then back);
+- every suit it connects is allowed at once (`XemsLocalStore.pairsAny`), bodytech included (`visible` ≥ 1): no MAC
+  on the license is needed; the tablet's Demo is hidden; Settings → «Таблет и данни» has the 4th choice «Студио».
+Older apps (≤ 1.1.684) read 3 as «no Deep Wave»: the studio's tablet needs 1.1.685.
 
 ## Left / right legs and calves (owner, 1.1.682)
 

@@ -448,7 +448,7 @@ async function handleRefresh(request, env) {
     ok: true, token: newToken, phase: phaseAfter(act, body),
     studio: await ensureStudioCode(env, lic), app_latest: await latestFor(env, body.app_code),
     reporting: act.reporting ? 1 : 0,
-    deepwave: act.deepwave === 1 || act.deepwave === 2 ? act.deepwave : 0,
+    deepwave: act.deepwave >= 1 && act.deepwave <= 3 ? act.deepwave : 0,
   });
 }
 
@@ -1688,10 +1688,10 @@ async function adminApi(request, env, path) {
   if (route.match(/^activations\/[^/]+\/[^/]+\/deepwave$/) && request.method === 'POST') {
     const [, licId, deviceId] = route.split('/');
     const b = (await readJsonBody(request)) || {};
-    const mode = b.mode === 1 || b.mode === 2 ? b.mode : 0;
+    const mode = b.mode === 1 || b.mode === 2 || b.mode === 3 ? b.mode : 0;
     await env.DB.prepare('UPDATE activations SET deepwave = ? WHERE license_id = ? AND device_id = ?')
       .bind(mode, licId, deviceId).run();
-    await audit(env, 'deepwave_' + ['off', 'menu', 'only'][mode], licId, deviceId, null);
+    await audit(env, 'deepwave_' + ['off', 'menu', 'only', 'studio'][mode], licId, deviceId, null);
     return json({ ok: true, mode });
   }
 

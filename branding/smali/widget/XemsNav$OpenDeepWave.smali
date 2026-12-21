@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 229
+    .line 241
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 230
+    .line 242
     iput-object p1, p0, Lcom/isaigu/gymapp/widget/XemsNav$OpenDeepWave;->a:Landroid/app/Activity;
 
-    .line 231
+    .line 243
     return-void
 .end method
 
@@ -42,8 +42,8 @@
     .registers 2
 
     .prologue
-    .line 235
-    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->dwOnly()Z
+    .line 247
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->dwFixed()Z
 
     move-result v0
 
@@ -57,12 +57,12 @@
 
     if-nez v0, :cond_13
 
-    .line 236
+    .line 248
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsNav$OpenDeepWave;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->open(Landroid/app/Activity;)V
 
-    .line 238
+    .line 250
     :cond_13
     return-void
 .end method

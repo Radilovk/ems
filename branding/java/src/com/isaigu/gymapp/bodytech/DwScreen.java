@@ -73,8 +73,8 @@ public final class DwScreen {
             BtSettings.load(a);
             current = new DwScreen(a);
             current.show();
-            if (com.isaigu.gymapp.widget.XemsDwMode.only(a)) {
-                // the studio's Deep Wave tablet never opens the client list: bring in the studio's clients here
+            if (com.isaigu.gymapp.widget.XemsDwMode.focused(a)) {
+                // the studio's Deep Wave tablet: bring in the studio's clients here: bring in the studio's clients here
                 try {
                     Class.forName("com.isaigu.gymapp.widget.XemsClientSync").getMethod("poke").invoke(null);
                 } catch (Throwable ignored) {
@@ -88,6 +88,11 @@ public final class DwScreen {
     /** The studio's Deep Wave tablet (admin: «Само Deep Wave»), not in the owner's service. */
     boolean kiosk() {
         return com.isaigu.gymapp.widget.XemsDwMode.only(a);
+    }
+
+    /** The Deep Wave tablet of a studio, kiosk or the studio's (Клиенти · Deep Wave · Настройки). */
+    boolean focused() {
+        return com.isaigu.gymapp.widget.XemsDwMode.focused(a);
     }
 
     /** A Deep Wave session runs (or is paused) — the menu row says so. */
@@ -249,6 +254,8 @@ public final class DwScreen {
             return;
         }
         close();
+        // the studio's tablet: behind Deep Wave is its client list (owner, 1.1.685)
+        if (com.isaigu.gymapp.widget.XemsDwMode.studio(a)) com.isaigu.gymapp.widget.XemsNav.goClients();
     }
 
     /** The owner held the logo {@link LogoHold#MS}: the whole app until it restarts (setup, settings). */
@@ -285,7 +292,7 @@ public final class DwScreen {
 
         @Override
         public void run() {
-            if (s.closed || !s.kiosk() || (s.d != null && s.d.isShowing()) || --left < 0) return;
+            if (s.closed || !s.focused() || (s.d != null && s.d.isShowing()) || --left < 0) return;
             if (BtBridge.connectedMac(null, null) != null) {
                 s.main.postDelayed(new Reshow(s), 1500L);       // the row settles first (the program written)
                 return;
@@ -303,7 +310,7 @@ public final class DwScreen {
 
         @Override
         public void run() {
-            if (!s.closed && s.kiosk()) s.reshow(s.a);
+            if (!s.closed && s.focused()) s.reshow(s.a);
         }
     }
 
@@ -718,7 +725,7 @@ public final class DwScreen {
             if (dm != null && dm.trainUsers != null) out.addAll(dm.trainUsers);
             // the studio's Deep Wave tablet: its clients only — the tablet's own Demo (id −1) is not one of them
             android.content.Context c = BtBridge.app();
-            if (c != null && com.isaigu.gymapp.widget.XemsDwMode.only(c)) {
+            if (c != null && com.isaigu.gymapp.widget.XemsDwMode.focused(c)) {
                 for (int i = out.size() - 1; i >= 0; i--) {
                     if (out.get(i) == null || out.get(i).id < 0) out.remove(i);
                 }
@@ -1743,7 +1750,7 @@ public final class DwScreen {
                 } catch (Throwable t) {
                     XemsGuard.report("DwScreen.training", t);
                 }
-                if (kiosk()) watchSuit();
+                if (focused()) watchSuit();
                 break;
             case A_FEEL:
                 feel(arg);

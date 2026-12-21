@@ -31,7 +31,7 @@
     .registers 1
 
     .prologue
-    .line 271
+    .line 273
     const/16 v0, 0xd
 
     new-array v0, v0, [I
@@ -40,7 +40,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/widget/XemsLocalSection;->ARMS_PCT:[I
 
-    .line 272
+    .line 274
     const/16 v0, 0x8
 
     new-array v0, v0, [I
@@ -51,7 +51,7 @@
 
     return-void
 
-    .line 271
+    .line 273
     nop
 
     :array_14
@@ -71,7 +71,7 @@
         0x64
     .end array-data
 
-    .line 272
+    .line 274
     :array_32
     .array-data 4
         0x14
@@ -153,14 +153,14 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 275
+    .line 277
     if-nez p2, :cond_33
 
     sget-object v0, Lcom/isaigu/gymapp/widget/XemsLocalSection;->ARMS_PCT:[I
 
     move-object v3, v0
 
-    .line 276
+    .line 278
     :goto_6
     if-nez p2, :cond_37
 
@@ -168,7 +168,7 @@
 
     move-result v0
 
-    .line 277
+    .line 279
     :goto_c
     const/high16 v2, 0x42c80000    # 100.0f
 
@@ -184,13 +184,13 @@
 
     move v2, v1
 
-    .line 279
+    .line 281
     :goto_18
     array-length v5, v3
 
     if-ge v0, v5, :cond_3c
 
-    .line 280
+    .line 282
     aget v5, v3, v0
 
     int-to-float v5, v5
@@ -217,13 +217,13 @@
 
     move v2, v0
 
-    .line 279
+    .line 281
     :cond_30
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_18
 
-    .line 275
+    .line 277
     :cond_33
     sget-object v0, Lcom/isaigu/gymapp/widget/XemsLocalSection;->CALF_PCT:[I
 
@@ -231,7 +231,7 @@
 
     goto :goto_6
 
-    .line 276
+    .line 278
     :cond_37
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->calfDivider()F
 
@@ -239,7 +239,7 @@
 
     goto :goto_c
 
-    .line 284
+    .line 286
     :cond_3c
     if-nez p2, :cond_8c
 
@@ -268,7 +268,7 @@
 
     invoke-virtual {p1, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 285
+    .line 287
     const-string v0, ""
 
     const/16 v4, 0xd
@@ -277,27 +277,27 @@
 
     move-result-object v0
 
-    .line 286
+    .line 288
     const/4 v1, -0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 287
+    .line 289
     new-instance v1, Landroid/widget/SeekBar;
 
     invoke-direct {v1, p0}, Landroid/widget/SeekBar;-><init>(Landroid/content/Context;)V
 
-    .line 288
+    .line 290
     array-length v4, v3
 
     add-int/lit8 v4, v4, -0x1
 
     invoke-virtual {v1, v4}, Landroid/widget/SeekBar;->setMax(I)V
 
-    .line 289
+    .line 291
     invoke-virtual {v1, v2}, Landroid/widget/SeekBar;->setProgress(I)V
 
-    .line 290
+    .line 292
     const/4 v4, 0x4
 
     invoke-static {p0, v4}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->matchWrap(Landroid/app/Activity;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -306,7 +306,7 @@
 
     invoke-virtual {p1, v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 291
+    .line 293
     const/4 v4, 0x2
 
     invoke-static {p0, v4}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->matchWrap(Landroid/app/Activity;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -315,21 +315,21 @@
 
     invoke-virtual {p1, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 292
+    .line 294
     new-instance v4, Lcom/isaigu/gymapp/widget/XemsLocalSection$DivSlider;
 
     invoke-direct {v4, p2, v3, v0}, Lcom/isaigu/gymapp/widget/XemsLocalSection$DivSlider;-><init>(I[ILandroid/widget/TextView;)V
 
-    .line 293
+    .line 295
     invoke-virtual {v4, v2}, Lcom/isaigu/gymapp/widget/XemsLocalSection$DivSlider;->show(I)V
 
-    .line 294
+    .line 296
     invoke-virtual {v1, v4}, Landroid/widget/SeekBar;->setOnSeekBarChangeListener(Landroid/widget/SeekBar$OnSeekBarChangeListener;)V
 
-    .line 295
+    .line 297
     return-void
 
-    .line 284
+    .line 286
     :cond_8c
     const-string v0, "\u041f\u0440\u0430\u0441\u0446\u0438"
 
@@ -384,7 +384,7 @@
 
     if-nez v0, :cond_7
 
-    .line 201
+    .line 203
     :cond_6
     :goto_6
     return-void
@@ -491,7 +491,7 @@
     invoke-virtual {v4, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 77
-    if-eqz v3, :cond_1fa
+    if-eqz v3, :cond_1ff
 
     .line 78
     const-string v0, "\u0420\u0435\u0436\u0438\u043c: \u041d\u0410\u0421\u0422\u0420\u041e\u0419\u041a\u0410 (\u0430\u0434\u043c\u0438\u043d)"
@@ -514,7 +514,7 @@
     move-result-object v1
 
     .line 80
-    if-eqz v3, :cond_204
+    if-eqz v3, :cond_209
 
     const/16 v0, -0x48b3
 
@@ -543,7 +543,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_209
+    if-eqz v0, :cond_20e
 
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->allowedEms()Ljava/util/Set;
 
@@ -566,7 +566,7 @@
 
     move-result v6
 
-    if-nez v6, :cond_20c
+    if-nez v6, :cond_211
 
     .line 88
     :cond_a2
@@ -679,7 +679,7 @@
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 101
-    if-eqz v3, :cond_236
+    if-eqz v3, :cond_23b
 
     .line 102
     const-string v1, "\u0415\u043a\u0441\u043f\u043e\u0440\u0442"
@@ -778,7 +778,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_278
+    if-eqz v0, :cond_284
 
     .line 134
     :cond_168
@@ -806,14 +806,14 @@
     move-result v5
 
     .line 136
-    const/4 v0, 0x2
+    const/4 v0, 0x3
 
-    if-ne v5, v0, :cond_25b
+    if-ne v5, v0, :cond_260
 
     .line 137
-    const-string v0, "\u0422\u0430\u0431\u043b\u0435\u0442\u044a\u0442 \u043e\u0442\u0432\u0430\u0440\u044f \u043d\u0430\u043f\u0440\u0430\u0432\u043e Deep Wave. \u0412\u0441\u0435\u043a\u0438 \u043a\u043e\u0441\u0442\u044e\u043c, \u043a\u043e\u0439\u0442\u043e \u0441\u0432\u044a\u0440\u0436\u0435\u0448, \u0441\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0430\u0432\u0430 \u0432\u0435\u0434\u043d\u0430\u0433\u0430."
+    const-string v0, "\u041a\u043b\u0438\u0435\u043d\u0442\u0438, Deep Wave \u0438 \u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438. \u041e\u0442\u0432\u0430\u0440\u044f Deep Wave; \u0432\u0441\u0435\u043a\u0438 \u043a\u043e\u0441\u0442\u044e\u043c, \u043a\u043e\u0439\u0442\u043e \u0441\u0432\u044a\u0440\u0436\u0435\u0448, \u0441\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0430\u0432\u0430 \u0432\u0435\u0434\u043d\u0430\u0433\u0430."
 
-    .line 139
+    .line 141
     :goto_183
     const/16 v1, 0xc
 
@@ -824,12 +824,12 @@
 
     move-result-object v0
 
-    .line 140
+    .line 142
     const v1, -0x4f4f50
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 141
+    .line 143
     const/4 v1, 0x2
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->matchWrap(Landroid/app/Activity;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -838,18 +838,18 @@
 
     invoke-virtual {v4, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 142
+    .line 144
     new-instance v6, Landroid/widget/LinearLayout;
 
     invoke-direct {v6, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 143
+    .line 145
     const/4 v0, 0x0
 
     invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 144
-    const/4 v0, 0x3
+    .line 146
+    const/4 v0, 0x4
 
     new-array v7, v0, [Ljava/lang/String;
 
@@ -871,26 +871,32 @@
 
     aput-object v1, v7, v0
 
-    .line 145
+    const/4 v0, 0x3
+
+    const-string v1, "\u0421\u0442\u0443\u0434\u0438\u043e"
+
+    aput-object v1, v7, v0
+
+    .line 147
     const/4 v0, 0x0
 
     move v1, v0
 
-    :goto_1b5
-    const/4 v0, 0x2
+    :goto_1ba
+    const/4 v0, 0x3
 
-    if-gt v1, v0, :cond_26f
+    if-gt v1, v0, :cond_27b
 
-    .line 146
+    .line 148
     new-instance v8, Ljava/lang/StringBuilder;
 
     invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
 
-    if-ne v1, v5, :cond_266
+    if-ne v1, v5, :cond_272
 
     const-string v0, "\u2713  "
 
-    :goto_1c1
+    :goto_1c6
     invoke-virtual {v8, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -905,23 +911,23 @@
 
     move-result-object v8
 
-    if-ne v1, v5, :cond_26a
+    if-ne v1, v5, :cond_276
 
     const v0, -0xff533f
 
-    :goto_1d4
+    :goto_1d9
     invoke-static {p0, v8, v0}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->button(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/Button;
 
     move-result-object v0
 
-    .line 147
+    .line 149
     new-instance v8, Lcom/isaigu/gymapp/widget/XemsLocalSection$DwPick;
 
     invoke-direct {v8, p0, p1, v1}, Lcom/isaigu/gymapp/widget/XemsLocalSection$DwPick;-><init>(Landroid/app/Activity;Landroid/view/View;I)V
 
     invoke-virtual {v0, v8}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 148
+    .line 150
     new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v9, 0x0
@@ -932,8 +938,8 @@
 
     invoke-direct {v8, v9, v10, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 149
-    if-lez v1, :cond_1f3
+    .line 151
+    if-lez v1, :cond_1f8
 
     const/16 v9, 0x8
 
@@ -943,19 +949,19 @@
 
     iput v9, v8, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 150
-    :cond_1f3
+    .line 152
+    :cond_1f8
     invoke-virtual {v6, v0, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 145
+    .line 147
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0
 
-    goto :goto_1b5
+    goto :goto_1ba
 
     .line 79
-    :cond_1fa
+    :cond_1ff
     const-string v0, "\u0420\u0435\u0436\u0438\u043c: \u043f\u043e\u0442\u0440\u0435\u0431\u0438\u0442\u0435\u043b"
 
     const-string v1, "Mode: user"
@@ -967,19 +973,19 @@
     goto/16 :goto_6c
 
     .line 80
-    :cond_204
+    :cond_209
     const v0, -0x7e387c
 
     goto/16 :goto_77
 
     .line 85
-    :cond_209
+    :cond_20e
     const/4 v0, 0x0
 
     goto/16 :goto_96
 
     .line 90
-    :cond_20c
+    :cond_211
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -1023,7 +1029,7 @@
     goto/16 :goto_aa
 
     .line 119
-    :cond_236
+    :cond_23b
     const-string v1, "\u041e\u0431\u043d\u043e\u0432\u0438 \u043e\u0442 \u0441\u044a\u0440\u0432\u044a\u0440\u0430"
 
     const-string v5, "Update from server"
@@ -1061,34 +1067,45 @@
     goto/16 :goto_158
 
     .line 138
-    :cond_25b
+    :cond_260
+    const/4 v0, 0x2
+
+    if-ne v5, v0, :cond_267
+
+    .line 139
+    const-string v0, "\u0422\u0430\u0431\u043b\u0435\u0442\u044a\u0442 \u043e\u0442\u0432\u0430\u0440\u044f \u043d\u0430\u043f\u0440\u0430\u0432\u043e Deep Wave. \u0412\u0441\u0435\u043a\u0438 \u043a\u043e\u0441\u0442\u044e\u043c, \u043a\u043e\u0439\u0442\u043e \u0441\u0432\u044a\u0440\u0436\u0435\u0448, \u0441\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0430\u0432\u0430 \u0432\u0435\u0434\u043d\u0430\u0433\u0430."
+
+    goto/16 :goto_183
+
+    .line 140
+    :cond_267
     const/4 v0, 0x1
 
-    if-ne v5, v0, :cond_262
+    if-ne v5, v0, :cond_26e
 
     const-string v0, "Deep Wave \u0435 \u0432 \u043c\u0435\u043d\u044e\u0442\u043e, \u0434\u043e \u0434\u0440\u0443\u0433\u0438\u0442\u0435 \u0440\u0435\u0436\u0438\u043c\u0438."
 
     goto/16 :goto_183
 
-    .line 139
-    :cond_262
+    .line 141
+    :cond_26e
     const-string v0, "Deep Wave \u043d\u0435 \u0441\u0435 \u043f\u043e\u043a\u0430\u0437\u0432\u0430."
 
     goto/16 :goto_183
 
-    .line 146
-    :cond_266
+    .line 148
+    :cond_272
     const-string v0, ""
 
-    goto/16 :goto_1c1
+    goto/16 :goto_1c6
 
-    :cond_26a
+    :cond_276
     const v0, -0xbdbdbe
 
-    goto/16 :goto_1d4
+    goto/16 :goto_1d9
 
-    .line 152
-    :cond_26f
+    .line 154
+    :cond_27b
     const/16 v0, 0x8
 
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->matchWrap(Landroid/app/Activity;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -1097,8 +1114,8 @@
 
     invoke-virtual {v4, v6, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 157
-    :cond_278
+    .line 159
+    :cond_284
     const-string v0, "\u0420\u044a\u0446\u0435 \u0438 \u043f\u0440\u0430\u0441\u0446\u0438 \u2014 \u0441\u0438\u043b\u0430 \u0441\u043f\u0440\u044f\u043c\u043e \u0434\u0440\u0443\u0433\u0438\u0442\u0435 \u043a\u0430\u043d\u0430\u043b\u0438"
 
     const-string v1, "Arms and calves \u2014 strength next to the other channels"
@@ -1117,15 +1134,15 @@
 
     const/16 v1, 0x10
 
-    .line 158
+    .line 160
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->matchWrap(Landroid/app/Activity;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v1
 
-    .line 157
+    .line 159
     invoke-virtual {v4, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 159
+    .line 161
     const-string v0, "\u041f\u043b\u044a\u0437\u0433\u0430\u0447 \u0432\u0434\u044f\u0441\u043d\u043e = 100%: \u0440\u044a\u0446\u0435\u0442\u0435 \u0438 \u043f\u0440\u0430\u0441\u0446\u0438\u0442\u0435 \u043f\u043e\u043b\u0443\u0447\u0430\u0432\u0430\u0442 \u043a\u043e\u043b\u043a\u043e\u0442\u043e \u0432\u0441\u0438\u0447\u043a\u0438 \u0434\u0440\u0443\u0433\u0438 \u043a\u0430\u043d\u0430\u043b\u0438. \u041f\u043e-\u043d\u0430\u043b\u044f\u0432\u043e = \u043f\u043e-\u0441\u043b\u0430\u0431\u043e: \u043d\u0430 50% \u0441\u044a\u0449\u043e\u0442\u043e \u0447\u0438\u0441\u043b\u043e \u043d\u0430 \u043f\u043b\u044a\u0437\u0433\u0430\u0447\u0430 \u0438\u043c \u0434\u0430\u0432\u0430 \u043f\u043e\u043b\u043e\u0432\u0438\u043d\u0430\u0442\u0430 \u043e\u0442 \u0441\u0438\u043b\u0430\u0442\u0430, \u043a\u043e\u044f\u0442\u043e \u043f\u043e\u043b\u0443\u0447\u0430\u0432\u0430\u0442 \u0434\u0440\u0443\u0433\u0438\u0442\u0435. \u0420\u044a\u0446\u0435\u0442\u0435 \u0441\u0430 \u043c\u043d\u043e\u0433\u043e \u0447\u0443\u0432\u0441\u0442\u0432\u0438\u0442\u0435\u043b\u043d\u0438 \u2014 \u0437\u0430\u0442\u043e\u0432\u0430 \u0441\u0430 \u043d\u0430 10%, \u043f\u0440\u0430\u0441\u0446\u0438\u0442\u0435 \u043d\u0430 50%."
 
     const-string v1, "Slider at the right = 100%: the arms and calves get what every other channel gets. Further left = weaker: at 50% the same number on the slider gives them half of what the others get. The arms are very sensitive \u2014 hence 10%, the calves 50%."
@@ -1142,12 +1159,12 @@
 
     move-result-object v0
 
-    .line 165
+    .line 167
     const v1, -0x4f4f50
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 166
+    .line 168
     const/4 v1, 0x2
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->matchWrap(Landroid/app/Activity;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -1156,17 +1173,17 @@
 
     invoke-virtual {v4, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 167
+    .line 169
     const/4 v0, 0x0
 
     invoke-static {p0, v4, v0}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->addDivider(Landroid/app/Activity;Landroid/widget/LinearLayout;I)V
 
-    .line 168
+    .line 170
     const/4 v0, 0x1
 
     invoke-static {p0, v4, v0}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->addDivider(Landroid/app/Activity;Landroid/widget/LinearLayout;I)V
 
-    .line 173
+    .line 175
     const-string v0, "\u0412\u0435\u0440\u0441\u0438\u044f \u0438 \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u044f"
 
     const-string v1, "Version and updates"
@@ -1191,7 +1208,7 @@
 
     invoke-virtual {v4, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 174
+    .line 176
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1220,7 +1237,7 @@
 
     const-string v5, " \u00b7 mandatory updates are checked once per 24 h and must be installed."
 
-    .line 175
+    .line 177
     invoke-static {v1, v5}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -1237,17 +1254,17 @@
 
     const/4 v5, 0x0
 
-    .line 174
+    .line 176
     invoke-static {p0, v0, v1, v5}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->text(Landroid/app/Activity;Ljava/lang/String;IZ)Landroid/widget/TextView;
 
     move-result-object v0
 
-    .line 177
+    .line 179
     const v1, -0x4f4f50
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 178
+    .line 180
     const/4 v1, 0x2
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->matchWrap(Landroid/app/Activity;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -1256,7 +1273,7 @@
 
     invoke-virtual {v4, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 179
+    .line 181
     const-string v0, ""
 
     const/16 v1, 0xd
@@ -1267,12 +1284,12 @@
 
     move-result-object v0
 
-    .line 180
+    .line 182
     const/4 v1, -0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 181
+    .line 183
     const-string v1, "Check for Update"
 
     const v5, -0xe1771b
@@ -1281,14 +1298,14 @@
 
     move-result-object v1
 
-    .line 182
+    .line 184
     new-instance v5, Lcom/isaigu/gymapp/widget/XemsLocalSection$CheckUpdate;
 
     invoke-direct {v5, p0, v0}, Lcom/isaigu/gymapp/widget/XemsLocalSection$CheckUpdate;-><init>(Landroid/app/Activity;Landroid/widget/TextView;)V
 
     invoke-virtual {v1, v5}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 183
+    .line 185
     const/16 v5, 0x8
 
     invoke-static {p0, v5}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->matchWrap(Landroid/app/Activity;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -1297,7 +1314,7 @@
 
     invoke-virtual {v4, v1, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 184
+    .line 186
     const/4 v1, 0x4
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->matchWrap(Landroid/app/Activity;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -1306,10 +1323,10 @@
 
     invoke-virtual {v4, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 187
-    if-eqz v3, :cond_35c
+    .line 189
+    if-eqz v3, :cond_368
 
-    .line 188
+    .line 190
     const-string v0, "\u041a\u0440\u0430\u0439 \u043d\u0430 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430\u0442\u0430"
 
     const-string v1, "Finish setup"
@@ -1324,14 +1341,14 @@
 
     move-result-object v0
 
-    .line 189
+    .line 191
     new-instance v1, Lcom/isaigu/gymapp/widget/XemsLocalSection$4;
 
     invoke-direct {v1, p0, p1}, Lcom/isaigu/gymapp/widget/XemsLocalSection$4;-><init>(Landroid/app/Activity;Landroid/view/View;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 194
+    .line 196
     const/16 v1, 0xc
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->matchWrap(Landroid/app/Activity;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -1340,8 +1357,8 @@
 
     invoke-virtual {v4, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 197
-    :cond_35c
+    .line 199
+    :cond_368
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x1
@@ -1350,7 +1367,7 @@
 
     invoke-direct {v0, v1, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 199
+    .line 201
     const/16 v1, 0x10
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->dp(Landroid/app/Activity;I)I
@@ -1359,7 +1376,7 @@
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 200
+    .line 202
     invoke-virtual {v2, v4, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     goto/16 :goto_6
@@ -1369,28 +1386,28 @@
     .registers 5
 
     .prologue
-    .line 409
+    .line 411
     new-instance v0, Landroid/widget/Button;
 
     invoke-direct {v0, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
-    .line 410
+    .line 412
     invoke-virtual {v0, p1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 411
+    .line 413
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setAllCaps(Z)V
 
-    .line 412
+    .line 414
     const/4 v1, -0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setTextColor(I)V
 
-    .line 413
+    .line 415
     invoke-virtual {v0, p2}, Landroid/widget/Button;->setBackgroundColor(I)V
 
-    .line 414
+    .line 416
     return-object v0
 .end method
 
@@ -1398,7 +1415,7 @@
     .registers 6
 
     .prologue
-    .line 353
+    .line 355
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -1407,7 +1424,7 @@
 
     const-string v2, "Finish setup?"
 
-    .line 354
+    .line 356
     invoke-static {v1, v2}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -1426,7 +1443,7 @@
 
     move-result-object v1
 
-    .line 356
+    .line 358
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->pairedCount(Landroid/content/Context;)I
 
     move-result v2
@@ -1455,7 +1472,7 @@
 
     move-result-object v2
 
-    .line 360
+    .line 362
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->pairedCount(Landroid/content/Context;)I
 
     move-result v3
@@ -1474,7 +1491,7 @@
 
     move-result-object v2
 
-    .line 355
+    .line 357
     invoke-static {v1, v2}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -1487,7 +1504,7 @@
 
     const-string v2, "Lock"
 
-    .line 362
+    .line 364
     invoke-static {v1, v2}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -1504,7 +1521,7 @@
 
     const-string v2, "Cancel"
 
-    .line 369
+    .line 371
     invoke-static {v1, v2}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -1515,10 +1532,10 @@
 
     move-result-object v0
 
-    .line 370
+    .line 372
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 371
+    .line 373
     return-void
 .end method
 
@@ -1526,7 +1543,7 @@
     .registers 5
 
     .prologue
-    .line 425
+    .line 427
     const/4 v0, 0x1
 
     int-to-float v1, p1
@@ -1554,12 +1571,12 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 374
+    .line 376
     instance-of v0, p0, Landroid/widget/ScrollView;
 
     if-eqz v0, :cond_1a
 
-    .line 375
+    .line 377
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v0
@@ -1574,14 +1591,14 @@
 
     if-eqz v0, :cond_1a
 
-    .line 376
+    .line 378
     invoke-virtual {p0, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v0
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 394
+    .line 396
     :cond_19
     :goto_19
     return-object v0
@@ -1589,7 +1606,7 @@
     :cond_1a
     move v2, v3
 
-    .line 379
+    .line 381
     :goto_1b
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
@@ -1597,12 +1614,12 @@
 
     if-ge v2, v0, :cond_55
 
-    .line 380
+    .line 382
     invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
 
-    .line 381
+    .line 383
     instance-of v0, v1, Landroid/widget/ScrollView;
 
     if-eqz v0, :cond_45
@@ -1613,10 +1630,10 @@
 
     move-object v0, v1
 
-    .line 382
+    .line 384
     check-cast v0, Landroid/widget/ScrollView;
 
-    .line 383
+    .line 385
     invoke-virtual {v0}, Landroid/widget/ScrollView;->getChildCount()I
 
     move-result v4
@@ -1631,7 +1648,7 @@
 
     if-eqz v4, :cond_45
 
-    .line 384
+    .line 386
     invoke-virtual {v0, v3}, Landroid/widget/ScrollView;->getChildAt(I)Landroid/view/View;
 
     move-result-object v0
@@ -1640,23 +1657,23 @@
 
     goto :goto_19
 
-    .line 387
+    .line 389
     :cond_45
     instance-of v0, v1, Landroid/view/ViewGroup;
 
     if-eqz v0, :cond_51
 
-    .line 388
+    .line 390
     check-cast v1, Landroid/view/ViewGroup;
 
     invoke-static {v1}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->findScrollContent(Landroid/view/ViewGroup;)Landroid/view/ViewGroup;
 
     move-result-object v0
 
-    .line 389
+    .line 391
     if-nez v0, :cond_19
 
-    .line 379
+    .line 381
     :cond_51
     add-int/lit8 v0, v2, 0x1
 
@@ -1667,7 +1684,7 @@
     :cond_55
     move-object v0, p0
 
-    .line 394
+    .line 396
     goto :goto_19
 .end method
 
@@ -1677,7 +1694,7 @@
     .prologue
     const/high16 v1, 0x41200000    # 10.0f
 
-    .line 266
+    .line 268
     mul-float v0, p0, v1
 
     invoke-static {v0}, Ljava/lang/Math;->round(F)I
@@ -1688,7 +1705,7 @@
 
     div-float/2addr v0, v1
 
-    .line 267
+    .line 269
     float-to-int v1, v0
 
     int-to-float v1, v1
@@ -1726,7 +1743,7 @@
     .registers 5
 
     .prologue
-    .line 418
+    .line 420
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x1
@@ -1735,14 +1752,14 @@
 
     invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 420
+    .line 422
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->dp(Landroid/app/Activity;I)I
 
     move-result v1
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 421
+    .line 423
     return-object v0
 .end method
 
@@ -1806,36 +1823,36 @@
     .registers 4
 
     .prologue
-    .line 429
+    .line 431
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "android.intent.action.CREATE_DOCUMENT"
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 430
+    .line 432
     const-string v1, "android.intent.category.OPENABLE"
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 431
+    .line 433
     const-string v1, "application/json"
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 432
+    .line 434
     const-string v1, "android.intent.extra.TITLE"
 
     const-string v2, "xems-backup.json"
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 433
+    .line 435
     const/16 v1, 0x7e01
 
     invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->startActivityForResult(Landroid/content/Intent;I)V
 
-    .line 434
+    .line 436
     return-void
 .end method
 
@@ -1843,29 +1860,29 @@
     .registers 3
 
     .prologue
-    .line 437
+    .line 439
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "android.intent.action.OPEN_DOCUMENT"
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 438
+    .line 440
     const-string v1, "android.intent.category.OPENABLE"
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 439
+    .line 441
     const-string v1, "application/json"
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 440
+    .line 442
     const/16 v1, 0x7e02
 
     invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->startActivityForResult(Landroid/content/Intent;I)V
 
-    .line 441
+    .line 443
     return-void
 .end method
 
@@ -1873,35 +1890,35 @@
     .registers 7
 
     .prologue
-    .line 398
+    .line 400
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 399
+    .line 401
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 400
+    .line 402
     const/4 v1, 0x2
 
     int-to-float v2, p2
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 401
+    .line 403
     const v1, -0x171718
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 402
+    .line 404
     if-eqz p3, :cond_1a
 
-    .line 403
+    .line 405
     sget-object v1, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 405
+    .line 407
     :cond_1a
     return-object v0
 .end method
@@ -1910,7 +1927,7 @@
     .registers 3
 
     .prologue
-    .line 444
+    .line 446
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLang;->isBg()Z
 
     move-result v0

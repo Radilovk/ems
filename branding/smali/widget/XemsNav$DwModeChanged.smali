@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 206
+    .line 217
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,7 +34,7 @@
     .registers 3
 
     .prologue
-    .line 210
+    .line 221
     :try_start_0
     # getter for: Lcom/isaigu/gymapp/widget/XemsNav;->menu:Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$000()Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
@@ -54,7 +54,7 @@
 
     if-eqz v0, :cond_17
 
-    .line 211
+    .line 222
     # getter for: Lcom/isaigu/gymapp/widget/XemsNav;->menu:Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$000()Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
 
@@ -62,7 +62,7 @@
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;->dismiss()V
 
-    .line 213
+    .line 224
     :cond_17
     # getter for: Lcom/isaigu/gymapp/widget/XemsNav;->barView:Landroid/widget/LinearLayout;
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$100()Landroid/widget/LinearLayout;
@@ -71,7 +71,7 @@
 
     if-eqz v0, :cond_27
 
-    .line 214
+    .line 225
     # getter for: Lcom/isaigu/gymapp/widget/XemsNav;->barView:Landroid/widget/LinearLayout;
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$100()Landroid/widget/LinearLayout;
 
@@ -80,24 +80,24 @@
     # invokes: Lcom/isaigu/gymapp/widget/XemsNav;->fillBar(Landroid/widget/LinearLayout;)V
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsNav;->access$200(Landroid/widget/LinearLayout;)V
 
-    .line 215
+    .line 226
     # invokes: Lcom/isaigu/gymapp/widget/XemsNav;->refreshTiles()V
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$300()V
 
-    .line 217
+    .line 228
     :cond_27
-    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->dwOnly()Z
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->dwFixed()Z
 
     move-result v0
 
-    if-eqz v0, :cond_4c
+    if-eqz v0, :cond_55
 
     # getter for: Lcom/isaigu/gymapp/widget/XemsNav;->mainRoot:Landroid/view/View;
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$400()Landroid/view/View;
 
     move-result-object v0
 
-    if-eqz v0, :cond_4c
+    if-eqz v0, :cond_55
 
     # getter for: Lcom/isaigu/gymapp/widget/XemsNav;->mainRoot:Landroid/view/View;
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$400()Landroid/view/View;
@@ -110,9 +110,19 @@
 
     instance-of v0, v0, Landroid/app/Activity;
 
-    if-eqz v0, :cond_4c
+    if-eqz v0, :cond_55
 
-    .line 218
+    .line 229
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->dwStudio()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_48
+
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->goClients()V
+
+    .line 230
+    :cond_48
     # getter for: Lcom/isaigu/gymapp/widget/XemsNav;->mainRoot:Landroid/view/View;
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$400()Landroid/view/View;
 
@@ -125,22 +135,22 @@
     check-cast v0, Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->open(Landroid/app/Activity;)V
-    :try_end_4c
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_4c} :catch_4d
+    :try_end_55
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_55} :catch_56
 
-    .line 223
-    :cond_4c
-    :goto_4c
+    .line 235
+    :cond_55
+    :goto_55
     return-void
 
-    .line 220
-    :catch_4d
+    .line 232
+    :catch_56
     move-exception v0
 
-    .line 221
+    .line 233
     const-string v1, "XemsNav.dwMode"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    goto :goto_4c
+    goto :goto_55
 .end method

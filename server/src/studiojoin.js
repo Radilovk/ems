@@ -9,6 +9,9 @@ import { normKey, normMacList, now, generateLicenseKey, encryptLicenseKey } from
  * is closed). Only a licence made this way (studio_join = 1) is joined by its code: Burgas ("xbody", made in the admin
  * panel), the App Store demo and any code a licence already holds otherwise are never taken. null = not a studio code.
  */
+/** Deep Wave mode of a tablet joined by the studio code: Клиенти · Deep Wave · Настройки (app 1.1.685). */
+export const DW_STUDIO = 3;
+
 export const JOIN_NEVER = new Set(['xbody', 'demo']);
 export async function joinByStudioCode(env, body, deviceId, d) {
   const { studioById, mintToken, touchActivation, audit, uniqueLicenseId, json, err } = d;
@@ -39,6 +42,8 @@ export async function joinByStudioCode(env, body, deviceId, d) {
   const mine = await env.DB.prepare('SELECT * FROM activations WHERE license_id = ? AND device_id = ?').bind(lic.id, deviceId).first();
   if (mine && mine.status === 'active') {
     await touchActivation(env, mine, body);
+    // a tablet of the studio without Deep Wave yet: the studio's tablet (the owner's choice in Таблети stays)
+    if (!mine.deepwave) await env.DB.prepare('UPDATE activations SET deepwave = ? WHERE license_id = ? AND device_id = ?').bind(DW_STUDIO, lic.id, deviceId).run();
   } else {
     if (mine && mine.status !== 'pending') return err('revoked', 'Device removed');
     const active = await env.DB.prepare("SELECT COUNT(*) AS n FROM activations WHERE license_id = ? AND status = 'active'").bind(lic.id).first();
@@ -53,11 +58,11 @@ export async function joinByStudioCode(env, body, deviceId, d) {
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, 1, ?)`,
     ).bind(
       lic.id, deviceId, body.device_model || '', body.android || 0, body.app_version || '', body.app_code || 0, body.lang || 'bg', ts, ts,
-      JSON.stringify(normMacList(body.ems_local)), before && before.deepwave ? before.deepwave : 1,
+      JSON.stringify(normMacList(body.ems_local)), DW_STUDIO,
     ).run();
     if (before && before.status === 'active') await audit(env, 'moved_to_studio', before.license_id, deviceId, code);
   }
-  const act = await env.DB.prepare('SELECT setup FROM activations WHERE license_id = ? AND device_id = ?').bind(lic.id, deviceId).first();
+  const act = await env.DB.prepare('SELECT setup, deepwave FROM activations WHERE license_id = ? AND device_id = ?').bind(lic.id, deviceId).first();
   await audit(env, 'studio_join', lic.id, deviceId, body.device_model);
-  return json({ ok: true, token: await mintToken(env, lic, deviceId), phase: body.setup_done || !act?.setup ? 'locked' : 'setup', studio: code });
+  return json({ ok: true, token: await mintToken(env, lic, deviceId), phase: body.setup_done || !act?.setup ? 'locked' : 'setup', studio: code, deepwave: act?.deepwave || 0 });
 }

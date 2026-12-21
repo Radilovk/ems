@@ -74,7 +74,7 @@
     .registers 3
 
     .prologue
-    .line 194
+    .line 196
     const/4 v0, 0x3
 
     new-array v0, v0, [Ljava/lang/String;
@@ -99,7 +99,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/widget/XemsLocalStore;->OLD_DEMO_PROGRAMS:[Ljava/lang/String;
 
-    .line 339
+    .line 341
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -110,7 +110,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/widget/XemsLocalStore;->MAIN:Landroid/os/Handler;
 
-    .line 342
+    .line 344
     new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
 
     invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
@@ -154,14 +154,14 @@
     .registers 10
 
     .prologue
-    .line 797
+    .line 799
     if-nez p0, :cond_3
 
-    .line 806
+    .line 808
     :goto_2
     return-void
 
-    .line 800
+    .line 802
     :cond_3
     iget-object v0, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->programDataBean:Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
@@ -183,7 +183,7 @@
 
     invoke-static/range {v0 .. v8}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->base(Lcom/isaigu/gymapp/bean/ProgramDataBean;IIIIIIZI)V
 
-    .line 801
+    .line 803
     iget-object v0, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->muscleTrainingProgramDataBean:Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
     const/16 v1, 0x50
@@ -204,10 +204,10 @@
 
     invoke-static/range {v0 .. v8}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->base(Lcom/isaigu/gymapp/bean/ProgramDataBean;IIIIIIZI)V
 
-    .line 802
+    .line 804
     iget-object v0, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->aerobicTrainingProgramDataBean:Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
-    .line 803
+    .line 805
     const/4 v1, 0x7
 
     const/16 v2, 0x15e
@@ -223,7 +223,7 @@
     :goto_32
     const/4 v4, 0x1
 
-    .line 804
+    .line 806
     if-eqz v0, :cond_53
 
     iget v5, v0, Lcom/isaigu/gymapp/bean/ProgramDataBean;->inputRamp:I
@@ -238,10 +238,10 @@
 
     const/4 v8, 0x0
 
-    .line 803
+    .line 805
     invoke-static/range {v0 .. v8}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->base(Lcom/isaigu/gymapp/bean/ProgramDataBean;IIIIIIZI)V
 
-    .line 805
+    .line 807
     iget-object v0, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->massageModeProgramDataBean:Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
     const/16 v1, 0x78
@@ -264,13 +264,13 @@
 
     goto :goto_2
 
-    .line 803
+    .line 805
     :cond_50
     const/16 v3, 0xf
 
     goto :goto_32
 
-    .line 804
+    .line 806
     :cond_53
     const/4 v5, 0x0
 
@@ -288,12 +288,12 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 833
+    .line 835
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->getAppContext()Landroid/content/Context;
 
     move-result-object v2
 
-    .line 834
+    .line 836
     if-eqz v2, :cond_17
 
     invoke-static {v2}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -312,7 +312,7 @@
 
     if-nez v1, :cond_18
 
-    .line 850
+    .line 852
     :cond_17
     :goto_17
     return-void
@@ -320,7 +320,7 @@
     :cond_18
     move v1, v0
 
-    .line 837
+    .line 839
     :goto_19
     iget-object v0, p0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
@@ -330,7 +330,7 @@
 
     if-ge v1, v0, :cond_17
 
-    .line 838
+    .line 840
     iget-object v0, p0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -339,7 +339,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/bean/TrainProgram;
 
-    .line 839
+    .line 841
     if-eqz v0, :cond_55
 
     const-string v3, "Main"
@@ -352,16 +352,16 @@
 
     if-eqz v3, :cond_55
 
-    .line 840
+    .line 842
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->applyBaseSettings(Lcom/isaigu/gymapp/bean/TrainProgram;)V
 
-    .line 842
+    .line 844
     :try_start_38
     invoke-static {v0}, Lcom/isaigu/gymapp/dialog/ActivePauseStorage;->save(Lcom/isaigu/gymapp/bean/TrainProgram;)V
     :try_end_3b
     .catch Ljava/lang/Throwable; {:try_start_38 .. :try_end_3b} :catch_59
 
-    .line 845
+    .line 847
     :goto_3b
     const-string v0, "xems_local"
 
@@ -369,7 +369,7 @@
 
     invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 846
+    .line 848
     invoke-static {v2}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v0
@@ -390,7 +390,7 @@
 
     goto :goto_17
 
-    .line 837
+    .line 839
     :cond_55
     add-int/lit8 v0, v1, 0x1
 
@@ -398,7 +398,7 @@
 
     goto :goto_19
 
-    .line 843
+    .line 845
     :catch_59
     move-exception v0
 
@@ -409,41 +409,41 @@
     .registers 7
 
     .prologue
-    .line 536
+    .line 538
     if-nez p0, :cond_3
 
-    .line 553
+    .line 555
     :cond_2
     :goto_2
     return-void
 
-    .line 539
+    .line 541
     :cond_3
     :try_start_3
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
 
-    .line 540
+    .line 542
     const-string v0, "programDatas"
 
     invoke-virtual {v1, v0}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object v0
 
-    .line 541
+    .line 543
     const/4 v2, 0x1
 
     invoke-virtual {v0, v2}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 542
+    .line 544
     invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Ljava/util/List;
 
-    .line 543
+    .line 545
     if-eqz v0, :cond_2
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
@@ -452,7 +452,7 @@
 
     if-nez v2, :cond_2
 
-    .line 546
+    .line 548
     const/4 v2, 0x0
 
     invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -461,7 +461,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/bean/TrainProgram;
 
-    .line 547
+    .line 549
     const-string v2, "updateSelectedProgram"
 
     const/4 v3, 0x1
@@ -478,12 +478,12 @@
 
     move-result-object v1
 
-    .line 548
+    .line 550
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 549
+    .line 551
     const/4 v2, 0x1
 
     new-array v2, v2, [Ljava/lang/Object;
@@ -498,11 +498,11 @@
 
     goto :goto_2
 
-    .line 550
+    .line 552
     :catch_42
     move-exception v0
 
-    .line 551
+    .line 553
     const-string v1, "xems_local"
 
     const-string v2, "autoSelectFirstProgram"
@@ -518,59 +518,59 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 810
+    .line 812
     if-nez p0, :cond_4
 
-    .line 829
+    .line 831
     :cond_3
     :goto_3
     return-void
 
-    .line 813
+    .line 815
     :cond_4
     iput p1, p0, Lcom/isaigu/gymapp/bean/ProgramDataBean;->hz:I
 
-    .line 814
+    .line 816
     iput p2, p0, Lcom/isaigu/gymapp/bean/ProgramDataBean;->pulseWidth:I
 
-    .line 815
+    .line 817
     iput p3, p0, Lcom/isaigu/gymapp/bean/ProgramDataBean;->pulseContinue:I
 
-    .line 816
+    .line 818
     iput p4, p0, Lcom/isaigu/gymapp/bean/ProgramDataBean;->pulsePause:I
 
-    .line 817
+    .line 819
     iput p5, p0, Lcom/isaigu/gymapp/bean/ProgramDataBean;->inputRamp:I
 
-    .line 818
+    .line 820
     iput p6, p0, Lcom/isaigu/gymapp/bean/ProgramDataBean;->outputRamp:I
 
-    .line 819
+    .line 821
     iput-boolean p7, p0, Lcom/isaigu/gymapp/bean/ProgramDataBean;->activePause:Z
 
-    .line 820
+    .line 822
     if-eqz p7, :cond_1f
 
-    .line 821
+    .line 823
     iput p8, p0, Lcom/isaigu/gymapp/bean/ProgramDataBean;->pauseHz:I
 
-    .line 822
+    .line 824
     iget v0, p0, Lcom/isaigu/gymapp/bean/ProgramDataBean;->pauseStrenthPercent:I
 
     if-gtz v0, :cond_3
 
-    .line 823
+    .line 825
     const/16 v0, 0xa
 
     iput v0, p0, Lcom/isaigu/gymapp/bean/ProgramDataBean;->pauseStrenthPercent:I
 
     goto :goto_3
 
-    .line 826
+    .line 828
     :cond_1f
     iput v0, p0, Lcom/isaigu/gymapp/bean/ProgramDataBean;->pauseHz:I
 
-    .line 827
+    .line 829
     iput v0, p0, Lcom/isaigu/gymapp/bean/ProgramDataBean;->pauseStrenthPercent:I
 
     goto :goto_3
@@ -580,7 +580,7 @@
     .registers 4
 
     .prologue
-    .line 111
+    .line 113
     if-eqz p0, :cond_34
 
     :try_start_2
@@ -590,55 +590,55 @@
 
     if-eqz v0, :cond_34
 
-    .line 112
+    .line 114
     invoke-virtual {p0}, Lcom/isaigu/gymapp/fragment/MainFragment;->getParentActivity()Lcom/isaigu/gymapp/BaseActivity;
 
     move-result-object v0
 
-    .line 113
+    .line 115
     :goto_c
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->loadDevices(Landroid/content/Context;)V
 
-    .line 114
+    .line 116
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->loadProtocol()V
 
-    .line 115
+    .line 117
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->loadUsers()V
 
-    .line 116
+    .line 118
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->loadPrograms()V
 
-    .line 117
+    .line 119
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->migrateOnce(Landroid/content/Context;)V
 
-    .line 118
+    .line 120
     new-instance v1, Lcom/isaigu/gymapp/widget/XemsLocalStore$DossierSink;
 
     invoke-direct {v1}, Lcom/isaigu/gymapp/widget/XemsLocalStore$DossierSink;-><init>()V
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/widget/XemsDossier;->init(Landroid/content/Context;Lcom/isaigu/gymapp/widget/XemsDossier$Sink;)V
 
-    .line 119
+    .line 121
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsDossier;->changed()V
 
-    .line 120
+    .line 122
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsClientSync;->start(Landroid/content/Context;)V
 
-    .line 121
+    .line 123
     const/16 v0, 0x69
 
     invoke-static {v0}, Lcom/isaigu/gymapp/message/MessageDispatcher;->dispatchEventMessage(S)V
 
-    .line 122
+    .line 124
     const/16 v0, 0x6a
 
     invoke-static {v0}, Lcom/isaigu/gymapp/message/MessageDispatcher;->dispatchEventMessage(S)V
 
-    .line 128
+    .line 130
     :goto_33
     return-void
 
-    .line 112
+    .line 114
     :cond_34
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->getAppContext()Landroid/content/Context;
     :try_end_37
@@ -648,11 +648,11 @@
 
     goto :goto_c
 
-    .line 125
+    .line 127
     :catch_39
     move-exception v0
 
-    .line 126
+    .line 128
     const-string v1, "xems_local"
 
     const-string v2, "bootstrapOnline"
@@ -666,7 +666,7 @@
     .registers 3
 
     .prologue
-    .line 1121
+    .line 1123
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v0
@@ -677,7 +677,7 @@
 
     const-string v1, "next_user_id"
 
-    .line 1122
+    .line 1124
     invoke-interface {v0, v1}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
@@ -694,19 +694,19 @@
 
     move-result-object v0
 
-    .line 1123
+    .line 1125
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 1125
+    .line 1127
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->nextUserId()J
 
-    .line 1126
+    .line 1128
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->nextProgramId()J
 
-    .line 1127
+    .line 1129
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->nextDeviceId()J
 
-    .line 1128
+    .line 1130
     return-void
 .end method
 
@@ -723,24 +723,24 @@
     .end annotation
 
     .prologue
-    .line 131
+    .line 133
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
-    .line 132
+    .line 134
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->getAppContext()Landroid/content/Context;
 
     move-result-object v1
 
-    .line 133
+    .line 135
     if-nez v1, :cond_c
 
-    .line 141
+    .line 143
     :cond_b
     return-object v0
 
-    .line 136
+    .line 138
     :cond_c
     invoke-static {v1}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
@@ -769,7 +769,7 @@
 
     aget-object v4, v2, v1
 
-    .line 137
+    .line 139
     invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v5
@@ -780,14 +780,14 @@
 
     if-lez v5, :cond_35
 
-    .line 138
+    .line 140
     invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v4
 
     invoke-interface {v0, v4}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 136
+    .line 138
     :cond_35
     add-int/lit8 v1, v1, 0x1
 
@@ -798,34 +798,34 @@
     .registers 5
 
     .prologue
-    .line 236
+    .line 238
     :try_start_0
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->getAppContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 237
+    .line 239
     if-nez v0, :cond_7
 
-    .line 253
+    .line 255
     :cond_6
     :goto_6
     return-void
 
-    .line 240
+    .line 242
     :cond_7
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsLocalUserForm;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v0
 
-    .line 241
+    .line 243
     iget-wide v2, p0, Lcom/isaigu/gymapp/bean/TrainUser;->id:J
 
     invoke-static {v2, v3}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 242
+    .line 244
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -856,7 +856,7 @@
 
     if-gtz v2, :cond_6
 
-    .line 245
+    .line 247
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
@@ -929,19 +929,19 @@
 
     const-string v2, "desk,stress"
 
-    .line 246
+    .line 248
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 247
+    .line 249
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
-    .line 248
+    .line 250
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -964,7 +964,7 @@
 
     const-string v3, ""
 
-    .line 249
+    .line 251
     invoke-static {v1, v2, v3}, Lcom/isaigu/gymapp/widget/XemsLocalUserForm;->extras(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -983,11 +983,11 @@
 
     goto/16 :goto_6
 
-    .line 250
+    .line 252
     :catch_ae
     move-exception v0
 
-    .line 251
+    .line 253
     const-string v1, "xems_local"
 
     const-string v2, "demo profile"
@@ -1001,7 +1001,7 @@
     .registers 3
 
     .prologue
-    .line 371
+    .line 373
     if-eqz p0, :cond_18
 
     sget-object v0, Lcom/isaigu/gymapp/widget/XemsLocalStore;->SEEN_NAMES:Ljava/util/Map;
@@ -1016,7 +1016,7 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 372
+    .line 374
     :goto_e
     if-eqz v0, :cond_17
 
@@ -1031,7 +1031,7 @@
     :cond_17
     return-object p0
 
-    .line 371
+    .line 373
     :cond_18
     const/4 v0, 0x0
 
@@ -1054,12 +1054,12 @@
     .end annotation
 
     .prologue
-    .line 1217
+    .line 1219
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->readList(Ljava/lang/String;Ljava/lang/Class;)Ljava/util/List;
 
     move-result-object v0
 
-    .line 1218
+    .line 1220
     if-eqz v0, :cond_7
 
     :goto_6
@@ -1077,52 +1077,52 @@
     .registers 5
 
     .prologue
-    .line 999
+    .line 1001
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->knownDevice(Ljava/lang/String;)Lcom/isaigu/gymapp/bean/DeviceBean;
 
     move-result-object v0
 
     if-eqz v0, :cond_7
 
-    .line 1012
+    .line 1014
     :goto_6
     return-void
 
-    .line 1002
+    .line 1004
     :cond_7
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v0
 
-    .line 1003
+    .line 1005
     iget-object v1, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->deviceBeanList:Ljava/util/List;
 
     if-nez v1, :cond_16
 
-    .line 1004
+    .line 1006
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v1, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->deviceBeanList:Ljava/util/List;
 
-    .line 1006
+    .line 1008
     :cond_16
     new-instance v1, Lcom/isaigu/gymapp/bean/DeviceBean;
 
     invoke-direct {v1}, Lcom/isaigu/gymapp/bean/DeviceBean;-><init>()V
 
-    .line 1007
+    .line 1009
     iput-object p0, v1, Lcom/isaigu/gymapp/bean/DeviceBean;->macAddress:Ljava/lang/String;
 
-    .line 1008
+    .line 1010
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->displayName(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
     iput-object v2, v1, Lcom/isaigu/gymapp/bean/DeviceBean;->name:Ljava/lang/String;
 
-    .line 1009
+    .line 1011
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->nextDeviceId()J
 
     move-result-wide v2
@@ -1133,12 +1133,12 @@
 
     iput-object v2, v1, Lcom/isaigu/gymapp/bean/DeviceBean;->id:Ljava/lang/Long;
 
-    .line 1010
+    .line 1012
     iget-object v0, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->deviceBeanList:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1011
+    .line 1013
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->saveDevices()V
 
     goto :goto_6
@@ -1161,12 +1161,12 @@
 
     const/4 v2, 0x0
 
-    .line 203
+    .line 205
     const/4 v3, 0x0
 
     move v1, v2
 
-    .line 204
+    .line 206
     :goto_5
     invoke-interface {p0}, Ljava/util/List;->size()I
 
@@ -1174,14 +1174,14 @@
 
     if-ge v1, v0, :cond_89
 
-    .line 205
+    .line 207
     invoke-interface {p0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/isaigu/gymapp/bean/TrainUser;
 
-    .line 206
+    .line 208
     if-eqz v0, :cond_84
 
     iget-wide v4, v0, Lcom/isaigu/gymapp/bean/TrainUser;->id:J
@@ -1190,63 +1190,63 @@
 
     if-nez v4, :cond_84
 
-    .line 211
+    .line 213
     :goto_19
     if-nez v0, :cond_48
 
-    .line 212
+    .line 214
     new-instance v0, Lcom/isaigu/gymapp/bean/TrainUser;
 
     invoke-direct {v0}, Lcom/isaigu/gymapp/bean/TrainUser;-><init>()V
 
-    .line 213
+    .line 215
     iput-wide v6, v0, Lcom/isaigu/gymapp/bean/TrainUser;->id:J
 
-    .line 214
+    .line 216
     sget-object v1, Lcom/isaigu/gymapp/bean/Gender;->Female:Lcom/isaigu/gymapp/bean/Gender;
 
     iput-object v1, v0, Lcom/isaigu/gymapp/bean/TrainUser;->gender:Lcom/isaigu/gymapp/bean/Gender;
 
-    .line 215
+    .line 217
     const/16 v1, 0xa8
 
     iput v1, v0, Lcom/isaigu/gymapp/bean/TrainUser;->height:I
 
-    .line 216
+    .line 218
     const/high16 v1, 0x42800000    # 64.0f
 
     iput v1, v0, Lcom/isaigu/gymapp/bean/TrainUser;->weight:F
 
-    .line 217
+    .line 219
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
 
     move-result-object v1
 
-    .line 218
+    .line 220
     const/4 v3, 0x1
 
     const/16 v4, -0x26
 
     invoke-virtual {v1, v3, v4}, Ljava/util/Calendar;->add(II)V
 
-    .line 219
+    .line 221
     invoke-virtual {v1}, Ljava/util/Calendar;->getTime()Ljava/util/Date;
 
     move-result-object v1
 
     iput-object v1, v0, Lcom/isaigu/gymapp/bean/TrainUser;->birtyday:Ljava/util/Date;
 
-    .line 220
+    .line 222
     new-instance v1, Ljava/util/Date;
 
     invoke-direct {v1}, Ljava/util/Date;-><init>()V
 
     iput-object v1, v0, Lcom/isaigu/gymapp/bean/TrainUser;->createTime:Ljava/util/Date;
 
-    .line 221
+    .line 223
     invoke-interface {p0, v2, v0}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
-    .line 223
+    .line 225
     :cond_48
     iget-object v1, v0, Lcom/isaigu/gymapp/bean/TrainUser;->name:Ljava/lang/String;
 
@@ -1272,18 +1272,18 @@
 
     if-eqz v1, :cond_68
 
-    .line 224
+    .line 226
     :cond_60
     const-string v1, "Demo"
 
     iput-object v1, v0, Lcom/isaigu/gymapp/bean/TrainUser;->name:Ljava/lang/String;
 
-    .line 225
+    .line 227
     const-string v1, "Demo"
 
     iput-object v1, v0, Lcom/isaigu/gymapp/bean/TrainUser;->nickName:Ljava/lang/String;
 
-    .line 227
+    .line 229
     :cond_68
     iget-object v1, v0, Lcom/isaigu/gymapp/bean/TrainUser;->trainName:Ljava/lang/String;
 
@@ -1305,20 +1305,20 @@
 
     if-eqz v1, :cond_80
 
-    .line 228
+    .line 230
     :cond_7c
     const-string v1, "Main"
 
     iput-object v1, v0, Lcom/isaigu/gymapp/bean/TrainUser;->trainName:Ljava/lang/String;
 
-    .line 230
+    .line 232
     :cond_80
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->demoProfile(Lcom/isaigu/gymapp/bean/TrainUser;)V
 
-    .line 231
+    .line 233
     return-void
 
-    .line 204
+    .line 206
     :cond_84
     add-int/lit8 v0, v1, 0x1
 
@@ -1340,24 +1340,24 @@
 
     const/4 v1, 0x1
 
-    .line 654
+    .line 656
     if-eqz p0, :cond_6
 
     if-nez p1, :cond_7
 
-    .line 679
+    .line 681
     :cond_6
     :goto_6
     return v0
 
-    .line 658
+    .line 660
     :cond_7
     :try_start_7
     new-instance v2, Lcom/alibaba/fastjson/JSONObject;
 
     invoke-direct {v2}, Lcom/alibaba/fastjson/JSONObject;-><init>()V
 
-    .line 659
+    .line 661
     const-string v3, "version"
 
     const/4 v4, 0x1
@@ -1368,7 +1368,7 @@
 
     invoke-virtual {v2, v3, v4}, Lcom/alibaba/fastjson/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 660
+    .line 662
     const-string v3, "exportedAt"
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -1381,7 +1381,7 @@
 
     invoke-virtual {v2, v3, v4}, Lcom/alibaba/fastjson/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 661
+    .line 663
     const-string v3, "users"
 
     const-string v4, "file_name_user_data"
@@ -1398,7 +1398,7 @@
 
     invoke-virtual {v2, v3, v4}, Lcom/alibaba/fastjson/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 662
+    .line 664
     const-string v3, "programs"
 
     const-string v4, "file_name_train_data"
@@ -1415,7 +1415,7 @@
 
     invoke-virtual {v2, v3, v4}, Lcom/alibaba/fastjson/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 663
+    .line 665
     const-string v3, "devices"
 
     const-string v4, "file_name_device_data"
@@ -1432,7 +1432,7 @@
 
     invoke-virtual {v2, v3, v4}, Lcom/alibaba/fastjson/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 664
+    .line 666
     const-string v3, "records"
 
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalApi;->allRecords()Ljava/util/List;
@@ -1445,7 +1445,7 @@
 
     invoke-virtual {v2, v3, v4}, Lcom/alibaba/fastjson/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 665
+    .line 667
     const-string v3, "pairedMacs"
 
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->getPairedMacs(Landroid/content/Context;)Ljava/util/Set;
@@ -1458,12 +1458,12 @@
 
     invoke-virtual {v2, v3, v4}, Lcom/alibaba/fastjson/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 666
+    .line 668
     invoke-virtual {v2}, Lcom/alibaba/fastjson/JSONObject;->toJSONString()Ljava/lang/String;
 
     move-result-object v2
 
-    .line 667
+    .line 669
     invoke-virtual {p0}, Landroid/app/Activity;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v3
@@ -1472,10 +1472,10 @@
 
     move-result-object v3
 
-    .line 668
+    .line 670
     if-eqz v3, :cond_6
 
-    .line 671
+    .line 673
     const-string v4, "UTF-8"
 
     invoke-virtual {v2, v4}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
@@ -1484,13 +1484,13 @@
 
     invoke-virtual {v3, v2}, Ljava/io/OutputStream;->write([B)V
 
-    .line 672
+    .line 674
     invoke-virtual {v3}, Ljava/io/OutputStream;->flush()V
 
-    .line 673
+    .line 675
     invoke-virtual {v3}, Ljava/io/OutputStream;->close()V
 
-    .line 674
+    .line 676
     const-string v2, "\u0414\u0430\u043d\u043d\u0438\u0442\u0435 \u0441\u0430 \u0435\u043a\u0441\u043f\u043e\u0440\u0442\u0438\u0440\u0430\u043d\u0438"
 
     const-string v3, "Data exported"
@@ -1511,21 +1511,21 @@
 
     move v0, v1
 
-    .line 675
+    .line 677
     goto/16 :goto_6
 
-    .line 676
+    .line 678
     :catch_a0
     move-exception v2
 
-    .line 677
+    .line 679
     const-string v3, "xems_local"
 
     const-string v4, "exportBackup"
 
     invoke-static {v3, v4, v2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 678
+    .line 680
     const-string v2, "\u0415\u043a\u0441\u043f\u043e\u0440\u0442\u044a\u0442 \u043d\u0435 \u0443\u0441\u043f\u044f"
 
     const-string v3, "Export failed"
@@ -1561,7 +1561,7 @@
     .end annotation
 
     .prologue
-    .line 336
+    .line 338
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
@@ -1573,10 +1573,10 @@
     .registers 0
 
     .prologue
-    .line 103
+    .line 105
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->finishSetup()V
 
-    .line 104
+    .line 106
     return-void
 .end method
 
@@ -1584,28 +1584,28 @@
     .registers 3
 
     .prologue
-    .line 596
+    .line 598
     if-nez p0, :cond_3
 
-    .line 603
+    .line 605
     :cond_2
     :goto_2
     return-void
 
-    .line 599
+    .line 601
     :cond_3
     invoke-virtual {p0}, Lcom/isaigu/gymapp/dialog/EditUserPersonalDataDialog;->getParentActivity()Lcom/isaigu/gymapp/BaseActivity;
 
     move-result-object v0
 
-    .line 600
+    .line 602
     if-eqz v0, :cond_2
 
     instance-of v1, p0, Lcom/isaigu/gymapp/BaseDialogFragment;
 
     if-eqz v1, :cond_2
 
-    .line 601
+    .line 603
     invoke-virtual {v0, p0}, Lcom/isaigu/gymapp/BaseActivity;->closeDialogFragment(Lcom/isaigu/gymapp/BaseDialogFragment;)V
 
     goto :goto_2
@@ -1624,17 +1624,17 @@
     .end annotation
 
     .prologue
-    .line 898
+    .line 900
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->getAppContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 899
+    .line 901
     if-nez v0, :cond_f
 
     const-string v0, ""
 
-    .line 900
+    .line 902
     :goto_8
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
@@ -1642,11 +1642,11 @@
 
     if-nez v1, :cond_1c
 
-    .line 910
+    .line 912
     :cond_e
     return-void
 
-    .line 899
+    .line 901
     :cond_f
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
@@ -1662,7 +1662,7 @@
 
     goto :goto_8
 
-    .line 903
+    .line 905
     :cond_1c
     new-instance v2, Ljava/util/HashSet;
 
@@ -1678,7 +1678,7 @@
 
     invoke-direct {v2, v0}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
 
-    .line 904
+    .line 906
     const/4 v0, 0x0
 
     move v1, v0
@@ -1690,14 +1690,14 @@
 
     if-ge v1, v0, :cond_e
 
-    .line 905
+    .line 907
     invoke-interface {p0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/isaigu/gymapp/bean/TrainUser;
 
-    .line 906
+    .line 908
     if-eqz v0, :cond_4b
 
     iget-object v3, v0, Lcom/isaigu/gymapp/bean/TrainUser;->trainName:Ljava/lang/String;
@@ -1712,12 +1712,12 @@
 
     if-eqz v3, :cond_4b
 
-    .line 907
+    .line 909
     const-string v3, "Main"
 
     iput-object v3, v0, Lcom/isaigu/gymapp/bean/TrainUser;->trainName:Ljava/lang/String;
 
-    .line 904
+    .line 906
     :cond_4b
     add-int/lit8 v0, v1, 0x1
 
@@ -1732,7 +1732,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 974
+    .line 976
     :try_start_1
     const-string v0, "android.app.ActivityThread"
 
@@ -1740,7 +1740,7 @@
 
     move-result-object v0
 
-    .line 975
+    .line 977
     const-string v2, "currentApplication"
 
     const/4 v3, 0x0
@@ -1751,7 +1751,7 @@
 
     move-result-object v0
 
-    .line 976
+    .line 978
     const/4 v2, 0x0
 
     const/4 v3, 0x0
@@ -1766,17 +1766,17 @@
     :try_end_1a
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_1a} :catch_1b
 
-    .line 978
+    .line 980
     :goto_1a
     return-object v0
 
-    .line 977
+    .line 979
     :catch_1b
     move-exception v0
 
     move-object v0, v1
 
-    .line 978
+    .line 980
     goto :goto_1a
 .end method
 
@@ -1795,21 +1795,21 @@
     .end annotation
 
     .prologue
-    .line 1015
+    .line 1017
     new-instance v1, Ljava/util/HashSet;
 
     invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
 
-    .line 1016
+    .line 1018
     if-nez p0, :cond_9
 
     move-object v0, v1
 
-    .line 1030
+    .line 1032
     :goto_8
     return-object v0
 
-    .line 1019
+    .line 1021
     :cond_9
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
@@ -1823,7 +1823,7 @@
 
     move-result-object v0
 
-    .line 1020
+    .line 1022
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v2
@@ -1832,10 +1832,10 @@
 
     move-object v0, v1
 
-    .line 1021
+    .line 1023
     goto :goto_8
 
-    .line 1023
+    .line 1025
     :cond_1d
     const-string v2, ","
 
@@ -1843,7 +1843,7 @@
 
     move-result-object v2
 
-    .line 1024
+    .line 1026
     const/4 v0, 0x0
 
     :goto_24
@@ -1851,24 +1851,24 @@
 
     if-ge v0, v3, :cond_39
 
-    .line 1025
+    .line 1027
     aget-object v3, v2, v0
 
     invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->macKey(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 1026
+    .line 1028
     invoke-virtual {v3}, Ljava/lang/String;->length()I
 
     move-result v4
 
     if-lez v4, :cond_36
 
-    .line 1027
+    .line 1029
     invoke-interface {v1, v3}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 1024
+    .line 1026
     :cond_36
     add-int/lit8 v0, v0, 0x1
 
@@ -1877,7 +1877,7 @@
     :cond_39
     move-object v0, v1
 
-    .line 1030
+    .line 1032
     goto :goto_8
 .end method
 
@@ -1887,12 +1887,12 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 859
+    .line 861
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->getAppContext()Landroid/content/Context;
 
     move-result-object v2
 
-    .line 860
+    .line 862
     if-eqz v2, :cond_17
 
     invoke-static {v2}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -1911,25 +1911,25 @@
 
     if-nez v1, :cond_18
 
-    .line 894
+    .line 896
     :cond_17
     :goto_17
     return-void
 
-    .line 863
+    .line 865
     :cond_18
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
 
-    .line 864
+    .line 866
     new-instance v4, Ljava/util/ArrayList;
 
     invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
 
     move v1, v0
 
-    .line 865
+    .line 867
     :goto_23
     iget-object v0, p0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
@@ -1939,7 +1939,7 @@
 
     if-ge v1, v0, :cond_4b
 
-    .line 866
+    .line 868
     iget-object v0, p0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -1948,10 +1948,10 @@
 
     check-cast v0, Lcom/isaigu/gymapp/bean/TrainProgram;
 
-    .line 867
+    .line 869
     if-nez v0, :cond_39
 
-    .line 865
+    .line 867
     :goto_35
     add-int/lit8 v0, v1, 0x1
 
@@ -1959,7 +1959,7 @@
 
     goto :goto_23
 
-    .line 870
+    .line 872
     :cond_39
     const-string v5, "Main"
 
@@ -1971,18 +1971,18 @@
 
     if-eqz v5, :cond_47
 
-    .line 871
+    .line 873
     invoke-interface {v3, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_35
 
-    .line 873
+    .line 875
     :cond_47
     invoke-interface {v4, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_35
 
-    .line 876
+    .line 878
     :cond_4b
     invoke-interface {v4}, Ljava/util/List;->isEmpty()Z
 
@@ -1990,7 +1990,7 @@
 
     if-nez v0, :cond_b9
 
-    .line 877
+    .line 879
     const-string v0, "xems_hidden_programs"
 
     const-class v1, Lcom/isaigu/gymapp/bean/TrainProgram;
@@ -1999,26 +1999,26 @@
 
     move-result-object v0
 
-    .line 878
+    .line 880
     if-nez v0, :cond_60
 
-    .line 879
+    .line 881
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 881
+    .line 883
     :cond_60
     invoke-interface {v0, v4}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
 
-    .line 882
+    .line 884
     const-string v1, "xems_hidden_programs"
 
     const-class v5, Lcom/isaigu/gymapp/bean/TrainProgram;
 
     invoke-static {v1, v5, v0}, Lcom/isaigu/gymapp/utils/FileUtils;->saveListData(Ljava/lang/String;Ljava/lang/Class;Ljava/util/List;)V
 
-    .line 883
+    .line 885
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-static {v2}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -2035,7 +2035,7 @@
 
     invoke-direct {v5, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    .line 884
+    .line 886
     invoke-interface {v4}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v6
@@ -2054,12 +2054,12 @@
 
     check-cast v0, Lcom/isaigu/gymapp/bean/TrainProgram;
 
-    .line 885
+    .line 887
     iget-object v1, v0, Lcom/isaigu/gymapp/bean/TrainProgram;->name:Ljava/lang/String;
 
     if-eqz v1, :cond_7f
 
-    .line 886
+    .line 888
     invoke-virtual {v5}, Ljava/lang/StringBuilder;->length()I
 
     move-result v1
@@ -2084,7 +2084,7 @@
 
     goto :goto_97
 
-    .line 889
+    .line 891
     :cond_a4
     invoke-static {v2}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
@@ -2106,11 +2106,11 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 891
+    .line 893
     :cond_b9
     iput-object v3, p0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
-    .line 892
+    .line 894
     invoke-static {v2}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v0
@@ -2129,7 +2129,7 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 893
+    .line 895
     const-string v0, "xems_local"
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -2167,7 +2167,7 @@
 
     const/4 v1, 0x0
 
-    .line 685
+    .line 687
     if-eqz p0, :cond_6
 
     if-nez p1, :cond_8
@@ -2175,11 +2175,11 @@
     :cond_6
     move v0, v1
 
-    .line 747
+    .line 749
     :goto_7
     return v0
 
-    .line 688
+    .line 690
     :cond_8
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->isAdminSession()Z
 
@@ -2187,7 +2187,7 @@
 
     if-nez v0, :cond_1f
 
-    .line 689
+    .line 691
     const-string v0, "\u0418\u043c\u043f\u043e\u0440\u0442 \u0438\u043c\u0430 \u0441\u0430\u043c\u043e \u043f\u0440\u0438 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430 \u043d\u0430 \u0442\u0430\u0431\u043b\u0435\u0442\u0430"
 
     const-string v3, "Import is only available in the tablet setup"
@@ -2200,15 +2200,15 @@
 
     move-result-object v0
 
-    .line 690
+    .line 692
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
     move v0, v1
 
-    .line 691
+    .line 693
     goto :goto_7
 
-    .line 694
+    .line 696
     :cond_1f
     :try_start_1f
     invoke-virtual {p0}, Landroid/app/Activity;->getContentResolver()Landroid/content/ContentResolver;
@@ -2219,15 +2219,15 @@
 
     move-result-object v0
 
-    .line 695
+    .line 697
     if-nez v0, :cond_2b
 
     move v0, v1
 
-    .line 696
+    .line 698
     goto :goto_7
 
-    .line 698
+    .line 700
     :cond_2b
     new-instance v3, Ljava/io/BufferedReader;
 
@@ -2239,12 +2239,12 @@
 
     invoke-direct {v3, v4}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
 
-    .line 699
+    .line 701
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 701
+    .line 703
     :goto_3c
     invoke-virtual {v3}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
 
@@ -2252,7 +2252,7 @@
 
     if-eqz v4, :cond_65
 
-    .line 702
+    .line 704
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
@@ -2265,18 +2265,18 @@
 
     goto :goto_3c
 
-    .line 744
+    .line 746
     :catch_4c
     move-exception v0
 
-    .line 745
+    .line 747
     const-string v3, "xems_local"
 
     const-string v4, "importBackup"
 
     invoke-static {v3, v4, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 746
+    .line 748
     const-string v0, "\u0418\u043c\u043f\u043e\u0440\u0442\u044a\u0442 \u043d\u0435 \u0443\u0441\u043f\u044f"
 
     const-string v3, "Import failed"
@@ -2293,15 +2293,15 @@
 
     move v0, v1
 
-    .line 747
+    .line 749
     goto :goto_7
 
-    .line 704
+    .line 706
     :cond_65
     :try_start_65
     invoke-virtual {v3}, Ljava/io/BufferedReader;->close()V
 
-    .line 705
+    .line 707
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
@@ -2310,15 +2310,15 @@
 
     move-result-object v0
 
-    .line 706
+    .line 708
     if-nez v0, :cond_74
 
     move v0, v1
 
-    .line 707
+    .line 709
     goto :goto_7
 
-    .line 709
+    .line 711
     :cond_74
     const-string v3, "users"
 
@@ -2332,7 +2332,7 @@
 
     move-result-object v3
 
-    .line 710
+    .line 712
     const-string v4, "programs"
 
     invoke-virtual {v0, v4}, Lcom/alibaba/fastjson/JSONObject;->getJSONArray(Ljava/lang/String;)Lcom/alibaba/fastjson/JSONArray;
@@ -2345,7 +2345,7 @@
 
     move-result-object v4
 
-    .line 711
+    .line 713
     const-string v5, "devices"
 
     invoke-virtual {v0, v5}, Lcom/alibaba/fastjson/JSONObject;->getJSONArray(Ljava/lang/String;)Lcom/alibaba/fastjson/JSONArray;
@@ -2358,63 +2358,63 @@
 
     move-result-object v5
 
-    .line 712
+    .line 714
     if-eqz v3, :cond_a7
 
-    .line 713
+    .line 715
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v6
 
     iput-object v3, v6, Lcom/isaigu/gymapp/mgr/DataMgr;->trainUsers:Ljava/util/List;
 
-    .line 714
+    .line 716
     const-string v6, "file_name_user_data"
 
     const-class v7, Lcom/isaigu/gymapp/bean/TrainUser;
 
     invoke-static {v6, v7, v3}, Lcom/isaigu/gymapp/utils/FileUtils;->saveListData(Ljava/lang/String;Ljava/lang/Class;Ljava/util/List;)V
 
-    .line 716
+    .line 718
     :cond_a7
     if-eqz v4, :cond_b9
 
-    .line 717
+    .line 719
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v3
 
     iput-object v4, v3, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
-    .line 718
+    .line 720
     invoke-static {v4}, Lcom/isaigu/gymapp/dialog/ActivePauseStorage;->mergeList(Ljava/util/List;)V
 
-    .line 719
+    .line 721
     const-string v3, "file_name_train_data"
 
     const-class v6, Lcom/isaigu/gymapp/bean/TrainProgram;
 
     invoke-static {v3, v6, v4}, Lcom/isaigu/gymapp/utils/FileUtils;->saveListData(Ljava/lang/String;Ljava/lang/Class;Ljava/util/List;)V
 
-    .line 721
+    .line 723
     :cond_b9
     if-eqz v5, :cond_c8
 
-    .line 722
+    .line 724
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v3
 
     iput-object v5, v3, Lcom/isaigu/gymapp/mgr/DataMgr;->deviceBeanList:Ljava/util/List;
 
-    .line 723
+    .line 725
     const-string v3, "file_name_device_data"
 
     const-class v4, Lcom/isaigu/gymapp/bean/DeviceBean;
 
     invoke-static {v3, v4, v5}, Lcom/isaigu/gymapp/utils/FileUtils;->saveListData(Ljava/lang/String;Ljava/lang/Class;Ljava/util/List;)V
 
-    .line 725
+    .line 727
     :cond_c8
     const-string v3, "records"
 
@@ -2424,7 +2424,7 @@
 
     if-eqz v3, :cond_d9
 
-    .line 726
+    .line 728
     const-string v3, "records"
 
     invoke-virtual {v0, v3}, Lcom/alibaba/fastjson/JSONObject;->getJSONArray(Ljava/lang/String;)Lcom/alibaba/fastjson/JSONArray;
@@ -2433,7 +2433,7 @@
 
     invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsLocalApi;->replaceRecords(Lcom/alibaba/fastjson/JSONArray;)V
 
-    .line 728
+    .line 730
     :cond_d9
     const-string v3, "pairedMacs"
 
@@ -2443,12 +2443,12 @@
 
     if-eqz v3, :cond_113
 
-    .line 729
+    .line 731
     new-instance v4, Ljava/util/HashSet;
 
     invoke-direct {v4}, Ljava/util/HashSet;-><init>()V
 
-    .line 730
+    .line 732
     const-string v3, "pairedMacs"
 
     invoke-virtual {v0, v3}, Lcom/alibaba/fastjson/JSONObject;->getJSONArray(Ljava/lang/String;)Lcom/alibaba/fastjson/JSONArray;
@@ -2465,12 +2465,12 @@
 
     move-result-object v5
 
-    .line 731
+    .line 733
     if-eqz v5, :cond_110
 
     move v3, v1
 
-    .line 732
+    .line 734
     :goto_f9
     invoke-interface {v5}, Ljava/util/List;->size()I
 
@@ -2478,7 +2478,7 @@
 
     if-ge v3, v0, :cond_110
 
-    .line 733
+    .line 735
     invoke-interface {v5, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
@@ -2491,32 +2491,32 @@
 
     invoke-interface {v4, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 732
+    .line 734
     add-int/lit8 v0, v3, 0x1
 
     move v3, v0
 
     goto :goto_f9
 
-    .line 736
+    .line 738
     :cond_110
     invoke-static {p0, v4}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->savePairedMacs(Landroid/content/Context;Ljava/util/Set;)V
 
-    .line 739
+    .line 741
     :cond_113
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->bumpCounters(Landroid/content/Context;)V
 
-    .line 740
+    .line 742
     const/16 v0, 0x69
 
     invoke-static {v0}, Lcom/isaigu/gymapp/message/MessageDispatcher;->dispatchEventMessage(S)V
 
-    .line 741
+    .line 743
     const/16 v0, 0x6a
 
     invoke-static {v0}, Lcom/isaigu/gymapp/message/MessageDispatcher;->dispatchEventMessage(S)V
 
-    .line 742
+    .line 744
     const-string v0, "\u0414\u0430\u043d\u043d\u0438\u0442\u0435 \u0441\u0430 \u0438\u043c\u043f\u043e\u0440\u0442\u0438\u0440\u0430\u043d\u0438"
 
     const-string v3, "Data imported"
@@ -2537,7 +2537,7 @@
 
     move v0, v2
 
-    .line 743
+    .line 745
     goto/16 :goto_7
 .end method
 
@@ -2573,7 +2573,7 @@
 
     const/4 v1, 0x0
 
-    .line 315
+    .line 317
     invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -2582,17 +2582,17 @@
 
     move v0, v1
 
-    .line 328
+    .line 330
     :goto_9
     return v0
 
-    .line 318
+    .line 320
     :cond_a
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->macKey(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 319
+    .line 321
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->getPairedMacs(Landroid/content/Context;)Ljava/util/Set;
 
     move-result-object v0
@@ -2605,10 +2605,10 @@
 
     move v0, v2
 
-    .line 320
+    .line 322
     goto :goto_9
 
-    .line 322
+    .line 324
     :cond_1a
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->allowedEms()Ljava/util/Set;
 
@@ -2618,7 +2618,7 @@
 
     move-result-object v4
 
-    .line 323
+    .line 325
     :cond_22
     invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
@@ -2626,7 +2626,7 @@
 
     if-eqz v0, :cond_3a
 
-    .line 324
+    .line 326
     invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
@@ -2645,13 +2645,13 @@
 
     move v0, v2
 
-    .line 325
+    .line 327
     goto :goto_9
 
     :cond_3a
     move v0, v1
 
-    .line 328
+    .line 330
     goto :goto_9
 .end method
 
@@ -2661,7 +2661,7 @@
     .prologue
     const/4 v2, 0x1
 
-    .line 353
+    .line 355
     :try_start_1
     const-string v0, "address"
 
@@ -2671,7 +2671,7 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 354
+    .line 356
     const-string v1, "name"
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->readField(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -2680,20 +2680,20 @@
 
     check-cast v1, Ljava/lang/String;
 
-    .line 355
+    .line 357
     if-nez v1, :cond_57
 
     const-string v1, ""
 
     move-object v3, v1
 
-    .line 356
+    .line 358
     :goto_16
     invoke-virtual {v3}, Ljava/lang/String;->toUpperCase()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 357
+    .line 359
     const-string v4, "EMS"
 
     invoke-virtual {v1, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -2719,7 +2719,7 @@
     :cond_2f
     if-eqz v0, :cond_5d
 
-    .line 359
+    .line 361
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->knownDevice(Ljava/lang/String;)Lcom/isaigu/gymapp/bean/DeviceBean;
 
     move-result-object v1
@@ -2739,7 +2739,7 @@
     :cond_41
     move v1, v2
 
-    .line 360
+    .line 362
     :goto_42
     if-eqz v1, :cond_55
 
@@ -2751,7 +2751,7 @@
 
     if-lez v4, :cond_55
 
-    .line 361
+    .line 363
     sget-object v4, Lcom/isaigu/gymapp/widget/XemsLocalStore;->SEEN_NAMES:Ljava/util/Map;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->macKey(Ljava/lang/String;)Ljava/lang/String;
@@ -2763,11 +2763,11 @@
     :cond_55
     move v0, v1
 
-    .line 365
+    .line 367
     :goto_56
     return v0
 
-    .line 355
+    .line 357
     :cond_57
     invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
     :try_end_5a
@@ -2779,19 +2779,19 @@
 
     goto :goto_16
 
-    .line 359
+    .line 361
     :cond_5d
     const/4 v1, 0x0
 
     goto :goto_42
 
-    .line 364
+    .line 366
     :catch_5f
     move-exception v0
 
     move v0, v2
 
-    .line 365
+    .line 367
     goto :goto_56
 .end method
 
@@ -2801,7 +2801,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 779
+    .line 781
     sget-object v2, Lcom/isaigu/gymapp/widget/XemsLocalStore;->OLD_DEMO_PROGRAMS:[Ljava/lang/String;
 
     array-length v3, v2
@@ -2813,21 +2813,21 @@
 
     aget-object v4, v2, v1
 
-    .line 780
+    .line 782
     invoke-virtual {v4, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
     if-eqz v4, :cond_11
 
-    .line 781
+    .line 783
     const/4 v0, 0x1
 
-    .line 784
+    .line 786
     :cond_10
     return v0
 
-    .line 779
+    .line 781
     :cond_11
     add-int/lit8 v1, v1, 0x1
 
@@ -2860,19 +2860,19 @@
     .registers 6
 
     .prologue
-    .line 987
+    .line 989
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->deviceBeanList:Ljava/util/List;
 
-    .line 988
+    .line 990
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->macKey(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 989
+    .line 991
     const/4 v0, 0x0
 
     move v1, v0
@@ -2886,14 +2886,14 @@
 
     if-ge v1, v0, :cond_2d
 
-    .line 990
+    .line 992
     invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/isaigu/gymapp/bean/DeviceBean;
 
-    .line 991
+    .line 993
     if-eqz v0, :cond_29
 
     iget-object v4, v0, Lcom/isaigu/gymapp/bean/DeviceBean;->macAddress:Ljava/lang/String;
@@ -2908,11 +2908,11 @@
 
     if-eqz v4, :cond_29
 
-    .line 995
+    .line 997
     :goto_28
     return-object v0
 
-    .line 989
+    .line 991
     :cond_29
     add-int/lit8 v0, v1, 0x1
 
@@ -2920,7 +2920,7 @@
 
     goto :goto_c
 
-    .line 995
+    .line 997
     :cond_2d
     const/4 v0, 0x0
 
@@ -2931,12 +2931,12 @@
     .registers 4
 
     .prologue
-    .line 274
+    .line 276
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v1
 
-    .line 275
+    .line 277
     const-string v0, "file_name_device_data"
 
     const-class v2, Lcom/isaigu/gymapp/bean/DeviceBean;
@@ -2945,19 +2945,19 @@
 
     move-result-object v0
 
-    .line 276
+    .line 278
     if-nez v0, :cond_13
 
-    .line 277
+    .line 279
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 279
+    .line 281
     :cond_13
     iput-object v0, v1, Lcom/isaigu/gymapp/mgr/DataMgr;->deviceBeanList:Ljava/util/List;
 
-    .line 280
+    .line 282
     return-void
 .end method
 
@@ -2965,12 +2965,12 @@
     .registers 4
 
     .prologue
-    .line 256
+    .line 258
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v3
 
-    .line 257
+    .line 259
     const-string v0, "file_name_train_data"
 
     const-class v1, Lcom/isaigu/gymapp/bean/TrainProgram;
@@ -2979,17 +2979,17 @@
 
     move-result-object v0
 
-    .line 258
+    .line 260
     if-nez v0, :cond_40
 
-    .line 259
+    .line 261
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     move-object v1, v0
 
-    .line 261
+    .line 263
     :goto_14
     const/4 v0, 0x0
 
@@ -3002,7 +3002,7 @@
 
     if-ge v2, v0, :cond_29
 
-    .line 262
+    .line 264
     invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
@@ -3011,38 +3011,38 @@
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->repairSeededProgram(Lcom/isaigu/gymapp/bean/TrainProgram;)Z
 
-    .line 261
+    .line 263
     add-int/lit8 v0, v2, 0x1
 
     move v2, v0
 
     goto :goto_16
 
-    .line 264
+    .line 266
     :cond_29
     iput-object v1, v3, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
-    .line 265
+    .line 267
     invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->renameSeededProgram(Lcom/isaigu/gymapp/mgr/DataMgr;)V
 
-    .line 266
+    .line 268
     invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->hideCloudProgramsOnce(Lcom/isaigu/gymapp/mgr/DataMgr;)V
 
-    .line 267
+    .line 269
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->seedDefaultProgramIfNeeded()V
 
-    .line 268
+    .line 270
     invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->applyBaseSettingsOnce(Lcom/isaigu/gymapp/mgr/DataMgr;)V
 
-    .line 269
+    .line 271
     iget-object v0, v3, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/dialog/ActivePauseStorage;->mergeList(Ljava/util/List;)V
 
-    .line 270
+    .line 272
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->savePrograms()V
 
-    .line 271
+    .line 273
     return-void
 
     :cond_40
@@ -3055,7 +3055,7 @@
     .registers 2
 
     .prologue
-    .line 283
+    .line 285
     const-string v0, "file_name_register_protocol_data"
 
     const-class v1, Lcom/isaigu/gymapp/bean/vo/RegisterProtocolVO;
@@ -3066,17 +3066,17 @@
 
     check-cast v0, Lcom/isaigu/gymapp/bean/vo/RegisterProtocolVO;
 
-    .line 284
+    .line 286
     if-eqz v0, :cond_12
 
-    .line 285
+    .line 287
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v1
 
     iput-object v0, v1, Lcom/isaigu/gymapp/mgr/DataMgr;->registerProtocolVO:Lcom/isaigu/gymapp/bean/vo/RegisterProtocolVO;
 
-    .line 287
+    .line 289
     :cond_12
     return-void
 .end method
@@ -3085,12 +3085,12 @@
     .registers 8
 
     .prologue
-    .line 163
+    .line 165
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v2
 
-    .line 164
+    .line 166
     const-string v0, "file_name_user_data"
 
     const-class v1, Lcom/isaigu/gymapp/bean/TrainUser;
@@ -3099,17 +3099,17 @@
 
     move-result-object v0
 
-    .line 165
+    .line 167
     if-nez v0, :cond_61
 
-    .line 166
+    .line 168
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     move-object v1, v0
 
-    .line 169
+    .line 171
     :goto_14
     const-string v0, "file_name_offline_user_data"
 
@@ -3119,7 +3119,7 @@
 
     move-result-object v0
 
-    .line 170
+    .line 172
     if-eqz v0, :cond_33
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
@@ -3128,10 +3128,10 @@
 
     if-nez v3, :cond_33
 
-    .line 171
+    .line 173
     invoke-interface {v1, v0}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
 
-    .line 172
+    .line 174
     const-string v0, "file_name_offline_user_data"
 
     const-class v3, Lcom/isaigu/gymapp/bean/TrainUser;
@@ -3142,17 +3142,17 @@
 
     invoke-static {v0, v3, v4}, Lcom/isaigu/gymapp/utils/FileUtils;->saveListData(Ljava/lang/String;Ljava/lang/Class;Ljava/util/List;)V
 
-    .line 174
+    .line 176
     :cond_33
     invoke-static {v1}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->ensureSampleUser(Ljava/util/List;)V
 
-    .line 175
+    .line 177
     invoke-static {v1}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->followHiddenPrograms(Ljava/util/List;)V
 
-    .line 176
+    .line 178
     iput-object v1, v2, Lcom/isaigu/gymapp/mgr/DataMgr;->trainUsers:Ljava/util/List;
 
-    .line 178
+    .line 180
     const/4 v0, 0x0
 
     move v2, v0
@@ -3164,14 +3164,14 @@
 
     if-ge v2, v0, :cond_5d
 
-    .line 179
+    .line 181
     invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/isaigu/gymapp/bean/TrainUser;
 
-    .line 180
+    .line 182
     if-eqz v0, :cond_59
 
     iget-wide v4, v0, Lcom/isaigu/gymapp/bean/TrainUser;->id:J
@@ -3182,14 +3182,14 @@
 
     if-nez v3, :cond_59
 
-    .line 181
+    .line 183
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->nextUserId()J
 
     move-result-wide v4
 
     iput-wide v4, v0, Lcom/isaigu/gymapp/bean/TrainUser;->id:J
 
-    .line 178
+    .line 180
     :cond_59
     add-int/lit8 v0, v2, 0x1
 
@@ -3197,11 +3197,11 @@
 
     goto :goto_3d
 
-    .line 184
+    .line 186
     :cond_5d
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->saveUsers()V
 
-    .line 185
+    .line 187
     return-void
 
     :cond_61
@@ -3216,23 +3216,23 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 1050
+    .line 1052
     if-nez p0, :cond_6
 
-    .line 1051
+    .line 1053
     const-string v0, ""
 
-    .line 1066
+    .line 1068
     :goto_5
     return-object v0
 
-    .line 1053
+    .line 1055
     :cond_6
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1054
+    .line 1056
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v0
@@ -3245,7 +3245,7 @@
 
     move v2, v1
 
-    .line 1056
+    .line 1058
     :goto_15
     invoke-virtual {v4}, Ljava/lang/String;->length()I
 
@@ -3253,12 +3253,12 @@
 
     if-ge v0, v1, :cond_44
 
-    .line 1057
+    .line 1059
     invoke-virtual {v4, v0}, Ljava/lang/String;->charAt(I)C
 
     move-result v1
 
-    .line 1058
+    .line 1060
     const/16 v5, 0x30
 
     if-lt v1, v5, :cond_27
@@ -3276,7 +3276,7 @@
 
     if-gt v1, v5, :cond_49
 
-    .line 1059
+    .line 1061
     :cond_2f
     if-lez v2, :cond_3a
 
@@ -3284,21 +3284,21 @@
 
     if-nez v5, :cond_3a
 
-    .line 1060
+    .line 1062
     const/16 v5, 0x3a
 
     invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 1062
+    .line 1064
     :cond_3a
     invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 1063
+    .line 1065
     add-int/lit8 v2, v2, 0x1
 
     move v1, v2
 
-    .line 1056
+    .line 1058
     :goto_40
     add-int/lit8 v0, v0, 0x1
 
@@ -3306,7 +3306,7 @@
 
     goto :goto_15
 
-    .line 1066
+    .line 1068
     :cond_44
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -3326,7 +3326,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 294
+    .line 296
     if-eqz p0, :cond_f
 
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -3341,12 +3341,12 @@
 
     if-eqz v1, :cond_10
 
-    .line 309
+    .line 311
     :cond_f
     :goto_f
     return-void
 
-    .line 297
+    .line 299
     :cond_10
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->isAdminSession()Z
 
@@ -3364,21 +3364,21 @@
 
     if-eqz v1, :cond_54
 
-    .line 298
+    .line 300
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v1
 
     iget-object v2, v1, Lcom/isaigu/gymapp/mgr/DataMgr;->deviceBeanList:Ljava/util/List;
 
-    .line 299
+    .line 301
     new-instance v3, Ljava/util/HashSet;
 
     invoke-direct {v3}, Ljava/util/HashSet;-><init>()V
 
     move v1, v0
 
-    .line 300
+    .line 302
     :goto_2c
     if-eqz v2, :cond_51
 
@@ -3388,14 +3388,14 @@
 
     if-ge v1, v0, :cond_51
 
-    .line 301
+    .line 303
     invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/isaigu/gymapp/bean/DeviceBean;
 
-    .line 302
+    .line 304
     if-eqz v0, :cond_4d
 
     iget-object v4, v0, Lcom/isaigu/gymapp/bean/DeviceBean;->macAddress:Ljava/lang/String;
@@ -3406,7 +3406,7 @@
 
     if-nez v4, :cond_4d
 
-    .line 303
+    .line 305
     iget-object v0, v0, Lcom/isaigu/gymapp/bean/DeviceBean;->macAddress:Ljava/lang/String;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->macKey(Ljava/lang/String;)Ljava/lang/String;
@@ -3415,7 +3415,7 @@
 
     invoke-interface {v3, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 300
+    .line 302
     :cond_4d
     add-int/lit8 v0, v1, 0x1
 
@@ -3423,11 +3423,11 @@
 
     goto :goto_2c
 
-    .line 306
+    .line 308
     :cond_51
     invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->savePairedMacs(Landroid/content/Context;Ljava/util/Set;)V
 
-    .line 308
+    .line 310
     :cond_54
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
@@ -3456,17 +3456,17 @@
     .prologue
     const-wide/16 v2, 0x1
 
-    .line 1104
+    .line 1106
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->getAppContext()Landroid/content/Context;
 
     move-result-object v7
 
-    .line 1105
+    .line 1107
     if-nez v7, :cond_3a
 
     move-wide v0, v2
 
-    .line 1106
+    .line 1108
     :goto_9
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
@@ -3474,7 +3474,7 @@
 
     iget-object v8, v4, Lcom/isaigu/gymapp/mgr/DataMgr;->deviceBeanList:Ljava/util/List;
 
-    .line 1107
+    .line 1109
     const/4 v6, 0x0
 
     move-wide v4, v0
@@ -3488,14 +3488,14 @@
 
     if-ge v6, v0, :cond_45
 
-    .line 1108
+    .line 1110
     invoke-interface {v8, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/isaigu/gymapp/bean/DeviceBean;
 
-    .line 1109
+    .line 1111
     if-eqz v0, :cond_5a
 
     iget-object v1, v0, Lcom/isaigu/gymapp/bean/DeviceBean;->id:Ljava/lang/Long;
@@ -3512,7 +3512,7 @@
 
     if-ltz v1, :cond_5a
 
-    .line 1110
+    .line 1112
     iget-object v0, v0, Lcom/isaigu/gymapp/bean/DeviceBean;->id:Ljava/lang/Long;
 
     invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
@@ -3521,7 +3521,7 @@
 
     add-long/2addr v0, v2
 
-    .line 1107
+    .line 1109
     :goto_36
     add-int/lit8 v6, v6, 0x1
 
@@ -3529,7 +3529,7 @@
 
     goto :goto_11
 
-    .line 1105
+    .line 1107
     :cond_3a
     invoke-static {v7}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
@@ -3543,11 +3543,11 @@
 
     goto :goto_9
 
-    .line 1113
+    .line 1115
     :cond_45
     if-eqz v7, :cond_59
 
-    .line 1114
+    .line 1116
     invoke-static {v7}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v0
@@ -3566,7 +3566,7 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 1116
+    .line 1118
     :cond_59
     return-wide v4
 
@@ -3582,17 +3582,17 @@
     .prologue
     const-wide/16 v2, 0x1
 
-    .line 1088
+    .line 1090
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->getAppContext()Landroid/content/Context;
 
     move-result-object v7
 
-    .line 1089
+    .line 1091
     if-nez v7, :cond_3a
 
     move-wide v0, v2
 
-    .line 1090
+    .line 1092
     :goto_9
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
@@ -3600,7 +3600,7 @@
 
     iget-object v8, v4, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
-    .line 1091
+    .line 1093
     const/4 v6, 0x0
 
     move-wide v4, v0
@@ -3614,14 +3614,14 @@
 
     if-ge v6, v0, :cond_45
 
-    .line 1092
+    .line 1094
     invoke-interface {v8, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/isaigu/gymapp/bean/TrainProgram;
 
-    .line 1093
+    .line 1095
     if-eqz v0, :cond_5a
 
     iget-object v1, v0, Lcom/isaigu/gymapp/bean/TrainProgram;->id:Ljava/lang/Long;
@@ -3638,7 +3638,7 @@
 
     if-ltz v1, :cond_5a
 
-    .line 1094
+    .line 1096
     iget-object v0, v0, Lcom/isaigu/gymapp/bean/TrainProgram;->id:Ljava/lang/Long;
 
     invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
@@ -3647,7 +3647,7 @@
 
     add-long/2addr v0, v2
 
-    .line 1091
+    .line 1093
     :goto_36
     add-int/lit8 v6, v6, 0x1
 
@@ -3655,7 +3655,7 @@
 
     goto :goto_11
 
-    .line 1089
+    .line 1091
     :cond_3a
     invoke-static {v7}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
@@ -3669,11 +3669,11 @@
 
     goto :goto_9
 
-    .line 1097
+    .line 1099
     :cond_45
     if-eqz v7, :cond_59
 
-    .line 1098
+    .line 1100
     invoke-static {v7}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v0
@@ -3692,7 +3692,7 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 1100
+    .line 1102
     :cond_59
     return-wide v4
 
@@ -3710,15 +3710,15 @@
 
     const-wide/16 v10, 0x1
 
-    .line 1071
+    .line 1073
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->getAppContext()Landroid/content/Context;
 
     move-result-object v5
 
-    .line 1072
+    .line 1074
     if-nez v5, :cond_32
 
-    .line 1073
+    .line 1075
     :goto_b
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
@@ -3726,7 +3726,7 @@
 
     iget-object v6, v2, Lcom/isaigu/gymapp/mgr/DataMgr;->trainUsers:Ljava/util/List;
 
-    .line 1074
+    .line 1076
     const/4 v4, 0x0
 
     move-wide v2, v0
@@ -3740,14 +3740,14 @@
 
     if-ge v4, v0, :cond_3d
 
-    .line 1075
+    .line 1077
     invoke-interface {v6, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/isaigu/gymapp/bean/TrainUser;
 
-    .line 1076
+    .line 1078
     if-eqz v0, :cond_54
 
     iget-wide v8, v0, Lcom/isaigu/gymapp/bean/TrainUser;->id:J
@@ -3758,14 +3758,14 @@
 
     if-ltz v1, :cond_54
 
-    .line 1077
+    .line 1079
     iget-wide v0, v0, Lcom/isaigu/gymapp/bean/TrainUser;->id:J
 
     neg-long v0, v0
 
     add-long/2addr v0, v10
 
-    .line 1074
+    .line 1076
     :goto_2e
     add-int/lit8 v4, v4, 0x1
 
@@ -3773,7 +3773,7 @@
 
     goto :goto_13
 
-    .line 1072
+    .line 1074
     :cond_32
     invoke-static {v5}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
@@ -3787,11 +3787,11 @@
 
     goto :goto_b
 
-    .line 1080
+    .line 1082
     :cond_3d
     if-eqz v5, :cond_52
 
-    .line 1081
+    .line 1083
     invoke-static {v5}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v0
@@ -3810,7 +3810,7 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 1083
+    .line 1085
     :cond_52
     neg-long v0, v2
 
@@ -3826,13 +3826,13 @@
     .registers 4
 
     .prologue
-    .line 512
+    .line 514
     :try_start_0
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->getAppContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 513
+    .line 515
     if-eqz v0, :cond_c
 
     invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
@@ -3841,12 +3841,12 @@
 
     if-eqz v1, :cond_d
 
-    .line 528
+    .line 530
     :cond_c
     :goto_c
     return-void
 
-    .line 516
+    .line 518
     :cond_d
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->pairsAny()Z
 
@@ -3854,12 +3854,12 @@
 
     if-eqz v1, :cond_31
 
-    .line 517
+    .line 519
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->getPairedMacs(Landroid/content/Context;)Ljava/util/Set;
 
     move-result-object v1
 
-    .line 518
+    .line 520
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->macKey(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -3870,10 +3870,10 @@
 
     if-eqz v2, :cond_24
 
-    .line 519
+    .line 521
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->savePairedMacs(Landroid/content/Context;Ljava/util/Set;)V
 
-    .line 524
+    .line 526
     :cond_24
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->ensureDeviceRecord(Ljava/lang/String;)V
     :try_end_27
@@ -3881,11 +3881,11 @@
 
     goto :goto_c
 
-    .line 525
+    .line 527
     :catch_28
     move-exception v0
 
-    .line 526
+    .line 528
     const-string v1, "xems_local"
 
     const-string v2, "onDeviceConnected"
@@ -3894,7 +3894,7 @@
 
     goto :goto_c
 
-    .line 521
+    .line 523
     :cond_31
     :try_start_31
     invoke-static {v0, p0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->isAllowed(Landroid/content/Context;Ljava/lang/String;)Z
@@ -3912,7 +3912,7 @@
     .registers 6
 
     .prologue
-    .line 389
+    .line 391
     if-eqz p0, :cond_e
 
     :try_start_2
@@ -3928,12 +3928,12 @@
 
     if-eqz v0, :cond_f
 
-    .line 404
+    .line 406
     :cond_e
     :goto_e
     return-void
 
-    .line 392
+    .line 394
     :cond_f
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->pairsAny()Z
 
@@ -3951,7 +3951,7 @@
 
     if-eqz v0, :cond_e
 
-    .line 395
+    .line 397
     :cond_1f
     sget-object v0, Lcom/isaigu/gymapp/widget/XemsLocalStore;->MAIN:Landroid/os/Handler;
 
@@ -3965,11 +3965,11 @@
 
     goto :goto_e
 
-    .line 401
+    .line 403
     :catch_2a
     move-exception v0
 
-    .line 402
+    .line 404
     const-string v1, "xems_local"
 
     const-string v2, "onDiscovered"
@@ -3983,7 +3983,7 @@
     .registers 4
 
     .prologue
-    .line 408
+    .line 410
     if-eqz p0, :cond_8
 
     invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
@@ -3992,12 +3992,12 @@
 
     if-eqz v0, :cond_9
 
-    .line 417
+    .line 419
     :cond_8
     :goto_8
     return-void
 
-    .line 411
+    .line 413
     :cond_9
     sget-object v0, Lcom/isaigu/gymapp/widget/XemsLocalStore;->MAIN:Landroid/os/Handler;
 
@@ -4014,7 +4014,7 @@
     .registers 2
 
     .prologue
-    .line 531
+    .line 533
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->getPairedMacs(Landroid/content/Context;)Ljava/util/Set;
 
     move-result-object v0
@@ -4030,55 +4030,60 @@
     .registers 4
 
     .prologue
-    const/4 v0, 0x1
+    const/4 v1, 0x1
 
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
     .line 92
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->isAdminSession()Z
 
     move-result v2
 
-    if-eqz v2, :cond_9
+    if-eqz v2, :cond_a
 
-    .line 97
-    :cond_8
-    :goto_8
+    move v0, v1
+
+    .line 99
+    :cond_9
+    :goto_9
     return v0
 
     .line 94
-    :cond_9
-    :try_start_9
+    :cond_a
+    :try_start_a
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->getAppContext()Landroid/content/Context;
 
     move-result-object v2
 
     .line 95
-    if-eqz v2, :cond_16
+    if-eqz v2, :cond_9
 
+    .line 96
     invoke-static {v2}, Lcom/isaigu/gymapp/widget/XemsDwMode;->mode(Landroid/content/Context;)I
-    :try_end_12
-    .catch Ljava/lang/Throwable; {:try_start_9 .. :try_end_12} :catch_18
+    :try_end_13
+    .catch Ljava/lang/Throwable; {:try_start_a .. :try_end_13} :catch_1c
 
     move-result v2
 
+    .line 97
     const/4 v3, 0x2
 
-    if-eq v2, v3, :cond_8
+    if-eq v2, v3, :cond_1a
 
-    :cond_16
+    const/4 v3, 0x3
+
+    if-ne v2, v3, :cond_9
+
+    :cond_1a
     move v0, v1
 
-    goto :goto_8
+    goto :goto_9
 
-    .line 96
-    :catch_18
-    move-exception v0
+    .line 98
+    :catch_1c
+    move-exception v1
 
-    move v0, v1
-
-    .line 97
-    goto :goto_8
+    goto :goto_9
 .end method
 
 .method static parseList(Lcom/alibaba/fastjson/JSONArray;Ljava/lang/Class;)Ljava/util/List;
@@ -4097,13 +4102,13 @@
     .end annotation
 
     .prologue
-    .line 1222
+    .line 1224
     if-nez p0, :cond_4
 
-    .line 1223
+    .line 1225
     const/4 v0, 0x0
 
-    .line 1225
+    .line 1227
     :goto_3
     return-object v0
 
@@ -4123,7 +4128,7 @@
     .registers 4
 
     .prologue
-    .line 983
+    .line 985
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v0
@@ -4148,7 +4153,7 @@
     .end annotation
 
     .prologue
-    .line 376
+    .line 378
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -4157,7 +4162,7 @@
 
     move-result-object v0
 
-    .line 377
+    .line 379
     invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
@@ -4181,20 +4186,20 @@
     .end annotation
 
     .prologue
-    .line 1209
+    .line 1211
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/utils/FileUtils;->getDataList(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 1210
+    .line 1212
     instance-of v1, v0, Ljava/util/List;
 
     if-eqz v1, :cond_b
 
-    .line 1211
+    .line 1213
     check-cast v0, Ljava/util/List;
 
-    .line 1213
+    .line 1215
     :goto_a
     return-object v0
 
@@ -4208,26 +4213,26 @@
     .registers 8
 
     .prologue
-    .line 145
+    .line 147
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->getAppContext()Landroid/content/Context;
 
     move-result-object v1
 
-    .line 146
+    .line 148
     if-nez v1, :cond_7
 
-    .line 160
+    .line 162
     :cond_6
     :goto_6
     return-void
 
-    .line 149
+    .line 151
     :cond_7
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->deletedPrograms()Ljava/util/Set;
 
     move-result-object v0
 
-    .line 150
+    .line 152
     invoke-static {p0, p1}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
 
     move-result-object v2
@@ -4238,12 +4243,12 @@
 
     if-eqz v2, :cond_6
 
-    .line 151
+    .line 153
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 152
+    .line 154
     invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
 
     move-result-object v3
@@ -4261,25 +4266,25 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 153
+    .line 155
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->length()I
 
     move-result v4
 
     if-lez v4, :cond_35
 
-    .line 154
+    .line 156
     const/16 v4, 0x2c
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 156
+    .line 158
     :cond_35
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     goto :goto_1e
 
-    .line 158
+    .line 160
     :cond_39
     invoke-static {v1}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
@@ -4308,7 +4313,7 @@
     .registers 6
 
     .prologue
-    .line 422
+    .line 424
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -4320,37 +4325,37 @@
 
     move-result-object v0
 
-    .line 423
+    .line 425
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 424
+    .line 426
     invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Ljava/util/List;
 
-    .line 425
+    .line 427
     if-nez v0, :cond_17
 
-    .line 453
+    .line 455
     :goto_16
     return-void
 
-    .line 428
+    .line 430
     :cond_17
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->macKey(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 429
+    .line 431
     monitor-enter v0
     :try_end_1c
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_1c} :catch_70
 
-    .line 430
+    .line 432
     :try_start_1c
     invoke-interface {v0}, Ljava/util/List;->size()I
 
@@ -4363,14 +4368,14 @@
     :goto_23
     if-ltz v2, :cond_5b
 
-    .line 431
+    .line 433
     invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Lcom/isaigu/gymapp/bean/DeviceBean;
 
-    .line 432
+    .line 434
     if-eqz v1, :cond_79
 
     iget-object v1, v1, Lcom/isaigu/gymapp/bean/DeviceBean;->macAddress:Ljava/lang/String;
@@ -4385,12 +4390,12 @@
 
     if-eqz v1, :cond_79
 
-    .line 433
+    .line 435
     invoke-interface {v0, v2}, Ljava/util/List;->remove(I)Ljava/lang/Object;
     :try_end_3c
     .catchall {:try_start_1c .. :try_end_3c} :catchall_7d
 
-    .line 436
+    .line 438
     :try_start_3c
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -4402,19 +4407,19 @@
 
     move-result-object v1
 
-    .line 437
+    .line 439
     const/4 v3, 0x1
 
     invoke-virtual {v1, v3}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 438
+    .line 440
     invoke-virtual {v1, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Ljava/util/List;
 
-    .line 439
+    .line 441
     if-eqz v1, :cond_5b
 
     invoke-interface {v1}, Ljava/util/List;->size()I
@@ -4423,13 +4428,13 @@
 
     if-ge v2, v3, :cond_5b
 
-    .line 440
+    .line 442
     invoke-interface {v1, v2}, Ljava/util/List;->remove(I)Ljava/lang/Object;
     :try_end_5b
     .catch Ljava/lang/NoSuchFieldException; {:try_start_3c .. :try_end_5b} :catch_80
     .catchall {:try_start_3c .. :try_end_5b} :catchall_7d
 
-    .line 448
+    .line 450
     :cond_5b
     :goto_5b
     :try_start_5b
@@ -4437,7 +4442,7 @@
     :try_end_5c
     .catchall {:try_start_5b .. :try_end_5c} :catchall_7d
 
-    .line 449
+    .line 451
     :try_start_5c
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -4463,11 +4468,11 @@
 
     goto :goto_16
 
-    .line 450
+    .line 452
     :catch_70
     move-exception v0
 
-    .line 451
+    .line 453
     const-string v1, "xems_local"
 
     const-string v2, "onScanLost"
@@ -4476,7 +4481,7 @@
 
     goto :goto_16
 
-    .line 430
+    .line 432
     :cond_79
     add-int/lit8 v1, v2, -0x1
 
@@ -4484,7 +4489,7 @@
 
     goto :goto_23
 
-    .line 448
+    .line 450
     :catchall_7d
     move-exception v1
 
@@ -4498,7 +4503,7 @@
     :try_end_80
     .catch Ljava/lang/Throwable; {:try_start_7f .. :try_end_80} :catch_70
 
-    .line 442
+    .line 444
     :catch_80
     move-exception v1
 
@@ -4509,24 +4514,24 @@
     .registers 8
 
     .prologue
-    .line 637
+    .line 639
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->rememberDeletedProgram(J)V
 
-    .line 638
+    .line 640
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v2
 
-    .line 639
+    .line 641
     iget-object v0, v2, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
     if-nez v0, :cond_c
 
-    .line 649
+    .line 651
     :goto_b
     return-void
 
-    .line 642
+    .line 644
     :cond_c
     iget-object v0, v2, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
@@ -4541,7 +4546,7 @@
     :goto_15
     if-ltz v1, :cond_38
 
-    .line 643
+    .line 645
     iget-object v0, v2, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -4550,7 +4555,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/bean/TrainProgram;
 
-    .line 644
+    .line 646
     if-eqz v0, :cond_34
 
     iget-object v3, v0, Lcom/isaigu/gymapp/bean/TrainProgram;->id:Ljava/lang/Long;
@@ -4567,12 +4572,12 @@
 
     if-nez v0, :cond_34
 
-    .line 645
+    .line 647
     iget-object v0, v2, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    .line 642
+    .line 644
     :cond_34
     add-int/lit8 v0, v1, -0x1
 
@@ -4580,7 +4585,7 @@
 
     goto :goto_15
 
-    .line 648
+    .line 650
     :cond_38
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->savePrograms()V
 
@@ -4591,21 +4596,21 @@
     .registers 8
 
     .prologue
-    .line 1166
+    .line 1168
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v2
 
-    .line 1167
+    .line 1169
     iget-object v0, v2, Lcom/isaigu/gymapp/mgr/DataMgr;->trainUsers:Ljava/util/List;
 
     if-nez v0, :cond_9
 
-    .line 1178
+    .line 1180
     :goto_8
     return-void
 
-    .line 1170
+    .line 1172
     :cond_9
     iget-object v0, v2, Lcom/isaigu/gymapp/mgr/DataMgr;->trainUsers:Ljava/util/List;
 
@@ -4620,7 +4625,7 @@
     :goto_12
     if-ltz v1, :cond_2d
 
-    .line 1171
+    .line 1173
     iget-object v0, v2, Lcom/isaigu/gymapp/mgr/DataMgr;->trainUsers:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -4629,7 +4634,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/bean/TrainUser;
 
-    .line 1172
+    .line 1174
     if-eqz v0, :cond_29
 
     iget-wide v4, v0, Lcom/isaigu/gymapp/bean/TrainUser;->id:J
@@ -4638,12 +4643,12 @@
 
     if-nez v0, :cond_29
 
-    .line 1173
+    .line 1175
     iget-object v0, v2, Lcom/isaigu/gymapp/mgr/DataMgr;->trainUsers:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    .line 1170
+    .line 1172
     :cond_29
     add-int/lit8 v0, v1, -0x1
 
@@ -4651,11 +4656,11 @@
 
     goto :goto_12
 
-    .line 1176
+    .line 1178
     :cond_2d
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->saveUsers()V
 
-    .line 1177
+    .line 1179
     const/16 v0, 0x69
 
     invoke-static {v0}, Lcom/isaigu/gymapp/message/MessageDispatcher;->dispatchEventMessage(S)V
@@ -4669,12 +4674,12 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 917
+    .line 919
     const/4 v1, 0x0
 
     move v2, v3
 
-    .line 918
+    .line 920
     :goto_3
     iget-object v0, p0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
@@ -4684,7 +4689,7 @@
 
     if-ge v2, v0, :cond_31
 
-    .line 919
+    .line 921
     iget-object v0, p0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
     invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -4693,12 +4698,12 @@
 
     check-cast v0, Lcom/isaigu/gymapp/bean/TrainProgram;
 
-    .line 920
+    .line 922
     if-nez v0, :cond_1a
 
     move-object v0, v1
 
-    .line 918
+    .line 920
     :cond_16
     :goto_16
     add-int/lit8 v2, v2, 0x1
@@ -4707,7 +4712,7 @@
 
     goto :goto_3
 
-    .line 923
+    .line 925
     :cond_1a
     const-string v4, "Main"
 
@@ -4719,12 +4724,12 @@
 
     if-eqz v4, :cond_25
 
-    .line 947
+    .line 949
     :cond_24
     :goto_24
     return-void
 
-    .line 926
+    .line 928
     :cond_25
     if-nez v1, :cond_2f
 
@@ -4741,16 +4746,16 @@
 
     goto :goto_16
 
-    .line 930
+    .line 932
     :cond_31
     if-eqz v1, :cond_24
 
-    .line 933
+    .line 935
     const-string v0, "Main"
 
     iput-object v0, v1, Lcom/isaigu/gymapp/bean/TrainProgram;->name:Ljava/lang/String;
 
-    .line 935
+    .line 937
     iget-object v0, p0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainUsers:Ljava/util/List;
 
     if-eqz v0, :cond_62
@@ -4759,7 +4764,7 @@
 
     move v2, v3
 
-    .line 936
+    .line 938
     :goto_3d
     iget-object v0, p0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainUsers:Ljava/util/List;
 
@@ -4769,7 +4774,7 @@
 
     if-ge v1, v0, :cond_63
 
-    .line 937
+    .line 939
     iget-object v0, p0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainUsers:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -4778,7 +4783,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/bean/TrainUser;
 
-    .line 938
+    .line 940
     if-eqz v0, :cond_69
 
     iget-object v3, v0, Lcom/isaigu/gymapp/bean/TrainUser;->trainName:Ljava/lang/String;
@@ -4789,17 +4794,17 @@
 
     if-eqz v3, :cond_69
 
-    .line 939
+    .line 941
     const-string v2, "Main"
 
     iput-object v2, v0, Lcom/isaigu/gymapp/bean/TrainUser;->trainName:Ljava/lang/String;
 
-    .line 940
+    .line 942
     const/4 v2, 0x1
 
     move v0, v2
 
-    .line 936
+    .line 938
     :goto_5d
     add-int/lit8 v3, v1, 0x1
 
@@ -4812,11 +4817,11 @@
     :cond_62
     move v2, v3
 
-    .line 944
+    .line 946
     :cond_63
     if-eqz v2, :cond_24
 
-    .line 945
+    .line 947
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->saveUsers()V
 
     goto :goto_24
@@ -4835,7 +4840,7 @@
 
     const/4 v0, 0x0
 
-    .line 954
+    .line 956
     if-eqz p0, :cond_20
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->programDataBean:Lcom/isaigu/gymapp/bean/ProgramDataBean;
@@ -4850,7 +4855,7 @@
 
     iget-object v2, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->name:Ljava/lang/String;
 
-    .line 955
+    .line 957
     invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
@@ -4867,12 +4872,12 @@
 
     if-nez v1, :cond_21
 
-    .line 969
+    .line 971
     :cond_20
     :goto_20
     return v0
 
-    .line 958
+    .line 960
     :cond_21
     iget-object v1, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->programDataBean:Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
@@ -4910,37 +4915,37 @@
 
     if-ne v1, v2, :cond_20
 
-    .line 963
+    .line 965
     invoke-static {}, Lcom/isaigu/gymapp/bean/TrainProgram;->getTrainProgramTemplate1()Lcom/isaigu/gymapp/bean/TrainProgram;
 
     move-result-object v0
 
-    .line 964
+    .line 966
     iget v1, v0, Lcom/isaigu/gymapp/bean/TrainProgram;->useType:I
 
     iput v1, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->useType:I
 
-    .line 965
+    .line 967
     iget-object v1, v0, Lcom/isaigu/gymapp/bean/TrainProgram;->programDataBean:Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
     iput-object v1, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->programDataBean:Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
-    .line 966
+    .line 968
     iget-object v1, v0, Lcom/isaigu/gymapp/bean/TrainProgram;->muscleTrainingProgramDataBean:Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
     iput-object v1, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->muscleTrainingProgramDataBean:Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
-    .line 967
+    .line 969
     iget-object v1, v0, Lcom/isaigu/gymapp/bean/TrainProgram;->aerobicTrainingProgramDataBean:Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
     iput-object v1, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->aerobicTrainingProgramDataBean:Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
-    .line 968
+    .line 970
     iget-object v0, v0, Lcom/isaigu/gymapp/bean/TrainProgram;->massageModeProgramDataBean:Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->massageModeProgramDataBean:Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
-    .line 969
+    .line 971
     const/4 v0, 0x1
 
     goto :goto_20
@@ -4959,14 +4964,14 @@
     .end annotation
 
     .prologue
-    .line 1135
+    .line 1137
     if-nez p0, :cond_3
 
-    .line 1153
+    .line 1155
     :cond_2
     return-void
 
-    .line 1138
+    .line 1140
     :cond_3
     const/4 v0, 0x0
 
@@ -4979,17 +4984,17 @@
 
     if-ge v1, v0, :cond_2
 
-    .line 1139
+    .line 1141
     invoke-interface {p0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/isaigu/gymapp/bean/TrainUser;
 
-    .line 1140
+    .line 1142
     if-nez v0, :cond_17
 
-    .line 1138
+    .line 1140
     :cond_13
     :goto_13
     add-int/lit8 v0, v1, 0x1
@@ -4998,7 +5003,7 @@
 
     goto :goto_5
 
-    .line 1143
+    .line 1145
     :cond_17
     iget-object v2, v0, Lcom/isaigu/gymapp/bean/TrainUser;->inputId:Ljava/lang/String;
 
@@ -5012,7 +5017,7 @@
 
     if-nez v2, :cond_2f
 
-    .line 1144
+    .line 1146
     :cond_23
     iget-wide v2, v0, Lcom/isaigu/gymapp/bean/TrainUser;->id:J
 
@@ -5026,24 +5031,24 @@
 
     iput-object v2, v0, Lcom/isaigu/gymapp/bean/TrainUser;->inputId:Ljava/lang/String;
 
-    .line 1146
+    .line 1148
     :cond_2f
     iget-object v2, v0, Lcom/isaigu/gymapp/bean/TrainUser;->name:Ljava/lang/String;
 
     if-nez v2, :cond_37
 
-    .line 1147
+    .line 1149
     const-string v2, ""
 
     iput-object v2, v0, Lcom/isaigu/gymapp/bean/TrainUser;->name:Ljava/lang/String;
 
-    .line 1149
+    .line 1151
     :cond_37
     iget-object v2, v0, Lcom/isaigu/gymapp/bean/TrainUser;->nickName:Ljava/lang/String;
 
     if-nez v2, :cond_13
 
-    .line 1150
+    .line 1152
     iget-object v2, v0, Lcom/isaigu/gymapp/bean/TrainUser;->name:Ljava/lang/String;
 
     iput-object v2, v0, Lcom/isaigu/gymapp/bean/TrainUser;->nickName:Ljava/lang/String;
@@ -5055,17 +5060,17 @@
     .registers 3
 
     .prologue
-    .line 1201
+    .line 1203
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v0
 
-    .line 1202
+    .line 1204
     iget-object v1, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->deviceBeanList:Ljava/util/List;
 
     if-eqz v1, :cond_11
 
-    .line 1203
+    .line 1205
     const-string v1, "file_name_device_data"
 
     const-class v2, Lcom/isaigu/gymapp/bean/DeviceBean;
@@ -5074,7 +5079,7 @@
 
     invoke-static {v1, v2, v0}, Lcom/isaigu/gymapp/utils/FileUtils;->saveListData(Ljava/lang/String;Ljava/lang/Class;Ljava/util/List;)V
 
-    .line 1205
+    .line 1207
     :cond_11
     return-void
 .end method
@@ -5093,25 +5098,25 @@
     .end annotation
 
     .prologue
-    .line 1034
+    .line 1036
     if-nez p0, :cond_3
 
-    .line 1046
+    .line 1048
     :goto_2
     return-void
 
-    .line 1037
+    .line 1039
     :cond_3
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1038
+    .line 1040
     invoke-interface {p1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
 
-    .line 1039
+    .line 1041
     :goto_c
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
@@ -5119,19 +5124,19 @@
 
     if-eqz v0, :cond_27
 
-    .line 1040
+    .line 1042
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->length()I
 
     move-result v0
 
     if-lez v0, :cond_1d
 
-    .line 1041
+    .line 1043
     const/16 v0, 0x2c
 
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 1043
+    .line 1045
     :cond_1d
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -5143,7 +5148,7 @@
 
     goto :goto_c
 
-    .line 1045
+    .line 1047
     :cond_27
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
@@ -5172,7 +5177,7 @@
     .registers 7
 
     .prologue
-    .line 608
+    .line 610
     if-eqz p0, :cond_c
 
     if-eqz p1, :cond_c
@@ -5185,25 +5190,25 @@
 
     if-eqz v0, :cond_d
 
-    .line 621
+    .line 623
     :cond_c
     :goto_c
     return-void
 
-    .line 612
+    .line 614
     :cond_d
     :try_start_d
     iput-object p3, p2, Lcom/isaigu/gymapp/bean/TrainProgram;->name:Ljava/lang/String;
 
-    .line 613
+    .line 615
     invoke-static {p2}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->storeProgram(Lcom/isaigu/gymapp/bean/TrainProgram;)V
 
-    .line 614
+    .line 616
     const/16 v0, 0x6a
 
     invoke-static {v0}, Lcom/isaigu/gymapp/message/MessageDispatcher;->dispatchEventMessage(S)V
 
-    .line 615
+    .line 617
     const-string v0, "\u041f\u0440\u043e\u0433\u0440\u0430\u043c\u0430\u0442\u0430 \u0435 \u0437\u0430\u043f\u0430\u0437\u0435\u043d\u0430 \u043b\u043e\u043a\u0430\u043b\u043d\u043e"
 
     const-string v1, "Program saved locally"
@@ -5214,25 +5219,25 @@
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/BaseActivity;->showTips(Ljava/lang/String;)V
 
-    .line 616
+    .line 618
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/BaseActivity;->closeDialogFragment(Lcom/isaigu/gymapp/BaseDialogFragment;)V
     :try_end_25
     .catch Ljava/lang/Throwable; {:try_start_d .. :try_end_25} :catch_26
 
     goto :goto_c
 
-    .line 617
+    .line 619
     :catch_26
     move-exception v0
 
-    .line 618
+    .line 620
     const-string v1, "xems_local"
 
     const-string v2, "saveProgram"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 619
+    .line 621
     const-string v0, "\u0413\u0440\u0435\u0448\u043a\u0430 \u043f\u0440\u0438 \u0437\u0430\u043f\u0430\u0437\u0432\u0430\u043d\u0435"
 
     const-string v1, "Save failed"
@@ -5250,17 +5255,17 @@
     .registers 3
 
     .prologue
-    .line 1194
+    .line 1196
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v0
 
-    .line 1195
+    .line 1197
     iget-object v1, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
     if-eqz v1, :cond_11
 
-    .line 1196
+    .line 1198
     const-string v1, "file_name_train_data"
 
     const-class v2, Lcom/isaigu/gymapp/bean/TrainProgram;
@@ -5269,7 +5274,7 @@
 
     invoke-static {v1, v2, v0}, Lcom/isaigu/gymapp/utils/FileUtils;->saveListData(Ljava/lang/String;Ljava/lang/Class;Ljava/util/List;)V
 
-    .line 1198
+    .line 1200
     :cond_11
     return-void
 .end method
@@ -5278,67 +5283,67 @@
     .registers 7
 
     .prologue
-    .line 559
+    .line 561
     if-eqz p0, :cond_4
 
     if-nez p1, :cond_5
 
-    .line 576
+    .line 578
     :cond_4
     :goto_4
     return-void
 
-    .line 562
+    .line 564
     :cond_5
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v0
 
-    .line 563
+    .line 565
     if-nez p2, :cond_3c
 
-    .line 564
+    .line 566
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->nextUserId()J
 
     move-result-wide v2
 
     iput-wide v2, p1, Lcom/isaigu/gymapp/bean/TrainUser;->id:J
 
-    .line 565
+    .line 567
     new-instance v1, Ljava/util/Date;
 
     invoke-direct {v1}, Ljava/util/Date;-><init>()V
 
     iput-object v1, p1, Lcom/isaigu/gymapp/bean/TrainUser;->createTime:Ljava/util/Date;
 
-    .line 566
+    .line 568
     iget-object v1, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainUsers:Ljava/util/List;
 
     if-nez v1, :cond_23
 
-    .line 567
+    .line 569
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v1, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainUsers:Ljava/util/List;
 
-    .line 569
+    .line 571
     :cond_23
     iget-object v0, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainUsers:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 573
+    .line 575
     :goto_28
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->saveUsers()V
 
-    .line 574
+    .line 576
     const/16 v0, 0x69
 
     invoke-static {v0}, Lcom/isaigu/gymapp/message/MessageDispatcher;->dispatchEventMessage(S)V
 
-    .line 575
+    .line 577
     const-string v0, "\u041f\u043e\u0442\u0440\u0435\u0431\u0438\u0442\u0435\u043b\u044f\u0442 \u0435 \u0437\u0430\u043f\u0430\u0437\u0435\u043d \u043b\u043e\u043a\u0430\u043b\u043d\u043e"
 
     const-string v1, "User saved locally"
@@ -5351,7 +5356,7 @@
 
     goto :goto_4
 
-    .line 571
+    .line 573
     :cond_3c
     invoke-virtual {v0, p1}, Lcom/isaigu/gymapp/mgr/DataMgr;->addOrUpdateTrainUser(Lcom/isaigu/gymapp/bean/TrainUser;)V
 
@@ -5362,59 +5367,59 @@
     .registers 6
 
     .prologue
-    .line 580
+    .line 582
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v0
 
-    .line 581
+    .line 583
     if-nez p1, :cond_2c
 
-    .line 582
+    .line 584
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->nextUserId()J
 
     move-result-wide v2
 
     iput-wide v2, p0, Lcom/isaigu/gymapp/bean/TrainUser;->id:J
 
-    .line 583
+    .line 585
     new-instance v1, Ljava/util/Date;
 
     invoke-direct {v1}, Ljava/util/Date;-><init>()V
 
     iput-object v1, p0, Lcom/isaigu/gymapp/bean/TrainUser;->createTime:Ljava/util/Date;
 
-    .line 584
+    .line 586
     iget-object v1, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainUsers:Ljava/util/List;
 
     if-nez v1, :cond_1e
 
-    .line 585
+    .line 587
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v1, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainUsers:Ljava/util/List;
 
-    .line 587
+    .line 589
     :cond_1e
     iget-object v0, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainUsers:Ljava/util/List;
 
     invoke-interface {v0, p0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 591
+    .line 593
     :goto_23
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->saveUsers()V
 
-    .line 592
+    .line 594
     const/16 v0, 0x69
 
     invoke-static {v0}, Lcom/isaigu/gymapp/message/MessageDispatcher;->dispatchEventMessage(S)V
 
-    .line 593
+    .line 595
     return-void
 
-    .line 589
+    .line 591
     :cond_2c
     invoke-virtual {v0, p0}, Lcom/isaigu/gymapp/mgr/DataMgr;->addOrUpdateTrainUser(Lcom/isaigu/gymapp/bean/TrainUser;)V
 
@@ -5425,7 +5430,7 @@
     .registers 3
 
     .prologue
-    .line 1156
+    .line 1158
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v0
@@ -5434,17 +5439,17 @@
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->repairUsers(Ljava/util/List;)V
 
-    .line 1157
+    .line 1159
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v0
 
-    .line 1158
+    .line 1160
     iget-object v1, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainUsers:Ljava/util/List;
 
     if-eqz v1, :cond_1a
 
-    .line 1159
+    .line 1161
     const-string v1, "file_name_user_data"
 
     const-class v2, Lcom/isaigu/gymapp/bean/TrainUser;
@@ -5453,11 +5458,11 @@
 
     invoke-static {v1, v2, v0}, Lcom/isaigu/gymapp/utils/FileUtils;->saveListData(Ljava/lang/String;Ljava/lang/Class;Ljava/util/List;)V
 
-    .line 1161
+    .line 1163
     :cond_1a
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsDossier;->changed()V
 
-    .line 1162
+    .line 1164
     return-void
 .end method
 
@@ -5465,12 +5470,12 @@
     .registers 5
 
     .prologue
-    .line 758
+    .line 760
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v0
 
-    .line 759
+    .line 761
     iget-object v1, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
     if-eqz v1, :cond_11
@@ -5483,17 +5488,17 @@
 
     if-nez v1, :cond_11
 
-    .line 776
+    .line 778
     :goto_10
     return-void
 
-    .line 762
+    .line 764
     :cond_11
     invoke-static {}, Lcom/isaigu/gymapp/bean/TrainProgram;->getTrainProgramTemplate1()Lcom/isaigu/gymapp/bean/TrainProgram;
 
     move-result-object v1
 
-    .line 763
+    .line 765
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->nextProgramId()J
 
     move-result-wide v2
@@ -5504,30 +5509,30 @@
 
     iput-object v2, v1, Lcom/isaigu/gymapp/bean/TrainProgram;->id:Ljava/lang/Long;
 
-    .line 764
+    .line 766
     const-string v2, "Main"
 
     iput-object v2, v1, Lcom/isaigu/gymapp/bean/TrainProgram;->name:Ljava/lang/String;
 
-    .line 765
+    .line 767
     invoke-static {v1}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->applyBaseSettings(Lcom/isaigu/gymapp/bean/TrainProgram;)V
 
-    .line 767
+    .line 769
     :try_start_26
     invoke-static {v1}, Lcom/isaigu/gymapp/dialog/ActivePauseStorage;->save(Lcom/isaigu/gymapp/bean/TrainProgram;)V
     :try_end_29
     .catch Ljava/lang/Throwable; {:try_start_26 .. :try_end_29} :catch_4e
 
-    .line 770
+    .line 772
     :goto_29
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->getAppContext()Landroid/content/Context;
 
     move-result-object v2
 
-    .line 771
+    .line 773
     if-eqz v2, :cond_41
 
-    .line 772
+    .line 774
     invoke-static {v2}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v2
@@ -5546,7 +5551,7 @@
 
     invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 774
+    .line 776
     :cond_41
     new-instance v2, Ljava/util/ArrayList;
 
@@ -5554,14 +5559,14 @@
 
     iput-object v2, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
-    .line 775
+    .line 777
     iget-object v0, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_10
 
-    .line 768
+    .line 770
     :catch_4e
     move-exception v2
 
@@ -5574,7 +5579,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 457
+    .line 459
     :try_start_1
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -5586,39 +5591,39 @@
 
     move-result-object v0
 
-    .line 458
+    .line 460
     const/4 v2, 0x1
 
     invoke-virtual {v0, v2}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 459
+    .line 461
     invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Ljava/util/List;
 
-    .line 460
+    .line 462
     if-nez v0, :cond_18
 
-    .line 504
+    .line 506
     :goto_17
     return-void
 
-    .line 463
+    .line 465
     :cond_18
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->macKey(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 464
+    .line 466
     monitor-enter v0
     :try_end_1d
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_1d} :catch_3d
 
     move v2, v1
 
-    .line 465
+    .line 467
     :goto_1e
     :try_start_1e
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -5627,14 +5632,14 @@
 
     if-ge v2, v1, :cond_4a
 
-    .line 466
+    .line 468
     invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Lcom/isaigu/gymapp/bean/DeviceBean;
 
-    .line 467
+    .line 469
     if-eqz v1, :cond_46
 
     iget-object v1, v1, Lcom/isaigu/gymapp/bean/DeviceBean;->macAddress:Ljava/lang/String;
@@ -5649,12 +5654,12 @@
 
     if-eqz v1, :cond_46
 
-    .line 468
+    .line 470
     monitor-exit v0
 
     goto :goto_17
 
-    .line 496
+    .line 498
     :catchall_3a
     move-exception v1
 
@@ -5667,11 +5672,11 @@
     :try_end_3d
     .catch Ljava/lang/Throwable; {:try_start_3c .. :try_end_3d} :catch_3d
 
-    .line 501
+    .line 503
     :catch_3d
     move-exception v0
 
-    .line 502
+    .line 504
     const-string v1, "xems_local"
 
     const-string v2, "showDiscovered"
@@ -5680,7 +5685,7 @@
 
     goto :goto_17
 
-    .line 465
+    .line 467
     :cond_46
     add-int/lit8 v1, v2, 0x1
 
@@ -5688,32 +5693,32 @@
 
     goto :goto_1e
 
-    .line 471
+    .line 473
     :cond_4a
     :try_start_4a
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->knownDevice(Ljava/lang/String;)Lcom/isaigu/gymapp/bean/DeviceBean;
 
     move-result-object v1
 
-    .line 472
+    .line 474
     if-nez v1, :cond_c8
 
-    .line 473
+    .line 475
     new-instance v1, Lcom/isaigu/gymapp/bean/DeviceBean;
 
     invoke-direct {v1}, Lcom/isaigu/gymapp/bean/DeviceBean;-><init>()V
 
-    .line 474
+    .line 476
     iput-object p1, v1, Lcom/isaigu/gymapp/bean/DeviceBean;->macAddress:Ljava/lang/String;
 
-    .line 475
+    .line 477
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->displayName(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
     iput-object v2, v1, Lcom/isaigu/gymapp/bean/DeviceBean;->name:Ljava/lang/String;
 
-    .line 476
+    .line 478
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->nextDeviceId()J
 
     move-result-wide v2
@@ -5724,17 +5729,17 @@
 
     iput-object v2, v1, Lcom/isaigu/gymapp/bean/DeviceBean;->id:Ljava/lang/Long;
 
-    .line 480
+    .line 482
     :cond_67
     :goto_67
     iput-object p2, v1, Lcom/isaigu/gymapp/bean/DeviceBean;->connectedSign:Ljava/lang/String;
 
-    .line 481
+    .line 483
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
     :try_end_6c
     .catchall {:try_start_4a .. :try_end_6c} :catchall_3a
 
-    .line 485
+    .line 487
     :try_start_6c
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -5746,22 +5751,22 @@
 
     move-result-object v1
 
-    .line 486
+    .line 488
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 487
+    .line 489
     invoke-virtual {v1, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Ljava/util/List;
 
-    .line 488
+    .line 490
     if-eqz v1, :cond_93
 
-    .line 489
+    .line 491
     :goto_82
     invoke-interface {v1}, Ljava/util/List;->size()I
 
@@ -5773,7 +5778,7 @@
 
     if-ge v2, v3, :cond_93
 
-    .line 490
+    .line 492
     sget-object v2, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
 
     invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
@@ -5783,18 +5788,18 @@
 
     goto :goto_82
 
-    .line 493
+    .line 495
     :catch_92
     move-exception v1
 
-    .line 496
+    .line 498
     :cond_93
     :try_start_93
     monitor-exit v0
     :try_end_94
     .catchall {:try_start_93 .. :try_end_94} :catchall_3a
 
-    .line 497
+    .line 499
     :try_start_94
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -5816,7 +5821,7 @@
 
     invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 498
+    .line 500
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -5837,12 +5842,12 @@
 
     move-result-object v0
 
-    .line 499
+    .line 501
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 500
+    .line 502
     const/4 v1, 0x1
 
     new-array v1, v1, [Ljava/lang/Object;
@@ -5857,7 +5862,7 @@
 
     goto/16 :goto_17
 
-    .line 477
+    .line 479
     :cond_c8
     :try_start_c8
     iget-object v2, v1, Lcom/isaigu/gymapp/bean/DeviceBean;->name:Ljava/lang/String;
@@ -5874,7 +5879,7 @@
 
     if-eqz v2, :cond_67
 
-    .line 478
+    .line 480
     :cond_d6
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->displayName(Ljava/lang/String;)Ljava/lang/String;
 
@@ -5891,24 +5896,24 @@
     .registers 7
 
     .prologue
-    .line 625
+    .line 627
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v0
 
-    .line 626
+    .line 628
     iget-object v1, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
     if-nez v1, :cond_f
 
-    .line 627
+    .line 629
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v1, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->trainData:Ljava/util/List;
 
-    .line 629
+    .line 631
     :cond_f
     iget-object v1, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->id:Ljava/lang/Long;
 
@@ -5926,7 +5931,7 @@
 
     if-gtz v1, :cond_29
 
-    .line 630
+    .line 632
     :cond_1f
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->nextProgramId()J
 
@@ -5938,14 +5943,14 @@
 
     iput-object v1, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->id:Ljava/lang/Long;
 
-    .line 632
+    .line 634
     :cond_29
     invoke-virtual {v0, p0}, Lcom/isaigu/gymapp/mgr/DataMgr;->addOrUpdateTrainProgram(Lcom/isaigu/gymapp/bean/TrainProgram;)V
 
-    .line 633
+    .line 635
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->savePrograms()V
 
-    .line 634
+    .line 636
     return-void
 .end method
 
@@ -5953,7 +5958,7 @@
     .registers 3
 
     .prologue
-    .line 1229
+    .line 1231
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLang;->isBg()Z
 
     move-result v0

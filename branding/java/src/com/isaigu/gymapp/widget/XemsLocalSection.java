@@ -133,7 +133,9 @@ public final class XemsLocalSection {
             // suit it connects is allowed at once — nothing to do on the server
             card.addView(text(a, "Deep Wave на този таблет", 15, true), matchWrap(a, 16));
             int cur = XemsDwMode.mode(a);
-            TextView dwInfo = text(a, cur == XemsDwMode.ONLY
+            TextView dwInfo = text(a, cur == XemsDwMode.STUDIO
+                    ? "Клиенти, Deep Wave и Настройки. Отваря Deep Wave; всеки костюм, който свържеш, се разрешава веднага."
+                    : cur == XemsDwMode.ONLY
                     ? "Таблетът отваря направо Deep Wave. Всеки костюм, който свържеш, се разрешава веднага."
                     : cur == XemsDwMode.MENU ? "Deep Wave е в менюто, до другите режими."
                     : "Deep Wave не се показва.", 12, false);
@@ -141,8 +143,8 @@ public final class XemsLocalSection {
             card.addView(dwInfo, matchWrap(a, 2));
             LinearLayout dw = new LinearLayout(a);
             dw.setOrientation(LinearLayout.HORIZONTAL);
-            String[] names = {"Без Deep Wave", "В менюто", "Само Deep Wave"};
-            for (int m = XemsDwMode.OFF; m <= XemsDwMode.ONLY; m++) {
+            String[] names = {"Без Deep Wave", "В менюто", "Само Deep Wave", "Студио"};
+            for (int m = XemsDwMode.OFF; m <= XemsDwMode.STUDIO; m++) {
                 Button b = button(a, (m == cur ? "✓  " : "") + names[m], m == cur ? 0xFF00ACC1 : 0xFF424242);
                 b.setOnClickListener(new DwPick(a, root, m));
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);

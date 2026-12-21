@@ -31,20 +31,21 @@ function setup() {
 }
 const go = (s, key, dev = 'AAAAAAAAAAAAAAAA', more = {}) => joinByStudioCode(s.env, { key, device_id: dev, device_model: 'Tab', ...more }, dev, s.d);
 
-test('„ergoline“ on the Ergoline tablet: Ergoline gets its own licence (the owner\'s plan), the tablet moves to it in setup, its Deep Wave comes along', async () => {
+test('„ergoline“ on the Ergoline tablet: Ergoline gets its own licence (the owner\'s plan), the tablet moves to it in setup, the studio\'s Deep Wave tablet (3)', async () => {
   const s = setup();
   const r = await go(s, '  ERGOLINE ');   // the field types capitals
-  assert.equal(r.o.ok, true); assert.equal(r.o.phase, 'setup'); assert.equal(r.o.studio, 'ergoline');
+  assert.equal(r.o.ok, true); assert.equal(r.o.phase, 'setup'); assert.equal(r.o.studio, 'ergoline'); assert.equal(r.o.deepwave, 3);
   const lic = s.db.prepare("SELECT * FROM licenses WHERE studio_code = 'ergoline'").get();
   assert.equal(lic.studio_join, 1); assert.equal(lic.plan, 'pro'); assert.equal(lic.mods, '["scale"]'); assert.equal(lic.feat, '["deepwave"]');
   assert.equal(lic.expires_at, 2000000000); assert.equal(lic.customer, 'ergoline');
   assert.equal(r.o.token, `T:${lic.id}:AAAAAAAAAAAAAAAA`);
   const rows = s.db.prepare("SELECT license_id, status, setup, deepwave FROM activations WHERE device_id = 'AAAAAAAAAAAAAAAA' ORDER BY license_id").all().map((x) => ({ ...x }));
-  assert.deepEqual(rows, [{ license_id: 'L-NEW-1', status: 'active', setup: 1, deepwave: 2 }, { license_id: 'L-OWN', status: 'moved', setup: 0, deepwave: 2 }]);
+  assert.deepEqual(rows, [{ license_id: 'L-NEW-1', status: 'active', setup: 1, deepwave: 3 }, { license_id: 'L-OWN', status: 'moved', setup: 0, deepwave: 2 }]);
   // again (the same tablet, after „Край на настройката“): the same licence, locked, nothing new made
   s.db.prepare("UPDATE activations SET setup = 0 WHERE license_id = 'L-NEW-1'").run();
+  s.db.prepare("UPDATE activations SET deepwave = 0 WHERE license_id = 'L-NEW-1'").run();   // an active tablet with none
   const r2 = await go(s, 'ergoline');
-  assert.equal(r2.o.phase, 'locked'); assert.equal(s.db.prepare('SELECT COUNT(*) AS n FROM licenses').get().n, 2);
+  assert.equal(r2.o.phase, 'locked'); assert.equal(r2.o.deepwave, 3); assert.equal(s.db.prepare('SELECT COUNT(*) AS n FROM licenses').get().n, 2);
 });
 
 test('a second, new tablet (waiting for approval) joins the same licence, Deep Wave in the menu; up to 3', async () => {
@@ -54,7 +55,7 @@ test('a second, new tablet (waiting for approval) joins the same licence, Deep W
   const r = await go(s, 'ergoline', 'BBBBBBBBBBBBBBBB');
   assert.equal(r.o.ok, true);
   const b = s.db.prepare("SELECT license_id, status, deepwave FROM activations WHERE device_id = 'BBBBBBBBBBBBBBBB'").all().map((x) => ({ ...x }));
-  assert.deepEqual(b, [{ license_id: 'L-NEW-1', status: 'active', deepwave: 1 }]);   // the waiting row is gone
+  assert.deepEqual(b, [{ license_id: 'L-NEW-1', status: 'active', deepwave: 3 }]);   // the waiting row is gone
   await go(s, 'ergoline', 'CCCCCCCCCCCCCCCC');
   assert.equal((await go(s, 'ergoline', 'DDDDDDDDDDDDDDDD')).o.error, 'device_limit');
 });

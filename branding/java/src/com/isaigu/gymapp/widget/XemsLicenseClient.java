@@ -99,6 +99,8 @@ public final class XemsLicenseClient {
                         if (why == null) {
                             XemsLicense.applyPhase(r.get("phase"));
                             saveStudio(c, r.get("studio"));
+                            // the studio code: the studio's tablet at once, not at the next daily refresh (1.1.685)
+                            if (r.get("deepwave") != null) XemsDwMode.onRefresh(c, r.get("deepwave"));
                         }
                         post(cb, why == null, why == null ? (setupCode ? "setup" : "server") : why);
                     } else {

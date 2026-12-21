@@ -57,78 +57,78 @@
     .registers 23
 
     .prologue
-    .line 359
+    .line 360
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 360
+    .line 361
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->id:Ljava/lang/String;
 
-    .line 361
+    .line 362
     iput-object p2, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->name:Ljava/lang/String;
 
-    .line 362
+    .line 363
     iput-object p3, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->tag:Ljava/lang/String;
 
-    .line 363
+    .line 364
     iput-object p4, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->result:Ljava/lang/String;
 
-    .line 364
+    .line 365
     iput-object p5, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->forWhom:Ljava/lang/String;
 
-    .line 365
+    .line 366
     iput p6, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->color:I
 
-    .line 366
+    .line 367
     iput p7, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->glyph:I
 
-    .line 367
+    .line 368
     iput-object p8, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->zones:[Z
 
-    .line 368
+    .line 369
     iput-object p9, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->allowed:[Z
 
-    .line 369
+    .line 370
     iput p10, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->course:I
 
-    .line 370
+    .line 371
     move/from16 v0, p11
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->gapH:I
 
-    .line 371
+    .line 372
     move-object/from16 v0, p12
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->perWeek:Ljava/lang/String;
 
-    .line 372
+    .line 373
     move/from16 v0, p13
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->sex:I
 
-    .line 373
+    .line 374
     move/from16 v0, p14
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->postpartum:Z
 
-    .line 374
+    .line 375
     move-object/from16 v0, p15
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->how:Ljava/lang/String;
 
-    .line 375
+    .line 376
     move-object/from16 v0, p16
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->evidence:Ljava/lang/String;
 
-    .line 376
+    .line 377
     move-object/from16 v0, p17
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->ph:[Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
 
-    .line 377
+    .line 378
     const/4 v2, 0x0
 
-    .line 378
+    .line 379
     move-object/from16 v0, p17
 
     array-length v3, v0
@@ -148,11 +148,11 @@
 
     goto :goto_38
 
-    .line 379
+    .line 380
     :cond_42
     iput v2, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->minutes:I
 
-    .line 380
+    .line 381
     return-void
 .end method
 
@@ -162,14 +162,14 @@
     .registers 4
 
     .prologue
-    .line 383
+    .line 384
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->ph:[Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
 
     array-length v0, v0
 
     new-array v1, v0, [I
 
-    .line 384
+    .line 385
     const/4 v0, 0x0
 
     :goto_6
@@ -191,7 +191,7 @@
 
     goto :goto_6
 
-    .line 385
+    .line 386
     :cond_16
     return-object v1
 .end method
@@ -202,7 +202,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 390
+    .line 391
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->ph:[Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
 
     array-length v3, v2
@@ -226,11 +226,11 @@
 
     const/4 v0, 0x1
 
-    .line 391
+    .line 392
     :cond_14
     return v0
 
-    .line 390
+    .line 391
     :cond_15
     add-int/lit8 v1, v1, 0x1
 

@@ -35,7 +35,7 @@
     .registers 1
 
     .prologue
-    .line 26
+    .line 27
     const/4 v0, -0x1
 
     sput v0, Lcom/isaigu/gymapp/bodytech/FigureLook;->cached:I
@@ -47,7 +47,7 @@
     .registers 1
 
     .prologue
-    .line 28
+    .line 29
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -59,7 +59,7 @@
     .prologue
     const/4 v5, 0x1
 
-    .line 225
+    .line 226
     if-eqz p0, :cond_a
 
     const v0, 0x3f733333    # 0.95f
@@ -71,12 +71,12 @@
     :cond_a
     move-object v0, p0
 
-    .line 236
+    .line 237
     :cond_b
     :goto_b
     return-object v0
 
-    .line 226
+    .line 227
     :cond_c
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
 
@@ -112,7 +112,7 @@
 
     move-object v0, p0
 
-    .line 228
+    .line 229
     :goto_29
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->getWidth()I
 
@@ -130,7 +130,7 @@
 
     if-lt v1, v3, :cond_50
 
-    .line 229
+    .line 230
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v1
@@ -147,7 +147,7 @@
 
     move-result-object v1
 
-    .line 230
+    .line 231
     if-eq v0, p0, :cond_4e
 
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->recycle()V
@@ -155,10 +155,10 @@
     :cond_4e
     move-object v0, v1
 
-    .line 232
+    .line 233
     goto :goto_29
 
-    .line 233
+    .line 234
     :cond_50
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->getWidth()I
 
@@ -172,13 +172,13 @@
 
     if-eq v1, v3, :cond_b
 
-    .line 234
+    .line 235
     :cond_5c
     invoke-static {v0, v2, v3, v5}, Landroid/graphics/Bitmap;->createScaledBitmap(Landroid/graphics/Bitmap;IIZ)Landroid/graphics/Bitmap;
 
     move-result-object v1
 
-    .line 235
+    .line 236
     if-eq v0, p0, :cond_67
 
     if-eq v0, v1, :cond_67
@@ -188,7 +188,7 @@
     :cond_67
     move-object v0, v1
 
-    .line 236
+    .line 237
     goto :goto_b
 .end method
 
@@ -196,14 +196,14 @@
     .registers 5
 
     .prologue
-    const/4 v3, 0x1
+    const/4 v3, 0x0
 
-    .line 31
+    .line 32
     sget v0, Lcom/isaigu/gymapp/bodytech/FigureLook;->cached:I
 
     if-gez v0, :cond_19
 
-    .line 33
+    .line 34
     :try_start_5
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
@@ -219,7 +219,7 @@
 
     const-string v1, "look"
 
-    const/4 v2, 0x1
+    const/4 v2, 0x0
 
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
 
@@ -229,18 +229,18 @@
     :try_end_19
     .catch Ljava/lang/Throwable; {:try_start_5 .. :try_end_19} :catch_1c
 
-    .line 38
+    .line 39
     :cond_19
     :goto_19
     sget v0, Lcom/isaigu/gymapp/bodytech/FigureLook;->cached:I
 
     return v0
 
-    .line 34
+    .line 35
     :catch_1c
     move-exception v0
 
-    .line 35
+    .line 36
     sput v3, Lcom/isaigu/gymapp/bodytech/FigureLook;->cached:I
 
     goto :goto_19
@@ -252,7 +252,7 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 42
+    .line 43
     invoke-static {p0}, Lcom/isaigu/gymapp/bodytech/FigureLook;->get(Landroid/content/Context;)I
 
     move-result v1
@@ -272,7 +272,7 @@
     .registers 2
 
     .prologue
-    .line 57
+    .line 58
     const/4 v0, 0x1
 
     if-ne p0, v0, :cond_6
@@ -292,12 +292,12 @@
     .registers 8
 
     .prologue
-    .line 62
+    .line 63
     invoke-virtual {p0}, Landroid/graphics/RectF;->height()F
 
     move-result v0
 
-    .line 63
+    .line 64
     invoke-virtual {p0}, Landroid/graphics/RectF;->centerX()F
 
     move-result v1
@@ -310,7 +310,7 @@
 
     add-float/2addr v2, v3
 
-    .line 64
+    .line 65
     invoke-virtual {p0}, Landroid/graphics/RectF;->width()F
 
     move-result v3
@@ -331,7 +331,7 @@
 
     mul-float/2addr v0, v4
 
-    .line 65
+    .line 66
     sub-float v1, p1, v1
 
     div-float/2addr v1, v3
@@ -340,7 +340,7 @@
 
     div-float v0, v2, v0
 
-    .line 66
+    .line 67
     mul-float/2addr v1, v1
 
     mul-float/2addr v0, v0
@@ -368,7 +368,7 @@
     .registers 33
 
     .prologue
-    .line 173
+    .line 174
     const/16 v4, 0x10
 
     div-int/lit8 v5, p0, 0x4
@@ -385,14 +385,14 @@
 
     move-result v7
 
-    .line 174
+    .line 175
     ushr-int/lit8 v8, p2, 0x18
 
     const v4, 0xffffff
 
     and-int v9, p2, v4
 
-    .line 175
+    .line 176
     int-to-float v4, v6
 
     const/high16 v5, 0x3f000000    # 0.5f
@@ -417,17 +417,17 @@
 
     mul-float v13, v4, v5
 
-    .line 176
+    .line 177
     const-wide v14, 0x4004cccccccccccdL    # 2.6
 
-    .line 177
+    .line 178
     mul-int v4, v6, v7
 
     new-array v0, v4, [I
 
     move-object/from16 v16, v0
 
-    .line 178
+    .line 179
     const/4 v4, 0x0
 
     move v5, v4
@@ -435,7 +435,7 @@
     :goto_39
     if-ge v5, v7, :cond_b9
 
-    .line 179
+    .line 180
     int-to-float v4, v5
 
     const/high16 v17, 0x3f000000    # 0.5f
@@ -460,13 +460,13 @@
 
     move-result-wide v18
 
-    .line 180
+    .line 181
     const/4 v4, 0x0
 
     :goto_50
     if-ge v4, v6, :cond_b5
 
-    .line 181
+    .line 182
     int-to-float v0, v4
 
     move/from16 v17, v0
@@ -489,7 +489,7 @@
 
     move-wide/from16 v20, v0
 
-    .line 182
+    .line 183
     move-wide/from16 v0, v20
 
     invoke-static {v0, v1, v14, v15}, Ljava/lang/Math;->pow(DD)D
@@ -506,7 +506,7 @@
 
     move-result-wide v20
 
-    .line 183
+    .line 184
     const-wide/16 v22, 0x0
 
     const-wide/high16 v24, 0x3ff0000000000000L    # 1.0
@@ -527,7 +527,7 @@
 
     move-result-wide v20
 
-    .line 184
+    .line 185
     const-wide/high16 v22, 0x3ff0000000000000L    # 1.0
 
     mul-double v24, v20, v20
@@ -544,7 +544,7 @@
 
     sub-double v20, v22, v20
 
-    .line 185
+    .line 186
     mul-int v17, v5, v6
 
     add-int v17, v17, v4
@@ -571,12 +571,12 @@
 
     aput v20, v16, v17
 
-    .line 180
+    .line 181
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_50
 
-    .line 178
+    .line 179
     :cond_b5
     add-int/lit8 v4, v5, 0x1
 
@@ -584,7 +584,7 @@
 
     goto :goto_39
 
-    .line 188
+    .line 189
     :cond_b9
     sget-object v4, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
@@ -601,7 +601,7 @@
     .registers 2
 
     .prologue
-    .line 164
+    .line 165
     if-eqz p0, :cond_5
 
     const/high16 v0, -0x48000000
@@ -619,7 +619,7 @@
     .registers 35
 
     .prologue
-    .line 201
+    .line 202
     const/16 v4, 0x10
 
     div-int/lit8 v5, p0, 0x4
@@ -636,14 +636,14 @@
 
     move-result v7
 
-    .line 202
+    .line 203
     ushr-int/lit8 v8, p2, 0x18
 
     const v4, 0xffffff
 
     and-int v9, p2, v4
 
-    .line 203
+    .line 204
     int-to-float v4, v6
 
     const/high16 v5, 0x3f000000    # 0.5f
@@ -668,17 +668,17 @@
 
     mul-float v13, v4, v5
 
-    .line 204
+    .line 205
     const-wide v14, 0x4003333333333333L    # 2.4
 
-    .line 205
+    .line 206
     mul-int v4, v6, v7
 
     new-array v0, v4, [I
 
     move-object/from16 v16, v0
 
-    .line 206
+    .line 207
     const/4 v4, 0x0
 
     move v5, v4
@@ -686,7 +686,7 @@
     :goto_38
     if-ge v5, v7, :cond_dd
 
-    .line 207
+    .line 208
     int-to-float v4, v5
 
     const/high16 v17, 0x3f000000    # 0.5f
@@ -711,13 +711,13 @@
 
     move-result-wide v18
 
-    .line 208
+    .line 209
     const/4 v4, 0x0
 
     :goto_4f
     if-ge v4, v6, :cond_d8
 
-    .line 209
+    .line 210
     int-to-float v0, v4
 
     move/from16 v17, v0
@@ -740,7 +740,7 @@
 
     move-wide/from16 v20, v0
 
-    .line 210
+    .line 211
     const-wide/high16 v22, 0x3ff0000000000000L    # 1.0
 
     move-wide/from16 v0, v20
@@ -771,7 +771,7 @@
 
     move-result-wide v20
 
-    .line 211
+    .line 212
     const-wide/16 v22, 0x0
 
     const-wide/high16 v24, 0x3ff0000000000000L    # 1.0
@@ -792,7 +792,7 @@
 
     move-result-wide v22
 
-    .line 212
+    .line 213
     const-wide v24, -0x3ffccccccccccccdL    # -2.4
 
     mul-double v24, v24, v20
@@ -821,7 +821,7 @@
 
     mul-double v20, v20, v22
 
-    .line 213
+    .line 214
     mul-int v17, v5, v6
 
     add-int v17, v17, v4
@@ -848,12 +848,12 @@
 
     aput v20, v16, v17
 
-    .line 208
+    .line 209
     add-int/lit8 v4, v4, 0x1
 
     goto/16 :goto_4f
 
-    .line 206
+    .line 207
     :cond_d8
     add-int/lit8 v4, v5, 0x1
 
@@ -861,7 +861,7 @@
 
     goto/16 :goto_38
 
-    .line 216
+    .line 217
     :cond_dd
     sget-object v4, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
@@ -878,7 +878,7 @@
     .registers 2
 
     .prologue
-    .line 193
+    .line 194
     if-eqz p0, :cond_5
 
     const/high16 v0, -0x28000000
@@ -900,18 +900,18 @@
 
     const/4 v0, 0x0
 
-    .line 47
+    .line 48
     invoke-static {p0}, Lcom/isaigu/gymapp/bodytech/FigureLook;->get(Landroid/content/Context;)I
 
     move-result v2
 
     if-ne v2, v1, :cond_23
 
-    .line 48
+    .line 49
     :goto_8
     sput v0, Lcom/isaigu/gymapp/bodytech/FigureLook;->cached:I
 
-    .line 50
+    .line 51
     :try_start_a
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
@@ -939,17 +939,17 @@
     :try_end_22
     .catch Ljava/lang/Throwable; {:try_start_a .. :try_end_22} :catch_25
 
-    .line 53
+    .line 54
     :goto_22
     return v0
 
     :cond_23
     move v0, v1
 
-    .line 47
+    .line 48
     goto :goto_8
 
-    .line 51
+    .line 52
     :catch_25
     move-exception v1
 

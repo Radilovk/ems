@@ -54,6 +54,34 @@ public final class Ui {
         return a.getWindow().getDecorView();
     }
 
+    /** The main view at w×h px (a denser tablet), no dialogs. */
+    public static void shotPx(View v, String name, int w, int h) throws Exception {
+        v.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
+        v.layout(0, 0, w, h);
+        Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        android.graphics.Canvas cv = new android.graphics.Canvas(b);
+        cv.drawColor(0xFF000000);
+        View fc = byId(v, "frameContainer");
+        if (fc instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) fc;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                View c = g.getChildAt(i);
+                if (c.getVisibility() == View.VISIBLE) {
+                    cv.save();
+                    cv.translate(c.getLeft(), c.getTop());
+                    c.draw(cv);
+                    cv.restore();
+                }
+            }
+        } else {
+            v.draw(cv);
+        }
+        java.io.FileOutputStream o = new java.io.FileOutputStream(new java.io.File(System.getProperty("sim.out"), name + ".png"));
+        b.compress(Bitmap.CompressFormat.PNG, 100, o);
+        o.close();
+    }
+
     public static void layout(View v) {
         v.measure(View.MeasureSpec.makeMeasureSpec(W, View.MeasureSpec.EXACTLY),
                 View.MeasureSpec.makeMeasureSpec(H, View.MeasureSpec.EXACTLY));

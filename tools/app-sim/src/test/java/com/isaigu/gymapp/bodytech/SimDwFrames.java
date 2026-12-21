@@ -1,0 +1,51 @@
+package com.isaigu.gymapp.bodytech;
+
+import android.app.Activity;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.Config;
+import org.robolectric.annotation.GraphicsMode;
+
+import sim.App;
+import sim.Ui;
+
+/** Deep Wave at a 10" tablet's density (1920×1200): frames of the zones preview and of the wave in the run. */
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 30, qualifiers = "w1280dp-h800dp-land-hdpi", instrumentedPackages = {"com.isaigu"})
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+public class SimDwFrames {
+    @Test
+    public void frames() throws Exception {
+        Activity a = App.launch();
+        DwScreen.open(a);
+        Ui.real(1200);
+        DwScreen s = SimDeepWave.currentScreen();
+        s.pickClient(null);
+        Ui.real(600);
+        s.prog = DwModel.byId("drain");
+        s.toZones();
+        Ui.real(800);
+        for (int i = 0; i < 6; i++) {
+            Ui.shotPx(SimDeepWave.top(), "dwf-zones-" + i, 1920, 1200);
+            Ui.real(700);
+        }
+        s.prog = DwModel.byId("drain");
+        s.run.load(s.prog, 0);
+        s.run.mac = "C0:00:00:00:00:01";
+        s.run.state = DwRun.PAUSE;
+        s.run.cur = 2;
+        s.run.elapsed = 10 * 60;
+        s.run.phaseStart = 6 * 60;
+        for (int z = 0; z < DwModel.ZONES; z++) s.run.level[z] = 40;
+        s.go(DwScreen.RUN);
+        Ui.real(600);
+        for (int i = 0; i < 8; i++) {
+            double t = i * 2.0;
+            for (int z = 0; z < DwModel.ZONES; z++) s.run.live[z] = DwModel.zoneFactor(DwModel.WAVE, z, s.run.zoneOn, t, true);
+            Ui.real(300);
+            Ui.shotPx(SimDeepWave.top(), "dwf-run-" + i, 1920, 1200);
+        }
+    }
+}

@@ -37,18 +37,18 @@
     .registers 3
 
     .prologue
-    .line 252
+    .line 315
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 253
+    .line 316
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->d:Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Done;
 
-    .line 254
+    .line 317
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Done;->a:Landroid/app/Activity;
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
 
-    .line 255
+    .line 318
     return-void
 .end method
 
@@ -58,13 +58,13 @@
     .registers 7
 
     .prologue
-    .line 259
+    .line 322
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->init(Landroid/content/Context;)V
 
-    .line 260
+    .line 323
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
 
     const-string v1, "\u0410\u043d\u0430\u043b\u0438\u0437\u044a\u0442 \u0437\u0430 \u043a\u043b\u0438\u0435\u043d\u0442\u0430"
@@ -79,33 +79,33 @@
 
     const-string v3, "Point the phone\'s camera at the code"
 
-    .line 261
+    .line 324
     invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
     const/16 v3, 0x230
 
-    .line 260
+    .line 323
     invoke-static {v0, v1, v2, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->shell(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;I)Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
-    .line 262
+    .line 325
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 263
+    .line 326
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 264
+    .line 327
     new-instance v1, Landroid/widget/ImageView;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
@@ -114,14 +114,14 @@
 
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->qr:Landroid/widget/ImageView;
 
-    .line 265
+    .line 328
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->qr:Landroid/widget/ImageView;
 
     const/4 v2, -0x1
 
     invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setBackgroundColor(I)V
 
-    .line 266
+    .line 329
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
 
     const/high16 v2, 0x43960000    # 300.0f
@@ -130,7 +130,7 @@
 
     move-result v1
 
-    .line 267
+    .line 330
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->qr:Landroid/widget/ImageView;
 
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
@@ -139,7 +139,7 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 268
+    .line 331
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
 
     const-string v2, "\u041a\u0430\u0447\u0432\u0430 \u0441\u0435\u2026"
@@ -162,14 +162,14 @@
 
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->state:Landroid/widget/TextView;
 
-    .line 269
+    .line 332
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->state:Landroid/widget/TextView;
 
     const/16 v2, 0x11
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 270
+    .line 333
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->state:Landroid/widget/TextView;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
@@ -182,7 +182,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 271
+    .line 334
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
 
     const-string v2, ""
@@ -199,14 +199,14 @@
 
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->link:Landroid/widget/TextView;
 
-    .line 272
+    .line 335
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->link:Landroid/widget/TextView;
 
     const/16 v2, 0x11
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 273
+    .line 336
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->link:Landroid/widget/TextView;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
@@ -219,7 +219,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 274
+    .line 337
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
 
     invoke-static {v1}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
@@ -228,7 +228,7 @@
 
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->acts:Landroid/widget/LinearLayout;
 
-    .line 275
+    .line 338
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->acts:Landroid/widget/LinearLayout;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
@@ -241,7 +241,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 276
+    .line 339
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->body:Landroid/widget/LinearLayout;
@@ -256,7 +256,7 @@
 
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 277
+    .line 340
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->dialog:Landroid/app/Dialog;
@@ -269,27 +269,27 @@
 
     invoke-virtual {v0, v1}, Landroid/app/Dialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 278
+    .line 341
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->dialog:Landroid/app/Dialog;
 
     invoke-virtual {v0}, Landroid/app/Dialog;->show()V
 
-    .line 279
+    .line 342
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->upload()V
     :try_end_d0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_d0} :catch_d1
 
-    .line 283
+    .line 346
     :goto_d0
     return-void
 
-    .line 280
+    .line 343
     :catch_d1
     move-exception v0
 
-    .line 281
+    .line 344
     const-string v1, "GuestWeigh.send"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -305,15 +305,15 @@
 
     const/4 v4, 0x0
 
-    .line 293
+    .line 356
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->acts:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 294
+    .line 357
     if-nez p1, :cond_39
 
-    .line 295
+    .line 358
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->state:Landroid/widget/TextView;
 
     const-string v1, "\u041d\u044f\u043c\u0430 \u0432\u0440\u044a\u0437\u043a\u0430 \u0441\u044a\u0441 \u0441\u044a\u0440\u0432\u044a\u0440\u0430."
@@ -326,7 +326,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 296
+    .line 359
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
 
     const-string v1, "\u041e\u043f\u0438\u0442\u0430\u0439 \u043f\u0430\u043a"
@@ -341,14 +341,14 @@
 
     move-result-object v0
 
-    .line 297
+    .line 360
     new-instance v1, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Again;
 
     invoke-direct {v1, p0}, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Again;-><init>(Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 298
+    .line 361
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->acts:Landroid/widget/LinearLayout;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
@@ -359,23 +359,23 @@
 
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 315
+    .line 378
     :goto_38
     return-void
 
-    .line 301
+    .line 364
     :cond_39
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->url:Ljava/lang/String;
 
-    .line 302
+    .line 365
     invoke-static {p1}, Lcom/isaigu/gymapp/wearable/scale/QrCode;->encode(Ljava/lang/String;)[[Z
 
     move-result-object v0
 
-    .line 303
+    .line 366
     if-eqz v0, :cond_52
 
-    .line 304
+    .line 367
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->qr:Landroid/widget/ImageView;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
@@ -392,7 +392,7 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
-    .line 306
+    .line 369
     :cond_52
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->state:Landroid/widget/TextView;
 
@@ -406,7 +406,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 308
+    .line 371
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->link:Landroid/widget/TextView;
 
     const-string v1, "^https://"
@@ -419,7 +419,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 309
+    .line 372
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
 
     const-string v1, "\u0421\u043f\u043e\u0434\u0435\u043b\u0438 \u0432\u0440\u044a\u0437\u043a\u0430\u0442\u0430"
@@ -436,14 +436,14 @@
 
     move-result-object v0
 
-    .line 310
+    .line 373
     new-instance v1, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Share;
 
     invoke-direct {v1, p0}, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Share;-><init>(Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 311
+    .line 374
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
 
     const-string v2, "\u0413\u043e\u0442\u043e\u0432\u043e"
@@ -458,14 +458,14 @@
 
     move-result-object v1
 
-    .line 312
+    .line 375
     new-instance v2, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Close;
 
     invoke-direct {v2, p0}, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Close;-><init>(Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;)V
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 313
+    .line 376
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->acts:Landroid/widget/LinearLayout;
 
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->a:Landroid/app/Activity;
@@ -476,7 +476,7 @@
 
     invoke-virtual {v2, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 314
+    .line 377
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->acts:Landroid/widget/LinearLayout;
 
     const/16 v2, 0xc
@@ -496,7 +496,7 @@
     .registers 4
 
     .prologue
-    .line 286
+    .line 349
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->state:Landroid/widget/TextView;
 
     const-string v1, "\u041a\u0430\u0447\u0432\u0430 \u0441\u0435\u2026"
@@ -509,12 +509,12 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 287
+    .line 350
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;->acts:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 288
+    .line 351
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Up;
@@ -527,6 +527,6 @@
 
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 289
+    .line 352
     return-void
 .end method

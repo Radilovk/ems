@@ -34,25 +34,25 @@
     .registers 6
 
     .prologue
-    .line 225
+    .line 288
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 226
+    .line 289
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Done;->a:Landroid/app/Activity;
 
-    .line 227
+    .line 290
     iput-boolean p2, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Done;->male:Z
 
-    .line 228
+    .line 291
     iput p3, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Done;->age:I
 
-    .line 229
+    .line 292
     iput p4, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Done;->height:I
 
-    .line 230
+    .line 293
     iput-object p5, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Done;->goal:Ljava/lang/String;
 
-    .line 231
+    .line 294
     return-void
 .end method
 
@@ -64,7 +64,7 @@
     .prologue
     const-wide/16 v2, -0x8
 
-    .line 235
+    .line 298
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Done;->a:Landroid/app/Activity;
 
     invoke-static {v0, v2, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleStore;->fresh(Landroid/content/Context;J)Lorg/json/JSONObject;
@@ -73,16 +73,16 @@
 
     if-nez v0, :cond_10
 
-    .line 236
+    .line 299
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Done;->a:Landroid/app/Activity;
 
     invoke-static {v0, v2, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleStore;->forget(Landroid/content/Context;J)V
 
-    .line 240
+    .line 303
     :goto_f
     return-void
 
-    .line 239
+    .line 302
     :cond_10
     new-instance v0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Send;
 

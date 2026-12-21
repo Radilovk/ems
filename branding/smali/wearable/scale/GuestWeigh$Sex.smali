@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 152
+    .line 215
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 153
+    .line 216
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Sex;->k:Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Ask;
 
-    .line 154
+    .line 217
     return-void
 .end method
 
@@ -44,7 +44,7 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 158
+    .line 221
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Sex;->k:Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Ask;
 
     if-ne p1, v0, :cond_2b
@@ -52,7 +52,7 @@
     :goto_5
     iput-boolean v0, v1, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Ask;->male:Z
 
-    .line 159
+    .line 222
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Sex;->k:Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Ask;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Sex;->k:Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Ask;
@@ -66,7 +66,7 @@
     :goto_11
     iput v0, v1, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Ask;->height:I
 
-    .line 160
+    .line 223
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Sex;->k:Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Ask;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Ask;->heightS:Lcom/isaigu/gymapp/widget/XemsUi$Stepper;
@@ -89,16 +89,16 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/isaigu/gymapp/widget/XemsUi$Stepper;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 161
+    .line 224
     return-void
 
-    .line 158
+    .line 221
     :cond_2b
     const/4 v0, 0x0
 
     goto :goto_5
 
-    .line 159
+    .line 222
     :cond_2d
     const/16 v0, 0xa6
 

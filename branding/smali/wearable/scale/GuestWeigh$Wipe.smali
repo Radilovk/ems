@@ -26,17 +26,17 @@
     .registers 3
 
     .prologue
-    .line 432
+    .line 499
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 433
+    .line 500
     invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Wipe;->c:Landroid/content/Context;
 
-    .line 434
+    .line 501
     return-void
 .end method
 
@@ -46,13 +46,13 @@
     .registers 6
 
     .prologue
-    .line 438
+    .line 505
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Wipe;->c:Landroid/content/Context;
 
     const-wide/16 v2, -0x8
 
     invoke-static {v0, v2, v3}, Lcom/isaigu/gymapp/wearable/scale/ScaleStore;->forget(Landroid/content/Context;J)V
 
-    .line 439
+    .line 506
     return-void
 .end method

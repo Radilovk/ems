@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 51
+    .line 68
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,15 +34,15 @@
     .registers 4
 
     .prologue
-    .line 54
+    .line 71
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 55
+    .line 72
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 56
+    .line 73
     :goto_7
     instance-of v1, v0, Landroid/content/ContextWrapper;
 
@@ -52,7 +52,7 @@
 
     if-nez v1, :cond_16
 
-    .line 57
+    .line 74
     check-cast v0, Landroid/content/ContextWrapper;
 
     invoke-virtual {v0}, Landroid/content/ContextWrapper;->getBaseContext()Landroid/content/Context;
@@ -61,13 +61,13 @@
 
     goto :goto_7
 
-    .line 59
+    .line 76
     :cond_16
     instance-of v1, v0, Landroid/app/Activity;
 
     if-eqz v1, :cond_24
 
-    .line 60
+    .line 77
     new-instance v1, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Ask;
 
     check-cast v0, Landroid/app/Activity;
@@ -76,7 +76,7 @@
 
     invoke-virtual {v1}, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Ask;->show()V
 
-    .line 62
+    .line 79
     :cond_24
     return-void
 .end method

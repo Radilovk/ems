@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 189
+    .line 252
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 190
+    .line 253
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Pick;->k:Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Ask;
 
-    .line 191
+    .line 254
     iput p2, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Pick;->i:I
 
-    .line 192
+    .line 255
     return-void
 .end method
 
@@ -47,21 +47,21 @@
     .registers 4
 
     .prologue
-    .line 196
+    .line 259
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 197
+    .line 260
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Pick;->k:Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Ask;
 
     iget v1, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Pick;->i:I
 
     iput v1, v0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Ask;->goal:I
 
-    .line 198
+    .line 261
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Pick;->k:Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Ask;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/scale/GuestWeigh$Ask;->paintGoals()V
 
-    .line 199
+    .line 262
     return-void
 .end method

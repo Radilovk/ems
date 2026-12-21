@@ -1016,6 +1016,18 @@ async function studioOf(env, code) {
   } catch { return ''; }
 }
 
+/** A studio on XB-Studio by its id (the one typed on the tablet), if it is there; '' when not. */
+async function studioById(env, id) {
+  if (!/^[a-z0-9-]{2,40}$/.test(id || '')) return '';
+  try {
+    const r = await fetch(`${(env.STUDIO_API || 'https://aidiet.radilov-k.workers.dev').replace(/\/+$/, '')}/api/s/config?studio=${encodeURIComponent(id)}`,
+      { cf: { cacheTtl: 300, cacheEverything: true } });
+    if (!r.ok) return '';
+    const d = await r.json();
+    return d && d.brand ? id : '';
+  } catch { return ''; }
+}
+
 /** The guest's page from the QR: the tablet's detailed analysis + "Създай безплатен профил" (no script runs in it). */
 async function serveGuest(request, env, id) {
   const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, max-age=60', 'Content-Security-Policy': REPORT_CSP,
@@ -1025,9 +1037,9 @@ async function serveGuest(request, env, id) {
   let row = null;
   try { row = await getGuest(env.DB, id, now()); } catch { /* table not migrated yet */ }
   if (!row) return new Response(guestGonePage(), { status: 404, headers });
-  const studio = await studioOf(env, row.studio_code);
-  let goal = '';
-  try { goal = JSON.parse(row.data).goal || ''; } catch { /* old row */ }
+  let goal = '', own = '';
+  try { const d = JSON.parse(row.data); goal = d.goal || ''; own = d.studio || ''; } catch { /* old row */ }
+  const studio = (own && (await studioById(env, own))) || (await studioOf(env, row.studio_code));   // the tablet's studio first
   const href = studio ? `${(env.STUDIO_PAGE || 'https://biocode.website/studio.html')}?s=${studio}&g=${id}` : '';
   return new Response(withSignUp(row.html, href, goal), { headers });
 }

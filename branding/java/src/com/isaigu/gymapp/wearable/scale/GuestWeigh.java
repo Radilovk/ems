@@ -4,6 +4,9 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.text.InputType;
+import android.widget.EditText;
 import android.graphics.Bitmap;
 import android.os.Handler;
 import android.os.Looper;
@@ -47,6 +50,20 @@ public final class GuestWeigh {
         return XemsLang.tr(bg, en);
     }
 
+    /* the studio this tablet stands in (its id in XB-Studio, e.g. "ergoline"): typed once on the tablet — one license can
+       serve tablets in several studios, so the guest's "Създай безплатен профил" must not guess it from the license */
+    static final String PREFS = "xems_guest";
+
+    static String studio(Context c) {
+        return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("studio", "");
+    }
+
+    static void setStudio(Context c, String v) {
+        SharedPreferences.Editor e = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit();
+        e.putString("studio", v);
+        e.apply();
+    }
+
     /** The "⚖ Гост" chip's tap. */
     public static final class Open implements View.OnClickListener {
         @Override
@@ -71,6 +88,7 @@ public final class GuestWeigh {
         XemsUi.Shell s;
         XemsUi.Stepper ageS, heightS;
         LinearLayout goals;
+        EditText studioF;
 
         Ask(Activity a) {
             this.a = a;
@@ -81,6 +99,25 @@ public final class GuestWeigh {
                 XemsUi.init(a);
                 s = XemsUi.shell(a, tr("Гост на кантара", "Guest on the scale"),
                         tr("Без профил · анализът се праща на телефона с QR код", "No profile · the analysis goes to the phone by QR code"), 640);
+                String sc = studio(a);
+                if (sc.length() == 0) {
+                    s.body.addView(XemsUi.label(a, tr("Студио в XB-Studio — веднъж за този таблет", "Studio in XB-Studio — once for this tablet")), XemsUi.matchWrap(a, 0));
+                    studioF = new EditText(a);
+                    studioF.setHint(tr("кодът на студиото, напр. ergoline", "the studio's code, e.g. ergoline"));
+                    studioF.setSingleLine(true);
+                    studioF.setTextSize(16);
+                    studioF.setTextColor(XemsUi.TEXT);
+                    studioF.setHintTextColor(XemsUi.HINT);
+                    studioF.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS | InputType.TYPE_TEXT_VARIATION_URI);
+                    studioF.setBackgroundDrawable(XemsUi.rounded(XemsUi.SURFACE, XemsUi.dp(a, 14), XemsUi.STROKE, XemsUi.dp(a, 1)));
+                    studioF.setPadding(XemsUi.dp(a, 16), XemsUi.dp(a, 10), XemsUi.dp(a, 16), XemsUi.dp(a, 10));
+                    s.body.addView(studioF, XemsUi.matchWrap(a, 0));
+                } else {
+                    TextView st = XemsUi.text(a, tr("Студио: ", "Studio: ") + sc + "   ·   " + tr("Смени", "Change"), 13f, XemsUi.MUTED, false);
+                    st.setPadding(0, 0, 0, XemsUi.dp(a, 10));
+                    st.setOnClickListener(new Change(this));
+                    s.body.addView(st, XemsUi.matchWrap(a, 0));
+                }
                 LinearLayout row = XemsUi.horizontal(a);
                 row.setGravity(Gravity.CENTER_VERTICAL);
                 row.addView(XemsUi.segmented(a, new String[] {tr("Жена", "Woman"), tr("Мъж", "Man")}, 0, new Sex(this)),
@@ -89,7 +126,7 @@ public final class GuestWeigh {
                 heightS = XemsUi.stepper(a, String.valueOf(height), tr("см", "cm"), 24, new Step(this, 1));
                 row.addView(ageS.view, XemsUi.weight(1, 14, a));
                 row.addView(heightS.view, XemsUi.weight(1, 14, a));
-                s.body.addView(row, XemsUi.matchWrap(a, 4));
+                s.body.addView(row, XemsUi.matchWrap(a, studioF != null ? 16 : 4));
                 s.body.addView(XemsUi.label(a, tr("Целта", "The goal")), XemsUi.matchWrap(a, 18));
                 goals = new LinearLayout(a);
                 goals.setOrientation(LinearLayout.VERTICAL);
@@ -126,6 +163,16 @@ public final class GuestWeigh {
         }
 
         void go() {
+            if (studioF != null) {
+                String v = studioF.getText().toString().trim().toLowerCase(java.util.Locale.ROOT);
+                if (v.length() > 0 && !v.matches("[a-z0-9-]{2,40}")) {
+                    Toast.makeText(a, tr("Кодът на студиото: малки латински букви, цифри, тире", "The studio's code: small latin letters, digits, dash"), Toast.LENGTH_LONG).show();
+                    return;
+                }
+                if (v.length() > 0) {
+                    setStudio(a, v);
+                }
+            }
             if (goal < 0) {
                 Toast.makeText(a, tr("Изберете целта", "Choose the goal"), Toast.LENGTH_SHORT).show();
                 return;
@@ -143,6 +190,22 @@ public final class GuestWeigh {
             } catch (Throwable t) {
                 XemsGuard.report("GuestWeigh.go", t);
             }
+        }
+    }
+
+    /** "Студио: … · Смени": the code typed again (the sheet opens anew with the field). */
+    static final class Change implements View.OnClickListener {
+        final Ask k;
+
+        Change(Ask k) {
+            this.k = k;
+        }
+
+        @Override
+        public void onClick(View v) {
+            setStudio(k.a, "");
+            k.s.dialog.dismiss();
+            new Ask(k.a).show();
         }
     }
 
@@ -344,6 +407,10 @@ public final class GuestWeigh {
                 JSONObject data = new JSONObject();
                 data.put("male", d.male).put("age", d.age).put("h", d.height).put("goal", d.goal)
                         .put("m", ScaleUploader.item(hist, at, d.male, d.age, d.height));
+                String sc = studio(s.a);
+                if (sc.length() > 0) {
+                    data.put("studio", sc);   // the sign-up goes to this studio, not to the license's
+                }
                 u = com.isaigu.gymapp.widget.XemsLicenseClient.postGuest(s.a, hist.optJSONObject(at).optLong("t"), html, data.toString());
             } catch (Throwable t) {
                 e = String.valueOf(t);

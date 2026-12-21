@@ -187,8 +187,7 @@ public final class XemsNav {
         refreshTiles();
         XemsDwMode.onChange = new DwModeChanged();
         if (dwFixed() && c instanceof android.app.Activity) {
-            // the studio's Deep Wave tablet: the app opens straight into Deep Wave (the studio's: Клиенти behind it)
-            if (dwStudio()) goClients();
+            // «Само Deep Wave»: the app opens straight into Deep Wave; the studio's tablet opens on Клиенти (owner, 1.1.686)
             bar.postDelayed(new OpenDeepWave((android.app.Activity) c), 700);
         }
     }
@@ -225,8 +224,9 @@ public final class XemsNav {
                     fillBar(barView);
                     refreshTiles();
                 }
-                if (dwFixed() && mainRoot != null && mainRoot.getContext() instanceof android.app.Activity) {
-                    if (dwStudio()) goClients();
+                if (dwStudio()) {
+                    goClients();
+                } else if (dwOnly() && mainRoot != null && mainRoot.getContext() instanceof android.app.Activity) {
                     com.isaigu.gymapp.bodytech.DwScreen.open((android.app.Activity) mainRoot.getContext());
                 }
             } catch (Throwable t) {
@@ -244,9 +244,9 @@ public final class XemsNav {
 
         @Override
         public void run() {
-            if (dwFixed() && !a.isFinishing()) {
-                com.isaigu.gymapp.bodytech.DwScreen.open(a);
-            }
+            if (a.isFinishing()) return;
+            if (dwStudio()) goClients();
+            else if (dwOnly()) com.isaigu.gymapp.bodytech.DwScreen.open(a);
         }
     }
 
@@ -369,9 +369,11 @@ public final class XemsNav {
             return only;
         }
         if (dwStudio()) {
-            // the studio's tablet: its clients (the scale, the body analysis), Deep Wave, the settings — fixed
+            // the studio's tablet: its clients (the scale, the body analysis), the training page (where the suit is
+            // connected, owner 1.1.686), Deep Wave, the settings — fixed
             List<String> st = new ArrayList<String>();
             st.add("page:1");
+            st.add("page:0");
             st.add(K_DEEPWAVE);
             st.add("page:2");
             return st;

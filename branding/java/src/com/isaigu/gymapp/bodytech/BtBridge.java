@@ -339,6 +339,53 @@ public final class BtBridge {
         }
     }
 
+    /** A connect attempt to an approved suit (Deep Wave open, no suit): not more often than this. */
+    static final long SEEK_EVERY_MS = 12000L;
+    private static long seekAt;
+    private static int seekNext;
+
+    /**
+     * Deep Wave is open and no suit is connected (owner, 1.1.686): the suits once approved on this tablet (paired —
+     * in the setup or on the studio's tablet — and seen as bodytech) are tried in turn; the one switched on connects
+     * by itself, as from the connect dialog (BleDeviceManager.connect → linked). One attempt at a time.
+     */
+    public static void seek(Context c) {
+        try {
+            if (c == null || !SuitStandard.bodytech()) return;
+            long now = SystemClock.elapsedRealtime();
+            if (seekAt != 0 && now - seekAt < SEEK_EVERY_MS) return;
+            if (connectedMac(null, null) != null) return;
+            android.bluetooth.BluetoothAdapter ad = android.bluetooth.BluetoothAdapter.getDefaultAdapter();
+            if (ad == null || !ad.isEnabled()) return;
+            List<String> cand = new ArrayList<String>();
+            String raw = c.getSharedPreferences("xems_local_store", Context.MODE_PRIVATE).getString("paired_macs", "");
+            String[] macs = raw == null ? new String[0] : raw.split(",");
+            for (String m : macs) {
+                String mac = m.trim().toUpperCase();
+                if (mac.length() == 17 && isBodytechMac(mac) && !linkedNow(mac)) cand.add(mac);
+            }
+            if (cand.isEmpty()) return;
+            seekAt = now;
+            String mac = cand.get(seekNext++ % cand.size());
+            WearableBleDiagLog.log("suit", "seek " + mac + " (Deep Wave, " + cand.size() + " approved)");
+            BleDeviceManager.connect(mac);
+        } catch (Throwable t) {
+            Log.e(TAG, "seek: " + t);
+        }
+    }
+
+    private static boolean linkedNow(String mac) {
+        try {
+            List<BleDevice> all = BleManager.getInstance().getAllConnectedDevice();
+            for (int i = 0; all != null && i < all.size(); i++) {
+                BleDevice d = all.get(i);
+                if (d != null && mac.equalsIgnoreCase(d.getMac())) return true;
+            }
+        } catch (Throwable ignored) {
+        }
+        return false;
+    }
+
     /** Is the suit with this MAC a bodytech one (seen as such when it was connected)? */
     public static synchronized boolean isBodytechMac(String mac) {
         if (mac == null || !SuitStandard.bodytech()) return false;

@@ -419,7 +419,7 @@ const ACTION_LABELS={
   deepwave_off:'Deep Wave е скрит на таблета',
   deepwave_menu:'Deep Wave е в менюто на таблета',
   deepwave_only:'Таблетът е само за Deep Wave',
-  deepwave_studio:'Таблетът е на студио: Клиенти · Deep Wave · Настройки',
+  deepwave_studio:'Таблетът е на студио: Клиенти · Тренировка · Deep Wave · Настройки',
   vr_headset:'VR очила — студио / име',
 };
 const EMS_STATUS={active:'активен',pending:'чака клиента',revoked:'спрян'};

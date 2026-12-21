@@ -335,7 +335,7 @@ license refresh (`deepwave`), kept on the tablet by `widget/XemsDwMode` (prefs `
 | 0 | — | no Deep Wave anywhere (every tablet by default) |
 | 1 | В менюто | Deep Wave in the menu / bar (the owner's tablet) |
 | 2 | Само Deep Wave | the studio's Deep Wave tablet (Ergoline) — see below |
-| 3 | Студио | the studio's tablet by the studio code (1.1.685) — Клиенти · Deep Wave · Настройки, see below |
+| 3 | Студио | the studio's tablet by the studio code (1.1.685) — Клиенти · Тренировка · Deep Wave · Настройки, see below |
 
 Either value 1 / 2 also lets the tablet drive a bodytech suit without the admin's setup (`SuitStandard.bodytech()` =
 setup **or** Deep Wave given; used by `BtBridge.isBodytech / isBodytechMac`, `BtSettingsSection`). The suit itself must
@@ -359,11 +359,18 @@ still be allowed on the license by MAC (admin → Ключове → Управ�
 - the server's join (`server/src/studiojoin.js`) gives the row `deepwave = 3` (an active row with none gets it too;
   the owner's choice in Таблети stays) and sends `deepwave` in the activate answer — `XemsLicenseClient.activate`
   applies it at once, not at the next daily refresh;
-- the bar is fixed: **Клиенти** (the scale «⚖ Гост», body analysis) · **Deep Wave** · **Настройки** — no menu, no
-  other modes (`XemsNav.dwStudio`); the app opens into Deep Wave with Клиенти behind it; Deep Wave has its ✕ and
-  «Затвори», both go to Клиенти (`XemsNav.goClients`); «Към Тренировка ›» works as in 2 (the suit, then back);
+- the bar is fixed: **Клиенти** (the scale «⚖ Гост», body analysis) · **Тренировка** (where the suit is connected,
+  1.1.686) · **Deep Wave** · **Настройки** — no menu, no other modes (`XemsNav.dwStudio`); the app opens on Клиенти
+  (1.1.686 — no longer into Deep Wave); Deep Wave has its ✕ and «Затвори», both go to Клиенти (`XemsNav.goClients`);
+  «Към Тренировка ›» works as in 2 (the suit, then Deep Wave back by itself);
 - every suit it connects is allowed at once (`XemsLocalStore.pairsAny`), bodytech included (`visible` ≥ 1): no MAC
   on the license is needed; the tablet's Demo is hidden; Settings → «Таблет и данни» has the 4th choice «Студио».
+**An approved suit connects by itself (1.1.686, every Deep Wave mode):** while Deep Wave is open and no suit is
+connected, `DwScreen.Tick` calls `BtBridge.seek` — the suits paired on this tablet (`xems_local_store/paired_macs`)
+that are bodytech (`isBodytechMac`) and not linked are tried in turn, one `BleDeviceManager.connect(mac)` every 12 s
+(the stock connect, 10 s timeout; only the connect dialog listens to its event). Switch the suit on → it connects in
+≤ 12 s, no «Към Тренировка». A suit never connected on this tablet is approved once there (Тренировка → connect).
+Log: `suit seek MAC`.
 Older apps (≤ 1.1.684) read 3 as «no Deep Wave»: the studio's tablet needs 1.1.685.
 
 ## Left / right legs and calves (owner, 1.1.682)

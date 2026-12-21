@@ -657,7 +657,7 @@
     .prologue
     const/4 v0, 0x3
 
-    .line 2132
+    .line 2133
     iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
 
     const/4 v2, 0x5
@@ -666,12 +666,12 @@
 
     const/4 v0, 0x2
 
-    .line 2135
+    .line 2136
     :cond_7
     :goto_7
     return v0
 
-    .line 2133
+    .line 2134
     :cond_8
     iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
 
@@ -679,7 +679,7 @@
 
     if-eq v1, v2, :cond_7
 
-    .line 2134
+    .line 2135
     iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
 
     if-eq v1, v0, :cond_17
@@ -695,7 +695,7 @@
 
     goto :goto_7
 
-    .line 2135
+    .line 2136
     :cond_19
     const/4 v0, 0x1
 

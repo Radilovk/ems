@@ -148,7 +148,7 @@
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 
     .line 47
-    const-string v2, "\u041a\u043e\u0441\u0442\u044e\u043c bodytech"
+    const-string v2, "\u0423\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e bodytech"
 
     const/high16 v3, 0x41b00000    # 22.0f
 
@@ -163,7 +163,7 @@
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 48
-    const-string v2, "\u0421\u0430\u043c\u043e \u0430\u043a\u043e \u0440\u0430\u0431\u043e\u0442\u0438\u0448 \u0441 bodytech \u043a\u043e\u0441\u0442\u044e\u043c: \u043a\u043e\u0439 \u0441\u043b\u0430\u0439\u0434\u0435\u0440 \u0443\u043f\u0440\u0430\u0432\u043b\u044f\u0432\u0430 \u043a\u043e\u0439 \u043a\u0430\u043d\u0430\u043b."
+    const-string v2, "\u0421\u0430\u043c\u043e \u0430\u043a\u043e \u0440\u0430\u0431\u043e\u0442\u0438\u0448 \u0441 bodytech \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e: \u043a\u043e\u0439 \u0441\u043b\u0430\u0439\u0434\u0435\u0440 \u0443\u043f\u0440\u0430\u0432\u043b\u044f\u0432\u0430 \u043a\u043e\u0439 \u043a\u0430\u043d\u0430\u043b."
 
     const/high16 v3, 0x41600000    # 14.0f
 

@@ -134,7 +134,7 @@ public final class XemsLocalSection {
             card.addView(text(a, "Deep Wave на този таблет", 15, true), matchWrap(a, 16));
             int cur = XemsDwMode.mode(a);
             TextView dwInfo = text(a, cur == XemsDwMode.STUDIO
-                    ? "Клиенти, Тренировка, Deep Wave и Настройки. Всеки костюм, който свържеш, се разрешава веднага."
+                    ? "Клиенти, Deep Wave и Настройки. Отваря Deep Wave; устройството се свързва от самия Deep Wave."
                     : cur == XemsDwMode.ONLY
                     ? "Таблетът отваря направо Deep Wave. Всеки костюм, който свържеш, се разрешава веднага."
                     : cur == XemsDwMode.MENU ? "Deep Wave е в менюто, до другите режими."

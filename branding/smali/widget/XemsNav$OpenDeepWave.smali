@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 241
+    .line 252
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 242
+    .line 253
     iput-object p1, p0, Lcom/isaigu/gymapp/widget/XemsNav$OpenDeepWave;->a:Landroid/app/Activity;
 
-    .line 243
+    .line 254
     return-void
 .end method
 
@@ -42,7 +42,7 @@
     .registers 2
 
     .prologue
-    .line 247
+    .line 258
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsNav$OpenDeepWave;->a:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
@@ -51,31 +51,42 @@
 
     if-eqz v0, :cond_9
 
-    .line 250
+    .line 261
     :cond_8
     :goto_8
     return-void
 
-    .line 248
+    .line 259
     :cond_9
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->dwStudio()Z
 
     move-result v0
 
-    if-eqz v0, :cond_13
+    if-eqz v0, :cond_12
 
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->goClients()V
 
-    goto :goto_8
-
-    .line 249
-    :cond_13
+    .line 260
+    :cond_12
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->dwOnly()Z
+
+    move-result v0
+
+    if-nez v0, :cond_24
+
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->dwStudio()Z
 
     move-result v0
 
     if-eqz v0, :cond_8
 
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->studioReady()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_8
+
+    :cond_24
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsNav$OpenDeepWave;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->open(Landroid/app/Activity;)V

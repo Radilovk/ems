@@ -9,7 +9,7 @@ import { normKey, normMacList, now, generateLicenseKey, encryptLicenseKey } from
  * is closed). Only a licence made this way (studio_join = 1) is joined by its code: Burgas ("xbody", made in the admin
  * panel), the App Store demo and any code a licence already holds otherwise are never taken. null = not a studio code.
  */
-/** Deep Wave mode of a tablet joined by the studio code: Клиенти · Тренировка · Deep Wave · Настройки (app 1.1.685+). */
+/** Deep Wave mode of a tablet joined by the studio code: Клиенти · Deep Wave · Настройки (app 1.1.685+). */
 export const DW_STUDIO = 3;
 
 export const JOIN_NEVER = new Set(['xbody', 'demo']);

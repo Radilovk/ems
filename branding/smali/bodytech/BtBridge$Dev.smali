@@ -72,40 +72,40 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 592
+    .line 639
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 559
+    .line 606
     new-instance v0, Lcom/isaigu/gymapp/bodytech/BtTranslator;
 
     invoke-direct {v0}, Lcom/isaigu/gymapp/bodytech/BtTranslator;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->tr:Lcom/isaigu/gymapp/bodytech/BtTranslator;
 
-    .line 560
+    .line 607
     new-instance v0, Ljava/util/ArrayDeque;
 
     invoke-direct {v0}, Ljava/util/ArrayDeque;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->q:Ljava/util/ArrayDeque;
 
-    .line 569
+    .line 616
     new-instance v0, Lcom/isaigu/gymapp/bodytech/BtBridge$Ack;
 
     invoke-direct {v0, p0}, Lcom/isaigu/gymapp/bodytech/BtBridge$Ack;-><init>(Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->ack:Lcom/isaigu/gymapp/bodytech/BtBridge$Ack;
 
-    .line 586
+    .line 633
     iput v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->loggedPhase:I
 
-    .line 590
+    .line 637
     iput v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->enqPhase:I
 
-    .line 593
+    .line 640
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->d:Lcom/clj/fastble/data/BleDevice;
 
-    .line 594
+    .line 641
     return-void
 .end method
 
@@ -115,30 +115,30 @@
     .registers 5
 
     .prologue
-    .line 717
+    .line 764
     monitor-enter p0
 
     :try_start_1
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->inflight:Lcom/isaigu/gymapp/bodytech/BtBridge$Item;
 
-    .line 718
+    .line 765
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->inflight:Lcom/isaigu/gymapp/bodytech/BtBridge$Item;
 
-    .line 719
+    .line 766
     const/4 v1, 0x0
 
     iput-boolean v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->busy:Z
 
-    .line 720
+    .line 767
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v2
 
     iput-wide v2, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->lastAck:J
 
-    .line 721
+    .line 768
     iget-boolean v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->loading:Z
 
     if-eqz v1, :cond_19
@@ -149,24 +149,24 @@
 
     iput v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->loadDone:I
 
-    .line 722
+    .line 769
     :cond_19
     if-eqz v0, :cond_1e
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->done(Lcom/isaigu/gymapp/bodytech/BtBridge$Item;)V
 
-    .line 723
+    .line 770
     :cond_1e
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->pump()V
     :try_end_21
     .catchall {:try_start_1 .. :try_end_21} :catchall_23
 
-    .line 724
+    .line 771
     monitor-exit p0
 
     return-void
 
-    .line 717
+    .line 764
     :catchall_23
     move-exception v0
 
@@ -190,7 +190,7 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 636
+    .line 683
     monitor-enter p0
 
     :try_start_2
@@ -198,10 +198,10 @@
 
     move-result v4
 
-    .line 637
+    .line 684
     if-nez v4, :cond_1a
 
-    .line 638
+    .line 685
     if-eqz p2, :cond_15
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->q:Ljava/util/ArrayDeque;
@@ -214,22 +214,22 @@
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayDeque;->addLast(Ljava/lang/Object;)V
 
-    .line 648
+    .line 695
     :cond_15
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->pump()V
     :try_end_18
     .catchall {:try_start_2 .. :try_end_18} :catchall_62
 
-    .line 649
+    .line 696
     monitor-exit p0
 
     return-void
 
-    .line 639
+    .line 686
     :cond_1a
     if-eqz p4, :cond_37
 
-    .line 640
+    .line 687
     add-int/lit8 v0, v4, -0x1
 
     move v1, v0
@@ -262,7 +262,7 @@
 
     goto :goto_1f
 
-    .line 642
+    .line 689
     :cond_37
     const/4 v0, 0x0
 
@@ -271,7 +271,7 @@
     :goto_39
     if-ge v3, v4, :cond_15
 
-    .line 643
+    .line 690
     new-instance v5, Lcom/isaigu/gymapp/bodytech/BtBridge$Item;
 
     invoke-interface {p1, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -289,7 +289,7 @@
     :goto_48
     invoke-direct {v5, v0, v1, p3}, Lcom/isaigu/gymapp/bodytech/BtBridge$Item;-><init>([BLcom/clj/fastble/callback/BleWriteCallback;[B)V
 
-    .line 644
+    .line 691
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->soft:Z
 
     if-eqz v0, :cond_57
@@ -302,7 +302,7 @@
 
     iput v0, v5, Lcom/isaigu/gymapp/bodytech/BtBridge$Item;->dropCh:I
 
-    .line 645
+    .line 692
     :cond_57
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->q:Ljava/util/ArrayDeque;
 
@@ -310,7 +310,7 @@
     :try_end_5c
     .catchall {:try_start_21 .. :try_end_5c} :catchall_62
 
-    .line 642
+    .line 689
     add-int/lit8 v0, v3, 0x1
 
     move v3, v0
@@ -320,10 +320,10 @@
     :cond_60
     move-object v1, v2
 
-    .line 643
+    .line 690
     goto :goto_48
 
-    .line 636
+    .line 683
     :catchall_62
     move-exception v0
 
@@ -349,7 +349,7 @@
 
     const/4 v2, 0x0
 
-    .line 622
+    .line 669
     monitor-enter p0
 
     if-eqz p5, :cond_b
@@ -361,45 +361,45 @@
 
     if-eqz v1, :cond_10
 
-    .line 623
+    .line 670
     :cond_b
     invoke-virtual {p0, p1, p2, p3, p4}, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->add(Ljava/util/List;Lcom/clj/fastble/callback/BleWriteCallback;[BZ)V
     :try_end_e
     .catchall {:try_start_5 .. :try_end_e} :catchall_50
 
-    .line 633
+    .line 680
     :goto_e
     monitor-exit p0
 
     return-void
 
-    .line 626
+    .line 673
     :cond_10
     const/4 v1, 0x1
 
     :try_start_11
     iput-boolean v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->loading:Z
 
-    .line 627
+    .line 674
     const/4 v1, 0x0
 
     iput v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->loadDone:I
 
-    .line 628
+    .line 675
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result v1
 
     iput v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->loadTotal:I
 
-    .line 629
+    .line 676
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result v4
 
     move v3, v0
 
-    .line 630
+    .line 677
     :goto_21
     if-ge v3, v4, :cond_3e
 
@@ -435,7 +435,7 @@
 
     goto :goto_32
 
-    .line 631
+    .line 678
     :cond_3e
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->q:Ljava/util/ArrayDeque;
 
@@ -453,14 +453,14 @@
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayDeque;->addLast(Ljava/lang/Object;)V
 
-    .line 632
+    .line 679
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->pump()V
     :try_end_4f
     .catchall {:try_start_11 .. :try_end_4f} :catchall_50
 
     goto :goto_e
 
-    .line 622
+    .line 669
     :catchall_50
     move-exception v0
 
@@ -475,25 +475,25 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 609
+    .line 656
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->started:Z
 
     if-eqz v0, :cond_6
 
-    .line 618
+    .line 665
     :goto_5
     return-void
 
-    .line 610
+    .line 657
     :cond_6
     iput-boolean v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->started:Z
 
-    .line 611
+    .line 658
     const-wide/16 v0, 0x0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->lastSync:J
 
-    .line 613
+    .line 660
     :try_start_c
     invoke-static {}, Lcom/clj/fastble/BleManager;->getInstance()Lcom/clj/fastble/BleManager;
 
@@ -507,18 +507,18 @@
     :try_end_16
     .catch Ljava/lang/Throwable; {:try_start_c .. :try_end_16} :catch_1a
 
-    .line 617
+    .line 664
     :goto_16
     # invokes: Lcom/isaigu/gymapp/bodytech/BtBridge;->startBeat()V
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtBridge;->access$100()V
 
     goto :goto_5
 
-    .line 614
+    .line 661
     :catch_1a
     move-exception v0
 
-    .line 615
+    .line 662
     const-string v1, "xems-bt"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -550,7 +550,7 @@
     .prologue
     const/4 v2, 0x1
 
-    .line 698
+    .line 745
     iget-object v0, p1, Lcom/isaigu/gymapp/bodytech/BtBridge$Item;->cb:Lcom/clj/fastble/callback/BleWriteCallback;
 
     if-eqz v0, :cond_c
@@ -561,7 +561,7 @@
 
     invoke-virtual {v0, v2, v2, v1}, Lcom/clj/fastble/callback/BleWriteCallback;->onWriteSuccess(II[B)V
 
-    .line 699
+    .line 746
     :cond_c
     return-void
 .end method
@@ -570,7 +570,7 @@
     .registers 4
 
     .prologue
-    .line 703
+    .line 750
     monitor-enter p0
 
     :try_start_1
@@ -584,31 +584,31 @@
 
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtBeep;->lost()V
 
-    .line 704
+    .line 751
     :cond_c
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->busy:Z
 
-    .line 705
+    .line 752
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->inflight:Lcom/isaigu/gymapp/bodytech/BtBridge$Item;
 
-    .line 706
+    .line 753
     const/4 v1, 0x0
 
     iput-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->inflight:Lcom/isaigu/gymapp/bodytech/BtBridge$Item;
 
-    .line 707
+    .line 754
     const/4 v1, 0x0
 
     iput-boolean v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->loading:Z
 
-    .line 708
+    .line 755
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->tr:Lcom/isaigu/gymapp/bodytech/BtTranslator;
 
     invoke-virtual {v1}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->forget()V
 
-    .line 709
+    .line 756
     if-eqz v0, :cond_27
 
     iget-object v1, v0, Lcom/isaigu/gymapp/bodytech/BtBridge$Item;->cb:Lcom/clj/fastble/callback/BleWriteCallback;
@@ -619,7 +619,7 @@
 
     invoke-virtual {v0, p1}, Lcom/clj/fastble/callback/BleWriteCallback;->onWriteFailure(Lcom/clj/fastble/exception/BleException;)V
 
-    .line 710
+    .line 757
     :cond_27
     :goto_27
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->q:Ljava/util/ArrayDeque;
@@ -632,7 +632,7 @@
 
     if-eqz v0, :cond_3e
 
-    .line 711
+    .line 758
     iget-object v1, v0, Lcom/isaigu/gymapp/bodytech/BtBridge$Item;->cb:Lcom/clj/fastble/callback/BleWriteCallback;
 
     if-eqz v1, :cond_27
@@ -645,7 +645,7 @@
 
     goto :goto_27
 
-    .line 703
+    .line 750
     :catchall_3b
     move-exception v0
 
@@ -653,7 +653,7 @@
 
     throw v0
 
-    .line 713
+    .line 760
     :cond_3e
     monitor-exit p0
 
@@ -664,7 +664,7 @@
     .registers 9
 
     .prologue
-    .line 579
+    .line 626
     monitor-enter p0
 
     :try_start_1
@@ -674,23 +674,23 @@
 
     if-ne p1, v0, :cond_7
 
-    .line 583
+    .line 630
     :goto_5
     monitor-exit p0
 
     return-void
 
-    .line 580
+    .line 627
     :cond_7
     :try_start_7
     iput p1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->gateGen:I
 
-    .line 581
+    .line 628
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->gateBusy:Z
 
-    .line 582
+    .line 629
     # getter for: Lcom/isaigu/gymapp/bodytech/BtBridge;->main:Landroid/os/Handler;
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtBridge;->access$000()Landroid/os/Handler;
 
@@ -718,7 +718,7 @@
 
     goto :goto_5
 
-    .line 579
+    .line 626
     :catchall_22
     move-exception v0
 
@@ -731,7 +731,7 @@
     .registers 7
 
     .prologue
-    .line 658
+    .line 705
     monitor-enter p0
 
     :try_start_1
@@ -749,26 +749,26 @@
 
     if-eqz v0, :cond_f
 
-    .line 673
+    .line 720
     :cond_d
     :goto_d
     monitor-exit p0
 
     return-void
 
-    .line 659
+    .line 706
     :cond_f
     :try_start_f
     new-instance v2, Ljava/util/ArrayDeque;
 
     invoke-direct {v2}, Ljava/util/ArrayDeque;-><init>()V
 
-    .line 660
+    .line 707
     const/4 v0, 0x0
 
     move v1, v0
 
-    .line 662
+    .line 709
     :cond_16
     :goto_16
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->q:Ljava/util/ArrayDeque;
@@ -781,7 +781,7 @@
 
     if-eqz v0, :cond_4a
 
-    .line 663
+    .line 710
     iget-object v3, v0, Lcom/isaigu/gymapp/bodytech/BtBridge$Item;->frame:[B
 
     if-eqz v3, :cond_46
@@ -790,17 +790,17 @@
 
     if-lez v3, :cond_46
 
-    .line 664
+    .line 711
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->tr:Lcom/isaigu/gymapp/bodytech/BtTranslator;
 
     iget v4, v0, Lcom/isaigu/gymapp/bodytech/BtBridge$Item;->dropCh:I
 
     invoke-virtual {v3, v4}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->lost(I)V
 
-    .line 665
+    .line 712
     add-int/lit8 v1, v1, 0x1
 
-    .line 666
+    .line 713
     iget-object v3, v0, Lcom/isaigu/gymapp/bodytech/BtBridge$Item;->cb:Lcom/clj/fastble/callback/BleWriteCallback;
 
     if-eqz v3, :cond_16
@@ -821,7 +821,7 @@
 
     goto :goto_16
 
-    .line 658
+    .line 705
     :catchall_43
     move-exception v0
 
@@ -829,20 +829,20 @@
 
     throw v0
 
-    .line 668
+    .line 715
     :cond_46
     :try_start_46
     invoke-virtual {v2, v0}, Ljava/util/ArrayDeque;->addLast(Ljava/lang/Object;)V
 
     goto :goto_16
 
-    .line 671
+    .line 718
     :cond_4a
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->q:Ljava/util/ArrayDeque;
 
     invoke-virtual {v0, v2}, Ljava/util/ArrayDeque;->addAll(Ljava/util/Collection;)Z
 
-    .line 672
+    .line 719
     if-lez v1, :cond_d
 
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->pump()V
@@ -856,7 +856,7 @@
     .registers 4
 
     .prologue
-    .line 677
+    .line 724
     monitor-enter p0
 
     :goto_1
@@ -865,7 +865,7 @@
 
     if-nez v0, :cond_f
 
-    .line 678
+    .line 725
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->q:Ljava/util/ArrayDeque;
 
     invoke-virtual {v0}, Ljava/util/ArrayDeque;->pollFirst()Ljava/lang/Object;
@@ -876,24 +876,24 @@
     :try_end_d
     .catchall {:try_start_1 .. :try_end_d} :catchall_20
 
-    .line 679
+    .line 726
     if-nez v0, :cond_11
 
-    .line 695
+    .line 742
     :cond_f
     :goto_f
     monitor-exit p0
 
     return-void
 
-    .line 680
+    .line 727
     :cond_11
     :try_start_11
     iget-object v1, v0, Lcom/isaigu/gymapp/bodytech/BtBridge$Item;->frame:[B
 
     if-nez v1, :cond_23
 
-    .line 681
+    .line 728
     iget-boolean v1, v0, Lcom/isaigu/gymapp/bodytech/BtBridge$Item;->endLoad:Z
 
     if-eqz v1, :cond_1c
@@ -902,7 +902,7 @@
 
     iput-boolean v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->loading:Z
 
-    .line 682
+    .line 729
     :cond_1c
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->done(Lcom/isaigu/gymapp/bodytech/BtBridge$Item;)V
     :try_end_1f
@@ -910,7 +910,7 @@
 
     goto :goto_1
 
-    .line 677
+    .line 724
     :catchall_20
     move-exception v0
 
@@ -918,19 +918,19 @@
 
     throw v0
 
-    .line 685
+    .line 732
     :cond_23
     const/4 v1, 0x1
 
     :try_start_24
     iput-boolean v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->busy:Z
 
-    .line 686
+    .line 733
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->inflight:Lcom/isaigu/gymapp/bodytech/BtBridge$Item;
     :try_end_28
     .catchall {:try_start_24 .. :try_end_28} :catchall_20
 
-    .line 688
+    .line 735
     :try_start_28
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->d:Lcom/clj/fastble/data/BleDevice;
 
@@ -945,15 +945,15 @@
 
     goto :goto_f
 
-    .line 689
+    .line 736
     :catch_32
     move-exception v0
 
-    .line 690
+    .line 737
     :try_start_33
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtBeep;->lost()V
 
-    .line 691
+    .line 738
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->fail(Lcom/clj/fastble/exception/BleException;)V
@@ -967,7 +967,7 @@
     .registers 2
 
     .prologue
-    .line 598
+    .line 645
     monitor-enter p0
 
     const/4 v0, 0x0
@@ -975,44 +975,44 @@
     :try_start_2
     iput-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->started:Z
 
-    .line 599
+    .line 646
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->writeFails:I
 
-    .line 600
+    .line 647
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->busy:Z
 
-    .line 601
+    .line 648
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->inflight:Lcom/isaigu/gymapp/bodytech/BtBridge$Item;
 
-    .line 602
+    .line 649
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->q:Ljava/util/ArrayDeque;
 
     invoke-virtual {v0}, Ljava/util/ArrayDeque;->clear()V
 
-    .line 603
+    .line 650
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->loading:Z
 
-    .line 604
+    .line 651
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;->tr:Lcom/isaigu/gymapp/bodytech/BtTranslator;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/BtTranslator;->forget()V
     :try_end_1a
     .catchall {:try_start_2 .. :try_end_1a} :catchall_1c
 
-    .line 605
+    .line 652
     monitor-exit p0
 
     return-void
 
-    .line 598
+    .line 645
     :catchall_1c
     move-exception v0
 

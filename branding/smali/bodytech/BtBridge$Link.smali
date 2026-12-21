@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 393
+    .line 440
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 394
+    .line 441
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtBridge$Link;->v:Lcom/isaigu/gymapp/bodytech/BtBridge$Dev;
 
-    .line 395
+    .line 442
     return-void
 .end method
 
@@ -42,7 +42,7 @@
     .registers 5
 
     .prologue
-    .line 400
+    .line 447
     :try_start_0
     invoke-static {}, Lcom/clj/fastble/BleManager;->getInstance()Lcom/clj/fastble/BleManager;
 
@@ -64,16 +64,16 @@
     :try_end_13
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_13} :catch_14
 
-    .line 404
+    .line 451
     :cond_13
     :goto_13
     return-void
 
-    .line 401
+    .line 448
     :catch_14
     move-exception v0
 
-    .line 402
+    .line 449
     const-string v1, "xems-bt"
 
     new-instance v2, Ljava/lang/StringBuilder;

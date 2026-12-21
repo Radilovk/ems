@@ -2058,6 +2058,7 @@ public final class DwScreen {
             try {
                 if (s.closed || s.d == null || !s.d.isShowing()) return;
                 s.updateSuit();
+                if (s.mac == null) BtBridge.seek(s.a);          // an approved suit switched on: it connects by itself
                 boolean changed = !(s.mac == null ? lastMac == null : s.mac.equals(lastMac)) || s.training != lastTraining;
                 lastMac = s.mac;
                 lastTraining = s.training;

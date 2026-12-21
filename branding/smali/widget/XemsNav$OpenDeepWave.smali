@@ -43,26 +43,42 @@
 
     .prologue
     .line 247
-    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->dwFixed()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_13
-
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsNav$OpenDeepWave;->a:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
 
     move-result v0
 
-    if-nez v0, :cond_13
+    if-eqz v0, :cond_9
+
+    .line 250
+    :cond_8
+    :goto_8
+    return-void
 
     .line 248
+    :cond_9
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->dwStudio()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_13
+
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->goClients()V
+
+    goto :goto_8
+
+    .line 249
+    :cond_13
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->dwOnly()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_8
+
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsNav$OpenDeepWave;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->open(Landroid/app/Activity;)V
 
-    .line 250
-    :cond_13
-    return-void
+    goto :goto_8
 .end method

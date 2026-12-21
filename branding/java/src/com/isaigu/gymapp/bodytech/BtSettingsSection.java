@@ -44,8 +44,8 @@ public final class BtSettingsSection {
 
         LinearLayout card = XemsUi.card(a);
         card.setTag(TAG);
-        card.addView(XemsUi.text(a, "Костюм bodytech", 22, XemsUi.TEXT, true));
-        TextView hint = XemsUi.text(a, "Само ако работиш с bodytech костюм: кой слайдер управлява кой канал.", 14,
+        card.addView(XemsUi.text(a, "Устройство bodytech", 22, XemsUi.TEXT, true));
+        TextView hint = XemsUi.text(a, "Само ако работиш с bodytech устройство: кой слайдер управлява кой канал.", 14,
                 XemsUi.MUTED, false);
         hint.setPadding(0, XemsUi.dp(a, 6), 0, XemsUi.dp(a, 12));
         card.addView(hint);

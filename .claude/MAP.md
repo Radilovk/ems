@@ -603,7 +603,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `XemsClientMatch.java` (55L, compile:music-sync*,xems-license) — Finding a client on the tablet list by e-mail, else by the phone's last 9 digits (profiles and dossiers).
 - `XemsClientSync.java` (435L, compile:music-sync,xems-local) — The clients' own profiles (filled in the studio's booking PWA) → the tablet's client list.
 - `XemsDossier.java` (491L, compile:music-sync*,xems-license) — The client dossier on the server (stage 1): the studio's client list is kept on the licence server, one record per pers…
-- `XemsDwMode.java` (76L, compile:music-sync,xems-license) — Deep Wave on this tablet (owner, 1.1.681 — docs/xems-deep-wave.md §Deep Wave per tablet): set per tablet in the admin's…
+- `XemsDwMode.java` (103L, compile:music-sync,xems-license) — Deep Wave on this tablet (owner, 1.1.681 — docs/xems-deep-wave.md §Deep Wave per tablet): set per tablet in the admin's…
 - `XemsExercisePage.java` (134L, compile:music-sync*) — Settings → "Каталог с упражнения": the server's exercise selector (/admin/exercises) full screen inside the app, withou…
 - `XemsFullscreen.java` (109L, compile:music-sync*) — Full screen: status and navigation bars hidden; a swipe from the edge shows them for a moment ("sticky immersive"), the…
 - `XemsGuard.java` (117L, compile:music-sync*) — Safety net for XEMS add-on code called from the app (hooks, handlers, drawing).
@@ -617,8 +617,8 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `XemsLocalAvatar.java` (1084L, compile:xems-local) — Client photo: picked from the gallery, cropped square, 320 px JPEG in the app's files (files/avatars).
 - `XemsLocalConsent.java` (499L, compile:xems-local) — The client's informed consent and declaration, signed with a finger on the tablet (owner, 1.1.530 — docs/xems-consent.m…
 - `XemsLocalGate.java` (220L, compile:xems-local) — Hidden doors of the tablet build.
-- `XemsLocalSection.java` (376L, compile:xems-local) — Settings card "Tablet and data": the mode (admin setup / user), the profile key, the suits, the arms channel (the arms …
-- `XemsLocalStore.java` (1218L, compile:xems-local) — Local-only data layer: users, programs, training history and suits stay on the tablet.
+- `XemsLocalSection.java` (447L, compile:xems-local) — Settings card "Tablet and data": the mode (admin setup / user), the profile key, the suits, the arms channel (the arms …
+- `XemsLocalStore.java` (1232L, compile:xems-local) — Local-only data layer: users, programs, training history and suits stay on the tablet.
 - `XemsLocalUserForm.java` (1046L, compile:xems-local) — New / edit client form — one screen, mostly taps: name, sex, age / height / weight wheels, phone; goal, fitness and con…
 - `XemsModuleInfo.java` (599L, compile:music-sync*) — The "i" of every XEMS module: what it is, what it gives (value first), how to work with it.
 - `XemsNav.java` (1660L, compile:music-sync*) — Main navigation (v1.1.64).
@@ -1285,7 +1285,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L11 ## Текст (bg)
   - L25 ## Защо така (правни бележки — не е правен съвет; препоръчва се преглед от юрист)
 
-`docs/xems-deep-wave.md` (365L)
+`docs/xems-deep-wave.md` (373L)
   - L1 # Deep Wave — passive Aussie-current procedures on the bodytech suit
   - L12 ## Files
   - L22 ## The suit's limits (they shape the design)
@@ -1310,6 +1310,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L322 ### 1.1.680 — anthracite zones with the focus board's relief
   - L329 ## Deep Wave per tablet (owner, 1.1.681)
   - L357 ## Left / right legs and calves (owner, 1.1.682)
+  - L366 ### Set on the tablet, suits allowed by themselves (owner, 1.1.683)
 
 `docs/xems-ems-physiology.md` (269L)
   - L1 # EMS physiology — the knowledge the algorithms stand on

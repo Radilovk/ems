@@ -16,6 +16,9 @@ import android.os.Looper;
  * suit, and Deep Wave comes back by itself when the suit is connected.</li>
  * </ul>
  * {@link #service}: the owner held the Deep Wave logo 5 s — the whole app until it restarts (setup, settings).
+ * <p>Set from either side (owner, 1.1.683): the admin's Таблети or the tablet's own Settings → «Таблет и данни»
+ * ({@link #set}). The last change wins: a refresh changes the mode only when the server's value itself changed.
+ * On an {@link #ONLY} tablet every suit connected is paired at once (XemsLocalStore) — no MAC on the server.
  */
 public final class XemsDwMode {
     public static final int OFF = 0, MENU = 1, ONLY = 2;
@@ -59,6 +62,30 @@ public final class XemsDwMode {
             m = OFF;
         }
         if (m != MENU && m != ONLY) m = OFF;
+        int srv;
+        try {
+            srv = prefs(c).getInt("srv", -1);
+            if (m == srv) return;                   // the server's value is the same: a choice on the tablet stays
+            prefs(c).edit().putInt("srv", m).apply();
+        } catch (Throwable ignored) {
+            return;
+        }
+        apply(c, m);
+    }
+
+    /** The tablet's own choice (Settings → «Таблет и данни»). */
+    public static void set(Context c, int m) {
+        if (m != MENU && m != ONLY) m = OFF;
+        try {
+            // never heard from the server yet: its value is the default (Deep Wave hidden) — the first refresh must
+            // not take the tablet's choice back
+            if (prefs(c).getInt("srv", -1) < 0) prefs(c).edit().putInt("srv", OFF).apply();
+        } catch (Throwable ignored) {
+        }
+        apply(c, m);
+    }
+
+    private static void apply(Context c, int m) {
         if (m == mode(c)) return;
         cached = m;
         try {

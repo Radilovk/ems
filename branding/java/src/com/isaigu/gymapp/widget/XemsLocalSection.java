@@ -128,6 +128,30 @@ public final class XemsLocalSection {
         }
         card.addView(row, matchWrap(a, 0));
 
+        if (setup || XemsDwMode.visible(a)) {
+            // Deep Wave on this tablet, one tap (owner, 1.1.683): the studio's Deep Wave tablet is set here, and every
+            // suit it connects is allowed at once — nothing to do on the server
+            card.addView(text(a, "Deep Wave на този таблет", 15, true), matchWrap(a, 16));
+            int cur = XemsDwMode.mode(a);
+            TextView dwInfo = text(a, cur == XemsDwMode.ONLY
+                    ? "Таблетът отваря направо Deep Wave. Всеки костюм, който свържеш, се разрешава веднага."
+                    : cur == XemsDwMode.MENU ? "Deep Wave е в менюто, до другите режими."
+                    : "Deep Wave не се показва.", 12, false);
+            dwInfo.setTextColor(0xFFB0B0B0);
+            card.addView(dwInfo, matchWrap(a, 2));
+            LinearLayout dw = new LinearLayout(a);
+            dw.setOrientation(LinearLayout.HORIZONTAL);
+            String[] names = {"Без Deep Wave", "В менюто", "Само Deep Wave"};
+            for (int m = XemsDwMode.OFF; m <= XemsDwMode.ONLY; m++) {
+                Button b = button(a, (m == cur ? "✓  " : "") + names[m], m == cur ? 0xFF00ACC1 : 0xFF424242);
+                b.setOnClickListener(new DwPick(a, root, m));
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                if (m > 0) lp.leftMargin = dp(a, 8);
+                dw.addView(b, lp);
+            }
+            card.addView(dw, matchWrap(a, 8));
+        }
+
         {
             // Arms and calves: how strong they are next to every other channel (owner, 2026-11-26). Right = the same.
             card.addView(text(a, tr("Ръце и прасци — сила спрямо другите канали", "Arms and calves — strength next to the other channels"),
@@ -174,6 +198,53 @@ public final class XemsLocalSection {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         cardLp.topMargin = dp(a, 16);
         parent.addView(card, cardLp);
+    }
+
+    /** One of the three Deep Wave choices: kept, the bar rebuilt (XemsDwMode.onChange), the card redrawn. */
+    static final class DwPick implements View.OnClickListener {
+        private final Activity a;
+        private final View root;
+        private final int mode;
+
+        DwPick(Activity a, View root, int mode) {
+            this.a = a;
+            this.root = root;
+            this.mode = mode;
+        }
+
+        @Override
+        public void onClick(View v) {
+            if (mode != XemsDwMode.ONLY || XemsDwMode.mode(a) == XemsDwMode.ONLY) {
+                XemsDwMode.set(a, mode);
+                build(a, root);
+                return;
+            }
+            // one question, then everything: the setup ends (if open) and Deep Wave opens
+            new AlertDialog.Builder(a)
+                    .setTitle("Таблет само за Deep Wave?")
+                    .setMessage("Отваря се направо Deep Wave, другите режими се скриват. Костюмът, който свържеш, "
+                            + "се разрешава сам. Целият таблет — със задържане на логото Deep Wave 5 секунди.")
+                    .setPositiveButton("Да", new DwOnly(a, root))
+                    .setNegativeButton("Отказ", null)
+                    .show();
+        }
+    }
+
+    static final class DwOnly implements DialogInterface.OnClickListener {
+        private final Activity a;
+        private final View root;
+
+        DwOnly(Activity a, View root) {
+            this.a = a;
+            this.root = root;
+        }
+
+        @Override
+        public void onClick(DialogInterface d, int which) {
+            if (XemsLocalStore.isAdminSession()) XemsLocalStore.finishSetup();
+            XemsDwMode.set(a, XemsDwMode.ONLY);
+            attach(a, root);
+        }
     }
 
     static final class CheckUpdate implements View.OnClickListener {

@@ -84,6 +84,20 @@ public final class XemsLocalStore {
         return !isAdminSession();
     }
 
+    /**
+     * Any suit found may be paired: the admin's setup, or the studio's Deep Wave tablet (owner, 1.1.683 — set on the
+     * tablet, the suit it connects is allowed at once, nothing on the server).
+     */
+    static boolean pairsAny() {
+        if (isAdminSession()) return true;
+        try {
+            Context ctx = getAppContext();
+            return ctx != null && XemsDwMode.mode(ctx) == XemsDwMode.ONLY;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     /** Ends the admin setup: the customer's profile with the allowed suits only. */
     public static void finishSetup() {
         XemsLicense.finishSetup();
@@ -375,7 +389,7 @@ public final class XemsLocalStore {
             if (adapter == null || TextUtils.isEmpty(mac) || TextUtils.isEmpty(sign)) {
                 return;
             }
-            if (!isAdminSession() && !isAllowed(getAppContext(), mac)) {
+            if (!pairsAny() && !isAllowed(getAppContext(), mac)) {
                 return;
             }
             MAIN.post(new Runnable() {
@@ -499,7 +513,7 @@ public final class XemsLocalStore {
             if (ctx == null || TextUtils.isEmpty(mac)) {
                 return;
             }
-            if (isAdminSession()) {
+            if (pairsAny()) {
                 Set<String> macs = getPairedMacs(ctx);
                 if (macs.add(macKey(mac))) {
                     savePairedMacs(ctx, macs);

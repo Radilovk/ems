@@ -362,3 +362,11 @@ Programs: lift / smooth = the legs (calves allowed), core = abdomen + legs (+ ca
 shape = all, men = abdomen. Older data: a 4-value session line (abdomen, glutes, thighs, calves) is read as abdomen,
 legs = max(glutes, thighs), calves; the per-kind remembered levels moved to the key `lv2:` (the old ones belonged to
 other pads — every zone starts again from the kind's first level).
+
+### Set on the tablet, suits allowed by themselves (owner, 1.1.683)
+
+No server step needed: Settings → «Таблет и данни» → **Deep Wave на този таблет**: Без Deep Wave · В менюто · Само
+Deep Wave (shown in the admin setup, or once Deep Wave is on). «Само Deep Wave» asks once, ends the setup if open and
+opens Deep Wave. On a «Само Deep Wave» tablet every suit found is shown and the one connected is paired at once
+(`XemsLocalStore.pairsAny`) — no MAC on the server. The admin's Таблети still works: the last change wins (a refresh
+changes the mode only when the server's value itself changed; `XemsDwMode` keeps it as `srv`). Sim: `SimDwChoice`.

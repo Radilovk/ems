@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 183
+    .line 254
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 184
+    .line 255
     iput-object p1, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$CheckUpdate;->a:Landroid/app/Activity;
 
-    .line 185
+    .line 256
     iput-object p2, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$CheckUpdate;->status:Landroid/widget/TextView;
 
-    .line 186
+    .line 257
     return-void
 .end method
 
@@ -47,13 +47,13 @@
     .registers 4
 
     .prologue
-    .line 190
+    .line 261
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$CheckUpdate;->a:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$CheckUpdate;->status:Landroid/widget/TextView;
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->manualCheck(Landroid/app/Activity;Landroid/widget/TextView;)V
 
-    .line 191
+    .line 262
     return-void
 .end method

@@ -47,4 +47,5 @@ public class SimDwKiosk {
         Ui.shot(Ui.root(a), "kiosk-3-service");
         System.out.println("SIM service open=" + (DwScreen.running()) + " only=" + com.isaigu.gymapp.widget.XemsDwMode.only(a));
     }
+
 }

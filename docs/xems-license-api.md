@@ -134,7 +134,7 @@ POST {server}/v1/profile/find       (приложението на клиент�
 POST {server}/v1/inbox              (таблет: {"token","device_id","since"}; само подпис + възраст на жетона)
 200 {"ok":true,"items":[{"k":"…","t":<unix>,"p":{…}}],"more":false}
   ← с "activity":{"since":<unix>} в заявката: и активността от телефоните (3 дни), по-нова от курсора:
-    "activity":[{"ek","pk","day":"YYYY-MM-DD","t":<unix>,"checkin":<unix|0>,"a":{steps,steps7,kcal,sleep,rhr,rhr14,
+    "activity":[{"ek","pk","day":"YYYY-MM-DD","t":<unix>,"checkin":<unix|0>,"a":{steps,steps1,steps7,kcal,sleep,sleep1,rhr,rhr14,
     hrv,hrv14,weight,workouts:[{type,min,kcal,end}]},"hints":["t_sleep","t_active","t_stress"]}]
     (`hints` = предложение за „Как е днес“, `activity.js` `todayHints`; треньорът решава). Стар таблет без курсора — без полето.
     `{"ek","pk","t","forget":true}` = клиентът спря / изтри данните: таблетът маха своето копие.

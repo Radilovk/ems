@@ -1352,9 +1352,9 @@
 
     sget v5, Lcom/isaigu/gymapp/widget/XemsUi;->ACCENT:I
 
-    const-string v6, "\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0442\u0435 24 \u0447\u0430\u0441\u0430"
+    const-string v6, "\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0442\u0435 48 \u0447\u0430\u0441\u0430"
 
-    const-string v7, "The last 24 hours"
+    const-string v7, "The last 48 hours"
 
     invoke-static {v6, v7}, Lcom/isaigu/gymapp/wearable/ClientRow;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 

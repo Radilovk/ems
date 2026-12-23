@@ -31,7 +31,11 @@
 
 .field public sleep:D
 
+.field public sleep1:D
+
 .field public steps:I
+
+.field public steps1:I
 
 .field public steps7:I
 
@@ -49,23 +53,29 @@
 
 # direct methods
 .method public constructor <init>()V
-    .registers 3
+    .registers 4
 
     .prologue
-    .line 25
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    const/4 v2, -0x1
 
-    .line 30
     const-wide/high16 v0, 0x7ff8000000000000L    # Double.NaN
 
+    .line 27
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 32
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->sleep:D
 
+    .line 34
+    iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->sleep1:D
+
     .line 35
-    const/4 v0, -0x1
+    iput v2, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps1:I
 
-    iput v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps:I
+    .line 40
+    iput v2, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps:I
 
-    .line 38
+    .line 43
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V

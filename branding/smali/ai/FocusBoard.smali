@@ -2264,9 +2264,9 @@
     invoke-virtual {v8, v0}, Landroid/widget/TextView;->setAlpha(F)V
 
     .line 2023
-    const-string v0, "\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0442\u0435 24 \u0447\u0430\u0441\u0430"
+    const-string v0, "\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0442\u0435 48 \u0447\u0430\u0441\u0430"
 
-    const-string v1, "The last 24 hours"
+    const-string v1, "The last 48 hours"
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/ai/AiText;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 

@@ -1,11 +1,12 @@
-# The last 24 hours of a client ("Последните 24 часа")
+# The last 48 hours of a client ("Последните 48 часа")
 
-Owner, 2026-12-23: an icon at the client that shows, in one glance, what the last 24 hours say — five dots, a colour and
+Owner, 2026-12-23: an icon at the client that shows, in one glance, what the last 48 hours say — five dots, a colour and
 one word per indicator — and a button that eases the impulse for the day, each parameter by choice. **The system never
 sets the strength**: it is the trainer's / the client's, by what they feel now.
+48 and not 24: the muscles still carry a training of the day before yesterday; the second day back counts less.
 
 ## Where
-- Client list row: the phone icon after the scale (`ClientRow`; dimmed while the phone has sent nothing for 24 h).
+- Client list row: the phone icon after the scale (`ClientRow`; dimmed while the phone has sent nothing for 48 h).
 - Training screen: in the client's chip (`FocusBoard.clientChip`), coloured by the day's level.
 - Both open `wearable/DayScreen`: left the levels, right the impulse.
 
@@ -16,10 +17,10 @@ Only what is clear. No value, an impossible value, or no usual level of this cli
 |---|---|---|
 | Recovery (HRV) | the client's 14-day norm is known, 0.3–2 × it | ≥ 95 % · ≥ 88 % · > 80 % · ≥ 65 % · less |
 | Resting pulse | norm known, within ± 25 | up to +1 · +3 · +5 · +9 · more |
-| Sleep | 3–14 h (less = the tracking broke off), today's summary | ≥ 7 · 6¼ · 5½ · 4½ h · less |
-| EMS training | recorded here (≥ 5 min) in the last 24 h | 2 from 12 h on, 1 before |
-| Other training | a workout in the last 24 h (none recorded ≠ did not train) | minutes × kind (light 0.4, usual 1, hard 1.4): < 15 · 30 · 60 · 100 · more |
-| Steps | the 7-day average is known | ≤ 1.1 · 1.4 · 1.8 · 2.5 × usual; under 6 000 always 5, under 9 000 at least 4 |
+| Sleep | 3–14 h (less = the tracking broke off), today's summary | ≥ 7 · 6¼ · 5½ · 4½ h · less; one lower when the night before was under 5½ h too |
+| EMS training | recorded here (≥ 5 min) in the last 48 h | 3 from 24 h on, 2 from 12 h, 1 before |
+| Other training | a workout in the last 48 h (none recorded ≠ did not train; one that ends with the EMS is the EMS on the watch) | the second day back × 0.5 (hard × 0.7); minutes × kind (light 0.4, usual 1, hard 1.4): < 15 · 30 · 60 · 100 · more |
+| Steps | the 7-day average is known | ≤ 1.1 · 1.4 · 1.8 · 2.5 × usual; under 6 000 always 5, under 9 000 at least 4; yesterday's count one step milder (before a morning hour they are the ones that speak) |
 
 Calories and weight are not shown: without a norm they say nothing about today. The thresholds are practical, not a
 medical measure.

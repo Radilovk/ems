@@ -49,7 +49,7 @@ public final class XemsIcon extends Drawable {
     public static final int BEAT = 22;
     /** Deep Wave: two arcs in front of a deep wave (the logo's mark). */
     public static final int WAVE = 23;
-    /** The last 24 hours of the client (DayScreen): a phone with a heartbeat. */
+    /** The last 48 hours of the client (DayScreen): a phone with a heartbeat. */
     public static final int DAY = 24;
     public static final int MOON = 25;
     public static final int HEART = 26;

@@ -38,19 +38,19 @@
     .registers 4
 
     .prologue
-    .line 518
+    .line 531
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 519
+    .line 532
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Tap;->s:Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;
 
-    .line 520
+    .line 533
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Tap;->it:Lcom/isaigu/gymapp/train/model/TrainItem;
 
-    .line 521
+    .line 534
     iput p3, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Tap;->what:I
 
-    .line 522
+    .line 535
     return-void
 .end method
 
@@ -60,10 +60,10 @@
     .registers 5
 
     .prologue
-    .line 526
+    .line 539
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 528
+    .line 541
     :try_start_3
     iget v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Tap;->what:I
 
@@ -71,7 +71,7 @@
 
     if-ne v0, v1, :cond_19
 
-    .line 529
+    .line 542
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Tap;->s:Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
@@ -84,17 +84,17 @@
     :try_end_13
     .catch Ljava/lang/Throwable; {:try_start_3 .. :try_end_13} :catch_2b
 
-    .line 541
+    .line 554
     :goto_13
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Tap;->s:Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->rebuild()V
 
-    .line 542
+    .line 555
     :goto_18
     return-void
 
-    .line 530
+    .line 543
     :cond_19
     :try_start_19
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Tap;->it:Lcom/isaigu/gymapp/train/model/TrainItem;
@@ -109,7 +109,7 @@
 
     if-eq v0, v1, :cond_32
 
-    .line 531
+    .line 544
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Tap;->s:Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->rebuild()V
@@ -118,18 +118,18 @@
 
     goto :goto_18
 
-    .line 538
+    .line 551
     :catch_2b
     move-exception v0
 
-    .line 539
+    .line 552
     const-string v1, "DayScreen.tap"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto :goto_13
 
-    .line 533
+    .line 546
     :cond_32
     :try_start_32
     iget v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Tap;->what:I
@@ -138,14 +138,14 @@
 
     if-ne v0, v1, :cond_3d
 
-    .line 534
+    .line 547
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Tap;->it:Lcom/isaigu/gymapp/train/model/TrainItem;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/DayAdapt;->undo(Lcom/isaigu/gymapp/train/model/TrainItem;)V
 
     goto :goto_13
 
-    .line 536
+    .line 549
     :cond_3d
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Tap;->it:Lcom/isaigu/gymapp/train/model/TrainItem;
 

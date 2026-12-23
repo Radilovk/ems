@@ -27,9 +27,12 @@ describe('todayHints — "Как е днес" for the trainer to confirm', () =>
   it('short sleep → t_sleep', () => {
     assert.deepEqual(todayHints({ sleep: 5.5 }, NOW), ['t_sleep']);
   });
-  it('a 30+ min training in the 24 h before, or 12 000+ steps → t_active', () => {
+  it('a 30+ min training in 24 h, 60+ min in 48 h, or a lot of steps → t_active', () => {
     assert.deepEqual(todayHints({ workouts: [{ type: 'running', min: 45, end: NOW - 6 * 3600e3 }] }, NOW), ['t_active']);
     assert.deepEqual(todayHints({ workouts: [{ type: 'running', min: 45, end: NOW - 30 * 3600e3 }] }, NOW), []);
+    assert.deepEqual(todayHints({ workouts: [{ type: 'running', min: 75, end: NOW - 30 * 3600e3 }] }, NOW), ['t_active']);
+    assert.deepEqual(todayHints({ workouts: [{ type: 'running', min: 75, end: NOW - 50 * 3600e3 }] }, NOW), []);
+    assert.deepEqual(todayHints({ steps: 900, steps1: 16000 }, NOW), ['t_active']);
     assert.deepEqual(todayHints({ workouts: [{ type: 'yoga', min: 20, end: NOW - 2 * 3600e3 }] }, NOW), []);
     assert.deepEqual(todayHints({ steps: 12500 }, NOW), ['t_active']);
   });

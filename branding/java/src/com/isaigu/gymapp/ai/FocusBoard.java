@@ -2010,7 +2010,7 @@ public final class FocusBoard {
             LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(XemsUi.dp(c, 30), XemsUi.dp(c, 34));
             ml.leftMargin = XemsUi.dp(c, 4);
             chip.addView(more, ml);
-            // the last 24 hours of the client: how rested, and the impulse eased for the day (DayScreen)
+            // the last 48 hours of the client: how rested, and the impulse eased for the day (DayScreen)
             TextView day = XemsUi.text(c, "", 14, XemsUi.TEXT, true);
             int dc = com.isaigu.gymapp.wearable.DayScreen.color(c, it);
             com.isaigu.gymapp.widget.XemsIcon di = new com.isaigu.gymapp.widget.XemsIcon(
@@ -2020,7 +2020,7 @@ public final class FocusBoard {
             GradientDrawable disc = XemsUi.rounded(dc != 0 ? XemsUi.CARD : 0, XemsUi.dp(c, 17), 0, 0);
             day.setBackgroundDrawable(new android.graphics.drawable.LayerDrawable(new Drawable[] {disc, dd}));
             day.setAlpha(dc != 0 ? 1f : 0.6f);
-            day.setContentDescription(AiText.t("Последните 24 часа", "The last 24 hours"));
+            day.setContentDescription(AiText.t("Последните 48 часа", "The last 48 hours"));
             day.setOnClickListener(new DayClick(it));
             XemsUi.pressable(day);
             LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(XemsUi.dp(c, 36), XemsUi.dp(c, 34));

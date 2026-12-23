@@ -125,8 +125,8 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/compile-wearable-java.sh` (347L, build:L118[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile the wearable bridge + band UI, the Smart Session and the automatic mode (ai package) from Java to smali.
 - `scripts/compile-xems-license-java.sh` (63L, build:L80[SKIP_JAVA_RECOMPILE]) — Compile XemsLicense*.java to branding/smali/widget/
 - `scripts/compile-xems-local-java.sh` (86L, build:L128[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile XemsLocal*.java to branding/smali/widget/
-- `scripts/day-sim/DaySim.java` (84L) — wearable/DayCore: what is shown, the levels, and the easing (never harder, never a strength).
-- `scripts/day-sim/run.sh` (8L) — Offline test of wearable/DayCore ("Последните 24 часа": levels and the day's easing) on the JVM.
+- `scripts/day-sim/DaySim.java` (102L) — wearable/DayCore: what is shown, the levels, and the easing (never harder, never a strength).
+- `scripts/day-sim/run.sh` (8L) — Offline test of wearable/DayCore ("Последните 48 часа": levels and the day's easing) on the JVM.
 - `scripts/design-apply.sh` (96L) — Sync studio → validate → apply train design → optional APK build
 - `scripts/design_config_schema.py` (116L) — Safe bounds and validation for branding/design-config.yaml.
 - `scripts/exercise-line-width.py` (208L) — Even line weight for the exercise figures. Some frames of the source drawings (mostly the middle one) are traced with m…
@@ -423,8 +423,8 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `ClientRow.java` (563L, compile:music-sync*,wearable) — One row of the client list (Потребители), made for the trainer's glance: photo, the two names, the goal, then compact i…
 - `ClientSort.java` (830L, compile:music-sync*,wearable) — Order and filters of the client lists — the Потребители tab and the client / program / device picker.
 - `DayAdapt.java` (239L, compile:music-sync*,wearable) — The day's easing of one client's impulse (DayScreen): pause, frequency, soft rise, impulse length — for this visit only.
-- `DayCore.java` (185L, compile:music-sync*,wearable) — "Последните 24 часа" (owner, 2026-12-23): what the client's phone and the last EMS training say, each on a scale of 1–5…
-- `DayScreen.java` (545L, compile:music-sync*,wearable) — "Последните 24 часа" (owner, 2026-12-23): one tap at the client — every known indicator on five dots with one word, and…
+- `DayCore.java` (216L, compile:music-sync*,wearable) — "Последните 48 часа" (owner, 2026-12-23): what the client's phone and the last EMS training say, each on a scale of 1–5…
+- `DayScreen.java` (558L, compile:music-sync*,wearable) — "Последните 48 часа" (owner, 2026-12-23): one tap at the client — every known indicator on five dots with one word, and…
 - `DoubleImpulse.java` (1437L, compile:music-sync*,wearable) — The row's yellow double-impulse button (owner, 1.1.383 — in the place of the diskette; the row's settings are saved fro…
 - `EmsBleCoexist.java` (39L, compile:music-sync*,wearable) — Pause EMS suit BLE scan while the band HR session is active (same radio).
 - `HrChartView.java` (298L, compile:music-sync*,wearable) — Live HR chart: faint zone bands, the HR line in zone colours with a soft fill, the rest / limit / ceiling lines, a puls…
@@ -672,7 +672,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `band-app/scripts/setup-emulator.mjs` (36L) — Create a Vela VVD sized like Band 10 (212×520 logical).
 
 ## server (Cloudflare Worker license server)
-- `server/src/activity.js` (60L) — The phone's activity before a training (the studio's booking app, XB-Studio: Health Connect, only after the client says…
+- `server/src/activity.js` (62L) — The phone's activity before a training (the studio's booking app, XB-Studio: Health Connect, only after the client says…
 - `server/src/admin.js` (858L) — admin panel HTML/JS (licenses, suits/MAC, APK releases)
 - `server/src/aibrief.js` (425L) — The AI layer over the training algorithm (docs/xems-ai-brief.md): the trainer's free text (or speech) about a client
 - `server/src/aicoach.js` (549L) — The AI coach of the Smart Session (owner, 1.1.535 — docs/xems-ai-coach.md): a short dialogue with the trainer /
@@ -704,7 +704,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `server/src/vrlog.js` (69L) — The VR game's leg recordings (owner 2026-11-10: "the legs in the game are bad — record, find the cause"): the game
 - `server/src/vrusage.js` (138L) — VR headsets' use (docs/xems-usage-log.md §VR): the XEMS VR report agent on the headset (vr-report/) reads the
 - `server/src/wiemsapp.js` (80L) — "1.21 22" → {name, code}; null when it is not that.
-- `server/test/activity.test.js` (53L) — 
+- `server/test/activity.test.js` (56L) — 
 - `server/test/aibrief.test.js` (129L) — 
 - `server/test/aicoach.test.js` (346L) — 
 - `server/test/bodyreport.test.js` (48L) — 
@@ -1294,11 +1294,11 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L11 ## Текст (bg)
   - L25 ## Защо така (правни бележки — не е правен съвет; препоръчва се преглед от юрист)
 
-`docs/xems-day.md` (46L)
-  - L1 # The last 24 hours of a client ("Последните 24 часа")
-  - L7 ## Where
-  - L12 ## What is shown (`wearable/DayCore`, pure Java, no AI)
-  - L30 ## The easing (`DayCore.adapt`, `wearable/DayAdapt`)
+`docs/xems-day.md` (47L)
+  - L1 # The last 48 hours of a client ("Последните 48 часа")
+  - L8 ## Where
+  - L13 ## What is shown (`wearable/DayCore`, pure Java, no AI)
+  - L31 ## The easing (`DayCore.adapt`, `wearable/DayAdapt`)
 
 `docs/xems-deep-wave.md` (407L)
   - L1 # Deep Wave — passive Aussie-current procedures on the bodytech suit

@@ -123,8 +123,8 @@ public final class XemsPhoneActivity {
     }
 
     /**
-     * The newest summary of this client from the last 24 h as it came ({t, day, a: {…}}), whichever day it is of, or null
-     * — the last-24-hours window (wearable/DayScreen) judges it itself.
+     * The newest summary of this client from the last 48 h as it came ({t, day, a: {…}}), whichever day it is of, or null
+     * — the last-48-hours window (wearable/DayScreen) judges it itself.
      */
     public static JSONObject last(Context c, String email, String phone) {
         if (c == null) {
@@ -142,7 +142,7 @@ public final class XemsPhoneActivity {
                     v = s;
                 }
             }
-            if (v == null || System.currentTimeMillis() / 1000L - tOf(v) > 86400L) {
+            if (v == null || System.currentTimeMillis() / 1000L - tOf(v) > 2 * 86400L) {
                 return null;
             }
             JSONObject o = new JSONObject(v);
@@ -196,12 +196,12 @@ public final class XemsPhoneActivity {
         int min = 0;
         for (int i = 0; ws != null && i < ws.length(); i++) {
             JSONObject w = ws.optJSONObject(i);
-            if (w != null && atMs - w.optLong("end") < 86400000L) {
+            if (w != null && atMs - w.optLong("end") < 2 * 86400000L) {
                 min += w.optInt("min", 0);
             }
         }
         if (min > 0) {
-            add(b, XemsLang.tr("тренировка ", "workout ") + min + XemsLang.tr(" мин", " min"));
+            add(b, XemsLang.tr("тренировка ", "workout ") + min + XemsLang.tr(" мин за 48 ч", " min in 48 h"));
         }
         if (b.length() == 0) {
             return "";

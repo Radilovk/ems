@@ -839,7 +839,7 @@
 
     sub-long/2addr v4, v6
 
-    const-wide/32 v6, 0x15180
+    const-wide/32 v6, 0x2a300
 
     cmp-long v1, v4, v6
 
@@ -1212,7 +1212,7 @@
 
     sub-long v6, p1, v6
 
-    const-wide/32 v8, 0x5265c00
+    const-wide/32 v8, 0xa4cb800
 
     cmp-long v6, v6, v8
 
@@ -1270,9 +1270,9 @@
 
     move-result-object v0
 
-    const-string v1, " \u043c\u0438\u043d"
+    const-string v1, " \u043c\u0438\u043d \u0437\u0430 48 \u0447"
 
-    const-string v4, " min"
+    const-string v4, " min in 48 h"
 
     invoke-static {v1, v4}, Lcom/isaigu/gymapp/widget/XemsLang;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 

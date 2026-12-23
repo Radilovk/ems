@@ -13,7 +13,7 @@ import org.robolectric.annotation.GraphicsMode;
 import java.util.List;
 
 /**
- * "Последните 24 часа" (owner, 2026-12-23): the icon at the client → five dots per known indicator; the impulse eased by
+ * "Последните 48 часа" (owner, 2026-12-23): the icon at the client → five dots per known indicator; the impulse eased by
  * choice, never the strength; put back by one tap; another client on the suit does not inherit it.
  */
 @RunWith(RobolectricTestRunner.class)
@@ -53,7 +53,7 @@ public class SimDay {
     static View top() {
         List<View> w = Ui.windows();
         for (int i = w.size() - 1; i >= 0; i--) {
-            if (!Ui.find(w.get(i), "Последните 24 часа").isEmpty()) {
+            if (!Ui.find(w.get(i), "Последните 48 часа").isEmpty()) {
                 return w.get(i);
             }
         }
@@ -81,8 +81,8 @@ public class SimDay {
         Object u = user(901, "Мария Петрова", "maria@example.com");
         data.getClass().getField("trainUser").set(data, u);
         long now = System.currentTimeMillis();
-        phone(a, "maria@example.com", "{\"sleep\":5.2,\"rhr\":63,\"rhr14\":56,\"hrv\":38,\"hrv14\":50,\"steps\":12400,"
-                + "\"steps7\":7800,\"workouts\":[{\"type\":\"running\",\"min\":45,\"end\":" + (now - 15 * 3600000L) + "}]}");
+        phone(a, "maria@example.com", "{\"sleep\":5.2,\"sleep1\":6.1,\"steps1\":9300,\"rhr\":63,\"rhr14\":56,\"hrv\":38,\"hrv14\":50,\"steps\":12400,"
+                + "\"steps7\":7800,\"workouts\":[{\"type\":\"running\",\"min\":45,\"end\":" + (now - 30 * 3600000L) + "}]}");
         java.lang.reflect.Field cf = Class.forName(P + "wearable.DayScreen").getDeclaredField("COLORS");
         cf.setAccessible(true);
         ((java.util.Map<?, ?>) cf.get(null)).clear();
@@ -95,7 +95,7 @@ public class SimDay {
         Ui.idle(600);
         Ui.shot(Ui.root(a), theme + "_board");
         List<View> icon = new java.util.ArrayList<View>();
-        Ui.root(a).findViewsWithText((java.util.ArrayList<View>) icon, "Последните 24 часа",
+        Ui.root(a).findViewsWithText((java.util.ArrayList<View>) icon, "Последните 48 часа",
                 View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
         Assert.assertEquals("one icon at the client", 1, icon.size());
         String was = vals(b), pow = power(b);

@@ -93,7 +93,7 @@ Agent-facing files are in English on purpose (≈2–3× fewer tokens than Cyril
 | Absolute limits of every mode (pause from Hz, 2nd impulse ≤ 10 Hz, 60+ ≤ 85 Hz) | `docs/xems-safety-limits.md` |
 | Client list rows, search keyboard, quick start | `docs/xems-client-list.md` |
 | Training screen focus layout (one client, body figure, rings) | `docs/xems-focus-board.md` |
-| The last 24 hours of a client (phone data on five dots), the impulse eased for the day — never the strength | `docs/xems-day.md` |
+| The last 48 hours of a client (phone data on five dots), the impulse eased for the day — never the strength | `docs/xems-day.md` |
 | Client ↔ tablet ↔ server sync, CF costs | `docs/xems-client-sync.md` |
 | Suit BT drop → row waits and reconnects | `docs/xems-suit-reconnect.md` |
 | Body-composition scale (Lescale P1, direct BLE, WLA25) | `docs/xems-scale.md` |

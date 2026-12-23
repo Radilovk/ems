@@ -38,6 +38,8 @@
 
 .field static final WEIGHT:[I
 
+.field static final WINDOW_MS:J = 0xa4cb800L
+
 .field public static final WORKOUT:I = 0x4
 
 
@@ -46,7 +48,7 @@
     .registers 1
 
     .prologue
-    .line 19
+    .line 20
     const/4 v0, 0x6
 
     new-array v0, v0, [I
@@ -74,7 +76,7 @@
     .registers 1
 
     .prologue
-    .line 22
+    .line 24
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -94,7 +96,7 @@
 
     const/4 v2, 0x1
 
-    .line 164
+    .line 195
     new-array v3, v10, [I
 
     aput p1, v3, v6
@@ -105,7 +107,7 @@
 
     aput p4, v3, v5
 
-    .line 165
+    .line 196
     if-eqz p0, :cond_1d
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$Out;->lines:Ljava/util/List;
@@ -123,17 +125,17 @@
     :cond_1d
     move-object v0, v3
 
-    .line 182
+    .line 213
     :goto_1e
     return-object v0
 
-    .line 168
+    .line 199
     :cond_1f
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/DayCore$Out;->lowest()I
 
     move-result v0
 
-    .line 170
+    .line 201
     iget v4, p0, Lcom/isaigu/gymapp/wearable/DayCore$Out;->overall:I
 
     if-lez v4, :cond_36
@@ -146,16 +148,16 @@
 
     move v4, v5
 
-    .line 171
+    .line 202
     :goto_2e
     if-lt v4, v10, :cond_3d
 
     move-object v0, v3
 
-    .line 172
+    .line 203
     goto :goto_1e
 
-    .line 170
+    .line 201
     :cond_32
     iget v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$Out;->overall:I
 
@@ -177,7 +179,7 @@
 
     goto :goto_2e
 
-    .line 174
+    .line 205
     :cond_3d
     if-ne v4, v2, :cond_80
 
@@ -188,7 +190,7 @@
 
     aput v0, v3, v6
 
-    .line 175
+    .line 206
     const/16 v6, 0x3e8
 
     const/16 v0, 0x12c
@@ -214,14 +216,14 @@
 
     aput v0, v3, v1
 
-    .line 176
+    .line 207
     if-gt v4, v1, :cond_76
 
     const/16 v0, 0x32
 
     if-le p2, v0, :cond_76
 
-    .line 177
+    .line 208
     const/16 v6, 0x32
 
     int-to-double v8, p2
@@ -245,13 +247,13 @@
 
     aput v0, v3, v2
 
-    .line 179
+    .line 210
     :cond_76
     if-ne v4, v2, :cond_7e
 
     if-lt p4, v10, :cond_7e
 
-    .line 180
+    .line 211
     add-int/lit8 v0, p4, -0x1
 
     aput v0, v3, v5
@@ -259,22 +261,22 @@
     :cond_7e
     move-object v0, v3
 
-    .line 182
+    .line 213
     goto :goto_1e
 
     :cond_80
     move v0, v2
 
-    .line 174
+    .line 205
     goto :goto_40
 
-    .line 175
+    .line 206
     :cond_82
     const/16 v0, 0x12c
 
     goto :goto_4f
 
-    .line 177
+    .line 208
     :cond_85
     const-wide v0, 0x3feccccccccccccdL    # 0.9
 
@@ -293,7 +295,7 @@
 
     const/4 v6, 0x0
 
-    .line 135
+    .line 166
     invoke-virtual {p0, v6}, Lcom/isaigu/gymapp/wearable/DayCore$Out;->get(I)Lcom/isaigu/gymapp/wearable/DayCore$Line;
 
     move-result-object v2
@@ -315,7 +317,7 @@
     :cond_17
     move v2, v7
 
-    .line 136
+    .line 167
     :goto_18
     if-eqz v2, :cond_22
 
@@ -330,17 +332,17 @@
     :cond_22
     move v0, v6
 
-    .line 151
+    .line 182
     :goto_23
     return v0
 
     :cond_24
     move v2, v6
 
-    .line 135
+    .line 166
     goto :goto_18
 
-    .line 140
+    .line 171
     :cond_26
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/DayCore$Out;->lines:Ljava/util/List;
 
@@ -365,7 +367,7 @@
 
     check-cast v0, Lcom/isaigu/gymapp/wearable/DayCore$Line;
 
-    .line 141
+    .line 172
     iget v1, v0, Lcom/isaigu/gymapp/wearable/DayCore$Line;->level:I
 
     sget-object v9, Lcom/isaigu/gymapp/wearable/DayCore;->WEIGHT:[I
@@ -380,7 +382,7 @@
 
     add-double/2addr v4, v10
 
-    .line 142
+    .line 173
     sget-object v1, Lcom/isaigu/gymapp/wearable/DayCore;->WEIGHT:[I
 
     iget v0, v0, Lcom/isaigu/gymapp/wearable/DayCore$Line;->kind:I
@@ -393,14 +395,14 @@
 
     move-wide v2, v0
 
-    .line 143
+    .line 174
     goto :goto_2e
 
-    .line 144
+    .line 175
     :cond_4f
     div-double v0, v4, v2
 
-    .line 145
+    .line 176
     invoke-virtual {p0, v6}, Lcom/isaigu/gymapp/wearable/DayCore$Out;->get(I)Lcom/isaigu/gymapp/wearable/DayCore$Line;
 
     move-result-object v2
@@ -409,7 +411,7 @@
 
     move-result-object v3
 
-    .line 146
+    .line 177
     if-eqz v2, :cond_6b
 
     if-eqz v3, :cond_6b
@@ -422,12 +424,12 @@
 
     if-gt v2, v12, :cond_6b
 
-    .line 147
+    .line 178
     const-wide v2, 0x3fe6666666666666L    # 0.7
 
     sub-double/2addr v0, v2
 
-    .line 149
+    .line 180
     :cond_6b
     const-wide/high16 v2, 0x3fe0000000000000L    # 0.5
 
@@ -439,7 +441,7 @@
 
     double-to-int v0, v0
 
-    .line 151
+    .line 182
     invoke-virtual {p0}, Lcom/isaigu/gymapp/wearable/DayCore$Out;->lowest()I
 
     move-result v1
@@ -468,789 +470,1205 @@
 .end method
 
 .method public static read(Lcom/isaigu/gymapp/wearable/DayCore$In;)Lcom/isaigu/gymapp/wearable/DayCore$Out;
-    .registers 15
+    .registers 19
 
     .prologue
-    .line 83
-    new-instance v9, Lcom/isaigu/gymapp/wearable/DayCore$Out;
+    .line 95
+    new-instance v13, Lcom/isaigu/gymapp/wearable/DayCore$Out;
 
-    invoke-direct {v9}, Lcom/isaigu/gymapp/wearable/DayCore$Out;-><init>()V
+    invoke-direct {v13}, Lcom/isaigu/gymapp/wearable/DayCore$Out;-><init>()V
 
-    .line 84
-    iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->now:J
+    .line 96
+    move-object/from16 v0, p0
 
-    iget-wide v2, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->at:J
+    iget-wide v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->now:J
 
-    sub-long/2addr v0, v2
+    move-object/from16 v0, p0
 
-    .line 85
-    iget-wide v2, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->at:J
+    iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->at:J
+
+    sub-long v14, v2, v4
+
+    .line 97
+    move-object/from16 v0, p0
+
+    iget-wide v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->at:J
 
     const-wide/16 v4, 0x0
 
     cmp-long v2, v2, v4
 
-    if-lez v2, :cond_167
+    if-lez v2, :cond_226
 
     const-wide/32 v2, 0x5265c00
 
-    cmp-long v2, v0, v2
+    cmp-long v2, v14, v2
 
-    if-gez v2, :cond_167
+    if-gez v2, :cond_226
 
     const-wide/32 v2, -0x6ddd00
 
-    cmp-long v0, v0, v2
+    cmp-long v2, v14, v2
 
-    if-lez v0, :cond_167
-
-    const/4 v0, 0x1
-
-    move v8, v0
-
-    .line 87
-    :goto_22
-    if-eqz v8, :cond_c6
-
-    iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->today:Z
-
-    if-eqz v0, :cond_c6
-
-    .line 88
-    iget v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->hrv:I
-
-    const/16 v1, 0x8
-
-    if-lt v0, v1, :cond_6c
-
-    iget v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->hrv:I
-
-    const/16 v1, 0xfa
-
-    if-gt v0, v1, :cond_6c
-
-    iget v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->hrv14:I
-
-    const/16 v1, 0x8
-
-    if-lt v0, v1, :cond_6c
-
-    .line 89
-    iget v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->hrv:I
-
-    int-to-double v0, v0
-
-    iget v2, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->hrv14:I
-
-    int-to-double v2, v2
-
-    div-double v4, v0, v2
-
-    .line 90
-    const-wide v0, 0x3fd3333333333333L    # 0.3
-
-    cmpl-double v0, v4, v0
-
-    if-ltz v0, :cond_6c
-
-    const-wide/high16 v0, 0x4000000000000000L    # 2.0
-
-    cmpg-double v0, v4, v0
-
-    if-gtz v0, :cond_6c
-
-    .line 91
-    iget-object v0, v9, Lcom/isaigu/gymapp/wearable/DayCore$Out;->lines:Ljava/util/List;
-
-    new-instance v1, Lcom/isaigu/gymapp/wearable/DayCore$Line;
-
-    const/4 v2, 0x0
-
-    const-wide v6, 0x3fee666666666666L    # 0.95
-
-    cmpl-double v3, v4, v6
-
-    if-ltz v3, :cond_16b
-
-    const/4 v3, 0x5
-
-    :goto_60
-    iget v4, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->hrv:I
-
-    int-to-double v4, v4
-
-    iget v6, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->hrv14:I
-
-    int-to-double v6, v6
-
-    invoke-direct/range {v1 .. v7}, Lcom/isaigu/gymapp/wearable/DayCore$Line;-><init>(IIDD)V
-
-    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 95
-    :cond_6c
-    iget v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->rhr:I
-
-    const/16 v1, 0x1e
-
-    if-lt v0, v1, :cond_a0
-
-    iget v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->rhr:I
-
-    const/16 v1, 0x78
-
-    if-gt v0, v1, :cond_a0
-
-    iget v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->rhr14:I
-
-    const/16 v1, 0x1e
-
-    if-lt v0, v1, :cond_a0
-
-    .line 96
-    iget v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->rhr:I
-
-    iget v1, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->rhr14:I
-
-    sub-int/2addr v0, v1
-
-    .line 97
-    invoke-static {v0}, Ljava/lang/Math;->abs(I)I
-
-    move-result v1
-
-    const/16 v2, 0x19
-
-    if-gt v1, v2, :cond_a0
-
-    .line 98
-    iget-object v10, v9, Lcom/isaigu/gymapp/wearable/DayCore$Out;->lines:Ljava/util/List;
-
-    new-instance v1, Lcom/isaigu/gymapp/wearable/DayCore$Line;
+    if-lez v2, :cond_226
 
     const/4 v2, 0x1
 
-    const/4 v3, 0x1
+    move v12, v2
 
-    if-gt v0, v3, :cond_192
+    .line 99
+    :goto_29
+    if-eqz v12, :cond_121
 
-    const/4 v3, 0x5
+    move-object/from16 v0, p0
 
-    :goto_94
-    iget v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->rhr:I
+    iget-boolean v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->today:Z
 
-    int-to-double v4, v0
+    if-eqz v2, :cond_121
 
-    iget v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->rhr14:I
+    .line 100
+    move-object/from16 v0, p0
 
-    int-to-double v6, v0
+    iget v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->hrv:I
 
-    invoke-direct/range {v1 .. v7}, Lcom/isaigu/gymapp/wearable/DayCore$Line;-><init>(IIDD)V
+    const/16 v3, 0x8
 
-    invoke-interface {v10, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    if-lt v2, v3, :cond_83
+
+    move-object/from16 v0, p0
+
+    iget v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->hrv:I
+
+    const/16 v3, 0xfa
+
+    if-gt v2, v3, :cond_83
+
+    move-object/from16 v0, p0
+
+    iget v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->hrv14:I
+
+    const/16 v3, 0x8
+
+    if-lt v2, v3, :cond_83
 
     .line 101
-    :cond_a0
-    iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->sleep:D
+    move-object/from16 v0, p0
 
-    const-wide/high16 v2, 0x4008000000000000L    # 3.0
-
-    cmpl-double v0, v0, v2
-
-    if-ltz v0, :cond_c6
-
-    iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->sleep:D
-
-    const-wide/high16 v2, 0x402c000000000000L    # 14.0
-
-    cmpg-double v0, v0, v2
-
-    if-gtz v0, :cond_c6
-
-    .line 102
-    iget-wide v4, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->sleep:D
-
-    .line 103
-    iget-object v0, v9, Lcom/isaigu/gymapp/wearable/DayCore$Out;->lines:Ljava/util/List;
-
-    new-instance v1, Lcom/isaigu/gymapp/wearable/DayCore$Line;
-
-    const/4 v2, 0x2
-
-    const-wide/high16 v6, 0x401c000000000000L    # 7.0
-
-    cmpl-double v3, v4, v6
-
-    if-ltz v3, :cond_1a8
-
-    const/4 v3, 0x5
-
-    :goto_be
-    const-wide/16 v6, 0x0
-
-    invoke-direct/range {v1 .. v7}, Lcom/isaigu/gymapp/wearable/DayCore$Line;-><init>(IIDD)V
-
-    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 106
-    :cond_c6
-    iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->emsEnd:J
-
-    const-wide/16 v2, 0x0
-
-    cmp-long v0, v0, v2
-
-    if-lez v0, :cond_103
-
-    iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->now:J
-
-    iget-wide v2, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->emsEnd:J
-
-    cmp-long v0, v0, v2
-
-    if-ltz v0, :cond_103
-
-    iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->now:J
-
-    iget-wide v2, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->emsEnd:J
-
-    sub-long/2addr v0, v2
-
-    const-wide/32 v2, 0x5265c00
-
-    cmp-long v0, v0, v2
-
-    if-gez v0, :cond_103
-
-    .line 107
-    iget-wide v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->now:J
-
-    iget-wide v2, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->emsEnd:J
-
-    sub-long/2addr v0, v2
-
-    long-to-double v0, v0
-
-    const-wide v2, 0x414b774000000000L    # 3600000.0
-
-    div-double v4, v0, v2
-
-    .line 108
-    iget-object v0, v9, Lcom/isaigu/gymapp/wearable/DayCore$Out;->lines:Ljava/util/List;
-
-    new-instance v1, Lcom/isaigu/gymapp/wearable/DayCore$Line;
-
-    const/4 v2, 0x3
-
-    const-wide/high16 v6, 0x4028000000000000L    # 12.0
-
-    cmpg-double v3, v4, v6
-
-    if-gez v3, :cond_1c6
-
-    const/4 v3, 0x1
-
-    :goto_fb
-    const-wide/16 v6, 0x0
-
-    invoke-direct/range {v1 .. v7}, Lcom/isaigu/gymapp/wearable/DayCore$Line;-><init>(IIDD)V
-
-    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 110
-    :cond_103
-    if-eqz v8, :cond_1f2
-
-    .line 111
-    const-wide/16 v2, 0x0
-
-    .line 112
-    const/4 v0, 0x0
-
-    .line 113
-    iget-object v1, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->workouts:Ljava/util/List;
-
-    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object v5
-
-    move v4, v0
-
-    move-wide v6, v2
-
-    :goto_110
-    invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1db
-
-    invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, [J
-
-    .line 114
-    const/4 v1, 0x1
-
-    aget-wide v2, v0, v1
-
-    const-wide/16 v10, 0x5
-
-    cmp-long v1, v2, v10
-
-    if-ltz v1, :cond_283
-
-    const/4 v1, 0x1
-
-    aget-wide v2, v0, v1
-
-    const-wide/16 v10, 0x258
-
-    cmp-long v1, v2, v10
-
-    if-gtz v1, :cond_283
-
-    const/4 v1, 0x0
-
-    aget-wide v2, v0, v1
-
-    iget-wide v10, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->now:J
-
-    const-wide/32 v12, 0xea60
-
-    add-long/2addr v10, v12
-
-    cmp-long v1, v2, v10
-
-    if-gtz v1, :cond_283
-
-    iget-wide v2, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->now:J
-
-    const/4 v1, 0x0
-
-    aget-wide v10, v0, v1
-
-    sub-long/2addr v2, v10
-
-    const-wide/32 v10, 0x5265c00
-
-    cmp-long v1, v2, v10
-
-    if-gez v1, :cond_283
-
-    .line 115
-    int-to-long v2, v4
-
-    const/4 v1, 0x1
-
-    aget-wide v10, v0, v1
-
-    add-long/2addr v2, v10
-
-    long-to-int v4, v2
-
-    .line 116
-    const/4 v1, 0x1
-
-    aget-wide v2, v0, v1
-
-    long-to-double v2, v2
-
-    const/4 v1, 0x2
-
-    aget-wide v10, v0, v1
-
-    const-wide/16 v12, 0x0
-
-    cmp-long v1, v10, v12
-
-    if-nez v1, :cond_1c9
-
-    const-wide v0, 0x3fd999999999999aL    # 0.4
-
-    :goto_160
-    mul-double/2addr v0, v2
-
-    add-double/2addr v6, v0
-
-    move v0, v4
-
-    move-wide v2, v6
-
-    :goto_164
-    move v4, v0
-
-    move-wide v6, v2
-
-    .line 118
-    goto :goto_110
-
-    .line 85
-    :cond_167
-    const/4 v0, 0x0
-
-    move v8, v0
-
-    goto/16 :goto_22
-
-    .line 91
-    :cond_16b
-    const-wide v6, 0x3fec28f5c28f5c29L    # 0.88
-
-    cmpl-double v3, v4, v6
-
-    if-ltz v3, :cond_177
-
-    const/4 v3, 0x4
-
-    goto/16 :goto_60
-
-    :cond_177
-    const-wide v6, 0x3fe999999999999aL    # 0.8
-
-    cmpl-double v3, v4, v6
-
-    if-lez v3, :cond_183
-
-    const/4 v3, 0x3
-
-    goto/16 :goto_60
-
-    :cond_183
-    const-wide v6, 0x3fe4cccccccccccdL    # 0.65
-
-    cmpl-double v3, v4, v6
-
-    if-ltz v3, :cond_18f
-
-    const/4 v3, 0x2
-
-    goto/16 :goto_60
-
-    :cond_18f
-    const/4 v3, 0x1
-
-    goto/16 :goto_60
-
-    .line 98
-    :cond_192
-    const/4 v3, 0x3
-
-    if-gt v0, v3, :cond_198
-
-    const/4 v3, 0x4
-
-    goto/16 :goto_94
-
-    :cond_198
-    const/4 v3, 0x5
-
-    if-gt v0, v3, :cond_19e
-
-    const/4 v3, 0x3
-
-    goto/16 :goto_94
-
-    :cond_19e
-    const/16 v3, 0x9
-
-    if-gt v0, v3, :cond_1a5
-
-    const/4 v3, 0x2
-
-    goto/16 :goto_94
-
-    :cond_1a5
-    const/4 v3, 0x1
-
-    goto/16 :goto_94
-
-    .line 103
-    :cond_1a8
-    const-wide/high16 v6, 0x4019000000000000L    # 6.25
-
-    cmpl-double v3, v4, v6
-
-    if-ltz v3, :cond_1b1
-
-    const/4 v3, 0x4
-
-    goto/16 :goto_be
-
-    :cond_1b1
-    const-wide/high16 v6, 0x4016000000000000L    # 5.5
-
-    cmpl-double v3, v4, v6
-
-    if-ltz v3, :cond_1ba
-
-    const/4 v3, 0x3
-
-    goto/16 :goto_be
-
-    :cond_1ba
-    const-wide/high16 v6, 0x4012000000000000L    # 4.5
-
-    cmpl-double v3, v4, v6
-
-    if-ltz v3, :cond_1c3
-
-    const/4 v3, 0x2
-
-    goto/16 :goto_be
-
-    :cond_1c3
-    const/4 v3, 0x1
-
-    goto/16 :goto_be
-
-    .line 108
-    :cond_1c6
-    const/4 v3, 0x2
-
-    goto/16 :goto_fb
-
-    .line 116
-    :cond_1c9
-    const/4 v1, 0x2
-
-    aget-wide v0, v0, v1
-
-    const-wide/16 v10, 0x2
-
-    cmp-long v0, v0, v10
-
-    if-nez v0, :cond_1d8
-
-    const-wide v0, 0x3ff6666666666666L    # 1.4
-
-    goto :goto_160
-
-    :cond_1d8
-    const-wide/high16 v0, 0x3ff0000000000000L    # 1.0
-
-    goto :goto_160
-
-    .line 119
-    :cond_1db
-    if-lez v4, :cond_1f2
-
-    .line 120
-    iget-object v0, v9, Lcom/isaigu/gymapp/wearable/DayCore$Out;->lines:Ljava/util/List;
-
-    new-instance v1, Lcom/isaigu/gymapp/wearable/DayCore$Line;
-
-    const/4 v2, 0x4
-
-    const-wide/high16 v10, 0x402e000000000000L    # 15.0
-
-    cmpg-double v3, v6, v10
-
-    if-gez v3, :cond_23b
-
-    const/4 v3, 0x5
-
-    :goto_1e9
-    int-to-double v4, v4
-
-    const-wide/16 v6, 0x0
-
-    invoke-direct/range {v1 .. v7}, Lcom/isaigu/gymapp/wearable/DayCore$Line;-><init>(IIDD)V
-
-    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 123
-    :cond_1f2
-    if-eqz v8, :cond_234
-
-    iget-boolean v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->today:Z
-
-    if-eqz v0, :cond_234
-
-    iget v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps:I
-
-    const/16 v1, 0x64
-
-    if-lt v0, v1, :cond_234
-
-    iget v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps:I
-
-    const v1, 0x13880
-
-    if-gt v0, v1, :cond_234
-
-    iget v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps7:I
-
-    const/16 v1, 0x1f4
-
-    if-lt v0, v1, :cond_234
-
-    .line 124
-    iget v0, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps:I
-
-    int-to-double v0, v0
-
-    iget v2, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps7:I
+    iget v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->hrv:I
 
     int-to-double v2, v2
 
-    div-double/2addr v0, v2
+    move-object/from16 v0, p0
 
-    .line 125
-    const-wide v2, 0x3ff199999999999aL    # 1.1
-
-    cmpg-double v2, v0, v2
-
-    if-gtz v2, :cond_255
-
-    const/4 v0, 0x5
-
-    .line 126
-    :goto_21c
-    iget v1, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps:I
-
-    const/16 v2, 0x1770
-
-    if-ge v1, v2, :cond_275
-
-    const/4 v3, 0x5
-
-    .line 127
-    :goto_223
-    iget-object v0, v9, Lcom/isaigu/gymapp/wearable/DayCore$Out;->lines:Ljava/util/List;
-
-    new-instance v1, Lcom/isaigu/gymapp/wearable/DayCore$Line;
-
-    const/4 v2, 0x5
-
-    iget v4, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps:I
+    iget v4, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->hrv14:I
 
     int-to-double v4, v4
 
-    iget v6, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps7:I
+    div-double v6, v2, v4
+
+    .line 102
+    const-wide v2, 0x3fd3333333333333L    # 0.3
+
+    cmpl-double v2, v6, v2
+
+    if-ltz v2, :cond_83
+
+    const-wide/high16 v2, 0x4000000000000000L    # 2.0
+
+    cmpg-double v2, v6, v2
+
+    if-gtz v2, :cond_83
+
+    .line 103
+    iget-object v2, v13, Lcom/isaigu/gymapp/wearable/DayCore$Out;->lines:Ljava/util/List;
+
+    new-instance v3, Lcom/isaigu/gymapp/wearable/DayCore$Line;
+
+    const/4 v4, 0x0
+
+    const-wide v8, 0x3fee666666666666L    # 0.95
+
+    cmpl-double v5, v6, v8
+
+    if-ltz v5, :cond_22a
+
+    const/4 v5, 0x5
+
+    :goto_73
+    move-object/from16 v0, p0
+
+    iget v6, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->hrv:I
 
     int-to-double v6, v6
 
-    invoke-direct/range {v1 .. v7}, Lcom/isaigu/gymapp/wearable/DayCore$Line;-><init>(IIDD)V
+    move-object/from16 v0, p0
 
-    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    iget v8, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->hrv14:I
 
-    .line 129
-    :cond_234
-    invoke-static {v9}, Lcom/isaigu/gymapp/wearable/DayCore;->overall(Lcom/isaigu/gymapp/wearable/DayCore$Out;)I
+    int-to-double v8, v8
 
-    move-result v0
+    invoke-direct/range {v3 .. v9}, Lcom/isaigu/gymapp/wearable/DayCore$Line;-><init>(IIDD)V
 
-    iput v0, v9, Lcom/isaigu/gymapp/wearable/DayCore$Out;->overall:I
+    invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 130
-    return-object v9
+    .line 107
+    :cond_83
+    move-object/from16 v0, p0
 
-    .line 120
-    :cond_23b
-    const-wide/high16 v10, 0x403e000000000000L    # 30.0
+    iget v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->rhr:I
 
-    cmpg-double v3, v6, v10
+    const/16 v3, 0x1e
 
-    if-gez v3, :cond_243
+    if-lt v2, v3, :cond_c5
 
-    const/4 v3, 0x4
+    move-object/from16 v0, p0
 
-    goto :goto_1e9
+    iget v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->rhr:I
 
-    :cond_243
-    const-wide/high16 v10, 0x404e000000000000L    # 60.0
+    const/16 v3, 0x78
 
-    cmpg-double v3, v6, v10
+    if-gt v2, v3, :cond_c5
 
-    if-gez v3, :cond_24b
+    move-object/from16 v0, p0
 
-    const/4 v3, 0x3
+    iget v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->rhr14:I
 
-    goto :goto_1e9
+    const/16 v3, 0x1e
 
-    :cond_24b
-    const-wide/high16 v10, 0x4059000000000000L    # 100.0
+    if-lt v2, v3, :cond_c5
 
-    cmpg-double v3, v6, v10
+    .line 108
+    move-object/from16 v0, p0
 
-    if-gez v3, :cond_253
+    iget v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->rhr:I
 
-    const/4 v3, 0x2
+    move-object/from16 v0, p0
 
-    goto :goto_1e9
+    iget v3, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->rhr14:I
 
-    :cond_253
-    const/4 v3, 0x1
+    sub-int/2addr v2, v3
 
-    goto :goto_1e9
-
-    .line 125
-    :cond_255
-    const-wide v2, 0x3ff6666666666666L    # 1.4
-
-    cmpg-double v2, v0, v2
-
-    if-gtz v2, :cond_260
-
-    const/4 v0, 0x4
-
-    goto :goto_21c
-
-    :cond_260
-    const-wide v2, 0x3ffccccccccccccdL    # 1.8
-
-    cmpg-double v2, v0, v2
-
-    if-gtz v2, :cond_26b
-
-    const/4 v0, 0x3
-
-    goto :goto_21c
-
-    :cond_26b
-    const-wide/high16 v2, 0x4004000000000000L    # 2.5
-
-    cmpg-double v0, v0, v2
-
-    if-gtz v0, :cond_273
-
-    const/4 v0, 0x2
-
-    goto :goto_21c
-
-    :cond_273
-    const/4 v0, 0x1
-
-    goto :goto_21c
-
-    .line 126
-    :cond_275
-    iget v1, p0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps:I
-
-    const/16 v2, 0x2328
-
-    if-ge v1, v2, :cond_281
-
-    const/4 v1, 0x4
-
-    invoke-static {v1, v0}, Ljava/lang/Math;->max(II)I
+    .line 109
+    invoke-static {v2}, Ljava/lang/Math;->abs(I)I
 
     move-result v3
 
-    goto :goto_223
+    const/16 v4, 0x19
 
-    :cond_281
-    move v3, v0
+    if-gt v3, v4, :cond_c5
 
-    goto :goto_223
+    .line 110
+    iget-object v10, v13, Lcom/isaigu/gymapp/wearable/DayCore$Out;->lines:Ljava/util/List;
 
-    :cond_283
-    move v0, v4
+    new-instance v3, Lcom/isaigu/gymapp/wearable/DayCore$Line;
 
-    move-wide v2, v6
+    const/4 v4, 0x1
+
+    const/4 v5, 0x1
+
+    if-gt v2, v5, :cond_251
+
+    const/4 v5, 0x5
+
+    :goto_b5
+    move-object/from16 v0, p0
+
+    iget v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->rhr:I
+
+    int-to-double v6, v2
+
+    move-object/from16 v0, p0
+
+    iget v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->rhr14:I
+
+    int-to-double v8, v2
+
+    invoke-direct/range {v3 .. v9}, Lcom/isaigu/gymapp/wearable/DayCore$Line;-><init>(IIDD)V
+
+    invoke-interface {v10, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 113
+    :cond_c5
+    move-object/from16 v0, p0
+
+    iget-wide v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->sleep:D
+
+    const-wide/high16 v4, 0x4008000000000000L    # 3.0
+
+    cmpl-double v2, v2, v4
+
+    if-ltz v2, :cond_121
+
+    move-object/from16 v0, p0
+
+    iget-wide v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->sleep:D
+
+    const-wide/high16 v4, 0x402c000000000000L    # 14.0
+
+    cmpg-double v2, v2, v4
+
+    if-gtz v2, :cond_121
+
+    .line 114
+    move-object/from16 v0, p0
+
+    iget-wide v6, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->sleep:D
+
+    .line 115
+    const-wide/high16 v2, 0x401c000000000000L    # 7.0
+
+    cmpl-double v2, v6, v2
+
+    if-ltz v2, :cond_267
+
+    const/4 v2, 0x5
+
+    .line 116
+    :goto_e4
+    move-object/from16 v0, p0
+
+    iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->sleep1:D
+
+    const-wide/high16 v8, 0x4008000000000000L    # 3.0
+
+    cmpl-double v3, v4, v8
+
+    if-ltz v3, :cond_285
+
+    move-object/from16 v0, p0
+
+    iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->sleep1:D
+
+    const-wide/high16 v8, 0x402c000000000000L    # 14.0
+
+    cmpg-double v3, v4, v8
+
+    if-gtz v3, :cond_285
+
+    const/4 v3, 0x1
+
+    move v10, v3
+
+    .line 117
+    :goto_fa
+    if-eqz v10, :cond_3a6
+
+    move-object/from16 v0, p0
+
+    iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->sleep1:D
+
+    const-wide/high16 v8, 0x4016000000000000L    # 5.5
+
+    cmpg-double v3, v4, v8
+
+    if-gez v3, :cond_3a6
+
+    .line 118
+    const/4 v3, 0x1
+
+    add-int/lit8 v2, v2, -0x1
+
+    invoke-static {v3, v2}, Ljava/lang/Math;->max(II)I
+
+    move-result v2
+
+    move v5, v2
+
+    .line 120
+    :goto_10e
+    iget-object v2, v13, Lcom/isaigu/gymapp/wearable/DayCore$Out;->lines:Ljava/util/List;
+
+    new-instance v3, Lcom/isaigu/gymapp/wearable/DayCore$Line;
+
+    const/4 v4, 0x2
+
+    const-wide/16 v8, 0x0
+
+    if-eqz v10, :cond_289
+
+    move-object/from16 v0, p0
+
+    iget-wide v10, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->sleep1:D
+
+    :goto_11b
+    invoke-direct/range {v3 .. v11}, Lcom/isaigu/gymapp/wearable/DayCore$Line;-><init>(IIDDD)V
+
+    invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 123
+    :cond_121
+    move-object/from16 v0, p0
+
+    iget-wide v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->emsEnd:J
+
+    const-wide/16 v4, 0x0
+
+    cmp-long v2, v2, v4
+
+    if-lez v2, :cond_16c
+
+    move-object/from16 v0, p0
+
+    iget-wide v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->now:J
+
+    move-object/from16 v0, p0
+
+    iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->emsEnd:J
+
+    cmp-long v2, v2, v4
+
+    if-ltz v2, :cond_16c
+
+    move-object/from16 v0, p0
+
+    iget-wide v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->now:J
+
+    move-object/from16 v0, p0
+
+    iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->emsEnd:J
+
+    sub-long/2addr v2, v4
+
+    const-wide/32 v4, 0xa4cb800
+
+    cmp-long v2, v2, v4
+
+    if-gez v2, :cond_16c
+
+    .line 124
+    move-object/from16 v0, p0
+
+    iget-wide v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->now:J
+
+    move-object/from16 v0, p0
+
+    iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->emsEnd:J
+
+    sub-long/2addr v2, v4
+
+    long-to-double v2, v2
+
+    const-wide v4, 0x414b774000000000L    # 3600000.0
+
+    div-double v6, v2, v4
+
+    .line 125
+    iget-object v2, v13, Lcom/isaigu/gymapp/wearable/DayCore$Out;->lines:Ljava/util/List;
+
+    new-instance v3, Lcom/isaigu/gymapp/wearable/DayCore$Line;
+
+    const/4 v4, 0x3
+
+    const-wide/high16 v8, 0x4028000000000000L    # 12.0
+
+    cmpg-double v5, v6, v8
+
+    if-gez v5, :cond_28d
+
+    const/4 v5, 0x1
+
+    :goto_164
+    const-wide/16 v8, 0x0
+
+    invoke-direct/range {v3 .. v9}, Lcom/isaigu/gymapp/wearable/DayCore$Line;-><init>(IIDD)V
+
+    invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 127
+    :cond_16c
+    move-object/from16 v0, p0
+
+    iget-wide v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->at:J
+
+    const-wide/16 v4, 0x0
+
+    cmp-long v2, v2, v4
+
+    if-lez v2, :cond_2ed
+
+    const-wide/32 v2, 0xa4cb800
+
+    cmp-long v2, v14, v2
+
+    if-gez v2, :cond_2ed
+
+    const-wide/32 v2, -0x6ddd00
+
+    cmp-long v2, v14, v2
+
+    if-lez v2, :cond_2ed
+
+    .line 128
+    const-wide/16 v8, 0x0
+
+    .line 129
+    const/4 v4, 0x0
+
+    .line 130
+    const-wide/16 v2, 0x0
+
+    .line 131
+    move-object/from16 v0, p0
+
+    iget-object v5, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->workouts:Ljava/util/List;
+
+    invoke-interface {v5}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v7
+
+    move-wide v10, v2
+
+    move v6, v4
+
+    :goto_193
+    invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2c1
+
+    invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, [J
+
+    .line 132
+    const/4 v3, 0x1
+
+    aget-wide v4, v2, v3
+
+    const-wide/16 v14, 0x5
+
+    cmp-long v3, v4, v14
+
+    if-ltz v3, :cond_3a2
+
+    const/4 v3, 0x1
+
+    aget-wide v4, v2, v3
+
+    const-wide/16 v14, 0x258
+
+    cmp-long v3, v4, v14
+
+    if-gtz v3, :cond_3a2
+
+    const/4 v3, 0x0
+
+    aget-wide v4, v2, v3
+
+    move-object/from16 v0, p0
+
+    iget-wide v14, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->now:J
+
+    const-wide/32 v16, 0xea60
+
+    add-long v14, v14, v16
+
+    cmp-long v3, v4, v14
+
+    if-gtz v3, :cond_3a2
+
+    move-object/from16 v0, p0
+
+    iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->now:J
+
+    const/4 v3, 0x0
+
+    aget-wide v14, v2, v3
+
+    sub-long/2addr v4, v14
+
+    const-wide/32 v14, 0xa4cb800
+
+    cmp-long v3, v4, v14
+
+    if-gez v3, :cond_3a2
+
+    move-object/from16 v0, p0
+
+    iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->emsEnd:J
+
+    const-wide/16 v14, 0x0
+
+    cmp-long v3, v4, v14
+
+    if-lez v3, :cond_1ed
+
+    const/4 v3, 0x0
+
+    aget-wide v4, v2, v3
+
+    move-object/from16 v0, p0
+
+    iget-wide v14, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->emsEnd:J
+
+    sub-long/2addr v4, v14
+
+    .line 133
+    invoke-static {v4, v5}, Ljava/lang/Math;->abs(J)J
+
+    move-result-wide v4
+
+    const-wide/32 v14, 0x249f00
+
+    cmp-long v3, v4, v14
+
+    if-ltz v3, :cond_3a2
+
+    .line 134
+    :cond_1ed
+    int-to-long v4, v6
+
+    const/4 v3, 0x1
+
+    aget-wide v14, v2, v3
+
+    add-long/2addr v4, v14
+
+    long-to-int v6, v4
+
+    .line 135
+    const/4 v3, 0x0
+
+    aget-wide v4, v2, v3
+
+    invoke-static {v10, v11, v4, v5}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v10
+
+    .line 137
+    move-object/from16 v0, p0
+
+    iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->now:J
+
+    const/4 v3, 0x0
+
+    aget-wide v14, v2, v3
+
+    sub-long/2addr v4, v14
+
+    const-wide/32 v14, 0x5265c00
+
+    cmp-long v3, v4, v14
+
+    if-gez v3, :cond_299
+
+    const-wide/high16 v4, 0x3ff0000000000000L    # 1.0
+
+    .line 138
+    :goto_20b
+    const/4 v3, 0x1
+
+    aget-wide v14, v2, v3
+
+    long-to-double v14, v14
+
+    mul-double/2addr v4, v14
+
+    const/4 v3, 0x2
+
+    aget-wide v14, v2, v3
+
+    const-wide/16 v16, 0x0
+
+    cmp-long v3, v14, v16
+
+    if-nez v3, :cond_2ad
+
+    const-wide v2, 0x3fd999999999999aL    # 0.4
+
+    :goto_21e
+    mul-double/2addr v2, v4
+
+    add-double/2addr v8, v2
+
+    move-wide v2, v10
+
+    move v4, v6
+
+    :goto_222
+    move-wide v10, v2
+
+    move v6, v4
+
+    .line 140
+    goto/16 :goto_193
+
+    .line 97
+    :cond_226
+    const/4 v2, 0x0
+
+    move v12, v2
+
+    goto/16 :goto_29
+
+    .line 103
+    :cond_22a
+    const-wide v8, 0x3fec28f5c28f5c29L    # 0.88
+
+    cmpl-double v5, v6, v8
+
+    if-ltz v5, :cond_236
+
+    const/4 v5, 0x4
+
+    goto/16 :goto_73
+
+    :cond_236
+    const-wide v8, 0x3fe999999999999aL    # 0.8
+
+    cmpl-double v5, v6, v8
+
+    if-lez v5, :cond_242
+
+    const/4 v5, 0x3
+
+    goto/16 :goto_73
+
+    :cond_242
+    const-wide v8, 0x3fe4cccccccccccdL    # 0.65
+
+    cmpl-double v5, v6, v8
+
+    if-ltz v5, :cond_24e
+
+    const/4 v5, 0x2
+
+    goto/16 :goto_73
+
+    :cond_24e
+    const/4 v5, 0x1
+
+    goto/16 :goto_73
+
+    .line 110
+    :cond_251
+    const/4 v5, 0x3
+
+    if-gt v2, v5, :cond_257
+
+    const/4 v5, 0x4
+
+    goto/16 :goto_b5
+
+    :cond_257
+    const/4 v5, 0x5
+
+    if-gt v2, v5, :cond_25d
+
+    const/4 v5, 0x3
+
+    goto/16 :goto_b5
+
+    :cond_25d
+    const/16 v5, 0x9
+
+    if-gt v2, v5, :cond_264
+
+    const/4 v5, 0x2
+
+    goto/16 :goto_b5
+
+    :cond_264
+    const/4 v5, 0x1
+
+    goto/16 :goto_b5
+
+    .line 115
+    :cond_267
+    const-wide/high16 v2, 0x4019000000000000L    # 6.25
+
+    cmpl-double v2, v6, v2
+
+    if-ltz v2, :cond_270
+
+    const/4 v2, 0x4
+
+    goto/16 :goto_e4
+
+    :cond_270
+    const-wide/high16 v2, 0x4016000000000000L    # 5.5
+
+    cmpl-double v2, v6, v2
+
+    if-ltz v2, :cond_279
+
+    const/4 v2, 0x3
+
+    goto/16 :goto_e4
+
+    :cond_279
+    const-wide/high16 v2, 0x4012000000000000L    # 4.5
+
+    cmpl-double v2, v6, v2
+
+    if-ltz v2, :cond_282
+
+    const/4 v2, 0x2
+
+    goto/16 :goto_e4
+
+    :cond_282
+    const/4 v2, 0x1
+
+    goto/16 :goto_e4
+
+    .line 116
+    :cond_285
+    const/4 v3, 0x0
+
+    move v10, v3
+
+    goto/16 :goto_fa
+
+    .line 120
+    :cond_289
+    const-wide/high16 v10, -0x4010000000000000L    # -1.0
+
+    goto/16 :goto_11b
+
+    .line 125
+    :cond_28d
+    const-wide/high16 v8, 0x4038000000000000L    # 24.0
+
+    cmpg-double v5, v6, v8
+
+    if-gez v5, :cond_296
+
+    const/4 v5, 0x2
 
     goto/16 :goto_164
+
+    :cond_296
+    const/4 v5, 0x3
+
+    goto/16 :goto_164
+
+    .line 137
+    :cond_299
+    const/4 v3, 0x2
+
+    aget-wide v4, v2, v3
+
+    const-wide/16 v14, 0x2
+
+    cmp-long v3, v4, v14
+
+    if-nez v3, :cond_2a9
+
+    const-wide v4, 0x3fe6666666666666L    # 0.7
+
+    goto/16 :goto_20b
+
+    :cond_2a9
+    const-wide/high16 v4, 0x3fe0000000000000L    # 0.5
+
+    goto/16 :goto_20b
+
+    .line 138
+    :cond_2ad
+    const/4 v3, 0x2
+
+    aget-wide v2, v2, v3
+
+    const-wide/16 v14, 0x2
+
+    cmp-long v2, v2, v14
+
+    if-nez v2, :cond_2bd
+
+    const-wide v2, 0x3ff6666666666666L    # 1.4
+
+    goto/16 :goto_21e
+
+    :cond_2bd
+    const-wide/high16 v2, 0x3ff0000000000000L    # 1.0
+
+    goto/16 :goto_21e
+
+    .line 141
+    :cond_2c1
+    if-lez v6, :cond_2ed
+
+    .line 142
+    iget-object v2, v13, Lcom/isaigu/gymapp/wearable/DayCore$Out;->lines:Ljava/util/List;
+
+    new-instance v3, Lcom/isaigu/gymapp/wearable/DayCore$Line;
+
+    const/4 v4, 0x4
+
+    const-wide/high16 v14, 0x402e000000000000L    # 15.0
+
+    cmpg-double v5, v8, v14
+
+    if-gez v5, :cond_373
+
+    const/4 v5, 0x5
+
+    :goto_2cf
+    int-to-double v6, v6
+
+    const-wide/16 v8, 0x0
+
+    const-wide/16 v14, 0x0
+
+    move-object/from16 v0, p0
+
+    iget-wide v0, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->now:J
+
+    move-wide/from16 v16, v0
+
+    sub-long v10, v16, v10
+
+    .line 143
+    invoke-static {v14, v15, v10, v11}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v10
+
+    long-to-double v10, v10
+
+    const-wide v14, 0x414b774000000000L    # 3600000.0
+
+    div-double/2addr v10, v14
+
+    invoke-direct/range {v3 .. v11}, Lcom/isaigu/gymapp/wearable/DayCore$Line;-><init>(IIDDD)V
+
+    .line 142
+    invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 146
+    :cond_2ed
+    if-eqz v12, :cond_36c
+
+    move-object/from16 v0, p0
+
+    iget-boolean v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->today:Z
+
+    if-eqz v2, :cond_36c
+
+    move-object/from16 v0, p0
+
+    iget v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps7:I
+
+    const/16 v3, 0x1f4
+
+    if-lt v2, v3, :cond_36c
+
+    .line 147
+    move-object/from16 v0, p0
+
+    iget v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps:I
+
+    const/16 v3, 0x64
+
+    if-lt v2, v3, :cond_391
+
+    move-object/from16 v0, p0
+
+    iget v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps:I
+
+    const v3, 0x13880
+
+    if-gt v2, v3, :cond_391
+
+    const/4 v2, 0x1
+
+    :goto_30f
+    move-object/from16 v0, p0
+
+    iget v3, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps1:I
+
+    const/16 v4, 0x64
+
+    if-lt v3, v4, :cond_394
+
+    move-object/from16 v0, p0
+
+    iget v3, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps1:I
+
+    const v4, 0x13880
+
+    if-gt v3, v4, :cond_394
+
+    const/4 v3, 0x1
+
+    move v10, v3
+
+    .line 148
+    :goto_322
+    if-nez v2, :cond_326
+
+    if-eqz v10, :cond_36c
+
+    .line 149
+    :cond_326
+    if-eqz v2, :cond_397
+
+    move-object/from16 v0, p0
+
+    iget v3, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps:I
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps7:I
+
+    invoke-static {v3, v4}, Lcom/isaigu/gymapp/wearable/DayCore;->steps(II)I
+
+    move-result v3
+
+    move v4, v3
+
+    :goto_335
+    if-eqz v10, :cond_39a
+
+    const/4 v3, 0x5
+
+    move-object/from16 v0, p0
+
+    iget v5, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps1:I
+
+    move-object/from16 v0, p0
+
+    iget v6, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps7:I
+
+    invoke-static {v5, v6}, Lcom/isaigu/gymapp/wearable/DayCore;->steps(II)I
+
+    move-result v5
+
+    add-int/lit8 v5, v5, 0x1
+
+    invoke-static {v3, v5}, Ljava/lang/Math;->min(II)I
+
+    move-result v3
+
+    :goto_34a
+    invoke-static {v4, v3}, Ljava/lang/Math;->min(II)I
+
+    move-result v5
+
+    .line 150
+    iget-object v12, v13, Lcom/isaigu/gymapp/wearable/DayCore$Out;->lines:Ljava/util/List;
+
+    new-instance v3, Lcom/isaigu/gymapp/wearable/DayCore$Line;
+
+    const/4 v4, 0x5
+
+    if-eqz v2, :cond_39c
+
+    move-object/from16 v0, p0
+
+    iget v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps:I
+
+    int-to-double v6, v2
+
+    :goto_35a
+    move-object/from16 v0, p0
+
+    iget v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps7:I
+
+    int-to-double v8, v2
+
+    if-eqz v10, :cond_39f
+
+    move-object/from16 v0, p0
+
+    iget v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->steps1:I
+
+    int-to-double v10, v2
+
+    :goto_366
+    invoke-direct/range {v3 .. v11}, Lcom/isaigu/gymapp/wearable/DayCore$Line;-><init>(IIDDD)V
+
+    invoke-interface {v12, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 153
+    :cond_36c
+    invoke-static {v13}, Lcom/isaigu/gymapp/wearable/DayCore;->overall(Lcom/isaigu/gymapp/wearable/DayCore$Out;)I
+
+    move-result v2
+
+    iput v2, v13, Lcom/isaigu/gymapp/wearable/DayCore$Out;->overall:I
+
+    .line 154
+    return-object v13
+
+    .line 142
+    :cond_373
+    const-wide/high16 v14, 0x403e000000000000L    # 30.0
+
+    cmpg-double v5, v8, v14
+
+    if-gez v5, :cond_37c
+
+    const/4 v5, 0x4
+
+    goto/16 :goto_2cf
+
+    :cond_37c
+    const-wide/high16 v14, 0x404e000000000000L    # 60.0
+
+    cmpg-double v5, v8, v14
+
+    if-gez v5, :cond_385
+
+    const/4 v5, 0x3
+
+    goto/16 :goto_2cf
+
+    :cond_385
+    const-wide/high16 v14, 0x4059000000000000L    # 100.0
+
+    cmpg-double v5, v8, v14
+
+    if-gez v5, :cond_38e
+
+    const/4 v5, 0x2
+
+    goto/16 :goto_2cf
+
+    :cond_38e
+    const/4 v5, 0x1
+
+    goto/16 :goto_2cf
+
+    .line 147
+    :cond_391
+    const/4 v2, 0x0
+
+    goto/16 :goto_30f
+
+    :cond_394
+    const/4 v3, 0x0
+
+    move v10, v3
+
+    goto :goto_322
+
+    .line 149
+    :cond_397
+    const/4 v3, 0x5
+
+    move v4, v3
+
+    goto :goto_335
+
+    :cond_39a
+    const/4 v3, 0x5
+
+    goto :goto_34a
+
+    .line 150
+    :cond_39c
+    const-wide/16 v6, 0x0
+
+    goto :goto_35a
+
+    :cond_39f
+    const-wide/high16 v10, -0x4010000000000000L    # -1.0
+
+    goto :goto_366
+
+    :cond_3a2
+    move-wide v2, v10
+
+    move v4, v6
+
+    goto/16 :goto_222
+
+    :cond_3a6
+    move v5, v2
+
+    goto/16 :goto_10e
+.end method
+
+.method private static steps(II)I
+    .registers 10
+
+    .prologue
+    const/4 v0, 0x5
+
+    const/4 v2, 0x4
+
+    .line 159
+    int-to-double v4, p0
+
+    int-to-double v6, p1
+
+    div-double/2addr v4, v6
+
+    .line 160
+    const-wide v6, 0x3ff199999999999aL    # 1.1
+
+    cmpg-double v1, v4, v6
+
+    if-gtz v1, :cond_14
+
+    move v1, v0
+
+    .line 161
+    :goto_f
+    const/16 v3, 0x1770
+
+    if-ge p0, v3, :cond_34
+
+    :goto_13
+    return v0
+
+    .line 160
+    :cond_14
+    const-wide v6, 0x3ff6666666666666L    # 1.4
+
+    cmpg-double v1, v4, v6
+
+    if-gtz v1, :cond_1f
+
+    move v1, v2
+
+    goto :goto_f
+
+    :cond_1f
+    const-wide v6, 0x3ffccccccccccccdL    # 1.8
+
+    cmpg-double v1, v4, v6
+
+    if-gtz v1, :cond_2a
+
+    const/4 v1, 0x3
+
+    goto :goto_f
+
+    :cond_2a
+    const-wide/high16 v6, 0x4004000000000000L    # 2.5
+
+    cmpg-double v1, v4, v6
+
+    if-gtz v1, :cond_32
+
+    const/4 v1, 0x2
+
+    goto :goto_f
+
+    :cond_32
+    const/4 v1, 0x1
+
+    goto :goto_f
+
+    .line 161
+    :cond_34
+    const/16 v0, 0x2328
+
+    if-ge p0, v0, :cond_3d
+
+    invoke-static {v2, v1}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    goto :goto_13
+
+    :cond_3d
+    move v0, v1
+
+    goto :goto_13
 .end method

@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 501
+    .line 514
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 502
+    .line 515
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Pick;->s:Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;
 
-    .line 503
+    .line 516
     iput p2, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Pick;->k:I
 
-    .line 504
+    .line 517
     return-void
 .end method
 
@@ -47,7 +47,7 @@
     .registers 4
 
     .prologue
-    .line 508
+    .line 521
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Pick;->s:Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->pick:[Z
@@ -56,6 +56,6 @@
 
     aput-boolean p1, v0, v1
 
-    .line 509
+    .line 522
     return-void
 .end method

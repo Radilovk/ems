@@ -28,7 +28,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * "Последните 24 часа" (owner, 2026-12-23): one tap at the client — every known indicator on five dots with one word,
+ * "Последните 48 часа" (owner, 2026-12-23): one tap at the client — every known indicator on five dots with one word,
  * and beside it the impulse eased for the day, each parameter by choice. The strength is never part of it. The levels:
  * {@link DayCore}; the row's values: {@link DayAdapt}; docs/xems-day.md.
  */
@@ -45,7 +45,7 @@ public final class DayScreen {
 
     // ---------------------------------------------------------------- what is known
 
-    /** The client's phone has sent something in the last 24 h. */
+    /** The client's phone has sent something in the last 48 h. */
     static boolean has(Context c, TrainUser u) {
         return u != null && XemsPhoneActivity.last(c, u.email, u.phone) != null;
     }
@@ -59,6 +59,8 @@ public final class DayScreen {
                 in.at = d.optLong("t") * 1000L;
                 in.today = d.optBoolean("today");
                 in.sleep = a.optDouble("sleep", Double.NaN);
+                in.sleep1 = a.optDouble("sleep1", Double.NaN);
+                in.steps1 = a.optInt("steps1", -1);
                 in.rhr = a.optInt("rhr");
                 in.rhr14 = a.optInt("rhr14");
                 in.hrv = a.optInt("hrv");
@@ -153,15 +155,26 @@ public final class DayScreen {
             case DayCore.HRV: return "HRV " + v + usual + Math.round(l.usual);
             case DayCore.PULSE: return v + usual + Math.round(l.usual);
             case DayCore.SLEEP:
-                int m = (int) Math.round(l.value * 60);
-                return m / 60 + tr(" ч", " h") + (m % 60 > 0 ? " " + m % 60 + tr(" мин", " min") : "");
-            case DayCore.STEPS: return thousands(v) + usual + thousands((int) Math.round(l.usual));
+                return hours(l.value) + (l.before > 0 ? tr(" · предната нощ ", " · the night before ") + hours(l.before) : "");
+            case DayCore.STEPS:
+                return (v > 0 ? tr("днес ", "today ") + thousands(v) : "")
+                        + (l.before > 0 ? (v > 0 ? " · " : "") + tr("вчера ", "yesterday ") + thousands((int) Math.round(l.before)) : "")
+                        + usual + thousands((int) Math.round(l.usual));
             case DayCore.EMS:
-                int h = (int) l.value;
-                return h < 1 ? tr("преди по-малко от час", "less than an hour ago")
-                        : tr("преди " + h + (h == 1 ? " час" : " часа"), h + " h ago");
-            default: return v + tr(" мин", " min");
+                return ago(l.value);
+            default: return v + tr(" мин · ", " min · ") + ago(l.before);
         }
+    }
+
+    private static String ago(double hours) {
+        int h = (int) hours;
+        return h < 1 ? tr("преди по-малко от час", "less than an hour ago")
+                : tr("преди " + h + (h == 1 ? " час" : " часа"), h + " h ago");
+    }
+
+    private static String hours(double v) {
+        int m = (int) Math.round(v * 60);
+        return m / 60 + tr(" ч", " h") + (m % 60 > 0 ? " " + m % 60 + tr(" мин", " min") : "");
     }
 
     private static String thousands(int n) {
@@ -190,12 +203,12 @@ public final class DayScreen {
                 en = new String[] {"far above usual", "a lot", "more", "as usual", "as usual"};
                 break;
             case DayCore.EMS:
-                bg = new String[] {"съвсем скоро", "скоро", "", "", ""};
-                en = new String[] {"very recent", "recent", "", "", ""};
+                bg = new String[] {"съвсем скоро", "скоро", "още се усеща", "", ""};
+                en = new String[] {"very recent", "recent", "still felt", "", ""};
                 break;
             default:
-                bg = new String[] {"много тежка", "тежка", "умерена", "лека", "лека"};
-                en = new String[] {"very hard", "hard", "moderate", "light", "light"};
+                bg = new String[] {"много натоварва", "натоварва", "умерено", "слабо", "слабо"};
+                en = new String[] {"very heavy", "heavy", "moderate", "light", "light"};
         }
         return tr(bg[l.level - 1], en[l.level - 1]);
     }
@@ -235,7 +248,7 @@ public final class DayScreen {
             } catch (Throwable ignored) {
             }
             COLORS.remove(Long.valueOf(u.id));
-            XemsUi.Shell s = XemsUi.shell(a, tr("Последните 24 часа", "The last 24 hours"), ClientRow.twoNames(u), 940);
+            XemsUi.Shell s = XemsUi.shell(a, tr("Последните 48 часа", "The last 48 hours"), ClientRow.twoNames(u), 940);
             s.footer.setVisibility(View.GONE);
             s.body.setPadding(XemsUi.dp(a, 22), XemsUi.dp(a, 6), XemsUi.dp(a, 22), XemsUi.dp(a, 22));
             View v = new Sheet(a, u, s).build();
@@ -315,7 +328,7 @@ public final class DayScreen {
             ImageView i = new ImageView(a);
             i.setImageDrawable(new XemsIcon(XemsIcon.DAY, XemsUi.HINT));
             v.addView(i, new LinearLayout.LayoutParams(XemsUi.dp(a, 64), XemsUi.dp(a, 64)));
-            TextView t = XemsUi.text(a, tr("Няма ясни данни от последните 24 часа", "Nothing clear from the last 24 hours"),
+            TextView t = XemsUi.text(a, tr("Няма ясни данни от последните 48 часа", "Nothing clear from the last 48 hours"),
                     19, XemsUi.TEXT, true);
             t.setGravity(Gravity.CENTER);
             v.addView(t, XemsUi.matchWrap(a, 16));

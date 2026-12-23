@@ -33,10 +33,10 @@
     .registers 5
 
     .prologue
-    .line 272
+    .line 285
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 268
+    .line 281
     const/4 v0, 0x4
 
     new-array v0, v0, [Z
@@ -45,19 +45,19 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->pick:[Z
 
-    .line 273
+    .line 286
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
-    .line 274
+    .line 287
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->u:Lcom/isaigu/gymapp/bean/TrainUser;
 
-    .line 275
+    .line 288
     iput-object p3, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
-    .line 276
+    .line 289
     return-void
 
-    .line 268
+    .line 281
     :array_12
     .array-data 1
         0x1t
@@ -77,19 +77,19 @@
 
     const/4 v5, 0x0
 
-    .line 444
+    .line 457
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 445
+    .line 458
     const/16 v1, 0x10
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 446
+    .line 459
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-static {v1, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -104,7 +104,7 @@
 
     invoke-virtual {v0, v5, v1, v5, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 447
+    .line 460
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-static {p1, p2, p3}, Lcom/isaigu/gymapp/wearable/DayScreen;->title(III)Ljava/lang/String;
@@ -129,7 +129,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 449
+    .line 462
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     const-string v2, "\u2713"
@@ -144,7 +144,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 450
+    .line 463
     return-object v0
 .end method
 
@@ -162,17 +162,17 @@
 
     const/4 v5, 0x0
 
-    .line 312
+    .line 325
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 313
+    .line 326
     invoke-virtual {v0, v7}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 314
+    .line 327
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-static {v1, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -187,14 +187,14 @@
 
     invoke-virtual {v0, v5, v1, v5, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 315
+    .line 328
     new-instance v1, Landroid/widget/ImageView;
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-direct {v1, v2}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 316
+    .line 329
     new-instance v2, Lcom/isaigu/gymapp/widget/XemsIcon;
 
     const/16 v3, 0x18
@@ -205,7 +205,7 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 317
+    .line 330
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
@@ -224,12 +224,12 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 318
+    .line 331
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
-    const-string v2, "\u041d\u044f\u043c\u0430 \u044f\u0441\u043d\u0438 \u0434\u0430\u043d\u043d\u0438 \u043e\u0442 \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0442\u0435 24 \u0447\u0430\u0441\u0430"
+    const-string v2, "\u041d\u044f\u043c\u0430 \u044f\u0441\u043d\u0438 \u0434\u0430\u043d\u043d\u0438 \u043e\u0442 \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0442\u0435 48 \u0447\u0430\u0441\u0430"
 
-    const-string v3, "Nothing clear from the last 24 hours"
+    const-string v3, "Nothing clear from the last 48 hours"
 
     invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/DayScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -243,10 +243,10 @@
 
     move-result-object v1
 
-    .line 320
+    .line 333
     invoke-virtual {v1, v8}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 321
+    .line 334
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     const/16 v3, 0x10
@@ -257,7 +257,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 322
+    .line 335
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     const-string v2, "\u041a\u043b\u0438\u0435\u043d\u0442\u044a\u0442 \u0433\u0438 \u0432\u043a\u043b\u044e\u0447\u0432\u0430 \u0432 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435\u0442\u043e XB-Studio: \u041f\u0440\u043e\u0444\u0438\u043b \u2192 \u0411\u0438\u043e\u043c\u0435\u0442\u0440\u0438\u0447\u043d\u0438 \u0434\u0430\u043d\u043d\u0438."
@@ -276,10 +276,10 @@
 
     move-result-object v1
 
-    .line 324
+    .line 337
     invoke-virtual {v1, v8}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 325
+    .line 338
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     const/4 v3, 0x6
@@ -290,7 +290,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 326
+    .line 339
     return-object v0
 .end method
 
@@ -300,31 +300,31 @@
     .prologue
     const/4 v8, 0x0
 
-    .line 330
+    .line 343
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v1
 
-    .line 331
+    .line 344
     const/16 v0, 0x10
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 332
+    .line 345
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->out:Lcom/isaigu/gymapp/wearable/DayCore$Out;
 
     iget v2, v0, Lcom/isaigu/gymapp/wearable/DayCore$Out;->overall:I
 
-    .line 333
+    .line 346
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v3
 
-    .line 334
+    .line 347
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/DayScreen;->overall(I)Ljava/lang/String;
@@ -348,7 +348,7 @@
 
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 335
+    .line 348
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-static {v2}, Lcom/isaigu/gymapp/wearable/DayScreen;->advice(I)Ljava/lang/String;
@@ -373,7 +373,7 @@
 
     invoke-virtual {v3, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 336
+    .line 349
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v4, -0x2
@@ -384,10 +384,10 @@
 
     invoke-virtual {v1, v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 337
+    .line 350
     if-lez v2, :cond_5d
 
-    .line 338
+    .line 351
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     const/16 v3, 0x14
@@ -400,11 +400,11 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 340
+    .line 353
     :cond_5d
     return-object v1
 
-    .line 334
+    .line 347
     :cond_5e
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
 
@@ -425,24 +425,24 @@
 
     const/4 v4, 0x0
 
-    .line 377
+    .line 390
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->surface(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v2
 
-    .line 378
+    .line 391
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-static {v0, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v0
 
-    .line 379
+    .line 392
     invoke-virtual {v2, v0, v0, v0, v0}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 380
+    .line 393
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     const-string v3, "\u0418\u043c\u043f\u0443\u043b\u0441\u0438\u0442\u0435 \u0434\u043d\u0435\u0441"
@@ -461,17 +461,17 @@
 
     invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 381
+    .line 394
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->u:Lcom/isaigu/gymapp/bean/TrainUser;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/DayScreen;->row(Lcom/isaigu/gymapp/bean/TrainUser;)Lcom/isaigu/gymapp/train/model/TrainItem;
 
     move-result-object v5
 
-    .line 382
+    .line 395
     if-nez v5, :cond_84
 
-    .line 383
+    .line 396
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->out:Lcom/isaigu/gymapp/wearable/DayCore$Out;
 
     const/16 v3, 0x55
@@ -486,7 +486,7 @@
 
     if-eq v0, v13, :cond_79
 
-    .line 384
+    .line 397
     :goto_3e
     if-eqz v1, :cond_7b
 
@@ -501,7 +501,7 @@
     :goto_48
     invoke-direct {p0, v2, v0}, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->say(Landroid/widget/LinearLayout;Ljava/lang/String;)V
 
-    .line 387
+    .line 400
     if-eqz v1, :cond_77
 
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->u:Lcom/isaigu/gymapp/bean/TrainUser;
@@ -512,7 +512,7 @@
 
     if-ltz v0, :cond_77
 
-    .line 388
+    .line 401
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     const-string v1, "\u0421\u043b\u043e\u0436\u0438 \u043d\u0430 \u043a\u043e\u0441\u0442\u044e\u043c"
@@ -527,7 +527,7 @@
 
     move-result-object v0
 
-    .line 389
+    .line 402
     new-instance v1, Lcom/isaigu/gymapp/wearable/DayScreen$Tap;
 
     const/4 v3, 0x0
@@ -536,7 +536,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 390
+    .line 403
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     const/16 v3, 0xe
@@ -550,17 +550,17 @@
     :cond_77
     move-object v0, v2
 
-    .line 436
+    .line 449
     :goto_78
     return-object v0
 
     :cond_79
     move v1, v4
 
-    .line 383
+    .line 396
     goto :goto_3e
 
-    .line 386
+    .line 399
     :cond_7b
     const-string v0, "\u041d\u044f\u043c\u0430 \u043a\u0430\u043a\u0432\u043e \u0434\u0430 \u0441\u0435 \u043f\u0440\u043e\u043c\u0435\u043d\u044f \u2014 \u0442\u0440\u0435\u043d\u0438\u0440\u0430\u0439 \u043f\u043e \u043f\u043b\u0430\u043d."
 
@@ -572,13 +572,13 @@
 
     goto :goto_48
 
-    .line 394
+    .line 407
     :cond_84
     invoke-static {}, Lcom/isaigu/gymapp/ai/OutputOwner;->holder()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 395
+    .line 408
     if-eqz v0, :cond_9f
 
     const-string v3, "music"
@@ -589,7 +589,7 @@
 
     if-nez v0, :cond_9f
 
-    .line 396
+    .line 409
     const-string v0, "\u0421\u0435\u0433\u0430 \u0438\u043c\u043f\u0443\u043b\u0441\u0438\u0442\u0435 \u0433\u0438 \u0432\u043e\u0434\u0438 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0430\u0442\u0430. \u041e\u0442\u0442\u0443\u043a \u0441\u0435 \u043f\u0440\u043e\u043c\u0435\u043d\u044f\u0442 \u043f\u0440\u0438 \u0440\u044a\u0447\u043d\u0430 \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430."
 
     const-string v1, "The program drives the impulse now. It can be changed here in a manual training."
@@ -602,16 +602,16 @@
 
     move-object v0, v2
 
-    .line 398
+    .line 411
     goto :goto_78
 
-    .line 400
+    .line 413
     :cond_9f
     invoke-static {v5}, Lcom/isaigu/gymapp/wearable/DayAdapt;->base(Lcom/isaigu/gymapp/train/model/TrainItem;)[I
 
     move-result-object v6
 
-    .line 401
+    .line 414
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->out:Lcom/isaigu/gymapp/wearable/DayCore$Out;
 
     aget v3, v6, v4
@@ -630,12 +630,12 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->to:[I
 
-    .line 403
+    .line 416
     invoke-static {v5}, Lcom/isaigu/gymapp/wearable/DayAdapt;->any(Lcom/isaigu/gymapp/train/model/TrainItem;)Z
 
     move-result v7
 
-    .line 404
+    .line 417
     invoke-static {v5}, Lcom/isaigu/gymapp/wearable/DayAdapt;->rec(Lcom/isaigu/gymapp/train/model/TrainItem;)Lcom/isaigu/gymapp/wearable/DayAdapt$Rec;
 
     move-result-object v8
@@ -644,18 +644,18 @@
 
     move v0, v4
 
-    .line 405
+    .line 418
     :goto_be
     if-ge v3, v13, :cond_129
 
-    .line 406
+    .line 419
     invoke-static {v5, v3}, Lcom/isaigu/gymapp/wearable/DayAdapt;->eased(Lcom/isaigu/gymapp/train/model/TrainItem;I)Z
 
     move-result v9
 
     if-eqz v9, :cond_e0
 
-    .line 407
+    .line 420
     iget-object v9, v8, Lcom/isaigu/gymapp/wearable/DayAdapt$Rec;->base:[I
 
     aget v9, v9, v3
@@ -678,13 +678,13 @@
 
     invoke-virtual {v2, v9, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 405
+    .line 418
     :goto_dd
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_be
 
-    .line 408
+    .line 421
     :cond_e0
     iget-object v9, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->to:[I
 
@@ -710,7 +710,7 @@
 
     if-ne v9, v10, :cond_122
 
-    .line 410
+    .line 423
     :cond_f8
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
@@ -744,19 +744,19 @@
 
     const/16 v10, 0x8
 
-    .line 411
+    .line 424
     invoke-static {v9, v10}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v9
 
-    .line 410
+    .line 423
     invoke-virtual {v2, v0, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     move v0, v1
 
     goto :goto_dd
 
-    .line 413
+    .line 426
     :cond_122
     iget-object v9, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->to:[I
 
@@ -766,13 +766,13 @@
 
     goto :goto_dd
 
-    .line 416
+    .line 429
     :cond_129
     if-nez v0, :cond_14a
 
     if-nez v7, :cond_14a
 
-    .line 417
+    .line 430
     aget v0, v6, v1
 
     const/16 v1, 0x14
@@ -792,10 +792,10 @@
 
     move-object v0, v2
 
-    .line 420
+    .line 433
     goto/16 :goto_78
 
-    .line 419
+    .line 432
     :cond_141
     const-string v0, "\u041d\u044f\u043c\u0430 \u043a\u0430\u043a\u0432\u043e \u0434\u0430 \u0441\u0435 \u043f\u0440\u043e\u043c\u0435\u043d\u044f \u2014 \u0442\u0440\u0435\u043d\u0438\u0440\u0430\u0439 \u043f\u043e \u043f\u043b\u0430\u043d."
 
@@ -807,11 +807,11 @@
 
     goto :goto_13b
 
-    .line 422
+    .line 435
     :cond_14a
     if-eqz v0, :cond_16d
 
-    .line 423
+    .line 436
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     const-string v3, "\u0410\u0434\u0430\u043f\u0442\u0438\u0440\u0430\u0439 \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430\u0442\u0430"
@@ -826,14 +826,14 @@
 
     move-result-object v0
 
-    .line 424
+    .line 437
     new-instance v3, Lcom/isaigu/gymapp/wearable/DayScreen$Tap;
 
     invoke-direct {v3, p0, v5, v4}, Lcom/isaigu/gymapp/wearable/DayScreen$Tap;-><init>(Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;Lcom/isaigu/gymapp/train/model/TrainItem;I)V
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 425
+    .line 438
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     const/16 v6, 0xe
@@ -844,11 +844,11 @@
 
     invoke-virtual {v2, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 427
+    .line 440
     :cond_16d
     if-eqz v7, :cond_190
 
-    .line 428
+    .line 441
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     const-string v3, "\u0412\u044a\u0440\u043d\u0438 \u043a\u0430\u043a\u0442\u043e \u0431\u0435\u0448\u0435"
@@ -863,14 +863,14 @@
 
     move-result-object v0
 
-    .line 429
+    .line 442
     new-instance v3, Lcom/isaigu/gymapp/wearable/DayScreen$Tap;
 
     invoke-direct {v3, p0, v5, v1}, Lcom/isaigu/gymapp/wearable/DayScreen$Tap;-><init>(Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;Lcom/isaigu/gymapp/train/model/TrainItem;I)V
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 430
+    .line 443
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     const/16 v3, 0xa
@@ -881,7 +881,7 @@
 
     invoke-virtual {v2, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 432
+    .line 445
     :cond_190
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
@@ -901,12 +901,12 @@
 
     move-result-object v0
 
-    .line 434
+    .line 447
     const/16 v1, 0x11
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 435
+    .line 448
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     const/16 v3, 0xa
@@ -919,7 +919,7 @@
 
     move-object v0, v2
 
-    .line 436
+    .line 449
     goto/16 :goto_78
 .end method
 
@@ -937,19 +937,19 @@
 
     const/4 v7, 0x0
 
-    .line 344
+    .line 357
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 345
+    .line 358
     const/16 v1, 0x10
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 346
+    .line 359
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     const/high16 v2, 0x41000000    # 8.0f
@@ -968,21 +968,21 @@
 
     invoke-virtual {v0, v7, v1, v7, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 347
+    .line 360
     iget v1, p1, Lcom/isaigu/gymapp/wearable/DayCore$Line;->level:I
 
     invoke-static {v1}, Lcom/isaigu/gymapp/wearable/DayScreen;->tint(I)I
 
     move-result v1
 
-    .line 348
+    .line 361
     new-instance v2, Landroid/widget/ImageView;
 
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-direct {v2, v3}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 349
+    .line 362
     new-instance v3, Lcom/isaigu/gymapp/widget/XemsIcon;
 
     iget v4, p1, Lcom/isaigu/gymapp/wearable/DayCore$Line;->kind:I
@@ -995,7 +995,7 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 350
+    .line 363
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
@@ -1018,14 +1018,14 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 351
+    .line 364
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-static {v2}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v2
 
-    .line 352
+    .line 365
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-static {v3, v10}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -1042,7 +1042,7 @@
 
     invoke-virtual {v2, v3, v7, v4, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 353
+    .line 366
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     iget v4, p1, Lcom/isaigu/gymapp/wearable/DayCore$Line;->kind:I
@@ -1061,7 +1061,7 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 354
+    .line 367
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-static {p1}, Lcom/isaigu/gymapp/wearable/DayScreen;->value(Lcom/isaigu/gymapp/wearable/DayCore$Line;)Ljava/lang/String;
@@ -1082,7 +1082,7 @@
 
     invoke-virtual {v2, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 355
+    .line 368
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v4, 0x3f800000    # 1.0f
@@ -1091,25 +1091,25 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 356
+    .line 369
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-static {v2}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v2
 
-    .line 357
+    .line 370
     invoke-virtual {v2, v9}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 358
+    .line 371
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v3, v8, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 360
+    .line 373
     iput v9, v3, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
 
-    .line 361
+    .line 374
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     iget v5, p1, Lcom/isaigu/gymapp/wearable/DayCore$Line;->level:I
@@ -1124,7 +1124,7 @@
 
     invoke-virtual {v2, v4, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 362
+    .line 375
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-static {p1}, Lcom/isaigu/gymapp/wearable/DayScreen;->word(Lcom/isaigu/gymapp/wearable/DayCore$Line;)Ljava/lang/String;
@@ -1135,15 +1135,15 @@
 
     move-result-object v1
 
-    .line 363
+    .line 376
     invoke-virtual {v1, v9}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 364
+    .line 377
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v3, v8, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 366
+    .line 379
     iget-object v4, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     const/high16 v5, 0x40800000    # 4.0f
@@ -1154,16 +1154,16 @@
 
     iput v4, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 367
+    .line 380
     iput v9, v3, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
 
-    .line 368
+    .line 381
     invoke-virtual {v2, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 369
+    .line 382
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 370
+    .line 383
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1230,7 +1230,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 371
+    .line 384
     return-object v0
 .end method
 
@@ -1238,7 +1238,7 @@
     .registers 7
 
     .prologue
-    .line 440
+    .line 453
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     const/high16 v1, 0x41700000    # 15.0f
@@ -1261,7 +1261,7 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 441
+    .line 454
     return-void
 .end method
 
@@ -1273,7 +1273,7 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 289
+    .line 302
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->u:Lcom/isaigu/gymapp/bean/TrainUser;
@@ -1288,7 +1288,7 @@
 
     move-result-object v0
 
-    .line 290
+    .line 303
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->u:Lcom/isaigu/gymapp/bean/TrainUser;
@@ -1297,14 +1297,14 @@
 
     move-result-object v0
 
-    .line 291
+    .line 304
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/DayCore;->read(Lcom/isaigu/gymapp/wearable/DayCore$In;)Lcom/isaigu/gymapp/wearable/DayCore$Out;
 
     move-result-object v1
 
     iput-object v1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->out:Lcom/isaigu/gymapp/wearable/DayCore$Out;
 
-    .line 292
+    .line 305
     iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->at:J
 
     const-wide/16 v6, 0x0
@@ -1313,7 +1313,7 @@
 
     if-lez v1, :cond_55
 
-    .line 293
+    .line 306
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->subtitle:Landroid/widget/TextView;
@@ -1346,7 +1346,7 @@
 
     iget-wide v4, v0, Lcom/isaigu/gymapp/wearable/DayCore$In;->at:J
 
-    .line 294
+    .line 307
     invoke-static {v4, v5}, Lcom/isaigu/gymapp/wearable/ClientRow;->hm(J)Ljava/lang/String;
 
     move-result-object v0
@@ -1359,10 +1359,10 @@
 
     move-result-object v0
 
-    .line 293
+    .line 306
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 296
+    .line 309
     :cond_55
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->out:Lcom/isaigu/gymapp/wearable/DayCore$Out;
 
@@ -1374,16 +1374,16 @@
 
     if-eqz v0, :cond_64
 
-    .line 297
+    .line 310
     invoke-direct {p0}, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->empty()Landroid/view/View;
 
     move-result-object v0
 
-    .line 308
+    .line 321
     :goto_63
     return-object v0
 
-    .line 299
+    .line 312
     :cond_64
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
@@ -1391,19 +1391,19 @@
 
     move-result-object v3
 
-    .line 300
+    .line 313
     const/16 v0, 0x30
 
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 301
+    .line 314
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v4
 
-    .line 302
+    .line 315
     invoke-direct {p0}, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->head()Landroid/view/View;
 
     move-result-object v0
@@ -1412,7 +1412,7 @@
 
     move v1, v2
 
-    .line 303
+    .line 316
     :goto_7d
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->out:Lcom/isaigu/gymapp/wearable/DayCore$Out;
 
@@ -1424,7 +1424,7 @@
 
     if-ge v1, v0, :cond_a8
 
-    .line 304
+    .line 317
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->out:Lcom/isaigu/gymapp/wearable/DayCore$Out;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/DayCore$Out;->lines:Ljava/util/List;
@@ -1452,7 +1452,7 @@
 
     invoke-virtual {v4, v5, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 303
+    .line 316
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0
@@ -1462,10 +1462,10 @@
     :cond_a6
     move v0, v2
 
-    .line 304
+    .line 317
     goto :goto_9b
 
-    .line 306
+    .line 319
     :cond_a8
     const v0, 0x3faccccd    # 1.35f
 
@@ -1477,7 +1477,7 @@
 
     invoke-virtual {v3, v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 307
+    .line 320
     invoke-direct {p0}, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->impulse()Landroid/view/View;
 
     move-result-object v0
@@ -1496,7 +1496,7 @@
 
     move-object v0, v3
 
-    .line 308
+    .line 321
     goto :goto_63
 .end method
 
@@ -1504,7 +1504,7 @@
     .registers 4
 
     .prologue
-    .line 280
+    .line 293
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
@@ -1512,7 +1512,7 @@
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 281
+    .line 294
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/widget/XemsUi$Shell;->body:Landroid/widget/LinearLayout;
@@ -1523,7 +1523,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 282
+    .line 295
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
@@ -1534,15 +1534,15 @@
     :try_end_1c
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_1c} :catch_1d
 
-    .line 286
+    .line 299
     :goto_1c
     return-void
 
-    .line 283
+    .line 296
     :catch_1d
     move-exception v0
 
-    .line 284
+    .line 297
     const-string v1, "DayScreen.rebuild"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V

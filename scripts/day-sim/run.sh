@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Offline test of wearable/DayCore ("Последните 24 часа": levels and the day's easing) on the JVM.
+# Offline test of wearable/DayCore ("Последните 48 часа": levels and the day's easing) on the JVM.
 set -euo pipefail
 D="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "${D}/../.." && pwd)"
 OUT="$(mktemp -d)"; trap 'rm -rf "${OUT}"' EXIT

@@ -29,7 +29,7 @@ import java.util.Locale;
 
 /**
  * One row of the client list (Потребители), made for the trainer's glance: photo, the two names, the goal,
- * then compact icon buttons — progress report, summary (with notes), the last 5 trainings, scale, the last 24 hours — and ▶ start.
+ * then compact icon buttons — progress report, summary (with notes), the last 5 trainings, scale, the last 48 hours — and ▶ start.
  * The stock columns (sex, registration, height, weight, program, records, order) are hidden: they are in the
  * summary. Called from QuickStart.bindRow on every bind (rows are recycled: the views are built once,
  * the client is read at tap time).
@@ -87,7 +87,7 @@ public final class ClientRow {
                 actions.addView(icon(c, XemsIcon.CARD, 0xFF64B5F6, tr("Резюме", "Summary")));
                 actions.addView(icon(c, XemsIcon.HISTORY, XemsUi.AMBER, tr("Последни тренировки", "Last trainings")));
                 actions.addView(icon(c, XemsIcon.SCALE, 0xFFBA68C8, tr("Кантар", "Scale")));
-                actions.addView(icon(c, XemsIcon.DAY, XemsUi.ACCENT, tr("Последните 24 часа", "The last 24 hours")));
+                actions.addView(icon(c, XemsIcon.DAY, XemsUi.ACCENT, tr("Последните 48 часа", "The last 48 hours")));
                 row.addView(actions, row.indexOfChild(start));
                 name.setSingleLine(false);
                 name.setMaxLines(2);
@@ -115,7 +115,7 @@ public final class ClientRow {
                 for (int i = 0; i < actions.getChildCount(); i++) {
                     actions.getChildAt(i).setOnClickListener(new Act(u, i));
                 }
-                // lit while the client's phone has sent something for the last 24 h
+                // lit while the client's phone has sent something for the last 48 h
                 actions.getChildAt(4).setAlpha(DayScreen.has(c, u) ? 1f : 0.35f);
             }
         } catch (Throwable t) {

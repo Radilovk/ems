@@ -32,7 +32,7 @@
     .registers 3
 
     .prologue
-    .line 185
+    .line 216
     invoke-virtual {p0}, Ljava/lang/StringBuilder;->length()I
 
     move-result v0
@@ -48,10 +48,10 @@
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 186
+    .line 217
     return-void
 
-    .line 185
+    .line 216
     :cond_10
     const-string v0, ""
 
@@ -445,12 +445,12 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 126
+    .line 157
     new-instance v2, Lcom/isaigu/gymapp/widget/XemsPhoneActivity$Day;
 
     invoke-direct {v2}, Lcom/isaigu/gymapp/widget/XemsPhoneActivity$Day;-><init>()V
 
-    .line 127
+    .line 158
     const-string v1, "hints"
 
     invoke-virtual {p0, v1}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
@@ -459,7 +459,7 @@
 
     move v1, v0
 
-    .line 128
+    .line 159
     :goto_d
     if-eqz v3, :cond_3b
 
@@ -469,14 +469,14 @@
 
     if-ge v1, v4, :cond_3b
 
-    .line 129
+    .line 160
     const-string v4, ""
 
     invoke-virtual {v3, v1, v4}, Lorg/json/JSONArray;->optString(ILjava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
-    .line 130
+    .line 161
     const-string v5, "t_sleep"
 
     invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -501,19 +501,19 @@
 
     if-eqz v5, :cond_38
 
-    .line 131
+    .line 162
     :cond_33
     iget-object v5, v2, Lcom/isaigu/gymapp/widget/XemsPhoneActivity$Day;->hints:Ljava/util/Set;
 
     invoke-interface {v5, v4}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 128
+    .line 159
     :cond_38
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_d
 
-    .line 134
+    .line 165
     :cond_3b
     const-string v1, "checkin"
 
@@ -532,7 +532,7 @@
     :cond_48
     iput-boolean v0, v2, Lcom/isaigu/gymapp/widget/XemsPhoneActivity$Day;->checkin:Z
 
-    .line 135
+    .line 166
     const-string v0, "a"
 
     invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
@@ -555,7 +555,7 @@
 
     iput-object v0, v2, Lcom/isaigu/gymapp/widget/XemsPhoneActivity$Day;->line:Ljava/lang/String;
 
-    .line 136
+    .line 167
     return-object v2
 .end method
 
@@ -563,7 +563,7 @@
     .registers 4
 
     .prologue
-    .line 215
+    .line 246
     :try_start_0
     new-instance v0, Lorg/json/JSONObject;
 
@@ -579,15 +579,15 @@
 
     move-result-object v0
 
-    .line 217
+    .line 248
     :goto_d
     return-object v0
 
-    .line 216
+    .line 247
     :catch_e
     move-exception v0
 
-    .line 217
+    .line 248
     const-string v0, ""
 
     goto :goto_d
@@ -597,17 +597,17 @@
     .registers 5
 
     .prologue
-    .line 190
+    .line 221
     invoke-static {p0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 191
+    .line 222
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 192
+    .line 223
     const/4 v0, 0x0
 
     :goto_a
@@ -617,7 +617,7 @@
 
     if-ge v0, v3, :cond_2a
 
-    .line 193
+    .line 224
     if-lez v0, :cond_20
 
     invoke-virtual {v1}, Ljava/lang/String;->length()I
@@ -630,12 +630,12 @@
 
     if-nez v3, :cond_20
 
-    .line 194
+    .line 225
     const/16 v3, 0xa0
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 196
+    .line 227
     :cond_20
     invoke-virtual {v1, v0}, Ljava/lang/String;->charAt(I)C
 
@@ -643,18 +643,252 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 192
+    .line 223
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_a
 
-    .line 198
+    .line 229
     :cond_2a
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
     return-object v0
+.end method
+
+.method public static last(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+    .registers 15
+
+    .prologue
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    .line 130
+    if-nez p0, :cond_6
+
+    move-object v0, v2
+
+    .line 152
+    :goto_5
+    return-object v0
+
+    .line 134
+    :cond_6
+    :try_start_6
+    invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsPhoneActivity;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object v4
+
+    .line 135
+    invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsDossier;->emailHash(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 136
+    invoke-static {p2}, Lcom/isaigu/gymapp/widget/XemsDossier;->phoneHash(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 138
+    const/4 v5, 0x2
+
+    new-array v5, v5, [Ljava/lang/String;
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v7
+
+    if-lez v7, :cond_70
+
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v8, "e"
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    :goto_2f
+    aput-object v0, v5, v6
+
+    const/4 v6, 0x1
+
+    invoke-virtual {v3}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    if-lez v0, :cond_72
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v7, "p"
+
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    :goto_4b
+    aput-object v0, v5, v6
+
+    .line 139
+    array-length v6, v5
+
+    move v3, v1
+
+    move-object v0, v2
+
+    :goto_50
+    if-ge v3, v6, :cond_76
+
+    aget-object v1, v5, v3
+
+    .line 140
+    if-eqz v1, :cond_74
+
+    const/4 v7, 0x0
+
+    invoke-interface {v4, v1, v7}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 141
+    :goto_5b
+    if-eqz v1, :cond_6c
+
+    if-eqz v0, :cond_6b
+
+    invoke-static {v1}, Lcom/isaigu/gymapp/widget/XemsPhoneActivity;->tOf(Ljava/lang/String;)J
+
+    move-result-wide v8
+
+    invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsPhoneActivity;->tOf(Ljava/lang/String;)J
+
+    move-result-wide v10
+
+    cmp-long v7, v8, v10
+
+    if-lez v7, :cond_6c
+
+    :cond_6b
+    move-object v0, v1
+
+    .line 139
+    :cond_6c
+    add-int/lit8 v1, v3, 0x1
+
+    move v3, v1
+
+    goto :goto_50
+
+    :cond_70
+    move-object v0, v2
+
+    .line 138
+    goto :goto_2f
+
+    :cond_72
+    move-object v0, v2
+
+    goto :goto_4b
+
+    :cond_74
+    move-object v1, v2
+
+    .line 140
+    goto :goto_5b
+
+    .line 145
+    :cond_76
+    if-eqz v0, :cond_8b
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v4
+
+    const-wide/16 v6, 0x3e8
+
+    div-long/2addr v4, v6
+
+    invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsPhoneActivity;->tOf(Ljava/lang/String;)J
+
+    move-result-wide v6
+
+    sub-long/2addr v4, v6
+
+    const-wide/32 v6, 0x15180
+
+    cmp-long v1, v4, v6
+
+    if-lez v1, :cond_8e
+
+    :cond_8b
+    move-object v0, v2
+
+    .line 146
+    goto/16 :goto_5
+
+    .line 148
+    :cond_8e
+    new-instance v1, Lorg/json/JSONObject;
+
+    invoke-direct {v1, v0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+
+    .line 149
+    const-string v3, "today"
+
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsPhoneActivity;->todayKey()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsPhoneActivity;->dayOf(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v4, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    invoke-virtual {v1, v3, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+    :try_end_a4
+    .catch Ljava/lang/Throwable; {:try_start_6 .. :try_end_a4} :catch_a7
+
+    move-object v0, v1
+
+    .line 150
+    goto/16 :goto_5
+
+    .line 151
+    :catch_a7
+    move-exception v0
+
+    move-object v0, v2
+
+    .line 152
+    goto/16 :goto_5
 .end method
 
 .method static line(Lorg/json/JSONObject;J)Ljava/lang/String;
@@ -665,23 +899,23 @@
 
     const/4 v2, 0x0
 
-    .line 141
+    .line 172
     if-nez p0, :cond_8
 
-    .line 142
+    .line 173
     const-string v0, ""
 
-    .line 181
+    .line 212
     :goto_7
     return-object v0
 
-    .line 144
+    .line 175
     :cond_8
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 145
+    .line 176
     const-string v0, "steps"
 
     const/4 v1, -0x1
@@ -690,10 +924,10 @@
 
     move-result v0
 
-    .line 146
+    .line 177
     if-ltz v0, :cond_36
 
-    .line 147
+    .line 178
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -724,7 +958,7 @@
 
     invoke-static {v3, v0}, Lcom/isaigu/gymapp/widget/XemsPhoneActivity;->add(Ljava/lang/StringBuilder;Ljava/lang/String;)V
 
-    .line 149
+    .line 180
     :cond_36
     const-string v0, "sleep"
 
@@ -732,12 +966,12 @@
 
     move-result-wide v0
 
-    .line 150
+    .line 181
     cmpl-double v4, v0, v6
 
     if-lez v4, :cond_6c
 
-    .line 151
+    .line 182
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -780,7 +1014,7 @@
 
     invoke-static {v3, v0}, Lcom/isaigu/gymapp/widget/XemsPhoneActivity;->add(Ljava/lang/StringBuilder;Ljava/lang/String;)V
 
-    .line 153
+    .line 184
     :cond_6c
     const-string v0, "rhr"
 
@@ -788,17 +1022,17 @@
 
     move-result v0
 
-    .line 154
+    .line 185
     if-lez v0, :cond_bb
 
-    .line 155
+    .line 186
     const-string v1, "rhr14"
 
     invoke-virtual {p0, v1, v2}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
 
     move-result v1
 
-    .line 156
+    .line 187
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -819,7 +1053,7 @@
 
     move-result-object v4
 
-    .line 157
+    .line 188
     if-lez v1, :cond_133
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -861,10 +1095,10 @@
 
     move-result-object v0
 
-    .line 156
+    .line 187
     invoke-static {v3, v0}, Lcom/isaigu/gymapp/widget/XemsPhoneActivity;->add(Ljava/lang/StringBuilder;Ljava/lang/String;)V
 
-    .line 159
+    .line 190
     :cond_bb
     const-string v0, "hrv"
 
@@ -872,17 +1106,17 @@
 
     move-result v0
 
-    .line 160
+    .line 191
     if-lez v0, :cond_104
 
-    .line 161
+    .line 192
     const-string v1, "hrv14"
 
     invoke-virtual {p0, v1, v2}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
 
     move-result v1
 
-    .line 162
+    .line 193
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -940,7 +1174,7 @@
 
     invoke-static {v3, v0}, Lcom/isaigu/gymapp/widget/XemsPhoneActivity;->add(Ljava/lang/StringBuilder;Ljava/lang/String;)V
 
-    .line 164
+    .line 195
     :cond_104
     const-string v0, "workouts"
 
@@ -952,7 +1186,7 @@
 
     move v0, v2
 
-    .line 166
+    .line 197
     :goto_10c
     if-eqz v4, :cond_13a
 
@@ -962,12 +1196,12 @@
 
     if-ge v1, v5, :cond_13a
 
-    .line 167
+    .line 198
     invoke-virtual {v4, v1}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v5
 
-    .line 168
+    .line 199
     if-eqz v5, :cond_130
 
     const-string v6, "end"
@@ -984,7 +1218,7 @@
 
     if-gez v6, :cond_130
 
-    .line 169
+    .line 200
     const-string v6, "min"
 
     invoke-virtual {v5, v6, v2}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
@@ -993,29 +1227,29 @@
 
     add-int/2addr v0, v5
 
-    .line 166
+    .line 197
     :cond_130
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_10c
 
-    .line 157
+    .line 188
     :cond_133
     const-string v0, ""
 
     goto/16 :goto_b0
 
-    .line 162
+    .line 193
     :cond_137
     const-string v0, ""
 
     goto :goto_f9
 
-    .line 172
+    .line 203
     :cond_13a
     if-lez v0, :cond_164
 
-    .line 173
+    .line 204
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1054,7 +1288,7 @@
 
     invoke-static {v3, v0}, Lcom/isaigu/gymapp/widget/XemsPhoneActivity;->add(Ljava/lang/StringBuilder;Ljava/lang/String;)V
 
-    .line 175
+    .line 206
     :cond_164
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->length()I
 
@@ -1062,21 +1296,21 @@
 
     if-nez v0, :cond_16e
 
-    .line 176
+    .line 207
     const-string v0, ""
 
     goto/16 :goto_7
 
-    .line 178
+    .line 209
     :cond_16e
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
 
     move-result-object v0
 
-    .line 179
+    .line 210
     invoke-virtual {v0, p1, p2}, Ljava/util/Calendar;->setTimeInMillis(J)V
 
-    .line 180
+    .line 211
     sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     const-string v4, "%d:%02d"
@@ -1115,7 +1349,7 @@
 
     move-result-object v0
 
-    .line 181
+    .line 212
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1193,7 +1427,7 @@
     .prologue
     const-wide/16 v8, 0xa
 
-    .line 202
+    .line 233
     const-wide/high16 v0, 0x4024000000000000L    # 10.0
 
     mul-double/2addr v0, p0
@@ -1202,7 +1436,7 @@
 
     move-result-wide v0
 
-    .line 203
+    .line 234
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -1256,10 +1490,10 @@
 
     move-result-object v0
 
-    .line 204
+    .line 235
     return-object v0
 
-    .line 203
+    .line 234
     :cond_3f
     const-string v0, ""
 
@@ -1340,7 +1574,7 @@
     .registers 3
 
     .prologue
-    .line 223
+    .line 254
     :try_start_0
     new-instance v0, Lorg/json/JSONObject;
 
@@ -1354,15 +1588,15 @@
 
     move-result-wide v0
 
-    .line 225
+    .line 256
     :goto_b
     return-wide v0
 
-    .line 224
+    .line 255
     :catch_c
     move-exception v0
 
-    .line 225
+    .line 256
     const-wide/16 v0, 0x0
 
     goto :goto_b
@@ -1584,12 +1818,12 @@
 
     const/4 v6, 0x1
 
-    .line 208
+    .line 239
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
 
     move-result-object v0
 
-    .line 209
+    .line 240
     sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     const-string v2, "%04d-%02d-%02d"
@@ -1624,7 +1858,7 @@
 
     const/4 v4, 0x5
 
-    .line 210
+    .line 241
     invoke-virtual {v0, v4}, Ljava/util/Calendar;->get(I)I
 
     move-result v0
@@ -1635,7 +1869,7 @@
 
     aput-object v0, v3, v7
 
-    .line 209
+    .line 240
     invoke-static {v1, v2, v3}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0

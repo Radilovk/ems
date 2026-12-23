@@ -24,21 +24,21 @@
     .registers 6
 
     .prologue
-    .line 157
+    .line 158
     if-nez p0, :cond_3
 
-    .line 177
+    .line 178
     :cond_2
     :goto_2
     return-void
 
-    .line 161
+    .line 162
     :cond_3
     const/4 v3, 0x0
 
     move-object v2, p0
 
-    .line 162
+    .line 163
     :goto_5
     :try_start_5
     invoke-virtual {v2}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
@@ -49,14 +49,14 @@
 
     if-eqz v1, :cond_31
 
-    .line 163
+    .line 164
     invoke-virtual {v2}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v1
 
     check-cast v1, Landroid/view/View;
 
-    .line 164
+    .line 165
     instance-of v4, v1, Landroid/widget/ScrollView;
 
     if-eqz v4, :cond_2f
@@ -65,32 +65,32 @@
 
     if-eqz v4, :cond_2f
 
-    .line 165
+    .line 166
     move-object v0, v2
 
     check-cast v0, Landroid/view/ViewGroup;
 
     move-object v1, v0
 
-    .line 170
+    .line 171
     :goto_1f
     if-eqz v1, :cond_2
 
-    .line 171
+    .line 172
     invoke-static {v1}, Lcom/isaigu/gymapp/dialog/ParamDialogUi;->style(Landroid/view/ViewGroup;)V
 
-    .line 172
+    .line 173
     invoke-static {v1}, Lcom/isaigu/gymapp/bodytech/SuitStandard;->inDialog(Landroid/view/ViewGroup;)V
     :try_end_27
     .catch Ljava/lang/Throwable; {:try_start_5 .. :try_end_27} :catch_28
 
     goto :goto_2
 
-    .line 174
+    .line 175
     :catch_28
     move-exception v1
 
-    .line 175
+    .line 176
     const-string v2, "ProgramFit.attachSwitch"
 
     invoke-static {v2, v1}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -100,7 +100,7 @@
     :cond_2f
     move-object v2, v1
 
-    .line 169
+    .line 170
     goto :goto_5
 
     :cond_31
@@ -162,51 +162,55 @@
     .registers 5
 
     .prologue
-    .line 102
-    if-eqz p0, :cond_13
+    .line 103
+    if-eqz p0, :cond_17
 
     :try_start_2
     iget-object v0, p0, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
 
-    if-eqz v0, :cond_13
+    if-eqz v0, :cond_17
 
     iget-object v0, p0, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;->trainUser:Lcom/isaigu/gymapp/bean/TrainUser;
 
-    if-eqz v0, :cond_13
+    if-eqz v0, :cond_17
 
-    .line 103
+    .line 104
     iget-object v0, p0, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;->trainUser:Lcom/isaigu/gymapp/bean/TrainUser;
 
-    invoke-static {v0, p2}, Lcom/isaigu/gymapp/wearable/ClientPrograms;->save(Lcom/isaigu/gymapp/bean/TrainUser;Lcom/isaigu/gymapp/bean/TrainProgram;)Z
-    :try_end_13
-    .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_13} :catch_14
+    invoke-static {p0, p2}, Lcom/isaigu/gymapp/wearable/DayAdapt;->clean(Lcom/isaigu/gymapp/train/model/TrainItem;Lcom/isaigu/gymapp/bean/TrainProgram;)Lcom/isaigu/gymapp/bean/TrainProgram;
 
-    .line 108
-    :cond_13
-    :goto_13
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lcom/isaigu/gymapp/wearable/ClientPrograms;->save(Lcom/isaigu/gymapp/bean/TrainUser;Lcom/isaigu/gymapp/bean/TrainProgram;)Z
+    :try_end_17
+    .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_17} :catch_18
+
+    .line 109
+    :cond_17
+    :goto_17
     return-void
 
-    .line 105
-    :catch_14
+    .line 106
+    :catch_18
     move-exception v0
 
-    .line 106
+    .line 107
     const-string v1, "ProgramFit.onEdit"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    goto :goto_13
+    goto :goto_17
 .end method
 
 .method public static onMaster(Lcom/isaigu/gymapp/train/model/TrainItem;Lcom/isaigu/gymapp/bean/TrainProgram;Lcom/isaigu/gymapp/bean/TrainProgram;)V
     .registers 5
 
     .prologue
-    .line 113
+    .line 114
     :try_start_0
     invoke-static {p2}, Lcom/isaigu/gymapp/utils/BeanUtils;->cloneObject(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -214,30 +218,30 @@
 
     check-cast v0, Lcom/isaigu/gymapp/bean/TrainProgram;
 
-    .line 114
+    .line 115
     if-eqz v0, :cond_11
 
     iget-object v1, p2, Lcom/isaigu/gymapp/bean/TrainProgram;->name:Ljava/lang/String;
 
     if-eqz v1, :cond_11
 
-    .line 115
+    .line 116
     iget-object v1, p2, Lcom/isaigu/gymapp/bean/TrainProgram;->name:Ljava/lang/String;
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/wearable/ProgramFit;->saveBase(Lcom/isaigu/gymapp/bean/TrainProgram;Ljava/lang/String;)V
     :try_end_11
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_11} :catch_12
 
-    .line 120
+    .line 121
     :cond_11
     :goto_11
     return-void
 
-    .line 117
+    .line 118
     :catch_12
     move-exception v0
 
-    .line 118
+    .line 119
     const-string v1, "ProgramFit.onMaster"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -360,23 +364,23 @@
     .registers 6
 
     .prologue
-    .line 124
+    .line 125
     invoke-static {p1}, Lcom/isaigu/gymapp/wearable/ProgramFit;->stored(Ljava/lang/String;)Lcom/isaigu/gymapp/bean/TrainProgram;
 
     move-result-object v1
 
-    .line 125
+    .line 126
     iput-object p1, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->name:Ljava/lang/String;
 
-    .line 126
+    .line 127
     if-eqz v1, :cond_23
 
-    .line 127
+    .line 128
     iget-object v0, v1, Lcom/isaigu/gymapp/bean/TrainProgram;->id:Ljava/lang/Long;
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->id:Ljava/lang/Long;
 
-    .line 128
+    .line 129
     const/4 v0, 0x0
 
     :goto_d
@@ -384,44 +388,44 @@
 
     if-ge v0, v2, :cond_23
 
-    .line 129
+    .line 130
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/wearable/ProgramFit;->bean(Lcom/isaigu/gymapp/bean/TrainProgram;I)Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
     move-result-object v2
 
-    .line 130
+    .line 131
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/wearable/ProgramFit;->bean(Lcom/isaigu/gymapp/bean/TrainProgram;I)Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
     move-result-object v3
 
-    .line 131
+    .line 132
     if-eqz v2, :cond_20
 
     if-eqz v3, :cond_20
 
-    .line 132
+    .line 133
     iget v2, v2, Lcom/isaigu/gymapp/bean/ProgramDataBean;->strenth:I
 
     iput v2, v3, Lcom/isaigu/gymapp/bean/ProgramDataBean;->strenth:I
 
-    .line 128
+    .line 129
     :cond_20
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_d
 
-    .line 136
+    .line 137
     :cond_23
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v0
 
-    .line 137
+    .line 138
     iget-object v1, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->loginUser:Lcom/isaigu/gymapp/bean/TrainUser;
 
     if-eqz v1, :cond_35
 
-    .line 138
+    .line 139
     iget-object v1, v0, Lcom/isaigu/gymapp/mgr/DataMgr;->loginUser:Lcom/isaigu/gymapp/bean/TrainUser;
 
     iget-wide v2, v1, Lcom/isaigu/gymapp/bean/TrainUser;->id:J
@@ -432,17 +436,17 @@
 
     iput-object v1, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->userId:Ljava/lang/Long;
 
-    .line 140
+    .line 141
     :cond_35
     invoke-virtual {v0, p0}, Lcom/isaigu/gymapp/mgr/DataMgr;->addOrUpdateTrainProgram(Lcom/isaigu/gymapp/bean/TrainProgram;)V
 
-    .line 142
+    .line 143
     :try_start_38
     invoke-static {p0}, Lcom/isaigu/gymapp/dialog/ActivePauseStorage;->save(Lcom/isaigu/gymapp/bean/TrainProgram;)V
     :try_end_3b
     .catch Ljava/lang/Throwable; {:try_start_38 .. :try_end_3b} :catch_4a
 
-    .line 145
+    .line 146
     :goto_3b
     const-string v1, "file_name_train_data"
 
@@ -452,7 +456,7 @@
 
     invoke-static {v1, v2, v0}, Lcom/isaigu/gymapp/utils/FileUtils;->saveListData(Ljava/lang/String;Ljava/lang/Class;Ljava/util/List;)V
 
-    .line 147
+    .line 148
     const/16 v0, 0x6a
 
     :try_start_46
@@ -460,17 +464,17 @@
     :try_end_49
     .catch Ljava/lang/Throwable; {:try_start_46 .. :try_end_49} :catch_4c
 
-    .line 150
+    .line 151
     :goto_49
     return-void
 
-    .line 143
+    .line 144
     :catch_4a
     move-exception v1
 
     goto :goto_3b
 
-    .line 148
+    .line 149
     :catch_4c
     move-exception v0
 
@@ -564,7 +568,7 @@
     .line 88
     if-nez p1, :cond_3
 
-    .line 97
+    .line 98
     :cond_2
     return-void
 
@@ -589,25 +593,28 @@
     check-cast v0, Lcom/isaigu/gymapp/train/model/TrainItem;
 
     .line 93
-    if-eqz v0, :cond_22
+    if-eqz v0, :cond_25
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/train/model/TrainItem;->isEmpty()Z
 
     move-result v2
 
-    if-nez v2, :cond_22
+    if-nez v2, :cond_25
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/train/model/TrainItem;->getTrainProgram()Lcom/isaigu/gymapp/bean/TrainProgram;
 
     move-result-object v2
 
-    if-eqz v2, :cond_22
+    if-eqz v2, :cond_25
 
     .line 94
     invoke-static {v0}, Lcom/isaigu/gymapp/train/utils/ProgramLive;->seen(Lcom/isaigu/gymapp/train/model/TrainItem;)V
 
+    .line 95
+    invoke-static {v0}, Lcom/isaigu/gymapp/wearable/DayAdapt;->tick(Lcom/isaigu/gymapp/train/model/TrainItem;)V
+
     .line 91
-    :cond_22
+    :cond_25
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0

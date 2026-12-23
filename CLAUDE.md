@@ -36,7 +36,7 @@ Agent-facing files are in English on purpose (≈2–3× fewer tokens than Cyril
   their `$Inner` classes — never mix dx outer + d8 inner) and `git checkout` the rest of `branding/smali/`.
   Then build the APK with `SKIP_JAVA_RECOMPILE=1 bash build-apk.sh` (else it recompiles everything with dx).
 - Patch scripts find anchors in vendor smali (`*_MARKER`, `OLD`/`NEW` constants) — outline shows them as `const`.
-- Tests without device: `bash scripts/ble-sim/run*.sh`, `bash scripts/ai-sim/run.sh`, `bash scripts/ai-sim/run-auto.sh`, `bash scripts/music-sim/run.sh`, `bash scripts/bluetens/run.sh`, `bash scripts/mastogo/run.sh`, `bash wiems/xems/run.sh`, `sh wiems/app/test/run.sh`, `bash scripts/fit-sim/run.sh`, `bash scripts/part-sim/run.sh`, `python3 scripts/voice-sim/run.py`, `sh scripts/voice-sim/run-gate.sh`, `sh scripts/voice-sim/run-dfu.sh`, `sh scripts/motion-sim/run.sh`, `sh scripts/motion-sim/run-dfu.sh`,
+- Tests without device: `bash scripts/ble-sim/run*.sh`, `bash scripts/ai-sim/run.sh`, `bash scripts/ai-sim/run-auto.sh`, `bash scripts/music-sim/run.sh`, `bash scripts/bluetens/run.sh`, `bash scripts/mastogo/run.sh`, `bash wiems/xems/run.sh`, `sh wiems/app/test/run.sh`, `bash scripts/fit-sim/run.sh`, `bash scripts/day-sim/run.sh`, `bash scripts/part-sim/run.sh`, `python3 scripts/voice-sim/run.py`, `sh scripts/voice-sim/run-gate.sh`, `sh scripts/voice-sim/run-dfu.sh`, `sh scripts/motion-sim/run.sh`, `sh scripts/motion-sim/run-dfu.sh`,
   `cd band-app && bash scripts/test-band.sh`, `cd server && npm test`, `python3 scripts/ui-map.py --check`,
   `sh scripts/xbody/test.sh`, `sh scripts/xbody/test-panel.sh`, `bash scripts/face-sim/run.sh`, `sh scripts/vr-coach/run.sh`, `sh scripts/vr-sound-sim/run.sh`, `sh scripts/vr-cheer-sim/run.sh`.
 - **The whole app off-device: `sh tools/app-sim/run.sh`** (real APK on Robolectric, simulated suit, voice, app clock;
@@ -93,6 +93,7 @@ Agent-facing files are in English on purpose (≈2–3× fewer tokens than Cyril
 | Absolute limits of every mode (pause from Hz, 2nd impulse ≤ 10 Hz, 60+ ≤ 85 Hz) | `docs/xems-safety-limits.md` |
 | Client list rows, search keyboard, quick start | `docs/xems-client-list.md` |
 | Training screen focus layout (one client, body figure, rings) | `docs/xems-focus-board.md` |
+| The last 24 hours of a client (phone data on five dots), the impulse eased for the day — never the strength | `docs/xems-day.md` |
 | Client ↔ tablet ↔ server sync, CF costs | `docs/xems-client-sync.md` |
 | Suit BT drop → row waits and reconnects | `docs/xems-suit-reconnect.md` |
 | Body-composition scale (Lescale P1, direct BLE, WLA25) | `docs/xems-scale.md` |

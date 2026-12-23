@@ -1933,7 +1933,8 @@ public final class FocusBoard {
             TrainItem it = list.get(i);
             key.append(System.identityHashCode(it)).append(':').append(name(it)).append(':')
                     .append(it == cur).append(':').append(running(it)).append(':')
-                    .append(it.data != null && it.data.connected).append(':').append(picked(it)).append(';');
+                    .append(it.data != null && it.data.connected).append(':').append(picked(it))
+                    .append(':').append(com.isaigu.gymapp.wearable.DayScreen.color(c, it)).append(';');
         }
         boolean all = list.size() > 1 && allTargeted();
         key.append(all);
@@ -2009,6 +2010,22 @@ public final class FocusBoard {
             LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(XemsUi.dp(c, 30), XemsUi.dp(c, 34));
             ml.leftMargin = XemsUi.dp(c, 4);
             chip.addView(more, ml);
+            // the last 24 hours of the client: how rested, and the impulse eased for the day (DayScreen)
+            TextView day = XemsUi.text(c, "", 14, XemsUi.TEXT, true);
+            int dc = com.isaigu.gymapp.wearable.DayScreen.color(c, it);
+            com.isaigu.gymapp.widget.XemsIcon di = new com.isaigu.gymapp.widget.XemsIcon(
+                    com.isaigu.gymapp.widget.XemsIcon.DAY, dc != 0 ? dc : lit && !XemsUi.dark ? XemsUi.ON_ACCENT : XemsUi.MUTED);
+            android.graphics.drawable.InsetDrawable dd = new android.graphics.drawable.InsetDrawable(di,
+                    XemsUi.dp(c, 7), XemsUi.dp(c, 6), XemsUi.dp(c, 7), XemsUi.dp(c, 6));
+            GradientDrawable disc = XemsUi.rounded(dc != 0 ? XemsUi.CARD : 0, XemsUi.dp(c, 17), 0, 0);
+            day.setBackgroundDrawable(new android.graphics.drawable.LayerDrawable(new Drawable[] {disc, dd}));
+            day.setAlpha(dc != 0 ? 1f : 0.6f);
+            day.setContentDescription(AiText.t("Последните 24 часа", "The last 24 hours"));
+            day.setOnClickListener(new DayClick(it));
+            XemsUi.pressable(day);
+            LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(XemsUi.dp(c, 36), XemsUi.dp(c, 34));
+            dl.leftMargin = XemsUi.dp(c, 4);
+            chip.addView(day, dl);
             // the client on the board can leave the training from here (the rows' swipe menu "delete")
             TextView x = XemsUi.text(c, "✕", 14, XemsUi.MUTED, true);
             x.setGravity(Gravity.CENTER);
@@ -2030,6 +2047,20 @@ public final class FocusBoard {
         lp.rightMargin = XemsUi.dp(c, 6);
         chip.setLayoutParams(lp);
         return chip;
+    }
+
+    static final class DayClick implements View.OnClickListener {
+        private final TrainItem it;
+
+        DayClick(TrainItem it) {
+            this.it = it;
+        }
+
+        @Override
+        public void onClick(View v) {
+            XemsUi.haptic(v);
+            com.isaigu.gymapp.wearable.DayScreen.open(v.getContext(), it);
+        }
     }
 
     /** The photo the row shows (when the row is laid out), else the initial in a disc. */

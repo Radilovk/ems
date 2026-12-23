@@ -122,6 +122,37 @@ public final class XemsPhoneActivity {
         }
     }
 
+    /**
+     * The newest summary of this client from the last 24 h as it came ({t, day, a: {…}}), whichever day it is of, or null
+     * — the last-24-hours window (wearable/DayScreen) judges it itself.
+     */
+    public static JSONObject last(Context c, String email, String phone) {
+        if (c == null) {
+            return null;
+        }
+        try {
+            SharedPreferences p = prefs(c);
+            String ek = XemsDossier.emailHash(email);
+            String pk = XemsDossier.phoneHash(phone);
+            String v = null;
+            String[] keys = {ek.length() > 0 ? "e" + ek : null, pk.length() > 0 ? "p" + pk : null};
+            for (String k : keys) {
+                String s = k != null ? p.getString(k, null) : null;
+                if (s != null && (v == null || tOf(s) > tOf(v))) {
+                    v = s;
+                }
+            }
+            if (v == null || System.currentTimeMillis() / 1000L - tOf(v) > 86400L) {
+                return null;
+            }
+            JSONObject o = new JSONObject(v);
+            o.put("today", todayKey().equals(dayOf(v)));
+            return o;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     static Day dayFrom(JSONObject it) {
         Day d = new Day();
         JSONArray h = it.optJSONArray("hints");

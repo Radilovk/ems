@@ -49,6 +49,13 @@ public final class XemsIcon extends Drawable {
     public static final int BEAT = 22;
     /** Deep Wave: two arcs in front of a deep wave (the logo's mark). */
     public static final int WAVE = 23;
+    /** The last 24 hours of the client (DayScreen): a phone with a heartbeat. */
+    public static final int DAY = 24;
+    public static final int MOON = 25;
+    public static final int HEART = 26;
+    /** A heartbeat line: HRV. */
+    public static final int PULSE = 27;
+    public static final int STEPS = 28;
 
     private final Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -91,6 +98,57 @@ public final class XemsIcon extends Drawable {
         c.scale(s, s);
         stroke.setStrokeWidth(2f);
         switch (type) {
+            case DAY:
+                r.set(5f, 2f, 19f, 22f);
+                c.drawRoundRect(r, 3f, 3f, stroke);
+                path.reset();
+                path.moveTo(5f, 12.5f);
+                path.lineTo(8.6f, 12.5f);
+                path.lineTo(10.4f, 8f);
+                path.lineTo(13f, 16.5f);
+                path.lineTo(14.8f, 12.5f);
+                path.lineTo(19f, 12.5f);
+                c.drawPath(path, stroke);
+                break;
+            case MOON:
+                path.reset();
+                path.moveTo(20f, 14.5f);
+                path.cubicTo(13f, 17.5f, 6.8f, 11f, 9.8f, 4f);
+                path.cubicTo(1.5f, 7f, 2f, 18.5f, 10f, 20.5f);
+                path.cubicTo(14.5f, 21.6f, 18.8f, 19f, 20f, 14.5f);
+                path.close();
+                c.drawPath(path, stroke);
+                break;
+            case HEART:
+                path.reset();
+                path.moveTo(12f, 20f);
+                path.cubicTo(2f, 13.5f, 2.2f, 5f, 7.4f, 4.5f);
+                path.cubicTo(9.8f, 4.3f, 11.4f, 5.8f, 12f, 7.4f);
+                path.cubicTo(12.6f, 5.8f, 14.2f, 4.3f, 16.6f, 4.5f);
+                path.cubicTo(21.8f, 5f, 22f, 13.5f, 12f, 20f);
+                path.close();
+                c.drawPath(path, stroke);
+                break;
+            case PULSE:
+                path.reset();
+                path.moveTo(2f, 12.5f);
+                path.lineTo(7f, 12.5f);
+                path.lineTo(9.6f, 5f);
+                path.lineTo(14f, 19.5f);
+                path.lineTo(16.6f, 12.5f);
+                path.lineTo(22f, 12.5f);
+                c.drawPath(path, stroke);
+                break;
+            case STEPS:
+                r.set(4f, 3f, 9.4f, 11.5f);
+                c.drawOval(r, stroke);
+                r.set(5f, 14f, 9f, 17.5f);
+                c.drawOval(r, stroke);
+                r.set(14.6f, 6.5f, 20f, 15f);
+                c.drawOval(r, stroke);
+                r.set(15f, 17.5f, 19f, 21f);
+                c.drawOval(r, stroke);
+                break;
             case DUMBBELL:
                 r.set(2.5f, 8f, 6.5f, 16f);
                 c.drawRoundRect(r, 1.5f, 1.5f, stroke);

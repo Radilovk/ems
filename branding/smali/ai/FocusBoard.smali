@@ -36,6 +36,7 @@
         Lcom/isaigu/gymapp/ai/FocusBoard$AllClick;,
         Lcom/isaigu/gymapp/ai/FocusBoard$AddClick;,
         Lcom/isaigu/gymapp/ai/FocusBoard$ClientMenuClick;,
+        Lcom/isaigu/gymapp/ai/FocusBoard$DayClick;,
         Lcom/isaigu/gymapp/ai/FocusBoard$RemoveClick;,
         Lcom/isaigu/gymapp/ai/FocusBoard$FocusClick;,
         Lcom/isaigu/gymapp/ai/FocusBoard$Unpop;,
@@ -1409,7 +1410,7 @@
     .registers 2
 
     .prologue
-    .line 2295
+    .line 2326
     if-eqz p0, :cond_12
 
     iget-object v0, p0, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
@@ -1420,7 +1421,7 @@
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;->macAddress:Ljava/lang/String;
 
-    .line 2296
+    .line 2327
     invoke-static {v0}, Lcom/isaigu/gymapp/bodytech/BtBridge;->isBodytechMac(Ljava/lang/String;)Z
 
     move-result v0
@@ -1429,11 +1430,11 @@
 
     const/4 v0, 0x1
 
-    .line 2295
+    .line 2326
     :goto_11
     return v0
 
-    .line 2296
+    .line 2327
     :cond_12
     const/4 v0, 0x0
 
@@ -1642,28 +1643,28 @@
     .registers 5
 
     .prologue
-    .line 2453
+    .line 2484
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->current()Lcom/isaigu/gymapp/train/model/TrainItem;
 
     move-result-object v0
 
-    .line 2454
+    .line 2485
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->bean(Lcom/isaigu/gymapp/train/model/TrainItem;)Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
     move-result-object v1
 
     if-nez v1, :cond_b
 
-    .line 2464
+    .line 2495
     :goto_a
     return-void
 
-    .line 2458
+    .line 2489
     :cond_b
     :try_start_b
     invoke-static {v0, p0, p1}, Lcom/isaigu/gymapp/train/utils/PartStrength;->channelBy(Lcom/isaigu/gymapp/train/model/TrainItem;II)V
 
-    .line 2459
+    .line 2490
     const/4 v1, 0x0
 
     const/4 v2, 0x1
@@ -1672,17 +1673,17 @@
     :try_end_13
     .catch Ljava/lang/Throwable; {:try_start_b .. :try_end_13} :catch_17
 
-    .line 2463
+    .line 2494
     :goto_13
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->refresh()V
 
     goto :goto_a
 
-    .line 2460
+    .line 2491
     :catch_17
     move-exception v0
 
-    .line 2461
+    .line 2492
     const-string v1, "FocusBoard.channel"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -1696,7 +1697,7 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 2316
+    .line 2347
     sget-object v0, Lcom/isaigu/gymapp/ai/FocusBoard;->root:Landroid/view/View;
 
     if-eqz v0, :cond_2f
@@ -1727,44 +1728,44 @@
 
     move-result-object v0
 
-    .line 2317
+    .line 2348
     :goto_20
     if-eqz v0, :cond_2b
 
-    .line 2320
+    .line 2351
     sget-boolean v1, Lcom/isaigu/gymapp/ai/FocusBoard;->locked:Z
 
     sput-boolean v1, Lcom/isaigu/gymapp/wearable/PartPick;->single:Z
 
-    .line 2322
+    .line 2353
     :try_start_26
     invoke-virtual {v0}, Landroid/view/View;->performClick()Z
     :try_end_29
     .catchall {:try_start_26 .. :try_end_29} :catchall_31
 
-    .line 2324
+    .line 2355
     sput-boolean v3, Lcom/isaigu/gymapp/wearable/PartPick;->single:Z
 
-    .line 2327
+    .line 2358
     :cond_2b
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->later()V
 
-    .line 2328
+    .line 2359
     return-void
 
-    .line 2316
+    .line 2347
     :cond_2f
     const/4 v0, 0x0
 
     goto :goto_20
 
-    .line 2324
+    .line 2355
     :catchall_31
     move-exception v0
 
     sput-boolean v3, Lcom/isaigu/gymapp/wearable/PartPick;->single:Z
 
-    .line 2325
+    .line 2356
     throw v0
 .end method
 
@@ -1844,60 +1845,54 @@
 .end method
 
 .method private static clientChip(Landroid/content/Context;Lcom/isaigu/gymapp/train/model/TrainItem;ZZ)Landroid/view/View;
-    .registers 16
+    .registers 13
 
     .prologue
-    const/high16 v11, 0x40c00000    # 6.0f
-
-    const/high16 v10, 0x42080000    # 34.0f
-
-    const/4 v1, 0x0
-
-    const/high16 v9, 0x40800000    # 4.0f
-
-    const/4 v2, 0x1
-
-    .line 1980
+    .line 1981
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
-    move-result-object v5
+    move-result-object v7
 
-    .line 1981
+    .line 1982
     const/high16 v0, 0x40a00000    # 5.0f
 
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v0
 
-    invoke-static {p0, v9}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+    const/high16 v1, 0x40800000    # 4.0f
+
+    invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v1
+
+    const/high16 v2, 0x41600000    # 14.0f
+
+    invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    const/high16 v3, 0x40800000    # 4.0f
+
+    invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v3
 
-    const/high16 v4, 0x41600000    # 14.0f
+    invoke-virtual {v7, v0, v1, v2, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    invoke-static {p0, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
-
-    move-result v4
-
-    invoke-static {p0, v9}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
-
-    move-result v6
-
-    invoke-virtual {v5, v0, v3, v4, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 1982
+    .line 1983
     const/high16 v0, 0x41b00000    # 22.0f
 
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v0
 
-    int-to-float v6, v0
+    int-to-float v3, v0
 
-    .line 1983
-    if-nez p3, :cond_38
+    .line 1984
+    if-nez p3, :cond_35
 
-    if-eqz p2, :cond_186
+    if-eqz p2, :cond_233
 
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->clients()Ljava/util/List;
 
@@ -1907,188 +1902,208 @@
 
     move-result v0
 
-    if-gt v0, v2, :cond_186
+    const/4 v1, 0x1
 
-    :cond_38
-    move v4, v2
+    if-gt v0, v1, :cond_233
 
-    .line 1984
-    :goto_39
-    if-eqz v4, :cond_189
+    :cond_35
+    const/4 v0, 0x1
+
+    move v2, v0
+
+    .line 1985
+    :goto_37
+    if-eqz v2, :cond_237
 
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->ACCENT:I
 
-    invoke-static {p0, v0, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->glow(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {p0, v0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->glow(Landroid/content/Context;IF)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v0
+
+    .line 1986
+    :goto_3f
+    sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
 
     .line 1985
-    :goto_41
-    sget v3, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
-
-    .line 1984
-    invoke-static {v0, v3, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->ripple(Landroid/graphics/drawable/Drawable;IF)Landroid/graphics/drawable/Drawable;
+    invoke-static {v0, v1, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->ripple(Landroid/graphics/drawable/Drawable;IF)Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
-    invoke-virtual {v5, v0}, Landroid/widget/LinearLayout;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    .line 1987
-    invoke-static {p1}, Lcom/isaigu/gymapp/ai/FocusBoard;->name(Lcom/isaigu/gymapp/train/model/TrainItem;)Ljava/lang/String;
-
-    move-result-object v6
+    invoke-virtual {v7, v0}, Landroid/widget/LinearLayout;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
     .line 1988
-    invoke-static {p0, p1, v6}, Lcom/isaigu/gymapp/ai/FocusBoard;->photo(Landroid/content/Context;Lcom/isaigu/gymapp/train/model/TrainItem;Ljava/lang/String;)Landroid/view/View;
+    invoke-static {p1}, Lcom/isaigu/gymapp/ai/FocusBoard;->name(Lcom/isaigu/gymapp/train/model/TrainItem;)Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 1989
+    invoke-static {p0, p1, v3}, Lcom/isaigu/gymapp/ai/FocusBoard;->photo(Landroid/content/Context;Lcom/isaigu/gymapp/train/model/TrainItem;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v0
 
-    .line 1989
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-static {p0, v10}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
-
-    move-result v7
-
-    invoke-static {p0, v10}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
-
-    move-result v8
-
-    invoke-direct {v3, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v5, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
     .line 1990
-    const/high16 v7, 0x41700000    # 15.0f
+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
-    if-eqz v4, :cond_1a5
+    const/high16 v4, 0x42080000    # 34.0f
+
+    invoke-static {p0, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v4
+
+    const/high16 v5, 0x42080000    # 34.0f
+
+    invoke-static {p0, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v5
+
+    invoke-direct {v1, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v7, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 1991
+    const/high16 v4, 0x41700000    # 15.0f
+
+    if-eqz v2, :cond_253
 
     sget-boolean v0, Lcom/isaigu/gymapp/widget/XemsUi;->dark:Z
 
-    if-nez v0, :cond_1a5
+    if-nez v0, :cond_253
 
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->ON_ACCENT:I
 
-    move v3, v0
+    move v1, v0
+
+    .line 1992
+    :goto_6f
+    if-nez p2, :cond_73
+
+    if-eqz v2, :cond_261
+
+    :cond_73
+    const/4 v0, 0x1
 
     .line 1991
-    :goto_6d
-    if-nez p2, :cond_71
-
-    if-eqz v4, :cond_1b3
-
-    :cond_71
-    move v0, v2
-
-    .line 1990
-    :goto_72
-    invoke-static {p0, v6, v7, v3, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    :goto_74
+    invoke-static {p0, v3, v4, v1, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v0
 
-    .line 1992
-    const/high16 v3, 0x41000000    # 8.0f
-
-    invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
-
-    move-result v3
-
-    invoke-static {p0, v11}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
-
-    move-result v6
-
-    invoke-virtual {v0, v3, v1, v6, v1}, Landroid/widget/TextView;->setPadding(IIII)V
-
     .line 1993
-    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setSingleLine(Z)V
-
-    .line 1994
-    invoke-virtual {v5, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 1995
-    new-instance v3, Landroid/view/View;
-
-    invoke-direct {v3, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
-
-    .line 1996
-    new-instance v6, Landroid/graphics/drawable/GradientDrawable;
-
-    invoke-direct {v6}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-
-    .line 1997
-    invoke-virtual {v6, v2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
-
-    .line 1998
-    iget-object v0, p1, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
-
-    if-eqz v0, :cond_a1
-
-    iget-object v0, p1, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
-
-    iget-boolean v0, v0, Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;->connected:Z
-
-    if-eqz v0, :cond_a1
-
-    move v1, v2
-
-    .line 1999
-    :cond_a1
-    if-nez v1, :cond_1b6
-
-    sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->DANGER:I
-
-    :goto_a5
-    invoke-virtual {v6, v0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-
-    .line 2000
-    invoke-virtual {v3, v6}, Landroid/view/View;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    .line 2001
-    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
-
     const/high16 v1, 0x41000000    # 8.0f
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v1
 
-    const/high16 v6, 0x41000000    # 8.0f
+    const/4 v3, 0x0
 
-    invoke-static {p0, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+    const/high16 v4, 0x40c00000    # 6.0f
 
-    move-result v6
+    invoke-static {p0, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
-    invoke-direct {v0, v1, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    move-result v4
 
-    invoke-virtual {v5, v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    const/4 v5, 0x0
+
+    invoke-virtual {v0, v1, v3, v4, v5}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 1994
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    .line 1995
+    invoke-virtual {v7, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 1996
+    new-instance v1, Landroid/view/View;
+
+    invoke-direct {v1, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    .line 1997
+    new-instance v3, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    .line 1998
+    const/4 v0, 0x1
+
+    invoke-virtual {v3, v0}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
+
+    .line 1999
+    iget-object v0, p1, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
+
+    if-eqz v0, :cond_264
+
+    iget-object v0, p1, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
+
+    iget-boolean v0, v0, Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;->connected:Z
+
+    if-eqz v0, :cond_264
+
+    const/4 v0, 0x1
+
+    .line 2000
+    :goto_a9
+    if-nez v0, :cond_267
+
+    sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->DANGER:I
+
+    :goto_ad
+    invoke-virtual {v3, v0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    .line 2001
+    invoke-virtual {v1, v3}, Landroid/view/View;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
     .line 2002
-    if-eqz p2, :cond_156
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 2004
+    const/high16 v3, 0x41000000    # 8.0f
+
+    invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v3
+
+    const/high16 v4, 0x41000000    # 8.0f
+
+    invoke-static {p0, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v4
+
+    invoke-direct {v0, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v7, v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 2003
+    if-eqz p2, :cond_1ff
+
+    .line 2005
     const-string v1, "\u25be"
 
     const/high16 v3, 0x41880000    # 17.0f
 
-    if-eqz v4, :cond_1c4
+    if-eqz v2, :cond_275
 
     sget-boolean v0, Lcom/isaigu/gymapp/widget/XemsUi;->dark:Z
 
-    if-nez v0, :cond_1c4
+    if-nez v0, :cond_275
 
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->ON_ACCENT:I
 
-    :goto_cd
-    invoke-static {p0, v1, v3, v0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    :goto_d5
+    const/4 v4, 0x1
+
+    invoke-static {p0, v1, v3, v0, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v0
 
-    .line 2005
+    .line 2006
     const/16 v1, 0x11
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 2006
+    .line 2007
     const-string v1, "\u0414\u0440\u0443\u0433 \u043a\u043b\u0438\u0435\u043d\u0442"
 
     const-string v3, "Another client"
@@ -2099,17 +2114,17 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 2007
+    .line 2008
     new-instance v1, Lcom/isaigu/gymapp/ai/FocusBoard$ClientMenuClick;
 
-    invoke-direct {v1, v5}, Lcom/isaigu/gymapp/ai/FocusBoard$ClientMenuClick;-><init>(Landroid/view/View;)V
+    invoke-direct {v1, v7}, Lcom/isaigu/gymapp/ai/FocusBoard$ClientMenuClick;-><init>(Landroid/view/View;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 2008
+    .line 2009
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->pressable(Landroid/view/View;)V
 
-    .line 2009
+    .line 2010
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v3, 0x41f00000    # 30.0f
@@ -2118,111 +2133,289 @@
 
     move-result v3
 
-    invoke-static {p0, v10}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+    const/high16 v4, 0x42080000    # 34.0f
+
+    invoke-static {p0, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v4
 
     invoke-direct {v1, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 2010
-    invoke-static {p0, v9}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+    .line 2011
+    const/high16 v3, 0x40800000    # 4.0f
+
+    invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v3
 
     iput v3, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 2011
-    invoke-virtual {v5, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 2012
+    invoke-virtual {v7, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2013
+    .line 2014
+    const-string v0, ""
+
+    const/high16 v1, 0x41600000    # 14.0f
+
+    sget v3, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
+
+    const/4 v4, 0x1
+
+    invoke-static {p0, v0, v1, v3, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
+
+    move-result-object v8
+
+    .line 2015
+    invoke-static {p0, p1}, Lcom/isaigu/gymapp/wearable/DayScreen;->color(Landroid/content/Context;Lcom/isaigu/gymapp/train/model/TrainItem;)I
+
+    move-result v6
+
+    .line 2016
+    new-instance v1, Lcom/isaigu/gymapp/widget/XemsIcon;
+
+    const/16 v3, 0x18
+
+    .line 2017
+    if-eqz v6, :cond_279
+
+    move v0, v6
+
+    :goto_127
+    invoke-direct {v1, v3, v0}, Lcom/isaigu/gymapp/widget/XemsIcon;-><init>(II)V
+
+    .line 2018
+    new-instance v0, Landroid/graphics/drawable/InsetDrawable;
+
+    const/high16 v2, 0x40e00000    # 7.0f
+
+    .line 2019
+    invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    const/high16 v3, 0x40c00000    # 6.0f
+
+    invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v3
+
+    const/high16 v4, 0x40e00000    # 7.0f
+
+    invoke-static {p0, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v4
+
+    const/high16 v5, 0x40c00000    # 6.0f
+
+    invoke-static {p0, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v5
+
+    invoke-direct/range {v0 .. v5}, Landroid/graphics/drawable/InsetDrawable;-><init>(Landroid/graphics/drawable/Drawable;IIII)V
+
+    .line 2020
+    if-eqz v6, :cond_287
+
+    sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->CARD:I
+
+    :goto_14b
+    const/high16 v2, 0x41880000    # 17.0f
+
+    invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    invoke-static {v1, v2, v3, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->rounded(IFII)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v1
+
+    .line 2021
+    new-instance v2, Landroid/graphics/drawable/LayerDrawable;
+
+    const/4 v3, 0x2
+
+    new-array v3, v3, [Landroid/graphics/drawable/Drawable;
+
+    const/4 v4, 0x0
+
+    aput-object v1, v3, v4
+
+    const/4 v1, 0x1
+
+    aput-object v0, v3, v1
+
+    invoke-direct {v2, v3}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
+
+    invoke-virtual {v8, v2}, Landroid/widget/TextView;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    .line 2022
+    if-eqz v6, :cond_28a
+
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    :goto_16d
+    invoke-virtual {v8, v0}, Landroid/widget/TextView;->setAlpha(F)V
+
+    .line 2023
+    const-string v0, "\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0442\u0435 24 \u0447\u0430\u0441\u0430"
+
+    const-string v1, "The last 24 hours"
+
+    invoke-static {v0, v1}, Lcom/isaigu/gymapp/ai/AiText;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v8, v0}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
+
+    .line 2024
+    new-instance v0, Lcom/isaigu/gymapp/ai/FocusBoard$DayClick;
+
+    invoke-direct {v0, p1}, Lcom/isaigu/gymapp/ai/FocusBoard$DayClick;-><init>(Lcom/isaigu/gymapp/train/model/TrainItem;)V
+
+    invoke-virtual {v8, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 2025
+    invoke-static {v8}, Lcom/isaigu/gymapp/widget/XemsUi;->pressable(Landroid/view/View;)V
+
+    .line 2026
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v1, 0x42100000    # 36.0f
+
+    invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v1
+
+    const/high16 v2, 0x42080000    # 34.0f
+
+    invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 2027
+    const/high16 v1, 0x40800000    # 4.0f
+
+    invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v1
+
+    iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    .line 2028
+    invoke-virtual {v7, v8, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 2030
     const-string v0, "\u2715"
 
     const/high16 v1, 0x41600000    # 14.0f
 
-    sget v3, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
+    sget v2, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
-    invoke-static {p0, v0, v1, v3, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    const/4 v3, 0x1
+
+    invoke-static {p0, v0, v1, v2, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v0
 
-    .line 2014
+    .line 2031
     const/16 v1, 0x11
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 2015
+    .line 2032
     const-string v1, "\u041c\u0430\u0445\u043d\u0438 \u043a\u043b\u0438\u0435\u043d\u0442\u0430"
 
-    const-string v3, "Remove the client"
+    const-string v2, "Remove the client"
 
-    invoke-static {v1, v3}, Lcom/isaigu/gymapp/ai/AiText;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v1, v2}, Lcom/isaigu/gymapp/ai/AiText;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 2016
+    .line 2033
     new-instance v1, Lcom/isaigu/gymapp/ai/FocusBoard$RemoveClick;
 
     invoke-direct {v1, p1}, Lcom/isaigu/gymapp/ai/FocusBoard$RemoveClick;-><init>(Lcom/isaigu/gymapp/train/model/TrainItem;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 2017
+    .line 2034
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->pressable(Landroid/view/View;)V
 
-    .line 2018
+    .line 2035
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v3, 0x41f00000    # 30.0f
+    const/high16 v2, 0x41f00000    # 30.0f
+
+    invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    const/high16 v3, 0x42080000    # 34.0f
 
     invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v3
 
-    invoke-static {p0, v10}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+    invoke-direct {v1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    move-result v4
+    .line 2036
+    const/high16 v2, 0x40c00000    # 6.0f
 
-    invoke-direct {v1, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
-    .line 2019
-    invoke-static {p0, v11}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+    move-result v2
 
-    move-result v3
+    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    iput v3, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    .line 2037
+    invoke-virtual {v7, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2020
-    invoke-virtual {v5, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 2021
+    .line 2038
     const/high16 v0, 0x40a00000    # 5.0f
 
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v0
 
-    invoke-static {p0, v9}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+    const/high16 v1, 0x40800000    # 4.0f
+
+    invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v1
 
-    invoke-static {p0, v9}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+    const/high16 v2, 0x40800000    # 4.0f
+
+    invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    const/high16 v3, 0x40800000    # 4.0f
+
+    invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v3
 
-    invoke-static {p0, v9}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+    invoke-virtual {v7, v0, v1, v2, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    move-result v4
+    .line 2040
+    :cond_1ff
+    const/4 v0, 0x1
 
-    invoke-virtual {v5, v0, v1, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v7, v0}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    .line 2023
-    :cond_156
-    invoke-virtual {v5, v2}, Landroid/widget/LinearLayout;->setClickable(Z)V
-
-    .line 2025
-    if-eqz p2, :cond_1c8
+    .line 2042
+    if-eqz p2, :cond_28f
 
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->clients()Ljava/util/List;
 
@@ -2232,176 +2425,217 @@
 
     move-result v0
 
-    if-gt v0, v2, :cond_1c8
+    const/4 v1, 0x1
+
+    if-gt v0, v1, :cond_28f
 
     new-instance v0, Lcom/isaigu/gymapp/ai/FocusBoard$ClientMenuClick;
 
-    invoke-direct {v0, v5}, Lcom/isaigu/gymapp/ai/FocusBoard$ClientMenuClick;-><init>(Landroid/view/View;)V
+    invoke-direct {v0, v7}, Lcom/isaigu/gymapp/ai/FocusBoard$ClientMenuClick;-><init>(Landroid/view/View;)V
 
-    :goto_16a
-    invoke-virtual {v5, v0}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    :goto_215
+    invoke-virtual {v7, v0}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 2027
-    invoke-static {v5}, Lcom/isaigu/gymapp/widget/XemsUi;->pressable(Landroid/view/View;)V
+    .line 2044
+    invoke-static {v7}, Lcom/isaigu/gymapp/widget/XemsUi;->pressable(Landroid/view/View;)V
 
-    .line 2028
+    .line 2045
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x2
 
     const/high16 v2, 0x42280000    # 42.0f
 
-    .line 2029
+    .line 2046
     invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v2
 
     invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 2030
-    invoke-static {p0, v11}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+    .line 2047
+    const/high16 v1, 0x40c00000    # 6.0f
+
+    invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v1
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 2031
-    invoke-virtual {v5, v0}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    .line 2048
+    invoke-virtual {v7, v0}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 2032
-    return-object v5
+    .line 2049
+    return-object v7
 
-    :cond_186
-    move v4, v1
+    .line 1984
+    :cond_233
+    const/4 v0, 0x0
 
-    .line 1983
-    goto/16 :goto_39
+    move v2, v0
 
-    .line 1985
-    :cond_189
-    sget v7, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
+    goto/16 :goto_37
 
-    if-eqz p2, :cond_19e
+    .line 1986
+    :cond_237
+    sget v4, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
+
+    if-eqz p2, :cond_24c
 
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->ACCENT:I
 
-    move v3, v0
+    move v1, v0
 
-    .line 1986
-    :goto_190
-    if-eqz p2, :cond_1a2
+    .line 1987
+    :goto_23e
+    if-eqz p2, :cond_250
 
     const/high16 v0, 0x3fc00000    # 1.5f
 
-    :goto_194
+    :goto_242
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v0
 
-    .line 1985
-    invoke-static {v7, v6, v3, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->rounded(IFII)Landroid/graphics/drawable/GradientDrawable;
+    .line 1986
+    invoke-static {v4, v3, v1, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->rounded(IFII)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v0
 
-    goto/16 :goto_41
+    goto/16 :goto_3f
 
-    :cond_19e
+    :cond_24c
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->STROKE:I
 
-    move v3, v0
+    move v1, v0
 
-    goto :goto_190
+    goto :goto_23e
 
-    .line 1986
-    :cond_1a2
+    .line 1987
+    :cond_250
     const/high16 v0, 0x3f800000    # 1.0f
 
-    goto :goto_194
-
-    .line 1990
-    :cond_1a5
-    if-nez p2, :cond_1a9
-
-    if-eqz v4, :cond_1ae
-
-    :cond_1a9
-    sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
-
-    move v3, v0
-
-    goto/16 :goto_6d
+    goto :goto_242
 
     .line 1991
-    :cond_1ae
+    :cond_253
+    if-nez p2, :cond_257
+
+    if-eqz v2, :cond_25c
+
+    :cond_257
+    sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
+
+    move v1, v0
+
+    goto/16 :goto_6f
+
+    .line 1992
+    :cond_25c
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
-    move v3, v0
+    move v1, v0
 
-    goto/16 :goto_6d
+    goto/16 :goto_6f
 
-    :cond_1b3
-    move v0, v1
+    :cond_261
+    const/4 v0, 0x0
 
-    goto/16 :goto_72
+    goto/16 :goto_74
 
     .line 1999
-    :cond_1b6
+    :cond_264
+    const/4 v0, 0x0
+
+    goto/16 :goto_a9
+
+    .line 2000
+    :cond_267
     invoke-static {p1}, Lcom/isaigu/gymapp/ai/FocusBoard;->running(Lcom/isaigu/gymapp/train/model/TrainItem;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_1c0
+    if-eqz v0, :cond_271
 
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->GO_TEXT:I
 
-    goto/16 :goto_a5
+    goto/16 :goto_ad
 
-    :cond_1c0
+    :cond_271
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->HINT:I
 
-    goto/16 :goto_a5
+    goto/16 :goto_ad
 
-    .line 2004
-    :cond_1c4
+    .line 2005
+    :cond_275
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
 
-    goto/16 :goto_cd
+    goto/16 :goto_d5
 
-    .line 2026
-    :cond_1c8
+    .line 2017
+    :cond_279
+    if-eqz v2, :cond_283
+
+    sget-boolean v0, Lcom/isaigu/gymapp/widget/XemsUi;->dark:Z
+
+    if-nez v0, :cond_283
+
+    sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->ON_ACCENT:I
+
+    goto/16 :goto_127
+
+    :cond_283
+    sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
+
+    goto/16 :goto_127
+
+    .line 2020
+    :cond_287
+    const/4 v1, 0x0
+
+    goto/16 :goto_14b
+
+    .line 2022
+    :cond_28a
+    const v0, 0x3f19999a    # 0.6f
+
+    goto/16 :goto_16d
+
+    .line 2043
+    :cond_28f
     new-instance v0, Lcom/isaigu/gymapp/ai/FocusBoard$FocusClick;
 
     invoke-direct {v0, p1}, Lcom/isaigu/gymapp/ai/FocusBoard$FocusClick;-><init>(Lcom/isaigu/gymapp/train/model/TrainItem;)V
 
-    goto :goto_16a
+    goto :goto_215
 .end method
 
 .method static clientSwapped()V
     .registers 1
 
     .prologue
-    .line 2132
+    .line 2163
     const-string v0, ""
 
     sput-object v0, Lcom/isaigu/gymapp/ai/FocusBoard;->clientsKey:Ljava/lang/String;
 
-    .line 2133
+    .line 2164
     const/4 v0, 0x0
 
     sput-object v0, Lcom/isaigu/gymapp/ai/FocusBoard;->sexOf:Lcom/isaigu/gymapp/train/model/TrainItem;
 
-    .line 2134
+    .line 2165
     sget-object v0, Lcom/isaigu/gymapp/ai/FocusBoard;->RATIO:Ljava/util/WeakHashMap;
 
     invoke-virtual {v0}, Ljava/util/WeakHashMap;->clear()V
 
-    .line 2135
+    .line 2166
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->later()V
 
-    .line 2136
+    .line 2167
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->refresh()V
 
-    .line 2137
+    .line 2168
     return-void
 .end method
 
@@ -4073,7 +4307,7 @@
 
     if-nez v0, :cond_d
 
-    .line 1973
+    .line 1974
     :cond_c
     :goto_c
     return-void
@@ -4092,7 +4326,7 @@
 
     move-result v0
 
-    if-ge v1, v0, :cond_76
+    if-ge v1, v0, :cond_82
 
     .line 1933
     invoke-interface {p1, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -4126,7 +4360,7 @@
 
     move-result-object v6
 
-    if-ne v0, p2, :cond_72
+    if-ne v0, p2, :cond_7e
 
     move v3, v4
 
@@ -4154,13 +4388,13 @@
 
     iget-object v3, v0, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
 
-    if-eqz v3, :cond_74
+    if-eqz v3, :cond_80
 
     iget-object v3, v0, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
 
     iget-boolean v3, v3, Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;->connected:Z
 
-    if-eqz v3, :cond_74
+    if-eqz v3, :cond_80
 
     move v3, v4
 
@@ -4176,9 +4410,22 @@
 
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->picked(Lcom/isaigu/gymapp/train/model/TrainItem;)Z
 
+    move-result v6
+
+    invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    .line 1937
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-static {p0, v0}, Lcom/isaigu/gymapp/wearable/DayScreen;->color(Landroid/content/Context;Lcom/isaigu/gymapp/train/model/TrainItem;)I
+
     move-result v0
 
-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -4193,44 +4440,44 @@
 
     goto :goto_13
 
-    :cond_72
+    :cond_7e
     move v3, v2
 
     .line 1934
     goto :goto_3a
 
-    :cond_74
+    :cond_80
     move v3, v2
 
     .line 1935
     goto :goto_59
 
-    .line 1938
-    :cond_76
+    .line 1939
+    :cond_82
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result v0
 
-    if-le v0, v4, :cond_136
+    if-le v0, v4, :cond_142
 
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->allTargeted()Z
 
     move-result v0
 
-    if-eqz v0, :cond_136
+    if-eqz v0, :cond_142
 
     move v1, v4
 
-    .line 1939
-    :goto_83
+    .line 1940
+    :goto_8f
     invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
-    .line 1940
+    .line 1941
     invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 1941
+    .line 1942
     sget-object v3, Lcom/isaigu/gymapp/ai/FocusBoard;->clientsKey:Ljava/lang/String;
 
     invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -4239,22 +4486,22 @@
 
     if-nez v3, :cond_c
 
-    .line 1944
+    .line 1945
     sput-object v0, Lcom/isaigu/gymapp/ai/FocusBoard;->clientsKey:Ljava/lang/String;
 
-    .line 1945
+    .line 1946
     sget-object v0, Lcom/isaigu/gymapp/ai/FocusBoard;->clientRow:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 1946
+    .line 1947
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result v0
 
-    if-le v0, v4, :cond_10a
+    if-le v0, v4, :cond_116
 
-    .line 1948
+    .line 1949
     const-string v0, "\u0412\u0441\u0438\u0447\u043a\u0438"
 
     const-string v3, "All"
@@ -4263,25 +4510,25 @@
 
     move-result-object v3
 
-    if-eqz v1, :cond_13d
+    if-eqz v1, :cond_149
 
     sget-boolean v0, Lcom/isaigu/gymapp/widget/XemsUi;->dark:Z
 
-    if-eqz v0, :cond_139
+    if-eqz v0, :cond_145
 
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
 
-    :goto_af
+    :goto_bb
     invoke-static {p0, v3, v8, v0, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v3
 
-    .line 1950
+    .line 1951
     const/16 v0, 0x11
 
     invoke-virtual {v3, v0}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 1951
+    .line 1952
     invoke-static {p0, v8}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v0
@@ -4292,7 +4539,7 @@
 
     invoke-virtual {v3, v0, v2, v5, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1952
+    .line 1953
     const/high16 v0, 0x41a80000    # 21.0f
 
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -4301,8 +4548,8 @@
 
     int-to-float v5, v0
 
-    .line 1953
-    if-eqz v1, :cond_141
+    .line 1954
+    if-eqz v1, :cond_14d
 
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->ACCENT:I
 
@@ -4310,18 +4557,18 @@
 
     move-result-object v0
 
-    .line 1954
-    :goto_d2
+    .line 1955
+    :goto_de
     sget v6, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
 
-    .line 1953
+    .line 1954
     invoke-static {v0, v6, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->ripple(Landroid/graphics/drawable/Drawable;IF)Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
     invoke-virtual {v3, v0}, Landroid/widget/TextView;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1955
+    .line 1956
     const-string v0, "\u0411\u0443\u0442\u043e\u043d\u0438\u0442\u0435 \u0437\u0430 \u0432\u0441\u0438\u0447\u043a\u0438 \u043a\u043b\u0438\u0435\u043d\u0442\u0438"
 
     const-string v5, "The keys for every client"
@@ -4332,31 +4579,31 @@
 
     invoke-virtual {v3, v0}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 1956
+    .line 1957
     new-instance v0, Lcom/isaigu/gymapp/ai/FocusBoard$AllClick;
 
     invoke-direct {v0}, Lcom/isaigu/gymapp/ai/FocusBoard$AllClick;-><init>()V
 
     invoke-virtual {v3, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1957
+    .line 1958
     invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsUi;->pressable(Landroid/view/View;)V
 
-    .line 1958
+    .line 1959
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v5, -0x2
 
     const/high16 v6, 0x42280000    # 42.0f
 
-    .line 1959
+    .line 1960
     invoke-static {p0, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v6
 
     invoke-direct {v0, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1960
+    .line 1961
     const/high16 v5, 0x40c00000    # 6.0f
 
     invoke-static {p0, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -4365,86 +4612,86 @@
 
     iput v5, v0, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 1961
+    .line 1962
     sget-object v5, Lcom/isaigu/gymapp/ai/FocusBoard;->clientRow:Landroid/widget/LinearLayout;
 
     invoke-virtual {v5, v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    :cond_10a
+    :cond_116
     move v3, v2
 
-    .line 1963
-    :goto_10b
+    .line 1964
+    :goto_117
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result v0
 
-    if-ge v3, v0, :cond_154
+    if-ge v3, v0, :cond_160
 
-    .line 1964
+    .line 1965
     invoke-interface {p1, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/isaigu/gymapp/train/model/TrainItem;
 
-    .line 1965
+    .line 1966
     sget-object v7, Lcom/isaigu/gymapp/ai/FocusBoard;->clientRow:Landroid/widget/LinearLayout;
 
-    if-ne v0, p2, :cond_150
+    if-ne v0, p2, :cond_15c
 
     move v5, v4
 
-    :goto_11c
+    :goto_128
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result v6
 
-    if-le v6, v4, :cond_152
+    if-le v6, v4, :cond_15e
 
-    if-nez v1, :cond_152
+    if-nez v1, :cond_15e
 
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->picked(Lcom/isaigu/gymapp/train/model/TrainItem;)Z
 
     move-result v6
 
-    if-eqz v6, :cond_152
+    if-eqz v6, :cond_15e
 
     move v6, v4
 
-    :goto_12b
+    :goto_137
     invoke-static {p0, v0, v5, v6}, Lcom/isaigu/gymapp/ai/FocusBoard;->clientChip(Landroid/content/Context;Lcom/isaigu/gymapp/train/model/TrainItem;ZZ)Landroid/view/View;
 
     move-result-object v0
 
     invoke-virtual {v7, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1963
+    .line 1964
     add-int/lit8 v0, v3, 0x1
 
     move v3, v0
 
-    goto :goto_10b
+    goto :goto_117
 
-    :cond_136
+    :cond_142
     move v1, v2
 
-    .line 1938
-    goto/16 :goto_83
+    .line 1939
+    goto/16 :goto_8f
 
-    .line 1949
-    :cond_139
+    .line 1950
+    :cond_145
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->ON_ACCENT:I
 
-    goto/16 :goto_af
+    goto/16 :goto_bb
 
-    :cond_13d
+    :cond_149
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
-    goto/16 :goto_af
+    goto/16 :goto_bb
 
-    .line 1954
-    :cond_141
+    .line 1955
+    :cond_14d
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
 
     sget v6, Lcom/isaigu/gymapp/widget/XemsUi;->STROKE:I
@@ -4459,21 +4706,21 @@
 
     move-result-object v0
 
-    goto :goto_d2
+    goto :goto_de
 
-    :cond_150
+    :cond_15c
     move v5, v2
 
-    .line 1965
-    goto :goto_11c
+    .line 1966
+    goto :goto_128
 
-    :cond_152
+    :cond_15e
     move v6, v2
 
-    goto :goto_12b
+    goto :goto_137
 
-    .line 1967
-    :cond_154
+    .line 1968
+    :cond_160
     const-string v0, "+"
 
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
@@ -4486,7 +4733,7 @@
 
     move-result-object v0
 
-    .line 1968
+    .line 1969
     const-string v1, "\u0414\u043e\u0431\u0430\u0432\u0438 \u043a\u043b\u0438\u0435\u043d\u0442"
 
     const-string v2, "Add client"
@@ -4497,14 +4744,14 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 1969
+    .line 1970
     new-instance v1, Lcom/isaigu/gymapp/ai/FocusBoard$AddClick;
 
     invoke-direct {v1}, Lcom/isaigu/gymapp/ai/FocusBoard$AddClick;-><init>()V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1970
+    .line 1971
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-static {p0, v9}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -4517,7 +4764,7 @@
 
     invoke-direct {v1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1971
+    .line 1972
     const/high16 v2, 0x40800000    # 4.0f
 
     invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -4526,7 +4773,7 @@
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 1972
+    .line 1973
     sget-object v2, Lcom/isaigu/gymapp/ai/FocusBoard;->clientRow:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
@@ -4540,13 +4787,13 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 3333
+    .line 3364
     :try_start_1
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v1
 
-    .line 3334
+    .line 3365
     invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -4561,7 +4808,7 @@
 
     move-result v1
 
-    .line 3335
+    .line 3366
     if-eqz v1, :cond_19
 
     invoke-virtual {p0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -4570,12 +4817,12 @@
 
     move-result-object v0
 
-    .line 3337
+    .line 3368
     :cond_19
     :goto_19
     return-object v0
 
-    .line 3336
+    .line 3367
     :catch_1a
     move-exception v1
 
@@ -4668,13 +4915,13 @@
     .registers 3
 
     .prologue
-    .line 3343
+    .line 3374
     :try_start_0
     sget-object v0, Lcom/isaigu/gymapp/ai/FocusBoard;->board:Landroid/view/View;
 
     if-eqz v0, :cond_12
 
-    .line 3344
+    .line 3375
     sget-object v0, Lcom/isaigu/gymapp/ai/FocusBoard;->board:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -4691,12 +4938,12 @@
     :try_end_12
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_12} :catch_13
 
-    .line 3348
+    .line 3379
     :cond_12
     :goto_12
     return-void
 
-    .line 3346
+    .line 3377
     :catch_13
     move-exception v0
 
@@ -5609,7 +5856,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 2067
+    .line 2098
     :try_start_1
     iget-object v1, p0, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
 
@@ -5627,7 +5874,7 @@
 
     iget-object v1, v1, Lcom/isaigu/gymapp/bean/TrainUser;->name:Ljava/lang/String;
 
-    .line 2068
+    .line 2099
     :goto_11
     if-eqz v1, :cond_1d
 
@@ -5641,7 +5888,7 @@
 
     if-nez v2, :cond_35
 
-    .line 2069
+    .line 2100
     :cond_1d
     iget-object v1, p0, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
 
@@ -5651,7 +5898,7 @@
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;->deviceName:Ljava/lang/String;
 
-    .line 2071
+    .line 2102
     :cond_25
     :goto_25
     if-eqz v0, :cond_2e
@@ -5660,17 +5907,17 @@
 
     move-result-object v0
 
-    .line 2073
+    .line 2104
     :goto_2b
     return-object v0
 
     :cond_2c
     move-object v1, v0
 
-    .line 2067
+    .line 2098
     goto :goto_11
 
-    .line 2071
+    .line 2102
     :cond_2e
     const-string v0, ""
     :try_end_30
@@ -5678,11 +5925,11 @@
 
     goto :goto_2b
 
-    .line 2072
+    .line 2103
     :catch_31
     move-exception v0
 
-    .line 2073
+    .line 2104
     const-string v0, ""
 
     goto :goto_2b
@@ -7233,7 +7480,7 @@
 
     const/4 v3, 0x1
 
-    .line 2038
+    .line 2069
     :try_start_3
     invoke-static {p1}, Lcom/isaigu/gymapp/ai/FocusBoard;->position(Lcom/isaigu/gymapp/train/model/TrainItem;)I
 
@@ -7245,7 +7492,7 @@
 
     move-result-object v0
 
-    .line 2039
+    .line 2070
     if-eqz v0, :cond_52
 
     const-string v2, "userIcon"
@@ -7254,7 +7501,7 @@
 
     move-result-object v0
 
-    .line 2040
+    .line 2071
     :goto_14
     instance-of v2, v0, Landroid/widget/ImageView;
 
@@ -7266,7 +7513,7 @@
 
     move-result-object v0
 
-    .line 2041
+    .line 2072
     :goto_1e
     if-eqz v0, :cond_25
 
@@ -7276,21 +7523,21 @@
 
     move-object v1, v0
 
-    .line 2042
+    .line 2073
     :cond_25
     if-eqz v1, :cond_57
 
-    .line 2043
+    .line 2074
     new-instance v0, Landroid/widget/ImageView;
 
     invoke-direct {v0, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 2044
+    .line 2075
     sget-object v2, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 2045
+    .line 2076
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -7301,52 +7548,52 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 2046
+    .line 2077
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setClipToOutline(Z)V
 
-    .line 2047
+    .line 2078
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 2048
+    .line 2079
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 2049
+    .line 2080
     sget v2, Lcom/isaigu/gymapp/widget/XemsUi;->CARD:I
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 2050
+    .line 2081
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
     :try_end_51
     .catch Ljava/lang/Throwable; {:try_start_3 .. :try_end_51} :catch_56
 
-    .line 2062
+    .line 2093
     :goto_51
     return-object v0
 
     :cond_52
     move-object v0, v1
 
-    .line 2039
+    .line 2070
     goto :goto_14
 
     :cond_54
     move-object v0, v1
 
-    .line 2040
+    .line 2071
     goto :goto_1e
 
-    .line 2053
+    .line 2084
     :catch_56
     move-exception v0
 
-    .line 2055
+    .line 2086
     :cond_57
     invoke-virtual {p2}, Ljava/lang/String;->length()I
 
@@ -7371,20 +7618,20 @@
 
     move-result-object v0
 
-    .line 2056
+    .line 2087
     const/16 v1, 0x11
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 2057
+    .line 2088
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 2058
+    .line 2089
     invoke-virtual {v1, v3}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 2059
+    .line 2090
     sget v2, Lcom/isaigu/gymapp/widget/XemsUi;->ACCENT:I
 
     const/16 v3, 0x40
@@ -7395,7 +7642,7 @@
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 2060
+    .line 2091
     const/high16 v2, 0x3f800000    # 1.0f
 
     invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -7406,12 +7653,12 @@
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 2061
+    .line 2092
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
     goto :goto_51
 
-    .line 2055
+    .line 2086
     :cond_94
     const-string v0, "?"
 
@@ -9432,13 +9679,13 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 2271
+    .line 2302
     :try_start_1
     invoke-static {}, Lcom/isaigu/gymapp/wearable/WearableSyncHelper;->getItemManager()Lcom/isaigu/gymapp/train/TrainItemManager;
 
     move-result-object v1
 
-    .line 2272
+    .line 2303
     if-eqz v1, :cond_1f
 
     if-eqz p0, :cond_1f
@@ -9465,12 +9712,12 @@
 
     if-nez v2, :cond_20
 
-    .line 2291
+    .line 2322
     :cond_1f
     :goto_1f
     return-void
 
-    .line 2275
+    .line 2306
     :cond_20
     iget-object v2, p0, Lcom/isaigu/gymapp/train/model/TrainItem;->data:Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;
 
@@ -9480,60 +9727,60 @@
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bean/TrainUserProgramDataWrapper;->macAddress:Ljava/lang/String;
 
-    .line 2276
+    .line 2307
     :cond_28
     invoke-virtual {v1, p0}, Lcom/isaigu/gymapp/train/TrainItemManager;->removeTrainItem(Lcom/isaigu/gymapp/train/model/TrainItem;)V
 
-    .line 2277
+    .line 2308
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->rowsChanged()V
 
-    .line 2278
+    .line 2309
     if-eqz v0, :cond_37
 
-    .line 2279
+    .line 2310
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v1
 
     invoke-virtual {v1, v0}, Lcom/isaigu/gymapp/mgr/DataMgr;->removeTrainingUser(Ljava/lang/String;)V
 
-    .line 2281
+    .line 2312
     :cond_37
     sget-object v0, Lcom/isaigu/gymapp/ai/FocusBoard;->focus:Lcom/isaigu/gymapp/train/model/TrainItem;
 
     if-ne v0, p0, :cond_41
 
-    .line 2282
+    .line 2313
     const/4 v0, 0x0
 
     sput-object v0, Lcom/isaigu/gymapp/ai/FocusBoard;->focus:Lcom/isaigu/gymapp/train/model/TrainItem;
 
-    .line 2283
+    .line 2314
     const/4 v0, 0x0
 
     sput-object v0, Lcom/isaigu/gymapp/ai/FocusBoard;->sexOf:Lcom/isaigu/gymapp/train/model/TrainItem;
 
-    .line 2285
+    .line 2316
     :cond_41
     const-string v0, ""
 
     sput-object v0, Lcom/isaigu/gymapp/ai/FocusBoard;->clientsKey:Ljava/lang/String;
 
-    .line 2286
+    .line 2317
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->tick()V
 
-    .line 2287
+    .line 2318
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->refresh()V
     :try_end_4b
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_4b} :catch_4c
 
     goto :goto_1f
 
-    .line 2288
+    .line 2319
     :catch_4c
     move-exception v0
 
-    .line 2289
+    .line 2320
     const-string v1, "FocusBoard.remove"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -10039,10 +10286,10 @@
     .registers 1
 
     .prologue
-    .line 2140
+    .line 2171
     invoke-static {p0}, Lcom/isaigu/gymapp/ai/FocusBoard;->hint(Ljava/lang/String;)V
 
-    .line 2141
+    .line 2172
     return-void
 .end method
 
@@ -10680,38 +10927,38 @@
     .registers 5
 
     .prologue
-    .line 2078
+    .line 2109
     if-eqz p0, :cond_17
 
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/ai/FocusBoard;->find(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v0
 
-    .line 2079
+    .line 2110
     :goto_6
     instance-of v1, v0, Landroid/widget/TextView;
 
     if-eqz v1, :cond_16
 
-    .line 2080
+    .line 2111
     check-cast v0, Landroid/widget/TextView;
 
     invoke-virtual {v0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
 
     move-result-object v0
 
-    .line 2081
+    .line 2112
     if-eqz v0, :cond_16
 
     invoke-interface {v0}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
 
     move-result-object p2
 
-    .line 2083
+    .line 2114
     :cond_16
     return-object p2
 
-    .line 2078
+    .line 2109
     :cond_17
     const/4 v0, 0x0
 
@@ -12113,25 +12360,25 @@
     .registers 4
 
     .prologue
-    .line 2305
+    .line 2336
     invoke-static {p0}, Lcom/isaigu/gymapp/ai/FocusBoard;->bodytech(Lcom/isaigu/gymapp/train/model/TrainItem;)Z
 
     move-result v0
 
     if-nez v0, :cond_7
 
-    .line 2312
+    .line 2343
     :cond_6
     :goto_6
     return p1
 
-    .line 2308
+    .line 2339
     :cond_7
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtSettings;->thighSlider()I
 
     move-result v0
 
-    .line 2309
+    .line 2340
     if-ltz v0, :cond_16
 
     const/4 v1, 0x2
@@ -12145,10 +12392,10 @@
     :cond_14
     move p1, v0
 
-    .line 2310
+    .line 2341
     goto :goto_6
 
-    .line 2312
+    .line 2343
     :cond_16
     invoke-static {p1}, Lcom/isaigu/gymapp/bodytech/BtSettings;->hasChannel(I)Z
 

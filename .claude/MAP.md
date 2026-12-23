@@ -1797,7 +1797,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L36 ## Tests
   - L42 ## Not known until the device
 
-`docs/xems-wiems-app.md` (559L)
+`docs/xems-wiems-app.md` (572L)
   - L1 # XEMS WiEMS — light tablet app for one WiEMS unit, XEMS or bodytech suit (wiems/app, v1.21)
   - L7 ## What it is
   - L31 ## Look (v1.1, owner: XBody's design level or better, never lower)
@@ -1832,13 +1832,14 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L436 ## v1.34 — the key search really runs (reports 13–15, 16–17.11)
   - L458 ## v1.35 — the vendor app has no quota key (decompiled NooFit Pro 1.1.4, 17.11)
   - L477 ## v1.36 — broad quota-key sweep on uuidSerieMinutos (after the 1.35 live test)
-  - L486 ## v1.44 — retire the quota probe (it was the phantom second start) (owner, 2026-11-28)
-  - L496 ## v1.43 — the real cause: the start sequence, not the minutes (vendor capture 2, 2026-11-28)
-  - L511 ## v1.42 — the hold covers a full pass (report #40, 17.11)
-  - L520 ## v1.41 — the quota search gets a fair chance before a real start (report #39, 17.11)
-  - L538 ## v1.37 — the self-update retries a failed install by itself (owner: the client tablet must update with no one there)
-  - L549 ## Build / test
-  - L556 ## Not verified yet
+  - L486 ## v1.45 — currents=0 keep-alive through arm + count-down (owner's capture finding, 2026-12-23)
+  - L499 ## v1.44 — retire the quota probe (it was the phantom second start) (owner, 2026-11-28)
+  - L509 ## v1.43 — the real cause: the start sequence, not the minutes (vendor capture 2, 2026-11-28)
+  - L524 ## v1.42 — the hold covers a full pass (report #40, 17.11)
+  - L533 ## v1.41 — the quota search gets a fair chance before a real start (report #39, 17.11)
+  - L551 ## v1.37 — the self-update retries a failed install by itself (owner: the client tablet must update with no one there)
+  - L562 ## Build / test
+  - L569 ## Not verified yet
 
 `docs/xems-wiems.md` (83L)
   - L1 # WiEMS unit in XEMS and on the XBody machine (1.1.446-ai, XBody mod v7, bridge v3)

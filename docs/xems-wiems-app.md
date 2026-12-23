@@ -483,6 +483,19 @@ command-prefixed form. All on `77645cb2` only, zero current; firmware char and t
 written. Still a guess, not a known key — if the unlock is a signed/per-device token none open it. New helpers
 `Probe.le/be(value,width)`. Tests unchanged (ProbeTest 20, dynamic candidate count).
 
+## v1.45 — currents=0 keep-alive through arm + count-down (owner's capture finding, 2026-12-23)
+Reports 52–61 (on-terrain Lenovo TB-8505F) showed 1.44 running many sessions, then refusing every start with "02"
+again — and the app still mislabelling it "броячът на минути". The owner decoded a fresh iPad sysdiagnose (28–29.11)
+with `pklg_att.py` and found the real difference: **the vendor keeps writing a zero-current frame (`966e06c6`
+/ 0x002e) roughly every 0.5 s through the arm phase and the count-down; our app went silent after the arm block, so
+the unit aborted the start.** (The quota reading is a red herring: the vendor runs with the `7764d000` counter
+frozen and never writes the "quota" characteristics.) Fix: `Session.tick` now sends `WiProto.zero()` every
+`KEEPALIVE_MS` = 500 ms while `wi` is WI_ARM or WI_COUNT — but only when the queue is idle (`out.isEmpty()
+&& !inflight`), so it never disturbs the arm / "25" writes. Zero current throughout — no output on the body. Honest
+caveat kept in the trace/commit: on the two starts in the capture Claude decoded, the count-down had ~4 s quiet gaps
+yet still ran, so this is the best lead from the owner's analysis, confirmed by the on-terrain Android, not proven
+from Claude's own read. Tests updated for the extra keep-alive zero (AppTest), green (94+97+65+20).
+
 ## v1.44 — retire the quota probe (it was the phantom second start) (owner, 2026-11-28)
 After 1.43 the unit started, but the owner heard it "start twice": a ready-beep + a start the moment the training
 screen opened (no impulses), then a second start on ▶ where the strengths work. Cause: the unit is still marked

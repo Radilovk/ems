@@ -340,65 +340,18 @@ public class UnitSim {
         r.run(8000);
         ok("5b no notifications → blind start as before", r.s.state() == Session.RUNNING && !r.s.takeNoStart(), "");
 
-        // 5c. v1.25 — the owner's unit: 73160 of 73200 minutes used, "25" with the vendor's Dur 41 → "02". The
-        // session starts again by itself with Dur = its minutes, and runs; a unit with 0 left still says "no start".
+        // 5c. v1.46 — a unit with no quota wall takes the vendor's arm on the first try and runs, at the vendor's
+        // Dur 41 (always). "02" is NOT a minutes quota (the owner's Apple capture proves it); there is no Dur ladder.
         r = new Rig();
         r.allZones(30);
-        r.u.quotaLeft = 40;
         r.s.start(r.t);
         r.run(8000);
-        ok("5c \"02\" → started again with a smaller Dur and runs", r.s.state() == Session.RUNNING && r.u.state == Unit.RUN
-                && r.u.dur <= 40 && !r.s.takeNoStart(), "state " + r.s.state() + " dur " + r.u.dur + " starts " + r.u.starts);
+        ok("5c normal unit → runs on the first arm, Dur 41", r.s.state() == Session.RUNNING && r.u.state == Unit.RUN
+                && r.u.dur == Quota.DUR_VENDOR && r.u.starts == 1 && !r.s.takeNoStart(), "dur " + r.u.dur + " starts " + r.u.starts);
         ok("5c no fault on the wire", r.u.faults.isEmpty(), String.valueOf(r.u.faults));
-        r = new Rig();
-        r.allZones(30);
-        r.u.quotaLeft = 0;
-        r.s.start(r.t);
-        r.run(20000);
-        ok("5c 0 minutes left → Dur 0 still runs", r.s.state() == Session.RUNNING && r.u.state == Unit.RUN && r.u.dur == 0,
-                "dur " + r.u.dur + " starts " + r.u.starts);
 
-        // 5d. v1.26 — a tight unit (it said "02") whose counter counts whole minutes of one run: every run stays
-        // under a minute (re-armed in a pause), the counter does not move, the session gets its full time.
-        // v1.29: the segments are off by default — switched on here for the experiment.
-        Quota.segmentsOn = true;
-        r = new Rig();
-        r.s.setProgram(prog(85, 4, 4, 600));
-        r.allZones(30);
-        r.u.quotaLeft = 40;
-        r.u.quota = 73200;
-        r.s.start(r.t);
-        long t0 = r.t;
-        r.run(700000);
-        ok("5d tight after the \"02\"", r.s.quota.tight && r.s.quota.dur <= 40, String.valueOf(r.s.quota));
-        ok("5d 10 min trained, the counter did not move", r.s.finished() && r.u.counter == 73160,
-                "finished " + r.s.finished() + " counter " + r.u.counter + " state " + r.s.state());
-        ok("5d the segments proved themselves", r.s.quota.verdict == Quota.VERDICT_WORKS, String.valueOf(r.s.quota));
-        ok("5d re-armed under a minute each (≥ 10 starts)", r.u.starts >= 11, "starts " + r.u.starts);
-        ok("5d no fault on the wire", r.u.faults.isEmpty(), r.faults());
-        ok("5d the unit stopped at the end", r.u.state == Unit.IDLE && r.u.outputsOff(), "");
-        // the learnt state survives a new link (saved / loaded as MainActivity does)
-        String saved = r.s.quota.save();
-        Quota q = new Quota();
-        q.load(saved);
-        ok("5d saved and loaded", q.tight && q.dur == r.s.quota.dur && q.verdict == Quota.VERDICT_WORKS, saved);
-
-        // 5e. a counter that counts anyway (every run, even short): the segments are switched off for the unit
-        r = new Rig();
-        r.s.setProgram(prog(85, 4, 4, 600));
-        r.allZones(30);
-        r.s.quota.tight = true;
-        r.s.minutes(r.u.counter);
-        r.s.start(r.t);
-        for (int k = 0; k < 40 && r.s.quota.segments(); k++) {
-            r.run(20000);
-            if (r.u.state == Unit.RUN) r.u.counter++;   // this unit counts every 20 s of running
-        }
-        ok("5e counted anyway → segments off", r.s.quota.verdict == Quota.VERDICT_USELESS, String.valueOf(r.s.quota));
-        int st = r.u.starts;
-        r.run(120000);
-        ok("5e then one run, no more re-arms", r.u.starts == st && r.s.state() == Session.RUNNING, "starts " + r.u.starts);
-        Quota.segmentsOn = false;
+        // (v1.46: the "segments" / per-minute-counter quota experiments, 5d and 5e, are retired — the vendor capture
+        // showed there is no minutes wall, so the Session no longer re-arms a live training to dodge a counter.)
 
         // 5h. v1.29 — segments off by default: a tight unit trains in one run (no 48 s cycles)
         r = new Rig();
@@ -443,17 +396,6 @@ public class UnitSim {
                 && r.u.haltAtQuota >= 5, "halts " + r.u.haltAtQuota + " finished " + r.s.finished() + " paused " + paused);
         ok("5k no fault", r.u.faults.isEmpty(), r.faults());
 
-        // 5j. v1.29 — the key went stale: "02" with the key on → flagged stale, falls back to a smaller Dur and runs
-        r = new Rig();
-        r.allZones(30);
-        r.u.quotaLeft = 40;
-        r.s.quota.keyed = true;
-        r.s.start(r.t);
-        r.run(8000);
-        ok("5j stale key → fallback Dur, runs, flagged once", r.s.state() == Session.RUNNING && r.u.state == Unit.RUN
-                && r.u.dur <= 40 && !r.s.quota.keyed && r.s.quota.takeKeyStale() && !r.s.quota.takeKeyStale(),
-                "dur " + r.u.dur + " " + r.s.quota);
-
         // 5f. a tight unit that stops by itself at its quota ("00"): armed again (≤ 3), then the pause
         r = new Rig();
         r.s.setProgram(prog(85, 4, 4, 600));
@@ -467,15 +409,17 @@ public class UnitSim {
                 && r.s.state() == Session.RUNNING && r.u.state == Unit.RUN, "halts " + r.u.haltAtQuota + " state " + r.s.state());
         ok("5f no fault", r.u.faults.isEmpty(), r.faults());
 
-        // 5g. the quota is gone for every Dur: 41 → minutes → 1 → 0, then the card, the unit stopped
+        // 5g. v1.46 — a unit that refuses every "25" with "02": re-armed with the vendor's own recipe (same Dur 41)
+        // up to RELATCH_TRIES times, then an honest no-start (code 2). No Dur ladder, no "counter limit" claim.
         r = new Rig();
         r.allZones(30);
         r.u.quotaGone = true;
         r.s.start(r.t);
-        r.run(25000);                              // v1.43: each Dur attempt now double-arms (~1.5 s settle each)
-        ok("5g every Dur refused → no start, code 2", r.s.takeNoStart() && r.s.noStartCode() == 2 && r.u.state == Unit.IDLE,
+        r.run(25000);                              // each re-arm double-arms (~1.5 s settle each), then the 9 s no-start wait
+        ok("5g every \"25\" → \"02\": no start, code 2, unit idle", r.s.takeNoStart() && r.s.noStartCode() == 2 && r.u.state == Unit.IDLE,
                 "code " + r.s.noStartCode());
-        ok("5g tried 41, the minutes, 1, 0", r.u.starts == 4 && r.u.dur == 0, "starts " + r.u.starts + " dur " + r.u.dur);
+        ok("5g re-armed with the vendor Dur 41 only, 1 + " + Session.RELATCH_TRIES + " arms",
+                r.u.dur == Quota.DUR_VENDOR && r.u.starts == 1 + Session.RELATCH_TRIES, "starts " + r.u.starts + " dur " + r.u.dur);
 
         // 6. The link drops mid-training and comes back: kept, paused, the time done kept, the unit 0 first.
         r = new Rig();

@@ -946,18 +946,10 @@ public final class MainActivity extends Activity implements Ble.Listener, Host, 
                 int code = session.noStartCode();
                 int bat = session.battery();
                 setNote("WiEMS не стартира", true);
-                if (code == 2 && knownReset != null && quotaMac != null) {  // v1.28: a verified key went stale — drop it
-                    getSharedPreferences("wiems", MODE_PRIVATE).edit().remove("reset_" + quotaMac).apply();
-                    trace("quota reset failed on a real start — discarded, will search again");
-                    knownReset = null;
-                }
-                if (code == 2) wantProbe = true;        // search again when the unit is next idle (the session already fell back)
-                if (code == 2) showProblem("WiEMS не стартира — броячът на минути",
-                        "Модулът отказва СТАРТ (код 2): вграденият му брояч"
-                                + (unitMinutes != null ? " (" + unitMinutes + " мин)" : "") + " е стигнал лимита си."
-                                + (knownReset == null ? " Приложението ще потърси ключ срещу това само (без импулс по тялото)." : ""),
-                        "Остави модула свързан и в покой за около минута — ще пробва автоматично.",
-                        "Ако не успее: изключи и включи модула и натисни ▶ пак.",
+                if (code == 2) showProblem("WiEMS не стартира — модулът не прие старта",
+                        "Модулът отговори с код 2 — не закачи програмата. Това НЕ е лимит на минути: същият модул тръгва с вендорското приложение при същия брояч.",
+                        "Изключи и включи модула (копчето отзад) и натисни ▶ пак.",
+                        "Ако пак не тръгва — пробвай стандартна мускулна програма (по-висока честота).",
                         "При нужда — изпрати дневника (задръж логото).");
                 else showProblem("WiEMS не стартира",
                         "Модулът прие СТАРТ, но не тръгна — няма потвърждение до " + Session.NO_START_MS / 1000 + " s ("

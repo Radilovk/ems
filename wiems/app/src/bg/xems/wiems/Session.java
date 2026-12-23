@@ -325,13 +325,12 @@ final class Session {
             for (int i = 0; i < share.length; i++) share[i] = 100;
         }
         if (kind == Dev.WIEMS && wi == WI_IDLE) {
-            if (quota.relaxed() && dur != quota.dur) {
-                log("start with the Dur that last ran on this unit: " + quota.dur + " (" + quota + ")");
-                dur = quota.dur;
-            } else if (quota.keyed && dur != DUR_VENDOR) {
-                log("quota key active: the vendor's Dur " + DUR_VENDOR + " (was " + dur + ")");
-                dur = DUR_VENDOR;
-            }
+            // v1.46: always the vendor's Dur (41). "02" is NOT a minutes quota — the owner's own Apple capture of the
+            // vendor app on this unit runs with the counter frozen ABOVE the supposed cap and writes no quota
+            // characteristic at all (docs "v1.46"). The old "tight → smaller Dur" ladder only sent the unit a program
+            // the vendor never sends; it never helped and is gone. A stale "quota tight · Dur N" in a field tablet's
+            // prefs therefore no longer makes us arm with a non-vendor program.
+            dur = DUR_VENDOR;
             // v1.43: arm the unit the way the vendor's own app does (capture 2, 2026-11-28) — send the program
             // block, wait ~1.7 s, send the SAME block again, and only THEN "25". Our old single-arm + immediate
             // "25" made THIS unit refuse the start with "02" in ~40 ms; the vendor's run characteristic in the
@@ -742,23 +741,22 @@ final class Session {
         return dur;
     }
 
-    /** "02" in the count-down: the quota — arm the unit again with a smaller Dur (true: a new try went out). */
+    /** "02" after a "25": re-arm with the vendor's recipe before giving up (then an honest no-start card). */
+    static final int RELATCH_TRIES = 2;
+
+    /**
+     * "02" after "25": the unit did not latch the program. This is NOT a minutes quota — the owner's own Apple capture
+     * of the vendor app on this unit (docs "v1.46") runs with the counter frozen above the supposed cap and never
+     * writes a quota characteristic. So we simply re-arm the unit exactly as the vendor does — the same block, the same
+     * Dur (41) — up to {@link #RELATCH_TRIES} times. true: a new try went out; false: give up (the no-start card).
+     */
     private boolean retryDur(long now) {
-        if (quota.keyed) {                            // v1.29: the key did not hold — fall back to the 1.26 layer now
-            quota.keyed = false;
-            quota.keyStale = true;
-            log("count-down: \"02\" although the quota key is active — the key is stale, falling back");
-        }
-        quota.setTight();
-        int mins = (int) Math.max(1, Math.min(DUR_VENDOR - 1, (prog.totalS + 59) / 60));
-        int next = dur > mins ? mins : dur > 1 ? 1 : dur > 0 ? 0 : -1;
-        if (next < 0 || durTries >= 3) return false;
+        if (durTries >= RELATCH_TRIES) return false;
         durTries++;
-        log("count-down: \"02\" — the unit's minutes quota; arm again with Dur " + next + " (was " + dur + ")");
-        dur = next;
+        log("count-down: \"02\" — the unit did not latch; re-arm (vendor recipe, Dur " + dur + "), try " + durTries);
         dropQueued(T_PROG);
         push(WiProto.run(false), T_PROG);
-        sendArmBlock();                                 // v1.43: double-arm here too (tick sends arm 2 + "25")
+        sendArmBlock();                                 // tick() sends the second arm + the keep-alive + "25"
         wi = WI_ARM;
         armAt = now;
         lastKa = now;

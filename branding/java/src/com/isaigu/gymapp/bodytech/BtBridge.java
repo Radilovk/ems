@@ -250,6 +250,12 @@ public final class BtBridge {
      */
     public static String program(String mac, int[] pcts, int[] hzs, int us, int wave, int onMs, int offMs, int step,
                                  boolean down) {
+        return program(mac, pcts, hzs, us, wave, onMs, offMs, step, 0, down);
+    }
+
+    /** {@code owned}: every channel of the program, resting ones too (BtTranslator#programOn). */
+    public static String program(String mac, int[] pcts, int[] hzs, int us, int wave, int onMs, int offMs, int step,
+                                 int owned, boolean down) {
         try {
             Dev v = null;
             synchronized (BtBridge.class) {
@@ -264,13 +270,34 @@ public final class BtBridge {
             if (v == null) return "no_suit";
             if (v.tr.training()) return "training";
             v.begin();
-            if (down) v.add(v.tr.programOn(pcts, hzs, us, wave, onMs, offMs, step, SystemClock.elapsedRealtime()),
+            if (down) v.add(v.tr.programOn(pcts, hzs, us, wave, onMs, offMs, step, owned, SystemClock.elapsedRealtime()),
                     null, null, false);
             else v.add(v.tr.testOff(), null, null, true);
             return "ok";
         } catch (Throwable t) {
             Log.e(TAG, "program: " + t);
             return "no_suit";
+        }
+    }
+
+    /**
+     * Deep Wave (DwScreen): the MAC of a connected bodytech suit — the wanted one if it is connected, else the first
+     * connected; null = none. {@code out[0]} (if given) = 1 while a training runs on it.
+     */
+    public static String connectedMac(String want, int[] out) {
+        try {
+            synchronized (BtBridge.class) {
+                Dev pick = null;
+                for (Dev x : DEVS.values()) {
+                    if (x.d == null || x.d.getMac() == null || !BleManager.getInstance().isConnected(x.d)) continue;
+                    if (pick == null || (want != null && want.equalsIgnoreCase(x.d.getMac()))) pick = x;
+                }
+                if (pick == null) return null;
+                if (out != null && out.length > 0) out[0] = pick.tr.training() ? 1 : 0;
+                return pick.d.getMac();
+            }
+        } catch (Throwable t) {
+            return null;
         }
     }
 
@@ -312,9 +339,125 @@ public final class BtBridge {
         }
     }
 
+    /** A connect attempt to an approved device (Deep Wave open, none connected): not more often than this. */
+    static final long SEEK_EVERY_MS = 12000L;
+    private static long seekAt;
+    private static int seekNext;
+    /** Chosen in Deep Wave's «Свържи устройство»: approved on this tablet once it links. */
+    private static final java.util.Set<String> PICKED = new java.util.HashSet<String>();
+
+    /**
+     * Deep Wave is open and no device is connected (owner, 1.1.686): the devices once approved on this tablet are
+     * tried in turn; the one switched on connects by itself, as from the connect dialog (BleDeviceManager.connect →
+     * linked). One attempt at a time.
+     */
+    public static void seek(Context c) {
+        try {
+            if (c == null || !SuitStandard.bodytech()) return;
+            long now = SystemClock.elapsedRealtime();
+            if (seekAt != 0 && now - seekAt < SEEK_EVERY_MS) return;
+            if (connectedMac(null, null) != null) return;
+            android.bluetooth.BluetoothAdapter ad = android.bluetooth.BluetoothAdapter.getDefaultAdapter();
+            if (ad == null || !ad.isEnabled()) return;
+            List<String> cand = new ArrayList<String>();
+            for (String mac : pairedMacs(c)) {
+                if (isBodytechMac(mac) && !linkedNow(mac)) cand.add(mac);
+            }
+            if (cand.isEmpty()) return;
+            seekAt = now;
+            String mac = cand.get(seekNext++ % cand.size());
+            WearableBleDiagLog.log("suit", "seek " + mac + " (Deep Wave, " + cand.size() + " approved)");
+            BleDeviceManager.connect(mac);
+        } catch (Throwable t) {
+            Log.e(TAG, "seek: " + t);
+        }
+    }
+
+    /** «Свържи устройство» is searching: no own attempt meanwhile. */
+    static void holdSeek() {
+        seekAt = SystemClock.elapsedRealtime();
+    }
+
+    /** Paired on this tablet (setup / studio's Deep Wave tablet / Deep Wave's own list) and a bodytech device. */
+    static boolean approved(Context c, String mac) {
+        if (mac == null) return false;
+        for (String m : pairedMacs(c)) {
+            if (m.equalsIgnoreCase(mac)) return isBodytechMac(mac);
+        }
+        return false;
+    }
+
+    /** A Deep Wave device is approved on this tablet. */
+    public static boolean hasApproved(Context c) {
+        for (String m : pairedMacs(c)) {
+            if (isBodytechMac(m)) return true;
+        }
+        return false;
+    }
+
+    /** May a new device be approved here: the setup, the studio's Deep Wave tablet, or listed on the licence. */
+    static boolean mayPair(Context c, String mac) {
+        try {
+            if (SuitStandard.unlocked()) return true;
+            int m = com.isaigu.gymapp.widget.XemsDwMode.mode(c);
+            if (m == com.isaigu.gymapp.widget.XemsDwMode.ONLY || m == com.isaigu.gymapp.widget.XemsDwMode.STUDIO) {
+                return true;
+            }
+            Object r = Class.forName("com.isaigu.gymapp.widget.XemsLocalStore")
+                    .getMethod("isAllowed", Context.class, String.class).invoke(null, c, mac);
+            return Boolean.TRUE.equals(r);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** Deep Wave's list: this one (a bodytech device seen in the scan) — connect; approved once it links. */
+    static synchronized void connectPicked(String mac) {
+        try {
+            KIND.put(mac, Boolean.TRUE);
+            remember(mac);
+            PICKED.add(mac.toUpperCase());
+            holdSeek();
+            WearableBleDiagLog.log("suit", "dw pick " + mac);
+            BleDeviceManager.connect(mac);
+        } catch (Throwable t) {
+            Log.e(TAG, "connectPicked: " + t);
+        }
+    }
+
+    private static synchronized boolean takePicked(String mac) {
+        return mac != null && PICKED.remove(mac.toUpperCase());
+    }
+
+    private static List<String> pairedMacs(Context c) {
+        List<String> out = new ArrayList<String>();
+        try {
+            String raw = c.getSharedPreferences("xems_local_store", Context.MODE_PRIVATE).getString("paired_macs", "");
+            String[] macs = raw == null ? new String[0] : raw.split(",");
+            for (String m : macs) {
+                String mac = m.trim().toUpperCase();
+                if (mac.length() == 17) out.add(mac);
+            }
+        } catch (Throwable ignored) {
+        }
+        return out;
+    }
+
+    private static boolean linkedNow(String mac) {
+        try {
+            List<BleDevice> all = BleManager.getInstance().getAllConnectedDevice();
+            for (int i = 0; all != null && i < all.size(); i++) {
+                BleDevice d = all.get(i);
+                if (d != null && mac.equalsIgnoreCase(d.getMac())) return true;
+            }
+        } catch (Throwable ignored) {
+        }
+        return false;
+    }
+
     /** Is the suit with this MAC a bodytech one (seen as such when it was connected)? */
     public static synchronized boolean isBodytechMac(String mac) {
-        if (mac == null || !SuitStandard.unlocked()) return false;
+        if (mac == null || !SuitStandard.bodytech()) return false;
         for (Map.Entry<String, Boolean> e : KIND.entrySet()) {
             if (e.getKey().equalsIgnoreCase(mac)) return e.getValue().booleanValue();
         }
@@ -351,6 +494,14 @@ public final class BtBridge {
             }
             boolean bt = isBodytech(d);
             WearableBleDiagLog.log("suit", "linked " + d.getMac() + (bt ? " bodytech" : " xems"));
+            if (bt && takePicked(d.getMac())) {
+                // chosen in Deep Wave's list: approved on this tablet, as a connect in the connect dialog
+                try {
+                    Class.forName("com.isaigu.gymapp.widget.XemsLocalStore").getMethod("onDeviceConnected", String.class)
+                            .invoke(null, d.getMac());
+                } catch (Throwable ignored) {
+                }
+            }
             if (!bt) return;
             Dev v = dev(d);
             v.linkedAt = SystemClock.elapsedRealtime();
@@ -434,7 +585,7 @@ public final class BtBridge {
      */
     public static synchronized boolean isBodytech(BleDevice d) {
         // a locked tablet (customer) knows no bodytech suit at all: no translation, no menus (owner, 1.1.422)
-        if (!SuitStandard.unlocked()) return false;
+        if (!SuitStandard.bodytech()) return false;
         if (WiBridge.isWiems(d)) return false;              // WiEMS: its own driver
         String mac = d.getMac();
         if (mac == null) return false;

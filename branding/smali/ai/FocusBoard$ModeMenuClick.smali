@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 923
+    .line 928
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,19 +34,19 @@
     .registers 3
 
     .prologue
-    .line 926
+    .line 931
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 927
+    .line 932
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->modePop:Landroid/widget/PopupWindow;
-    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$1300()Landroid/widget/PopupWindow;
+    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$1200()Landroid/widget/PopupWindow;
 
     move-result-object v0
 
     if-eqz v0, :cond_17
 
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->modePop:Landroid/widget/PopupWindow;
-    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$1300()Landroid/widget/PopupWindow;
+    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$1200()Landroid/widget/PopupWindow;
 
     move-result-object v0
 
@@ -56,17 +56,17 @@
 
     if-eqz v0, :cond_17
 
-    .line 928
+    .line 933
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->closeModeMenu()V
 
-    .line 932
+    .line 937
     :goto_16
     return-void
 
-    .line 931
+    .line 936
     :cond_17
     # invokes: Lcom/isaigu/gymapp/ai/FocusBoard;->openModeMenu(Landroid/view/View;)V
-    invoke-static {p1}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$1400(Landroid/view/View;)V
+    invoke-static {p1}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$1300(Landroid/view/View;)V
 
     goto :goto_16
 .end method

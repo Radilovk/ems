@@ -3,6 +3,23 @@
     package="com.bhaptics.player">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="com.oculus.intent.category.VR" />
+        </intent>
+    </queries>
     <application android:label="XEMS bHaptics слушател" android:allowBackup="false" android:usesCleartextTraffic="false">
         <activity android:name="com.xems.bhspy.MainActivity" android:exported="true"
             android:screenOrientation="landscape">
@@ -16,5 +33,7 @@
                 <action android:name="com.bhaptics.player.BhapticsHapticService" />
             </intent-filter>
         </service>
+        <service android:name="com.xems.bhspy.SoundService" android:exported="false"
+            android:foregroundServiceType="mediaProjection|microphone" />
     </application>
 </manifest>

@@ -6,6 +6,8 @@
 # static fields
 .field static volatile hz:I
 
+.field static volatile soundHz:I
+
 .field static volatile untilNs:J
 
 .field static volatile width:I
@@ -26,7 +28,7 @@
     .registers 4
 
     .prologue
-    .line 16
+    .line 18
     invoke-static {}, Ljava/lang/System;->nanoTime()J
 
     move-result-wide v0
@@ -43,7 +45,7 @@
     return v0
 
     :cond_d
-    const/4 v0, 0x0
+    sget v0, Lcom/isaigu/gymapp/wearable/vr/VrHitParams;->soundHz:I
 
     goto :goto_c
 .end method
@@ -52,7 +54,7 @@
     .registers 4
 
     .prologue
-    .line 21
+    .line 23
     invoke-static {}, Ljava/lang/System;->nanoTime()J
 
     move-result-wide v0

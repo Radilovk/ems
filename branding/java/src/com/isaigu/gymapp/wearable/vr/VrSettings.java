@@ -33,6 +33,15 @@ public final class VrSettings {
     private static final String K_FLOOR = "floor";
     private static final String K_SMOOTH = "smooth";
     private static final String K_ZONES = "zones";
+    private static final String K_SOUND = "sound";
+    private static final String K_NUDGE = "sound_nudge";
+
+    /** The headset's sound → the suit (VrSound): off, on, on with accents (the strongest hits a little stronger). */
+    public static final int SOUND_OFF = 0, SOUND_ON = 1, SOUND_ACCENTS = 2;
+    public static final int NUDGE_STEP = 10, NUDGE_MAX = 80;
+    private static volatile int sound = SOUND_ACCENTS;
+    /** The trainer's "felt earlier / later" against the ears, ms (+ = later). */
+    private static volatile int nudge;
 
     private static volatile int sensitivity = SENS_NORMAL;
     private static volatile int floor = DEFAULT_FLOOR;
@@ -53,6 +62,8 @@ public final class VrSettings {
             floor = clamp(p.getInt(K_FLOOR, DEFAULT_FLOOR), 0, FLOOR_MAX);
             smooth = clamp(p.getInt(K_SMOOTH, SMOOTH_NORMAL), 0, SMOOTHNESS.length - 1);
             zones = p.getInt(K_ZONES, DEFAULT_ZONES) & ((1 << CHANNELS) - 1);
+            sound = clamp(p.getInt(K_SOUND, SOUND_ACCENTS), 0, 2);
+            nudge = clamp(p.getInt(K_NUDGE, 0), -NUDGE_MAX, NUDGE_MAX);
             VrNoiseGate.setPreset(sensitivity);
             loaded = true;
         } catch (Throwable t) {
@@ -85,12 +96,31 @@ public final class VrSettings {
         return zones;
     }
 
+    public static int sound() {
+        return sound;
+    }
+
+    public static int nudgeMs() {
+        return nudge;
+    }
+
+    public static void setSound(Context c, int v) {
+        sound = clamp(v, 0, 2);
+        save(c);
+    }
+
+    public static void setNudgeMs(Context c, int v) {
+        nudge = clamp(v, -NUDGE_MAX, NUDGE_MAX);
+        save(c);
+    }
+
     public static boolean isPaused() {
         return paused;
     }
 
     public static boolean isDefault() {
-        return sensitivity == SENS_NORMAL && floor == DEFAULT_FLOOR && smooth == SMOOTH_NORMAL && zones == DEFAULT_ZONES;
+        return sensitivity == SENS_NORMAL && floor == DEFAULT_FLOOR && smooth == SMOOTH_NORMAL && zones == DEFAULT_ZONES
+                && sound == SOUND_ACCENTS && nudge == 0;
     }
 
     public static void setSensitivity(Context c, int v) {
@@ -125,6 +155,8 @@ public final class VrSettings {
         floor = DEFAULT_FLOOR;
         smooth = SMOOTH_NORMAL;
         zones = DEFAULT_ZONES;
+        sound = SOUND_ACCENTS;
+        nudge = 0;
         VrNoiseGate.setPreset(sensitivity);
         save(c);
     }
@@ -133,7 +165,7 @@ public final class VrSettings {
         try {
             if (c != null) {
                 prefs(c).edit().putInt(K_SENS, sensitivity).putInt(K_FLOOR, floor).putInt(K_SMOOTH, smooth)
-                        .putInt(K_ZONES, zones).apply();
+                        .putInt(K_ZONES, zones).putInt(K_SOUND, sound).putInt(K_NUDGE, nudge).apply();
             }
         } catch (Throwable t) {
             XemsGuard.report("VrSettings.save", t);

@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 1463
+    .line 1467
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,9 +34,9 @@
     .registers 2
 
     .prologue
-    .line 1466
+    .line 1470
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiSession;->continueBlock()V
 
-    .line 1467
+    .line 1471
     return-void
 .end method

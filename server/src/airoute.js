@@ -93,5 +93,7 @@ export function route(kind, body = {}) {
   // 2–3 s and steady, the newest Flash 3–10 s; health keeps the newest one, thinking more
   // the setup's advice for a client with nothing on record is as plain: the fast Flash too (owner, 2026-11-26: "the AI
   // sets the training up extremely slowly"); conditions or a symptom keep the newest Flash with more thinking
-  return { lite: false, fast: true, think: 'low', max, why: live ? 'fast' : 'coach' };
+  // a plain live reply thinks the least (owner, 2026-11-29: the dialogue was slow): the planner and the tablet's own
+  // limits hold the body, health keeps medium above
+  return { lite: false, fast: true, think: live ? 'minimal' : 'low', max, why: live ? 'fast' : 'coach' };
 }

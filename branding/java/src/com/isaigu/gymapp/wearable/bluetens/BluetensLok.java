@@ -16,6 +16,8 @@ import java.util.List;
 public final class BluetensLok {
     public static final int MAX_FREQ = 1200;
     public static final int MAX_IMPULSE = 400;
+    /** Pulses in one block repeat: the most any of the 219 vendor programs uses (their R goes to 36000). */
+    public static final int MAX_CLUSTER = 1800;
 
     public static final class Block {
         public int repeat = 1;
@@ -91,6 +93,30 @@ public final class BluetensLok {
         b.impulse = Math.max(1, Math.min(MAX_IMPULSE, impulse));
         b.freq10 = Math.max(1, Math.min(MAX_FREQ * 10, hz10));
         b.cluster = Math.max(1, cluster);
+        if (b.cluster > MAX_CLUSTER && (b.interval == 0 || b.repeat == 1)) {
+            // the pad counts C in a small register (the vendor's own programs never pass 1800; 50 Hz · 20 min =
+            // 60000 stopped it after minutes): the same pulses as k repeats of C ≤ 1800, the pause after the last
+            int n = b.cluster;
+            int k = (n + MAX_CLUSTER - 1) / MAX_CLUSTER;
+            int c = n / k;
+            int tail = n - c * (k - 1);                       // c ≤ tail < c + k: no pulse lost or added
+            int times = b.repeat;                             // > 1 only with no pause: one even pulse train
+            b.cluster = c;
+            if (tail == c && b.interval == 0) {
+                b.repeat = times * k;
+            } else {
+                int pause = b.interval;
+                b.repeat = times * (k - 1);
+                b.interval = 0;
+                s.blocks.add(b);
+                Block t = new Block(b);
+                t.repeat = times;
+                t.interval = pause;
+                t.cluster = tail;
+                s.blocks.add(t);
+                return t;
+            }
+        }
         s.blocks.add(b);
         return b;
     }

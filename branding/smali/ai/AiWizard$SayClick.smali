@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 917
+    .line 926
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 918
+    .line 927
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/AiWizard$SayClick;->f:Landroid/widget/EditText;
 
-    .line 919
+    .line 928
     return-void
 .end method
 
@@ -44,10 +44,10 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 923
+    .line 932
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 924
+    .line 933
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AiWizard$SayClick;->f:Landroid/widget/EditText;
 
     invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -70,7 +70,7 @@
 
     move-result-object v0
 
-    .line 925
+    .line 934
     :goto_1a
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
@@ -78,24 +78,24 @@
 
     if-nez v1, :cond_2c
 
-    .line 926
+    .line 935
     new-instance v0, Lcom/isaigu/gymapp/ai/AiTrain$Mic;
 
     invoke-direct {v0, v3}, Lcom/isaigu/gymapp/ai/AiTrain$Mic;-><init>(Z)V
 
     invoke-virtual {v0, p1}, Lcom/isaigu/gymapp/ai/AiTrain$Mic;->onClick(Landroid/view/View;)V
 
-    .line 936
+    .line 945
     :goto_28
     return-void
 
-    .line 924
+    .line 933
     :cond_29
     const-string v0, ""
 
     goto :goto_1a
 
-    .line 929
+    .line 938
     :cond_2c
     sget v1, Lcom/isaigu/gymapp/ai/AiWizard;->page:I
 
@@ -103,10 +103,10 @@
 
     if-ge v1, v2, :cond_3b
 
-    .line 930
+    .line 939
     sput-object v0, Lcom/isaigu/gymapp/ai/AiTrain;->draft:Ljava/lang/String;
 
-    .line 931
+    .line 940
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -115,13 +115,13 @@
 
     goto :goto_28
 
-    .line 934
+    .line 943
     :cond_3b
     const-string v1, ""
 
     sput-object v1, Lcom/isaigu/gymapp/ai/AiTrain;->draft:Ljava/lang/String;
 
-    .line 935
+    .line 944
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v1

@@ -28,9 +28,11 @@ enum Type : uint8_t {
     T_HELLO  = 0x03,
     T_PONG   = 0x04,
     T_CTRL   = 0x05,
+    T_POSE   = 0x08,  // layer -> tablet, 15 Hz while paired: head + hands, any game (the trainer's picture)
     T_ACK    = 0x81,
     T_PING   = 0x82,
     T_STATE  = 0x83,
+    T_BUZZ   = 0x85,  // tablet -> layer: the trainer's cue — a controller vibrates (bypasses the haptic mirror)
 };
 
 enum CtrlOp : uint8_t {
@@ -140,8 +142,37 @@ struct State {
     uint32_t dropped;   // haptics the gate dropped
     uint32_t reserved;
 };
+// Head and hands in the game's own space (metres, OpenXR: +Y up, -Z ahead). The tablet picks its own middle and
+// ahead from them (the trainer's "Центрирай"); the game's own recenter is the headset's (hold the Meta button).
+enum PoseFlags : uint8_t {
+    PF_HEAD  = 0x01,
+    PF_LEFT  = 0x02,
+    PF_RIGHT = 0x04,
+};
+
+struct Pose {
+    Header  h;
+    uint8_t flags;
+    uint8_t reserved[3];
+    float   head[3];
+    float   headQ[4];   // x y z w
+    float   left[3];
+    float   right[3];
+};
+
+struct Buzz {
+    Header   h;
+    uint8_t  hand;       // HAND_LEFT / HAND_RIGHT / HAND_BOTH
+    uint8_t  count;      // pulses, 1..5
+    uint16_t pulseMs;    // 30..600
+    uint16_t gapMs;      // 30..600
+    uint16_t reserved;
+    float    amplitude;  // 0..1
+};
 #pragma pack(pop)
 
+static_assert(sizeof(Pose)   == 80, "wire");
+static_assert(sizeof(Buzz)   == 36, "wire");
 static_assert(sizeof(Header) == 24, "wire");
 static_assert(sizeof(Haptic) == 40, "wire");
 static_assert(sizeof(Stop)   == 28, "wire");

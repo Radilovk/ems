@@ -52,6 +52,11 @@ public final class BluetensLink implements BluetensShell.Io {
     BluetoothGattCharacteristic ch;
     final List<byte[]> out = new ArrayList<byte[]>();
     boolean busy;
+    /** The 20 bytes on their way: they leave the queue only once delivered — a lost piece in the middle of an
+     *  uploaded program leaves the pad waiting for bytes that never come, deaf to every later command. */
+    byte[] inFlight;
+    int resends;
+    int refused;
     int opToken;
     boolean closed;
     public int state;
@@ -185,9 +190,27 @@ public final class BluetensLink implements BluetensShell.Io {
     }
 
     void onWriteDone() {
+        onWriteDone(0);
+    }
+
+    void onWriteDone(int status) {
         boolean wasCccd = state != READY;
         busy = false;
         opToken++;
+        if (inFlight != null) {
+            if (status == 0 || resends >= 3) {
+                if (!out.isEmpty() && out.get(0) == inFlight) {
+                    out.remove(0);
+                }
+                if (status != 0) {
+                    log("write failed 4×, status " + status + ", " + out.size() + " left");
+                }
+                resends = 0;
+            } else {
+                resends++;                                    // the same bytes again
+            }
+            inFlight = null;
+        }
         if (wasCccd && gatt != null && ch != null && state == CONNECTING) {
             onReady();
             return;
@@ -217,8 +240,8 @@ public final class BluetensLink implements BluetensShell.Io {
         if (busy || gatt == null || ch == null || state != READY) {
             return;
         }
-        while (!out.isEmpty()) {
-            byte[] part = out.remove(0);
+        if (!out.isEmpty()) {
+            byte[] part = out.get(0);
             boolean started = false;
             try {
                 boolean acked = (ch.getProperties() & BluetoothGattCharacteristic.PROPERTY_WRITE) != 0;
@@ -231,10 +254,19 @@ public final class BluetensLink implements BluetensShell.Io {
             }
             if (started) {
                 busy = true;
+                inFlight = part;
+                refused = 0;
                 main.postDelayed(new OpTimeout(this, ++opToken), OP_TIMEOUT_MS);
                 return;
             }
-            log("write refused, " + out.size() + " left");
+            // Android's GATT is busy for a moment: wait and send the same bytes (before 1.1.609 they were dropped)
+            if (++refused <= 100) {
+                main.postDelayed(new Pump(this), 40);
+                return;
+            }
+            log("write refused 100×, " + out.size() + " left — dropped");
+            out.clear();
+            refused = 0;
         }
     }
 
@@ -307,7 +339,7 @@ public final class BluetensLink implements BluetensShell.Io {
                 } else if (kind == CHANGED) {
                     link.shell.onBytes(data);
                 } else {
-                    link.onWriteDone();
+                    link.onWriteDone(a);
                 }
             } catch (Throwable t) {
                 com.isaigu.gymapp.widget.XemsGuard.report("BluetensLink.event", t);

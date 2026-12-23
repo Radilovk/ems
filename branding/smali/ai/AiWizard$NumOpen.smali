@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 902
+    .line 911
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 903
+    .line 912
     iput p1, p0, Lcom/isaigu/gymapp/ai/AiWizard$NumOpen;->which:I
 
-    .line 904
+    .line 913
     return-void
 .end method
 
@@ -42,10 +42,10 @@
     .registers 4
 
     .prologue
-    .line 908
+    .line 917
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 909
+    .line 918
     invoke-static {p1}, Lcom/isaigu/gymapp/ai/AiTrain;->activity(Landroid/view/View;)Landroid/app/Activity;
 
     move-result-object v0
@@ -54,6 +54,6 @@
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/ai/AiWizard;->openPad(Landroid/app/Activity;I)V
 
-    .line 910
+    .line 919
     return-void
 .end method

@@ -30,19 +30,19 @@
     .registers 6
 
     .prologue
-    .line 460
+    .line 465
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 461
+    .line 466
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/ClientRow$SaveNote;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
-    .line 462
+    .line 467
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/ClientRow$SaveNote;->field:Landroid/widget/EditText;
 
-    .line 463
+    .line 468
     iput-wide p3, p0, Lcom/isaigu/gymapp/wearable/ClientRow$SaveNote;->userId:J
 
-    .line 464
+    .line 469
     return-void
 .end method
 
@@ -52,7 +52,7 @@
     .registers 6
 
     .prologue
-    .line 468
+    .line 473
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -105,10 +105,10 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 469
+    .line 474
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 470
+    .line 475
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -127,10 +127,10 @@
 
     move-result-object v0
 
-    .line 471
+    .line 476
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 473
+    .line 478
     :try_start_4d
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/ClientRow$SaveNote;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
 
@@ -140,11 +140,11 @@
     :try_end_54
     .catch Ljava/lang/Throwable; {:try_start_4d .. :try_end_54} :catch_55
 
-    .line 476
+    .line 481
     :goto_54
     return-void
 
-    .line 474
+    .line 479
     :catch_55
     move-exception v0
 

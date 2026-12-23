@@ -16,10 +16,12 @@ import { handleVrlogPut, handleVrlogGet } from './vrlog.js';
 import { handleCertIssue } from './cert.js';
 import { brief, BRIEF_MAX_BYTES } from './aibrief.js';
 import { coach, workout, command, liveTurn } from './aicoach.js';
+import { devlogRow, logDevice } from './devlog.js';
 import { decodeAudio, secondsOf, takeSeconds, azureHear, STT_MAX_BYTES, STT_RATE, peakOf, logStt } from './stt.js';
 import { cleanText, pickVoice, pickRate, cacheKey, takeChars, usedChars, azureSpeak, FREE_CHARS, STOP_SHARE, isChirp, azureTwin,
   googleSpeak, googleKey } from './tts.js';
 import certHtml from '../../branding/certificate/index.html';
+import { joinByStudioCode } from './studiojoin.js';
 import { handleWiemsUpdate, handleWiemsApk, handleWiemsSeen } from './wiemsapp.js';
 import {
   sessionId, validSummary, validRec, putSession, historyJson, SESSION_MAX_BYTES,
@@ -35,10 +37,19 @@ import { putClients, pullClients, CLIENT_MAX_BYTES, CLIENTS_PUSH_MAX } from './c
 import {
   validMeasure, putMeasures, measuresJson, findBodyCard, MEASURE_MAX_BYTES, MEASURES_PUSH_MAX,
 } from './measures.js';
+import { putGuest, getGuest, cleanGuestData, withSignUp, guestGonePage } from './guest.js';
+import { validReport, putReport, dropReport, reportAt, getReport, REPORT_CSP, REPORT_MAX_CHARS, noReportPage } from './bodyreport.js';
 import {
   studioCode, isStudioCode, cleanProfile, publicProfile, allowHit,
   PROFILE_MAX_BYTES, INBOX_KEEP_SEC, INBOX_MAX_PER_STUDIO, INBOX_BATCH, INBOX_TOKEN_MAX_AGE_SEC,
 } from './profile.js';
+import {
+  putUsage, usageFilter, queryUsage, usageCsv, keyOk, newUsageKey, KEY_FAILS_PER_HOUR, USAGE_MAX_BYTES, STUDIO_MAX_DAYS,
+} from './usage.js';
+import {
+  helloHeadset, headsetFor, putVrUsage, vrFilter, queryVr, listHeadsets, vrCsv, VR_HEADSET_RE, VR_MAX_BYTES,
+} from './vrusage.js';
+import { ACTIVITY_MAX_BYTES, ACTIVITY_KEEP_SEC, ACTIVITY_BATCH, cleanActivity, todayHints, isDay } from './activity.js';
 import {
   now, normKey, normDevice, normMacList, parseMacList,
   parseTokenBody, parseTokenLic, isHttpsUrl,
@@ -103,6 +114,9 @@ export default {
       if (path === '/v1/stt' && request.method === 'POST') {
         return handleStt(request, env);
       }
+      if (path === '/v1/devlog' && request.method === 'POST') {
+        return handleDevlog(request, env);
+      }
       if (path === '/v1/stt/selftest' && request.method === 'GET') {
         return handleSttSelftest(request, env);
       }
@@ -119,12 +133,28 @@ export default {
       if (path === '/v1/measures' && request.method === 'POST') {
         return handleMeasuresPut(request, env);
       }
+      if (path === '/v1/measures/report' && request.method === 'POST') {
+        return handleReportPut(request, env);
+      }
+      if (path === '/v1/guest/report' && request.method === 'POST') {
+        return handleGuestPut(request, env);
+      }
+      if (path.startsWith('/v1/guest/')) {
+        if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
+        if (request.method === 'GET') return handleGuestData(request, env, path.slice('/v1/guest/'.length));
+      }
       if (path.startsWith('/v1/history/')) {
         if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
         if (request.method === 'GET') return handleHistory(request, env, ctx, path.slice('/v1/history/'.length));
       }
       if (path.startsWith('/r/') && request.method === 'GET') {
         return serveReport(path.slice(3));
+      }
+      if (path.startsWith('/g/') && request.method === 'GET') {
+        return serveGuest(request, env, path.slice(3));
+      }
+      if (path.startsWith('/b/') && request.method === 'GET') {
+        return serveBodyReport(request, env, path.slice(3));
       }
       if (path.startsWith('/c/') && request.method === 'GET') {
         return serveCard(request, env, ctx, path.slice(3));
@@ -139,6 +169,9 @@ export default {
       }
       if (path === '/v1/clients' && request.method === 'POST') {
         return handleClientsPut(request, env);
+      }
+      if (path === '/v1/activity' && request.method === 'POST') {
+        return handleActivityPut(request, env);
       }
       if (path === '/v1/inbox' && request.method === 'POST') {
         return handleInbox(request, env);
@@ -157,6 +190,13 @@ export default {
       if (path === '/v1/unit/log' && request.method === 'POST') {
         return handleUnitLog(request, env, url, (k, max, sec) => rateLimit(env, k, max, sec));
       }
+      // The machine's use for the studio's accounting (src/usage.js, src/vrusage.js): append-only.
+      if (path === '/v1/usage' && request.method === 'POST') return handleUsagePut(request, env);
+      if (path === '/v1/usage/studio' && request.method === 'GET') return handleUsageStudio(request, env, url);
+      if (path === '/v1/vr/hello' && request.method === 'POST') {
+        return handleVrHello(request, env, (k, max, sec) => rateLimit(env, k, max, sec));
+      }
+      if (path === '/v1/vr/usage' && request.method === 'POST') return handleVrUsage(request, env);
       // The VR game's leg recordings, under a code the player passes on (src/vrlog.js).
       if (path === '/v1/vrlog' && request.method === 'POST') {
         return handleVrlogPut(request, env, url, (k, max, sec) => rateLimit(env, k, max, sec));
@@ -250,6 +290,10 @@ async function handleActivate(request, env) {
       studio: await ensureStudioCode(env, owned),
     });
   }
+
+  // the studio's id on XB-Studio typed instead of a key (e.g. "ergoline"): the studio's own licence, the tablet on it
+  const joined = await joinByStudioCode(env, body, deviceId, { studioById, mintToken, touchActivation, audit, uniqueLicenseId, json, err });
+  if (joined) return joined;
 
   const keyHash = await sha256Hex(key);
   const lic = await env.DB.prepare('SELECT * FROM licenses WHERE key_hash = ?').bind(keyHash).first();
@@ -403,7 +447,85 @@ async function handleRefresh(request, env) {
   return json({
     ok: true, token: newToken, phase: phaseAfter(act, body),
     studio: await ensureStudioCode(env, lic), app_latest: await latestFor(env, body.app_code),
+    reporting: act.reporting ? 1 : 0,
+    deepwave: act.deepwave >= 1 && act.deepwave <= 3 ? act.deepwave : 0,
   });
+}
+
+// ─── The machine's use (src/usage.js, src/vrusage.js) ─────────────────────────
+
+/** POST {token, device_id, rows:[…]} → {ok, stored, reporting}. A tablet's procedures, about once a day. */
+async function handleUsagePut(request, env) {
+  const body = await readJsonBody(request, USAGE_MAX_BYTES);
+  if (!body) return err('unknown', 'Invalid JSON body');
+  const deviceId = normDevice(body.device_id);
+  const tokenBody = parseTokenBody(body.token);
+  const licId = tokenBody?.lic;
+  if (!licId || !deviceId || normDevice(tokenBody.dev) !== deviceId) return err('unknown', 'Invalid token');
+  if (!(await verifyToken(env.LICENSE_PRIVATE_KEY, body.token))) return err('unknown', 'Invalid token');
+  if (!allowHit(`usage:dev:${deviceId}`, LIMITS.usagePerMinutePerDevice, 60, now())) {
+    return json({ ok: false, error: 'rate_limit', message: 'Too many' }, 429);
+  }
+  // an expired or stopped license still reports what was done: the log is the studio's accounting, not a feature
+  const act = await env.DB.prepare('SELECT status, reporting FROM activations WHERE license_id = ? AND device_id = ?')
+    .bind(licId, deviceId).first();
+  if (!act) return err('revoked', 'Device removed');
+  const stored = await putUsage(env.DB, licId, deviceId, body.rows, now(), Date.now());
+  return json({ ok: true, stored, reporting: act.reporting ? 1 : 0 });
+}
+
+/**
+ * The booking server (aidiet, the studio's admin) reads its studio's use: GET /v1/usage/studio?studio=<code>&from&to
+ * with `Authorization: Bearer <the studio's report code>` (licenses.usage_key, shown in the XEMS admin and typed once
+ * into the studio's settings). After KEY_FAILS_PER_HOUR wrong codes for a studio it is closed for the hour.
+ */
+async function handleUsageStudio(request, env, url) {
+  const auth = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').trim().toUpperCase();
+  const code = String(url.searchParams.get('studio') || '').toLowerCase();
+  if (!isStudioCode(code)) return err('bad_request', 'studio');
+  const failKey = `usagestudio:fail:${code}`;
+  const fails = await env.DB.prepare('SELECT count, window_start FROM rate_limits WHERE key = ?').bind(failKey).first();
+  if (fails && now() - fails.window_start < 3600 && fails.count >= KEY_FAILS_PER_HOUR) {
+    return json({ ok: false, error: 'rate_limit' }, 429);
+  }
+  const lic = await env.DB.prepare('SELECT id, usage_key FROM licenses WHERE studio_code = ?').bind(code).first();
+  if (!lic || !keyOk(auth, lic.usage_key || '')) {
+    await rateLimit(env, failKey, KEY_FAILS_PER_HOUR, 3600);
+    return json({ ok: false, error: lic ? 'unauthorized' : 'not_found' }, lic ? 401 : 404);
+  }
+  const q = new URLSearchParams(url.searchParams);
+  q.set('lic', lic.id);
+  q.delete('dev');
+  q.set('tests', '1');
+  const f = usageFilter(q);
+  if (f.from === null || f.to === null || f.to - f.from > STUDIO_MAX_DAYS * 86400000) return err('bad_request', 'range');
+  const vq = new URLSearchParams({ lic: lic.id, from: q.get('from'), to: q.get('to') });
+  const [u, v] = await Promise.all([queryUsage(env.DB, f), queryVr(env.DB, vrFilter(vq))]);
+  return json({ ok: true, usage: u.rows, vr: v.rows });
+}
+
+/** POST {id, model, serial, agent} → {ok, key}. The VR agent's first run. */
+async function handleVrHello(request, env, limit) {
+  const body = await readJsonBody(request, 4096);
+  if (!body) return err('unknown', 'Invalid JSON body');
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (!(await limit(`vrhello:${ip}`, 10, 3600))) return json({ ok: false, error: 'rate_limit' }, 429);
+  const r = await helloHeadset(env.DB, body, now());
+  if (r.error) return err('bad_request', r.error);
+  return json({ ok: true, key: r.key });
+}
+
+/** POST {id, key, rows:[{kind, id, end, pkg?, label?}], covered, gap?, agent} → {ok, stored}. */
+async function handleVrUsage(request, env) {
+  const body = await readJsonBody(request, VR_MAX_BYTES);
+  if (!body) return err('unknown', 'Invalid JSON body');
+  if (!allowHit(`vrusage:${String(body.id).slice(0, 16)}`, LIMITS.usagePerMinutePerDevice, 60, now())) {
+    return json({ ok: false, error: 'rate_limit' }, 429);
+  }
+  const h = await headsetFor(env.DB, body.id, body.key);
+  if (!h) return json({ ok: false, error: 'unknown_headset' }, 401);
+  const stored = await putVrUsage(env.DB, h, body, now(), Date.now());
+  return json({ ok: true, stored });
 }
 
 // ─── Client card (a phone page the studio sends to its client) ───────────────
@@ -484,6 +606,28 @@ async function handleTts(request, env, ctx) {
 }
 
 /**
+ * A device's diagnostic log (src/devlog.js): POST {token, device_id, kind: "scale", text} → {ok}. Licensed tablets
+ * only, a few a minute.
+ */
+async function handleDevlog(request, env) {
+  const body = await readJsonBody(request, 80000);
+  if (!body) return err('unknown', 'Invalid JSON body');
+  const deviceId = normDevice(body.device_id);
+  const tokenBody = parseTokenBody(body.token);
+  if (!tokenBody?.lic || !deviceId || normDevice(tokenBody.dev) !== deviceId) return err('unknown', 'Invalid token');
+  if (!(await verifyToken(env.LICENSE_PRIVATE_KEY, body.token))) return err('unknown', 'Invalid token');
+  const row = devlogRow(body);
+  if (!row) return err('bad_request', 'kind / text');
+  if (!allowHit(`devlog:${deviceId}`, 6, 60, now())) return json({ ok: false, error: 'rate_limit' }, 429);
+  try {
+    await logDevice(env, deviceId, row);
+  } catch (e) {
+    return json({ ok: false, error: 'unavailable' }, 503);
+  }
+  return json({ ok: true });
+}
+
+/**
  * The trainer's words as text (src/stt.js): POST {token, device_id, audio: base64 16 kHz 16-bit mono PCM} →
  * {ok, text}. 429 stt_quota near the month's free audio: the tablet uses the system recognizer.
  */
@@ -544,6 +688,29 @@ async function handleSttSelftest(request, env) {
   }
 }
 
+/**
+ * How long each AI answer took (owner, 2026-11-29: "the dialogue answers very slowly"): one row per answer in ai_log —
+ * kind, the route (fast / careful / command / cache), the model, ms, words asked. No text is kept. Best effort.
+ */
+async function aiDone(env, body, deviceId, t0, r, response) {
+  const ms = Date.now() - t0;
+  try {
+    const live = body?.context?.session === 'RUNNING' ? 1 : 0;
+    const what = r.command && !r.coach ? 'command' : String(body.kind || 'brief');
+    const words = String(body.text || '').trim().split(/\s+/).filter(Boolean).length;
+    await env.DB.prepare('INSERT INTO ai_log (ts, device, kind, live, route, model, ms, words) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(Math.floor(t0 / 1000), String(deviceId || '').slice(0, 40), what.slice(0, 20), live,
+        String(r.route || '').slice(0, 20), String(r.model || '').slice(0, 60), ms, words).run();
+    if (Math.random() < 0.05) {
+      await env.DB.prepare('DELETE FROM ai_log WHERE ts < ?').bind(Math.floor(t0 / 1000) - 14 * 86400).run();
+    }
+  } catch {
+    // the table not migrated yet: the answer still goes out
+  }
+  response.headers.set('Server-Timing', `ai;dur=${ms}`);
+  return response;
+}
+
 /** The AI layer over the planner (docs/xems-ai-brief.md): the trainer's text → a validated patch of its inputs. */
 async function handleAiBrief(request, env) {
   const body = await readJsonBody(request, BRIEF_MAX_BYTES);
@@ -561,27 +728,28 @@ async function handleAiBrief(request, env) {
   const lic = await env.DB.prepare('SELECT status, expires_at FROM licenses WHERE id = ?').bind(licId).first();
   if (!lic || lic.status === 'disabled' || lic.status === 'revoked') return err('revoked', 'License revoked');
   if (lic.expires_at && lic.expires_at < now()) return err('expired', 'License expired');
+  const t0 = Date.now();
   try {
     if (body.kind === 'command') {
       const r = await command(env, body);
-      return json({ ok: true, model: r.model, command: r.command });
+      return aiDone(env, body, deviceId, t0, r, json({ ok: true, model: r.model, command: r.command }));
     }
     if (body.kind === 'workout') {
       const r = await workout(env, body);
-      return json({ ok: true, model: r.model, coach: r.coach });
+      return aiDone(env, body, deviceId, t0, r, json({ ok: true, model: r.model, coach: r.coach }));
     }
     if (body.kind === 'coach' && body.reader === true && body.context && body.context.session === 'RUNNING') {
       // one round trip for a live phrase (1.1.558): the cheap reader, then the coach only if it is not a command
       const r = await liveTurn(env, body);
-      if (r.command) return json({ ok: true, model: r.model, command: r.command });
-      return json({ ok: true, model: r.model, coach: r.coach });
+      if (r.command) return aiDone(env, body, deviceId, t0, r, json({ ok: true, model: r.model, command: r.command }));
+      return aiDone(env, body, deviceId, t0, r, json({ ok: true, model: r.model, coach: r.coach }));
     }
     if (body.kind === 'coach') {
       const r = await coach(env, body);
-      return json({ ok: true, model: r.model, coach: r.coach });
+      return aiDone(env, body, deviceId, t0, r, json({ ok: true, model: r.model, coach: r.coach }));
     }
     const r = await brief(env, body);
-    return json({ ok: true, model: r.model, patch: r.patch });
+    return aiDone(env, body, deviceId, t0, r, json({ ok: true, model: r.model, patch: r.patch }));
   } catch (e) {
     return json({ ok: false, error: 'ai_unavailable', message: String(e?.message || e).slice(0, 80) }, 503);
   }
@@ -770,6 +938,9 @@ async function handleMeasuresPut(request, env) {
   if (!act || act.status !== 'active') return err('revoked', 'Device removed');
 
   await putMeasures(env.DB, licId, clientKey, items, now());
+  for (const m of items) {
+    if (m.del) { try { await dropReport(env.DB, licId, clientKey, m.t); } catch { /* table not migrated yet */ } }
+  }
   const card = await env.DB.prepare('SELECT id FROM client_cards WHERE license_id = ? AND client_key = ?')
     .bind(licId, clientKey).first();
   if (card) {
@@ -777,6 +948,137 @@ async function handleMeasuresPut(request, env) {
     try { await caches.default.delete(new Request(`${base}/v1/history/${card.id}`)); } catch { /* no cache API */ }
   }
   return json({ ok: true, n: items.length });
+}
+
+/** POST {token, device_id, client_key, t, html} → {ok}. The detailed body analysis of the latest weigh-in. */
+async function handleReportPut(request, env) {
+  const body = await readJsonBody(request, REPORT_MAX_CHARS * 3 + 4096);
+  if (!body) return err('unknown', 'Invalid JSON body');
+  const deviceId = normDevice(body.device_id);
+  const tokenBody = parseTokenBody(body.token);
+  const licId = tokenBody?.lic;
+  if (!licId || !deviceId || normDevice(tokenBody.dev) !== deviceId) return err('unknown', 'Invalid token');
+  if (!(await verifyToken(env.LICENSE_PRIVATE_KEY, body.token))) return err('unknown', 'Invalid token');
+  const clientKey = normClientKey(body.client_key);
+  if (!clientKey) return err('bad_request', 'client_key');
+  const bad = validReport(body.t, body.html);
+  if (bad) return err('bad_request', 'report: ' + bad);
+  if (!allowHit(`breport:dev:${deviceId}`, LIMITS.reportPerMinutePerDevice, 60, now())) {
+    return json({ ok: false, error: 'rate_limit', message: 'Too many reports' }, 429);
+  }
+  const lic = await env.DB.prepare('SELECT * FROM licenses WHERE id = ?').bind(licId).first();
+  if (!lic || lic.status === 'disabled' || lic.status === 'revoked') return err('revoked', 'License revoked');
+  if (lic.expires_at && lic.expires_at < now()) return err('expired', 'License expired');
+  const act = await env.DB.prepare(
+    'SELECT status FROM activations WHERE license_id = ? AND device_id = ?',
+  ).bind(licId, deviceId).first();
+  if (!act || act.status !== 'active') return err('revoked', 'Device removed');
+
+  await putReport(env.DB, licId, clientKey, body.t, body.html, now());
+  const card = await env.DB.prepare('SELECT id FROM client_cards WHERE license_id = ? AND client_key = ?')
+    .bind(licId, clientKey).first();
+  if (card) {
+    const base = (env.PUBLIC_URL || new URL(request.url).origin).replace(/\/+$/, '');
+    try { await caches.default.delete(new Request(`${base}/v1/history/${card.id}`)); } catch { /* no cache API */ }
+  }
+  return json({ ok: true });
+}
+
+/** POST {token, device_id, t, html, data} → {ok, id, url}. A guest's weigh-in (no client): the page + the numbers. */
+async function handleGuestPut(request, env) {
+  const body = await readJsonBody(request, REPORT_MAX_CHARS * 3 + 16384);
+  if (!body) return err('unknown', 'Invalid JSON body');
+  const deviceId = normDevice(body.device_id);
+  const tokenBody = parseTokenBody(body.token);
+  const licId = tokenBody?.lic;
+  if (!licId || !deviceId || normDevice(tokenBody.dev) !== deviceId) return err('unknown', 'Invalid token');
+  if (!(await verifyToken(env.LICENSE_PRIVATE_KEY, body.token))) return err('unknown', 'Invalid token');
+  const bad = validReport(body.t, body.html);
+  if (bad) return err('bad_request', 'report: ' + bad);
+  const data = cleanGuestData(body.data);
+  if (!data) return err('bad_request', 'data');
+  if (!allowHit(`guest:dev:${deviceId}`, LIMITS.reportPerMinutePerDevice, 60, now())) {
+    return json({ ok: false, error: 'rate_limit', message: 'Too many reports' }, 429);
+  }
+  const lic = await env.DB.prepare('SELECT * FROM licenses WHERE id = ?').bind(licId).first();
+  if (!lic || lic.status === 'disabled' || lic.status === 'revoked') return err('revoked', 'License revoked');
+  if (lic.expires_at && lic.expires_at < now()) return err('expired', 'License expired');
+  const act = await env.DB.prepare('SELECT status FROM activations WHERE license_id = ? AND device_id = ?').bind(licId, deviceId).first();
+  if (!act || act.status !== 'active') return err('revoked', 'Device removed');
+  const id = await putGuest(env.DB, licId, body.t, body.html, data, now());
+  const base = (env.PUBLIC_URL || new URL(request.url).origin).replace(/\/+$/, '');
+  return json({ ok: true, id, url: `${base}/g/${id}` });
+}
+
+/** The studio on XB-Studio that has this tablet's studio code (its id), for the sign-up link; '' when none. */
+async function studioOf(env, code) {
+  if (!code) return '';
+  try {
+    const r = await fetch(`${(env.STUDIO_API || 'https://aidiet.radilov-k.workers.dev').replace(/\/+$/, '')}/api/s/by-xems?code=${encodeURIComponent(code)}`,
+      { cf: { cacheTtl: 300, cacheEverything: true } });
+    if (!r.ok) return '';
+    const d = await r.json();
+    return typeof d?.id === 'string' && /^[a-z0-9-]{2,40}$/.test(d.id) ? d.id : '';
+  } catch { return ''; }
+}
+
+/** A studio on XB-Studio by its id (the one typed on the tablet), if it is there; '' when not. */
+async function studioById(env, id) {
+  if (!/^[a-z0-9-]{2,40}$/.test(id || '')) return '';
+  try {
+    const r = await fetch(`${(env.STUDIO_API || 'https://aidiet.radilov-k.workers.dev').replace(/\/+$/, '')}/api/s/config?studio=${encodeURIComponent(id)}`,
+      { cf: { cacheTtl: 300, cacheEverything: true } });
+    if (!r.ok) return '';
+    const d = await r.json();
+    return d && d.brand ? id : '';
+  } catch { return ''; }
+}
+
+/** The guest's page from the QR: the tablet's detailed analysis + "Създай безплатен профил" (no script runs in it). */
+async function serveGuest(request, env, id) {
+  const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, max-age=60', 'Content-Security-Policy': REPORT_CSP,
+    'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' };
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (!allowHit(`history:ip:${ip}`, LIMITS.historyPerMinutePerIp, 60, now())) return new Response('rate limit', { status: 429 });
+  let row = null;
+  try { row = await getGuest(env.DB, id, now()); } catch { /* table not migrated yet */ }
+  if (!row) return new Response(guestGonePage(), { status: 404, headers });
+  let goal = '', own = '';
+  try { const d = JSON.parse(row.data); goal = d.goal || ''; own = d.studio || ''; } catch { /* old row */ }
+  const studio = (own && (await studioById(env, own))) || (await studioOf(env, row.studio_code))   // the tablet's studio first
+    || (await studioById(env, row.studio_code));   // a studio's own licence (joined by its code): its code is the studio's id
+  const href = studio ? `${(env.STUDIO_PAGE || 'https://biocode.website/studio.html')}?s=${studio}&g=${id}` : '';
+  return new Response(withSignUp(row.html, href, goal), { headers });
+}
+
+/** The numbers of a guest's weigh-in, for the studio's sign-up (XB-Studio): who, the goal, the measurement. */
+async function handleGuestData(request, env, id) {
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (!allowHit(`history:ip:${ip}`, LIMITS.historyPerMinutePerIp, 60, now())) return cors(json({ ok: false, error: 'rate_limit' }, 429));
+  let row = null;
+  try { row = await getGuest(env.DB, id, now()); } catch { /* table not migrated yet */ }
+  if (!row) return cors(json({ ok: false, error: 'not_found' }, 404));
+  return cors(json({ ok: true, t: row.t, studio: row.studio_code || '', ...JSON.parse(row.data) }));
+}
+
+/** The client's detailed body analysis, by their card id (no script runs in it). */
+async function serveBodyReport(request, env, id) {
+  const headers = {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': 'private, max-age=60',
+    'Content-Security-Policy': REPORT_CSP,
+    'X-Robots-Tag': 'noindex, nofollow',
+    'Referrer-Policy': 'no-referrer',
+  };
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (!allowHit(`history:ip:${ip}`, LIMITS.historyPerMinutePerIp, 60, now())) return new Response('rate limit', { status: 429 });
+  if (!isCardId(id)) return new Response(cardGonePage(), { status: 404, headers });
+  const card = await env.DB.prepare('SELECT license_id, client_key, expires_at FROM client_cards WHERE id = ?').bind(id).first();
+  if (!card || card.expires_at < now()) return new Response(cardGonePage(), { status: 404, headers });
+  let row = null;
+  try { row = await getReport(env.DB, card.license_id, card.client_key); } catch { /* table not migrated yet */ }
+  if (!row) return new Response(noReportPage(), { status: 404, headers });
+  return new Response(row.html, { headers });
 }
 
 const HISTORY_CACHE_SEC = 300;
@@ -811,7 +1113,9 @@ async function handleHistory(request, env, ctx, cid) {
   // the scale's measurements ride along (the card's "Тяло" block): one more indexed read, same cache
   let bodyJson = '[]';
   try { bodyJson = await measuresJson(env.DB, card.license_id, card.client_key); } catch { /* table not migrated yet */ }
-  const body = hist.slice(0, -1) + ',"body":' + bodyJson + '}';
+  let rep = 0;
+  try { rep = await reportAt(env.DB, card.license_id, card.client_key); } catch { /* table not migrated yet */ }
+  const body = hist.slice(0, -1) + ',"body":' + bodyJson + ',"bodyReport":' + rep + '}';
   if (cache && ctx) {
     ctx.waitUntil(cache.put(key, new Response(body, {
       headers: { ...JSON_HEADERS, 'Cache-Control': `public, max-age=${HISTORY_CACHE_SEC}` },
@@ -944,6 +1248,19 @@ async function handleInbox(request, env) {
   ).bind(licId, Math.max(since, ts - INBOX_KEEP_SEC), INBOX_BATCH).all();
   const items = (results || []).map((r) => ({ k: r.pkey, t: r.updated_at, p: JSON.parse(r.data) }));
   const out = { ok: true, items, more: items.length === INBOX_BATCH };
+  // the phone's activity before a training rides on the same request too (src/activity.js; the tablet sends its cursor)
+  if (body.activity && typeof body.activity === 'object') {
+    const aSince = Number.isInteger(body.activity.since) && body.activity.since > 0 ? body.activity.since : 0;
+    const { results: acts } = await env.DB.prepare(
+      `SELECT ek, pk, day, data, checkin, updated_at FROM client_activity
+       WHERE license_id = ? AND updated_at > ? ORDER BY updated_at ASC, day = 'forget' DESC LIMIT ?`,
+    ).bind(licId, Math.max(aSince, ts - ACTIVITY_KEEP_SEC), ACTIVITY_BATCH).all();
+    out.activity = (acts || []).map((r) => {
+      if (r.day === 'forget') return { ek: r.ek, pk: r.pk, t: r.updated_at, forget: true };
+      const a = JSON.parse(r.data);
+      return { ek: r.ek, pk: r.pk, day: r.day, t: r.updated_at, checkin: r.checkin || 0, a, hints: todayHints(a, ts * 1000) };
+    });
+  }
   // the studio's client dossiers changed by other tablets ride on the same request (the tablet sends its cursor)
   if (body.clients && typeof body.clients === 'object') {
     const c = await pullClients(env.DB, licId, body.clients.since, body.clients.after);
@@ -952,6 +1269,50 @@ async function handleInbox(request, env) {
     out.clients_more = c.more;
   }
   return json(out);
+}
+
+/**
+ * POST {studio, ek, pk, day, data, checkin} from the booking server (aidiet) when a client's phone sent its activity
+ * (src/activity.js) — or {studio, ek, pk, forget: true} when the client stopped it / deleted their data.
+ * One row per client and day, replaced; rows older than 3 days go with the next write.
+ */
+async function handleActivityPut(request, env) {
+  const ts = now();
+  const body = await readJsonBody(request, ACTIVITY_MAX_BYTES);
+  if (!body || !isStudioCode(body.studio)) return err('bad_request', 'studio');
+  const ek = lookupHash(body.ek) || '';
+  const pk = lookupHash(body.pk) || '';
+  if (!ek && !pk) return err('bad_request', 'ek / pk');
+  if (!allowHit(`activity:studio:${body.studio}`, LIMITS.activityPerMinutePerStudio, 60, ts)) {
+    return json({ ok: false, error: 'rate_limit' }, 429);
+  }
+  const lic = await env.DB.prepare('SELECT id, status, expires_at FROM licenses WHERE studio_code = ?').bind(body.studio).first();
+  if (!lic || lic.status !== 'active' || (lic.expires_at && lic.expires_at < ts)) {
+    return json({ ok: false, error: 'unknown_studio' }, 404);
+  }
+  if (body.forget === true) {
+    // the days go; a "forget" row (day = 'forget') tells the tablets that already took them to drop theirs too
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM client_activity WHERE license_id = ? AND ((? != \'\' AND ek = ?) OR (? != \'\' AND pk = ?))')
+        .bind(lic.id, ek, ek, pk, pk),
+      env.DB.prepare(
+        `INSERT INTO client_activity (license_id, ek, pk, day, data, checkin, updated_at) VALUES (?, ?, ?, 'forget', '{}', 0, ?)`,
+      ).bind(lic.id, ek, pk, ts),
+    ]);
+    return json({ ok: true });
+  }
+  if (!isDay(body.day)) return err('bad_request', 'day');
+  const data = cleanActivity(body.data);
+  if (!data) return err('bad_request', 'data');
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO client_activity (license_id, ek, pk, day, data, checkin, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT (license_id, ek, pk, day) DO UPDATE SET data = excluded.data,
+         checkin = MAX(client_activity.checkin, excluded.checkin), updated_at = excluded.updated_at`,
+    ).bind(lic.id, ek, pk, body.day, JSON.stringify(data), body.checkin === true ? ts : 0, ts),
+    env.DB.prepare('DELETE FROM client_activity WHERE license_id = ? AND updated_at < ?').bind(lic.id, ts - ACTIVITY_KEEP_SEC),
+  ]);
+  return json({ ok: true });
 }
 
 /** POST {token, device_id, clients:[…]} — the tablet's changed clients (only on a change). → {ok, ids:[{key, cid}]} */
@@ -1063,6 +1424,10 @@ async function adminApi(request, env, path) {
     // the studio code (for the booking page) is made here too, so the admin sees it before any tablet refreshes
     for (const lic of rows.results) {
       if (!lic.studio_code) lic.studio_code = await ensureStudioCode(env, lic);
+      if (!lic.usage_key) {
+        lic.usage_key = newUsageKey();
+        await env.DB.prepare('UPDATE licenses SET usage_key = ? WHERE id = ? AND usage_key IS NULL').bind(lic.usage_key, lic.id).run();
+      }
       // the key itself is opened one at a time (licenses/:id/key), never sent with the whole list
       lic.key_viewable = Boolean(lic.key_enc);
       delete lic.key_enc;
@@ -1308,6 +1673,62 @@ async function adminApi(request, env, path) {
        ORDER BY a.last_seen DESC LIMIT 300`,
     ).all();
     return json({ ok: true, devices: rows.results });
+  }
+
+  if (route.match(/^activations\/[^/]+\/[^/]+\/reporting$/) && request.method === 'POST') {
+    const [, licId, deviceId] = route.split('/');
+    const b = (await readJsonBody(request)) || {};
+    const on = b.on ? 1 : 0;
+    await env.DB.prepare('UPDATE activations SET reporting = ? WHERE license_id = ? AND device_id = ?')
+      .bind(on, licId, deviceId).run();
+    await audit(env, on ? 'reporting_on' : 'reporting_off', licId, deviceId, null);
+    return json({ ok: true });
+  }
+
+  if (route.match(/^activations\/[^/]+\/[^/]+\/deepwave$/) && request.method === 'POST') {
+    const [, licId, deviceId] = route.split('/');
+    const b = (await readJsonBody(request)) || {};
+    const mode = b.mode === 1 || b.mode === 2 || b.mode === 3 ? b.mode : 0;
+    await env.DB.prepare('UPDATE activations SET deepwave = ? WHERE license_id = ? AND device_id = ?')
+      .bind(mode, licId, deviceId).run();
+    await audit(env, 'deepwave_' + ['off', 'menu', 'only', 'studio'][mode], licId, deviceId, null);
+    return json({ ok: true, mode });
+  }
+
+  if ((route === 'usage' || route === 'usage.csv') && request.method === 'GET') {
+    const params = new URL(request.url).searchParams;
+    const r = await queryUsage(env.DB, usageFilter(params));
+    if (route === 'usage.csv') {
+      return new Response(usageCsv(r.rows), { headers: {
+        'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="xems-usage.csv"' } });
+    }
+    return json({ ok: true, ...r });
+  }
+
+  if ((route === 'vr' || route === 'vr.csv') && request.method === 'GET') {
+    const params = new URL(request.url).searchParams;
+    const r = await queryVr(env.DB, vrFilter(params));
+    if (route === 'vr.csv') {
+      return new Response(vrCsv(r.rows), { headers: {
+        'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="xems-vr.csv"' } });
+    }
+    return json({ ok: true, ...r });
+  }
+
+  if (route === 'vr/headsets' && request.method === 'GET') {
+    return json({ ok: true, headsets: await listHeadsets(env.DB, now()) });
+  }
+
+  if (route.match(/^vr\/headsets\/[0-9a-f]{16}$/) && request.method === 'POST') {
+    const id = route.split('/')[2];
+    if (!VR_HEADSET_RE.test(id)) return err('bad_request', 'id');
+    const b = (await readJsonBody(request)) || {};
+    const lic = b.license_id ? await env.DB.prepare('SELECT id FROM licenses WHERE id = ?').bind(String(b.license_id)).first() : null;
+    if (b.license_id && !lic) return json({ ok: false, error: 'not_found', message: 'Няма такъв ключ' }, 404);
+    await env.DB.prepare('UPDATE vr_headsets SET license_id = ?, label = ? WHERE id = ?')
+      .bind(lic ? lic.id : null, String(b.label || '').slice(0, 40), id).run();
+    await audit(env, 'vr_headset', lic ? lic.id : null, id, String(b.label || '').slice(0, 40));
+    return json({ ok: true });
   }
 
   if (route === 'audit' && request.method === 'GET') {

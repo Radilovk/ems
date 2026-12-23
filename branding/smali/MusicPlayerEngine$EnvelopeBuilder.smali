@@ -80,146 +80,209 @@
 .method constructor <init>(I)V
     .registers 4
 
-    .line 216
+    .prologue
+    const/16 v1, 0x1000
+
+    .line 242
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 203
-    const/16 v0, 0x1000
+    .line 229
+    new-array v0, v1, [F
 
-    new-array v1, v0, [F
+    iput-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
 
-    iput-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
+    .line 230
+    new-array v0, v1, [F
 
-    .line 204
-    new-array v1, v0, [F
+    iput-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->mid:[F
 
-    iput-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->mid:[F
+    .line 234
+    const/4 v0, -0x1
 
-    .line 208
-    const/4 v1, -0x1
+    iput v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
 
-    iput v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
+    .line 238
+    new-array v0, v1, [F
 
-    .line 212
-    new-array v1, v0, [F
+    iput-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
 
-    iput-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
-
-    .line 213
-    new-array v0, v0, [F
+    .line 239
+    new-array v0, v1, [F
 
     iput-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bass:[F
 
-    .line 217
+    .line 243
     invoke-virtual {p0, p1}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->setSampleRate(I)V
 
-    .line 218
+    .line 244
     return-void
 .end method
 
+.method static synthetic access$002(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;[F)[F
+    .registers 2
+
+    .prologue
+    .line 203
+    iput-object p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
+
+    return-object p1
+.end method
+
+.method static synthetic access$102(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;[F)[F
+    .registers 2
+
+    .prologue
+    .line 203
+    iput-object p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bass:[F
+
+    return-object p1
+.end method
+
+.method static synthetic access$202(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;[F)[F
+    .registers 2
+
+    .prologue
+    .line 203
+    iput-object p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->mid:[F
+
+    return-object p1
+.end method
+
+.method static synthetic access$302(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;[F)[F
+    .registers 2
+
+    .prologue
+    .line 203
+    iput-object p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
+
+    return-object p1
+.end method
+
+.method static synthetic access$402(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;I)I
+    .registers 2
+
+    .prologue
+    .line 203
+    iput p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+
+    return p1
+.end method
+
 .method private static energyDb(D)D
-    .registers 4
+    .registers 6
 
-    .line 400
-    const-wide/high16 v0, 0x3ff0000000000000L    # 1.0
-
-    add-double/2addr p0, v0
-
-    invoke-static {p0, p1}, Ljava/lang/Math;->log10(D)D
-
-    move-result-wide p0
-
+    .prologue
+    .line 426
     const-wide/high16 v0, 0x4024000000000000L    # 10.0
 
-    mul-double p0, p0, v0
+    const-wide/high16 v2, 0x3ff0000000000000L    # 1.0
 
-    return-wide p0
+    add-double/2addr v2, p0
+
+    invoke-static {v2, v3}, Ljava/lang/Math;->log10(D)D
+
+    move-result-wide v2
+
+    mul-double/2addr v0, v2
+
+    return-wide v0
 .end method
 
 .method private ensureCapacity(I)V
     .registers 4
 
-    .line 278
+    .prologue
+    .line 304
     iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
 
-    array-length v1, v0
+    array-length v0, v0
 
-    if-gt p1, v1, :cond_6
+    if-gt p1, v0, :cond_6
 
-    .line 279
+    .line 312
+    :goto_5
     return-void
 
-    .line 281
+    .line 307
     :cond_6
+    iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
+
     array-length v0, v0
 
     mul-int/lit8 v0, v0, 0x2
 
     invoke-static {p1, v0}, Ljava/lang/Math;->max(II)I
 
-    move-result p1
+    move-result v0
 
-    .line 282
-    iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
+    .line 308
+    iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
 
-    invoke-static {v0, p1}, Ljava/util/Arrays;->copyOf([FI)[F
+    invoke-static {v1, v0}, Ljava/util/Arrays;->copyOf([FI)[F
+
+    move-result-object v1
+
+    iput-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
+
+    .line 309
+    iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bass:[F
+
+    invoke-static {v1, v0}, Ljava/util/Arrays;->copyOf([FI)[F
+
+    move-result-object v1
+
+    iput-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bass:[F
+
+    .line 310
+    iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
+
+    invoke-static {v1, v0}, Ljava/util/Arrays;->copyOf([FI)[F
+
+    move-result-object v1
+
+    iput-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
+
+    .line 311
+    iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->mid:[F
+
+    invoke-static {v1, v0}, Ljava/util/Arrays;->copyOf([FI)[F
 
     move-result-object v0
 
-    iput-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
+    iput-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->mid:[F
 
-    .line 283
-    iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bass:[F
-
-    invoke-static {v0, p1}, Ljava/util/Arrays;->copyOf([FI)[F
-
-    move-result-object v0
-
-    iput-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bass:[F
-
-    .line 284
-    iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
-
-    invoke-static {v0, p1}, Ljava/util/Arrays;->copyOf([FI)[F
-
-    move-result-object v0
-
-    iput-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
-
-    .line 285
-    iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->mid:[F
-
-    invoke-static {v0, p1}, Ljava/util/Arrays;->copyOf([FI)[F
-
-    move-result-object p1
-
-    iput-object p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->mid:[F
-
-    .line 286
-    return-void
+    goto :goto_5
 .end method
 
 .method private flush()V
-    .registers 9
+    .registers 11
 
-    .line 246
+    .prologue
+    const-wide/16 v8, 0x0
+
+    .line 272
     iget v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
 
-    if-ltz v0, :cond_a4
+    if-ltz v0, :cond_a
 
-    iget v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->frames:I
+    iget v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->frames:I
 
-    if-nez v1, :cond_a
+    if-nez v0, :cond_b
 
-    goto/16 :goto_a4
-
-    .line 249
+    .line 301
     :cond_a
+    :goto_a
+    return-void
+
+    .line 275
+    :cond_b
+    iget v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
+
     add-int/lit8 v0, v0, 0x1
 
     invoke-direct {p0, v0}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->ensureCapacity(I)V
 
-    .line 250
+    .line 276
     iget-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumSq:D
 
     iget v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->frames:I
@@ -232,1115 +295,1255 @@
 
     move-result-wide v0
 
-    double-to-float v0, v0
+    double-to-float v2, v0
 
-    .line 251
-    iget-wide v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumBass:D
+    .line 277
+    iget-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumBass:D
 
     iget v3, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->frames:I
 
     int-to-double v4, v3
 
-    div-double/2addr v1, v4
+    div-double/2addr v0, v4
 
-    double-to-float v1, v1
+    double-to-float v3, v0
 
-    .line 252
-    iget-wide v4, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumTreble:D
+    .line 278
+    iget-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumTreble:D
 
-    int-to-double v6, v3
+    iget v4, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->frames:I
 
-    div-double/2addr v4, v6
+    int-to-double v4, v4
 
-    double-to-float v2, v4
+    div-double/2addr v0, v4
 
-    .line 253
-    iget-wide v4, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumMid:D
+    double-to-float v4, v0
 
-    int-to-double v6, v3
+    .line 279
+    iget-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumMid:D
 
-    div-double/2addr v4, v6
+    iget v5, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->frames:I
 
-    double-to-float v3, v4
+    int-to-double v6, v5
 
-    .line 255
-    iget v4, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+    div-double/2addr v0, v6
 
-    :goto_2d
-    iget v5, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
+    double-to-float v5, v0
 
-    if-ge v4, v5, :cond_6c
+    .line 281
+    iget v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
 
-    .line 256
-    iget-object v5, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
+    :goto_34
+    iget v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
 
-    iget v6, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+    if-ge v0, v1, :cond_83
 
-    if-lez v6, :cond_3c
+    .line 282
+    iget-object v6, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
 
-    add-int/lit8 v6, v6, -0x1
+    iget v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
 
-    aget v6, v5, v6
+    if-lez v1, :cond_7b
 
-    goto :goto_3d
+    iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
 
-    :cond_3c
-    move v6, v0
+    iget v7, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
 
-    :goto_3d
-    aput v6, v5, v4
+    add-int/lit8 v7, v7, -0x1
 
-    .line 257
-    iget-object v5, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bass:[F
+    aget v1, v1, v7
 
-    iget v6, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+    :goto_46
+    aput v1, v6, v0
 
-    if-lez v6, :cond_4a
+    .line 283
+    iget-object v6, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bass:[F
 
-    add-int/lit8 v6, v6, -0x1
+    iget v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
 
-    aget v6, v5, v6
+    if-lez v1, :cond_7d
 
-    goto :goto_4b
+    iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bass:[F
 
-    :cond_4a
-    move v6, v1
+    iget v7, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
 
-    :goto_4b
-    aput v6, v5, v4
+    add-int/lit8 v7, v7, -0x1
 
-    .line 258
-    iget-object v5, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
+    aget v1, v1, v7
 
-    iget v6, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+    :goto_56
+    aput v1, v6, v0
 
-    if-lez v6, :cond_58
+    .line 284
+    iget-object v6, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
 
-    add-int/lit8 v6, v6, -0x1
+    iget v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
 
-    aget v6, v5, v6
+    if-lez v1, :cond_7f
 
-    goto :goto_59
+    iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
 
-    :cond_58
-    move v6, v2
+    iget v7, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
 
-    :goto_59
-    aput v6, v5, v4
+    add-int/lit8 v7, v7, -0x1
 
-    .line 259
-    iget-object v5, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->mid:[F
+    aget v1, v1, v7
 
-    iget v6, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+    :goto_66
+    aput v1, v6, v0
 
-    if-lez v6, :cond_66
+    .line 285
+    iget-object v6, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->mid:[F
 
-    add-int/lit8 v6, v6, -0x1
+    iget v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
 
-    aget v6, v5, v6
+    if-lez v1, :cond_81
 
-    goto :goto_67
+    iget-object v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->mid:[F
 
-    :cond_66
-    move v6, v3
+    iget v7, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
 
-    :goto_67
-    aput v6, v5, v4
+    add-int/lit8 v7, v7, -0x1
 
-    .line 255
-    add-int/lit8 v4, v4, 0x1
+    aget v1, v1, v7
 
-    goto :goto_2d
+    :goto_76
+    aput v1, v6, v0
 
-    .line 261
-    :cond_6c
-    iget v4, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+    .line 281
+    add-int/lit8 v0, v0, 0x1
 
-    if-ge v5, v4, :cond_78
+    goto :goto_34
 
-    iget-object v4, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
+    :cond_7b
+    move v1, v2
 
-    aget v4, v4, v5
+    .line 282
+    goto :goto_46
 
-    cmpl-float v4, v0, v4
+    :cond_7d
+    move v1, v3
 
-    if-lez v4, :cond_8a
+    .line 283
+    goto :goto_56
 
-    .line 262
-    :cond_78
-    iget-object v4, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
+    :cond_7f
+    move v1, v4
 
-    iget v5, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
+    .line 284
+    goto :goto_66
 
-    aput v0, v4, v5
+    :cond_81
+    move v1, v5
 
-    .line 263
-    iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bass:[F
+    .line 285
+    goto :goto_76
 
-    aput v1, v0, v5
-
-    .line 264
-    iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
-
-    aput v2, v0, v5
-
-    .line 265
-    iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->mid:[F
-
-    aput v3, v0, v5
-
-    .line 267
-    :cond_8a
+    .line 287
+    :cond_83
     iget v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
 
-    add-int/lit8 v1, v0, 0x1
+    iget v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
 
-    iget v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+    if-ge v0, v1, :cond_93
 
-    if-le v1, v2, :cond_96
+    iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
 
-    .line 268
+    iget v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
+
+    aget v0, v0, v1
+
+    cmpl-float v0, v2, v0
+
+    if-lez v0, :cond_ab
+
+    .line 288
+    :cond_93
+    iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
+
+    iget v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
+
+    aput v2, v0, v1
+
+    .line 289
+    iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bass:[F
+
+    iget v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
+
+    aput v3, v0, v1
+
+    .line 290
+    iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
+
+    iget v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
+
+    aput v4, v0, v1
+
+    .line 291
+    iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->mid:[F
+
+    iget v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
+
+    aput v5, v0, v1
+
+    .line 293
+    :cond_ab
+    iget v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
+
+    add-int/lit8 v0, v0, 0x1
+
+    iget v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+
+    if-le v0, v1, :cond_b9
+
+    .line 294
+    iget v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
+
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
 
-    .line 270
-    :cond_96
-    const-wide/16 v0, 0x0
+    .line 296
+    :cond_b9
+    iput-wide v8, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumSq:D
 
-    iput-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumSq:D
+    .line 297
+    iput-wide v8, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumBass:D
 
-    .line 271
-    iput-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumBass:D
+    .line 298
+    iput-wide v8, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumTreble:D
 
-    .line 272
-    iput-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumTreble:D
+    .line 299
+    iput-wide v8, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumMid:D
 
-    .line 273
-    iput-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumMid:D
-
-    .line 274
+    .line 300
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->frames:I
 
-    .line 275
-    return-void
-
-    .line 247
-    :cond_a4
-    :goto_a4
-    return-void
+    goto/16 :goto_a
 .end method
 
 .method private static percentileOfPositive([FID)D
-    .registers 10
+    .registers 14
 
-    .line 384
-    new-array v0, p1, [F
-
-    .line 385
-    nop
-
-    .line 386
-    const/4 v1, 0x0
-
-    const/4 v2, 0x0
-
+    .prologue
     const/4 v3, 0x0
 
-    :goto_6
-    if-ge v2, p1, :cond_19
+    .line 410
+    new-array v4, p1, [F
 
-    .line 387
-    aget v4, p0, v2
+    move v2, v3
+
+    move v1, v3
+
+    .line 412
+    :goto_5
+    if-ge v2, p1, :cond_18
+
+    .line 413
+    aget v0, p0, v2
 
     const/4 v5, 0x0
 
-    cmpl-float v4, v4, v5
+    cmpl-float v0, v0, v5
 
-    if-lez v4, :cond_16
+    if-lez v0, :cond_3b
 
-    .line 388
-    add-int/lit8 v4, v3, 0x1
+    .line 414
+    add-int/lit8 v0, v1, 0x1
 
     aget v5, p0, v2
 
-    aput v5, v0, v3
+    aput v5, v4, v1
 
-    move v3, v4
-
-    .line 386
-    :cond_16
+    .line 412
+    :goto_14
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_6
+    move v1, v0
 
-    .line 391
-    :cond_19
-    if-nez v3, :cond_1e
+    goto :goto_5
 
-    .line 392
-    const-wide/16 p0, 0x0
+    .line 417
+    :cond_18
+    if-nez v1, :cond_1d
 
-    return-wide p0
-
-    .line 394
-    :cond_1e
-    invoke-static {v0, v1, v3}, Ljava/util/Arrays;->sort([FII)V
-
-    .line 395
-    const-wide/high16 p0, 0x4059000000000000L    # 100.0
-
-    div-double/2addr p2, p0
-
-    add-int/lit8 v3, v3, -0x1
-
-    int-to-double p0, v3
-
-    mul-double p2, p2, p0
-
-    invoke-static {p2, p3}, Ljava/lang/Math;->round(D)J
-
-    move-result-wide p0
-
-    long-to-int p1, p0
-
-    .line 396
-    invoke-static {v3, p1}, Ljava/lang/Math;->min(II)I
-
-    move-result p0
-
-    invoke-static {v1, p0}, Ljava/lang/Math;->max(II)I
-
-    move-result p0
-
-    aget p0, v0, p0
-
-    float-to-double p0, p0
-
-    return-wide p0
-.end method
-
-.method private toneCurve(D)[F
-    .registers 15
-
-    .line 338
-    iget v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
-
-    new-array v1, v0, [F
-
-    .line 339
-    new-array v2, v0, [Z
-
-    .line 340
-    const-wide v3, 0x3fa999999999999aL    # 0.05
-
-    mul-double p1, p1, v3
-
-    .line 341
-    new-array v0, v0, [F
-
-    .line 342
-    nop
-
-    .line 343
-    const/4 v3, 0x0
-
-    const/4 v4, 0x0
-
-    const/4 v5, 0x0
-
-    :goto_13
-    iget v6, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
-
-    const/4 v7, 0x1
-
-    if-ge v4, v6, :cond_49
-
-    .line 344
-    iget-object v6, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
-
-    aget v6, v6, v4
-
-    float-to-double v8, v6
-
-    invoke-static {v8, v9}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->energyDb(D)D
-
-    move-result-wide v8
-
-    iget-object v6, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bass:[F
-
-    aget v6, v6, v4
-
-    float-to-double v10, v6
-
-    invoke-static {v10, v11}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->energyDb(D)D
-
-    move-result-wide v10
-
-    sub-double/2addr v8, v10
-
-    double-to-float v6, v8
-
-    aput v6, v1, v4
-
-    .line 345
-    iget-object v6, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
-
-    aget v6, v6, v4
-
-    float-to-double v8, v6
-
-    cmpl-double v6, v8, p1
-
-    if-lez v6, :cond_38
-
-    goto :goto_39
-
-    :cond_38
-    const/4 v7, 0x0
-
-    :goto_39
-    aput-boolean v7, v2, v4
-
-    .line 346
-    aget-boolean v6, v2, v4
-
-    if-eqz v6, :cond_46
-
-    .line 347
-    add-int/lit8 v6, v5, 0x1
-
-    aget v7, v1, v4
-
-    aput v7, v0, v5
-
-    move v5, v6
-
-    .line 343
-    :cond_46
-    add-int/lit8 v4, v4, 0x1
-
-    goto :goto_13
-
-    .line 350
-    :cond_49
-    new-array p1, v6, [F
-
-    .line 351
-    const/16 p2, 0xa
-
-    const/high16 v4, 0x3f000000    # 0.5f
-
-    if-ge v5, p2, :cond_5b
-
-    .line 352
+    .line 418
     const-wide/16 v0, 0x0
 
-    iput-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->toneSpanDb:D
+    .line 422
+    :goto_1c
+    return-wide v0
 
-    .line 353
-    iput-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->toneMedianDb:D
+    .line 420
+    :cond_1d
+    invoke-static {v4, v3, v1}, Ljava/util/Arrays;->sort([FII)V
 
-    .line 354
-    invoke-static {p1, v4}, Ljava/util/Arrays;->fill([FF)V
+    .line 421
+    const-wide/high16 v6, 0x4059000000000000L    # 100.0
 
-    .line 355
-    return-object p1
+    div-double v6, p2, v6
 
-    .line 357
-    :cond_5b
-    invoke-static {v0, v3, v5}, Ljava/util/Arrays;->sort([FII)V
+    add-int/lit8 v0, v1, -0x1
 
-    .line 358
-    const-wide v8, 0x3fb999999999999aL    # 0.1
+    int-to-double v8, v0
 
-    add-int/lit8 p2, v5, -0x1
+    mul-double/2addr v6, v8
 
-    int-to-double v10, p2
+    invoke-static {v6, v7}, Ljava/lang/Math;->round(D)J
 
-    mul-double v8, v8, v10
+    move-result-wide v6
 
-    invoke-static {v8, v9}, Ljava/lang/Math;->round(D)J
+    long-to-int v0, v6
 
-    move-result-wide v8
+    .line 422
+    add-int/lit8 v1, v1, -0x1
 
-    long-to-int p2, v8
+    invoke-static {v1, v0}, Ljava/lang/Math;->min(II)I
 
-    aget p2, v0, p2
-
-    .line 359
-    const-wide v8, 0x3feccccccccccccdL    # 0.9
-
-    mul-double v10, v10, v8
-
-    invoke-static {v10, v11}, Ljava/lang/Math;->round(D)J
-
-    move-result-wide v8
-
-    long-to-int v6, v8
-
-    aget v6, v0, v6
-
-    .line 360
-    sub-float/2addr v6, p2
-
-    const/4 v8, 0x0
-
-    invoke-static {v8, v6}, Ljava/lang/Math;->max(FF)F
-
-    move-result v9
-
-    float-to-double v9, v9
-
-    iput-wide v9, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->toneSpanDb:D
-
-    .line 361
-    div-int/lit8 v5, v5, 0x2
-
-    aget v0, v0, v5
-
-    float-to-double v9, v0
-
-    iput-wide v9, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->toneMedianDb:D
-
-    .line 362
-    const/high16 v0, 0x3f800000    # 1.0f
-
-    invoke-static {v0, v6}, Ljava/lang/Math;->max(FF)F
-
-    move-result v5
-
-    .line 363
-    nop
-
-    .line 364
-    iget v6, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
-
-    new-array v6, v6, [F
-
-    .line 365
-    const/4 v9, 0x0
-
-    :goto_99
-    iget v10, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
-
-    if-ge v9, v10, :cond_b2
-
-    .line 366
-    aget-boolean v10, v2, v9
-
-    if-eqz v10, :cond_ad
-
-    .line 367
-    aget v4, v1, v9
-
-    sub-float/2addr v4, p2
-
-    div-float/2addr v4, v5
-
-    invoke-static {v0, v4}, Ljava/lang/Math;->min(FF)F
-
-    move-result v4
-
-    invoke-static {v8, v4}, Ljava/lang/Math;->max(FF)F
-
-    move-result v4
-
-    .line 369
-    :cond_ad
-    aput v4, v6, v9
-
-    .line 365
-    add-int/lit8 v9, v9, 0x1
-
-    goto :goto_99
-
-    .line 371
-    :cond_b2
-    const/4 p2, 0x0
-
-    :goto_b3
-    iget v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
-
-    if-ge p2, v0, :cond_db
-
-    .line 372
-    nop
-
-    .line 373
-    nop
-
-    .line 374
-    add-int/lit8 v0, p2, -0x3
+    move-result v0
 
     invoke-static {v3, v0}, Ljava/lang/Math;->max(II)I
 
     move-result v0
 
+    aget v0, v4, v0
+
+    float-to-double v0, v0
+
+    goto :goto_1c
+
+    :cond_3b
+    move v0, v1
+
+    goto :goto_14
+.end method
+
+.method private toneCurve(D)[F
+    .registers 18
+
+    .prologue
+    .line 364
+    iget v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+
+    new-array v3, v0, [F
+
+    .line 365
+    iget v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+
+    new-array v5, v0, [Z
+
+    .line 366
+    const-wide v0, 0x3fa999999999999aL    # 0.05
+
+    mul-double v6, p1, v0
+
+    .line 367
+    iget v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+
+    new-array v8, v0, [F
+
+    .line 368
     const/4 v1, 0x0
 
-    const/4 v2, 0x0
+    .line 369
+    const/4 v0, 0x0
 
-    :goto_c1
-    iget v4, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+    :goto_15
+    iget v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
 
-    sub-int/2addr v4, v7
+    if-ge v0, v2, :cond_4b
 
-    add-int/lit8 v5, p2, 0x3
+    .line 370
+    iget-object v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
 
-    invoke-static {v4, v5}, Ljava/lang/Math;->min(II)I
+    aget v2, v2, v0
 
-    move-result v4
+    float-to-double v10, v2
 
-    if-gt v0, v4, :cond_d4
+    invoke-static {v10, v11}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->energyDb(D)D
 
-    .line 375
-    aget v4, v6, v0
+    move-result-wide v10
 
-    add-float/2addr v1, v4
+    iget-object v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bass:[F
 
-    .line 376
-    add-int/lit8 v2, v2, 0x1
+    aget v2, v2, v0
 
-    .line 374
-    add-int/lit8 v0, v0, 0x1
+    float-to-double v12, v2
 
-    goto :goto_c1
+    invoke-static {v12, v13}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->energyDb(D)D
 
-    .line 378
-    :cond_d4
-    int-to-float v0, v2
+    move-result-wide v12
 
-    div-float/2addr v1, v0
+    sub-double/2addr v10, v12
 
-    aput v1, p1, p2
+    double-to-float v2, v10
+
+    aput v2, v3, v0
 
     .line 371
-    add-int/lit8 p2, p2, 0x1
+    iget-object v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
 
-    goto :goto_b3
+    aget v2, v2, v0
+
+    float-to-double v10, v2
+
+    cmpl-double v2, v10, v6
+
+    if-lez v2, :cond_49
+
+    const/4 v2, 0x1
+
+    :goto_39
+    aput-boolean v2, v5, v0
+
+    .line 372
+    aget-boolean v2, v5, v0
+
+    if-eqz v2, :cond_46
+
+    .line 373
+    add-int/lit8 v2, v1, 0x1
+
+    aget v4, v3, v0
+
+    aput v4, v8, v1
+
+    move v1, v2
+
+    .line 369
+    :cond_46
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_15
+
+    .line 371
+    :cond_49
+    const/4 v2, 0x0
+
+    goto :goto_39
+
+    .line 376
+    :cond_4b
+    iget v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+
+    new-array v4, v0, [F
+
+    .line 377
+    const/16 v0, 0xa
+
+    if-ge v1, v0, :cond_62
+
+    .line 378
+    const-wide/16 v0, 0x0
+
+    iput-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->toneSpanDb:D
+
+    .line 379
+    const-wide/16 v0, 0x0
+
+    iput-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->toneMedianDb:D
 
     .line 380
-    :cond_db
-    return-object p1
+    const/high16 v0, 0x3f000000    # 0.5f
+
+    invoke-static {v4, v0}, Ljava/util/Arrays;->fill([FF)V
+
+    move-object v0, v4
+
+    .line 406
+    :goto_61
+    return-object v0
+
+    .line 383
+    :cond_62
+    const/4 v0, 0x0
+
+    invoke-static {v8, v0, v1}, Ljava/util/Arrays;->sort([FII)V
+
+    .line 384
+    const-wide v6, 0x3fb999999999999aL    # 0.1
+
+    add-int/lit8 v0, v1, -0x1
+
+    int-to-double v10, v0
+
+    mul-double/2addr v6, v10
+
+    invoke-static {v6, v7}, Ljava/lang/Math;->round(D)J
+
+    move-result-wide v6
+
+    long-to-int v0, v6
+
+    aget v2, v8, v0
+
+    .line 385
+    const-wide v6, 0x3feccccccccccccdL    # 0.9
+
+    add-int/lit8 v0, v1, -0x1
+
+    int-to-double v10, v0
+
+    mul-double/2addr v6, v10
+
+    invoke-static {v6, v7}, Ljava/lang/Math;->round(D)J
+
+    move-result-wide v6
+
+    long-to-int v0, v6
+
+    aget v0, v8, v0
+
+    .line 386
+    const/4 v6, 0x0
+
+    sub-float v7, v0, v2
+
+    invoke-static {v6, v7}, Ljava/lang/Math;->max(FF)F
+
+    move-result v6
+
+    float-to-double v6, v6
+
+    iput-wide v6, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->toneSpanDb:D
+
+    .line 387
+    div-int/lit8 v1, v1, 0x2
+
+    aget v1, v8, v1
+
+    float-to-double v6, v1
+
+    iput-wide v6, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->toneMedianDb:D
+
+    .line 388
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    sub-float/2addr v0, v2
+
+    invoke-static {v1, v0}, Ljava/lang/Math;->max(FF)F
+
+    move-result v6
+
+    .line 389
+    const/high16 v1, 0x3f000000    # 0.5f
+
+    .line 390
+    iget v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+
+    new-array v7, v0, [F
+
+    .line 391
+    const/4 v0, 0x0
+
+    :goto_a5
+    iget v8, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+
+    if-ge v0, v8, :cond_c1
+
+    .line 392
+    aget-boolean v8, v5, v0
+
+    if-eqz v8, :cond_bc
+
+    .line 393
+    const/4 v1, 0x0
+
+    const/high16 v8, 0x3f800000    # 1.0f
+
+    aget v9, v3, v0
+
+    sub-float/2addr v9, v2
+
+    div-float/2addr v9, v6
+
+    invoke-static {v8, v9}, Ljava/lang/Math;->min(FF)F
+
+    move-result v8
+
+    invoke-static {v1, v8}, Ljava/lang/Math;->max(FF)F
+
+    move-result v1
+
+    .line 395
+    :cond_bc
+    aput v1, v7, v0
+
+    .line 391
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_a5
+
+    .line 397
+    :cond_c1
+    const/4 v0, 0x0
+
+    :goto_c2
+    iget v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+
+    if-ge v0, v1, :cond_eb
+
+    .line 398
+    const/4 v3, 0x0
+
+    .line 399
+    const/4 v2, 0x0
+
+    .line 400
+    const/4 v1, 0x0
+
+    add-int/lit8 v5, v0, -0x3
+
+    invoke-static {v1, v5}, Ljava/lang/Math;->max(II)I
+
+    move-result v1
+
+    :goto_cf
+    iget v5, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+
+    add-int/lit8 v5, v5, -0x1
+
+    add-int/lit8 v6, v0, 0x3
+
+    invoke-static {v5, v6}, Ljava/lang/Math;->min(II)I
+
+    move-result v5
+
+    if-gt v1, v5, :cond_e3
+
+    .line 401
+    aget v5, v7, v1
+
+    add-float/2addr v3, v5
+
+    .line 402
+    add-int/lit8 v2, v2, 0x1
+
+    .line 400
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_cf
+
+    .line 404
+    :cond_e3
+    int-to-float v1, v2
+
+    div-float v1, v3, v1
+
+    aput v1, v4, v0
+
+    .line 397
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_c2
+
+    :cond_eb
+    move-object v0, v4
+
+    .line 406
+    goto/16 :goto_61
 .end method
 
 
 # virtual methods
 .method addFrame(JJI)V
-    .registers 12
+    .registers 15
 
-    .line 227
+    .prologue
+    .line 253
     const-wide/32 v0, 0xf4240
 
-    mul-long p3, p3, v0
+    mul-long/2addr v0, p3
 
-    iget v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sampleRate:I
+    iget v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sampleRate:I
 
-    int-to-long v0, v0
+    int-to-long v2, v2
 
-    div-long/2addr p3, v0
+    div-long/2addr v0, v2
 
-    add-long/2addr p1, p3
+    add-long/2addr v0, p1
 
-    .line 228
-    const-wide/16 p3, 0x0
+    .line 254
+    const-wide/16 v2, 0x0
 
-    cmp-long v0, p1, p3
+    cmp-long v2, v0, v2
 
-    if-gtz v0, :cond_12
+    if-gtz v2, :cond_6c
 
-    const/4 p1, 0x0
+    const/4 v0, 0x0
 
-    goto :goto_16
+    .line 255
+    :goto_10
+    iget v1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
 
-    :cond_12
-    const-wide/16 p3, 0x4e20
+    if-eq v0, v1, :cond_19
 
-    div-long/2addr p1, p3
-
-    long-to-int p1, p1
-
-    .line 229
-    :goto_16
-    iget p2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
-
-    if-eq p1, p2, :cond_1f
-
-    .line 230
+    .line 256
     invoke-direct {p0}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->flush()V
 
-    .line 231
-    iput p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
+    .line 257
+    iput v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bucket:I
 
-    .line 233
-    :cond_1f
-    iget-wide p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lp1:D
+    .line 259
+    :cond_19
+    iget-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lp1:D
 
-    iget-wide p3, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bassAlpha:D
+    iget-wide v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bassAlpha:D
 
-    int-to-double v0, p5
+    int-to-double v4, p5
 
-    sub-double v2, v0, p1
+    iget-wide v6, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lp1:D
 
-    mul-double v2, v2, p3
+    sub-double/2addr v4, v6
 
-    add-double/2addr p1, v2
+    mul-double/2addr v2, v4
 
-    iput-wide p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lp1:D
+    add-double/2addr v0, v2
 
-    .line 234
+    iput-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lp1:D
+
+    .line 260
+    iget-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lp2:D
+
+    iget-wide v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bassAlpha:D
+
+    iget-wide v4, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lp1:D
+
+    iget-wide v6, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lp2:D
+
+    sub-double/2addr v4, v6
+
+    mul-double/2addr v2, v4
+
+    add-double/2addr v0, v2
+
+    iput-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lp2:D
+
+    .line 261
+    iget-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumSq:D
+
+    int-to-double v2, p5
+
+    int-to-double v4, p5
+
+    mul-double/2addr v2, v4
+
+    add-double/2addr v0, v2
+
+    iput-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumSq:D
+
+    .line 262
+    iget-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumBass:D
+
     iget-wide v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lp2:D
 
-    sub-double/2addr p1, v2
+    iget-wide v4, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lp2:D
 
-    mul-double p3, p3, p1
+    mul-double/2addr v2, v4
 
-    add-double/2addr v2, p3
+    add-double/2addr v0, v2
 
-    iput-wide v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lp2:D
+    iput-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumBass:D
 
-    .line 235
-    iget-wide p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumSq:D
+    .line 263
+    iget-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lpT:D
 
-    mul-double p3, v0, v0
+    iget-wide v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->trebleAlpha:D
 
-    add-double/2addr p1, p3
+    int-to-double v4, p5
 
-    iput-wide p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumSq:D
+    iget-wide v6, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lpT:D
 
-    .line 236
-    iget-wide p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumBass:D
+    sub-double/2addr v4, v6
 
-    mul-double p3, v2, v2
+    mul-double/2addr v2, v4
 
-    add-double/2addr p1, p3
+    add-double/2addr v0, v2
 
-    iput-wide p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumBass:D
+    iput-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lpT:D
 
-    .line 237
-    iget-wide p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lpT:D
+    .line 264
+    int-to-double v0, p5
 
-    iget-wide p3, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->trebleAlpha:D
+    iget-wide v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lpT:D
 
-    sub-double v4, v0, p1
+    sub-double/2addr v0, v2
 
-    mul-double p3, p3, v4
+    .line 265
+    iget-wide v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumTreble:D
 
-    add-double/2addr p1, p3
+    mul-double/2addr v0, v0
 
-    iput-wide p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lpT:D
+    add-double/2addr v0, v2
 
-    .line 238
-    sub-double/2addr v0, p1
+    iput-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumTreble:D
 
-    .line 239
-    iget-wide p3, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumTreble:D
+    .line 266
+    iget-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lpT:D
 
-    mul-double v0, v0, v0
+    iget-wide v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->lp2:D
 
-    add-double/2addr p3, v0
+    sub-double/2addr v0, v2
 
-    iput-wide p3, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumTreble:D
+    .line 267
+    iget-wide v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumMid:D
 
-    .line 240
-    sub-double/2addr p1, v2
+    mul-double/2addr v0, v0
 
-    .line 241
-    iget-wide p3, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumMid:D
+    add-double/2addr v0, v2
 
-    mul-double p1, p1, p1
+    iput-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumMid:D
 
-    add-double/2addr p3, p1
+    .line 268
+    iget v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->frames:I
 
-    iput-wide p3, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sumMid:D
+    add-int/lit8 v0, v0, 0x1
 
-    .line 242
-    iget p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->frames:I
+    iput v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->frames:I
 
-    add-int/lit8 p1, p1, 0x1
-
-    iput p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->frames:I
-
-    .line 243
+    .line 269
     return-void
+
+    .line 254
+    :cond_6c
+    const-wide/16 v2, 0x4e20
+
+    div-long/2addr v0, v2
+
+    long-to-int v0, v0
+
+    goto :goto_10
 .end method
 
 .method finish()Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;
-    .registers 28
+    .registers 27
 
-    .line 289
-    move-object/from16 v0, p0
-
+    .prologue
+    .line 315
     invoke-direct/range {p0 .. p0}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->flush()V
 
-    .line 290
-    iget v1, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+    .line 316
+    move-object/from16 v0, p0
+
+    iget v2, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+
+    if-nez v2, :cond_2c
+
+    .line 317
+    new-instance v3, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;
+
+    const/4 v2, 0x1
+
+    new-array v4, v2, [F
 
     const/4 v2, 0x0
 
+    const/4 v5, 0x0
+
+    aput v5, v4, v2
+
+    const/4 v2, 0x1
+
+    new-array v5, v2, [F
+
+    const/4 v2, 0x0
+
+    const/4 v6, 0x0
+
+    aput v6, v5, v2
+
+    const/4 v2, 0x1
+
+    new-array v6, v2, [F
+
+    const/4 v2, 0x0
+
+    const/high16 v7, 0x3f000000    # 0.5f
+
+    aput v7, v6, v2
+
+    const/4 v7, 0x1
+
+    const-wide/high16 v8, 0x4054000000000000L    # 80.0
+
+    const-wide/16 v10, 0x0
+
+    const-wide/16 v12, 0x0
+
+    invoke-direct/range {v3 .. v13}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;-><init>([F[F[FIDDD)V
+
+    .line 355
+    :goto_2b
+    return-object v3
+
+    .line 321
+    :cond_2c
+    move-object/from16 v0, p0
+
+    iget v2, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+
+    new-array v10, v2, [F
+
+    .line 322
+    move-object/from16 v0, p0
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bass:[F
+
     const/4 v3, 0x0
 
-    if-nez v1, :cond_28
+    aget v2, v2, v3
 
-    .line 291
-    new-instance v1, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;
-
-    const/4 v4, 0x1
-
-    new-array v5, v4, [F
-
-    aput v2, v5, v3
-
-    new-array v6, v4, [F
-
-    aput v2, v6, v3
-
-    new-array v7, v4, [F
-
-    const/high16 v2, 0x3f000000    # 0.5f
-
-    aput v2, v7, v3
-
-    const/4 v8, 0x1
-
-    const-wide/high16 v9, 0x4054000000000000L    # 80.0
-
-    const-wide/16 v11, 0x0
-
-    const-wide/16 v13, 0x0
-
-    move-object v4, v1
-
-    invoke-direct/range {v4 .. v14}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;-><init>([F[F[FIDDD)V
-
-    return-object v1
-
-    .line 295
-    :cond_28
-    new-array v1, v1, [F
-
-    .line 296
-    iget-object v4, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bass:[F
-
-    aget v4, v4, v3
-
-    float-to-double v4, v4
-
-    invoke-static {v4, v5}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->energyDb(D)D
-
-    move-result-wide v4
-
-    .line 297
-    iget-object v6, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->mid:[F
-
-    aget v6, v6, v3
-
-    float-to-double v6, v6
-
-    invoke-static {v6, v7}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->energyDb(D)D
-
-    move-result-wide v6
-
-    .line 298
-    iget-object v8, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
-
-    aget v8, v8, v3
-
-    float-to-double v8, v8
-
-    invoke-static {v8, v9}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->energyDb(D)D
-
-    move-result-wide v8
-
-    .line 299
-    const/4 v10, 0x0
-
-    :goto_46
-    iget v11, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
-
-    if-ge v10, v11, :cond_a9
-
-    .line 300
-    iget-object v11, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bass:[F
-
-    aget v11, v11, v10
-
-    float-to-double v11, v11
-
-    invoke-static {v11, v12}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->energyDb(D)D
-
-    move-result-wide v11
-
-    .line 301
-    iget-object v13, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->mid:[F
-
-    aget v13, v13, v10
-
-    float-to-double v13, v13
-
-    invoke-static {v13, v14}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->energyDb(D)D
-
-    move-result-wide v13
-
-    .line 302
-    iget-object v15, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
-
-    aget v15, v15, v10
-
-    float-to-double v2, v15
+    float-to-double v2, v2
 
     invoke-static {v2, v3}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->energyDb(D)D
 
-    move-result-wide v2
+    move-result-wide v8
 
-    .line 303
-    const-wide v16, 0x3fdccccccccccccdL    # 0.45
+    .line 323
+    move-object/from16 v0, p0
 
-    sub-double/2addr v11, v4
-
-    move-wide/from16 v18, v4
-
-    const-wide/16 v4, 0x0
-
-    invoke-static {v4, v5, v11, v12}, Ljava/lang/Math;->max(DD)D
-
-    move-result-wide v20
-
-    mul-double v20, v20, v16
-
-    const-wide v16, 0x3fd999999999999aL    # 0.4
-
-    sub-double/2addr v13, v6
-
-    .line 304
-    invoke-static {v4, v5, v13, v14}, Ljava/lang/Math;->max(DD)D
-
-    move-result-wide v22
-
-    mul-double v22, v22, v16
-
-    add-double v20, v20, v22
-
-    const-wide v16, 0x3fc3333333333333L    # 0.15
-
-    sub-double/2addr v2, v8
-
-    .line 305
-    invoke-static {v4, v5, v2, v3}, Ljava/lang/Math;->max(DD)D
-
-    move-result-wide v4
-
-    mul-double v4, v4, v16
-
-    add-double v4, v20, v4
-
-    .line 306
-    double-to-float v4, v4
-
-    aput v4, v1, v10
-
-    .line 307
-    const-wide v4, 0x3fc999999999999aL    # 0.2
-
-    mul-double v11, v11, v4
-
-    add-double v11, v18, v11
-
-    .line 308
-    mul-double v13, v13, v4
-
-    add-double/2addr v6, v13
-
-    .line 309
-    mul-double v2, v2, v4
-
-    add-double/2addr v8, v2
-
-    .line 299
-    add-int/lit8 v10, v10, 0x1
-
-    move-wide v4, v11
-
-    const/4 v2, 0x0
+    iget-object v2, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->mid:[F
 
     const/4 v3, 0x0
 
-    goto :goto_46
+    aget v2, v2, v3
 
-    .line 313
-    :cond_a9
-    const-wide v2, 0x4057c00000000000L    # 95.0
+    float-to-double v2, v2
 
-    invoke-static {v1, v11, v2, v3}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->percentileOfPositive([FID)D
+    invoke-static {v2, v3}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->energyDb(D)D
 
-    move-result-wide v2
+    move-result-wide v6
 
-    const-wide/high16 v4, 0x3ff0000000000000L    # 1.0
+    .line 324
+    move-object/from16 v0, p0
 
-    invoke-static {v4, v5, v2, v3}, Ljava/lang/Math;->max(DD)D
+    iget-object v2, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
 
-    move-result-wide v2
+    const/4 v3, 0x0
 
-    .line 314
-    iget v6, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+    aget v2, v2, v3
 
-    new-array v6, v6, [F
+    float-to-double v2, v2
 
-    .line 315
-    nop
+    invoke-static {v2, v3}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->energyDb(D)D
 
-    .line 316
-    nop
+    move-result-wide v4
 
-    .line 317
-    move-wide v8, v2
+    .line 325
+    const/4 v2, 0x0
 
-    const/4 v7, 0x0
+    :goto_57
+    move-object/from16 v0, p0
 
-    const/4 v10, 0x0
+    iget v3, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
 
-    :goto_c1
-    iget v11, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+    if-ge v2, v3, :cond_d3
 
-    if-ge v7, v11, :cond_103
+    .line 326
+    move-object/from16 v0, p0
 
-    .line 318
-    aget v11, v1, v7
+    iget-object v3, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bass:[F
 
-    float-to-double v11, v11
+    aget v3, v3, v2
 
-    const-wide v13, 0x3fef0a3d70a3d70aL    # 0.97
+    float-to-double v12, v3
 
-    mul-double v8, v8, v13
+    invoke-static {v12, v13}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->energyDb(D)D
 
-    invoke-static {v11, v12, v8, v9}, Ljava/lang/Math;->max(DD)D
+    move-result-wide v12
+
+    .line 327
+    move-object/from16 v0, p0
+
+    iget-object v3, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->mid:[F
+
+    aget v3, v3, v2
+
+    float-to-double v14, v3
+
+    invoke-static {v14, v15}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->energyDb(D)D
+
+    move-result-wide v14
+
+    .line 328
+    move-object/from16 v0, p0
+
+    iget-object v3, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->treble:[F
+
+    aget v3, v3, v2
+
+    float-to-double v0, v3
+
+    move-wide/from16 v16, v0
+
+    invoke-static/range {v16 .. v17}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->energyDb(D)D
+
+    move-result-wide v16
+
+    .line 329
+    const-wide v18, 0x3fdccccccccccccdL    # 0.45
+
+    const-wide/16 v20, 0x0
+
+    sub-double v22, v12, v8
+
+    invoke-static/range {v20 .. v23}, Ljava/lang/Math;->max(DD)D
+
+    move-result-wide v20
+
+    mul-double v18, v18, v20
+
+    const-wide v20, 0x3fd999999999999aL    # 0.4
+
+    const-wide/16 v22, 0x0
+
+    sub-double v24, v14, v6
+
+    .line 330
+    invoke-static/range {v22 .. v25}, Ljava/lang/Math;->max(DD)D
+
+    move-result-wide v22
+
+    mul-double v20, v20, v22
+
+    add-double v18, v18, v20
+
+    const-wide v20, 0x3fc3333333333333L    # 0.15
+
+    const-wide/16 v22, 0x0
+
+    sub-double v24, v16, v4
+
+    .line 331
+    invoke-static/range {v22 .. v25}, Ljava/lang/Math;->max(DD)D
+
+    move-result-wide v22
+
+    mul-double v20, v20, v22
+
+    add-double v18, v18, v20
+
+    .line 332
+    move-wide/from16 v0, v18
+
+    double-to-float v3, v0
+
+    aput v3, v10, v2
+
+    .line 333
+    const-wide v18, 0x3fc999999999999aL    # 0.2
+
+    sub-double/2addr v12, v8
+
+    mul-double v12, v12, v18
+
+    add-double/2addr v8, v12
+
+    .line 334
+    const-wide v12, 0x3fc999999999999aL    # 0.2
+
+    sub-double/2addr v14, v6
+
+    mul-double/2addr v12, v14
+
+    add-double/2addr v6, v12
+
+    .line 335
+    const-wide v12, 0x3fc999999999999aL    # 0.2
+
+    sub-double v14, v16, v4
+
+    mul-double/2addr v12, v14
+
+    add-double/2addr v4, v12
+
+    .line 325
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_57
+
+    .line 339
+    :cond_d3
+    const-wide/high16 v2, 0x3ff0000000000000L    # 1.0
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+
+    const-wide v6, 0x4057c00000000000L    # 95.0
+
+    invoke-static {v10, v4, v6, v7}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->percentileOfPositive([FID)D
+
+    move-result-wide v4
+
+    invoke-static {v2, v3, v4, v5}, Ljava/lang/Math;->max(DD)D
 
     move-result-wide v8
 
-    .line 319
-    const-wide/high16 v11, 0x3fe0000000000000L    # 0.5
+    .line 340
+    move-object/from16 v0, p0
 
-    const-wide v13, 0x3fb47ae147ae147bL    # 0.08
+    iget v2, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
 
-    mul-double v13, v13, v2
+    new-array v5, v2, [F
 
-    invoke-static {v8, v9, v13, v14}, Ljava/lang/Math;->max(DD)D
+    .line 341
+    const/4 v3, 0x0
 
-    move-result-wide v13
+    .line 343
+    const/4 v2, 0x0
 
-    invoke-static {v11, v12, v13, v14}, Ljava/lang/Math;->max(DD)D
+    move-wide v6, v8
 
-    move-result-wide v11
+    :goto_ef
+    move-object/from16 v0, p0
 
-    .line 320
-    aget v13, v1, v7
+    iget v4, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
 
-    float-to-double v13, v13
+    if-ge v2, v4, :cond_135
 
-    div-double/2addr v13, v11
+    .line 344
+    aget v4, v10, v2
 
-    invoke-static {v4, v5, v13, v14}, Ljava/lang/Math;->min(DD)D
+    float-to-double v12, v4
 
-    move-result-wide v11
+    const-wide v14, 0x3fef0a3d70a3d70aL    # 0.97
 
-    double-to-float v11, v11
+    mul-double/2addr v6, v14
 
-    .line 321
-    const v12, 0x3e19999a    # 0.15f
+    invoke-static {v12, v13, v6, v7}, Ljava/lang/Math;->max(DD)D
 
-    cmpg-float v12, v11, v12
+    move-result-wide v6
 
-    if-gez v12, :cond_f5
+    .line 345
+    const-wide/high16 v12, 0x3fe0000000000000L    # 0.5
 
-    .line 322
-    const/4 v11, 0x0
+    const-wide v14, 0x3fb47ae147ae147bL    # 0.08
 
-    .line 324
-    :cond_f5
-    const v12, 0x3f3851ec    # 0.72f
+    mul-double/2addr v14, v8
 
-    mul-float v10, v10, v12
+    invoke-static {v6, v7, v14, v15}, Ljava/lang/Math;->max(DD)D
 
-    invoke-static {v11, v10}, Ljava/lang/Math;->max(FF)F
+    move-result-wide v14
 
-    move-result v10
+    invoke-static {v12, v13, v14, v15}, Ljava/lang/Math;->max(DD)D
 
-    .line 325
-    aput v10, v6, v7
+    move-result-wide v12
 
-    .line 317
-    add-int/lit8 v7, v7, 0x1
+    .line 346
+    const-wide/high16 v14, 0x3ff0000000000000L    # 1.0
 
-    goto :goto_c1
+    aget v4, v10, v2
 
-    .line 327
-    :cond_103
-    iget-object v1, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
+    float-to-double v0, v4
 
-    const-wide/high16 v2, 0x4058000000000000L    # 96.0
+    move-wide/from16 v16, v0
 
-    invoke-static {v1, v11, v2, v3}, Lcom/isaigu/gymapp/train/utils/SoundEnvelopeMapper;->percentilePeak([FID)D
+    div-double v12, v16, v12
 
-    move-result-wide v1
+    invoke-static {v14, v15, v12, v13}, Ljava/lang/Math;->min(DD)D
 
-    .line 328
-    invoke-direct {v0, v1, v2}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->toneCurve(D)[F
+    move-result-wide v12
 
-    move-result-object v19
+    double-to-float v4, v12
 
-    .line 329
+    .line 347
+    const v11, 0x3e19999a    # 0.15f
+
+    cmpg-float v11, v4, v11
+
+    if-gez v11, :cond_128
+
+    .line 348
+    const/4 v4, 0x0
+
+    .line 350
+    :cond_128
+    const v11, 0x3f3851ec    # 0.72f
+
+    mul-float/2addr v3, v11
+
+    invoke-static {v4, v3}, Ljava/lang/Math;->max(FF)F
+
+    move-result v3
+
+    .line 351
+    aput v3, v5, v2
+
+    .line 343
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_ef
+
+    .line 353
+    :cond_135
+    move-object/from16 v0, p0
+
+    iget-object v2, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
+
+    move-object/from16 v0, p0
+
+    iget v3, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+
+    const-wide/high16 v6, 0x4058000000000000L    # 96.0
+
+    invoke-static {v2, v3, v6, v7}, Lcom/isaigu/gymapp/train/utils/SoundEnvelopeMapper;->percentilePeak([FID)D
+
+    move-result-wide v8
+
+    .line 354
+    move-object/from16 v0, p0
+
+    invoke-direct {v0, v8, v9}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->toneCurve(D)[F
+
+    move-result-object v6
+
+    .line 355
     new-instance v3, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;
+
+    move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->loud:[F
 
-    iget v5, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
+    move-object/from16 v0, p0
 
-    iget-wide v7, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->toneSpanDb:D
+    iget v7, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->count:I
 
-    iget-wide v9, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->toneMedianDb:D
+    move-object/from16 v0, p0
 
-    move-object/from16 v16, v3
+    iget-wide v10, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->toneSpanDb:D
 
-    move-object/from16 v17, v4
+    move-object/from16 v0, p0
 
-    move-object/from16 v18, v6
+    iget-wide v12, v0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->toneMedianDb:D
 
-    move/from16 v20, v5
+    invoke-direct/range {v3 .. v13}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;-><init>([F[F[FIDDD)V
 
-    move-wide/from16 v21, v1
-
-    move-wide/from16 v23, v7
-
-    move-wide/from16 v25, v9
-
-    invoke-direct/range {v16 .. v26}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$Envelope;-><init>([F[F[FIDDD)V
-
-    return-object v3
+    goto/16 :goto_2b
 .end method
 
 .method setSampleRate(I)V
     .registers 8
 
-    .line 221
+    .prologue
+    const-wide/high16 v4, 0x3ff0000000000000L    # 1.0
+
+    .line 247
     const/16 v0, 0x1f40
 
-    if-lt p1, v0, :cond_5
+    if-lt p1, v0, :cond_2b
 
-    goto :goto_8
-
-    :cond_5
-    const p1, 0xac44
-
-    :goto_8
+    :goto_6
     iput p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sampleRate:I
 
-    .line 222
+    .line 248
     const-wide v0, -0x3f728c2d79401b28L    # -942.4777960769379
 
-    int-to-double v2, p1
+    iget v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sampleRate:I
+
+    int-to-double v2, v2
 
     div-double/2addr v0, v2
 
@@ -1348,29 +1551,33 @@
 
     move-result-wide v0
 
-    const-wide/high16 v2, 0x3ff0000000000000L    # 1.0
-
-    sub-double v0, v2, v0
+    sub-double v0, v4, v0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->bassAlpha:D
 
-    .line 223
+    .line 249
     const-wide v0, -0x3f315204b3a2c6f4L    # -15707.963267948966
 
-    iget p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sampleRate:I
+    iget v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->sampleRate:I
 
-    int-to-double v4, p1
+    int-to-double v2, v2
 
-    div-double/2addr v0, v4
+    div-double/2addr v0, v2
 
     invoke-static {v0, v1}, Ljava/lang/Math;->exp(D)D
 
     move-result-wide v0
 
-    sub-double/2addr v2, v0
+    sub-double v0, v4, v0
 
-    iput-wide v2, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->trebleAlpha:D
+    iput-wide v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$EnvelopeBuilder;->trebleAlpha:D
 
-    .line 224
+    .line 250
     return-void
+
+    .line 247
+    :cond_2b
+    const p1, 0xac44
+
+    goto :goto_6
 .end method

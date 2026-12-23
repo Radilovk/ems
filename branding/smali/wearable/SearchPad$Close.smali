@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 504
+    .line 521
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 505
+    .line 522
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/SearchPad$Close;->pad:Lcom/isaigu/gymapp/wearable/SearchPad;
 
-    .line 506
+    .line 523
     return-void
 .end method
 
@@ -42,12 +42,12 @@
     .registers 3
 
     .prologue
-    .line 510
+    .line 527
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/SearchPad$Close;->pad:Lcom/isaigu/gymapp/wearable/SearchPad;
 
     # invokes: Lcom/isaigu/gymapp/wearable/SearchPad;->close()V
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/SearchPad;->access$400(Lcom/isaigu/gymapp/wearable/SearchPad;)V
 
-    .line 511
+    .line 528
     return-void
 .end method

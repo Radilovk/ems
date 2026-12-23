@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 335
+    .line 367
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 336
+    .line 368
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$OpTimeout;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
-    .line 337
+    .line 369
     iput p2, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$OpTimeout;->token:I
 
-    .line 338
+    .line 370
     return-void
 .end method
 
@@ -47,7 +47,7 @@
     .registers 3
 
     .prologue
-    .line 342
+    .line 374
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$OpTimeout;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->busy:Z
@@ -62,7 +62,7 @@
 
     if-ne v0, v1, :cond_2d
 
-    .line 343
+    .line 375
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -87,12 +87,12 @@
 
     invoke-static {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->log(Ljava/lang/String;)V
 
-    .line 344
+    .line 376
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink$OpTimeout;->link:Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensLink;->onWriteDone()V
 
-    .line 346
+    .line 378
     :cond_2d
     return-void
 .end method

@@ -60,15 +60,22 @@ public final class ScaleScreen {
     static final int T_MUSCLE = 0, T_FAT = 1;
 
     public static void open(Activity a, TrainUser u) {
+        open(a, u, null);
+    }
+
+    /** {@code after} runs when the page is closed (the guest's AI intake takes the weigh-in then). */
+    public static void open(Activity a, TrainUser u, Runnable after) {
         try {
-            new Page(a, u).show();
+            Page p = new Page(a, u);
+            p.after = after;
+            p.show();
         } catch (Throwable t) {
             XemsGuard.report("ScaleScreen.open", t);
         }
     }
 
     /** Everything one open page holds. */
-    static final class Page implements ScaleLink.Listener, ScaleViews.OnSegment {
+    static final class Page implements ScaleLink.Listener, ScaleViews.OnSegment, ScaleTest.Host {
         final Activity a;
         final TrainUser u;
         final long userId;
@@ -150,6 +157,8 @@ public final class ScaleScreen {
         int range = 0;
         JSONArray hist = new JSONArray();
         int at = -1;
+
+        Runnable after;
 
         Page(Activity a, TrainUser u) {
             this.a = a;
@@ -273,6 +282,7 @@ public final class ScaleScreen {
             weightDelta.setPadding(dp(12), 0, 0, dp(9));
             top.addView(weightDelta);
             top.setOnClickListener(new CardInfo(this, "weight"));
+            top.setOnLongClickListener(new TestToggle(this));   // hidden: the test mode (ScaleTest)
             col.addView(top);
             LinearLayout line = XemsUi.horizontal(a);
             line.setGravity(Gravity.CENTER_VERTICAL);
@@ -280,6 +290,9 @@ public final class ScaleScreen {
             status.setOnLongClickListener(new ShareLog(a));
             line.addView(status, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             col.addView(line, XemsUi.matchWrap(a, 2));
+            testHolder = XemsUi.vertical(a);
+            col.addView(testHolder, XemsUi.matchWrap(a, 6));
+            testShow();
             typeChip = XemsUi.text(a, "", 16, XemsUi.TEXT, true);
             typeChip.setPadding(dp(14), dp(8), dp(14), dp(8));
             typeChip.setVisibility(View.GONE);
@@ -634,18 +647,18 @@ public final class ScaleScreen {
                             + "Скелетната мускулатура е в „Анализ“.",
                             "Soft lean mass — muscle together with its water, rated for the height. Skeletal muscle "
                                     + "is in \"Analysis\".");
-                    bars.add(ScaleInsight.muscleNorm(b.ffmi, male, names(
+                    bars.add(ScaleInsight.forAge(ScaleInsight.muscleNorm(b.ffmi, male, names(
                             new String[] {"много ниска", "ниска", "норма", "атлетична", "много висока"},
-                            new String[] {"very low", "low", "normal", "athletic", "very high"})));
+                            new String[] {"very low", "low", "normal", "athletic", "very high"})), age));
                 } else if ("water".equals(key)) {
                     title = tr("Вода", "Water");
-                    text = tr("Делът на водата в теглото. Ниската хидратация влошава провеждането на тока — "
-                            + "препоръчва се вода преди тренировката.",
-                            "The share of water in the weight. Low hydration impairs current conduction — water before "
-                                    + "the session is advised.");
-                    bars.add(ScaleInsight.waterNorm(m != null ? m.optDouble("water", Double.NaN) : Double.NaN, male,
-                            names(new String[] {"много ниско", "ниско", "норма", "високо", "много високо"},
-                                    new String[] {"very low", "low", "normal", "high", "very high"})));
+                    text = tr("Делът на водата в теглото. Оценката е по разпределението ѝ: колко е извън клетките "
+                            + "(норма до 39 %) — при повече има подуване или задръжка. Процентът от теглото пада "
+                            + "просто с повече мазнини, без тялото да е обезводнено.",
+                            "The share of water in the weight. It is judged by how it splits: how much is outside the "
+                                    + "cells (normal up to 39 %) — more means swelling or retention. The % of the "
+                                    + "weight falls merely with more fat, without dehydration.");
+                    bars.add(ScaleInsight.forAge(ScaleInsight.waterNorm(m, male, names(ScaleInsight.WATER_BG, ScaleInsight.WATER_EN)), age));
                 } else if ("age".equals(key)) {
                     title = tr("Възраст на тялото", "Body age");
                     text = tr("Възрастта, на която съответстват мускулатурата и мазнините, според референтни DXA данни. "
@@ -661,9 +674,9 @@ public final class ScaleScreen {
                             + "телосложението се базира на състава на тялото.",
                             "BMI only relates weight to height and does not tell muscle from fat. The build is rated "
                                     + "from body composition.");
-                    bars.add(ScaleInsight.bmiNorm(m != null ? m.optDouble("bmi", Double.NaN) : Double.NaN, names(
-                            new String[] {"много нисък", "нисък", "норма", "наднормено тегло", "затлъстяване"},
-                            new String[] {"very low", "low", "normal", "above", "obese"})));
+                    bars.add(ScaleInsight.forAge(ScaleInsight.bmiNorm(m != null ? m.optDouble("bmi", Double.NaN) : Double.NaN, names(
+                            new String[] {"много нисък", "нисък", "норма", "висок ИТМ", "много висок ИТМ"},
+                            new String[] {"very low", "low", "normal", "high BMI", "very high BMI"})), age));
                 } else if ("ready".equals(key)) {
                     title = tr("Готовност за тренировка", "Training readiness");
                     text = tr("Състоянието на тъканите спрямо личната база на клиента. При непълно възстановяване "
@@ -682,7 +695,7 @@ public final class ScaleScreen {
                             + "измерване.",
                             "The muscle of each zone against the norm (100 %). The dashed line is the previous "
                                     + "measurement.");
-                    double[] mus = ScaleInsight.ofNormal(m, male, heightCm)[0];
+                    double[] mus = ScaleInsight.muscleOfNormal(m, male, heightCm);
                     int z = selected;
                     if (z < 0) {
                         double lo = Double.MAX_VALUE;
@@ -697,24 +710,24 @@ public final class ScaleScreen {
                         String[] zn = {tr("Торс", "Trunk"), tr("Лява ръка", "Left arm"), tr("Дясна ръка", "Right arm"),
                                 tr("Ляв крак", "Left leg"), tr("Десен крак", "Right leg")};
                         barTitles.add(zn[z] + (selected < 0 ? tr(" · най-слаба зона", " · weakest zone") : ""));
-                        bars.add(ScaleInsight.zoneNorm(mus[z], names(
+                        bars.add(ScaleInsight.forAge(ScaleInsight.zoneNorm(mus[z], names(
                                 new String[] {"много ниска", "ниска", "норма", "над нормата", "много висока"},
-                                new String[] {"very low", "low", "normal", "above", "very high"})));
+                                new String[] {"very low", "low", "normal", "above", "very high"})), age));
                     }
                 } else if ("body".equals(key)) {
                     title = tr("Телосложение", "Build");
                     text = tr("Мускулна маса и мазнини, оценени поотделно спрямо ръста.",
                             "Muscle mass and fat, each rated for the height.");
                     barTitles.add(tr("Мускулна маса", "Muscle mass"));
-                    bars.add(ScaleInsight.muscleNorm(b.ffmi, male, names(
+                    bars.add(ScaleInsight.forAge(ScaleInsight.muscleNorm(b.ffmi, male, names(
                             new String[] {"много ниска", "ниска", "норма", "атлетична", "много висока"},
-                            new String[] {"very low", "low", "normal", "athletic", "very high"})));
+                            new String[] {"very low", "low", "normal", "athletic", "very high"})), age));
                     barTitles.add(tr("Мазнини", "Fat"));
                     bars.add(ScaleInsight.fatNorm(fat, male, age, names(FAT_N, FAT_E)));
                     barTitles.add(tr("Висцерални мазнини", "Visceral fat"));
-                    bars.add(ScaleInsight.visceralNorm(m != null ? m.optDouble("visc", Double.NaN) : Double.NaN,
+                    bars.add(ScaleInsight.forAge(ScaleInsight.visceralNorm(m != null ? m.optDouble("visc", Double.NaN) : Double.NaN,
                             names(new String[] {"много ниски", "ниски", "норма", "високи", "много високи"},
-                                    new String[] {"very low", "low", "normal", "high", "very high"})));
+                                    new String[] {"very low", "low", "normal", "high", "very high"})), age));
                 } else if ("reach".equals(key)) {
                     title = tr("Проводимост по канали", "Conductivity per channel");
                     text = tr("Подкожните мазнини намаляват тока, който достига до мускула. Стойностите са спрямо "
@@ -738,9 +751,9 @@ public final class ScaleScreen {
                     if (metric == M_FAT) {
                         bars.add(ScaleInsight.fatNorm(fat, male, age, names(FAT_N, FAT_E)));
                     } else if (metric == M_MUSCLE) {
-                        bars.add(ScaleInsight.muscleNorm(b.ffmi, male, names(
+                        bars.add(ScaleInsight.forAge(ScaleInsight.muscleNorm(b.ffmi, male, names(
                                 new String[] {"много ниска", "ниска", "норма", "атлетична", "много висока"},
-                                new String[] {"very low", "low", "normal", "athletic", "very high"})));
+                                new String[] {"very low", "low", "normal", "athletic", "very high"})), age));
                     } else if (metric == M_AGE) {
                         bars.add(ScaleInsight.ageNorm(b.physicalAge, age, names(
                                 new String[] {"много по-ниска", "по-ниска", "отговаря", "по-висока", "много по-висока"},
@@ -872,7 +885,7 @@ public final class ScaleScreen {
             top.addView(pa);
             top.addView(XemsUi.text(a, tr(" г. тяло", " y body"), 14, XemsUi.MUTED, false));
             seg.addView(top, XemsUi.matchWrap(a, 0));
-            seg.addView(zoneBoard(ScaleDetail.zones(m, male, heightCm), bg, 400), XemsUi.matchWrap(a, 8));
+            seg.addView(zoneBoard(ScaleDetail.zones(m, male, age, heightCm), bg, 400), XemsUi.matchWrap(a, 8));
             row.addView(seg);
 
             // 2. the four values that matter, the build, the way to the goal, at most two actions
@@ -885,15 +898,14 @@ public final class ScaleScreen {
                     {tr("Мазнини", "Body fat"), Double.isNaN(fatV) ? "—" : one(fatV) + " %",
                             ScaleInsight.fatNorm(fatV, male, age, fatN)},
                     {tr("Мускулна маса", "Muscle mass"), m != null ? one(m.optDouble("muscle")) + tr(" кг", " kg") : "—",
-                            ScaleInsight.muscleNorm(b.ffmi, male, names(
+                            ScaleInsight.forAge(ScaleInsight.muscleNorm(b.ffmi, male, names(
                             new String[] {"много ниска", "ниска", "норма", "атлетична", "много висока"},
-                            new String[] {"very low", "low", "normal", "athletic", "very high"}))},
+                            new String[] {"very low", "low", "normal", "athletic", "very high"})), age)},
                     {tr("Вода", "Water"), m != null ? one(m.optDouble("water")) + " %" : "—",
-                            ScaleInsight.waterNorm(m != null ? m.optDouble("water", Double.NaN) : Double.NaN,
-                            male, five)},
+                            ScaleInsight.forAge(ScaleInsight.waterNorm(m, male, names(ScaleInsight.WATER_BG, ScaleInsight.WATER_EN)), age)},
                     {tr("Висцерални мазнини", "Visceral fat"), m != null ? String.valueOf(m.optInt("visc")) : "—",
-                            ScaleInsight.visceralNorm(m != null ? m.optDouble("visc", Double.NaN) : Double.NaN,
-                            five)}};
+                            ScaleInsight.forAge(ScaleInsight.visceralNorm(m != null ? m.optDouble("visc", Double.NaN) : Double.NaN,
+                            five), age)}};
             for (int r = 0; r < 2; r++) {
                 LinearLayout line = XemsUi.horizontal(a);
                 line.setGravity(Gravity.TOP);
@@ -1001,7 +1013,7 @@ public final class ScaleScreen {
                 LinearLayout page = XemsUi.vertical(a);
                 page.setBackgroundColor(XemsUi.BG);
                 page.setPadding(dp(10), dp(12), dp(10), dp(12));
-                page.addView(zoneBoard(ScaleDetail.zones(cur(), male, heightCm), bg, 380), XemsUi.matchWrap(a, 0));
+                page.addView(zoneBoard(ScaleDetail.zones(cur(), male, age, heightCm), bg, 380), XemsUi.matchWrap(a, 0));
                 int w = dp(460);
                 page.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
                         View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
@@ -1061,7 +1073,7 @@ public final class ScaleScreen {
             }
             LinearLayout zc = XemsUi.card(a);
             zc.addView(XemsUi.label(a, tr("Сегментен анализ · % от нормата", "Segmental analysis · % of normal")));
-            ScaleDetail.Zone[] zs = ScaleDetail.zones(m, male, heightCm);
+            ScaleDetail.Zone[] zs = ScaleDetail.zones(m, male, age, heightCm);
             for (int seg : ScaleDetail.ORDER) {
                 ScaleDetail.Zone z = zs[seg];
                 LinearLayout line = XemsUi.horizontal(a);
@@ -1388,7 +1400,7 @@ public final class ScaleScreen {
         }
 
         void radarZones(JSONObject m, JSONObject ghost, int l) {
-            radar.fatMid = ScaleInsight.fatMid(male);
+            radar.fatMid = 100;
             radar.set(l, layerValues(m, l, true), l == ScaleViews.LAYER_READY ? null : layerValues(ghost, l, true),
                     selected);
             detail.setText(detailText(m));
@@ -1454,7 +1466,7 @@ public final class ScaleScreen {
                 }
                 return v;
             }
-            return ScaleInsight.ofNormal(m, male, heightCm)[forLayer == ScaleViews.LAYER_MUSCLE ? 0 : 1];
+            return ScaleInsight.ofNormal(m, male, age, heightCm)[forLayer == ScaleViews.LAYER_MUSCLE ? 0 : 1];
         }
 
         int indexOf(JSONObject m) {
@@ -1539,7 +1551,7 @@ public final class ScaleScreen {
                         + tr("  ·  крака ", "  ·  legs ") + signedPct(legs)
                         + tr("  ·  висцерални ", "  ·  visceral ") + m.optInt("visc") + pattern;
             }
-            double[][] n = ScaleInsight.ofNormal(m, male, heightCm);
+            double[][] n = ScaleInsight.ofNormal(m, male, age, heightCm);
             ScaleInsight.Readiness r = ScaleInsight.readiness(hist, indexOf(m));
             String[] names = {tr("Торс", "Trunk"), tr("Лява ръка", "Left arm"), tr("Дясна ръка", "Right arm"),
                     tr("Ляв крак", "Left leg"), tr("Десен крак", "Right leg")};
@@ -1547,7 +1559,7 @@ public final class ScaleScreen {
             b.append("  ·  ").append(tr("мускулна маса ", "muscle mass ")).append(one(k.optDouble(selected)))
                     .append(tr(" кг (", " kg (")).append(Math.round(n[0][selected])).append(" %)");
             b.append("  ·  ").append(tr("мазнини ", "fat ")).append(one(f.optDouble(selected)))
-                    .append(tr(" кг (", " kg (")).append(Math.round(n[1][selected] * ScaleInsight.fatMid(male) / 100))
+                    .append(tr(" кг (", " kg (")).append(Math.round(n[1][selected]))
                     .append(" %)");
             if (!Double.isNaN(r.swell[selected])) {
                 b.append("  ·  ").append(tr("възстановяване ", "recovery ")).append(signedPct(r.swell[selected]));
@@ -1830,6 +1842,10 @@ public final class ScaleScreen {
         boolean off = true;
         /** The entry this standing was saved as ("t"), 0 = not saved yet. */
         long sessionT;
+        /** Test mode (ScaleTest): the standing's key, 0 = a new standing; the marking panel's holder. */
+        long testS;
+        LinearLayout testHolder;
+        ScaleTest.Panel testPanel;
         /** The last sweep heard — the scale repeating it after a reconnect is not a new measurement. */
         ScaleProtocol.Reading lastSweep;
 
@@ -1861,7 +1877,9 @@ public final class ScaleScreen {
                     if (session != null) {
                         off = true;       // the scale slept: whoever steps on next is a new measurement
                     }
-                    say(tr("Готов за измерване", "Ready to measure"), XemsUi.TEXT);
+                    String kn = ScaleStore.knownName(a);
+                    say(kn.length() > 0 ? tr("Готов за измерване · " + kn, "Ready to measure · " + kn)
+                            : tr("Готов за измерване", "Ready to measure"), XemsUi.TEXT);
                     break;
                 case ScaleLink.CONNECTING:
                     if (off && session != null && !staging) {
@@ -1901,6 +1919,7 @@ public final class ScaleScreen {
         void newStanding() {
             session = null;
             sessionT = 0;
+            testS = 0;
             off = false;
             stage.reset();
             showStage(true);
@@ -1940,6 +1959,7 @@ public final class ScaleScreen {
                 }
                 session = new ScaleSession(male, age, heightCm);
                 sessionT = 0;
+                testS = 0;
                 off = false;
             }
             if (session.add(r) == ScaleSession.REPEAT) {
@@ -1950,6 +1970,10 @@ public final class ScaleScreen {
                 stage.sweep(r, session);
             }
             ScaleProtocol.Reading m = session.merged();
+            if (ScaleTest.on(a)) {
+                testKeep(r, m, session.count());   // a test standing never enters the history
+                return;
+            }
             if (m != null) {
                 // the page is this client's: what is measured here is theirs — no "is this X?" (a wrong one is
                 // removed in Tracking ✕)
@@ -1962,8 +1986,8 @@ public final class ScaleScreen {
          * wins (XemsClientSync no longer takes the profile's weight over a newer weigh-in).
          */
         void cardWeight(double kg) {
-            if (!(kg >= 20 && kg <= 250) || u == null) {
-                return;
+            if (!(kg >= 20 && kg <= 250) || u == null || u.id <= 0) {
+                return;           // a guest has no card
             }
             float w = Math.round(kg * 10) / 10f;
             if (Math.abs(u.weight - w) < 0.05f) {
@@ -2025,6 +2049,50 @@ public final class ScaleScreen {
                 render(false);
                 XemsUi.enter(status);
             }
+        }
+
+        /** Test mode: the standing goes to the test log with the situation as marked; the history is left alone. */
+        void testKeep(ScaleProtocol.Reading sweep, ScaleProtocol.Reading merged, int n) {
+            if (testS <= 0) {
+                testS = System.currentTimeMillis();
+            }
+            int no = ScaleTest.record(a, testS, userId, male, age, heightCm, sweep, merged, n);
+            ScaleProtocol.Reading m = merged != null ? merged : sweep;
+            weight.setText(one(m.weightKg));
+            weight.setTextColor(XemsUi.AMBER);
+            String line = tr("🧪 Тест #", "🧪 Test #") + no + " · " + one(m.weightKg) + tr(" кг", " kg")
+                    + (n > 1 ? " · " + n + tr(" отчитания", " readings") : "") + "\n"
+                    + ScaleTest.label(ScaleTest.tags(a));
+            status.setText(line);
+            status.setTextColor(XemsUi.AMBER);
+            if (testPanel != null) {
+                testPanel.build();
+            }
+            if (staging) {
+                stage.finished(line, true);
+                stage.results.setVisibility(View.GONE);
+            }
+        }
+
+        /** Show / hide the marking panel as the mode stands. */
+        void testShow() {
+            if (testHolder == null) {
+                return;
+            }
+            testHolder.removeAllViews();
+            testPanel = null;
+            if (ScaleTest.on(a)) {
+                testPanel = new ScaleTest.Panel(a, this);
+                testHolder.addView(testPanel.root);
+                XemsUi.enter(testPanel.root);
+            }
+        }
+
+        @Override
+        public void testOff() {
+            testShow();
+            say(tr("Тестовият режим е изключен — измерванията отново влизат в историята",
+                    "Test mode off — weigh-ins go into the history again"), XemsUi.MUTED);
         }
 
         /** After the ✓: the results come in. */
@@ -2149,8 +2217,8 @@ public final class ScaleScreen {
             v.find.setVisibility(View.VISIBLE);
             if (v.link.savedSilent()) {
                 // the saved scale says nothing: it sleeps until someone stands on it, or the phone holds it
-                v.say(tr("Кантарът мълчи — стъпете на него. Ако Fitdays е отворен на телефон, затворете го.",
-                        "The scale is silent — step on it. If Fitdays is open on a phone, close it."), XemsUi.AMBER);
+                v.say(tr("Кантарът мълчи — стъпете на него. Ако Fitdays или Unique Health е отворен на телефон, затворете го.",
+                        "The scale is silent — step on it. If Fitdays or Unique Health is open on a phone, close it."), XemsUi.AMBER);
             }
             ScaleLink.log("not found in 10 s: " + v.link.adverts() + " adverts, " + v.link.nearby().size()
                     + " devices near");
@@ -2186,6 +2254,7 @@ public final class ScaleScreen {
                 }
                 return;
             }
+            v.link.widen();     // the list needs the wide search (only the known scales are heard before it)
             java.util.List<ScaleLink.Seen> near = v.link.nearby();
             android.app.AlertDialog.Builder d = new android.app.AlertDialog.Builder(a);
             d.setTitle(tr("Кой е кантарът?", "Which one is the scale?"));
@@ -2664,6 +2733,13 @@ public final class ScaleScreen {
                 }
             }
             Dens.end(v.a);
+            if (v.after != null) {
+                try {
+                    v.after.run();
+                } catch (Throwable t) {
+                    XemsGuard.report("ScaleScreen.after", t);
+                }
+            }
         }
     }
 
@@ -2732,6 +2808,30 @@ public final class ScaleScreen {
         public void onClick(View b) {
             XemsUi.haptic(b);
             v.setRange(i);
+        }
+    }
+
+    /** Long press on the weight: the hidden test mode on / off. */
+    static final class TestToggle implements View.OnLongClickListener {
+        final Page v;
+
+        TestToggle(Page v) {
+            this.v = v;
+        }
+
+        @Override
+        public boolean onLongClick(View view) {
+            XemsUi.haptic(view);
+            boolean on = !ScaleTest.on(v.a);
+            ScaleTest.setOn(v.a, on);
+            v.testShow();
+            if (on) {
+                v.say(tr("🧪 Тестов режим — отбележете ситуацията и стъпете; нищо не влиза в историята",
+                        "🧪 Test mode — mark the situation and step on; nothing enters the history"), XemsUi.AMBER);
+            } else {
+                v.testOff();
+            }
+            return true;
         }
     }
 

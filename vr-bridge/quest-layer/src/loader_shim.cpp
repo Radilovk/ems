@@ -3,7 +3,8 @@
 // implicit API layers inside the APK. The shim plays the loader's part for exactly one layer — the XEMS haptic
 // layer, compiled into this same file — and hands every other call to the original loader unchanged:
 //   xrGetInstanceProcAddr / xrCreateInstance  → build the layer chain (layer → original loader)
-//   the five calls the layer hooks             → through the layer
+//   the calls the layer hooks (haptics, events,  → through the layer
+//   views / spaces for the trainer's picture)
 //   every other xr* symbol                     → a 3-instruction trampoline into the original (or
 //                                                 XR_ERROR_FUNCTION_UNSUPPORTED if the original lacks it)
 // If the original cannot be loaded every call fails cleanly with XR_ERROR_RUNTIME_FAILURE; the game shows its
@@ -63,6 +64,10 @@ struct Orig {
     PFN_xrStopHapticFeedback stop = nullptr;
     PFN_xrPollEvent poll = nullptr;
     PFN_xrDestroyAction destroyAction = nullptr;
+    PFN_xrLocateViews locateViews = nullptr;
+    PFN_xrLocateSpace locateSpace = nullptr;
+    PFN_xrCreateActionSpace createActionSpace = nullptr;
+    PFN_xrDestroySpace destroySpace = nullptr;
 } g_orig;
 
 const char* const kForwardNames[] = {
@@ -87,6 +92,10 @@ __attribute__((constructor)) void shimLoad() {
     sym(g_orig.stop, "xrStopHapticFeedback");
     sym(g_orig.poll, "xrPollEvent");
     sym(g_orig.destroyAction, "xrDestroyAction");
+    sym(g_orig.locateViews, "xrLocateViews");
+    sym(g_orig.locateSpace, "xrLocateSpace");
+    sym(g_orig.createActionSpace, "xrCreateActionSpace");
+    sym(g_orig.destroySpace, "xrDestroySpace");
     XLOG("loader shim: original loader loaded");
 }
 
@@ -173,6 +182,24 @@ XEMS_EXPORT XRAPI_ATTR XrResult XRAPI_CALL xrStopHapticFeedback(XrSession s, con
 XEMS_EXPORT XRAPI_ATTR XrResult XRAPI_CALL xrDestroyAction(XrAction action) {
     XEMS_VIA_CHAIN(PFN_xrDestroyAction, destroyAction, "xrDestroyAction", g_instance)
     return f(action);
+}
+// The trainer's picture (T_POSE): what the game locates each frame, through the layer.
+XEMS_EXPORT XRAPI_ATTR XrResult XRAPI_CALL xrLocateViews(XrSession s, const XrViewLocateInfo* i, XrViewState* v,
+                                                         uint32_t cap, uint32_t* n, XrView* views) {
+    XEMS_VIA_CHAIN(PFN_xrLocateViews, locateViews, "xrLocateViews", g_instance)
+    return f(s, i, v, cap, n, views);
+}
+XEMS_EXPORT XRAPI_ATTR XrResult XRAPI_CALL xrLocateSpace(XrSpace sp, XrSpace base, XrTime t, XrSpaceLocation* l) {
+    XEMS_VIA_CHAIN(PFN_xrLocateSpace, locateSpace, "xrLocateSpace", g_instance)
+    return f(sp, base, t, l);
+}
+XEMS_EXPORT XRAPI_ATTR XrResult XRAPI_CALL xrCreateActionSpace(XrSession s, const XrActionSpaceCreateInfo* i, XrSpace* sp) {
+    XEMS_VIA_CHAIN(PFN_xrCreateActionSpace, createActionSpace, "xrCreateActionSpace", g_instance)
+    return f(s, i, sp);
+}
+XEMS_EXPORT XRAPI_ATTR XrResult XRAPI_CALL xrDestroySpace(XrSpace sp) {
+    XEMS_VIA_CHAIN(PFN_xrDestroySpace, destroySpace, "xrDestroySpace", g_instance)
+    return f(sp);
 }
 #undef XEMS_VIA_CHAIN
 

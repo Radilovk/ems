@@ -51,6 +51,10 @@ public final class AiProfile {
     /** Focus zones and state (client form / booking app): AiPersonal. */
     public final Set<String> focus = new HashSet<String>();
     public final Set<String> cond = new HashSet<String>();
+    /** Today from the client's own phone (booking app → license inbox, widget/XemsPhoneActivity): the "Как е днес"
+     *  states it suggests (t_sleep / t_active / t_stress) and the line the client step shows; empty = none. */
+    public final Set<String> phoneHints = new HashSet<String>();
+    public String phoneLine = "";
 
     private AiProfile() {}
 
@@ -153,6 +157,12 @@ public final class AiProfile {
             }
             addCsv(p.focus, prefs.getString("focus" + u.id, ""));
             addCsv(p.cond, prefs.getString("cond" + u.id, ""));
+            com.isaigu.gymapp.widget.XemsPhoneActivity.Day ph =
+                    com.isaigu.gymapp.widget.XemsPhoneActivity.today(c, u.email, u.phone);
+            if (ph != null) {
+                p.phoneHints.addAll(ph.hints);
+                p.phoneLine = ph.line;
+            }
         }
         return p;
     }
@@ -237,6 +247,8 @@ public final class AiProfile {
         }
         in.focus = new HashSet<String>(focus);
         in.cond = new HashSet<String>(cond);
+        in.phoneHints = new HashSet<String>(phoneHints);
+        in.phoneLine = phoneLine;
         if (heightCm > 0) {
             in.heightCm = heightCm;
         }

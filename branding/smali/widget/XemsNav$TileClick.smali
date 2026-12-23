@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 1293
+    .line 1565
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1294
+    .line 1566
     iput p1, p0, Lcom/isaigu/gymapp/widget/XemsNav$TileClick;->module:I
 
-    .line 1295
+    .line 1567
     return-void
 .end method
 
@@ -42,24 +42,24 @@
     .registers 4
 
     .prologue
-    .line 1300
+    .line 1572
     :try_start_0
     iget v0, p0, Lcom/isaigu/gymapp/widget/XemsNav$TileClick;->module:I
 
     # invokes: Lcom/isaigu/gymapp/widget/XemsNav;->openModule(Landroid/view/View;I)V
-    invoke-static {p1, v0}, Lcom/isaigu/gymapp/widget/XemsNav;->access$400(Landroid/view/View;I)V
+    invoke-static {p1, v0}, Lcom/isaigu/gymapp/widget/XemsNav;->access$800(Landroid/view/View;I)V
     :try_end_5
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_5} :catch_6
 
-    .line 1304
+    .line 1576
     :goto_5
     return-void
 
-    .line 1301
+    .line 1573
     :catch_6
     move-exception v0
 
-    .line 1302
+    .line 1574
     const-string v1, "XemsNav.module"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V

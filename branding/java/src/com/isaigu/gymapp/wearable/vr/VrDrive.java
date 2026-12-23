@@ -27,6 +27,8 @@ public final class VrDrive {
     static final long TICK_MS = 10L;
     private static final long UI_INTERVAL_MS = 80L;
     private static final int RISE_TIME_MAX_MS = 600;   // = MusicSync
+    private static final float ACCENT_SHARE = 0.10f;
+    private static final int ACCENT_MAX_POINTS = 8;
 
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final VrMainCall TICK = new VrMainCall(VrMainCall.TICK, false, null);
@@ -151,8 +153,23 @@ public final class VrDrive {
             engage(item);
         }
         VrZones.setFocus(VrZoneRouter.focusAt(nowNs));     // a zone hit: only its channels carry the impulse
-        int level = Math.round(VrHapticRouter.PULSES.level(nowNs) * 100f);
+        float hit = VrHapticRouter.PULSES.level(nowNs);
+        int mode = VrSettings.sound();
+        VrSound snd = VrSound.INSTANCE;
+        snd.setNudgeMs(VrSettings.nudgeMs());
+        float sound = mode != VrSettings.SOUND_OFF ? snd.level(nowNs) : 0f;
+        boolean soundLeads = sound > 0f && sound >= hit;
+        int level = Math.round(Math.max(hit, sound) * 100f);
         int applied = MasterStrengthControl.scaleFromSound(limitRise(level));
+        if (soundLeads && mode == VrSettings.SOUND_ACCENTS && applied > 0) {
+            // the strongest hits of the moment a little above the ceiling: ≤ 10 % of it, ≤ 8 points (SafeGuard after)
+            float acc = snd.accent(nowNs);
+            if (acc > 0f) {
+                int extra = Math.min(ACCENT_MAX_POINTS, Math.round(MasterStrengthControl.getCeiling() * ACCENT_SHARE * acc));
+                applied = Math.min(100, applied + extra);
+            }
+        }
+        VrHitParams.soundHz = soundLeads ? soundHz(snd.tone()) : 0;
         liveLevel = level;
         liveApplied = applied;
         if (applied == lastSent || item.isSenderBusy()) {
@@ -189,6 +206,7 @@ public final class VrDrive {
             return;
         }
         driving = false;
+        VrHitParams.soundHz = 0;
         com.isaigu.gymapp.train.model.SoftRamp.vrNoRamp = false;
         VrZones.release();
         if (savedFloor >= 0) {
@@ -204,6 +222,14 @@ public final class VrDrive {
         MasterStrengthControl.setMasterStrength(ceiling, true, false);
         lastSent = -1;
         slewLevel = 0f;
+    }
+
+    /** The impulse frequency by the sound's tone (the music player's bass / treble Hz), in 5 Hz steps. */
+    private static int soundHz(float tone) {
+        int lo = MusicSync.getHzBass();
+        int hi = MusicSync.getHzTreble();
+        int hz = Math.round((lo + (hi - lo) * tone) / 5f) * 5;
+        return Math.max(MusicSync.HZ_MIN, Math.min(MusicSync.HZ_MAX, hz));
     }
 
     /** VR shape: no rise limit at all (owner: never ramp up in VR); the fall follows the "Спадане" setting. */
@@ -260,6 +286,9 @@ public final class VrDrive {
     }
 
     private static String shortName(String pkg) {
+        if (pkg.startsWith("xems-bhaptics")) {
+            return XemsLang.tr("Очилата (слушател)", "Headset (listener)");
+        }
         int dot = pkg.lastIndexOf('.');
         return dot >= 0 && dot < pkg.length() - 1 ? pkg.substring(dot + 1) : pkg;
     }

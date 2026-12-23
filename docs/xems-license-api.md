@@ -133,6 +133,18 @@ POST {server}/v1/profile/find       (приложението на клиент�
 
 POST {server}/v1/inbox              (таблет: {"token","device_id","since"}; само подпис + възраст на жетона)
 200 {"ok":true,"items":[{"k":"…","t":<unix>,"p":{…}}],"more":false}
+  ← с "activity":{"since":<unix>} в заявката: и активността от телефоните (3 дни), по-нова от курсора:
+    "activity":[{"ek","pk","day":"YYYY-MM-DD","t":<unix>,"checkin":<unix|0>,"a":{steps,steps1,steps7,kcal,sleep,sleep1,rhr,rhr14,
+    hrv,hrv14,weight,workouts:[{type,min,kcal,end}]},"hints":["t_sleep","t_active","t_stress"]}]
+    (`hints` = предложение за „Как е днес“, `activity.js` `todayHints`; треньорът решава). Стар таблет без курсора — без полето.
+    `{"ek","pk","t","forget":true}` = клиентът спря / изтри данните: таблетът маха своето копие.
+
+POST {server}/v1/activity           (сървърът за записване — aidiet, XB-Studio; 60 / мин / студио)
+{"studio":"<код>","ek":"<sha256>","pk":"<sha256>","day":"YYYY-MM-DD","data":{…},"checkin":true}
+{"studio":"<код>","ek":"<sha256>","pk":"<sha256>","forget":true}      ← клиентът спря / изтри данните си
+200 {"ok":true} · 400 bad_request · 404 unknown_studio · 429 rate_limit
+  ← един ред на клиент и ден (заменя се), пази се 3 дни. Само обобщение за деня, без подробни записи.
+    `forget` трие дните и оставя ред `day = 'forget'` (3 дни), за да изтрият и таблетите своето копие.
 
 POST {server}/v1/card/find          (CORS *, 20 заявки / мин / IP)
 {"studio":"<код>","ek":"<sha256>","pk":"<sha256>"}   ← само картоните на това студио (1.1.330)
@@ -223,3 +235,11 @@ signature = ECDSA P-256, SHA-256, DER; подписва се ASCII низът ba
 (лиценза). **Не вижда:** костюма Bodytech (`BtSettingsSection` / `SuitStandard.unlocked()`), гривната Xiaomi Band и
 гласовото управление (само с модул от лиценза — `needsBand()` / `AI`), **експорта и импорта на данни** и профила / костюмите
 (само в админ настройка, `XemsLocalStore.isAdminSession()`). Отключен (админ настройка) вижда всичко.
+
+## Отчет за ползването (1.1.675-ai, docs/xems-usage-log.md)
+- `POST /v1/usage {token, device_id, rows:[{id, end, work, mode, program, cid, client, suit, stopped}]}` → `{ok, stored, reporting}` — дневникът на таблета, веднъж на ден; записите не се променят (append-only).
+- `POST /v1/license/refresh` → вече връща и `reporting: 0|1` (отметката „Отчетен“ в админа).
+- `POST /v1/license/refresh` → и `deepwave: 0|1|2` (1.1.681, админ → Таблети → Deep Wave: скрит / в менюто / само Deep Wave; docs/xems-deep-wave.md §Deep Wave per tablet). Админ: `POST /admin/api/activations/<lic>/<dev>/deepwave {mode}`.
+- `POST /v1/vr/hello {id, model, serial, agent}` → `{ok, key}`; `POST /v1/vr/usage {id, key, rows:[{kind, id, end, pkg?, label?}], covered, gap?, agent}` → `{ok, stored}` — отчетчикът на очилата.
+- `GET /v1/usage/studio?studio=<код>&from=YYYY-MM-DD&to=YYYY-MM-DD` + `Authorization: Bearer <кодът за отчета на студиото>` (8 знака, прави го сървърът, вижда се в админа; 20 грешни за час → затворено за часа) → `{ok, usage, vr}` — за админа на студиото (aidiet), до 93 дни.
+- Админ: `GET /admin/api/usage[.csv]`, `GET /admin/api/vr[.csv]`, `GET /admin/api/vr/headsets`, `POST /admin/api/vr/headsets/<id> {license_id, label}`, `POST /admin/api/activations/<lic>/<dev>/reporting {on}`.

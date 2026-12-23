@@ -7,7 +7,6 @@
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;,
-        Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Info;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$LibraryChip;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$PickLibrary;,
@@ -22,8 +21,16 @@
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Dismissed;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$CloseLinks;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$HideWarn;,
+        Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$ResumeTimeout;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Tick;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Step;,
+        Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Unlock;,
+        Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$StepAll;,
+        Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Dismiss;,
+        Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$ClearMemory;,
+        Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Probe;,
+        Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$CopyText;,
+        Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$ShowLog;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$PickMinutes;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Edited;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$NewMine;,
@@ -33,7 +40,8 @@
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$PickProgram;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$OpenFace;,
         Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Go;,
-        Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$StartScan;
+        Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$StartScan;,
+        Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
     }
 .end annotation
 
@@ -43,9 +51,15 @@
 
 .field static final LIVE_B:Ljava/lang/String; = "XLIVB"
 
-.field static final MAX_PADS:I = 0x3
+.field static final MAX_PADS:I = 0x6
 
 .field static final PREFS:Ljava/lang/String; = "xems_bluetens"
+
+.field static final RESUME_MAX:I = 0xc
+
+.field static final RESUME_MIN_MS:J = 0x2710L
+
+.field static final RESUME_WAIT_MS:J = 0x3a98L
 
 .field static current:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
@@ -55,7 +69,7 @@
     .registers 1
 
     .prologue
-    .line 51
+    .line 56
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -65,7 +79,7 @@
     .registers 1
 
     .prologue
-    .line 58
+    .line 63
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/SuitStandard;->unlocked()Z
 
     move-result v0
@@ -77,7 +91,7 @@
     .registers 1
 
     .prologue
-    .line 111
+    .line 114
     invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLang;->isBg()Z
 
     move-result v0
@@ -99,12 +113,12 @@
 
     const/4 v2, 0x0
 
-    .line 1731
+    .line 2111
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v3
 
-    .line 1732
+    .line 2112
     invoke-static {p0, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v0
@@ -127,7 +141,7 @@
 
     invoke-virtual {v3, v0, v1, v4, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 1733
+    .line 2113
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->AMBER:I
 
     const/16 v1, 0x1a
@@ -146,7 +160,7 @@
 
     const/16 v5, 0x88
 
-    .line 1734
+    .line 2114
     invoke-static {v4, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->alpha(II)I
 
     move-result v4
@@ -157,14 +171,14 @@
 
     move-result v5
 
-    .line 1733
+    .line 2113
     invoke-static {v0, v1, v4, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->rounded(IFII)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v0
 
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1735
+    .line 2115
     if-eqz p1, :cond_91
 
     const-string v0, "\u041a\u043e\u0433\u0430 \u043d\u0435 \u2014 \u043f\u043e\u043f\u0438\u0442\u0430\u0439 \u043f\u0440\u0435\u0434\u0438 \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u0434\u0438\u0442\u0435"
@@ -178,7 +192,7 @@
 
     invoke-virtual {v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1737
+    .line 2117
     if-eqz p1, :cond_94
 
     const/4 v0, 0x7
@@ -219,7 +233,7 @@
 
     aput-object v4, v0, v1
 
-    .line 1753
+    .line 2133
     :goto_74
     array-length v4, v0
 
@@ -230,7 +244,7 @@
 
     aget-object v5, v0, v1
 
-    .line 1754
+    .line 2134
     const/high16 v6, 0x41680000    # 14.5f
 
     sget v7, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
@@ -239,7 +253,7 @@
 
     move-result-object v5
 
-    .line 1755
+    .line 2135
     const/high16 v6, 0x40c00000    # 6.0f
 
     invoke-static {p0, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -248,21 +262,21 @@
 
     invoke-virtual {v5, v2, v6, v2, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1756
+    .line 2136
     invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1753
+    .line 2133
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_76
 
-    .line 1735
+    .line 2115
     :cond_91
     const-string v0, "When not \u2014 ask before the pads go on"
 
     goto :goto_47
 
-    .line 1745
+    .line 2125
     :cond_94
     const/4 v0, 0x7
 
@@ -304,7 +318,7 @@
 
     goto :goto_74
 
-    .line 1758
+    .line 2138
     :cond_b7
     return-object v3
 .end method
@@ -313,7 +327,7 @@
     .registers 3
 
     .prologue
-    .line 63
+    .line 68
     :try_start_0
     invoke-static {}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen;->allowed()Z
 
@@ -321,22 +335,22 @@
 
     if-nez v0, :cond_7
 
-    .line 82
+    .line 87
     :goto_6
     return-void
 
-    .line 66
+    .line 71
     :cond_7
     sget-object v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen;->current:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
-    .line 67
+    .line 72
     if-eqz v0, :cond_2b
 
     iget-boolean v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->closed:Z
 
     if-nez v1, :cond_2b
 
-    .line 68
+    .line 73
     iget-object v1, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->a:Landroid/app/Activity;
 
     if-ne v1, p0, :cond_24
@@ -347,25 +361,25 @@
 
     if-nez v1, :cond_24
 
-    .line 69
+    .line 74
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->restore()V
     :try_end_1c
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_1c} :catch_1d
 
     goto :goto_6
 
-    .line 79
+    .line 84
     :catch_1d
     move-exception v0
 
-    .line 80
+    .line 85
     const-string v1, "BluetensScreen.open"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto :goto_6
 
-    .line 73
+    .line 78
     :cond_24
     :try_start_24
     iget-object v0, v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->s:Lcom/isaigu/gymapp/widget/XemsUi$Shell;
@@ -376,7 +390,7 @@
     :try_end_2b
     .catch Ljava/lang/Throwable; {:try_start_24 .. :try_end_2b} :catch_38
 
-    .line 77
+    .line 82
     :cond_2b
     :goto_2b
     :try_start_2b
@@ -386,7 +400,7 @@
 
     sput-object v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen;->current:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
-    .line 78
+    .line 83
     sget-object v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen;->current:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->show()V
@@ -395,7 +409,7 @@
 
     goto :goto_6
 
-    .line 74
+    .line 79
     :catch_38
     move-exception v0
 
@@ -406,7 +420,7 @@
     .registers 3
 
     .prologue
-    .line 107
+    .line 110
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/widget/XemsLang;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -415,22 +429,22 @@
 .end method
 
 .method public static voice(Ljava/lang/String;)Z
-    .registers 6
+    .registers 4
 
     .prologue
-    const/4 v2, 0x1
+    const/4 v1, 0x1
 
-    .line 86
-    sget-object v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen;->current:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
+    .line 91
+    sget-object v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen;->current:Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;
 
-    .line 87
-    if-eqz v3, :cond_11
+    .line 92
+    if-eqz v2, :cond_11
 
-    iget-boolean v0, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->closed:Z
+    iget-boolean v0, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->closed:Z
 
     if-nez v0, :cond_11
 
-    iget-object v0, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
+    iget-object v0, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
@@ -438,16 +452,16 @@
 
     if-eqz v0, :cond_13
 
-    .line 88
+    .line 93
     :cond_11
-    const/4 v2, 0x0
+    const/4 v1, 0x0
 
-    .line 103
+    .line 106
     :cond_12
     :goto_12
-    return v2
+    return v1
 
-    .line 90
+    .line 95
     :cond_13
     const-string v0, "start"
 
@@ -457,17 +471,17 @@
 
     if-eqz v0, :cond_23
 
-    .line 91
-    iget-boolean v0, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
+    .line 96
+    iget-boolean v0, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
 
     if-nez v0, :cond_12
 
-    .line 92
-    invoke-virtual {v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->go()V
+    .line 97
+    invoke-virtual {v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->go()V
 
     goto :goto_12
 
-    .line 94
+    .line 99
     :cond_23
     const-string v0, "pause"
 
@@ -485,18 +499,18 @@
 
     if-eqz v0, :cond_3b
 
-    .line 95
+    .line 100
     :cond_33
-    iget-boolean v0, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
+    iget-boolean v0, v2, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->running:Z
 
     if-eqz v0, :cond_12
 
-    .line 96
-    invoke-virtual {v3}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->stopAll()V
+    .line 101
+    invoke-virtual {v2}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->stopAll()V
 
     goto :goto_12
 
-    .line 98
+    .line 103
     :cond_3b
     const-string v0, "plus"
 
@@ -514,45 +528,25 @@
 
     if-eqz v0, :cond_12
 
-    .line 99
+    .line 104
     :cond_4b
-    iget-object v0, v3, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->pads:Ljava/util/List;
+    const-string v0, "plus"
 
-    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object v4
-
-    :goto_51
-    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_12
+    if-eqz v0, :cond_58
 
-    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move v0, v1
 
-    move-result-object v0
+    :goto_54
+    invoke-virtual {v2, v0}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->stepAll(I)V
 
-    check-cast v0, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;
+    goto :goto_12
 
-    .line 100
-    const-string v1, "plus"
+    :cond_58
+    const/4 v0, -0x1
 
-    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_6a
-
-    move v1, v2
-
-    :goto_66
-    invoke-virtual {v3, v0, v1}, Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Page;->step(Lcom/isaigu/gymapp/wearable/bluetens/BluetensScreen$Pad;I)V
-
-    goto :goto_51
-
-    :cond_6a
-    const/4 v1, -0x1
-
-    goto :goto_66
+    goto :goto_54
 .end method

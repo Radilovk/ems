@@ -25,6 +25,7 @@
 .method constructor <init>(Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;)V
     .registers 2
 
+    .prologue
     .line 714
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -38,12 +39,13 @@
 
 # virtual methods
 .method public onPrepared(Landroid/media/MediaPlayer;)V
-    .registers 2
+    .registers 3
 
+    .prologue
     .line 720
-    iget-object p1, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$PreparedHandler;->engine:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;
+    iget-object v0, p0, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine$PreparedHandler;->engine:Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;
 
-    invoke-virtual {p1}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->dispatchPrepared()V
+    invoke-virtual {v0}, Lcom/isaigu/gymapp/train/utils/MusicPlayerEngine;->dispatchPrepared()V
 
     .line 721
     return-void

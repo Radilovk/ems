@@ -30,6 +30,9 @@ public final class ScaleUploader {
 
     /** Send what is not on the server yet (a background thread). */
     public static void schedule(Context c, long userId, boolean male, int age, int heightCm) {
+        if (userId <= 0) {
+            return;           // a guest's weigh-in stays on the tablet, for the session only
+        }
         synchronized (RUNNING) {
             if (!RUNNING.add(userId)) {
                 return;
@@ -94,6 +97,58 @@ public final class ScaleUploader {
                 break;
             }
         }
+        report(c, p, cid, userId, male, age, heightCm);
+    }
+
+    /** The detailed page's version: a change of the page's content sends the newest weigh-in's page again. */
+    static final String REPORT = "rep";
+    static final int REPORT_V = 1;
+
+    /**
+     * The detailed body analysis of the newest weigh-in — the same page the summary shares as "Подробен", without
+     * the figure's picture and the raw readings (impedances) — to the server, once per weigh-in. The XB-Studio app
+     * shows it in "Моите цели и план" → "Телесен анализ". A failure is tried again with the next upload.
+     */
+    static void report(Context c, SharedPreferences p, String cid, long userId, boolean male, int age, int heightCm) {
+        try {
+            JSONArray hist = ScaleStore.list(c, userId);
+            int at = -1;
+            for (int i = hist.length() - 1; i >= 0; i--) {
+                JSONObject m = hist.optJSONObject(i);
+                if (m != null && m.has("fat")) {
+                    at = i;
+                    break;
+                }
+            }
+            if (at < 0) {
+                return;
+            }
+            long t = hist.optJSONObject(at).optLong("t");
+            String key = t + ":" + REPORT_V + ":" + (com.isaigu.gymapp.widget.XemsLang.isBg() ? "bg" : "en");
+            if (key.equals(p.getString(REPORT + userId, ""))) {
+                return;
+            }
+            String html = noScript(ScaleShare.page("", hist, at, male, age, heightCm, null, true));
+            com.isaigu.gymapp.widget.XemsLicenseClient.postBodyReport(c, cid, t, html);
+            p.edit().putString(REPORT + userId, key).apply();
+            WearableBleDiagLog.log("scale", "report " + userId + " " + html.length() + " chars");
+        } catch (Throwable e) {
+            WearableBleDiagLog.log("scale", "report: " + e);
+        }
+    }
+
+    /** The page for the server: without its script blocks (the raw readings) — the server takes no script. */
+    static String noScript(String html) {
+        int a = html.indexOf("<script");
+        while (a >= 0) {
+            int b = html.indexOf("</script>", a);
+            if (b < 0) {
+                return html.substring(0, a);
+            }
+            html = html.substring(0, a) + html.substring(b + 9);
+            a = html.indexOf("<script");
+        }
+        return html;
     }
 
     /** One request of unsent weigh-ins; false when there was nothing left. */
@@ -176,7 +231,7 @@ public final class ScaleUploader {
         }
         o.put("nf", inner(ScaleInsight.fatNorm(Double.NaN, male, age, n5)));
         o.put("nm", inner(ScaleInsight.muscleNorm(Double.NaN, male, n5)));
-        o.put("nw", inner(ScaleInsight.waterNorm(Double.NaN, male, n5)));
+        o.put("nw", inner(ScaleInsight.waterNorm(m, male, n5)));
         if (m.optJSONArray("segMus") != null) {
             o.put("segMus", seg(m.optJSONArray("segMus")));
         }
@@ -184,7 +239,7 @@ public final class ScaleUploader {
             o.put("segFat", seg(m.optJSONArray("segFat")));
         }
         // each zone's muscle and fat as % of its normal (the card colours the figure's zones by them)
-        double[][] on = ScaleInsight.ofNormal(m, male, heightCm);
+        double[][] on = ScaleInsight.ofNormal(m, male, age, heightCm);
         if (!Double.isNaN(on[0][0])) {
             o.put("zm", pct5(on[0]));
             o.put("zf", pct5(on[1]));

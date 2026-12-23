@@ -503,6 +503,36 @@ def install(adb: Adb, pkg: str, apks: list[Path], originals: list[Path], saved: 
     fail("оригиналът е върнат" if ok else "и оригиналът не се инсталира — копие има в папката original/")
 
 
+LISTENER_GRANTS = (
+    "appops set com.bhaptics.player SYSTEM_ALERT_WINDOW allow",   # start a game from the background (the tablet's row)
+    "appops set com.bhaptics.player GET_USAGE_STATS allow",       # which game is in front
+    "pm grant com.bhaptics.player android.permission.RECORD_AUDIO",
+    "pm grant com.bhaptics.player android.permission.POST_NOTIFICATIONS",  # the encouraging notes (Android 13+)
+)
+
+
+def grant_listener(adb: Adb) -> None:
+    """The XEMS bHaptics listener (docs/xems-vr-cheer.md): what the trainer's tablet needs from it, once, by adb."""
+    for c in LISTENER_GRANTS:
+        adb.shell(c, check=False)
+    say("✓ слушателят може да пуска игри от таблета, вижда коя върви и показва насърчаването")
+
+
+REPORT_PKG = "eu.xems.vrreport"
+REPORT_GRANTS = (
+    f"appops set {REPORT_PKG} GET_USAGE_STATS allow",     # the system's history: apps in front, display, power
+    f"cmd deviceidle whitelist +{REPORT_PKG}",             # its job runs in sleep too
+    f"am start -n {REPORT_PKG}/.Hello",                    # leaves the stopped state, sets the job (no icon, no screen)
+)
+
+
+def grant_report(adb: Adb) -> None:
+    """The XEMS VR report agent (vr-report/, docs/xems-usage-log.md §VR): reads and sends the headset's use by itself."""
+    for c in REPORT_GRANTS:
+        adb.shell(c, check=False)
+    say("✓ отчетът на очилата е включен — праща сам какво е пускано (виж админа → Отчет → VR очила)")
+
+
 # ---------------------------------------------------------------- main
 
 
@@ -555,7 +585,7 @@ def main() -> int:
         if not internet:
             fail(f"{pkg} няма разрешение INTERNET — слоят не може да праща към таблета")
         say(f"✓ {a.install.name} → {pkg}")
-        if pkg == "com.bhaptics.player":          # the XEMS bHaptics listener (bhaptics-spy/): no OpenXR loader to patch
+        if pkg in ("com.bhaptics.player", REPORT_PKG):   # our own apps (bhaptics-spy/, vr-report/): no OpenXR loader to patch
             a.ready = True
         if a.ready:
             orig = [a.install]                    # used as it is: no 250 MB copies on the tablet
@@ -593,6 +623,10 @@ def main() -> int:
         saved = backup(adb, pkg, work / "backup")
         install(adb, pkg, signed, [] if a.ready else [keep / f.name for f in orig], saved)
         restore(adb, pkg, saved)
+    if pkg == "com.bhaptics.player":              # the listener 1.5 starts games, sees which one runs, shows notes
+        grant_listener(adb)
+    if pkg == REPORT_PKG:
+        grant_report(adb)
     if a.ready and a.tablet:                      # no IP baked into a ready build: the hint lives until the reboot
         adb.shell(f"setprop debug.xems.vr.target {a.tablet}", check=False)    # (the layer also finds the tablet itself)
     else:

@@ -1,0 +1,406 @@
+# Deep Wave — passive Aussie-current procedures on the bodytech suit
+
+Owner's request (2026-12-15): a separate function of the APK, **Deep Wave**: passive procedures with the Australian
+current for **abdomen, glutes, thighs** (alone or together). Its own full-screen page with its own brand
+(logo + navy / cyan / magenta from the brochures), simple flow **client → goal → zones → run (strength per zone)**.
+
+Code: `branding/java/src/com/isaigu/gymapp/bodytech/Dw*.java` (compile: `scripts/compile-bodytech-java.sh`).
+Menu ☰ → "Deep Wave" (`XemsNav.K_DEEPWAVE`, unlocked tablets only, like Bluetens / MASTOGO).
+Assets: `scripts/gen-deepwave-assets.py` → `branding/deepwave/` → `assets/xems/deepwave/` (apply-exercise-assets.py).
+Test: `bash bodytech/xems/test/run.sh` (DwModelTest). Screens off-device: `sh tools/app-sim/run.sh -Dtest=SimDeepWave`.
+
+## Files
+
+| Class | What |
+|---|---|
+| `DwModel` | pure model: zones, the 9 phase kinds, the 8 programs, envelopes, levels, postpartum / contraindication rules |
+| `DwRun` | the runner: every 200 ms the phase, each zone's factor → `BtBridge.program(...)` (held like a test: the suit stops 1.5 s after renewals stop) |
+| `DwStore` | prefs `xems_deepwave`, per client (uid ≤ 0 = guest, nothing kept): levels per kind × zone, sessions, contraindication answer (90 days), birth date / C-section, the tablet's «плавна вълна» (the waveform is always sine) |
+| `DwArt` | drawn parts: Theme, Logo (vector from `logo.txt`), Backdrop, Body (the report's figures head to toe, zones in the client's gamut), Ring, Meter, Glyph, Strip |
+| `DwScreen` | the page: header (logo, steps, client, suit, ⓘ, ✕), content, footer; steps CLIENT / GOAL / ZONES / RUN / DONE |
+
+## The suit's limits (they shape the design)
+
+- One **carrier, width, waveform and burst** (T2 / T4 ms) for **all channels**; strength and Hz per channel.
+  ⇒ a phase has one impulse; the zones differ by **strength over time** (the tablet's envelope), never by impulse.
+- Zones → bodytech channels via `BtSettings.slider(ch)` (`DwModel.ZONE_SLIDERS`; owner, 1.1.682 — the channel names
+  are those of the Xbody standard suit; the pads are placed for Deep Wave): abdomen = Корем (C8), **left leg** (left
+  thigh + left glute) = Гръб (C4), **right leg** (right thigh + right glute) = Седалище (C2), **left calf** = Ръце (C6),
+  **right calf** = Трапец (C3). Кръст (C1) and «Бедра» (C5 / C7) are not used. Five zones, each its own strength; a
+  zone with no channel is locked ("няма канал"). Legs on in every program but men; calves on by default except in lift
+  and smooth (allowed, off). Five zones ⇒ the run screen's cards are compact; the zones step shows tiles 3 + 2.
+  The figure: idx R 3 / 9 / 10 → the leg of that side, R 4 → the calf of that side (side from the figure's axis,
+  mirrored on the front view; `DwArt.zoneOfIdx`).
+- `BtTranslator.programOn` restores the waveform only when it really changed or the channel set changed
+  (no waveform frames on every zone change of the wave).
+- Burst T2 / T4 ≤ 1000 ms (`BURST_MAX_MS`); width ≤ `maxUsAt(carrier)`.
+
+## One zone at a time (owner, 1.1.647)
+
+The zones **never work at the same moment**; they take turns from the ankle up — **3 turns** since 1.1.682: both calves
+(C6 + C3) → both legs (C4 + C2) → abdomen — with `GAP_S` 0.5 s of nothing between two turns; a resting zone's
+channels are at 0 → **SEL off** on the suit (program mode has no "keep on"). The left / right pair of a turn works
+together, each at its own strength (owner: the pads are placed for it; no left ↔ right alternation, also not in the
+drain). `DwModel.turn(z)` / `turns(on)` / `turnName(z)` ("Прасци", "Крака").
+
+Why (owner's question: does the Aussie current leak less between non-paired electrodes?):
+- The leak comes from the **circuit**, not from the waveform: the suit has no galvanic isolation (8 boost converters +
+  8 bridges on one ground). Two channels on at the same instant → current also flows from one channel's electrode to
+  the nearest electrode of the other that is at the opposite potential at that moment. The owner felt it on a person
+  (`docs/xems-bodytech.md` «Pulse slots»): together = strong, into one electrode; in slots = weak and even.
+- At kHz the skin's capacitive impedance is lower (~1/(2πfC)) — for the paired electrodes **and** for the stray path
+  alike, so the share that strays (set by geometry and the voltage between electrodes) does **not** drop; the current
+  spreads at least as easily (Aussie's gain is comfort / force, not focus).
+- The real difference is the **overlap**: plain EMS (≈ 400 µs at 85 Hz) is on ~3–7 % of the time and the slots keep
+  channels apart entirely. Aussie fills the whole burst (1 kHz with 500 µs phases = continuous sine, no gap for a slot),
+  and bursts started by one SEL run in step ⇒ two zones together overlap for **100 %** of their active time.
+  ⇒ Together under Aussie = the worst case of the owner's test, for the whole session.
+- Taking turns removes it (only one bridge drives; the others are off). Physiology keeps what it needs: LIFT needs
+  6 s work / ≥ 12 s rest — three zones in turn give each 6 s / 13.5 s (the same dose, better recovery); the wave is
+  a cleaner sequential pump (the veins' valves stop backflow, no overlap needed); pelvic cue kinds keep the client's
+  rhythm (one zone per 8 s / 10 s cycle). Cost: FIRM (4 s) gets more rest than its 4 s (3 zones: 4 s / 9.5 s) and
+  steady kinds run in 6 s blocks per zone — less total time per zone in those phases.
+- Rejected alternative — burst slots (zones' 4 ms bursts interleaved in each 20 ms): would look like "together"
+  without overlap, but needs the suit's T2/T4 burst cycles phase-locked across channels over BLE (31 ms per ACK);
+  not possible to verify without a probe. Possible later if measured.
+
+Rules (`DwModel.cycle / factor(kind, u, n, t)`; test: "never two zones at once", gap ≥ 0.4 s, full, rest ≥ OFF):
+| Mode | Turn |
+|---|---|
+| rhythmic (FIRM, LIFT) | zone after zone, each its ON, gap between; round = max(n·(ON+gap), ON+OFF) |
+| pelvic cue (HOLD, QUICK) | the kind's own ON+OFF cycle; a set of `CUE_SET` 3 cycles per zone, then the next |
+| wave | zone after zone (ON 3.5 s + gap), then `WAVE_REST` 4.5 s |
+| steady (WAKE, PUMP, MICRO, CALM) | one zone: continuous; more: blocks per zone (WAKE 15 s, others 20 s), soft edges |
+
+Only the zones that are on take part: abdomen off ⇒ glutes ↔ thighs only (test).
+
+**Sets of several cycles per zone or one contraction each? (owner, 1.1.648)** Decided per kind by the dose:
+- where the zone **must rest** between contractions (FIRM, LIFT: rest ≥ 1–2 × work), a set of k contractions on one
+  zone leaves the suit idle in that zone's rests (the others may not fill them — that would be alternation again) ⇒
+  each zone gets **1/n** of the phase: LIFT 12 min, 3 zones = ~11 contractions per zone instead of ~30 with the same
+  rest; or shorter rests inside the set ⇒ Aussie fatigue, weaker contractions. So these alternate per contraction —
+  the other zones work exactly in this zone's rest (a travelling wave, no idle time).
+- where only **one zone works per cycle anyway** (pelvic cue kinds) or there is no rest (steady twitch / sensory
+  kinds), sets cost nothing ⇒ sets: 3 squeezes per zone (the client feels one place and follows it; fewer switches),
+  15–20 s blocks per zone (blood flow builds over 10–30 s of stimulation; fewer switches = calmer).
+- the wave stays a sweep (thighs → glutes → abdomen), the drainage direction.
+
+`BtTranslator.programOn(…, owned, …)`: the channels of the program keep its waveform while they rest (no waveform
+frames on every turn); a channel outside the program is put back as before.
+
+## Smooth wave (owner, 1.1.648)
+
+Settings → Костюм bodytech → toggle **«Deep Wave · плавна вълна»** (default on, `DwStore.smooth`; off = **стегнато**,
+the first design). Since 1.1.649 a tablet setting, not a row on the procedure's page (owner: settings belong in the
+settings menu). Smooth =
+S-shaped ramps (half a cosine: no corner at the start or at the top) of **1–1.5 s** (owner's limit, test), the
+plateau kept or lengthened, the rest grown with it. Runner tick 150 ms (≈ 7–10 strength steps per ramp; one zone at a
+time ⇒ 1–2 strength frames per tick).
+
+| Kind | Firm: ON (ramp) / OFF | Smooth: ↑ · plateau · ↓ / OFF | Longest ON (`MAX_ON`) | Why that ceiling |
+|---|---|---|---|---|
+| FIRM tone, 1 kHz 50 Hz × 2 ms | 4 s (1) / 4 | 1 · 3 · 1 / 5 (1:1) | 7 s | tone = many medium reps |
+| LIFT strength, 1 kHz 50 Hz × 4 ms | 6 s (1.5) / 12 | 1.5 · 5 · 1 / 15 (1:2) | 10.5 s | kHz force fades past ~8 s at full; NMES strength protocols 5–10 s on, 1:2–1:3 |
+| WAVE drainage, 1 kHz 30 Hz × 4 ms | 3.5 s (0.8) | 1 · 2 · 1, then rest 4.5 | 6 s | plateau 1.5–6 s gives the same venous flow (Flodin 2023) |
+| HOLD pelvic slow, 1 kHz 20 Hz × 4 ms | 8 s (1.5) / 10 | 1.5 · 5 · 1 / 12 | 10 s | pelvic-floor holds ≤ 10 s; ES trials 5 s / 10 s |
+| QUICK pelvic fast, 1 kHz 50 Hz × 2 ms | 3 s (0.5) / 6 | 1 · 2 · 1 / 8 (1:2) | 5 s | fast fibres: short, brisk |
+| WAKE / PUMP / MICRO / CALM (twitch, sensory) | blocks 6 s (1) | blocks 1.5 · 4 · 1.5 | — | no sustained contraction |
+
+Does smooth cost the effect? Computed per program (plateau + ⅓ of the ramps = time near full strength, per zone):
+- **strength / tone (lift, shape, renew, flat, smooth's FIRM/LIFT): no** — ≈ 20 % fewer contractions but each longer:
+  **+12–18 %** time at full strength; ramps change comfort, not strength gain (NMES reviews recommend 1–3 s ramps;
+  Conley 2021: 2–3 s ramp, 1:2–1:3).
+- **drainage (WAVE): a little** — same plateau time, but the measured venous push is lower with a 1 s ramp than with
+  none (peak venous velocity +122 % vs +178 % at the stronger level, Flodin 2023; discomfort the same). Hence the
+  wave keeps the shortest ramp (1 s); the setting's text says «стегнато» pushes drainage a little harder. The PUMP twitches
+  (no envelope) are untouched.
+- **pelvic floor: a little** — cycles 18 → 19.5 s (HOLD) and 9 → 12 s (QUICK): ≈ 10–14 % fewer squeezes; the fast
+  squeezes lose their brisk rise. The cue turns to «ОТПУСНИ» at the top of the smooth fall.
+
+## Phase kinds
+
+Aussie = a kHz sine carrier in short bursts (Ward). All working kinds: 1 kHz, 500 µs; calm: 4 kHz, 125 µs.
+**The waveform is fixed: sine** (owner, 1.1.649). The Australian current is by definition a sinusoidal medium-frequency
+carrier in short bursts; a square carrier would be a different current (more charge per phase, harsher), not a
+variant of it. So there is no sine / square choice anywhere (`DwStore.wave()` = `SINE`, `DwRun.wave` = `SINE`).
+
+| Kind | Bursts | Rhythm | Purpose |
+|---|---|---|---|
+| WAKE · Събуждане | 6 Hz × 4 ms | steady, ramp 4 s | twitches: warm-up, blood flow, skin impedance down |
+| FIRM · Стягане | 50 Hz × 2 ms | 4 s per zone (alone: 4 s / 4 s) | tetanic but comfortable (2 ms = Ward's comfort optimum): tone, type IIa |
+| LIFT · Лифтинг | 50 Hz × 4 ms | 6 s per zone, rest ≥ 12 s, ramp 1.5 s | max torque (4 ms = Ward's force optimum): type II, hypertrophy stimulus |
+| WAVE · Вълна | 30 Hz × 4 ms | calves → legs → abdomen, 3.5 s (smooth 4 s) each + 0.5 s gap, rest 4.5 s | muscle pump in the drainage direction |
+| PUMP · Помпа | 2 Hz × 4 ms | steady | venous / lymph pump with least fatigue |
+| MICRO · Микромасаж | 8 Hz × 4 ms | steady | biggest blood-flow rise from rhythmic stimulation; mechanical stimulus |
+| HOLD · Тазово дъно задържане | 20 Hz × 4 ms | 8 s / 10 s + cue | slow fibres (~70 % of the pelvic floor) through co-activation |
+| QUICK · Тазово дъно бързи | 50 Hz × 2 ms | 3 s / 6 s + cue | fast reflex fibres (cough, laugh, lift) |
+| CALM · Отпускане | 80 Hz × 4 ms at 4 kHz | steady | sensory, below motor threshold: relax, keep the flow |
+
+Cue kinds show **СТЕГНИ n / ОТПУСНИ n** on the ring: the client squeezes along (voluntary + ES beats ES alone).
+
+## Programs
+
+**Men (owner, 1.1.651): the abdomen only.** A man's electrodes for a passive procedure are on the abdomen, no other
+zone is used. `DwModel.forSex(female)`: a woman sees the eight below (never the men's), a man only **«Корем за
+мъже»** (`men`, `SEX_MALE`): WAKE 2 · FIRM 4 · LIFT 14 · MICRO 3 · CALM 2 = 25 min, abdomen on and the only zone
+allowed, course 12, 48 h. More LIFT than «Стегнат корем» (strength and relief of the rectus; a man's thicker
+subcutaneous fat over the abdomen — the kHz carrier passes it deeper and softer, so the level can go high). Evidence:
+8 weeks of abdominal EMS → more abdominal strength and endurance and a smaller waist, no change in fat or weight
+(Porcari 2005). Flow: a man (client or «Гост · мъж») goes from the client straight to the zones (no goal to choose;
+the header says «Корем»; back = to the client). Zones a program never uses are not shown at all (zones step and run
+cards); with one zone the run has no «Всички зони» row.
+
+| id | Name | Phases (min) | Zones on / may add | Course · gap |
+|---|---|---|---|---|
+| lift | Лифтинг на седалището | WAKE 3 · FIRM 4 · LIFT 12 · WAVE 4 · CALM 2 = 25 | legs / all | 10 · 48 h |
+| shape | Оформяне и стягане | WAKE 3 · FIRM 8 · LIFT 8 · WAVE 4 · CALM 2 = 25 | all | 10 · 48 h |
+| drain | Дренаж | WAKE 2 · PUMP 4 · WAVE 15 · PUMP 2 · CALM 2 = 25 | all | 8 · 24 h |
+| smooth | Гладка кожа · антицелулит | WAKE 2 · MICRO 6 · WAVE 6 · FIRM 5 · LIFT 4 · CALM 2 = 25 | legs / all | 10 · 48 h |
+| renew | Антиейджинг 40+ | WAKE 3 · FIRM 4 · LIFT 10 · MICRO 3 · WAVE 3 · CALM 2 = 25 | all | 10 · 72 h |
+| mama | След раждане (women only) | WAKE 3 · HOLD 5 · FIRM 6 · QUICK 3 · WAVE 5 · CALM 3 = 25 | all | 12 · 48 h |
+| core | Тазово дъно | WAKE 2 · HOLD 6 · QUICK 4 · HOLD 4 · QUICK 2 · CALM 2 = 20 | abdomen, legs / + calves | 12 · 48 h |
+| flat | Стегнат корем | WAKE 2 · FIRM 6 · LIFT 12 · MICRO 3 · CALM 2 = 25 | abdomen / + legs | 10 · 48 h |
+
+Every program starts with WAKE and ends with CALM (test). Collagen + drainage = **smooth** (micro + wave); a
+stretched abdomen after pregnancy / weight loss = **flat** (or **mama** when postpartum). Each program carries
+`how` (mechanism) and `evidence` (what is proven) — shown behind ⓘ on its card.
+
+## Levels (strength)
+
+- Per **zone**, raised by the trainer or the client (−/+, hold to repeat; "Всички зони"); step 1 / 2 / 3 %
+  (below 15 / below 40 / above). Cap 99 %. Channel gain from `BtSettings` multiplies.
+- Remembered per client × **kind** × zone the moment it changes. Next phase of the same kind starts at
+  **85 %** of the remembered level (skin and day differ), never below the kind's own first level.
+- Soft start 2.5 s on every start / resume. Motor kinds record the top level (shown on DONE).
+- A session counts for the course from **60 %** of its minutes; under that, ■ asks for a second tap.
+
+## Safety
+
+- Contraindications (`DwModel.CONTRA`, 10 lines: pacemaker / implanted device, pregnancy, epilepsy, thrombosis,
+  active cancer, fever / acute inflammation, metal implant in the zone, wound / eczema / fresh surgery, uncontrolled
+  hypertension / heart disease, impaired skin sensation). One question on ZONES; "Няма противопоказания · Старт"
+  confirms it (kept 90 days per client); "Има" blocks today.
+- Postpartum (mama): asks the birth (4 one-tap ranges) and C-section; blocked before **6 weeks**; after a C-section
+  the abdomen stays off until **12 weeks**.
+- Rest hint: a motor program inside 48 h (renew 72 h) of the last one ⇒ amber hint "днес по-добре Дренаж".
+- Suit busy with a training ⇒ no start ("На костюма върви тренировка"). Suit lost ⇒ pause + message.
+
+## UI (landscape)
+
+- **CLIENT:** title, three facts (25 min · 3 zones · 8 goals), letter chips, client tiles (in a course first), guest.
+- **Figures (owner, 1.1.649):** the whole body head to toe, front + back (`gen-deepwave-assets.py`, crop 0…1, the
+  idx keeps only the Deep Wave zones). Zones are painted in the **client's own gamut**, the one the focus board,
+  report and card use (`AutoViews.bodyHeat`): a woman's violet → magenta pink, a man's blue → cyan; brighter while
+  the zone works. The zone toggles, % pills and zone meters take the same colour (`DwScreen.zoneCol`). The phase
+  colours (ring, strip, cue) stay the program's own.
+- **Material: fine glass (owner, 1.1.650).** The anthracite figure read heavy (the darkest thing on a dark page, a
+  "statue"). `gen-deepwave-assets.py` re-makes the report art as mid slate-blue glass (not too light): the report's
+  shading as its light, three scales kept — the broad form, the muscles' forms, the fine separations (grooves a
+  touch deeper, ridges a thin cool light) — a sheen on the brightest planes, a hair-thin fresnel edge instead of an
+  outline, the background faintly through the dark parts, a very faint halo. A zone = the glass's own grey light ×
+  the client's colour (`DwArt.Body.light`: shade 0.10 + 1.12 × brightness, MULTIPLY colour filter) + its sheen, at
+  62–98 % by the envelope, plus a soft glow: the hue stays the focus board's, every muscle line stays visible.
+  Light theme: the same glass (deep blue on the light page). Mock-ups of the six materials considered: anthracite,
+  pearl, cyber glass, satin silver, liquid chrome, frosted glass.
+- **GOAL:** body preview (front + back, zones glow while the preview cycles) + phase strip | 2 × 4 program cards
+  (glyph, name, brand tag, result, zones, minutes, course progress). Hint: course step / rest.
+- **ZONES:** body (tap a zone) | 3 zone toggles (channels, last level) · postpartum card · safety card ·
+  "Как минават N минути" strip (no settings on the page: «плавна вълна» is in Settings, the waveform is fixed). Start disabled with the reason in the hint.
+- **RUN:** live body (only the zone whose turn it is lights, % pills) | ring (time left, phase arcs, breathing head, cue) +
+  phase name / spec / feel | zone cards (level, meter, −/+; an off zone folds to one line, tap to add) + all zones;
+  strip with progress; each zone card says "● работи сега" / "почива"; ⏭ next phase · ❚❚ / ▶ · ■.
+- **DONE:** ✓ / ■, course dots, next date, top levels, aftercare tip; "Следващ клиент".
+- Hide (e.g. "Към Тренировка") keeps the run going; menu → Deep Wave brings the page back.
+- **Always dark** (owner, 1.1.651: no light theme) — `DwArt.Theme(true)`, whatever the app's theme.
+- **Material switch (owner, 1.1.651):** hold a finger on a figure's head **3 s** (`FigureLook.HOLD_MS`; a cyan ring
+  fills around the head from 0.35 s) → glass ↔ anthracite, a toast names it. One setting for the tablet
+  (`bodytech/FigureLook`, prefs `xems_figure`, anthracite by default since 1.1.678 — the owner's reference look), shared with the focus board. Assets: glass
+  `<key>-art.webp`, anthracite `<key>-classic.webp`; only the current material is kept in memory.
+- **Ground follows the material (owner, 1.1.652):** a light figure wants a dark neutral ground, a dark figure the
+  blue one. Glass → obsidian (`#040507 → #080B10`, a faint cool light behind the figures, quieter ribbons);
+  anthracite → the brand's navy. `DwArt.Backdrop` reads `FigureLook` on every frame, so the hold switches both.
+- **Zones whole and symmetric (owner, 1.1.652):** the report's map left the grooves between the muscles out and
+  reached the ribs on one side only (the abdomen looked lopsided). `gen-deepwave-assets.py zones_map`: each zone's
+  holes filled, the abdomen mirror-symmetric about its own axis, soft edges. The relief now comes from the figure's
+  own light on both materials (anthracite: shade 0.28 + 1.75 × brightness, sheen from 0.42).
+
+### Run screen: no stretched controls (owner, 1.1.653)
+Free height is never filled by blowing up buttons. Zone cards are compact (name | − 52 dp · level · + 52 dp, meter
+below). The space goes to content:
+- **«Ритъм сега»** (`DwArt.Rhythm`) — a lane per working zone: the envelope ahead in the zone colour, the "now" line,
+  the past dimmed; caption = what works now / which zone follows and when; legend chips ↑ / задържане / ↓ / почивка.
+- **«Как се усеща?»** (one or two zones) — the client's word in one tap: Слабо = +2 steps, Силно = −3 steps,
+  Приятно = this level is kept for next time (`DwRun.keepAll`); the line on the right says what changed.
+
+### Zones screen: calm, no filler (owner, 1.1.655)
+Not every gap is filled; nothing is oversized and nothing is noise. The right column (title, zone tiles, the plan
+card, one quiet contraindications line) is centred in the height. Contraindications are never a card: one line
+"Противопоказания ⓘ · „Старт“ потвърждава, че няма" (✓ checked <day> / ⊘ there is one) opens the list sheet, whose
+buttons set or clear it. The start button is just "▶ Старт"; disabled = plain outline in hint text, never a faded
+coloured copy. A single zone (men) is one 220 dp tile, not a band across the column. The 1.1.654 «Преди старта»
+card was removed (owner: noise). No gradient buttons anywhere in Deep Wave: accents are solid, the current step
+is a quiet outlined chip, a chosen tile is an even tint with a 1.5 dp line.
+
+### No labels on the figures (owner, 1.1.656)
+The zones on the figures carry no name / level pills (`DwArt.Body.pills = false`): the colour shows the zone,
+the cards beside it name it and hold its level.
+
+### A ground with depth (owner, 1.1.657)
+Not a flat black / flat navy: `DwArt.Body.halo` lays, before each figure, a soft elliptic lift of light around the
+body (glass: cool grey-blue ~11 %; anthracite: lighter navy ~17 %) and, behind each chosen zone, a faint breath of
+the zone colour (stronger with the envelope). Every halo fades out inside the view (radii clamped to its edges —
+a cut light draws a hard line).
+Glass (light figure) gets the exact mirror of anthracite (owner, 1.1.660): the same bluish ground, and where
+anthracite has its wide cyan light (Backdrop glow, low left) glass has a wide black pool of the same spread, plus one
+soft wide halo (`0x70000000`, dw·1.15 × dh·0.62). Never a tight dark outline around the figure (1.1.659 drew one —
+owner: harsh).
+
+### Glass relief (owner, 1.1.665)
+The glass shade follows the art's own shading at near full detail plus a local-contrast boost (each muscle's
+volume against its surroundings); the broad light is only a third of it — before, it dominated and the inside of
+the figure read as one flat tone. Same assets serve the focus board at full size.
+
+### One ground, shared with the focus board (owner, 1.1.666)
+Deep Wave and the focus board now draw the same thing: one navy ground (`th.bg*`) for both materials, and under the
+figures one soft spot from `FigureLook.spot` (superellipse p 2.6, radii 50 % × 52 % of the figures' area, one
+smoothstep fall to zero) in `FigureLook.spotColor` — glass `0xB8000000` (dark), anthracite `0x584D86C8` (light).
+The earlier per-figure halos and the Backdrop's low-left glow are gone; the zones' colour breath stays. The 3 s hold
+on a figure's head switches material and spot on both screens (`FigureLook`, one global pref).
+
+### The wider spot (owner, 1.1.667)
+On Deep Wave the spot is drawn by the `Backdrop` (the whole page), not inside the figures' view, so it can reach
+past it: the figures' view publishes its window rect at layout (`Body.FIG`, `figShown`), the Backdrop draws
+`FigureLook.spotWide` over that rect grown 35 % of its width each side and 22 % of its height top and bottom.
+`spotWide`: superellipse p 2.4, a gaussian fall e^(−2.4·d²) eased to exactly zero over the last 40 % — a very slow
+blend with no rim. Colours `spotWideColor`: glass `0xD8000000`, anthracite `0x684D86C8`. The focus board keeps
+`FigureLook.spot`.
+
+## Evidence (what the texts may claim)
+
+| Claim | Status | Source |
+|---|---|---|
+| Aussie (1 kHz, 2–4 ms bursts) gives more torque than Russian current | RCT 2024 | [PMC11480646](https://pmc.ncbi.nlm.nih.gov/articles/PMC11480646/) |
+| kHz currents are not superior to pulsed (low-frequency) current for force / comfort | meta-analysis 2018 | [PMC5915276](https://pmc.ncbi.nlm.nih.gov/articles/PMC5915276/) |
+| 1 kHz / 4 ms = max torque, 2 ms = comfort, 4 kHz = most comfortable carrier | Ward's lab series | (Ward & Robertson; reviewed in PMC5915276) |
+| NMES + exercise closes postpartum diastasis more than exercise alone | RCT 2017 | [PubMed 28758085](https://pubmed.ncbi.nlm.nih.gov/28758085/) |
+| Trunk NMES (5–35 Hz, 600 µs, 30 min, 8 weeks) postpartum | RCT 2025 | [PMC12724349](https://pmc.ncbi.nlm.nih.gov/articles/PMC12724349/) |
+| Pelvic floor co-activates with the abdominals (TrA) | physiology | [PubMed 12054180](https://pubmed.ncbi.nlm.nih.gov/12054180/) |
+| 1 Hz NMES as effective as 36 Hz for venous return, more comfortable | trial 2025 | [PMC12000413](https://pmc.ncbi.nlm.nih.gov/articles/PMC12000413/) |
+| NMES raises muscle protein synthesis (older men, T2D) | trial 2012 | [PubMed 22739107](https://pubmed.ncbi.nlm.nih.gov/22739107/) |
+| Electrical stimulation → fibroblast proliferation / collagen | in vitro / animal only | [PMC6028041](https://pmc.ncbi.nlm.nih.gov/articles/PMC6028041/) |
+| Electrophysical treatment of cellulite | weak evidence (review 2024) | [PubMed 38695965](https://pubmed.ncbi.nlm.nih.gov/38695965/) |
+| Local fat loss from surface NMES | **not established** — never claimed | — |
+
+Rules for texts: say "доказано" only for the rows marked RCT / meta / trial; collagen and cellulite are "непряко";
+no spot fat reduction; drainage of a lymphoedema is not a Deep Wave claim (medical).
+
+### 1.1.668 — one first screen, smooth figures, zones that belong to the figure
+- **First screen = client + goal.** The full-screen client list is gone. Steps are now two (`Клиент и цел` → `Зони и старт`).
+  Above the programs is one row of chips: Гост · жена, Гост · мъж, up to 5 clients (those in a course first), and
+  "Всички клиенти ›" (a sheet with letter filters) only when there are more. A man goes straight to the abdomen zones.
+- **Figures are no longer oversharp.** The art is pre-scaled once to its on-screen size with a smooth downscale
+  (`FigureLook.fit`: repeated filtered halving), so the GPU doesn't nearest-sample a 1400 px bitmap. The masks,
+  shade and sheen layers are pre-scaled the same way.
+- **Zones:** the mask edge is feathered (blur 1 at load). The glow is much weaker (10+38·lv). The glass shading now
+  uses lum^1.5 (`SHADE_0 0.06`, `SHADE_K 0.98`, strength 0.52+0.30·lv), so the muscle relief stays and the
+  colour no longer clips to a flat fill.
+- **The movement follows the procedure** (`DwScreen.motion`): MICRO → fine fast ripples; CALM / the release →
+  a wide band sinking slowly; WAVE / PUMP → a soft band rising; the rest (contractions) → an even veil that breathes
+  with the envelope. Every band fades to clear and stays inside the muscle.
+
+### 1.1.669 — matte glare on the glass
+Owner: the shine was too white. Only the glare changed (`gen-deepwave-assets.py`, `glass()`): the top of the ramp is
+bluer (`top` 140,176,216), the specular add is off, and the ridge is dimmed only where the shading is at its top
+(the glare streaks). The relief, the muscle lines and the outline are as before. The same art is used by Focus.
+
+### 1.1.670 — smooth glass (owner's own retouch as the reference)
+The glass no longer carries the source art's pen hatching: the shading is taken at blur 1.3 (was 0.8), the lines are
+the muscle separations only (`blur 0.9 − blur 2.6`, groove 0.45, ridge 0.22), and the ramp is a deeper, more
+saturated blue (`deep` 8,20,46 · `mid` 38,72,120 · `high` 104,146,198). The look is smooth, like rubber or clay.
+The muscles' volume and their separations stay. Focus uses the same art.
+
+### 1.1.680 — anthracite zones with the focus board's relief
+Owner: the zones on the black figures read flat, like a translucent layer. On anthracite a zone is now coloured
+exactly as the focus board does it (`AutoViews.BodyHeat.shadeOf`): the report's own muscle shading `l` — kept in the
+zone map's G channel by `gen-deepwave-assets.py` (filled grooves take their neighbours' shade × 0.85) — darkens the
+colour below 0.5 (× 2l) and lifts it toward white above ((2l − 1) × 0.55): round volumes, darker edges, the abdomen's
+blocks. The zone covers more (0.66 + 0.34 × level, was 0.52 + 0.30). Glass is unchanged (its own light).
+
+## Deep Wave per tablet (owner, 1.1.681)
+Set in the XEMS admin → Таблети → column **Deep Wave** (`activations.deepwave`, migration 0026), sent with every
+license refresh (`deepwave`), kept on the tablet by `widget/XemsDwMode` (prefs `xems_deepwave_mode`):
+
+| Value | Admin label | The tablet |
+|---|---|---|
+| 0 | — | no Deep Wave anywhere (every tablet by default) |
+| 1 | В менюто | Deep Wave in the menu / bar (the owner's tablet) |
+| 2 | Само Deep Wave | the studio's Deep Wave tablet (Ergoline) — see below |
+| 3 | Студио | the studio's tablet by the studio code (1.1.685) — Клиенти · Deep Wave · Настройки, see below |
+
+Either value 1 / 2 also lets the tablet drive a bodytech suit without the admin's setup (`SuitStandard.bodytech()` =
+setup **or** Deep Wave given; used by `BtBridge.isBodytech / isBodytechMac`, `BtSettingsSection`). The suit itself must
+still be allowed on the license by MAC (admin → Ключове → Управление → Костюми), as every suit.
+
+**Само Deep Wave — the practical day:**
+1. The app starts (license, splash) → Deep Wave opens by itself (`XemsNav.attachImpl` → `OpenDeepWave`, 0.7 s).
+   A change in the admin reaches the tablet with its next refresh and applies at once (`XemsDwMode.onChange` →
+   `XemsNav.DwModeChanged`: the bar rebuilt, Deep Wave opened).
+2. Clients: the license's own clients (the Ergoline tablet is on Ergoline's own license — clients, accounting and the
+   studio report all go per license); Deep Wave pulls the booking app's new profiles when it opens
+   (`XemsClientSync.poke`); the tablet's Demo is hidden; a walk-in is «Гост · жена / мъж».
+3. No suit yet → «Към Тренировка ›»: the training page, where the suit is connected as always; its bar holds only
+   «Deep Wave» (no menu, no other tiles, the bar can't be rearranged). Once a suit is connected Deep Wave comes back by
+   itself (`DwScreen.SuitWatch`, every 1 s, up to 15 min; else the Deep Wave tile).
+4. Deep Wave has no ✕; back / «Затвори» never close it — a finished page goes to the first step («Следващ клиент»).
+5. The owner's way out: hold the Deep Wave logo **5 s** → «Сервизен режим» — the whole app (settings, Костюм
+   bodytech, clients) until the app restarts (`XemsDwMode.service`, memory only). Not during a running session.
+
+**Студио (3) — a tablet activated with the studio code** (e.g. `ergoline` in „Потребителски ключ“, 1.1.685):
+- the server's join (`server/src/studiojoin.js`) gives the row `deepwave = 3` (an active row with none gets it too;
+  the owner's choice in Таблети stays) and sends `deepwave` in the activate answer — `XemsLicenseClient.activate`
+  applies it at once, not at the next daily refresh;
+- the bar is fixed: **Клиенти** (the scale «⚖ Гост», body analysis, new profiles) · **Deep Wave** · **Настройки** —
+  no menu, no other modes, never the training page (`XemsNav.dwStudio`, owner 1.1.687); the app opens into Deep Wave
+  with Клиенти behind it once the tablet is set up (`studioReady`: setup over, or a Deep Wave device approved), else on
+  Клиенти; Deep Wave has its ✕ and «Затвори», both go to Клиенти (`XemsNav.goClients`);
+- Deep Wave's first step has **Клиенти** (studio) and **⚖ Измерване** (`DwScreen.scale`: the chosen client's scale
+  page, else the guest's weigh-in) next to «Зони и старт»;
+- every suit it connects is allowed at once (`XemsLocalStore.pairsAny`), bodytech included (`visible` ≥ 1): no MAC
+  on the license is needed; the tablet's Demo is hidden; Settings → «Таблет и данни» has the 4th choice «Студио».
+**«Свържи устройство» in Deep Wave (1.1.687, every mode):** the header chip («○ Свържи устройство» / «● Устройство
+…XX») and the zones step's button open `DwDevices`: a BLE scan (15 s) lists the bodytech devices near (FE50 / names) and
+the approved ones; on a locked tablet without the studio's Deep Wave only those the licence allows (`BtBridge.mayPair`).
+A tap connects (`BtBridge.connectPicked` → stock connect) and, linked, approves it on the tablet
+(`XemsLocalStore.onDeviceConnected`). «Към Тренировка ›» stays only on a tablet with Deep Wave in the menu. Deep Wave's
+texts say «устройство», not «костюм»; Settings' card is «Устройство bodytech».
+
+**An approved suit connects by itself (1.1.686, every Deep Wave mode):** while Deep Wave is open and no suit is
+connected, `DwScreen.Tick` calls `BtBridge.seek` — the suits paired on this tablet (`xems_local_store/paired_macs`)
+that are bodytech (`isBodytechMac`) and not linked are tried in turn, one `BleDeviceManager.connect(mac)` every 12 s
+(the stock connect, 10 s timeout; only the connect dialog listens to its event). Switch the suit on → it connects in
+≤ 12 s, no «Към Тренировка». A device never connected on this tablet is approved once, from «Свържи устройство».
+Log: `suit seek MAC`.
+Older apps (≤ 1.1.684) read 3 as «no Deep Wave»: the studio's tablet needs 1.1.685.
+
+## Left / right legs and calves (owner, 1.1.682)
+
+The glutes and thighs are no longer separate zones: **Ляв крак** (Гръб C4) and **Десен крак** (Седалище C2), each the
+thigh and the glute of its side; **Ляв прасец** (Ръце C6) and **Десен прасец** (Трапец C3) separate as well — 5 zones.
+Programs: lift / smooth = the legs (calves allowed), core = abdomen + legs (+ calves), flat = abdomen (+ legs), drain /
+shape = all, men = abdomen. Older data: a 4-value session line (abdomen, glutes, thighs, calves) is read as abdomen,
+legs = max(glutes, thighs), calves; the per-kind remembered levels moved to the key `lv2:` (the old ones belonged to
+other pads — every zone starts again from the kind's first level).
+
+### Set on the tablet, suits allowed by themselves (owner, 1.1.683)
+
+No server step needed: Settings → «Таблет и данни» → **Deep Wave на този таблет**: Без Deep Wave · В менюто · Само
+Deep Wave (shown in the admin setup, or once Deep Wave is on). «Само Deep Wave» asks once, ends the setup if open and
+opens Deep Wave. On a «Само Deep Wave» tablet every suit found is shown and the one connected is paired at once
+(`XemsLocalStore.pairsAny`) — no MAC on the server. The admin's Таблети still works: the last change wins (a refresh
+changes the mode only when the server's value itself changed; `XemsDwMode` keeps it as `srv`). Sim: `SimDwChoice`.
+
+### Лифтинг, the calves at rest (owner, 1.1.684)
+
+«Лифтинг на седалището» (not «Лифт»), the phase «Лифтинг». The texts speak of thigh and glute of each side as one
+(one channel, its own strength). The calves are **off by default in every program** (allowed where they were): the
+usual set is the left and the right leg (+ abdomen where the program has it); the zones step decides before the start.

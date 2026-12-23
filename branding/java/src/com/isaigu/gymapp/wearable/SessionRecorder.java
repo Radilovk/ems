@@ -395,8 +395,22 @@ public final class SessionRecorder {
         }
         int rest = WearableConfig.getRestHr(c);
         SessionStore.save(c, r, rest);
+        logUse(c, r);
         if (toast) {
             toastSaved(r);
+        }
+    }
+
+    /** The machine's use for the studio's accounting (XemsUsageLog): one entry per training, replaced on a resave. */
+    private static void logUse(Context c, SessionRec r) {
+        try {
+            String mode = r.auto ? "auto" : r.ai ? "ai" : r.modes == (1 << TYPE_MASSAGE) ? "massage" : "manual";
+            int work = r.activeS();
+            long end = r.end > r.start ? r.end : System.currentTimeMillis();
+            com.isaigu.gymapp.widget.XemsUsageLog.record(c, r.start, end, work, mode, r.program, r.userId,
+                    r.userName, "", r.planS > 0 && work < r.planS - 60);
+        } catch (Throwable t) {
+            WearableBleDiagLog.log("report", "usage log: " + t);
         }
     }
 

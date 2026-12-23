@@ -48,16 +48,16 @@
     .end annotation
 
     .prologue
-    .line 638
+    .line 642
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 639
+    .line 643
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/AiUi$TodayToggle;->today:Ljava/util/Set;
 
-    .line 640
+    .line 644
     iput-object p2, p0, Lcom/isaigu/gymapp/ai/AiUi$TodayToggle;->key:Ljava/lang/String;
 
-    .line 641
+    .line 645
     return-void
 .end method
 
@@ -67,7 +67,7 @@
     .registers 4
 
     .prologue
-    .line 645
+    .line 649
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AiUi$TodayToggle;->today:Ljava/util/Set;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AiUi$TodayToggle;->key:Ljava/lang/String;
@@ -78,20 +78,20 @@
 
     if-nez v0, :cond_11
 
-    .line 646
+    .line 650
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AiUi$TodayToggle;->today:Ljava/util/Set;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/ai/AiUi$TodayToggle;->key:Ljava/lang/String;
 
     invoke-interface {v0, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 648
+    .line 652
     :cond_11
     const/4 v0, 0x0
 
     # invokes: Lcom/isaigu/gymapp/ai/AiUi;->go(I)V
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/AiUi;->access$400(I)V
 
-    .line 649
+    .line 653
     return-void
 .end method

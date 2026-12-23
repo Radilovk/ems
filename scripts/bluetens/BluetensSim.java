@@ -73,6 +73,18 @@ public final class BluetensSim {
         boolean mute;
         /** Firmware variants we cannot rule out: no upload while running; a stop line when a new program starts. */
         boolean busyCat;
+        /** Lose this many bytes of the next upload (a dropped BLE write): the pad then waits for them for ever. */
+        int lose;
+        /** Bytes the pad can hold (Duo 3.0.12: a new file past it → "1028: failure"). */
+        int capacity = Integer.MAX_VALUE;
+
+        int used() {
+            int s = 0;
+            for (byte[] f : files.values()) {
+                s += f.length;
+            }
+            return s;
+        }
         boolean stopOnSwitch;
         int stopsSent;
         final Random rnd = new Random(7);
@@ -81,6 +93,10 @@ public final class BluetensSim {
         public void send(byte[] data) {
             for (byte b : data) {
                 if (catLeft > 0) {
+                    if (lose > 0) {
+                        lose--;                           // never arrives
+                        continue;
+                    }
                     catBuf.write(b);
                     if (--catLeft == 0) {
                         files.put(catName, catBuf.toByteArray());
@@ -104,6 +120,9 @@ public final class BluetensSim {
         }
 
         void command(String c) {
+            if (c.trim().length() == 0) {
+                return;                                   // an empty line: nothing (what the FLUSH relies on)
+            }
             log.add(c);
             if (mute) {
                 return;
@@ -121,6 +140,16 @@ public final class BluetensSim {
                 answer(f == null ? "-2: no such file" : BluetensShell.md5(f).toLowerCase());
             } else if (">cat".equals(k) && busyCat && running != null) {
                 answer("-5: busy");
+            } else if (">cat".equals(k) && !files.containsKey(p[1])
+                    && used() + Integer.parseInt(p[2].substring(3)) > capacity) {
+                answer("1028: failure");                  // as the owner's Duo: a new file does not fit
+            } else if (">ls".equals(k)) {
+                for (Map.Entry<String, byte[]> f : files.entrySet()) {
+                    answer(f.getKey() + " " + f.getValue().length);
+                }
+                answer("0: ok");
+            } else if (">rm".equals(k)) {
+                answer(files.remove(p[1]) != null ? "0: ok" : "1002: failure");
             } else if (">cat".equals(k)) {
                 catName = p[1];
                 catLeft = Integer.parseInt(p[2].substring(3));
@@ -229,6 +258,102 @@ public final class BluetensSim {
     }
 
     // ------------------------------------------------------------------ tests
+
+    /** A write lost in the middle of an upload leaves the pad deaf; the shell finishes it and the pad talks again. */
+    static void stuck() {
+        Pad pad = new Pad();
+        Ev ev = new Ev();
+        BluetensShell sh = new BluetensShell(pad, ev, false);
+        pad.shell = sh;
+        sh.hello();
+        advance(1000);
+        byte[] big = new byte[9000];
+        java.util.Arrays.fill(big, (byte) '|');
+        pad.lose = 20;
+        sh.filesDone = 0;
+        sh.upload("XM00", big);
+        advance(120000);
+        check(pad.catLeft == 0, "stuck upload finished by the shell (pad still waits for " + pad.catLeft + ")");
+        check(sh.filesDone == 0, "a broken upload is not counted");
+        sh.version = "";
+        sh.hello();
+        advance(3000);
+        check("1.3.12".equals(sh.version), "the pad answers again after the unstick: " + sh.version);
+        if (!"1.3.12".equals(sh.version)) {
+            for (String l : sh.log) {
+                System.out.println("LOG " + l);
+            }
+            System.out.println("PADLOG " + pad.log + " catLeft " + pad.catLeft + " in=" + pad.in.length());
+        }
+        sh.upload("XM00", big);
+        advance(60000);
+        check(sh.filesDone == 1 && java.util.Arrays.equals(pad.files.get("XM00"), big), "second upload whole");
+        // a pad already stuck when we link (left so by an earlier session): the first >ver unsticks it
+        Pad p2 = new Pad();
+        Ev e2 = new Ev();
+        BluetensShell s2 = new BluetensShell(p2, e2, false);
+        p2.shell = s2;
+        p2.catName = "OLD";
+        p2.catLeft = 4000;
+        p2.catBuf = new java.io.ByteArrayOutputStream();
+        s2.hello();
+        advance(90000);
+        check("1.3.12".equals(s2.version) && p2.catLeft == 0, "stuck at link → unstuck, version " + s2.version);
+        boolean noted = false;
+        for (String l : s2.log) {
+            noted |= l.contains("заклещ") || l.contains("довършвам");
+        }
+        check(noted, "the log says what happened");
+    }
+
+    /** A full pad (the owner's Duo): the shell clears our older files it does not use and uploads again. */
+    static void full() {
+        Pad pad = new Pad();
+        Ev ev = new Ev();
+        BluetensShell sh = new BluetensShell(pad, ev, false);
+        pad.shell = sh;
+        pad.capacity = 12000;
+        byte[] old = new byte[5000];
+        java.util.Arrays.fill(old, (byte) '|');
+        pad.files.put("XM00", old);
+        pad.files.put("XM01", old.clone());
+        pad.files.put("AEB_A", new byte[1500]);              // the vendor's: must stay
+        sh.hello();
+        advance(1000);
+        byte[] prog = BluetensShell.ascii(BluetensPrograms.build(BluetensPrograms.ACTIVATE, 10).build());
+        byte[] big = new byte[3000];
+        java.util.Arrays.fill(big, (byte) '|');
+        sh.start("XACT10", big);
+        advance(60000);
+        check(java.util.Arrays.equals(pad.files.get("XACT10"), big), "full pad: uploaded after making room");
+        check(pad.files.containsKey("AEB_A"), "the vendor's file stays");
+        check(!pad.files.containsKey("XM00") || !pad.files.containsKey("XM01"), "our old files gave room");
+        check("XACT10".equals(pad.running), "and it runs: " + pad.running);
+        boolean early = true;
+        for (String c : pad.log) {
+            early &= !c.startsWith("V1D16") && !c.startsWith("|");
+        }
+        check(early, "no program bytes in the command line after a refusal: " + pad.log);
+        // nothing of ours to remove: a clear failure, not a hang
+        Pad p2 = new Pad();
+        Ev e2 = new Ev();
+        BluetensShell s2 = new BluetensShell(p2, e2, false);
+        p2.shell = s2;
+        p2.capacity = 1000;
+        p2.files.put("AEB_A", new byte[900]);
+        s2.hello();
+        advance(1000);
+        s2.start("XACT10", prog.length > 200 ? prog : big);
+        advance(60000);
+        check(e2.failed.contains("full"), "full and nothing to remove → 'full': " + e2.failed);
+        check(p2.files.containsKey("AEB_A"), "vendor file kept");
+        sh.stop();
+        advance(2000);
+        sh.clearMemory();
+        advance(20000);
+        check(pad.files.containsKey("AEB_A") && pad.files.containsKey("XACT10") == false, "clear: ours gone, vendor's kept "
+                + pad.files.keySet());
+    }
 
     static void shellFlow() {
         Pad pad = new Pad();
@@ -584,6 +709,90 @@ public final class BluetensSim {
         }
     }
 
+    /** 1.1.645: the pad's own stop before the time (C past what its firmware counts) — ranges kept, and a restart. */
+    static void ranges645() {
+        // a long even train is split into C ≤ 1800 with the same pulses and the same time
+        int[][] cases = {{1, 0, 600, 60000}, {1, 0, 1000, 120000}, {3, 0, 500, 4001}, {1, 3000, 500, 5000},
+                {1, 0, 50, 36000}, {1, 0, 80, 1800}, {1, 0, 80, 1801}};
+        for (int[] c : cases) {
+            BluetensLok lok = new BluetensLok();
+            BluetensLok.Section s = lok.section(1);
+            BluetensLok.block(s, c[0], c[1], 250, c[2], c[3]);
+            BluetensLok back = BluetensLok.parse(lok.build());
+            long pulses = 0;
+            int pauses = 0;
+            for (BluetensLok.Block b : back.sections.get(0).blocks) {
+                check(b.cluster <= BluetensLok.MAX_CLUSTER && b.repeat <= 36000, "split C " + b.cluster + " R " + b.repeat);
+                pulses += (long) b.cluster * b.repeat;
+                pauses += b.interval > 0 ? b.repeat : 0;
+            }
+            check(pulses == (long) c[0] * c[3], "pulses kept " + pulses + " / " + (long) c[0] * c[3]);
+            check(pauses == (c[1] > 0 ? c[0] : 0), "the pause only after the whole train (" + pauses + ")");
+            double want = (10000.0 / c[2] * c[3] + c[1]) * c[0];
+            check(Math.abs(back.ms() - want) < 1, "time kept " + back.ms() + " / " + want);
+        }
+        // every program we can send stays inside what the vendor's own 219 programs use
+        List<BluetensLok> all = new ArrayList<BluetensLok>();
+        for (int p : BluetensPrograms.ALL) {
+            for (int m : BluetensPrograms.MINUTES) {
+                all.add(BluetensPrograms.build(p, m));
+            }
+        }
+        int[] hzs = {1, 2, 5, 8, 10, 30, 50, 80, 100, 120};
+        int[] bursts = {0, 2, 4};
+        for (int hz : hzs) {
+            for (int burst : bursts) {
+                for (int sec : new int[] {600, 1200, 1800, BluetensProgram.SEC_MAX}) {
+                    BluetensProgram p = live(hz, burst);
+                    p.steps.get(0).seconds = sec;
+                    BluetensProgram.Step w = new BluetensProgram.Step();
+                    w.seconds = sec; w.hz = hz; w.us = 250; w.workS = 6; w.restS = 6; w.burstMs = burst;
+                    p.steps.add(w);
+                    all.add(p.toLok());
+                }
+            }
+        }
+        int worstC = 0, worstR = 0, worstS = 0;
+        for (BluetensLok lok : all) {
+            BluetensLok back = BluetensLok.parse(lok.build());
+            check(Math.abs(back.ms() - lok.ms()) < 1, "round trip");
+            for (BluetensLok.Section s : back.sections) {
+                worstS = Math.max(worstS, s.repeat);
+                for (BluetensLok.Block b : s.blocks) {
+                    worstC = Math.max(worstC, b.cluster);
+                    worstR = Math.max(worstR, b.repeat);
+                }
+            }
+        }
+        check(worstC <= 1800 && worstR <= 36000 && worstS <= 27481,
+                "inside the vendor's ranges: C " + worstC + " R " + worstR + " section R " + worstS);
+        BluetensProgram p = live(10, 0);
+        p.steps.get(0).seconds = 1200;
+        check(Math.abs(BluetensLok.parse(p.toLok().build()).ms() - 1200000) < 1, "10 Hz · 20 min still 20 min");
+
+        // the pad's own stop is told apart from ■, and a restart brings the strength back
+        Pad pad = new Pad();
+        Ev ev = new Ev();
+        BluetensShell sh = new BluetensShell(pad, ev, true);
+        pad.shell = sh;
+        sh.start("XMINE", BluetensShell.ascii(live(5, 0).toLok().build()));
+        advance(2000);
+        sh.strength(18);
+        advance(500);
+        check(ev.running && !sh.endedByPad, "running, not ended");
+        pad.running = null;
+        pad.answer("NOTIFY stop");
+        advance(100);
+        check(!sh.running && sh.endedByPad && ev.stops == 1, "the pad's own stop is marked");
+        sh.play("XMINE", 18);
+        advance(2000);
+        check(sh.running && !sh.endedByPad && "XMINE".equals(pad.running) && pad.strength == 18,
+                "restarted at 18: " + pad.running + " " + pad.strength);
+        sh.stop();
+        advance(1000);
+        check(!sh.running && !sh.endedByPad, "■ is not the pad's own stop");
+    }
+
     /** The Bluetens library shipped in XEMS (branding/bluetens/programs.json): every program reads, every part has some. */
     static void library(File repo) throws Exception {
         File f = new File(repo, "branding/bluetens/programs.json");
@@ -613,16 +822,26 @@ public final class BluetensSim {
         check(lib.desc.get("abdominal_tonicity") != null, "library: description kept");
     }
 
+
+    static void write(File dir, String name, String text) throws Exception {
+        java.io.FileOutputStream o = new java.io.FileOutputStream(new File(dir, name));
+        o.write(text.getBytes("US-ASCII"));
+        o.close();
+    }
+
     public static void main(String[] a) throws Exception {
         parsing();
         adverts();
         shellFlow();
+        stuck();
+        full();
         liveSwap();
         faceWidth();
         File out = new File(a.length > 0 ? a[0] : ".");
         programs(out);
         manual(out);
         aussie(out);
+        ranges645();
         library(new File(System.getProperty("repo", ".")));
         if (fails > 0) {
             System.out.println(fails + " FAILED");

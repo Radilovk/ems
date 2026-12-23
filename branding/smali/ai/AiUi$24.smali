@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 1824
+    .line 1828
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/AiUi$24;->val$cb:Lcom/isaigu/gymapp/ai/AiUi$SegmentCallback;
 
     iput p2, p0, Lcom/isaigu/gymapp/ai/AiUi$24;->val$v:I
@@ -49,13 +49,13 @@
     .registers 4
 
     .prologue
-    .line 1827
+    .line 1831
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AiUi$24;->val$cb:Lcom/isaigu/gymapp/ai/AiUi$SegmentCallback;
 
     iget v1, p0, Lcom/isaigu/gymapp/ai/AiUi$24;->val$v:I
 
     invoke-interface {v0, v1}, Lcom/isaigu/gymapp/ai/AiUi$SegmentCallback;->onSelect(I)V
 
-    .line 1828
+    .line 1832
     return-void
 .end method

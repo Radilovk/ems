@@ -416,6 +416,15 @@ public final class NextClient {
             hero.addView(why);
         }
         body.addView(hero, XemsUi.matchWrap(a, flags != null ? 12 : 0));
+        // the admin's setup (owner, 2026-11-29): which suit standard this client wears — asked here, one tap
+        View std = item.data != null ? com.isaigu.gymapp.bodytech.SuitStandard.chooser(a, item.data.macAddress, item)
+                : null;
+        if (std != null) {
+            LinearLayout q = XemsUi.surface(a);
+            q.addView(XemsUi.label(a, tr("С какъв костюм е?", "Which suit standard?")));
+            q.addView(std);
+            body.addView(q, XemsUi.matchWrap(a, 12));
+        }
         // 4. context, small
         StringBuilder ctx = new StringBuilder();
         if (rec.nextApptMs > 0) {
@@ -657,6 +666,50 @@ public final class NextClient {
         } catch (Throwable t) {
             WearableBleDiagLog.log("next", "load: " + t);
             Toast.makeText(a, tr("Клиентът не се зареди.", "Could not load the client."), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /**
+     * The focus board's client menu (owner, 1.1.636): this suit takes client {@code u} — the same load as the next
+     * client's "Зареди" with its last settings (its own program when it has none). A today's appointment of the client
+     * near now counts as loaded (no question for it later). Null = done, else what to tell the trainer.
+     */
+    public static String swap(Activity a, TrainItem it, TrainUser u) {
+        try {
+            if (a == null || it == null || it.isEmpty() || it.data == null || u == null) {
+                return tr("Няма костюм за клиента.", "No suit for the client.");
+            }
+            if (it.data.start) {
+                return tr("Костюмът тренира — спри с ■ и после смени клиента.",
+                        "The suit is training — stop it with ■, then change the client.");
+            }
+            Context c = a.getApplicationContext();
+            long now = System.currentTimeMillis();
+            NextPlan.Rec rec = NextPlan.recommend(c, u, now, 0L);
+            TrainProgram p = NextPlan.program(u, rec != null ? rec.last : null, it);
+            TrainUser copy = (TrainUser) BeanUtils.cloneObject(u);
+            it.data.trainUser = copy != null ? copy : u;
+            if (p != null) {
+                it.setTrainProgram(p);
+            }
+            if (Schedule.canRead(c)) {
+                List<Schedule.Appt> near = Schedule.read(c, now - 3 * 3600000L, now + 3 * 3600000L);
+                for (int i = 0; i < near.size(); i++) {
+                    Schedule.Appt ap = near.get(i);
+                    if (ap.user != null && ap.user.id == u.id && ap.begin >= now - LATE_MS - 40 * MIN
+                            && ap.begin <= now + SOON_MS) {
+                        markDone(c, ap);
+                    }
+                }
+            }
+            invalidate();
+            refreshRows(a);
+            WearableBleDiagLog.log("next", "board swap: user " + u.id + " "
+                    + (rec != null && rec.last != null ? NextPlan.line(rec.last) : "own program"));
+            return null;
+        } catch (Throwable t) {
+            WearableBleDiagLog.log("next", "swap: " + t);
+            return tr("Клиентът не се зареди.", "Could not load the client.");
         }
     }
 

@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 107
+    .line 108
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 108
+    .line 109
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtGear$Replay;->gear:Landroid/view/View;
 
-    .line 109
+    .line 110
     return-void
 .end method
 
@@ -42,13 +42,13 @@
     .registers 2
 
     .prologue
-    .line 113
+    .line 114
     const/4 v0, 0x1
 
     # setter for: Lcom/isaigu/gymapp/bodytech/BtGear;->bypass:Z
     invoke-static {v0}, Lcom/isaigu/gymapp/bodytech/BtGear;->access$002(Z)Z
 
-    .line 114
+    .line 115
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtGear$Replay;->gear:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->performClick()Z
@@ -62,7 +62,7 @@
     # setter for: Lcom/isaigu/gymapp/bodytech/BtGear;->bypass:Z
     invoke-static {v0}, Lcom/isaigu/gymapp/bodytech/BtGear;->access$002(Z)Z
 
-    .line 115
+    .line 116
     :cond_10
     return-void
 .end method

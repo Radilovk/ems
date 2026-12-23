@@ -55,6 +55,7 @@ FG2001ULB "F8" (1.1.488–492) speaks the B frames. iComon's own SDK (`ScaleIcom
 | `ScaleStage` | The measuring stage (1.1.301-ai): figure + drawn scan (`ScanFx`, time-driven) / scan film, 5 steps (step on · link · weight · analysis · done), instruction, live weight settling, scan ring, sweep count and contact chips (see "Measuring") |
 | `ScaleSources` | "Научна основа" (1.1.298-ai): every source of the module with its tier (study · standard · maker · XEMS), what we take, who was measured, DOI (tap → the paper); data also in the shared HTML |
 | `ScaleAnalysis` | The "Анализ" sheet (1.1.296-ai): composition bar · zone figure · way to healthy weight | 13 tiles | focus with norm, meaning and history |
+| `ScaleLefu` | Pure (1.1.618-ai): Lefu Torre (Webber PS577 / CF577): commands, FFF3 frames, the impedance de-obfuscation (see "Lefu / Unique Health") |
 | `ScaleSenssun` | Pure (1.1.306–307-ai): Senssun / MovingLife (Klausberg KB-7853): XS protocol v1 / v11–v15 (advert id, frames, segment impedances, ack, time) and the classic `FF A5` (see "Senssun / MovingLife") |
 | `ScaleLink` | Android BLE for as long as the page is open: scan (saved MAC / FFB0 in advert / scale-like name), connect, CCCDs, one-op-at-a-time queue, gen A handshake or gen B 0.4 s heartbeat + acks; every result delivered, the link **stays** while the client stands; the scale's own disconnect (sleep) → scan again (1.1.301-ai) |
 | `ScaleStore` | prefs `xems_scale`: `m<userId>` JSON array (raw impedances kept), `mac`, `h<userId>` height fallback; `freshFatPct/freshWeight` (60 days); `save` (through `ScaleModel`), `upgrade` (older model / other sex·age·height → rebuilt), `delete` (+ server), `unlike` (weight jump → "is this X?") |
@@ -115,6 +116,270 @@ WLA25 analysis runs (not the single-frequency path). `floatOhms` is tried first,
 Test: `ScaleSim` "XS v1 real capture". **Still to confirm:** which pair is 20 / 100 kHz against MovingLife.
 **Next:** one weigh-in on the KB-7853 → diag log (`scale` tag: version, model, every frame) → confirm the
 frequency, the impedance scale and the numbers against MovingLife.
+
+## Lefu / Unique Health — Webber PS577 "Liora" (1.1.618-ai, `ScaleLefu`)
+Owner's third scale: **Webber PS577 Liora** (MAC CF:EA:06:12:41:01), app **Unique Health** (`com.lefu.xin`,
+Shenzhen Unique Scales = Lefu). PS577 = Lefu's **CF577** under another name: 8 electrodes (handles), two
+frequencies (20 / 100 kHz), protocol **Torre**. Source: Lefu's public SDK — `LefuHengqi/BluetoothKit-AndroidDemo` +
+Maven `raw.githubusercontent.com/LefuHengqi/PPBaseKit-Android` (`ppbluetoothkit` / `ppcalculatekit` 4.6.30,
+`ppbasiccalculatekit` 1.1.1 with the native `libbh*BodyComposition.so`), decompiled (CFR, objdump). The demo's
+device table `lefu.config` (AES-ECB, key = md5(appKey + appSecret)[10:26], both in the demo) lists 346 models, 123
+of them 8-electrode: Torre 57 (CF577*, CF586, CF610, CF636*, CF658, Mijia S400, TM-420 …), Borre 28, V4 27, Dorre 5.
+Only **Torre** is implemented; the scale is matched by its advertised name (`ScaleLefu.looksLike`), the pick list
+or the saved MAC, then by GATT.
+
+**GATT / commands.** FFF0: FFF1 commands (write + notify), FFF2 bulk (users, history, Wi-Fi), FFF3 measurement.
+Plain bytes, no framing or checksum. After CCCDs the link asks MTU 247 (as the SDK), then sends time
+`04 06 unix(LE32, + the sub-hour part of the zone) tz(bit 7 west | hours) 01` and start `24 00`; keep-alive `10 00`
+every 10 s. No auth on CF577 (`needAuth` absent). Not sent yet: the user (`syncUserInfo` ≈ 1 KB over FFF2 incl. an
+800-byte bitmap of the name for the display) — the impedances come raw anyway; if the first real log shows the
+scale waiting for a user, that is the next step.
+
+**FFF3 frames** (`ScaleLefu.Reader`): `11` weight — state `s` @2 (bits 2–3: live / settled / over / off; 4–5
+impedance measuring / done / failed; 6–7 heart rate, bpm @7), `s2` @3 (bit 7 complete, bit 6 power off), kg×100
+LE @4. `02` impedances: byte 3 = 1 / 2 → 4-electrode; else mask @2 and (20 kHz, 100 kHz) u32 LE pairs from 4 —
+0x01 RA @4, 0x02 LA @12, 0x04 trunk @4, 0x08 RL @12, 0x10 LL @4. `16` = a segment failed (mask @4).
+**Impedances are obfuscated, not encrypted:** `Bh25DecodeImpedance` (x86_64 lib, 30 instructions) = no key:
+`a = n3n1, b = n5, c = n6n4n2n0 (nibbles) → Ω×10 = ((c − a·b) ^ a) & 0xFFFF`. The demo's vectors decode to
+arms 295–423 Ω, legs 219–336 Ω, trunk 1–23 Ω, Z100/Z20 0.88–0.92 — the P1's body, so the reading goes through
+`ScaleModel` / WLA25 / readiness / channel fat unchanged. Test: `ScaleSim.lefu()` (decode of the vendor vectors,
+round trip with the vendor's encoder, time command, a whole weigh-in, a failed segment → weight only).
+
+**Their algorithm (assessment).** `PPCalculateKit` → `CalculateHelper8` → BestHealth's native `BhBody270`
+("270" = the InBody 270 sheet: same outputs, down to InBody's Korean exercise list — gateball, oriental fencing,
+taekwondo). Inputs: sex, age, height, weight, the ten impedances (+ optional last ten for smoothing,
+`CalculateHelper8Smooth`). Outputs: fat / water / protein / mineral / bone / cell mass / ICW / ECW / FFM / muscle /
+skeletal muscle / subcutaneous fat, the 5 segments' fat and muscle (kg, %, level), 6 balance levels (arms, legs,
+arm–leg for muscle and fat), visceral level, BMI, obesity, BMR, DCI (the screenshot's "Recommended calorie
+intake"), body age, body type, body score, SMI, **WHR (estimated from Z, not measured)**, ideal / target weight and
+the three control values, kcal for 18 activities; every value with its normal range. Closed: the JNI checks a
+`secret` bound to the app's package (Lefu issues it by e-mail), so it cannot ship in XEMS. It measures nothing the
+P1 does not: the same ten impedances are the whole input. What XEMS already has: WLA25 + Sun 2003 fat, Janssen
+skeletal muscle, segments, ECW/ICW, visceral, BMR, body age, Kalman smoothing, readiness from ρ, fat per suit channel.
+What it has that we do not show: balance levels, protein / mineral / cell mass, body score, the control targets as
+three numbers, kcal per sport. Running it offline with a faked package was refused in the session (policy), so the
+numeric comparison is done the clean way: **one weigh-in → our page and Unique Health's report of the same
+standing** (the `scale` log keeps the raw impedances) → calibrate where they differ.
+**Next:** a weigh-in on the PS577 with the tablet (Unique Health closed) → `scale` log (`rx L …`, `L result …`).
+
+### BH270 read statically — what was taken, what was left (1.1.619-ai)
+The bh2 lib (x86_64, Ghidra, constants from the binary) gives the whole model, no execution needed:
+- **Calibration** `z_trim_leFu_CF577` (product 1): 5 segments → 6 hand/foot paths (`Impedance5To6`), × 12 factors
+  0.90–0.94 (20 kHz paths 0–5, 100 kHz 6–11), back (`Impedance6To5`). Taken: `ScaleLefu.trim`. The PS577 may be
+  product 5 (`CF577_2`, bh5) — its factors differ by ≤ 2 % per path; not verified.
+- **Core** = one TBW regression (no sex, no age): trunk re-weighted `0.4·Zt + 48 + 0.006·ΣZarms + 0.012·ΣZlegs`
+  (0.1 Ω), then `542.736 − 6.152·H + 0.246·W10 + H²·(−3350/Zt20 + 8560/Zt100 − 35040/ΣA20 − 822210/ΣL20 +
+  266460/ΣA100 + 807250/ΣL100 + 201.221) − 0.445·BMI10`, clamp 25–72.5 % W; FFM = TBW/0.733 (≤ 0.97 W).
+  Taken: `ScaleLefu.tbw` / `fatPct`, float in the vendor's order (matches a separate float32 port to 0.1 kg).
+  **Use:** for `lf` readings `ScaleModel.fatPct` = mean(Sun 2003, BH270) for both sexes — BH270 replaces WLA25
+  (iComon's equation for the P1 electrodes). Kalman, Janssen, the WLA25 chain from the smoothed fat stay.
+- **Everything else is a fixed fraction**, so left: ICW = 0.631·TBW − 1.33, ECW = 0.369·TBW + 1.33 (no ρ —
+  our readiness from ρ carries real information, theirs none); protein 0.275·TBW − 1.36; mineral = W − TBW − fat −
+  protein; bone 0.812·mineral − 0.24; cell mass 0.905·TBW; SMM linear in FFM; BMR Katch–McArdle (same as ours);
+  visceral = linear in Zt, PBF, W; WHR = 1.129 + 0.206·BMI10 + 0.158·Zt100 (a guess from BMI, not shown);
+  segment fat = linear in total fat split L/R by Z100 (ours is per segment).
+- **Added to our page** (the parameters that carry information): limb muscle index (ALMI, kg/m², EWGSOP2
+  sarcopenia cut-off 7.0 / 5.5, tile `almi` under "Мускулатура"), heart rate through the PS577's handles
+  (frame 11 bits 6–7, stored `hr`, tile "Пулс на кантара"; standing, so **not** fed into physical age).
+  Stored: `lf` = calibration product (1 / 5; 0 = not Lefu), `hr`.
+
+### Lefu without disturbing the other scales (1.1.620-ai)
+- **Calibration from the advert**, as Lefu's `DeviceFilterHelper` (Torre): the manufacturer data's last byte, bits
+  4–3: `00` → product 1 (`z_trim_leFu_CF577`, calcType 4 → `CalculateHelper8_172` → bh2), `01` → product 5
+  (`CF577_2`, calcType 12 → `CalculateHelper8` → bh5). bh5 was decompiled too: the same equation and the same
+  trim tables, so only the table differs. `ScaleLefu.variant` → `ScaleLink.lefuVariant` by MAC → `Reader.product`;
+  saved with the scale (`ScaleStore.setKind(…, 'L', product)`) for a reconnect without a fresh advert.
+- **Gen L only on proof:** FFF0 with FFF1 + FFF2 + FFF3 **and** a Lefu model name (advert name when the GATT
+  cache has none) or the saved scale already known as `L`. A generic "scale" name no longer decides; a Senssun
+  name always stays Senssun. The XS advert check does not decide either: Lefu's advert carries the MAC at the
+  same offset as Senssun's XS one, so a PS577 would otherwise look like an XS.
+- **Generic names removed** from `ScaleLefu.looksLike` (SmartScale, Body Pro, Balance Pro, Bio Ultra, OnPoint, OMVI,
+  NJ001, OA Grip): they pulled foreign devices into a connect attempt (the scan stops while it runs).
+- **Saved Senssun without a name:** the saved MAC returned before the XS advert was read, so `xs` was empty — now
+  read first; with `kind` saved the next connect takes the same branch.
+- **Handshake (1.1.621-ai)** — owner: "it sees it, connects maybe, but does not get through"; the unit is a
+  Webber med PS577, series 052026 (May 2026). Lefu's newer units ask for a BLE handshake: advert manufacturer data,
+  last byte bit 5 (`DeviceFilterHelper.deviceAuthState`); a unit left without it ignores the app. Read from the SDK
+  (obfuscated `g`, `G`, `a`, `f0`): key = MD5(MAC upper, no colons) hex → AES-128-CBC, PKCS7, IV sixteen ASCII "2",
+  cipher text as hex of its Base64. On FFF2: app `C0` (random 15-char token) → unit `C1` (its token) → app `C2`
+  ("mine_its") → unit `C3 01 00 01 00` = accepted. Packets: head, count, index, total bytes, ≤ 15 bytes, XOR.
+  Order here (1.1.621, changed in 1.1.623 — see below): notifications → MTU 247 → handshake (when the advert asks or says nothing;
+  6 s without an answer → go on) → time + start. `ScaleLefu.Auth`, tested against a simulated unit in scale-sim.
+  Also a hand-picked unit without a model name is Lefu by its GATT properties (FFF1 and FFF2 write + notify, FFF3
+  notify; Senssun's FFF1 is notify-only).
+- **C0 lost its second packet (1.1.622-ai)** — the first real log with the handshake: C0 sent (2 packets), no C1, the
+  unit hangs up ~4 s after connect, every time. Cause: `pump()` ran AUTH inline, the nested `pump()` started packet 1,
+  and the outer loop then wrote packet 2 while the first was in flight (dropped) → half a C0. The loop now re-checks
+  `busy` each round; a non-zero GATT op status is logged (`op status N`). **Next:** `L auth: the unit answered (C1)` /
+  `accepted (C3)` in the log; if C1 still never comes, the key / packet format is what to check.
+- **SDK order (1.1.623-ai)** — read from `ppbluetoothkit` 4.6.29 (`TorreDelegate$targetF2$1`): CCCDs F1 (+ a read of F1), F2,
+  F3; then, when the unit needs auth, **C0 at once and the MTU only after C3** (`onAuthResult` → `requestMtu`); no auth →
+  MTU first. Ours matches now (before: MTU, then C0). Not done, by the SDK's flow optional: the F1 read, the current user
+  on the unit (`F2 050306 …` + user id, end `050107`, 8-electrode only) and `deviceBindStatus` (`1C0201..`). If after
+  `accepted (C3)` the unit still sends no weight, the user step is next. **Guest / new client:** the scale page opens
+  only from a client row (`ClientRow` / `ReportBridge`, keyed by `TrainUser.id`); a guest (`AutoSession.isGuest()`,
+  `userId 0`) has no row, so no scale path from the training. **Since 1.1.677-ai: Потребители → "⚖ Гост"** (`GuestWeigh`,
+  id −8): sex, age, height, goal → the scale page → on close "Анализът за клиента": the detailed page (`ScaleShare.page`)
+  + the numbers (`ScaleUploader.item`) → `POST /v1/guest/report` → a QR (`QrCode`, own encoder) of `/g/<id>` (30 days),
+  the page with "Създай безплатен профил" into the studio on XB-Studio (`studio.html?s=…&g=<id>`, data: `GET /v1/guest/<id>`).
+  The weigh-in is wiped from the tablet when the sheet closes.
+- **First working weigh-in (1.1.625-ai, owner's log 2026-12-02 20:47):** handshake `C1` → `C2` → `C3 01 00 01 00` accepted,
+  then the unit streams FFF3 by itself after `24 00`. **The weight frame is type `01`** (`01 0d s s2 kg_lo kg_hi … hr@7`),
+  not `11` — the reader ignored it, so no result. State bits as documented (s: `05` settled, `15` impedance measuring,
+  `25` done, `65` / `a5` heart rate measuring / done, s2 `80` complete). Impedances `02 12 …` decode right (same values as
+  the plain `03 0c 1f 01|03 …` frames, which are kept as a cross-check: right arm 250 Ω, trunk 12.6 Ω, legs ~225 Ω at
+  20 kHz). Test: `ScaleSim.lefuReal()` with the real frames.
+- **Weigh-in read back from the unit's memory (1.1.629-ai, owner's log 2026-12-03 01:34):** "it shows weight
+  only though the scale measured everything". The unit measured (state `15` → `25`, then `05 01 01` = "a new record
+  in the history") but sent **no impedance frame live**; and the evening before it sent the same ten impedances to
+  the 0.1 Ω four times in 30 min (20:48–21:19) — the Unique Health weigh-in of 20:05 replayed, not a measurement.
+  The unit files each weigh-in under the user it recognised (the one Unique Health made). Now, when "complete"
+  arrives without all five segments, or with exactly the impedances last accepted from this unit (`lz<MAC>` in the
+  scale prefs), `ScaleLink` reads the weigh-in back as Lefu's SDK does (`ScaleLefu.Pull`): users `05 02 05 00` →
+  per user `02 03 07 40 00`, the 64-byte id, `02 01 08`, `02 01 09` → `00 seq …` batches → `02 .. 0A st` (answered
+  `02 02 0A 00`); a record = time u32 · kg×100 · hr · kind 00 · ten encoded u32 (RA, LA, trunk, RL, LL × 20/100 kHz).
+  Only the newest complete record within 15 min of now (UTC or local-as-UTC) and 1.5 kg of the live weight counts;
+  none → weight only, said in the log (`L memory: … → none`). 15 s cap. Test: `ScaleSim.lefuMemory()`. If the log
+  shows `0 user(s)`, the unit keeps guest weigh-ins without segments — then the next step is our own user on the
+  unit (`syncUserInfo`).
+- **Owner's verdict on 1.1.629 + speed (1.1.630-ai, 2026-12-03):** the missing impedances were the unit itself
+  (Unique Health got none either; a restart fixed it). The memory read stays: it only runs when "complete" comes
+  without segments or with a replay, so a normal weigh-in loses no time. **Speed:** every logged weigh-in idled
+  exactly 26 s between "settled" (`05`) and "measuring" (`15`) — a fixed time-out, not the person. Lefu's SDK tells
+  the unit who stands on it before measuring (`confirmCurrentUser`); now ours does too, as the guest (the SDK's
+  `normalMemberId`, 64 zero bytes): `05 03 06 40 00` → `05 .. 06 00` → `00 00 id[64]` + `05 01 07` → `05 .. 07 st`,
+  then `24 00`; no answer in 3 s → measuring as before. Log lines `L user: …`; the gap 05 → 15 in the next log
+  tells whether the wait is gone.
+- **Healthy weight (1.1.630-ai, owner: "+2.6 kg fat for me at 13.8 %"):** `ScaleDetail.control` aimed every body
+  at the **middle** of the healthy fat range (16.5 % for a man of 40–59), so a lean, healthy body was told to gain
+  fat. Now `fatAim`: inside the range the fat % stays as it is (gap 0 → "в норма"), below it only up to the lower
+  edge, above it down to the middle as before. Test `ScaleSim.healthyAim()`.
+- **Norms against THIS body, not a BMI-22 body (1.1.632-ai).** Owner (♂ 40, 175 cm, 82 kg, 14 % fat, visceral 3):
+  "weight 122 % of a 67 kg standard" and "trunk fat 157 % — elevated". Both came from the vendors' reference body
+  (BMI 22 weight, 15 % fat, trunk share ~43 %), which puts every muscular man over the norm.
+  - `stdWeightOf` = own lean mass (≥ FFMI floor) / (1 − middle of Gallagher's healthy fat range); "Тегло спрямо
+    стандарта" = weight / it, bands = Gallagher's fat edges in the same terms (`obesityEdges`), status = bar sector
+    (no more red bar + "Норма"). BMI 22 kept in the sub-line; weight-only readings fall back to it.
+  - `zones(m, male, age, h)`: zone fat against this body's healthy fat (superseded in 1.1.633, see below).
+    Owner: trunk 83–105 %, weight 101 %.
+- **Every value on one physiological logic (1.1.633-ai).** Owner: "fix the zone muscle norm; no strange cases for
+  other ages and sexes — everything with medical logic". `ScaleSim.population()` runs 14 bodies (♂/♀, 22–80 y,
+  average, athlete, runner, thin, obese, sarcopenic) scaled from a real PS577 weigh-in through the whole chain
+  and checks the rules between the values: normal body fat ⇒ no zone fat high and weight vs standard not high;
+  high fat ⇒ trunk and weight show it; normal lean ⇒ no zone muscle low; low lean ⇒ ≥ 3 zones low, none
+  excellent; skeletal / protein / bone follow the muscle; water normal; every tile's bar = its status.
+  - **Muscle** (whole body and zones): `ScaleInsight.leanStd` = young median FFMI (♂ 18.9 / ♀ 15.4, Schutz 2002)
+    × h² + ¼ of the weight above that body at young mid fat (Webster 1984: excess weight ≈ ¾ fat, ¼ lean).
+    `leanRatio` = FFM ÷ it; low under FFMI floor ÷ median (`musLowEdge` ≈ 90 %), excellent above its mirror
+    (≈ 110 %). Judged against young adults at any age (EWGSOP2). Zones: (zone's share of the segments' muscle ÷
+    the share the vendor's own segment standards give at the reference body) × leanRatio (`muscleOfNormal`);
+    arms 10 points wider below. Was: FFMI alone ("excellent muscle" for a 115 kg obese man) and the vendors'
+    BMI-22 regressions.
+  - **Skeletal %, protein, bone** are fixed shares of the FFM (`ScaleBody.chain`: water 0.733, protein 0.2, bone
+    0.067 × lean) — as % of the weight they only fall with fat ("low skeletal, low water" beside "excellent
+    muscle"). Their status = the muscle's; their bars use `rel()` (the value placed at its % of the standard).
+  - **Water**: judged as TBW / FFM (73 %, 70–76 % — Wang 1999), not % of the weight.
+  - **Zone fat** (replaces the share × ratio of 1.1.632): the estimator gives each zone c·(body fat) + g(zone
+    impedance) with c the same for both sexes (trunk .5525, arm .0812, leg .1354). So the zone's standard is what
+    it holds at the body's healthy middle of fat, the band what it holds at Gallagher's edges — a zone is never
+    high while the body's fat is normal (the scale cannot place fat finer). `Zone.fatShare` (vs the estimator's
+    base split) still tells where the fat sits. DXA's female split (trunk 45 %) against an estimator that always
+    puts ≈ 56 % in the trunk read every woman's trunk "high".
+  - The fat layer / radar / card (`ofNormal(m, male, age, h)[1]`) now show the same zone fat %, not the local
+    fat % against a fixed 15 / 25.
+- **The log on the server (1.1.621-ai):** a scale page that closes after a link without a result (or any Lefu link)
+  sends the scale's log to `POST /v1/devlog` (`ScaleLogSend`, kind `scale`) → D1 `device_log`, 14 days. Live after
+  the server deploys (merge to main).
+- **Unique Health's extra values, our way (1.1.626-ai)** — owner: "take every value the native app computes, add it
+  to ours, judge their algorithm". `PPBodyFatModel` lists ~60 fields; BH270 has **one** measured quantity (TBW
+  from the ten impedances) and fixed fractions for the rest (ECW 0.369·TBW, protein 0.275·TBW, cell mass 0.905·TBW,
+  WHR from BMI…), so their extra numbers add no information on their own. Already ours: fat / water / protein /
+  bone / muscle / skeletal / subcutaneous / visceral / BMR / body age / BMI / FFM / segments / control / ALMI (=
+  their SMI) / heart rate / body type. Added (`ScaleDetail`, tiles + rows, every two-frequency scale, not only Lefu):
+  **Извънклетъчна вода** `ecwPct` — ECW/TBW from the four limbs' ρ (Hanai: ∝ (Z100/Z20)^(2/3)), anchored 38 % at
+  ρ 0.88 (`ScaleModel.RHO`), InBody normal 36–39 %; sub-line ECW / ICW kg and **cell mass** (ICW + protein, InBody's
+  definition); one-frequency (`f1`) → none. **Мускулен баланс** — the worst of arms L/R, legs L/R, arms vs legs (%
+  of their norms): < 5 balanced, 5–10 slight, > 10 uneven. **Дневни калории** — BMR × 1.55 (FAO/WHO PAL).
+  **Степен на затлъстяване** — W / standard weight (BMI 22 / 21); over 110 % with normal fat = muscle, shown as
+  normal, not red. **Оценка на тялото** — InBody's rule on our control values: 80 − kg fat over healthy − kg lean
+  missing + kg lean over the floor (≤ 20). Not taken: WHR (BH270 guesses it from BMI and Zt — no waist is
+  measured), kcal per sport (Korean list, MET × weight adds nothing to the page), mineral (in the composition bar),
+  segment fat/muscle levels (our zones already). scale-sim: ECW rises with ρ, absent on one frequency, the athletic
+  owner's 121 % is not an alarm.
+- **Unique Health's sheet of the same standing** (owner, 02.12.2026 20:05, male 40, 175 cm, 81.85 kg): TBW 55 kg
+  (67 % of weight), FFM 75.1, fat 11.1 % / 9.1 kg, protein 14.9, minerals 5.2, ECW 20.1 / ICW 34.9 (ECW/TBW 36.5 %),
+  cell mass 49.5, SMM 43.6 kg (53 % of weight), BMR 1992, obesity 121 %, ideal 67.4, standard 88.3, weight / fat
+  control +6.5 / +6.5, body age 43, score 103, kcal 2589, WHR 0.8. Read against their code:
+  - **Fat is cosmetically raised:** `CalculateHelper8.filterFat` adds 3–8 points to any fat under 10 % (≥ 6 → +3,
+    5–6 → +4 … < 1 → +8). Raw BH270 here = 1 − 75.1/81.85 = 8.2 % → shown 11.1 %; hence FFM + fat = 84.2 ≠ 81.85.
+    It is also non-monotonic (raw 9.9 → 12.9 shown, raw 10.0 → 10.0). XEMS uses the raw BH270 (via TBW), never the
+    filter.
+  - **TBW 67 % of weight / SMM 53 %** sit at the edge of human data (Janssen's MRI men ≈ 30–45 % SMM); the one
+    regression drives every value after it (BMR = Katch–McArdle 370 + 21.6·75.1 = 1992, exact; standard weight =
+    FFM / 0.85 = 88.3, so "fat control +6.5 kg" advises gaining fat). Ours blends it with Sun 2003 for this reason.
+  - **Body age 43** = `CalculateUtil.calcuteBodyAge(BMI, age)` — from BMI only, so the athletic owner reads older;
+    ours is from muscle, fat and resting HR. **Score 103** is not capped; ours is 0–100. **kcal** = BMR × 1.3; ours
+    × 1.55 (EMS clients train). **Obesity 121 % and ideal 67.4 kg** match ours exactly (`ScaleSim` checks).
+  - The bh2 fixed fractions above (ICW 0.631·TBW − 1.33, protein 0.275·TBW − 1.36) do not reproduce bh5's sheet
+    (34.9 / 14.9 vs 33.4 / 13.8): product 5's coefficients differ; only TBW is ported, so nothing of ours depends on them.
+  - **Open:** the raw impedances of that standing from our `scale` log (`L result … z20 … z100`) → `ScaleLefu.tbw`
+    must give 55.0 kg; that proves the BH270 port and the CF577_2 trim.
+- **Owner's review of the page (1.1.627-ai)** on the real PS577 capture (81.85 kg, `ScaleSim.lefuReal`):
+  - **Reading checked:** BH270 TBW from our decode = 55.1 kg vs Unique Health 55.0; limbs' ρ 0.87–0.89 (normal).
+    The trunk reads ρ 0.49 (6.2 / 12.6 Ω) — the PS577's trunk path at 100 kHz is low, which is why BH270 rebuilds the
+    trunk from the limbs; our ECW uses the limbs only, readiness compares the trunk to the client's own baseline.
+  - **"Fat on the arms" was the colours, not the formula:** zone fat (WLA25) = trunk 6.4 kg 150 %, arms 0.4 kg
+    65–68 %, legs 1.9 kg 113 % — the trunk carries the excess. But the status band was 80–160 % = standard and
+    < 80 % = "low" (amber), so the fat figure painted the lean arms amber and the trunk teal. Now < 80 % = good
+    (green), 80–120 standard, 120–160 elevated (orange), > 160 high (red); the zone bar edges the same.
+  - **No "overweight / obesity" with normal fat:** BMI ≥ 25 with fat in or under its band = standard ("over 25 by
+    muscle"); "Степен на затлъстяване" renamed **"Тегло спрямо стандарта"** (normal when fat is); the BMI bar's
+    upper sectors "висок / много висок ИТМ" instead of "наднормено / затлъстяване".
+  - **Intracellular water** tile (% of TBW, InBody 61–64 %, more is better; kg in the sub-line) and row.
+- **Explanations per value (1.1.628-ai, `ScaleExplain`)** — owner: the ⓘ texts were general and poor; each value
+  should say what ITS number means, why it may be so and what moves with it, for a wide audience. Tapping a tile
+  (`ScaleAnalysis.focusMetric`) and the shared page (`ScaleShare`) now add blocks under the general line:
+  **Вашата стойност** (the number in words, against the client's own norm), **Защо може да е така** (likely causes
+  from the other values), **Свързано с** (what moves with it), **Какво помага**, **Промяна** (since the previous
+  weigh-in; < 7 days and ≥ 0.5 kg of fat / muscle → "this is water").
+  **Water** (total / ECW / ICW): the ECW share (≤ 36 hydrated muscular cells, 36–39 normal, 39–40 mild, > 40
+  retention) + where it sits against the client's baseline (`ScaleInsight.readiness`: Δρ ≥ 1.2 % per segment, legs'
+  Z20, weight): **legs only** → gravity (standing, sitting, heat; normal after 15:00), daily with visible ankle
+  swelling → doctor; **one zone** → local load (soreness 1–3 days), knock, sprain, local inflammation; **≥ 3 zones**
+  → salt / carbs, alcohol, little sleep, heat, cycle (women), a hard session 1–3 days ago, a starting infection;
+  **dried** (Z20 up / weight −2 %) → drink, sweat, alcohol, coffee. Inflammation is named as a cause of a raised
+  share but never diagnosed ("the scale only sees the water moved"); > 40 % on several morning weigh-ins without a
+  reason, visible swelling or breathlessness → doctor. Fat: the zone that carries most against its norm (trunk
+  over its share with normal total fat said as such). scale-sim: legs / whole body / one arm patterns, every value
+  has a text in bg and en.
+- No conflict with the suits (they advertise FFF0, but the scale takes a device only by name, FFB0, XS advert or the
+  saved MAC) nor with MASTOGO (needs FFF4 / FFF5). The link lives only while the scale page is open.
+
+## Test mode — hidden (1.1.634-ai, `ScaleTest`)
+Owner: "a hidden test mode where I mark the situation". **Long press on the big weight** of the scale page → on /
+off (prefs `xems_scale_test`, survives closing the page). While on:
+- every standing goes to the **test log**, never to the client's history / upload / card weight (a deliberately
+  disturbed reading would move the Kalman filter and the physiological limits). The status shows "🧪 Тест #N".
+- a record = the standing (`s`), every sweep's raw weight + z20 / z100 (`sw`), the merged reading, device
+  (`lefu5` / `icomon` / `single`), the scale's own fat %, our single-reading fat % (`fatRaw`), sex / age / height,
+  and the situation marked at that moment (`tags`): `pose` 0 arms down / 1 raised · `toilet` 0 before / 1 urine /
+  2 stool / 3 both · `clothes` 0 / 1 + `clothesKg` · `preWater` · `drinkMl` + `drinkMin` (minutes since the
+  "изпих" tap) · `thirsty` · `emsMin` (since "EMS току-що свърши") · `coldHands` / `coldFeet` · `note`.
+- "Изпрати" shares one file (header + one JSON per line) and posts it to `/v1/devlog` (kind "scale", text starts
+  `[scale-test]`, ≤ 55 000 chars a post). Up to 400 records are kept.
+- What it is for: per-condition shifts of the impedances (posture, water in the stomach vs absorbed, thirst,
+  bladder / bowel, clothes = weight only, after EMS, cold skin) → protocol rules, "not comparable" flags and the
+  state / trait split; repeated identical standings → the scale's precision and the least significant change.
+  Skin temperature lowers impedance as it rises — cold hands / feet are marked until handle sensors exist.
+
+## Guest with the scale (1.1.624-ai)
+A guest (AI intake, no row: `AutoSession.isGuest()`) has a **⚖ Кантар** chip at the end of the sex / age / height /
+weight line (`AiWizard.client`). It opens the scale page for a temporary client (`ai/AiGuestScale`: id −7, sex / age /
+height from the intake). The weigh-in lives under that id **for this session only**: `ScaleUploader.schedule` skips ids
+≤ 0 (nothing to the server), `ScaleScreen.cardWeight` writes no card, `ScaleStore.forget` wipes it when the intake
+opens and when it closes. When the page closes (`ScaleScreen.open(a, u, after)`) the measurement goes into the intake's
+input as for a client (`AutoSession.beginSetup`: weight, fat, channel fat, muscle, readiness) and the plan follows
+(`AiTrain.changed`). Not tested on the tablet; app-sim could not run in the cloud session.
 
 ## EMS use (1.1.286-ai)
 1. **Readiness → today's strength.** `ScaleInsight.readiness`: per segment Δρ = ρ / median(ρ of up to 8 earlier
@@ -316,6 +581,74 @@ itself, not a measured split.
 **Protocol is part of the measurement**: same time, before the session, ≥ 2 h after food, bladder empty, before
 training — what the pros enforce; the scale cannot tell a meal on the scale from fat.
 Step-ons agree when whole-body R ≤ 3 % and fat ≤ 1.5 points apart (was 2).
+
+## Body age = the age of a typical body like this (1.1.642-ai)
+Owner: "the body age is not computed right — the way it compares the data". Measured on the 1.1.301 formula
+(passport − 4 y × z against the own age group): a body typical of 45 read **27.6** at a passport of 25 and **64** at
+65 (it only followed the passport); obesity at 35 (FMI 13, median muscle) added **+1.9 y** (the peers' spread is wide
+and the peers are overweight); 4 y/SD was not from data; and the 2-year hold froze it near the passport.
+**Now** (`ScaleInsight.physicalAge`, `fatAge`, `muscleAge`, `heartAge`, `onCurve`): each part becomes years by how
+fast it changes with age, anchored at the passport's own median (a median body = its passport):
+- **fat** — the inverse of the median FMI curve (Imboden 2017), each decade's log-slope at least `FAT_RATE` 1.8 %/y
+  (the medians' average climb 25 → 55, both sexes); past the plateau (45–55+) and 75 at that rate;
+- **muscle** — ALMI against the passport's median at `MUSCLE_RATE` 1 %/y (longitudinal loss, Mitchell 2012,
+  Front Physiol 3:260); the cross-sectional medians fall only 0.1–0.3 %/y (survivors) and are not inverted;
+- **heart** — resting pulse z × 4 y (no age curve: it barely moves with age);
+- weights 0.4 / 0.4 / 0.2 (re-weighted to what was measured), then `15 · tanh(Δ / 15)` around the passport, ≥ 18.
+Held until it moves ≥ 1 year (`AGE_LSC`, was 2), never within 12 h. `VERSION` 7 → histories rebuilt.
+Sim: body typical of 45 → 35.4 at 25, 62.2 at 65 (fat plateaus after 55, so an older body is judged mostly by
+muscle); man 35, FMI 13 → 47.5; owner's P1 report → 24 (fat 23, muscle 24; Fitdays 29 from BMI, passport 31).
+The explanation (ⓘ) now lists the part ages: "По мазнините: … По мускулите: … По пулса: …".
+The vendor's `ScaleBody.bodyAge` (fat-% bands, stored `bage`) is kept only as the WLA25 replica; it is not shown.
+
+## Principles by sex, age and input (1.1.643-ai)
+Owner: "check every value — is any computed on a wrong principle, by sex, by age, by the input?" Found and fixed:
+1. **Visceral** — WLA25 feeds the grade with fat kg alone (no sex, no age): a woman 70 kg / 35 % read 10 "high", a
+   man 90 kg / 25 % 8 "normal". At the same total fat women carry ~½ the visceral fat of men (Lemieux 1993, CT),
+   after menopause ~½ again more (Toth 2000). `ScaleBody.visceralSex`: × 1 men, × 0.5 women ≤ 45 → × 0.75 at 55+
+   [D: the vendor grade taken as male-calibrated]. Sim: 70 kg / 35 % → man 10, woman 35 → 5, woman 60 → 7.
+2. **Water** — 0.733 × lean (Wang 1999), so its status ("hydration" = water / lean) was "normal" by construction,
+   and the summary's advice "hydration below normal" fired on % of the weight (= fat). Now the verdict is the
+   measured split: `ScaleInsight.waterNorm(m, …)` — a bar in water % banded so the value sits where its
+   extracellular share sits (36–39 % balanced, > 39 % retention / swelling; words `WATER_BG`); one frequency → no
+   verdict. Advice: "Повече вода извън клетките" only at ECW > 39 %.
+3. **Subcutaneous** — the vendor's fixed function of the fat % (≈ 0.72 ×) had its own sex-only bands (no age):
+   a man of 65 at 24 % read fat "normal", subcutaneous "high". Its status is now the fat's; the tile's bands are
+   the fat's Gallagher edges through the same function.
+4. **Fat norm** — Gallagher's 20–39 / 40–59 / 60–79 table jumped 3 points on the 40th / 60th birthday (and with it
+   the healthy weight, weight vs standard, zones, score). Now Gallagher's own equation
+   (64.5 − 848/BMI + 0.079·age − 16.4·sex + 0.05·sex·age + 39.0·sex/BMI) at BMI 18.5 / 25 / 30, age 20–79 —
+   the table to ±0.5 point, smooth.
+5. **Bone** — no BIA scale measures it (6.7 % of the lean): "Костна маса (оценка)", no bar, no verdict.
+6. **Under 18** — the adult norms (Gallagher 20+, Janssen 18+, WHO BMI, FFMI, EWGSOP2) do not apply: values only
+   (`ScaleInsight.adult`, `forAge`; no bars, no verdicts, no healthy-weight target, no body advice).
+7. **Men's fat** — the mean of Sun and WLA25, whose BMI term reads muscular men fatter: WLA25's weight ½ up to
+   FFMI 19 (by Sun's lean), fading to 0 at 21. Owner's vector unchanged (GEO makes Sun = WLA25 there).
+Correct as they were: Sun 2003 (sex), Janssen (sex, age), BMR / muscle from the lean, FFMI / FMI / ALMI by sex
+against young adults (EWGSOP2), healthy weight from the own lean, ECW, body type. `VERSION` 8 → histories rebuilt.
+
+## Each scale in its own terms; the known scale first (1.1.644-ai)
+Owner: "the calculations must take the scale and its frequencies into account — the Webber PS577 (Liora) and the
+P1 Lepulse are both two-frequency; and a tablet should listen for the scale it found before, not search all".
+- **PS577 → P1 terms** (`ScaleModel.harmonised`): every P1-calibrated part (GEO for Sun, the WLA25 chain, the ECW
+  anchor) read the PS577's native impedances. The owner on both (P1 02.10, 81.4 kg; PS577 02.12, 81.85 kg): limbs
+  Σ z20 939 / 970.6 Ω, Σ z100 805 / 854 Ω, trunk z20 17.3 / 12.6 Ω, and the PS577's trunk 100 kHz ρ 0.49 (no tissue).
+  Mapped per frequency (`LF_LIMB20`, `LF_LIMB100`, `LF_TRUNK20`), trunk z100 = trunk z20 × the P1's trunk ρ 0.9075.
+  BH270 keeps the native values. Result: owner P1 17.0 % / PS577 17.3 % (was 13.5 % — BH270 alone 8.2 %); ECW
+  37.3 / 37.3 %. [D] one person two months apart — refine with same-day pairs (hidden test mode).
+- **Vendor equations by one rule** (`ScaleModel.fatPct`): Sun 2003 is the base on every scale; WLA25 (P1 gen B) and
+  BH270 (PS577) have no sex term and a weight / BMI term → only for men, ½ up to FFMI 19, none from 21; women Sun
+  only. A scale's own fat computed with sex + age (P1 gen A, Senssun) stays averaged with Sun. One frequency: Sun.
+- **Kinds kept apart:** entries carry `dev` (`L` PS577 / Lefu, `1` one frequency, `I` P1); a change of kind restarts
+  the Kalman filter (an offset between scales is not a change of the body); readiness takes its baseline only
+  from the same kind (the P1 and the PS577 read limb ρ ~2 % apart); "Промяна" says when the previous weigh-in
+  was on another scale. `VERSION` 9.
+- **Known scales first** (`ScaleStore.known` / `remember`, `ScaleLink.startKnownScan`): every scale that gives a
+  result goes first in the tablet's list (≤ 4, with protocol and Lefu calibration). The page then listens for the
+  known scales only — a hardware scan filtered by address, so nothing else is even heard — for 20 s
+  (`KNOWN_ONLY_MS`), then searches wide; "Избери кантара" widens at once. A known scale connects at any signal and
+  keeps its protocol; an unknown one only from close (−70 dBm). An unknown protocol (gen X) is no longer saved.
+  The status line names it: "Готов за измерване · <name>".
 
 ## Owner's Fitdays report = test vector (1.1.288-ai)
 Lescale P1, 02.10.2026, male 31, 175 cm, 81.4 kg; Z20 / Z100 (Ω) trunk 17.3 / 15.7, LA 252.0 / 215.5, RA 234.0 /

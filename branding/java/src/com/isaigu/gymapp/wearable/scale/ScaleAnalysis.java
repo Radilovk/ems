@@ -89,7 +89,7 @@ final class ScaleAnalysis implements ScaleViews.OnSegment {
         }
         this.prev = p;
         this.ms = ScaleDetail.metrics(m, male, age, heightCm, bg);
-        this.zones = ScaleDetail.zones(m, male, heightCm);
+        this.zones = ScaleDetail.zones(m, male, age, heightCm);
     }
 
     static void open(Activity a, JSONArray hist, int at, boolean male, int age, int heightCm, String name) {
@@ -403,9 +403,27 @@ final class ScaleAnalysis implements ScaleViews.OnSegment {
         }
         fBar2Title.setVisibility(View.GONE);
         fBar2.setVisibility(View.GONE);
-        fWhat.setText(bg ? x.whatBg : x.whatEn);
+        fWhat.setText(explain(x));
         trend(x.key, -1, x.dir, x.unit, ScaleDetail.statusColor(x.status));
         XemsUi.enter(focus);
+    }
+
+    /** The general line, then what this very value means for this client (ScaleExplain), headings in bold. */
+    CharSequence explain(ScaleDetail.Metric x) {
+        android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(bg ? x.whatBg : x.whatEn);
+        try {
+            for (ScaleExplain.Block k : ScaleExplain.of(x.key, hist, at, male, age, heightCm, bg)) {
+                sb.append("\n\n");
+                int from = sb.length();
+                sb.append(k.head);
+                sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), from, sb.length(),
+                        android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                sb.append("\n").append(k.body);
+            }
+        } catch (Throwable t) {
+            com.isaigu.gymapp.widget.XemsGuard.report("ScaleAnalysis.explain", t);
+        }
+        return sb;
     }
 
     /** A zone: muscle and fat against their standard, left against right, its muscle through time. */
@@ -437,11 +455,11 @@ final class ScaleAnalysis implements ScaleViews.OnSegment {
         fBarTitle.setText(tr("МУСКУЛНА МАСА · % ОТ НОРМАТА", "MUSCLE MASS · % OF NORM"));
         fBarTitle.setVisibility(View.VISIBLE);
         fBar.setVisibility(View.VISIBLE);
-        fBar.set(ScaleDetail.zoneMuscleNorm(z.musPct, arm, bg));
+        fBar.set(ScaleDetail.zoneMuscleNorm(z, bg));
         fBar2Title.setText(tr("МАЗНИНИ · % ОТ НОРМАТА", "FAT · % OF NORM"));
         fBar2Title.setVisibility(View.VISIBLE);
         fBar2.setVisibility(View.VISIBLE);
-        fBar2.set(ScaleDetail.zoneFatNorm(z.fatPct, bg));
+        fBar2.set(ScaleDetail.zoneFatNorm(z, bg));
         String side = "";
         if (seg != ScaleProtocol.TRUNK) {
             int other = seg == ScaleProtocol.LEFT_ARM ? ScaleProtocol.RIGHT_ARM : seg == ScaleProtocol.RIGHT_ARM

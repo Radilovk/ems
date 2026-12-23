@@ -218,10 +218,10 @@ test('route: Lite only for plain commands; the coach thinks, more with health or
   assert.deepEqual([route('command').lite, route('command').think], [true, 'minimal']);
   const live = { session: 'RUNNING' };
   assert.deepEqual([route('coach', { text: 'колко минути остават', context: live }).lite,
-    route('coach', { text: 'колко минути остават', context: live }).think], [false, 'low']);
+    route('coach', { text: 'колко минути остават', context: live }).think], [false, 'minimal']);
   assert.equal(route('coach', { text: 'замая ми се', context: live }).think, 'medium');
   // 1.1.558: live, a "why" is answered on low (sooner); a symptom always thinks more; planning: both
-  assert.equal(route('coach', { text: 'защо 85 херца', context: live }).think, 'low');
+  assert.equal(route('coach', { text: 'защо 85 херца', context: live }).think, 'minimal');
   assert.equal(route('coach', { text: 'защо 85 херца', context: {} }).think, 'medium');
   assert.equal(route('coach', { text: 'нагласи я', context: { cond: ['knees'] } }).think, 'medium');
   assert.equal(route('coach', { text: 'нагласи я', context: {} }).think, 'low');
@@ -330,4 +330,16 @@ test('a plain live reply goes to the fast Flash; health keeps the newest one; a 
   urls.length = 0;
   await coach({ ...env, GEMINI_FAST_MODEL: 'gone-flash' }, { text: 'какво упражнение сега', context: ctx }, fake);
   assert.match(urls[urls.length - 1], /gemini-3.8-flash:generateContent/);
+});
+
+test('spoken: the reply is clean text for the synthesiser — no symbols, no markdown', async () => {
+  const { spoken, plainDialogue } = await import('../src/aicoach.js');
+  assert.equal(spoken('**Добре** (малко) по-леко: краката на 20 % и 40 Hz — готово'),
+    'Добре , малко , по-леко, краката на 20 процента и 40 херца, готово'.replace(/ ,/g, ','));
+  assert.equal(spoken('Силата е + 5 / 10'), 'Силата е плюс 5 или 10');
+  assert.equal(spoken('Паузата е 2 s.'), 'Паузата е 2 секунди.');
+  assert.equal(plainDialogue({ text: 'по-силно краката' }), false);
+  assert.equal(plainDialogue({ text: 'защо е така?' }), true);
+  assert.equal(plainDialogue({ text: 'горе', chat: [{ role: 'ai', q: { text: 'Къде?' } }] }), true);
+  assert.equal(plainDialogue({ text: 'малко ми е тежко днес някак си не знам' }), true);
 });

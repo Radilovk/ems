@@ -48,7 +48,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/apply-diag-logging.py` (83L, build:L149[BETA_MUSIC]) — Install MusicDiagLog smali and hook crash handler + application init.
 - `scripts/apply-double-impulse.py` (208L, build:L175) — The double impulse (2nd impulse / active pause) per mode: Основен, Кардио, Масаж — not Мускули.
 - `scripts/apply-edit-parameter-scroll.py` (68L, build:L93) — Make the impulse/parameter settings dialog scrollable on smaller tablet viewports.
-- `scripts/apply-exercise-assets.py` (111L, build:L125[BETA_MUSIC]) — Ship the exercise figures: branding/exercises/exercises.json → assets/xems/exercises.json, and the program pictures: br…
+- `scripts/apply-exercise-assets.py` (121L, build:L125[BETA_MUSIC]) — Ship the exercise figures: branding/exercises/exercises.json → assets/xems/exercises.json, and the program pictures: br…
 - `scripts/apply-form-theme.py` (96L, build:L59) — Fix dark-theme form fields: LineEditText underline + add-user layout text colors.
 - `scripts/apply-guide-tab.py` (283L, build:L98) — Replace the Video tab with a comprehensive styled EMS training and app guide.
 - `scripts/apply-hz-controls.py` (1119L, build:L63) — Hz indicator + shared slider/master controls for frequency during training.
@@ -95,7 +95,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/apply-ui-theme.py` (615L, build:L53) — Apply comprehensive UI theme across all app screens.
 - `scripts/apply-version.py` (56L, build:L48) — Stamp RELEASE_VERSION (versionName / versionCode) into build/decompiled/apktool.yml — its own step since 1.1.333 (it us…
 - `scripts/apply-voice-firmware.py` (32L, NOT-IN-BUILD) — Ship the voice module's firmware inside the APK: voice/xems-voice-sense-plus-ota.zip (sh scripts/voice/build-voice.sh) …
-- `scripts/apply-vr-bridge.py` (103L, build:L122[BETA_MUSIC]) — Quest 3 haptic bridge (wearable/vr, vr-bridge/): manifest permissions for the UDP receiver's Wi-Fi locks (WAKE_LOCK → l…
+- `scripts/apply-vr-bridge.py` (116L, build:L122[BETA_MUSIC]) — Quest 3 haptic bridge (wearable/vr, vr-bridge/): manifest permissions for the UDP receiver's Wi-Fi locks (WAKE_LOCK → l…
 - `scripts/apply-wearable-bridge.py` (503L, build:L120[BETA_MUSIC]) — Notify wearable sync: config modal + floating HR dial (interval-timer style).
 - `scripts/apply-wearable-permissions.py` (90L, build:L121[BETA_MUSIC]) — At MainActivity startup ask only for what the suit needs, in one request (wearable/XemsAccess) — the vendor's own stora…
 - `scripts/apply-xems-nav.py` (91L, build:L130[BETA_MUSIC]) — XEMS navigation (v1.1.64): page tabs → ☰ menu top-left, bottom bar → module tiles.
@@ -109,7 +109,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/ble-sim/snoop_decode.py` (306L) — Decode a Xiaomi Band 9/10 session (Bluetooth Classic / SPP) from an Android btsnoop_hci.log.
 - `scripts/ble-sim/spp_band.py` (391L) — Xiaomi Band 9/10 simulator over Bluetooth Classic (SPP) — written for the XEMS test, independent of the Java client. By…
 - `scripts/ble-sim/test_snoop_decode.py` (77L) — Offline test for snoop_decode.py: builds a btsnoop log (v2 auth + encrypted workout-like command, ACL split in two frag…
-- `scripts/bluetens/BluetensSim.java` (634L) — Offline test of the Bluetens module (no Android, no pad): the real BluetensShell talks to a simulated pad that answers …
+- `scripts/bluetens/BluetensSim.java` (853L) — Offline test of the Bluetens module (no Android, no pad): the real BluetensShell talks to a simulated pad that answers …
 - `scripts/bluetens/import-vendor.py` (137L) — Bluetens programs → branding/bluetens/programs.json (shipped as assets/xems/bluetens.json by apply-exercise-assets.py).
 - `scripts/bluetens/lok.py` (243L) — Bluetens .lok program format — parse, build, time estimate (reference for a future Java port).
 - `scripts/bluetens/run.sh` (17L) — Offline test of the Bluetens module: the real BluetensShell / BluetensLok / BluetensPrograms / BluetensProgram
@@ -120,11 +120,13 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/compile-bodytech-java.sh` (47L, build:L84[SKIP_JAVA_RECOMPILE]) — Compile the bodytech suit driver (com.isaigu.gymapp.bodytech: BtProto, BtSettings, BtTranslator, BtBridge)
 - `scripts/compile-channel-scale-java.sh` (57L, build:L82[SKIP_JAVA_RECOMPILE]) — Compile ChannelStrengthScale.java to smali (prebuilt fallback when SDK missing).
 - `scripts/compile-interval-timer-java.sh` (103L, build:L113[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile interval timer + block program classes from Java to smali.
-- `scripts/compile-music-sync-java.sh` (220L, build:L103[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile BETA music-sync classes from Java to smali (avoids hand-written branch bugs).
+- `scripts/compile-music-sync-java.sh` (222L, build:L103[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile BETA music-sync classes from Java to smali (avoids hand-written branch bugs).
 - `scripts/compile-softramp-java.sh` (44L, build:L83[SKIP_JAVA_RECOMPILE]) — Compile train/model/SoftRamp.java (the tablet-side ramp + the safety guard hook) to branding/smali/softramp/
-- `scripts/compile-wearable-java.sh` (318L, build:L118[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile the wearable bridge + band UI, the Smart Session and the automatic mode (ai package) from Java to smali.
-- `scripts/compile-xems-license-java.sh` (61L, build:L80[SKIP_JAVA_RECOMPILE]) — Compile XemsLicense*.java to branding/smali/widget/
+- `scripts/compile-wearable-java.sh` (347L, build:L118[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile the wearable bridge + band UI, the Smart Session and the automatic mode (ai package) from Java to smali.
+- `scripts/compile-xems-license-java.sh` (63L, build:L80[SKIP_JAVA_RECOMPILE]) — Compile XemsLicense*.java to branding/smali/widget/
 - `scripts/compile-xems-local-java.sh` (86L, build:L128[BETA_MUSIC,SKIP_JAVA_RECOMPILE]) — Compile XemsLocal*.java to branding/smali/widget/
+- `scripts/day-sim/DaySim.java` (102L) — wearable/DayCore: what is shown, the levels, and the easing (never harder, never a strength).
+- `scripts/day-sim/run.sh` (8L) — Offline test of wearable/DayCore ("Последните 48 часа": levels and the day's easing) on the JVM.
 - `scripts/design-apply.sh` (96L) — Sync studio → validate → apply train design → optional APK build
 - `scripts/design_config_schema.py` (116L) — Safe bounds and validation for branding/design-config.yaml.
 - `scripts/exercise-line-width.py` (208L) — Even line weight for the exercise figures. Some frames of the source drawings (mostly the middle one) are traced with m…
@@ -141,6 +143,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/fix-body-holes.py` (39L) — Close a gap in the body figures' art (branding/body/*-art.webp) that is not a real gap of the body: male_back had a tra…
 - `scripts/gen-body-figures.py` (54L) — The body figures of the Auto live board (ai/BodyHeatView): the report's anatomical art and channel maps (branding/repor…
 - `scripts/gen-card-art.py` (249L) — Client card figures from the illustrated art in branding/report/figures/.
+- `scripts/gen-deepwave-assets.py` (216L) — Deep Wave's assets (docs/xems-deep-wave.md) → branding/deepwave/, shipped by apply-exercise-assets.py to assets/xems/de…
 - `scripts/gen-exercise-library.py` (117L) — branding/exercises/library-src.json (all 302 exercises: names, steps, muscles, pattern) → library.json, the library the…
 - `scripts/gen-exercises.py` (97L) — branding/exercises/{programs,exercises}.json → ai/AutoTemplateData.java (the template data as plain Java, so the logic …
 - `scripts/gen-program-art.py` (152L) — Program pictures for the tablet (ai/ProgramArt): branding/programs/src/*.webp (full resolution, transparent) → branding…
@@ -173,7 +176,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/remove-ramp.py` (458L, build:L90) — Remove ramp UI and always send zero ramp bytes to the device.
 - `scripts/reorder-muscles.py` (84L, build:L49) — Reorder muscle group columns in train UI layouts (visual only, IDs unchanged).
 - `scripts/repo-map.py` (329L) — Token-cheap navigation for agents: generated repo map + per-file outline.
-- `scripts/scale-sim/ScaleSim.java` (1146L) — Offline test of the scale protocol and body composition against real captures published by the two MIT projects (sacoma…
+- `scripts/scale-sim/ScaleSim.java` (1853L) — Offline test of the scale protocol and body composition against real captures published by the two MIT projects (sacoma…
 - `scripts/scale-sim/run.sh` (14L) — Offline test of the body-composition scale (wearable/scale: protocol A + B, WLA25 body composition) on the JVM,
 - `scripts/serve-branding.sh` (15L) — Local web server for branding YAML maps and DEVELOPMENT.md reference.
 - `scripts/setup-android-toolchain.sh` (57L) — Java → smali toolchain without the Google Android SDK (cloud sessions: dl.google.com is blocked).
@@ -213,6 +216,12 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/voice-sim/run-vosk.sh` (13L) — "Тренер" by Vosk (offline, speaker-independent) — the same phrases as run-wake.sh. Needs espeak-ng, ffmpeg.
 - `scripts/voice-sim/run-wake.sh` (9L) — The tablet's wake word "тренер" (ai/WakeWord) on the JVM with espeak-ng speech. Needs espeak-ng, ffmpeg.
 - `scripts/voice-sim/run.py` (119L) — Offline test of the XEMS voice recogniser: Bulgarian commands spoken by espeak-ng, recorded as examples, then said agai…
+- `scripts/vr-cheer-sim/CheerSim.java` (101L) — The notes of a session, off-device: the ladder, the walking, the summary, the pace; the movement's MET.
+- `scripts/vr-cheer-sim/LinkSim.java` (131L) — The listener 1.5 ↔ the tablet over real UDP (loopback): a patched game's layer is paired first, the listener runs besid…
+- `scripts/vr-cheer-sim/hook/com/xems/bhspy/TestHook.java` (33L) — The sim's door into the package-private TabletLink.
+- `scripts/vr-cheer-sim/run.sh` (21L) — Encouraging notes in the headset + the trainer's hands on it, off-device (docs/xems-vr-cheer.md):
+- `scripts/vr-coach/fake_tablet.py` (108L) — Test only (scripts/vr-coach/run.sh): the XEMS tablet's side of the trainer's line, in Python — answers the game's CTRL …
+- `scripts/vr-coach/run.sh` (15L) — The trainer's line (docs/xems-vr-coach.md): the real game (vr-workout, headless, simulated player) against a fake
 - `scripts/vr-legs/VrLinkHarness.java` (20L) — Test only (scripts/vr-legs/run.sh): the phone side's real VrLink, sending a numbered pose every 20 ms for 4 s.
 - `scripts/vr-legs/cmu_legs.py` (122L) — CMU motion capture (mocap.cs.cmu.edu, free for any use) → what the VR legs see and what is true, per clip: the eyes (th…
 - `scripts/vr-legs/fake_game.py` (22L) — Test only: the VR game's side of the link, in Python — asks "XEMS-LEGS? <port>" like motion_link.gd and counts what
@@ -223,6 +232,8 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/vr-legs/legs_proto.py` (296L) — VR legs from two shin sensors (vr-workout/scripts/game/pad_legs.gd): the old model (hips under the head, thigh guessed)…
 - `scripts/vr-legs/pad_replay.py` (59L) — The VR game's leg recording (vr-workout/scripts/game/legs_log.gd) by its code: fetch, unpack, and look at what the game…
 - `scripts/vr-legs/run.sh` (27L) — The VR legs link, both ends for real where they can run (docs/xems-motion.md "VR legs"):
+- `scripts/vr-sound-sim/SoundSim.java` (144L) — The headset's sound -> the body, off-device (docs/xems-vr-sound.md): a synthetic track (kick on every beat, snare on 2 …
+- `scripts/vr-sound-sim/run.sh` (10L) — The headset's sound → the body, off-device: the listener's band analysis + the tablet's engine on a synthetic track.
 - `scripts/xbody/android/src/bg/xems/fleshka/BlockDev.java` (14L) — A disk as bytes: the SD card behind a USB reader (UsbDisk), an image file (FileDev), or either under an undo log.
 - `scripts/xbody/android/src/bg/xems/fleshka/CardUpdate.java` (163L) — The XBody unit's own SD card, updated from the phone: find its root partition (the ext one with /opt/xbody), put the mo…
 - `scripts/xbody/android/src/bg/xems/fleshka/Ext3.java` (812L) — Just enough ext2/3/4 to put the XEMS mod onto the XBody unit's own SD card from a phone — what build.py --img does with…
@@ -263,16 +274,17 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `AiCoach.java` (756L, compile:music-sync*,wearable) — The AI coach of the Smart Session (owner, 1.1.535 — docs/xems-ai-coach.md).
 - `AiCoachBar.java` (142L, compile:music-sync*,wearable) — The AI during the session (owner, 1.1.543 — docs/xems-ai-coach.md): one thin line above the dock, the training screen s…
 - `AiCoachUi.java` (645L, compile:music-sync*,wearable) — The AI coach on screen (owner, 1.1.535 — docs/xems-ai-coach.md).
-- `AiEnergy.java` (427L, compile:music-sync*,wearable) — Energy expenditure (kcal) — oxygen uptake, personalised with the user's data and the stimulation actually delivered to …
+- `AiEnergy.java` (448L, compile:music-sync*,wearable) — Energy expenditure (kcal) — oxygen uptake, personalised with the user's data and the stimulation actually delivered to …
 - `AiEngine.java` (1409L, compile:music-sync*,wearable) — XEMS Smart Session runtime (spec §5–§10).
 - `AiExercises.java` (335L, compile:music-sync*,wearable) — The exercises of a Smart Session (pure Java; the stations come from {@link AutoTemplates}).
+- `AiGuestScale.java` (101L, compile:music-sync*,wearable) — The scale for a guest (owner, 1.1.624: "Guest mode with the scale"): a person with no card and no row.
 - `AiHrFilter.java` (129L, compile:music-sync*,wearable) — §7 — realtime HR validation, EMA smoothing, stimulation-artifact rejection, c_valid.
 - `AiLive.java` (477L, compile:music-sync*,wearable) — The AI coach knows what runs now and says what the engine decided (owner, 1.1.564: "like a real trainer: the full data,…
 - `AiMapBoard.java` (295L, compile:music-sync*,wearable) — The AI's own workout on the training screen (owner, 1.1.547: "it came out as a small window with no buttons — no chat, …
-- `AiModel.java` (216L, compile:music-sync*,wearable) — XEMS Smart Session data model (docs/xems-smart-session-spec.md §1, §3, §4).
-- `AiPersonal.java` (302L, compile:music-sync*,wearable) — The client's own profile beyond sex / age / weight / fitness / goal: focus zones and state (the client form's "Зони за …
+- `AiModel.java` (219L, compile:music-sync*,wearable) — XEMS Smart Session data model (docs/xems-smart-session-spec.md §1, §3, §4).
+- `AiPersonal.java` (301L, compile:music-sync*,wearable) — The client's own profile beyond sex / age / weight / fitness / goal: focus zones and state (the client form's "Зони за …
 - `AiPlanner.java` (544L, compile:music-sync*,wearable) — §2.1, §3 (DERIVE) and §4, §6 (PLAN): deterministic plan from the session input.
-- `AiProfile.java` (303L, compile:music-sync*,wearable) — The client of a training slot as the AI session and the pulse module see them: sex, age and weight from the client reco…
+- `AiProfile.java` (315L, compile:music-sync*,wearable) — The client of a training slot as the AI session and the pulse module see them: sex, age and weight from the client reco…
 - `AiRamp.java` (70L, compile:music-sync*,wearable) — The soft rise / fall of the impulse (ms) for the tablet's own ramp (train.model.SoftRamp) — the only ramp: the suit ign…
 - `AiRestHr.java` (292L, compile:music-sync*,wearable) — §2 CALIB_REST_HR — resting HR, measured as long as its reliability needs: 10–45 s (median of the last stretch).
 - `AiScreening.java` (86L, compile:music-sync*,wearable) — §1.1, §1.2, G11 — input validation and pre-session questionnaire.
@@ -280,12 +292,12 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `AiSetupSheet.java` (80L, compile:music-sync*,wearable) — The AI training's preparation (owner, 1.1.543 — docs/xems-ai-coach.md): a temporary window over the training screen tha…
 - `AiSpeak.java` (152L, compile:music-sync*,wearable) — What the tablet says aloud — natural Bulgarian sentences, never symbols (owner, 1.1.551: "no colons, no needless signs …
 - `AiText.java` (181L, compile:music-sync*,wearable) — Bulgarian-first UI text for the Smart Session (English when the system language is not bg).
-- `AiTrain.java` (1682L, compile:music-sync*,wearable) — The AI training (owner, 1.1.537 — docs/xems-ai-coach.md): the automatic mode's ready programs, engine and limits, with …
-- `AiUi.java` (2121L, compile:music-sync*,wearable) — Smart Session UI: sidebar "AI" button → full-screen card with a 3-step setup (goal and client · plan · calibration; the…
+- `AiTrain.java` (1689L, compile:music-sync*,wearable) — The AI training (owner, 1.1.537 — docs/xems-ai-coach.md): the automatic mode's ready programs, engine and limits, with …
+- `AiUi.java` (2125L, compile:music-sync*,wearable) — Smart Session UI: sidebar "AI" button → full-screen card with a 3-step setup (goal and client · plan · calibration; the…
 - `AiViews.java` (318L, compile:music-sync*,wearable) — Canvas-drawn widgets for the Smart Session UI (no resources needed).
 - `AiVoiceCmd.java` (640L, compile:music-sync*,wearable) — Spoken commands during an AI training (owner, 1.1.539): "намали краката", "увеличи малко ръцете", "по-дълга пауза", "па…
 - `AiVoiceGate.java` (146L, compile:music-sync*,wearable) — What heard speech may cost an AI call (owner, 1.1.554: "extremely economical in requests and AI").
-- `AiWizard.java` (1000L, compile:music-sync*,wearable) — The AI training's preparation — ONE screen (owner, 1.1.544: "real use"; docs/xems-ai-coach.md).
+- `AiWizard.java` (1009L, compile:music-sync*,wearable) — The AI training's preparation — ONE screen (owner, 1.1.544: "real use"; docs/xems-ai-coach.md).
 - `AiWorkout.java` (252L, compile:music-sync*,wearable) — The AI's own workout (owner, 1.1.538 — docs/xems-ai-coach.md): not a template — the model writes the exercises (dumbbel…
 - `AutoBeep.java` (149L, compile:music-sync*,wearable) — The start signal of an automatic session (owner, 1.1.270): every start waits 3 s — three short beeps, one per second, a…
 - `AutoBoard.java` (253L, compile:music-sync*,wearable) — The Auto live board built into the training screen (owner, 1.1.278): while an automatic session runs, the training list…
@@ -297,13 +309,13 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `AutoHistory.java` (197L, compile:music-sync*,wearable) — How many sessions a client has had and when the last active one was — for the adaptation and recovery limits of the aut…
 - `AutoLimits.java` (188L, compile:music-sync*,wearable) — Hard limits of the automatic mode (spec §4.1 L1–L10, §4.2 windows).
 - `AutoLook.java` (445L, compile:music-sync*,wearable) — The training screen while automatic mode owns the suits (calibration and the run): every train row loses the controls t…
-- `AutoModel.java` (323L, compile:music-sync*,wearable) — Automatic mode data model (docs/xems-auto-mode-spec.md): the wizard's answers, one device cycle (step), a phase with it…
+- `AutoModel.java` (326L, compile:music-sync*,wearable) — Automatic mode data model (docs/xems-auto-mode-spec.md): the wizard's answers, one device cycle (step), a phase with it…
 - `AutoPlanner.java` (324L, compile:music-sync*,wearable) — Program + client → plan with its hard limits (spec §3 modifiers, §3.3 strength envelope, §3.4 dose, §5 zones).
-- `AutoSession.java` (2647L, compile:music-sync*,wearable) — Android side of the automatic mode: owns the {@link AutoEngine}, writes each cycle to every participant row with that r…
+- `AutoSession.java` (2651L, compile:music-sync*,wearable) — Android side of the automatic mode: owns the {@link AutoEngine}, writes each cycle to every participant row with that r…
 - `AutoTemplateData.java` (115L, compile:music-sync*,wearable) — GENERATED by scripts/gen-exercises.py from branding/exercises/*.json — do not edit.
 - `AutoTemplates.java` (529L, compile:music-sync*,wearable) — The exercises of an automatic session (pure Java; data in {@link AutoTemplateData}, from branding/exercises/).
-- `AutoUi.java` (2321L, compile:music-sync*,wearable) — Automatic mode UI (docs/xems-auto-mode-spec.md §2): the "Авто" tile opens a sheet with three short steps — program · cl…
-- `AutoViews.java` (1206L, compile:music-sync*,wearable) — The drawn parts of the Auto live board (docs/xems-auto-mode-spec.md §12): the set ring around the exercise, the body he…
+- `AutoUi.java` (2325L, compile:music-sync*,wearable) — Automatic mode UI (docs/xems-auto-mode-spec.md §2): the "Авто" tile opens a sheet with three short steps — program · cl…
+- `AutoViews.java` (1379L, compile:music-sync*,wearable) — The drawn parts of the Auto live board (docs/xems-auto-mode-spec.md §12): the set ring around the exercise, the body he…
 - `CloudEar.java` (157L, compile:music-sync*,wearable) — The cloud ear (owner, 1.1.592: "the wake phrase must work the first time; on Huawei nothing listens"): the second stage…
 - `CloudVoice.java` (446L, compile:music-sync*,wearable) — The coach's voice (owner, 1.1.559: "least delay, a good voice, free"): Microsoft's neural Bulgarian voice through our s…
 - `EarEnd.java` (79L, compile:music-sync*,wearable) — When a listening of the cloud ear is over (1.1.596): the end of speech, seen in the listening's own audio, every 100 ms.
@@ -312,7 +324,8 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `ExerciseFigure.java` (308L, compile:music-sync*,wearable) — An exercise figure that moves with the impulse: the frames of the exercise (assets/xems/exercises.json, from branding/e…
 - `ExerciseLibrary.java` (388L, compile:music-sync*,wearable) — The exercise library on the tablet: all 302 exercises (assets/xems/library.json — names, steps, muscles, position, cost…
 - `FloatCard.java` (255L, compile:music-sync*,wearable) — A floating card (the exercise card of Auto and of a map run) the trainer moves and sizes with the fingers: one finger d…
-- `FocusBoard.java` (3288L, compile:music-sync*,wearable) — Training screen, focus layout (owner, 1.1.412 — the BodyTech mock-ups): one client fills the place of the rows.
+- `FocusBoard.java` (3381L, compile:music-sync*,wearable) — Training screen, focus layout (owner, 1.1.412 — the BodyTech mock-ups): one client fills the place of the rows.
+- `FocusClients.java` (383L, compile:music-sync*,wearable) — The focus board's client menu (owner, 1.1.636): ▾ beside the client's name opens it under the chip — another client on …
 - `ImpulseGlyph.java` (132L, compile:music-sync*,wearable) — The impulse symbols, drawn as vector paths (no font glyphs, crisp at any size): frequency = a sharp wave, time = a cloc…
 - `ImpulseMapView.java` (579L, compile:music-sync*,wearable) — The impulse map as a line: blocks side by side, width = time, colour = frequency (blue low → cyan → green → amber → mag…
 - `Kws.java` (455L, compile:music-sync*,wearable) — The trainer's own "тренер" (owner, 1.1.598: "train the model on my voice, on the tablet, no servers"): a small neural k…
@@ -342,18 +355,26 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `BtAus.java` (353L, compile:music-sync*) — "Модулация" (owner, 1.1.372 / 1.1.375): the passive procedures of a bodytech suit — the templates, their phases and the…
 - `BtAusRun.java` (278L, compile:music-sync*) — Runs one "Модулация" procedure ({@link BtAus}) on a bodytech suit, phase after phase: every {@link #TICK_MS} it works o…
 - `BtAusScreen.java` (635L, compile:music-sync*) — "Модулация" (owner, 1.1.372; was "Австралийски ток"): one passive procedure of the 1–2 kHz current (atrophy, passive li…
+- `BtAusTest.java` (510L, compile:music-sync*) — Aussie test on a bodytech suit for the face (owner, 2026-12-06 — docs/xems-bodytech.md, "Aussie face test"): the simple…
 - `BtBeep.java` (106L, compile:music-sync*) — Sound signals of a bodytech suit, from the tablet (owner; 1.1.360 scheme): start = one long HIGH tone, pause = one long…
-- `BtBridge.java` (921L, compile:music-sync*) — A bodytech suit (EMSFIT 5.1 hardware, service FE50) driven from the stock XEMS training row.
+- `BtBridge.java` (1072L, compile:music-sync*) — A bodytech suit (EMSFIT 5.1 hardware, service FE50) driven from the stock XEMS training row.
 - `BtFull.java` (271L, compile:music-sync*) — The row's gear on a bodytech suit → "Пълни параметри": every channel's own strength, Hz, width and waveform, separately…
-- `BtGear.java` (132L, compile:music-sync*) — Hook: TrainViewHolder$1.onNoDoubleClick (the row's gear, scripts/apply-bodytech.py).
+- `BtGear.java` (133L, compile:music-sync*) — Hook: TrainViewHolder$1.onNoDoubleClick (the row's gear, scripts/apply-bodytech.py).
 - `BtLoad.java` (276L, compile:music-sync*) — ▶ on a bodytech row while its suit is being programmed (~3 s after connect / stop, BtBridge): the start waits — the row…
 - `BtProto.java` (167L, compile:music-sync*) — Bodytech (EMSFIT 5.1, com.emsfit.way8) suit protocol (copy of bodytech/probe Proto without logging) — every encoding mi…
 - `BtSettings.java` (653L, compile:music-sync*) — The owner's bodytech setup, one per tablet (SharedPreferences "xems_bodytech").
-- `BtSettingsSection.java` (469L, compile:music-sync*) — Settings → "Костюм bodytech": the eight channels of a bodytech suit, each with the XEMS channel (one of ten) that drive…
-- `BtTest.java` (174L, compile:music-sync*) — Feel a channel in Settings → Костюм bodytech: hold ▶ on a channel and the plain EMS impulse (85 Hz, 360 µs) runs on it …
-- `BtTranslator.java` (881L, compile:music-sync*) — XEMS suit commands → bodytech frames (bodytech/PROTOCOL.md) for ONE suit.
+- `BtSettingsSection.java` (489L, compile:music-sync*) — Settings → "Костюм bodytech": the eight channels of a bodytech suit, each with the XEMS channel (one of ten) that drive…
+- `BtTest.java` (193L, compile:music-sync*) — Feel a channel in Settings → Костюм bodytech: hold ▶ on a channel and the plain EMS impulse (85 Hz, 360 µs) runs on it …
+- `BtTranslator.java` (897L, compile:music-sync*) — XEMS suit commands → bodytech frames (bodytech/PROTOCOL.md) for ONE suit.
 - `DeviceAlias.java` (140L, compile:music-sync*) — Own names for the suits in the device list (owner, 1.1.353): long-press a row (or tap its "i") → a name of one's own.
-- `SuitStandard.java` (287L, compile:music-sync*) — The suit's channel standard, per suit (owner, 1.1.421 / 1.1.422): XEMS (the stock wiring) or X-Body.
+- `DwArt.java` (1637L, compile:music-sync*) — Deep Wave's drawn parts (docs/xems-deep-wave.md §UI), all native, no bitmaps of text: <ul> <li>{@link Theme} — the bran…
+- `DwDevices.java` (320L, compile:music-sync*) — «Свържи устройство» on the Deep Wave page (owner, 1.1.687): the devices near, found here, one tap connects — never the …
+- `DwModel.java` (772L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): passive body procedures of the Australian current (Aussie, Ward…
+- `DwRun.java` (335L, compile:music-sync*) — Runs one Deep Wave program ({@link DwModel}) on a bodytech suit: every {@link #TICK_MS} it works out the phase, each zo…
+- `DwScreen.java` (2334L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): its own full-screen page, menu ☰ → "Deep Wave", for the passive…
+- `DwStore.java` (207L, compile:music-sync*) — Deep Wave's memory on this tablet (prefs "xems_deepwave"), per client (TrainUser.id; 0 = a guest, nothing kept): the se…
+- `FigureLook.java` (240L, compile:music-sync*) — The material of the body figures (owner, 1.1.651): the report's anthracite or Deep Wave's fine glass, one choice for th…
+- `SuitStandard.java` (425L, compile:music-sync*) — The suit's channel standard, per suit (owner, 1.1.421 / 1.1.422): XEMS (the stock wiring) or X-Body.
 - `WiBridge.java` (485L, compile:music-sync*) — A WiEMS unit ("WIEMS - EMS Device", WiemsPro) driven from the stock XEMS training row — docs/xems-wiems.md.
 - `WiProto.java` (187L, compile:music-sync*) — WiEMS unit (WiemsPro "WIEMS - EMS Device", app com.medcab.wiems 1.8.45) — frames as wiems/PROTOCOL.md decoded them from…
 - `WiTranslator.java` (278L, compile:music-sync*) — XEMS suit commands → WiEMS unit operations ({@link WiProto}) for ONE unit.
@@ -381,7 +402,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `MasterStrengthControl.java` (346L, compile:music-sync*) — External control channel for master impulse strength (MA / circle slider).
 - `MusicAutoTune.java` (348L, compile:music-sync*) — Picks music-sync settings from a track's own envelope so the impulse follows how the body reads it: separate hits versu…
 - `MusicDiagLog.java` (151L, compile:music-sync*) — Persistent diagnostic log for music player and uncaught crashes.
-- `MusicPlayerEngine.java` (751L, compile:music-sync*) — Decode audio file to loudness + rhythm envelopes, play via MediaPlayer, drive sync from playback position.
+- `MusicPlayerEngine.java` (765L, compile:music-sync*) — Decode audio file to loudness + rhythm envelopes, play via MediaPlayer, drive sync from playback position.
 - `MusicSync.java` (1435L, compile:music-sync*) — Music player → {@link MasterStrengthControl#setMasterStrength(int)}.
 - `MusicSyncBridge.java` (39L, compile:music-sync*) — Hooks from patched training UI into music sync.
 - `MusicUriSource.java` (64L, compile:music-sync*) — Open SAF/content URIs reliably for decode and playback.
@@ -399,8 +420,11 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `BandWorkout.java` (114L, compile:music-sync*,wearable) — The band owner's training also runs as a native workout on the band: XEMS starts, pauses, resumes and finishes it, the …
 - `CardPublisher.java` (137L, compile:music-sync*,wearable) — The client's card goes up the moment a training is saved — no timer, no opened report needed.
 - `ClientPrograms.java` (162L, compile:music-sync*,wearable) — The client's own settings per program ("Иван · Test"): written by the row's diskette and by the row's ⚙ save, loaded wh…
-- `ClientRow.java` (558L, compile:music-sync*,wearable) — One row of the client list (Потребители), made for the trainer's glance: photo, the two names, the goal, then compact i…
-- `ClientSort.java` (649L, compile:music-sync*,wearable) — Order and filters of the client lists — the Потребители tab and the client / program / device picker.
+- `ClientRow.java` (563L, compile:music-sync*,wearable) — One row of the client list (Потребители), made for the trainer's glance: photo, the two names, the goal, then compact i…
+- `ClientSort.java` (830L, compile:music-sync*,wearable) — Order and filters of the client lists — the Потребители tab and the client / program / device picker.
+- `DayAdapt.java` (239L, compile:music-sync*,wearable) — The day's easing of one client's impulse (DayScreen): pause, frequency, soft rise, impulse length — for this visit only.
+- `DayCore.java` (216L, compile:music-sync*,wearable) — "Последните 48 часа" (owner, 2026-12-23): what the client's phone and the last EMS training say, each on a scale of 1–5…
+- `DayScreen.java` (558L, compile:music-sync*,wearable) — "Последните 48 часа" (owner, 2026-12-23): one tap at the client — every known indicator on five dots with one word, and…
 - `DoubleImpulse.java` (1437L, compile:music-sync*,wearable) — The row's yellow double-impulse button (owner, 1.1.383 — in the place of the diskette; the row's settings are saved fro…
 - `EmsBleCoexist.java` (39L, compile:music-sync*,wearable) — Pause EMS suit BLE scan while the band HR session is active (same radio).
 - `HrChartView.java` (298L, compile:music-sync*,wearable) — Live HR chart: faint zone bands, the HR line in zone colours with a soft fill, the rest / limit / ceiling lines, a puls…
@@ -410,23 +434,23 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `HrHistory.java` (126L, compile:music-sync*,wearable) — Heart-rate samples of the last hour (ring buffer) for the HR panel: chart, averages and time in zones.
 - `ManualDefaults.java` (71L, compile:music-sync*,wearable) — The manual mode's starting values: a client who comes into a training slot gets their own saved settings for that progr…
 - `MasterKeys.java` (146L, compile:music-sync*,wearable) — The master + / − keys of the training screen (@id/allAdd, @id/allminus — owner, 1.1.385): a pale red + and a pale green…
-- `NextClient.java` (691L, compile:music-sync*,wearable) — The next client from the calendar: shortly before the appointment, when nothing runs on the tablet, asks the trainer an…
-- `NextPlan.java` (445L, compile:music-sync*,wearable) — A client's settings for the next training: what was used last time (kept when a training ends) and a recommendation fro…
+- `NextClient.java` (744L, compile:music-sync*,wearable) — The next client from the calendar: shortly before the appointment, when nothing runs on the tablet, asks the trainer an…
+- `NextPlan.java` (446L, compile:music-sync*,wearable) — A client's settings for the next training: what was used last time (kept when a training ends) and a recommendation fro…
 - `NotifyHaForegroundService.java` (123L, compile:music-sync*,wearable) — Keeps direct BLE HR alive while the dial is connected (Huawei battery saver).
 - `NotifyWearableBridge.java` (738L, compile:music-sync*,wearable) — Wearable HR bridge — direct BLE only (auth key + MAC).
-- `PartPick.java` (276L, compile:music-sync*,wearable) — The muscle-group icons on the training screen (owner, 1.1.386 — the cycle of 1.1.366 back): <ul> <li>1st tap — green: +…
+- `PartPick.java` (290L, compile:music-sync*,wearable) — The muscle-group icons on the training screen (owner, 1.1.386 — the cycle of 1.1.366 back): <ul> <li>1st tap — green: +…
 - `PlanScreen.java` (1013L, compile:music-sync*,wearable) — The "План" tab: today's (or the week's) appointments from the tablet's calendar, each with its client, held ✓ / missed …
-- `ProgramFit.java` (178L, compile:music-sync*,wearable) — The manual mode's programs, exactly as the trainer sets them (owner, 1.1.323: no automatic adaptation in the manual mod…
+- `ProgramFit.java` (180L, compile:music-sync*,wearable) — The manual mode's programs, exactly as the trainer sets them (owner, 1.1.323: no automatic adaptation in the manual mod…
 - `QuickStart.java` (259L, compile:music-sync*,wearable) — Client list (Потребители): <ul> <li>▶ at the end of every row: the client's last program (their saved one, else the las…
 - `ReportBridge.java` (619L, compile:music-sync*,wearable) — window.XemsReport in the report page.
 - `ReportScreen.java` (83L, compile:music-sync*,wearable) — Client history and training reports: a full-screen page (assets/report/session-report.html) drawn from the recorded ses…
 - `SafeGuard.java` (194L, compile:music-sync*,wearable) — The absolute limits (ai/SafeLimits) on a training row, right before the suit gets it: called by train.model.SoftRamp at…
 - `Schedule.java` (516L, compile:music-sync*,wearable) — The studio's appointments from the tablet's own calendar (Acuity → Google Calendar sync, or any calendar the tablet sho…
-- `SearchPad.java` (583L, compile:music-sync*,wearable) — Our own search keyboard for the client searches (Потребители, the client / program / device picker), made for a tablet …
+- `SearchPad.java` (600L, compile:music-sync*,wearable) — Our own search keyboard for the client searches (Потребители, the client / program / device picker), made for a tablet …
 - `SecondParts.java` (182L, compile:music-sync*,wearable) — The second impulse's own strength per channel, kept per client.
 - `SessionInts.java` (41L, compile:music-sync*,wearable) — Growable int array for the per-second session columns.
 - `SessionRec.java` (427L, compile:music-sync*,wearable) — One training of one client, one sample per second: what the suit got (main strength, the ten channel shares, Hz, µs, im…
-- `SessionRecorder.java` (486L, compile:music-sync*,wearable) — Records every training on the tablet, one sample per second per slot, for the client report.
+- `SessionRecorder.java` (500L, compile:music-sync*,wearable) — Records every training on the tablet, one sample per second per slot, for the client report.
 - `SessionStore.java` (151L, compile:music-sync*,wearable) — Recorded trainings on the tablet: files/xems_sessions/index.json (one summary per training, all clients) and s_&lt;id&g…
 - `SessionUploader.java` (162L, compile:music-sync*,wearable) — Sends what the client's training analysis needs (the summary + the per-second record from files/xems_sessions, gzip-com…
 - `SignalProbe.java` (198L, compile:music-sync*,wearable) — Three quick taps on a row's Bluetooth signal icon show how close the suit is — 0..100 %, no metres or dBm (owner, 1.1.4…
@@ -446,17 +470,18 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 
 **wearable/bluetens/** (`branding/java/src/com/isaigu/gymapp/wearable/bluetens/`)
 - `BluetensAdvert.java` (90L, compile:music-sync*,wearable) — Tells a Bluetens pad by its advert the way the vendor app does (docs/xems-bluetens.md) — pure Java: manufacturer data t…
+- `BluetensDocStart.java` (62L, compile:music-sync*,wearable) — A script into every page of one origin <b>before the page's own code</b> — what androidx.webkit's {@code WebViewCompat.…
 - `BluetensEditor.java` (427L, compile:music-sync*,wearable) — The manual module of the Bluetens page: the trainer sets every parameter and keeps the result as a program of their own…
 - `BluetensFace.java` (325L, compile:music-sync*,wearable) — The Bluetens pads as a face device (docs/xems-face.md §9): up to three devices, each on its own site of the procedure (…
 - `BluetensLibrary.java` (231L, compile:music-sync*,wearable) — The Bluetens app's programs inside XEMS (owner, 2026-10-14: "every program of the native Bluetens app, by body part — n…
-- `BluetensLink.java` (364L, compile:music-sync*,wearable) — One Bluetens pad over BLE for as long as the Bluetens screen is open: connect, notify on FFE1, then hand the bytes to {…
-- `BluetensLok.java` (276L, compile:music-sync*,wearable) — The Bluetens program file (.lok) — pure Java, the same grammar and serialisation as the vendor app (see docs/xems-bluet…
+- `BluetensLink.java` (396L, compile:music-sync*,wearable) — One Bluetens pad over BLE for as long as the Bluetens screen is open: connect, notify on FFE1, then hand the bytes to {…
+- `BluetensLok.java` (302L, compile:music-sync*,wearable) — The Bluetens program file (.lok) — pure Java, the same grammar and serialisation as the vendor app (see docs/xems-bluet…
 - `BluetensMini.java` (282L, compile:music-sync*,wearable) — The Bluetens window folded to a pill that floats over XEMS (owner, 2026-10-14: "minimised, Bluetens keeps working; XEMS…
 - `BluetensProgram.java` (272L, compile:music-sync*,wearable) — A Bluetens program the trainer makes (owner, 2026-10-13: "I want control over the parameters, with programs I create — …
 - `BluetensPrograms.java` (385L, compile:music-sync*,wearable) — XEMS's own programs for the Bluetens pads — built here, never copied from the vendor (docs/xems-bluetens.md).
 - `BluetensScan.java` (99L, compile:music-sync*,wearable) — Finds Bluetens pads while the screen is open ({@link BluetensAdvert} tells a pad); results on the main thread.
-- `BluetensScreen.java` (1823L, compile:music-sync*,wearable) — The Bluetens page (dock → "Bluetens"): a tool of its own, apart from the suit and its training — owner, 2026-10-13.
-- `BluetensShell.java` (657L, compile:music-sync*,wearable) — The conversation with one Bluetens pad — pure Java, no Android (the BLE link only moves bytes; the offline test drives …
+- `BluetensScreen.java` (2203L, compile:music-sync*,wearable) — The Bluetens page (dock → "Bluetens"): a tool of its own, apart from the suit and its training — owner, 2026-10-13.
+- `BluetensShell.java` (975L, compile:music-sync*,wearable) — The conversation with one Bluetens pad — pure Java, no Android (the BLE link only moves bytes; the offline test drives …
 - `BluetensStore.java` (78L, compile:music-sync*,wearable) — The trainer's own Bluetens programs on this tablet (prefs "xems_bluetens", key "progs": one line each).
 
 **wearable/face/** (`branding/java/src/com/isaigu/gymapp/wearable/face/`)
@@ -479,47 +504,70 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `MastogoStore.java` (141L, compile:music-sync*) — The trainer's own MASTOGO combinations and program notes (owner, 2026-10-27: "combinations and notes") — pure Java, the…
 
 **wearable/scale/** (`branding/java/src/com/isaigu/gymapp/wearable/scale/`)
+- `GuestWeigh.java` (531L, compile:music-sync*,wearable) — A guest on the scale (Потребители → "⚖ Гост"): sex, age, height and the goal — one tap each — then the scale page as fo…
+- `QrCode.java` (348L, compile:music-sync*,wearable) — A QR code (ISO/IEC 18004) of a short text in byte mode, error correction M, versions 1–10 (up to 213 bytes — a link).
 - `RestHrStore.java` (84L, compile:music-sync*,wearable) — The client's resting heart rate as it was measured on this tablet (prefs "xems_heart", key r&lt;userId&gt; = JSON array…
-- `ScaleAnalysis.java` (621L, compile:music-sync*,wearable) — "Анализ" — every value of a weigh-in, explorable (Fitdays' list of values is the checklist, not the design): <ul> <li><…
-- `ScaleBody.java` (234L, compile:music-sync*,wearable) — Body composition from one scale measurement — iCOMON's WLA25, the algorithm Fitdays uses for these scales, so the numbe…
-- `ScaleDetail.java` (582L, compile:music-sync*,wearable) — The full report of one weigh-in, as the fitness apps list it — every value with its status word — plus the five zones a…
-- `ScaleInsight.java` (928L, compile:music-sync*,wearable) — What the scale's measurements mean for EMS — pure Java (docs/xems-scale.md "EMS use", docs/xems-ems-physiology.md §6): …
-- `ScaleLink.java` (1193L, compile:music-sync*,wearable) — The body-composition scale, straight over BLE (no Fitdays, no cloud), for as long as the page is open: find the scale w…
-- `ScaleModel.java` (446L, compile:music-sync*,wearable) — XEMS body model over the scale's impedances: sex-aware, and steady from one weigh-in to the next.
-- `ScaleProtocol.java` (401L, compile:music-sync*,wearable) — The ICOMON body-composition scale (Lepulse Lescale P1, Fitdays app) over BLE service FFB0, plaintext — pure Java, no ra…
-- `ScaleScreen.java` (2888L, compile:music-sync*,wearable) — The scale page of one client (client row → scale icon) — a full-screen work surface, landscape, two views behind one sw…
+- `ScaleAnalysis.java` (639L, compile:music-sync*,wearable) — "Анализ" — every value of a weigh-in, explorable (Fitdays' list of values is the checklist, not the design): <ul> <li><…
+- `ScaleBody.java` (249L, compile:music-sync*,wearable) — Body composition from one scale measurement — iCOMON's WLA25, the algorithm Fitdays uses for these scales, so the numbe…
+- `ScaleDetail.java` (1055L, compile:music-sync*,wearable) — The full report of one weigh-in, as the fitness apps list it — every value with its status word — plus the five zones a…
+- `ScaleExplain.java` (712L, compile:music-sync*,wearable) — What one value of a weigh-in means for THIS person — said for a wide audience, from the number itself, the other values…
+- `ScaleInsight.java` (1129L, compile:music-sync*,wearable) — What the scale's measurements mean for EMS — pure Java (docs/xems-scale.md "EMS use", docs/xems-ems-physiology.md §6): …
+- `ScaleLefu.java` (744L, compile:music-sync*,wearable) — The Lefu 8-electrode scales ("Torre" protocol of Lefu's PPBluetoothKit; Unique Health app, package {@code com.lefu.xin}…
+- `ScaleLink.java` (1759L, compile:music-sync*,wearable) — The body-composition scale, straight over BLE (no Fitdays, no cloud), for as long as the page is open: find the scale w…
+- `ScaleLogSend.java` (89L, compile:music-sync*,wearable) — The scale's connection log to our server (POST /v1/devlog, kind "scale") when a scale page closes after a link that gav…
+- `ScaleModel.java` (524L, compile:music-sync*,wearable) — XEMS body model over the scale's impedances: sex-aware, and steady from one weigh-in to the next.
+- `ScaleProtocol.java` (408L, compile:music-sync*,wearable) — The ICOMON body-composition scale (Lepulse Lescale P1, Fitdays app) over BLE service FFB0, plaintext — pure Java, no ra…
+- `ScaleScreen.java` (2988L, compile:music-sync*,wearable) — The scale page of one client (client row → scale icon) — a full-screen work surface, landscape, two views behind one sw…
 - `ScaleSenssun.java` (672L, compile:music-sync*,wearable) — The Senssun / MovingLife scale family (Senssun "Fat", IF_xx; Klausberg KB-7853 and the other scales sold for the Moving…
 - `ScaleSession.java` (207L, compile:music-sync*,wearable) — One measuring session = one time on the scale.
-- `ScaleShare.java` (479L, compile:music-sync*,wearable) — Sharing the scale's result from the summary: as an image (the sheet as it is on the screen, PNG) or as one HTML file th…
-- `ScaleSources.java` (497L, compile:music-sync*,wearable) — "Научна основа" — where every number of the scale module comes from, said plainly: each source with what we take from i…
+- `ScaleShare.java` (520L, compile:music-sync*,wearable) — Sharing the scale's result from the summary: as an image (the sheet as it is on the screen, PNG) or as one HTML file th…
+- `ScaleSources.java` (563L, compile:music-sync*,wearable) — "Научна основа" — where every number of the scale module comes from, said plainly: each source with what we take from i…
 - `ScaleStage.java` (768L, compile:music-sync*,wearable) — The measuring stage — what the client sees from "step on" to "done", one standing, no step-off: <ul> <li><b>Left</b> — …
-- `ScaleStore.java` (259L, compile:music-sync*,wearable) — The client's scale measurements on this tablet (prefs "xems_scale", key m&lt;userId&gt; = JSON array, oldest first, at …
-- `ScaleUploader.java` (238L, compile:music-sync*,wearable) — The client's scale measurements → the server, filed under the client's dossier id (XemsDossier.cidFor) like the trainin…
+- `ScaleStore.java` (377L, compile:music-sync*,wearable) — The client's scale measurements on this tablet (prefs "xems_scale", key m&lt;userId&gt; = JSON array, oldest first, at …
+- `ScaleTest.java` (657L, compile:music-sync*,wearable) — The hidden test mode of the scale page (1.1.634-ai, owner: "a hidden test mode where I mark the situation — before / af…
+- `ScaleUploader.java` (293L, compile:music-sync*,wearable) — The client's scale measurements → the server, filed under the client's dossier id (XemsDossier.cidFor) like the trainin…
 - `ScaleViews.java` (2037L, compile:music-sync*,wearable) — The drawn parts of the scale's result page: the body figure painted by segment, the radar of the five segments against …
 
 **wearable/vr/** (`branding/java/src/com/isaigu/gymapp/wearable/vr/`)
-- `VrBridge.java` (80L, compile:music-sync*,wearable) — Lifecycle of the Quest 3 haptic bridge (vr-bridge/): listening while the training screen is open (wearable/NotifyWearab…
+- `VrBox.java` (137L, compile:music-sync*,wearable) — The boxing round for the trainer (owner, 2026-12: "the boxing game too — we made a very good haptic sync there").
+- `VrBridge.java` (98L, compile:music-sync*,wearable) — Lifecycle of the Quest 3 haptic bridge (vr-bridge/): listening while the training screen is open (wearable/NotifyWearab…
+- `VrCheer.java` (231L, compile:music-sync*,wearable) — Encouraging notes in the headset during any game (docs/xems-vr-cheer.md, owner 2026-12): the kcal of the session (the s…
 - `VrClockSync.java` (61L, compile:music-sync*,wearable) — Quest ↔ tablet monotonic clock offset from PING/PONG.
+- `VrCoach.java` (329L, compile:music-sync*,wearable) — The trainer's line to the client in VR (owner, 2026-12: "the trainer sees all the time what the client does and guides …
+- `VrCoachInfo.java` (80L, compile:music-sync*,wearable) — The ⓘ of "Пулт VR": what each part does, in a few lines (kept off the pult itself).
+- `VrCoachOverlay.java` (381L, compile:music-sync*,wearable) — "Картина от очите" (owner, 2026-12: "the simplest way, over Wi-Fi, no cable"): Meta's own cast to the Meta Horizon app …
+- `VrCoachScreen.java` (610L, compile:music-sync*,wearable) — "Пулт VR" — the trainer leads a client who wears the headset and the suit (owner, 2026-12).
 - `VrControl.java` (125L, compile:music-sync*,wearable) — The impulse dock of XEMS Studio (owner, 2026-10: "a dock for the impulses, channels, strength"): the game's "Костюм" pa…
 - `VrControlSink.java` (16L, compile:music-sync*,wearable) — Where a game's own impulse controls leave the network layer (XEMS Studio's "Костюм" page and wrist dock, vr-workout/scr…
-- `VrDrive.java` (274L, compile:music-sync*,wearable) — The game's haptic level ({@link VrPulses}) → the XEMS controller, the way MusicSync drives it: the trainer's strength o…
+- `VrDrive.java` (303L, compile:music-sync*,wearable) — The game's haptic level ({@link VrPulses}) → the XEMS controller, the way MusicSync drives it: the trainer's strength o…
 - `VrHapticEvent.java` (56L, compile:music-sync*,wearable) — One xrApplyHapticFeedback call from the game, already time-mapped to this tablet's clock.
 - `VrHapticRouter.java` (42L, compile:music-sync*,wearable) — The one {@link VrHapticSink}: VrTelemetryReceiver → {@link VrNoiseGate} → {@link VrPulses} → {@link VrDrive} (MusicSync…
 - `VrHapticSink.java` (17L, compile:music-sync*,wearable) — Where VR telemetry leaves the network layer (implementation: {@link VrHapticRouter}).
+- `VrHeadset.java` (227L, compile:music-sync*,wearable) — The trainer's hands on the headset (docs/xems-vr-cheer.md) through the bHaptics listener 1.5: the games installed there…
+- `VrHeadsetSink.java` (11L, compile:music-sync*,wearable) — The bHaptics listener's agent on the headset (1.5): its games and what is in front.
 - `VrHitPanel.java` (204L, compile:music-sync*,wearable) — "Удар във VR" (owner, 2026-11-26): how a hit taken in the game is felt — on the XEMS suit (strength, frequency, depth) …
-- `VrHitParams.java` (24L, compile:music-sync*,wearable) — The impulse a hit taken in VR is felt with, handed to train.model.SoftRamp (no dependencies, so the ramp's compile does…
+- `VrHitParams.java` (26L, compile:music-sync*,wearable) — The impulse a hit taken in VR is felt with, handed to train.model.SoftRamp (no dependencies, so the ramp's compile does…
 - `VrHitSettings.java` (100L, compile:music-sync*,wearable) — How a hit taken in VR is felt (owner, 2026-11-26): on the XEMS suit its strength (% of the trainer's), frequency and de…
 - `VrMainCall.java` (30L, compile:music-sync*,wearable) — Main-thread hops for {@link VrDrive} (named, dx-safe: no anonymous Runnables).
+- `VrMotion.java` (102L, compile:music-sync*,wearable) — How hard the client moves in the VR game, as MET (docs/xems-vr-cheer.md) — goes into the energy of the session (AiEnerg…
 - `VrNoiseGate.java` (60L, compile:music-sync*,wearable) — Which game haptics become an impulse (owner, 1.1.397): UI clicks, hovers and background rumble are dropped, hits pass.
-- `VrPanel.java` (484L, compile:music-sync*,wearable) — VR haptics sheet (owner, 1.1.402), opened from the "VR" tile of the module bar.
+- `VrPanel.java` (662L, compile:music-sync*,wearable) — VR haptics sheet (owner, 1.1.402), opened from the "VR" tile of the module bar.
+- `VrPose.java` (73L, compile:music-sync*,wearable) — One T_POSE from the XEMS OpenXR layer (vr-bridge/quest-layer, any patched game — the boxing game too): the head and the…
+- `VrPoseSink.java` (9L, compile:music-sync*,wearable) — Where a T_POSE from the layer leaves the network layer (receiver thread): {@link VrCoach}.
+- `VrPoseTwin.java` (72L, compile:music-sync*,wearable) — A game without our own VIEW (the boxing game, any patched game): the layer's T_POSE → a {@link VrView} the twin can dra…
 - `VrPulses.java` (73L, compile:music-sync*,wearable) — The game's haptics as one level 0..1 (share of the trainer's strength): per hand, the pulse's amplitude until it ends.
-- `VrSettings.java` (152L, compile:music-sync*,wearable) — The trainer's VR settings (owner, 1.1.402): one set for the tablet, the same for every client (prefs "xems_vr").
-- `VrTelemetryReceiver.java` (385L, compile:music-sync*,wearable) — UDP gateway for the Quest 3 OpenXR haptic layer (vr-bridge/quest-layer).
-- `VrWire.java` (66L, compile:music-sync*,wearable) — Wire constants — mirror of vr-bridge/quest-layer/src/xems_wire.h (little-endian, packed).
+- `VrSettings.java` (184L, compile:music-sync*,wearable) — The trainer's VR settings (owner, 1.1.402): one set for the tablet, the same for every client (prefs "xems_vr").
+- `VrSound.java` (394L, compile:music-sync*,wearable) — The headset's sound → what the body feels (owner, 2026-12: "the sound in the ears and the feeling on the body as one, t…
+- `VrSoundSink.java` (7L, compile:music-sync*,wearable) — The headset's sound, one 10 ms frame (receiver thread).
+- `VrTelemetryReceiver.java` (554L, compile:music-sync*,wearable) — UDP gateway for the Quest 3 OpenXR haptic layer (vr-bridge/quest-layer).
+- `VrTwinView.java` (401L, compile:music-sync*,wearable) — The client in VR from above, live (owner, 2026-12: "I want to see all the time what the client does"): drawn from the g…
+- `VrView.java` (110L, compile:music-sync*,wearable) — One VIEW from XEMS Studio (vr-workout/scripts/game/coach.gd view_body): what the client does now, for the trainer's pic…
+- `VrViewSink.java` (9L, compile:music-sync*,wearable) — Where a VIEW leaves the network layer (receiver thread): {@link VrCoach}.
+- `VrWire.java` (100L, compile:music-sync*,wearable) — Wire constants — mirror of vr-bridge/quest-layer/src/xems_wire.h (little-endian, packed).
 - `VrZoneFocus.java` (46L, compile:music-sync*,wearable) — Which suit channels a zone hit still holds at a moment: per channel the time its last hit ends.
 - `VrZoneHit.java` (37L, compile:music-sync*,wearable) — One hit on a body region as a zone-aware game sent it: region ({@link VrWire#ZR_VEST_FRONT}…), levels per motor.
 - `VrZoneMap.java` (54L, compile:music-sync*,wearable) — Which suit channels a zone hit contracts (owner, 2026-11-25: "hits in the arms tighten the arms channel, hits in the be…
-- `VrZoneRouter.java` (123L, compile:music-sync*,wearable) — Zone hits (the bHaptics listener on the headset → VrTelemetryReceiver) → what the player's body should feel: (1) the su…
+- `VrZoneRouter.java` (124L, compile:music-sync*,wearable) — Zone hits (the bHaptics listener on the headset → VrTelemetryReceiver) → what the player's body should feel: (1) the su…
 - `VrZoneSink.java` (7L, compile:music-sync*,wearable) — Where a zone hit leaves the network layer (implementation: {@link VrZoneRouter}); receiver thread, keep it short.
 - `VrZones.java` (96L, compile:music-sync*,wearable) — Less fatigue in VR (owner, 1.1.396): while VR drives a row, the resting channels ({@link VrSettings#rests}; by default …
 
@@ -559,29 +607,32 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `MusicVisualizerView.java` (217L, compile:music-sync*) — Radial music visualizer: rays from the play-button ring toward the seek ring (never past it).
 - `TimerRingView.java` (348L, compile:interval-timer,music-sync*) — XEMS dial ring (interval timer, HR dial): a 60-segment LED ring on a soft face.
 - `XemsClientMatch.java` (55L, compile:music-sync*,xems-license) — Finding a client on the tablet list by e-mail, else by the phone's last 9 digits (profiles and dossiers).
-- `XemsClientSync.java` (420L, compile:music-sync,xems-local) — The clients' own profiles (filled in the studio's booking PWA) → the tablet's client list.
+- `XemsClientSync.java` (435L, compile:music-sync,xems-local) — The clients' own profiles (filled in the studio's booking PWA) → the tablet's client list.
 - `XemsDossier.java` (491L, compile:music-sync*,xems-license) — The client dossier on the server (stage 1): the studio's client list is kept on the licence server, one record per pers…
+- `XemsDwMode.java` (119L, compile:music-sync,xems-license) — Deep Wave on this tablet (owner, 1.1.681 — docs/xems-deep-wave.md §Deep Wave per tablet): set per tablet in the admin's…
 - `XemsExercisePage.java` (134L, compile:music-sync*) — Settings → "Каталог с упражнения": the server's exercise selector (/admin/exercises) full screen inside the app, withou…
 - `XemsFullscreen.java` (109L, compile:music-sync*) — Full screen: status and navigation bars hidden; a swipe from the edge shows them for a moment ("sticky immersive"), the…
 - `XemsGuard.java` (117L, compile:music-sync*) — Safety net for XEMS add-on code called from the app (hooks, handlers, drawing).
-- `XemsIcon.java` (297L, compile:music-sync*) — Line icons drawn in code (one stroke weight, rounded caps) so the menu and the control panel look like one family and s…
+- `XemsIcon.java` (392L, compile:music-sync*) — Line icons drawn in code (one stroke weight, rounded caps) so the menu and the control panel look like one family and s…
 - `XemsLang.java` (114L, compile:music-sync*,xems-license,xems-local) — The app's own language (Settings → language: "bg" / "en", prefs setting_share/language), not the tablet's system langua…
 - `XemsLicense.java` (449L, compile:music-sync,xems-license) — Which XEMS modules this installation may use.
-- `XemsLicenseClient.java` (933L, compile:music-sync,xems-license) — Talks to the XEMS license / update server (HTTPS, JSON).
+- `XemsLicenseClient.java` (981L, compile:music-sync,xems-license) — Talks to the XEMS license / update server (HTTPS, JSON).
 - `XemsLicenseSection.java` (391L, compile:music-sync*) — Settings → "Access & license": what is unlocked, the user key, this device's id (for support / the server) and the upda…
 - `XemsLicenseToken.java` (319L, compile:music-sync,xems-license) — License token issued by the XEMS license server (no Android classes: unit-testable).
 - `XemsLocalApi.java` (223L, compile:xems-local) — The tablet as the app's backend: ApiMgr's calls for customers, programs and training history land here; nothing goes to…
 - `XemsLocalAvatar.java` (1084L, compile:xems-local) — Client photo: picked from the gallery, cropped square, 320 px JPEG in the app's files (files/avatars).
 - `XemsLocalConsent.java` (499L, compile:xems-local) — The client's informed consent and declaration, signed with a finger on the tablet (owner, 1.1.530 — docs/xems-consent.m…
 - `XemsLocalGate.java` (220L, compile:xems-local) — Hidden doors of the tablet build.
-- `XemsLocalSection.java` (376L, compile:xems-local) — Settings card "Tablet and data": the mode (admin setup / user), the profile key, the suits, the arms channel (the arms …
-- `XemsLocalStore.java` (1218L, compile:xems-local) — Local-only data layer: users, programs, training history and suits stay on the tablet.
+- `XemsLocalSection.java` (449L, compile:xems-local) — Settings card "Tablet and data": the mode (admin setup / user), the profile key, the suits, the arms channel (the arms …
+- `XemsLocalStore.java` (1234L, compile:xems-local) — Local-only data layer: users, programs, training history and suits stay on the tablet.
 - `XemsLocalUserForm.java` (1046L, compile:xems-local) — New / edit client form — one screen, mostly taps: name, sex, age / height / weight wheels, phone; goal, fitness and con…
 - `XemsModuleInfo.java` (599L, compile:music-sync*) — The "i" of every XEMS module: what it is, what it gives (value first), how to work with it.
-- `XemsNav.java` (1569L, compile:music-sync*) — Main navigation (v1.1.64).
+- `XemsNav.java` (1701L, compile:music-sync*) — Main navigation (v1.1.64).
 - `XemsPanel.java` (399L, compile:music-sync*) — The right control panel, redrawn: ■ Stop — square, top ▶ Start / ❚❚ — tall + — tall − — tall ⚙ Master — square, bottom …
+- `XemsPhoneActivity.java` (260L, compile:music-sync*,xems-license) — The client's own phone before the training: steps so far, last night's sleep, resting pulse and HRV against the client'…
 - `XemsSearch.java` (225L, compile:music-sync*,xems-local) — Client-list search (Потребители tab, the training picker).
 - `XemsUi.java` (892L, compile:music-sync*) — XEMS UI kit — one look for every module (interval timer, player, HR, AI).
+- `XemsUsageLog.java` (236L, compile:music-sync,xems-license) — The machine's use for the studio's accounting (docs/xems-usage-log.md): every procedure this tablet ran — when, how lon…
 
 ## band-app (Xiaomi Vela quick app, Band 10)
 - `band-app/src/app.ux` (465L) — 
@@ -621,50 +672,63 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `band-app/scripts/setup-emulator.mjs` (36L) — Create a Vela VVD sized like Band 10 (212×520 logical).
 
 ## server (Cloudflare Worker license server)
-- `server/src/admin.js` (717L) — admin panel HTML/JS (licenses, suits/MAC, APK releases)
+- `server/src/activity.js` (62L) — The phone's activity before a training (the studio's booking app, XB-Studio: Health Connect, only after the client says…
+- `server/src/admin.js` (858L) — admin panel HTML/JS (licenses, suits/MAC, APK releases)
 - `server/src/aibrief.js` (425L) — The AI layer over the training algorithm (docs/xems-ai-brief.md): the trainer's free text (or speech) about a client
-- `server/src/aicoach.js` (514L) — The AI coach of the Smart Session (owner, 1.1.535 — docs/xems-ai-coach.md): a short dialogue with the trainer /
-- `server/src/airoute.js` (98L) — Which model and how much thinking each AI call gets (owner, 1.1.556: "maximum adequacy — a cheap model only for the
+- `server/src/aicoach.js` (549L) — The AI coach of the Smart Session (owner, 1.1.535 — docs/xems-ai-coach.md): a short dialogue with the trainer /
+- `server/src/airoute.js` (100L) — Which model and how much thinking each AI call gets (owner, 1.1.556: "maximum adequacy — a cheap model only for the
+- `server/src/bodyreport.js` (53L) — The page from the tablet: an HTML document of a sane size, with no script.
 - `server/src/card.js` (99L) — Shareable client card: validation of what the tablet sends, the link id, and the page itself.
 - `server/src/catalog.js` (39L) — Каталог на модули и функции — източник на истина за абонаменти.
 - `server/src/cert.js` (37L) — Trainer certificates (branding/certificate/index.html, served at /cert): the trainer types the name and downloads a
 - `server/src/clients.js` (106L) — One pushed record: {key (tablet id), cid?, ek?, pk?, t, deleted?, data?}; null when unusable.
 - `server/src/crypto.js` (146L) — ECDSA P-256 token signing compatible with Android XemsLicenseToken (DER signatures).
+- `server/src/devlog.js` (24L) — The row to store, or null when the body is not a log we keep.
 - `server/src/ems.js` (136L) — MAC адреси, които влизат в жетона (активни + чакащи дистанционно сдвояване).
 - `server/src/exercises.js` (89L) — The picker groups the admin may give an exercise ('' = the library's own).
+- `server/src/guest.js` (88L) — A guest on the studio's scale (the tablet's Потребители → "⚖ Гост"): no client, no card. After the weigh-in the
 - `server/src/history.js` (77L) — A training id is its start time in ms: digits only, else null.
-- `server/src/index.js` (1600L) — Worker entry: routes /v1/license/activate|refresh, /v1/app/update, releases, admin API, rate limits
-- `server/src/limits.js` (38L) — Caps and rate-limit settings — stay safe on Workers free tier.
+- `server/src/index.js` (2021L) — Worker entry: routes /v1/license/activate|refresh, /v1/app/update, releases, admin API, rate limits
+- `server/src/limits.js` (43L) — Caps and rate-limit settings — stay safe on Workers free tier.
 - `server/src/measures.js` (110L) — The client's scale measurements: the tablet sends each weigh-in's compact result (no impedances, no name);
 - `server/src/plans.js` (28L) — Plan presets → mods / feat arrays (applied at license creation).
 - `server/src/profile.js` (118L) — Client profiles from the booking PWA → the studio's tablets (validation, studio code, cheap limiter).
 - `server/src/report.js` (145L) — The client's copy of the tablet's training report (branding/report/session-report.html): the same page,
 - `server/src/stt.js` (113L) — At most 8 s of 16-bit mono 16 kHz audio in one request (the phrase + a command).
+- `server/src/studiojoin.js` (69L) — Достъп и лиценз → „Потребителски ключ“ = the studio's id on XB-Studio (e.g.
 - `server/src/sweep.js` (21L) — Nightly sweep (wrangler.toml crons): the tables that only grow.
 - `server/src/tts.js` (170L) — 24 kHz, 16-bit, mono: what the tablet's AudioTrack plays as it arrives.
 - `server/src/units.js` (165L) — Units without a license — the XBody unit's XEMS mod (xbody/overlay/opt/xems/bin/xems-net). The unit calls only
+- `server/src/usage.js` (139L) — The machine's use, for the studio's accounting (docs/xems-usage-log.md): every procedure a tablet ran, sent once a
 - `server/src/utils.js` (130L) — Shared helpers for license server (testable, no Worker bindings).
 - `server/src/vrlog.js` (69L) — The VR game's leg recordings (owner 2026-11-10: "the legs in the game are bad — record, find the cause"): the game
+- `server/src/vrusage.js` (138L) — VR headsets' use (docs/xems-usage-log.md §VR): the XEMS VR report agent on the headset (vr-report/) reads the
 - `server/src/wiemsapp.js` (80L) — "1.21 22" → {name, code}; null when it is not that.
+- `server/test/activity.test.js` (56L) — 
 - `server/test/aibrief.test.js` (129L) — 
-- `server/test/aicoach.test.js` (334L) — 
+- `server/test/aicoach.test.js` (346L) — 
+- `server/test/bodyreport.test.js` (48L) — 
 - `server/test/card.test.js` (109L) — 
 - `server/test/catalog.test.js` (29L) — 
 - `server/test/cert.test.js` (45L) — 
 - `server/test/clients.test.js` (68L) — 
 - `server/test/crypto-verify.test.js` (24L) — 
 - `server/test/crypto.test.js` (68L) — Generate a test P-256 key pair in PEM format compatible with importPrivateKey
+- `server/test/devlog.test.js` (18L) — 
 - `server/test/ems.test.js` (15L) — 
 - `server/test/exercises.test.js` (78L) — 
+- `server/test/guest.test.js` (48L) — 
 - `server/test/history.test.js` (97L) — D1-shaped wrapper over node:sqlite with the real migration.
 - `server/test/measures.test.js` (116L) — 
 - `server/test/plans.test.js` (30L) — 
 - `server/test/profile.test.js` (74L) — 
 - `server/test/report.test.js` (23L) — 
 - `server/test/stt.test.js` (69L) — 
+- `server/test/studiojoin.test.js` (78L) — the real schema (every migration in order), the owner licence (Burgas, "xbody") and its tablet in Ergoline
 - `server/test/sweep.test.js` (54L) — D1-shaped wrapper over node:sqlite with the real migrations.
 - `server/test/tts.test.js` (100L) — 
 - `server/test/units.test.js` (125L) — 
+- `server/test/usage.test.js` (119L) — 
 - `server/test/utils.test.js` (115L) — 
 - `server/test/vrlog.test.js` (71L) — 
 - `server/test/wiemsapp.test.js` (67L) — 
@@ -687,6 +751,14 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `server/migrations/0017_wiems_seen.sql` (15L) — 
 - `server/migrations/0018_certificates.sql` (11L) — 
 - `server/migrations/0019_stt_log.sql` (15L) — 
+- `server/migrations/0020_ai_log.sql` (16L) — 
+- `server/migrations/0021_device_log.sql` (12L) — 
+- `server/migrations/0022_client_activity.sql` (15L) — 
+- `server/migrations/0023_body_report.sql` (12L) — 
+- `server/migrations/0024_usage_log.sql` (68L) — 
+- `server/migrations/0025_guest_reports.sql` (14L) — 
+- `server/migrations/0026_deepwave_mode.sql` (4L) — 
+- `server/migrations/0027_studio_join.sql` (5L) — 
 - `server/scripts/ai-smoke.mjs` (115L) — A real call to Gemini with the server's own prompts and schemas (CI, the GEMINI_API_KEY secret): proves the key,
 - `server/scripts/seed-release.sh` (25L) — Register current APK as a release on the license server.
 
@@ -705,14 +777,14 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 `AGENTS.md` (5L)
   - L1 # Agents
 
-`CLAUDE.md` (113L)
+`CLAUDE.md` (119L)
   - L1 # XEMS — agent guide
   - L8 ## Token protocol — always
   - L26 ## How it fits together
   - L45 ## Invariants (breaking one = broken release)
   - L60 ## UI standard (owner's requirement — every screen, every level: tablet, band, report, card, PWA)
   - L74 ## Deeper context (read only the section you need — headings/lines are in MAP)
-  - L110 ## Keeping the map true
+  - L116 ## Keeping the map true
 
 `PORTFOLIO.md` (353L)
   - L1 # XEMS Pro — продажбено портфолио и техническа визия
@@ -821,12 +893,14 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L23 ## Train screen preview — **canonical method for UI frames**
   - L40 ## Not automatable without hardware
 
-`bhaptics-spy/README.md` (38L)
+`bhaptics-spy/README.md` (48L)
   - L1 # XEMS bHaptics listener (`com.bhaptics.player` look-alike) — personal research tool
   - L14 ## Use (the owner: install once, then only play)
-  - L22 ## Build / test
-  - L28 ## Files
-  - L33 ## Finding the tablet (1.2)
+  - L22 ## The sound (1.4)
+  - L26 ## The trainer's hands + encouraging notes (1.5)
+  - L32 ## Build / test
+  - L38 ## Files
+  - L43 ## Finding the tablet (1.2)
 
 `bodytech/HANDOFF.md` (36L)
   - L1 # Bodytech — състояние (1.1.345-ai)
@@ -1007,7 +1081,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L36 ## Server
   - L45 ## Tests
 
-`docs/xems-ai-coach.md` (637L)
+`docs/xems-ai-coach.md` (653L)
   - L1 # AI coach — the Smart Session with a dialogue (owner, 1.1.535)
   - L86 ## Flow (Smart Session tile)
   - L107 ## Who decides what
@@ -1050,6 +1124,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L598 ## 1.1.595 — heard from across the hall; the cloud ear's log on the server
   - L609 ## 1.1.596 — never to 100 by voice; the end of speech seen; a tone when it listens
   - L626 ## 1.1.597 — "окей тренер" starts Google's listening again; never 100, but 70 / 80 at once
+  - L638 ## 2026-11-29 — the coach's words for the voice; a faster live dialogue; ai_log
 
 `docs/xems-ai-session-implementation.md` (230L)
   - L1 # XEMS AI (Smart Session) — реализация v1.1.58-ai
@@ -1138,7 +1213,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L94 ### In VR the ramp is out (owner, 2026-11-26, 1.1.582-ai)
   - L99 ## 1.1.583-ai — "Удар във VR": the hit's own settings (owner, 2026-11-26)
 
-`docs/xems-bluetens.md` (124L)
+`docs/xems-bluetens.md` (172L)
   - L1 # Bluetens — protocol and the XEMS module plan
   - L7 ## Device
   - L13 ## Transport
@@ -1146,9 +1221,11 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L42 ## Program format (.lok) — `scripts/bluetens/lok.py`
   - L49 ## Unsolicited lines
   - L53 ## In XEMS (1.1.431-ai) — a page of its own, apart from the suit (owner, 2026-10-13)
-  - L120 ## Notes
+  - L139 ## Music on the pads — removed (1.1.635-ai)
+  - L153 ## The full session time, never the pad's (1.1.645-ai)
+  - L168 ## Notes
 
-`docs/xems-bodytech.md` (387L)
+`docs/xems-bodytech.md` (424L)
   - L1 # Bodytech suit in XEMS — plain training (1.1.351-ai)
   - L11 ## How it works
   - L33 ## Translation (XEMS → bodytech)
@@ -1178,6 +1255,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L361 ## The bodytech training row: 8 zones (owner, 1.1.391)
   - L368 ## The bodytech row's column order (owner, 1.1.393)
   - L376 ## Link drops: keep-alive from the connect, the reason in the log (1.1.410)
+  - L387 ## Aussie face test — the feel test on one channel (owner, 2026-12-06; 1.1.640-ai)
 
 `docs/xems-client-data.md` (54L)
   - L1 # XEMS — какви данни къде живеят
@@ -1215,6 +1293,40 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L1 # Информирано съгласие и декларация (таблет, 1.1.530)
   - L11 ## Текст (bg)
   - L25 ## Защо така (правни бележки — не е правен съвет; препоръчва се преглед от юрист)
+
+`docs/xems-day.md` (47L)
+  - L1 # The last 48 hours of a client ("Последните 48 часа")
+  - L8 ## Where
+  - L13 ## What is shown (`wearable/DayCore`, pure Java, no AI)
+  - L31 ## The easing (`DayCore.adapt`, `wearable/DayAdapt`)
+
+`docs/xems-deep-wave.md` (407L)
+  - L1 # Deep Wave — passive Aussie-current procedures on the bodytech suit
+  - L12 ## Files
+  - L22 ## The suit's limits (they shape the design)
+  - L38 ## One zone at a time (owner, 1.1.647)
+  - L91 ## Smooth wave (owner, 1.1.648)
+  - L120 ## Phase kinds
+  - L141 ## Programs
+  - L168 ## Levels (strength)
+  - L177 ## Safety
+  - L188 ## UI (landscape)
+  - L227 ### Run screen: no stretched controls (owner, 1.1.653)
+  - L235 ### Zones screen: calm, no filler (owner, 1.1.655)
+  - L244 ### No labels on the figures (owner, 1.1.656)
+  - L248 ### A ground with depth (owner, 1.1.657)
+  - L258 ### Glass relief (owner, 1.1.665)
+  - L263 ### One ground, shared with the focus board (owner, 1.1.666)
+  - L270 ### The wider spot (owner, 1.1.667)
+  - L278 ## Evidence (what the texts may claim)
+  - L297 ### 1.1.668 — one first screen, smooth figures, zones that belong to the figure
+  - L311 ### 1.1.669 — matte glare on the glass
+  - L316 ### 1.1.670 — smooth glass (owner's own retouch as the reference)
+  - L322 ### 1.1.680 — anthracite zones with the focus board's relief
+  - L329 ## Deep Wave per tablet (owner, 1.1.681)
+  - L385 ## Left / right legs and calves (owner, 1.1.682)
+  - L394 ### Set on the tablet, suits allowed by themselves (owner, 1.1.683)
+  - L402 ### Лифтинг, the calves at rest (owner, 1.1.684)
 
 `docs/xems-ems-physiology.md` (269L)
   - L1 # EMS physiology — the knowledge the algorithms stand on
@@ -1279,20 +1391,27 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L319 ## 13. Open
   - L325 ## Sources
 
-`docs/xems-focus-board.md` (173L)
+`docs/xems-focus-board.md` (242L)
   - L1 # Training screen — focus layout (1.1.412)
   - L7 ## Layout
   - L24 ## Rules
-  - L34 ## 1.1.415 — phase, rings, lock, colours
-  - L51 ## 1.1.417 — colours of a marked muscle
-  - L57 ## 1.1.419 — upright (button)
-  - L72 ## 1.1.423 — board and rows in step, remove from the board
-  - L81 ## 1.1.440 — chip slide past Интензитет 1, massage from the left mode
-  - L146 ## 1.1.444 — chip slide: both impulses in proportion, back down, yellow to 100
-  - L157 ## 1.1.445 — ring ± with muscles marked: same as the chip slide
-  - L164 ## 1.1.449 — every muscle marked from a 0 start, the suit's link on the board
+  - L34 ## 1.1.636 — another client from the name; one tap with 1 and 2 locked (owner)
+  - L53 ## 1.1.415 — phase, rings, lock, colours
+  - L70 ## 1.1.417 — colours of a marked muscle
+  - L76 ## 1.1.419 — upright (button)
+  - L91 ## 1.1.423 — board and rows in step, remove from the board
+  - L100 ## 1.1.440 — chip slide past Интензитет 1, massage from the left mode
+  - L165 ## 1.1.444 — chip slide: both impulses in proportion, back down, yellow to 100
+  - L176 ## 1.1.445 — ring ± with muscles marked: same as the chip slide
+  - L183 ## 1.1.449 — every muscle marked from a 0 start, the suit's link on the board
+  - L193 ## 1.1.651 — the figures' material (owner)
+  - L203 ### The ground under the figures, as on Deep Wave (owner, 1.1.661)
+  - L210 ### The ground follows the figures' rectangle (owner, 1.1.662)
+  - L216 ### The ground: one soft spot on the whole panel (owner, 1.1.663)
+  - L229 ### Full-size figures and a deeper glass relief (owner, 1.1.665)
+  - L239 ### 1.1.668 — smooth figure
 
-`docs/xems-license-api.md` (226L)
+`docs/xems-license-api.md` (246L)
   - L1 # XEMS — лиценз, отключване на модули и обновяване (клиент v1.1.85)
   - L5 ## Модули
   - L24 ## Настройка на таблет (админ) и потребителски режим
@@ -1303,12 +1422,13 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L84 ### 2. Опресняване (веднъж на 24 h, във фон)
   - L97 ### 3. Проверка за нова версия
   - L114 ### 4. Клиентски картон (линк за клиента)
-  - L166 ### 5. XBody машината (мод v21) — само по заявка от треньора
-  - L181 ## Жетон (подписан от сървъра)
-  - L197 ## Какво остава за сървъра
-  - L204 ## Проверки (без Android)
-  - L210 ## Обновяване на таблета (1.1.588-ai, owner 2026-11-26)
-  - L220 ### Какво вижда заключен таблет в Настройки (owner, 2026-11-26, 1.1.589-ai)
+  - L178 ### 5. XBody машината (мод v21) — само по заявка от треньора
+  - L193 ## Жетон (подписан от сървъра)
+  - L209 ## Какво остава за сървъра
+  - L216 ## Проверки (без Android)
+  - L222 ## Обновяване на таблета (1.1.588-ai, owner 2026-11-26)
+  - L232 ### Какво вижда заключен таблет в Настройки (owner, 2026-11-26, 1.1.589-ai)
+  - L239 ## Отчет за ползването (1.1.675-ai, docs/xems-usage-log.md)
 
 `docs/xems-mastogo.md` (233L)
   - L1 # MASTOGO H-024B (DOMAS / PNrelief) — BLE protocol
@@ -1399,7 +1519,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L167 ## Жълто = вторият импулс на екрана (1.1.369-ai)
   - L199 ## Задържане 3 s върху иконата на канал = изравняване (1.1.371-ai)
 
-`docs/xems-plan.md` (69L)
+`docs/xems-plan.md` (79L)
   - L1 # XEMS — „План“ и следващ клиент (1.1.188-ai)
   - L8 ## Откъде идват часовете
   - L15 ## Разпознаване на клиента (по ред)
@@ -1409,6 +1529,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L42 ## Настройките
   - L58 ## Изглед (приоритет на вниманието)
   - L66 ## Статус в таба
+  - L70 ## 1.1.602 — the admin's suit standard at the next client; Demo first (owner, 2026-11-29)
 
 `docs/xems-program-fit.md` (111L)
   - L1 # Записана програма, запис от ⚙ на реда (1.1.238-ai, 1.1.239-ai; без адаптация от 1.1.323-ai; без дискета от 1.1.383-ai)
@@ -1479,41 +1600,49 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L8 ## The rules
   - L28 ## Where
 
-`docs/xems-scale-audit.md` (62L)
+`docs/xems-scale-audit.md` (70L)
   - L1 # Одит на модула „Кантар“ (1.1.301-ai)
   - L11 ## 1. Процес на мерене (причините за оплакванията)
   - L24 ## 2. Формули
-  - L44 ## 3. UI / UX
-  - L57 ## 4. Какво да се провери на първото истинско мерене
+  - L52 ## 3. UI / UX
+  - L65 ## 4. Какво да се провери на първото истинско мерене
 
-`docs/xems-scale.md` (535L)
+`docs/xems-scale.md` (868L)
   - L1 # Body-composition scale (Lepulse Lescale P1) — direct BLE, no Fitdays
   - L47 ## Code (`branding/java/src/com/isaigu/gymapp/wearable/scale/`, compile:wearable)
-  - L65 ## Senssun / MovingLife scales — Klausberg KB-7853 (1.1.306–307-ai, `ScaleSenssun`)
-  - L119 ## EMS use (1.1.286-ai)
-  - L130 ## Where the scale's data goes — every algorithm that uses the body (1.1.292-ai)
-  - L154 ### Readiness and focus, second pass (1.1.311-ai)
-  - L168 ### Client card — "Тяло" (1.1.310-ai)
-  - L182 ### Weight: the newest entry wins — typed or weighed (1.1.458-ai, owner)
-  - L189 ### Strength is never derived from the body (1.1.458-ai, owner)
-  - L195 ### Weight: the scale wins over the card (1.1.315-ai, owner; superseded by "newest entry wins" above)
-  - L202 ### Trend: tap a dot (1.1.315-ai)
-  - L206 ## Body type, physical age — what the fitness apps get wrong (1.1.287-ai)
-  - L225 ## XEMS model — sex-aware, steady (1.1.295-ai, `ScaleModel`)
-  - L251 ## Physiological limit between weigh-ins (1.1.342-ai, owner: "fat can't change that much in minutes")
-  - L261 ## State vs trait — why physical age jumped (1.1.300-ai)
-  - L275 ## One session must be enough — per-value stability (1.1.301-ai)
-  - L320 ## Owner's Fitdays report = test vector (1.1.288-ai)
-  - L327 ## Figures (1.1.288-ai)
-  - L332 ## Measuring — the stage and the session (1.1.301-ai, owner: "why does it make me step off?")
-  - L364 ## Scientific basis — "Научна основа" (1.1.298-ai, `ScaleSources`)
-  - L377 ## Result page (`ScaleScreen`) — two views
-  - L474 ## What the hardware is
-  - L485 ## Two verified open-source decoders (both MIT — portable to Java)
-  - L506 ## Measuring protocol (owner: no suit, thin clothes)
-  - L514 ## Validation path
-  - L519 ## Gemini / LLM
-  - L524 ## Licences of the ported code
+  - L66 ## Senssun / MovingLife scales — Klausberg KB-7853 (1.1.306–307-ai, `ScaleSenssun`)
+  - L120 ## Lefu / Unique Health — Webber PS577 "Liora" (1.1.618-ai, `ScaleLefu`)
+  - L165 ### BH270 read statically — what was taken, what was left (1.1.619-ai)
+  - L186 ### Lefu without disturbing the other scales (1.1.620-ai)
+  - L358 ## Test mode — hidden (1.1.634-ai, `ScaleTest`)
+  - L375 ## Guest with the scale (1.1.624-ai)
+  - L384 ## EMS use (1.1.286-ai)
+  - L395 ## Where the scale's data goes — every algorithm that uses the body (1.1.292-ai)
+  - L419 ### Readiness and focus, second pass (1.1.311-ai)
+  - L433 ### Client card — "Тяло" (1.1.310-ai)
+  - L447 ### Weight: the newest entry wins — typed or weighed (1.1.458-ai, owner)
+  - L454 ### Strength is never derived from the body (1.1.458-ai, owner)
+  - L460 ### Weight: the scale wins over the card (1.1.315-ai, owner; superseded by "newest entry wins" above)
+  - L467 ### Trend: tap a dot (1.1.315-ai)
+  - L471 ## Body type, physical age — what the fitness apps get wrong (1.1.287-ai)
+  - L490 ## XEMS model — sex-aware, steady (1.1.295-ai, `ScaleModel`)
+  - L516 ## Physiological limit between weigh-ins (1.1.342-ai, owner: "fat can't change that much in minutes")
+  - L526 ## State vs trait — why physical age jumped (1.1.300-ai)
+  - L540 ## One session must be enough — per-value stability (1.1.301-ai)
+  - L585 ## Body age = the age of a typical body like this (1.1.642-ai)
+  - L604 ## Principles by sex, age and input (1.1.643-ai)
+  - L630 ## Each scale in its own terms; the known scale first (1.1.644-ai)
+  - L653 ## Owner's Fitdays report = test vector (1.1.288-ai)
+  - L660 ## Figures (1.1.288-ai)
+  - L665 ## Measuring — the stage and the session (1.1.301-ai, owner: "why does it make me step off?")
+  - L697 ## Scientific basis — "Научна основа" (1.1.298-ai, `ScaleSources`)
+  - L710 ## Result page (`ScaleScreen`) — two views
+  - L807 ## What the hardware is
+  - L818 ## Two verified open-source decoders (both MIT — portable to Java)
+  - L839 ## Measuring protocol (owner: no suit, thin clothes)
+  - L847 ## Validation path
+  - L852 ## Gemini / LLM
+  - L857 ## Licences of the ported code
 
 `docs/xems-server-spec.md` (287L)
   - L1 # XEMS сървър — задание за доразработка (лицензи, функции, обновяване)
@@ -1602,6 +1731,12 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 `docs/xems-ui-shots.md` (15L)
   - L1 # Off-device screenshots of our own screens (`tools/ui-shot`)
 
+`docs/xems-usage-log.md` (29L)
+  - L1 # The machine's use — accounting for studios (owner, 2026-12)
+  - L6 ## Pieces
+  - L18 ## Deploy (not done by the agent)
+  - L24 ## Limits
+
 `docs/xems-ux-golden-rules.md` (73L)
   - L1 # UX golden rules — every screen, every level (tablet, band, report, card, PWA)
   - L8 ## 1. The owner's rules (they win over everything below)
@@ -1630,6 +1765,37 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L94 ## Setting it up (owner, 2026-10-28: "programming only through the interface")
   - L105 ## XEMS side (1.1.480-ai) — `wearable/voice/`
   - L118 ## Phase 3 — learned model
+
+`docs/xems-vr-cheer.md` (79L)
+  - L1 # VR cheer — encouraging notes in the headset during any game (spec, owner 2026-12)
+  - L11 ## Channel
+  - L16 ## What is counted
+  - L21 ## The note: kcal (sweet)
+  - L27 ## Alongside (rotate with the ladder)
+  - L35 ## Rules
+  - L39 ## Scenario (built, 1.1.668-ai + listener 1.5)
+  - L52 ## Movement in the energy (`VrMotion` → `AiEnergy.vrMet`)
+  - L62 ## Wire (UDP 47800, `VrWire`, `TabletLink`)
+  - L70 ## Not yet
+  - L75 ## Tests
+
+`docs/xems-vr-coach.md` (75L)
+  - L1 # VR coach — the trainer leads a client in the headset (1.1.615-ai; boxing 1.1.616-ai)
+  - L7 ## Two pictures
+  - L13 ## Wire (UDP 47800, same socket as the impulse dock; mirror `tablet.gd` / `coach.gd` ↔ `VrWire` / `VrView` / `VrCoach`)
+  - L24 ## Tablet: "Пулт VR" (`VrCoachScreen`, full screen, landscape)
+  - L36 ## Boxing / any patched game — layer mode (1.1.616-ai)
+  - L57 ## Floating pult over the cast (`VrCoachOverlay`)
+  - L62 ## Tests
+  - L71 ## Limits / not yet
+
+`docs/xems-vr-sound.md` (45L)
+  - L1 # The headset's sound in the suit (1.1.639-ai, listener 1.4)
+  - L7 ## Path
+  - L17 ## The feel (`VrSound`, = MusicPlayerEngine / MusicSync made live)
+  - L31 ## Trainer (VR sheet "VR хаптика")
+  - L36 ## Tests
+  - L42 ## Not known until the device
 
 `docs/xems-wiems-app.md` (572L)
   - L1 # XEMS WiEMS — light tablet app for one WiEMS unit, XEMS or bodytech suit (wiems/app, v1.21)
@@ -1810,7 +1976,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L39 ## Deploy
   - L57 ## Разходи
 
-`vr-bridge/README.md` (122L)
+`vr-bridge/README.md` (129L)
   - L1 # XEMS VR haptic bridge
   - L24 ## Tablet (in the APK since 1.1.395-ai; manual mode + zones since 1.1.396-ai)
   - L45 ## Build (layer)
@@ -1819,7 +1985,8 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L83 ## Tablet UI — the "VR" tile (1.1.402)
   - L96 ## Protocol
   - L111 ## Test
-  - L117 ## Zone hits (T_ZHIT, 1.1.579-ai)
+  - L117 ## Trainer's picture + cue (T_POSE / T_BUZZ, 1.1.616-ai)
+  - L124 ## Zone hits (T_ZHIT, 1.1.579-ai)
 
 `vr-bridge/patcher/android-launcher/README.md` (125L)
   - L1 # XEMS VR Launcher (on-device front end)
@@ -1834,15 +2001,16 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L111 ## Limits (what still needs a hand)
   - L118 ## Build & test
 
-`vr-workout/README.md` (216L)
+`vr-workout/README.md` (222L)
   - L1 # XEMS Studio — EMS VR workout for Quest 3
   - L7 ## The game (v0.4) — on the beat, felt three ways
   - L18 ## Real legs from the XEMS Motion sensors (body.gd source 0)
   - L29 ## The chef — scenario "Готвачът" (home menu → Сценарий)
   - L71 ## Power of a hit — every scenario (`scripts/game/power.gd`)
   - L189 ## In the Quest browser (WebXR) — the way it ships now
-  - L203 ## Build / preview
-  - L212 ## Licences
+  - L203 ## The trainer's pult (`scripts/game/coach.gd`, 1.1.615-ai)
+  - L209 ## Build / preview
+  - L218 ## Licences
 
 `vr-workout/assets/CREDITS.md` (29L)
   - L1 # Asset credits

@@ -31,10 +31,10 @@
     .prologue
     const-wide/high16 v0, 0x7ff8000000000000L    # Double.NaN
 
-    .line 99
+    .line 115
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 100
+    .line 116
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->target:D
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/wearable/scale/ScaleDetail$Control;->total:D

@@ -17,6 +17,10 @@
 # instance fields
 .field art:Landroid/graphics/Bitmap;
 
+.field artKey:I
+
+.field artS:Landroid/graphics/Bitmap;
+
 .field ax:[F
 
 .field ay:[F
@@ -24,6 +28,8 @@
 .field cov:[B
 
 .field glow:Landroid/graphics/Bitmap;
+
+.field glum:[B
 
 .field idx:[I
 
@@ -42,11 +48,16 @@
 
 # direct methods
 .method constructor <init>()V
-    .registers 1
+    .registers 2
 
     .prologue
-    .line 397
+    .line 403
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 420
+    const/4 v0, -0x1
+
+    iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->artKey:I
 
     return-void
 .end method

@@ -44,7 +44,12 @@ import java.util.Set;
  */
 public final class BluetensScreen {
     static final String PREFS = "xems_bluetens";
-    static final int MAX_PADS = 3;
+    /** One pad per person; Android links ~7 BLE devices at once. */
+    static final int MAX_PADS = 6;
+    /** A pad that stops by itself with more than this left is started again (less: the session simply ends). */
+    static final long RESUME_MIN_MS = 10000;
+    static final int RESUME_MAX = 12;
+    static final long RESUME_WAIT_MS = 15000;
     /** Live mode swaps between two files so the one playing is never overwritten. */
     static final String LIVE_A = "XLIVA", LIVE_B = "XLIVB";
 
@@ -96,9 +101,7 @@ public final class BluetensScreen {
                 p.stopAll();
             }
         } else if ("plus".equals(cmd) || "minus".equals(cmd)) {
-            for (Pad pad : p.pads) {
-                p.step(pad, "plus".equals(cmd) ? 1 : -1);
-            }
+            p.stepAll("plus".equals(cmd) ? 1 : -1);                // a voice step is for everybody, never a 🔒
         }
         return true;
     }
@@ -124,6 +127,13 @@ public final class BluetensScreen {
         TextView warn;
         LinearLayout control;
         Runnable hideWarn;
+        /** What this person bears (0 = not known yet): "Всички" + and this pad's + stop there. */
+        int ceiling;
+        TextView lock;
+        /** Its file ran out before the session's time: started again, waiting for the pad to say it runs. */
+        boolean resuming;
+        /** The strength it last ran at (a restart begins at 1 and is brought straight back here). */
+        int lastStrength;
     }
 
     static final class Page implements BluetensScan.Listener, BluetensLink.Listener, BluetensShell.Events {
@@ -169,6 +179,11 @@ public final class BluetensScreen {
         long startedAt;
         long lengthMs;
         boolean finished;
+        /** What ▶ sent, and whether the trainer ended it (■): a pad that stops by itself before the time is up
+         *  is started again — the session's minutes count, not the pad's (docs/xems-bluetens.md). */
+        String goFile;
+        boolean userStop;
+        int resumes;
         String hintText;
 
         LinearLayout programList;
@@ -182,6 +197,8 @@ public final class BluetensScreen {
         TextView emptyText;
         TextView hint;
         TextView go;
+        LinearLayout allCard;
+        View allControl;
         int goStyle = -1;
 
         Page(Activity a) {
@@ -237,13 +254,20 @@ public final class BluetensScreen {
             rp.leftMargin = dp(18);
             row.addView(right, rp);
             right.addView(clockCard(), XemsUi.matchWrap(a, 0));
+            allCard = allCard();
+            right.addView(allCard, XemsUi.matchWrap(a, 14));
             padRow = XemsUi.horizontal(a);
-            right.addView(padRow, XemsUi.matchWrap(a, 14));
+            HorizontalScrollView padScroll = new HorizontalScrollView(a);
+            padScroll.setFillViewport(true);
+            padScroll.setHorizontalScrollBarEnabled(false);
+            padScroll.addView(padRow);
+            right.addView(padScroll, XemsUi.matchWrap(a, 14));
             empty = emptyCard();
             right.addView(empty, XemsUi.matchWrap(a, 14));
             s.body.addView(row, XemsUi.matchWrap(a, 4));
 
             hint = XemsUi.text(a, "", 14, XemsUi.MUTED, false);
+            hint.setOnClickListener(new ShowLog(this));          // what the pads really said, one tap away
             hint.setGravity(Gravity.CENTER_VERTICAL);
             s.footer.addView(hint, new LinearLayout.LayoutParams(0, dp(56), 1f));
             go = XemsUi.button(a, "", XemsUi.PRIMARY);
@@ -311,6 +335,7 @@ public final class BluetensScreen {
         /** ■ on the pill: every pad stops (the window stays folded, showing it stopped). */
         void stopAll() {
             hintText = null;
+            userStop = true;
             for (Pad p : pads) {
                 if (p.link.shell.running) {
                     p.link.shell.stop();
@@ -950,10 +975,19 @@ public final class BluetensScreen {
             head.setGravity(Gravity.CENTER_VERTICAL);
             p.name = XemsUi.text(a, "", 17, XemsUi.TEXT, true);
             head.addView(p.name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            p.lock = XemsUi.chip(a, "", true, XemsUi.AMBER);
+            p.lock.setOnClickListener(new Unlock(this, p));
+            p.lock.setVisibility(View.GONE);
+            LinearLayout.LayoutParams kl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            kl.rightMargin = dp(8);
+            head.addView(p.lock, kl);
             p.battery = XemsUi.text(a, "", 14, XemsUi.MUTED, true);
             head.addView(p.battery);
+            p.card.setMinimumWidth(dp(250));
             p.card.addView(head);
             p.status = XemsUi.text(a, "", 13, XemsUi.MUTED, false);
+            p.status.setOnClickListener(new ShowLog(this));
             p.card.addView(p.status, XemsUi.matchWrap(a, 2));
 
             p.control = XemsUi.horizontal(a);
@@ -1017,6 +1051,12 @@ public final class BluetensScreen {
                 uploading |= p.link.shell.uploading;
                 swapping |= p.link.shell.swapping;
             }
+            boolean anyRunning = false;
+            for (Pad p : pads) {
+                anyRunning |= p.link.shell.running;
+            }
+            allCard.setVisibility(pads.size() > 1 ? View.VISIBLE : View.GONE);
+            allControl.setAlpha(anyRunning ? 1f : 0.4f);
             if (wasSwapping && !swapping && running) {
                 hintText = tr("✓ Новите стойности работят", "✓ The new values are on");
             }
@@ -1091,6 +1131,8 @@ public final class BluetensScreen {
             p.status.setText(st);
             p.status.setTextColor(col);
             p.value.setText(String.valueOf(sh.running ? sh.strength : 0));
+            p.lock.setText("🔒 " + p.ceiling);
+            p.lock.setVisibility(p.ceiling > 0 ? View.VISIBLE : View.GONE);
             boolean live = sh.running && l.state == BluetensLink.READY;
             p.control.setAlpha(live ? 1f : 0.4f);
             p.minus.setEnabled(live);
@@ -1205,6 +1247,7 @@ public final class BluetensScreen {
         void go() {
             hintText = null;
             if (running) {
+                userStop = true;
                 for (Pad p : pads) {
                     p.link.shell.stop();
                 }
@@ -1222,7 +1265,11 @@ public final class BluetensScreen {
                     : BluetensPrograms.fileName(program, minutes);
             lengthMs = (long) lok.ms();
             finished = false;
+            goFile = file;
+            userStop = false;
+            resumes = 0;
             for (Pad p : pads) {
+                p.resuming = false;
                 if (p.link.state == BluetensLink.READY) {
                     p.link.shell.start(file, content);
                 }
@@ -1235,17 +1282,163 @@ public final class BluetensScreen {
             if (!sh.running) {
                 return;
             }
+            if (dir > 0 && p.ceiling > 0 && sh.strength >= p.ceiling) {
+                hintText = tr("Таванът на " + p.name.getText() + " е " + p.ceiling + " — докосни 🔒, за да го махнеш.",
+                        p.name.getText() + "'s limit is " + p.ceiling + " — tap 🔒 to lift it.");
+                render();
+                return;
+            }
             int v = Math.max(1, Math.min(BluetensShell.MAX_STRENGTH, sh.strength + dir));
             if (v != sh.strength) {
                 sh.strength = v;                              // shown at once; the pad confirms
                 sh.strength(v);
                 p.value.setText(String.valueOf(v));
+                if (dir < 0) {
+                    p.ceiling = v;                            // lowered for this person: what they bear
+                    renderPad(p, pads.indexOf(p));
+                }
             }
+        }
+
+        /** "Всички": one step on every running pad — up only to each one's own limit, down for everybody. */
+        void stepAll(int dir) {
+            boolean capped = false;
+            for (Pad p : pads) {
+                BluetensShell sh = p.link.shell;
+                if (!sh.running || p.link.state != BluetensLink.READY) {
+                    continue;
+                }
+                if (dir > 0 && p.ceiling > 0 && sh.strength >= p.ceiling) {
+                    capped = true;
+                    continue;
+                }
+                int v = Math.max(1, Math.min(BluetensShell.MAX_STRENGTH, sh.strength + dir));
+                if (v != sh.strength) {
+                    sh.strength = v;
+                    sh.strength(v);
+                    p.value.setText(String.valueOf(v));
+                }
+            }
+            if (capped && dir > 0) {
+                hintText = tr("🔒 Който е на тавана си, остава там.", "🔒 Whoever is at their limit stays there.");
+                render();
+            }
+        }
+
+        /** Every pad's conversation (→ sent, ← heard, ⌛ no answer) — copyable, for when a program does not start. */
+        void logDialog(String extra) {
+            android.app.Dialog d = new android.app.Dialog(a);
+            d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            LinearLayout c = XemsUi.card(a);
+            c.setPadding(dp(20), dp(18), dp(20), dp(18));
+            c.addView(XemsUi.text(a, tr("Какво казват устройствата", "What the pads say"), 18, XemsUi.TEXT, true));
+            StringBuilder s = new StringBuilder();
+            s.append("XEMS · ").append(tab()).append('\n');
+            for (int i = 0; i < pads.size(); i++) {
+                Pad p = pads.get(i);
+                BluetensShell sh = p.link.shell;
+                s.append("== ").append(i + 1).append(" · ").append(p.name.getText()).append(" · ").append(p.link.mac)
+                        .append(" · v").append(sh.version).append(sh.v2 ? " (v2)" : "").append(p.link.duo ? " duo" : "")
+                        .append(" · бат ").append(sh.batteryMv).append('\n');
+                for (String l : sh.log) {
+                    s.append(l).append('\n');
+                }
+                s.append('\n');
+            }
+            s.append(extra);
+            String text = s.toString();
+            LinearLayout row = XemsUi.horizontal(a);
+            TextView copy = XemsUi.button(a, tr("Копирай", "Copy"), XemsUi.PRIMARY);
+            copy.setOnClickListener(new CopyText(this, text));
+            TextView ask = XemsUi.button(a, tr("🔎  Попитай устройството", "🔎  Ask the pad"), XemsUi.SECONDARY);
+            ask.setOnClickListener(new Probe(this, d));
+            TextView clear = XemsUi.button(a, tr("🧹  Изчисти паметта", "🧹  Clear the memory"), XemsUi.SECONDARY);
+            clear.setOnClickListener(new ClearMemory(this, d));
+            TextView close = XemsUi.button(a, tr("Затвори", "Close"), XemsUi.GHOST);
+            close.setOnClickListener(new Dismiss(d));
+            row.addView(copy, new LinearLayout.LayoutParams(0, dp(52), 1f));
+            TextView[] more = {ask, clear, close};
+            for (TextView b : more) {
+                LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(0, dp(52), 1.2f);
+                bl.leftMargin = dp(10);
+                row.addView(b, bl);
+            }
+            c.addView(row, XemsUi.matchWrap(a, 12));                 // the buttons first: always on screen
+            TextView log = XemsUi.text(a, text, 11.5f, XemsUi.MUTED, false);
+            log.setTypeface(android.graphics.Typeface.MONOSPACE);
+            log.setTextIsSelectable(true);
+            android.widget.ScrollView sv = new android.widget.ScrollView(a);
+            sv.addView(log);
+            LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                    (int) (a.getResources().getDisplayMetrics().heightPixels * 0.5f));
+            sl.topMargin = dp(12);
+            c.addView(sv, sl);
+            d.setContentView(c);
+            Window w = d.getWindow();
+            if (w != null) {
+                w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+                w.setLayout((int) (a.getResources().getDisplayMetrics().widthPixels * 0.8f), ViewGroup.LayoutParams.WRAP_CONTENT);
+            }
+            d.show();
+        }
+
+        /** 🧹 every linked pad's memory: our files go (the vendor's programs stay); whatever is needed comes back. */
+        void clearMemory() {
+            int n = 0;
+            for (Pad p : pads) {
+                if (p.link.state == BluetensLink.READY) {
+                    p.link.shell.clearMemory();
+                    n++;
+                }
+            }
+            hintText = n == 0 ? tr("Няма свързано устройство.", "No pad linked.")
+                    : tr("🧹 Чистя паметта — програмите на производителя остават.", "🧹 Clearing — the vendor's programs stay.");
+            render();
+        }
+
+        void unlock(Pad p) {
+            p.ceiling = 0;
+            hintText = null;
+            render();
+        }
+
+        LinearLayout allCard() {
+            LinearLayout card = XemsUi.card(a);
+            LinearLayout row = XemsUi.horizontal(a);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout texts = XemsUi.vertical(a);
+            texts.addView(XemsUi.text(a, tr("Всички заедно", "Everyone together"), 18, XemsUi.TEXT, true));
+            texts.addView(XemsUi.text(a, tr("по 1 на всеки — до неговия 🔒 таван", "1 step each — up to their own 🔒 limit"),
+                    12.5f, XemsUi.MUTED, false));
+            row.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            LinearLayout ctl = XemsUi.horizontal(a);
+            TextView minus = XemsUi.iconButton(a, "−", XemsUi.SURFACE, XemsUi.TEXT, 56);
+            TextView plus = XemsUi.iconButton(a, "+", XemsUi.SURFACE, XemsUi.TEXT, 56);
+            XemsUi.repeatOnHold(minus, new StepAll(this), -1);
+            XemsUi.repeatOnHold(plus, new StepAll(this), +1);
+            ctl.addView(minus);
+            LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            pl.leftMargin = dp(12);
+            ctl.addView(plus, pl);
+            row.addView(ctl);
+            allControl = ctl;
+            card.addView(row);
+            card.setVisibility(View.GONE);
+            return card;
         }
 
         void tick() {
             if (closed || !running) {
                 return;
+            }
+            if (resumes > 0 && !userStop && System.currentTimeMillis() - startedAt >= lengthMs) {
+                userStop = true;                              // a restarted file is longer than what was left: end on time
+                for (Pad p : pads) {
+                    if (p.link.shell.running) {
+                        p.link.shell.stop();
+                    }
+                }
             }
             render();
             main.postDelayed(new Tick(this), 1000);
@@ -1263,14 +1456,59 @@ public final class BluetensScreen {
             Pad p = find(sh);
             if (p != null) {
                 p.value.setText(String.valueOf(sh.running ? value : 0));
+                if (sh.running && value > 0) {
+                    p.lastStrength = value;
+                }
+            }
+        }
+
+        /** A pad's file ended before the session's time (its own stop, not ■): start it again at the same strength. */
+        boolean resume(BluetensShell sh) {
+            Pad p = find(sh);
+            if (p == null || closed || !running || userStop || !sh.endedByPad || p.link.state != BluetensLink.READY) {
+                return false;
+            }
+            long left = lengthMs - (System.currentTimeMillis() - startedAt);
+            String file = sh.runningFile != null ? sh.runningFile : goFile;
+            if (left < RESUME_MIN_MS || resumes >= RESUME_MAX || file == null) {
+                return false;
+            }
+            resumes++;
+            sh.note("↻ спря " + left / 1000 + " s преди края на сесията — пускам " + file + " отново на сила "
+                    + Math.max(1, p.lastStrength));
+            p.resuming = true;
+            hintText = tr(p.name.getText() + " спря преди края — пуснах го отново на " + Math.max(1, p.lastStrength) + ".",
+                    p.name.getText() + " stopped before the end — started it again at " + Math.max(1, p.lastStrength) + ".");
+            sh.play(file, Math.max(1, p.lastStrength));
+            main.postDelayed(new ResumeTimeout(this, p), RESUME_WAIT_MS);
+            return true;
+        }
+
+        /** A restart the pad did not take: that pad counts as stopped. */
+        void resumeGaveUp(Pad p) {
+            if (p.resuming && !p.link.shell.running) {
+                p.resuming = false;
+                settle();
             }
         }
 
         @Override
         public void onRunning(BluetensShell sh, boolean on) {
+            Pad me = find(sh);
+            if (on && me != null) {
+                me.resuming = false;
+            } else if (!on && !sh.running && resume(sh)) {
+                render();
+                return;
+            }
+            settle();
+        }
+
+        /** The page runs while any pad runs (or is being started again). */
+        void settle() {
             boolean any = false;
             for (Pad p : pads) {
-                any |= p.link.shell.running;
+                any |= p.link.shell.running || p.resuming;
             }
             if (any && !running) {
                 running = true;
@@ -1314,8 +1552,17 @@ public final class BluetensScreen {
 
         @Override
         public void onFailed(BluetensShell sh, String what) {
-            if (!"str".equals(what) && !"bat".equals(what)) {
-                hintText = tr("Устройството не отговори — опитай пак.", "The pad did not answer — try again.");
+            Pad me = find(sh);
+            if ("ssta".equals(what) && me != null && me.resuming) {
+                me.resuming = false;
+                settle();
+            }
+            if ("full".equals(what)) {
+                hintText = tr("Паметта на устройството е пълна и не се освободи — докосни тук за подробности.",
+                        "The pad's memory is full — tap here for details.");
+            } else if (!"str".equals(what) && !"bat".equals(what)) {
+                hintText = tr("Устройството не отговори — докосни тук, за да видиш какво каза.",
+                        "The pad did not answer — tap here to see what it said.");
             }
             render();
         }
@@ -1488,6 +1735,124 @@ public final class BluetensScreen {
         }
     }
 
+    static final class ShowLog implements View.OnClickListener {
+        final Page v;
+
+        ShowLog(Page v) {
+            this.v = v;
+        }
+
+        @Override
+        public void onClick(View view) {
+            v.logDialog("");
+        }
+    }
+
+    static final class CopyText implements View.OnClickListener {
+        final Page v;
+        final String text;
+
+        CopyText(Page v, String text) {
+            this.v = v;
+            this.text = text;
+        }
+
+        @Override
+        public void onClick(View view) {
+            try {
+                android.content.ClipboardManager cm = (android.content.ClipboardManager) v.a.getSystemService(
+                        Context.CLIPBOARD_SERVICE);
+                cm.setPrimaryClip(android.content.ClipData.newPlainText("XEMS Bluetens", text));
+                v.hintText = tr("✓ Копирано — изпрати го.", "✓ Copied — send it.");
+                v.render();
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    static final class Probe implements View.OnClickListener {
+        final Page v;
+        final android.app.Dialog d;
+
+        Probe(Page v, android.app.Dialog d) {
+            this.v = v;
+            this.d = d;
+        }
+
+        @Override
+        public void onClick(View view) {
+            d.dismiss();
+            int n = 0;
+            for (Pad p : v.pads) {
+                if (p.link.state == BluetensLink.READY && !p.link.shell.running) {
+                    p.link.shell.probe();
+                    n++;
+                }
+            }
+            v.hintText = n == 0 ? tr("Спри устройството и свържи — питам само спряно.", "Stop the pad first.")
+                    : tr("🔎 Питам устройството (~15 s) — после докосни тук и копирай дневника.",
+                    "🔎 Asking (~15 s) — then tap here and copy the log.");
+            v.render();
+        }
+    }
+
+    static final class ClearMemory implements View.OnClickListener {
+        final Page v;
+        final android.app.Dialog d;
+
+        ClearMemory(Page v, android.app.Dialog d) {
+            this.v = v;
+            this.d = d;
+        }
+
+        @Override
+        public void onClick(View view) {
+            d.dismiss();
+            v.clearMemory();
+        }
+    }
+
+    static final class Dismiss implements View.OnClickListener {
+        final android.app.Dialog d;
+
+        Dismiss(android.app.Dialog d) {
+            this.d = d;
+        }
+
+        @Override
+        public void onClick(View view) {
+            d.dismiss();
+        }
+    }
+
+    static final class StepAll implements XemsUi.OnStep {
+        final Page v;
+
+        StepAll(Page v) {
+            this.v = v;
+        }
+
+        @Override
+        public void onStep(int direction) {
+            v.stepAll(direction);
+        }
+    }
+
+    static final class Unlock implements View.OnClickListener {
+        final Page v;
+        final Pad p;
+
+        Unlock(Page v, Pad p) {
+            this.v = v;
+            this.p = p;
+        }
+
+        @Override
+        public void onClick(View view) {
+            v.unlock(p);
+        }
+    }
+
     static final class Step implements XemsUi.OnStep {
         final Page v;
         final Pad p;
@@ -1513,6 +1878,21 @@ public final class BluetensScreen {
         @Override
         public void run() {
             v.tick();
+        }
+    }
+
+    static final class ResumeTimeout implements Runnable {
+        final Page v;
+        final Pad p;
+
+        ResumeTimeout(Page v, Pad p) {
+            this.v = v;
+            this.p = p;
+        }
+
+        @Override
+        public void run() {
+            v.resumeGaveUp(p);
         }
     }
 

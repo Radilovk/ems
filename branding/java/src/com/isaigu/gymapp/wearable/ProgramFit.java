@@ -92,6 +92,7 @@ public final class ProgramFit {
             TrainItem it = list.get(i);
             if (it != null && !it.isEmpty() && it.getTrainProgram() != null) {
                 com.isaigu.gymapp.train.utils.ProgramLive.seen(it);
+                DayAdapt.tick(it);
             }
         }
     }
@@ -100,7 +101,7 @@ public final class ProgramFit {
     public static void onEdit(TrainItem it, TrainProgram was, TrainProgram now) {
         try {
             if (it != null && it.data != null && it.data.trainUser != null) {
-                ClientPrograms.save(it.data.trainUser, now);
+                ClientPrograms.save(it.data.trainUser, DayAdapt.clean(it, now));   // the day's easing is not the client's program
             }
         } catch (Throwable t) {
             XemsGuard.report("ProgramFit.onEdit", t);
@@ -169,6 +170,7 @@ public final class ProgramFit {
             }
             if (content != null) {
                 com.isaigu.gymapp.dialog.ParamDialogUi.style(content);
+                com.isaigu.gymapp.bodytech.SuitStandard.inDialog(content);
             }
         } catch (Throwable t) {
             XemsGuard.report("ProgramFit.attachSwitch", t);

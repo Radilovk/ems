@@ -57,6 +57,8 @@ public final class ClientSort {
     static final String BAR_TAG = "xems_client_sort";
     static final long DAY = 24L * 3600L * 1000L;
 
+    /** XemsLocalStore.SAMPLE_USER_ID: the Demo client. */
+    static final long DEMO_ID = -1L;
     static final int SORT_NAME = 0;
     static final int SORT_LAST = 1;
     static final int SORT_MOST = 2;
@@ -187,6 +189,15 @@ public final class ClientSort {
                 }
             }
             out.addAll(0, first);
+        }
+        // the admin's setup (owner, 2026-11-29): the Demo client always first in the picker
+        if (picker && com.isaigu.gymapp.bodytech.SuitStandard.unlocked()) {
+            for (int i = 1; i < out.size(); i++) {
+                if (out.get(i).id == DEMO_ID) {
+                    out.add(0, out.remove(i));
+                    break;
+                }
+            }
         }
         return out;
     }
@@ -421,6 +432,12 @@ public final class ClientSort {
                     lp.leftMargin = XemsUi.dp(c, 10);
                     lp.gravity = Gravity.CENTER_VERTICAL;
                     parent.addView(b, parent.indexOfChild(et) + 1, lp);
+                    if (owner == null) {
+                        LinearLayout.LayoutParams gl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, h);
+                        gl.leftMargin = XemsUi.dp(c, 10);
+                        gl.gravity = Gravity.CENTER_VERTICAL;
+                        parent.addView(guestChip(c), parent.indexOfChild(b) + 1, gl);
+                    }
                 } else if (parent instanceof RelativeLayout) {
                     // right of the field, left of ↻ (QuickStart) when it is there
                     View refresh = parent.findViewWithTag(QuickStart.REFRESH_TAG);
@@ -432,9 +449,21 @@ public final class ClientSort {
                     lp.addRule(RelativeLayout.CENTER_VERTICAL);
                     lp.rightMargin = right;
                     parent.addView(b, lp);
+                    int gw = 0;
+                    if (owner == null) {
+                        // "⚖ Гост" left of ⇅: a weigh-in without a client, its analysis to the phone by QR
+                        TextView g = guestChip(c);
+                        g.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+                        gw = g.getMeasuredWidth() + XemsUi.dp(c, 10);
+                        RelativeLayout.LayoutParams gl = new RelativeLayout.LayoutParams(g.getMeasuredWidth(), h);
+                        gl.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+                        gl.addRule(RelativeLayout.CENTER_VERTICAL);
+                        gl.rightMargin = right + w + XemsUi.dp(c, 10);
+                        parent.addView(g, gl);
+                    }
                     if (et.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
                         ViewGroup.MarginLayoutParams m = (ViewGroup.MarginLayoutParams) et.getLayoutParams();
-                        m.rightMargin = m.rightMargin + w + XemsUi.dp(c, 10);
+                        m.rightMargin = m.rightMargin + w + gw + XemsUi.dp(c, 10);
                         et.setLayoutParams(m);
                     }
                 }
@@ -442,6 +471,20 @@ public final class ClientSort {
                 XemsGuard.report("ClientSort.bar", t);
             }
         }
+    }
+
+    static final String GUEST_TAG = "xems_guest_scale";
+
+    /** "⚖ Гост": the scale for someone without a profile (GuestWeigh). */
+    static TextView guestChip(Context c) {
+        TextView g = XemsUi.chip(c, "⚖  " + tr("Гост", "Guest"), false, XemsUi.ACCENT);
+        g.setTag(GUEST_TAG);
+        g.setSingleLine(true);
+        g.setGravity(Gravity.CENTER);
+        g.setPadding(XemsUi.dp(c, 14), 0, XemsUi.dp(c, 14), 0);
+        g.setContentDescription(tr("Кантар за гост без профил", "Scale for a guest without a profile"));
+        g.setOnClickListener(new com.isaigu.gymapp.wearable.scale.GuestWeigh.Open());
+        return g;
     }
 
     /** "⇅ А–Я", "⇅ Последна · 2": the order, and how many filters are on (green while any is). */
@@ -644,5 +687,143 @@ public final class ClientSort {
         } catch (Throwable t) {
             XemsGuard.report("ClientSort.refresh", t);
         }
+    }
+
+    // ------------------------------------------------------------------ the focus board's client menu (1.1.636)
+
+    /** One client of the focus board's menu. */
+    public static final class Entry {
+        public TrainUser user;
+        /** Today's appointment start (0 = none today). */
+        public long at;
+        /** Trained (or loaded) for today's appointment already. */
+        public boolean done;
+        /** Demo client. */
+        public boolean demo;
+        /** Last training start (0 = none) and how many. */
+        public long last;
+        public int count;
+        /** 0 = Demo, 1 = today's bookings, 2 = everyone else. */
+        public int group;
+    }
+
+    /**
+     * The focus board's client menu (owner, 1.1.636): Demo always first; then today's bookings from the calendar in
+     * their order (also those already trained, marked); then everyone else in the list's order and filters
+     * ({@link #view}). Clients in another training row are left out (the one on this suit, {@code keep}, stays).
+     */
+    public static List<Entry> board(Context c, long keep) {
+        List<Entry> out = new ArrayList<Entry>();
+        try {
+            List<TrainUser> all = Schedule.users();
+            Set<Long> busy = busy();
+            busy.remove(keep);
+            Map<Long, long[]> st = c != null ? stats(c) : new HashMap<Long, long[]>();
+            Set<Long> seen = new HashSet<Long>();
+            for (int i = 0; i < all.size(); i++) {
+                TrainUser u = all.get(i);
+                if (u != null && u.id == DEMO_ID && !busy.contains(u.id)) {
+                    out.add(entry(u, 0, st));
+                    seen.add(u.id);
+                    break;
+                }
+            }
+            long now = System.currentTimeMillis();
+            if (c != null && Schedule.canRead(c)) {
+                java.util.Calendar k = java.util.Calendar.getInstance();
+                k.setTimeInMillis(now);
+                k.set(java.util.Calendar.HOUR_OF_DAY, 0);
+                k.set(java.util.Calendar.MINUTE, 0);
+                k.set(java.util.Calendar.SECOND, 0);
+                k.set(java.util.Calendar.MILLISECOND, 0);
+                long from = k.getTimeInMillis();
+                List<Schedule.Appt> day = Schedule.read(c, from, from + DAY);
+                for (int i = 0; i < day.size(); i++) {
+                    Schedule.Appt ap = day.get(i);
+                    if (ap.user == null || seen.contains(ap.user.id) || busy.contains(ap.user.id)) {
+                        continue;
+                    }
+                    TrainUser u = byId(all, ap.user.id);
+                    Entry e = entry(u != null ? u : ap.user, 1, st);
+                    e.at = ap.begin;
+                    e.done = NextClient.done(c, ap) || NextClient.trainedSince(c, ap.user.id, ap.begin - 45 * 60000L);
+                    out.add(e);
+                    seen.add(ap.user.id);
+                }
+            }
+            long was = keepId;
+            keepId = keep;
+            List<TrainUser> rest;
+            try {
+                rest = view(all, true);
+            } finally {
+                keepId = was;
+            }
+            for (int i = 0; i < rest.size(); i++) {
+                TrainUser u = rest.get(i);
+                if (u != null && !seen.contains(u.id)) {
+                    out.add(entry(u, 2, st));
+                    seen.add(u.id);
+                }
+            }
+            // the one on the suit stays offered even when a filter hides it
+            TrainUser own = byId(all, keep);
+            if (own != null && !seen.contains(keep)) {
+                out.add(entry(own, 2, st));
+            }
+        } catch (Throwable t) {
+            XemsGuard.report("ClientSort.board", t);
+        }
+        return out;
+    }
+
+    private static Entry entry(TrainUser u, int group, Map<Long, long[]> st) {
+        Entry e = new Entry();
+        e.user = u;
+        e.group = group;
+        e.demo = u.id == DEMO_ID;
+        long[] s = st.get(u.id);
+        e.last = s != null ? s[0] : 0L;
+        e.count = s != null ? (int) s[1] : 0;
+        return e;
+    }
+
+    private static TrainUser byId(List<TrainUser> all, long id) {
+        for (int i = 0; i < all.size(); i++) {
+            TrainUser u = all.get(i);
+            if (u != null && u.id == id) {
+                return u;
+            }
+        }
+        return null;
+    }
+
+    /** The shown name of a client (the lists' own). */
+    public static String nameOf(TrainUser u) {
+        return u != null ? name(u) : "";
+    }
+
+    /** The order chosen for the client lists (A–Z, last, most, newest = 0…3) — one setting for every list. */
+    public static int sortOf(Context c) {
+        return c != null ? c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt("sort", SORT_NAME) : SORT_NAME;
+    }
+
+    public static void setSort(Context c, int s) {
+        if (c != null) {
+            c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("sort", s).apply();
+        }
+    }
+
+    public static String sortLabel(int s) {
+        return sortShort(s);
+    }
+
+    /** How many filters (sex, activity, goal) the client list has on. */
+    public static int filtersOn(Context c) {
+        if (c == null) {
+            return 0;
+        }
+        SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        return (p.getInt("sex", 0) != 0 ? 1 : 0) + (p.getInt("act", 0) != 0 ? 1 : 0) + (p.getInt("goal", 0) != 0 ? 1 : 0);
     }
 }

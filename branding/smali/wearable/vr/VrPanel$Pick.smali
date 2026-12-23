@@ -22,6 +22,8 @@
 
 .field static final SMOOTH:I = 0x1
 
+.field static final SOUND:I = 0x2
+
 
 # instance fields
 .field private final what:I
@@ -32,46 +34,59 @@
     .registers 2
 
     .prologue
-    .line 427
+    .line 572
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 428
+    .line 573
     iput p1, p0, Lcom/isaigu/gymapp/wearable/vr/VrPanel$Pick;->what:I
 
-    .line 429
+    .line 574
     return-void
 .end method
 
 
 # virtual methods
 .method public onIndex(I)V
-    .registers 4
+    .registers 5
 
     .prologue
-    .line 433
+    .line 578
     # getter for: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->activity:Landroid/app/Activity;
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$800()Landroid/app/Activity;
 
     move-result-object v0
 
-    .line 434
+    .line 579
     iget v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrPanel$Pick;->what:I
 
     if-nez v1, :cond_f
 
-    .line 435
+    .line 580
     invoke-static {v0, p1}, Lcom/isaigu/gymapp/wearable/vr/VrSettings;->setSensitivity(Landroid/content/Context;I)V
 
-    .line 439
+    .line 586
     :goto_b
     # invokes: Lcom/isaigu/gymapp/wearable/vr/VrPanel;->fillFeel()V
     invoke-static {}, Lcom/isaigu/gymapp/wearable/vr/VrPanel;->access$900()V
 
-    .line 440
+    .line 587
     return-void
 
-    .line 437
+    .line 581
     :cond_f
+    iget v1, p0, Lcom/isaigu/gymapp/wearable/vr/VrPanel$Pick;->what:I
+
+    const/4 v2, 0x2
+
+    if-ne v1, v2, :cond_18
+
+    .line 582
+    invoke-static {v0, p1}, Lcom/isaigu/gymapp/wearable/vr/VrSettings;->setSound(Landroid/content/Context;I)V
+
+    goto :goto_b
+
+    .line 584
+    :cond_18
     invoke-static {v0, p1}, Lcom/isaigu/gymapp/wearable/vr/VrSettings;->setSmoothIndex(Landroid/content/Context;I)V
 
     goto :goto_b

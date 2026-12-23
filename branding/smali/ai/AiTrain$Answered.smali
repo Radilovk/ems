@@ -32,22 +32,22 @@
     .registers 5
 
     .prologue
-    .line 1665
+    .line 1672
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1666
+    .line 1673
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/AiTrain$Answered;->r:Lcom/isaigu/gymapp/ai/AiCoach$Reply;
 
-    .line 1667
+    .line 1674
     iput p2, p0, Lcom/isaigu/gymapp/ai/AiTrain$Answered;->my:I
 
-    .line 1668
+    .line 1675
     iput-boolean p3, p0, Lcom/isaigu/gymapp/ai/AiTrain$Answered;->live:Z
 
-    .line 1669
+    .line 1676
     iput-object p4, p0, Lcom/isaigu/gymapp/ai/AiTrain$Answered;->text:Ljava/lang/String;
 
-    .line 1670
+    .line 1677
     return-void
 .end method
 
@@ -57,7 +57,7 @@
     .registers 5
 
     .prologue
-    .line 1675
+    .line 1682
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AiTrain$Answered;->r:Lcom/isaigu/gymapp/ai/AiCoach$Reply;
 
@@ -71,15 +71,15 @@
     :try_end_b
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_b} :catch_c
 
-    .line 1679
+    .line 1686
     :goto_b
     return-void
 
-    .line 1676
+    .line 1683
     :catch_c
     move-exception v0
 
-    .line 1677
+    .line 1684
     const-string v1, "ai-train"
 
     new-instance v2, Ljava/lang/StringBuilder;

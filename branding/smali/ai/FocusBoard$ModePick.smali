@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 939
+    .line 944
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 940
+    .line 945
     iput p1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$ModePick;->mode:I
 
-    .line 941
+    .line 946
     return-void
 .end method
 
@@ -42,23 +42,22 @@
     .registers 4
 
     .prologue
-    .line 945
+    .line 950
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 946
+    .line 951
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->closeModeMenu()V
 
-    .line 947
-    # invokes: Lcom/isaigu/gymapp/ai/FocusBoard;->current()Lcom/isaigu/gymapp/train/model/TrainItem;
-    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$900()Lcom/isaigu/gymapp/train/model/TrainItem;
+    .line 952
+    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->current()Lcom/isaigu/gymapp/train/model/TrainItem;
 
     move-result-object v0
 
-    .line 948
+    .line 953
     if-eqz v0, :cond_15
 
     # invokes: Lcom/isaigu/gymapp/ai/FocusBoard;->mode(Lcom/isaigu/gymapp/train/model/TrainItem;)I
-    invoke-static {v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$1500(Lcom/isaigu/gymapp/train/model/TrainItem;)I
+    invoke-static {v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$1400(Lcom/isaigu/gymapp/train/model/TrainItem;)I
 
     move-result v0
 
@@ -66,14 +65,14 @@
 
     if-ne v0, v1, :cond_15
 
-    .line 953
+    .line 958
     :goto_14
     return-void
 
-    .line 951
+    .line 956
     :cond_15
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->MODE_IDS:[Ljava/lang/String;
-    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$1600()[Ljava/lang/String;
+    invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$1500()[Ljava/lang/String;
 
     move-result-object v0
 
@@ -83,7 +82,7 @@
 
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->press(Ljava/lang/String;)Z
 
-    .line 952
+    .line 957
     # invokes: Lcom/isaigu/gymapp/ai/FocusBoard;->later()V
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$300()V
 

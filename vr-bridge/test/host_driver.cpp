@@ -81,11 +81,38 @@ int main(int argc, char** argv) {
     // Shim: a game that links xrApplyHapticFeedback directly must go through the layer too (used for i == 0).
     auto applyExport = shimMode ? reinterpret_cast<PFN_xrApplyHapticFeedback>(dlsym(so, "xrApplyHapticFeedback")) : apply;
 
+    // The trainer's picture: the game makes its controller spaces and locates views + hands every frame.
+    auto locViews = get<PFN_xrLocateViews>(gipa, "xrLocateViews");
+    auto locSpace = get<PFN_xrLocateSpace>(gipa, "xrLocateSpace");
+    auto mkSpace  = get<PFN_xrCreateActionSpace>(gipa, "xrCreateActionSpace");
+    if (shimMode) {   // a game that links them directly goes through the layer too
+        locViews = reinterpret_cast<PFN_xrLocateViews>(dlsym(so, "xrLocateViews"));
+        locSpace = reinterpret_cast<PFN_xrLocateSpace>(dlsym(so, "xrLocateSpace"));
+        mkSpace  = reinterpret_cast<PFN_xrCreateActionSpace>(dlsym(so, "xrCreateActionSpace"));
+    }
+    if (!locViews || !locSpace || !mkSpace) { puts("pose hooks missing FAIL"); return 1; }
+    XrSpace grip[2];
+    for (int h = 0; h < 2; ++h) {
+        XrActionSpaceCreateInfo sci{XR_TYPE_ACTION_SPACE_CREATE_INFO, nullptr, kBoth, h ? kRight : kLeft, {{0, 0, 0, 1}, {0, 0, 0}}};
+        mkSpace(kSess, &sci, &grip[h]);
+    }
+    auto frame = [&]() {
+        XrViewLocateInfo vli{XR_TYPE_VIEW_LOCATE_INFO, nullptr, XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO, 0, kStage};
+        XrViewState vs{XR_TYPE_VIEW_STATE};
+        XrView views[2] = {{XR_TYPE_VIEW}, {XR_TYPE_VIEW}};
+        uint32_t n = 0;
+        locViews(kSess, &vli, &vs, 2, &n, views);
+        for (int h = 0; h < 2; ++h) {
+            XrSpaceLocation loc{XR_TYPE_SPACE_LOCATION};
+            locSpace(grip[h], kStage, 0, &loc);
+        }
+    };
+
     XrEventDataBuffer ev{XR_TYPE_EVENT_DATA_BUFFER};
     *pendingEvent = true;  // -> FOCUSED
     poll(inst, &ev);
 
-    sleepMs(1500);  // pairing + a few PING/PONG rounds
+    for (int i = 0; i < 136; ++i) { frame(); sleepMs(11); }   // pairing + PING/PONG rounds, poses flowing
 
     double worstUs = 0;
     for (int i = 0; i < 40; ++i) {  // 20 left, 20 right, XrHapticVibration
@@ -95,8 +122,10 @@ int main(int argc, char** argv) {
         auto t = std::chrono::steady_clock::now();
         (i == 0 ? applyExport : apply)(kSess, &ai, reinterpret_cast<XrHapticBaseHeader*>(&v));
         worstUs = std::max(worstUs, std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - t).count());
+        frame();
         sleepMs(11);
     }
+    for (int i = 0; i < 40; ++i) { frame(); sleepMs(11); }   // the tablet's cue (T_BUZZ, 2 pulses) plays now
     {   // XR_NULL_PATH -> bound sources on both hands -> HAND_BOTH; PCM 160 samples @ 2 kHz = 80 ms, peak 0.9
         float pcm[160];
         for (int k = 0; k < 160; ++k) pcm[k] = 0.9f * std::sin(k * 0.3f);
@@ -116,5 +145,6 @@ int main(int argc, char** argv) {
     sleepMs(50);
     destroy(inst);
     printf("driver%s applied=%d stopped=%d worst_hook_us=%.1f\n", shimMode ? " (shim)" : "", *applied, *stopped, worstUs);
-    return *applied == 41 && *stopped == 1 ? 0 : 1;
+    // 41 game haptics + the trainer's 2-pulse cue on the right controller (straight to the runtime, not mirrored)
+    return *applied == 43 && *stopped == 1 ? 0 : 1;
 }

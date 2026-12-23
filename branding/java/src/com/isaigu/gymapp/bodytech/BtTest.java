@@ -62,7 +62,26 @@ final class BtTest {
             XemsUi.addChip(a, lh[0], c);
         }
         box.addView(ls, XemsUi.matchWrap(a, 8));
+        TextView aus = XemsUi.button(a, "Aussie тест · лице  →", XemsUi.SECONDARY);
+        aus.setOnClickListener(new AusOpen(this));
+        box.addView(aus, XemsUi.matchWrap(a, 10));
         return box;
+    }
+
+    /** Opens the face Aussie test (one channel at a time, strength and depth) — {@link BtAusTest}. */
+    static final class AusOpen implements View.OnClickListener {
+        final BtTest t;
+
+        AusOpen(BtTest t) {
+            this.t = t;
+        }
+
+        @Override
+        public void onClick(View v) {
+            XemsUi.haptic(v);
+            t.stop();
+            BtAusTest.open(t.a, t.mac);
+        }
     }
 
     /** Touch listener for a channel's ▶: hold = on, release = off. */

@@ -384,3 +384,40 @@ closed), so the drop comes from the radio or from the suit.
   closed it, 22 = the tablet, 34 = link-layer timeout), how long the link was up, ms since the last ACK and the last
   SYNC, the queue, whether outputs were on, refused writes. A refused write is logged too.
 - Not verified on a suit. Next step depends on the status the log shows.
+## Aussie face test — the feel test on one channel (owner, 2026-12-06; 1.1.640-ai)
+Owner: the bodytech unit is to make the Australian current for the face procedures; first a plain feel test with
+metal electrodes (no skin-impedance layer): channels the owner picks, **one at a time, never two together**, he only
+raises the strength and changes the depth.
+- **Where:** Settings → Костюм bodytech → "Aussie тест · лице →" (`bodytech/BtAusTest`). The suit is connected from
+  the training screen, no training running (the same rule as the channel test).
+- **One channel:** a tap on C1–C8 runs that one only (a running one stops first); a tap again or ■ stops it;
+  closing the page stops it. Held like the channel test: renewed every 200 ms, the suit stops itself 1.5 s after
+  the last renewal.
+- **Fixed — the Australian current:** sine carrier, pulse = half its period, bursts at 50 / s (T2 = depth, T4 =
+  20 ms − depth on the suit's own cycle, `BtBridge.test` → `BtTranslator.programOn`).
+- **The owner's two controls:** Сила (1–99 %, chips 1…30 %) and Дълбочина = burst length 1–4 ms (more ms = more
+  charge per burst = a deeper, stronger contraction). Carrier chips 1 kHz (most force) / 2 kHz / 4 kHz (softest,
+  most superficial) — pulse 500 / 250 / 125 µs.
+- **Recommended (chips):** Начало 4 kHz · 2 ms → Лице 2 kHz · 2 ms → Aussie комфорт 1 kHz · 2 ms (Ward: the comfort
+  optimum) → Aussie сила 1 kHz · 4 ms (Ward: the most torque).
+- **No jump on the face:** every start and every change of depth or carrier ramps the strength again from 0 over
+  1.5 s; a level chip above the current level ramps from where it is.
+- **Log:** each run → "C3 ARM  1 kHz · 2 ms · до 14 %" at the top of a list on the page (`xems_bodytech` /
+  `aus_face_log`, 40 rows) — what was tried and the highest strength reached.
+- Not measured: the suit's real current (no feedback); the feel decides. Next, from the log: the face programs'
+  Aussie variant on bodytech (carrier, depth, strength cap per site).
+
+
+**1.1.641-ai — owner: "weak, does not get through the skin, only a light superficial prickle at 4 ms".**
+- Depth now 1, 2, 3, 4, 6, 8, 10 ms (10 ms = the Russian current, 50 % of the 20 ms period).
+- Carriers 500 Hz (pulse 1000 µs, deepest) / 1 kHz / 2.5 kHz (Russian) / 4 kHz, plus **85 Hz = the plain impulse**
+  (360 µs, no bursts) on the same channel and electrodes — the comparison: if it contracts and the kHz bursts at the
+  same strength do not, the limit is the suit's output at kHz, not the face.
+- Waveform: square (default now — ≈ 1/0.64 the charge of a sine at the same strength) or sine.
+- The page shows the charge per second against the plain impulse, from the parameters only (pulses per burst × width
+  × 50 / s, sine × 0.64): 1 kHz · 4 ms square ≈ ×3.3, sine ≈ ×2.1; Russian 2.5 kHz · 10 ms ≈ ×8.2; 500 Hz · 4 ms ≈ ×3.3.
+- Presets: Сравнение (85 Hz) · Aussie комфорт (1 kHz · 2 ms · sine) · Aussie сила (1 kHz · 4 ms · square) · Руски
+  (2.5 kHz · 10 ms) · Дълбоко (500 Hz · 4 ms) · Меко (4 kHz · 4 ms).
+- Why a prickle without a contraction: dry metal touches the skin at a few points — the current crowds there (high
+  local density → the sensory nerves fire first) long before the muscle under it gets enough. The kHz carrier lowers
+  the skin's own (capacitive) impedance, not the contact's. Wet skin or a thin gel spreads it.

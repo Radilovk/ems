@@ -30,21 +30,21 @@
     .registers 4
 
     .prologue
-    .line 119
+    .line 138
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 117
+    .line 136
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/BtTest$Hold;->live:Z
 
-    .line 120
+    .line 139
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtTest$Hold;->t:Lcom/isaigu/gymapp/bodytech/BtTest;
 
-    .line 121
+    .line 140
     iput p2, p0, Lcom/isaigu/gymapp/bodytech/BtTest$Hold;->ch:I
 
-    .line 122
+    .line 141
     return-void
 .end method
 
@@ -58,16 +58,16 @@
 
     const/4 v6, 0x0
 
-    .line 126
+    .line 145
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/BtTest$Hold;->live:Z
 
     if-nez v0, :cond_7
 
-    .line 137
+    .line 156
     :goto_6
     return-void
 
-    .line 127
+    .line 146
     :cond_7
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTest$Hold;->t:Lcom/isaigu/gymapp/bodytech/BtTest;
 
@@ -105,7 +105,7 @@
 
     move-result-object v0
 
-    .line 128
+    .line 147
     const-string v1, "ok"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -114,7 +114,7 @@
 
     if-eqz v1, :cond_69
 
-    .line 129
+    .line 148
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTest$Hold;->t:Lcom/isaigu/gymapp/bodytech/BtTest;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -157,7 +157,7 @@
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/bodytech/BtTest;->say(Ljava/lang/String;)V
 
-    .line 130
+    .line 149
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtTest$Hold;->t:Lcom/isaigu/gymapp/bodytech/BtTest;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/BtTest;->handler:Landroid/os/Handler;
@@ -168,7 +168,7 @@
 
     goto :goto_6
 
-    .line 132
+    .line 151
     :cond_69
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/BtTest$Hold;->t:Lcom/isaigu/gymapp/bodytech/BtTest;
 
@@ -180,19 +180,19 @@
 
     if-eqz v0, :cond_7b
 
-    .line 133
+    .line 152
     const-string v0, "\u041d\u044f\u043c\u0430 \u0441\u0432\u044a\u0440\u0437\u0430\u043d bodytech \u043a\u043e\u0441\u0442\u044e\u043c \u2014 \u0441\u0432\u044a\u0440\u0436\u0438 \u0433\u043e \u043e\u0442 \u0435\u043a\u0440\u0430\u043d\u0430 \u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430"
 
-    .line 132
+    .line 151
     :goto_75
     invoke-virtual {v1, v0}, Lcom/isaigu/gymapp/bodytech/BtTest;->say(Ljava/lang/String;)V
 
-    .line 135
+    .line 154
     iput-boolean v6, p0, Lcom/isaigu/gymapp/bodytech/BtTest$Hold;->live:Z
 
     goto :goto_6
 
-    .line 134
+    .line 153
     :cond_7b
     const-string v0, "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 \u0432\u044a\u0440\u0432\u0438 \u043d\u0430 \u043a\u043e\u0441\u0442\u044e\u043c\u0430 \u2014 \u0441\u043f\u0440\u0438 \u044f, \u0437\u0430 \u0434\u0430 \u0442\u0435\u0441\u0442\u0432\u0430\u0448"
 

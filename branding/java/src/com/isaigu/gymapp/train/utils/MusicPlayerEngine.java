@@ -60,11 +60,11 @@ public final class MusicPlayerEngine {
      * balance, because {@code tone} itself is stretched to this track's own range.
      */
     public static final class Envelope {
-        final float[] loudRms;
-        final float[] rhythm;
-        final float[] tone;
-        final int length;
-        final double peakRms;
+        public final float[] loudRms;
+        public final float[] rhythm;
+        public final float[] tone;
+        public final int length;
+        public final double peakRms;
         /** 90th − 10th percentile of treble-minus-bass, dB. Near 0 = the tone barely moves. */
         final double toneSpanDb;
         /** Median treble-minus-bass, dB. Negative = the track is bassy. */
@@ -180,6 +180,20 @@ public final class MusicPlayerEngine {
         codec.release();
         extractor.release();
         return builder.finish();
+    }
+
+    /**
+     * The same curves from bands measured elsewhere (Bluetens learning a YouTube clip in the page's WebAudio, by the
+     * clip's own time): per 20 ms bucket the full-band RMS and the bass / mid / treble energies, on the 16-bit scale.
+     */
+    public static Envelope fromBuckets(float[] loud, float[] bass, float[] mid, float[] treble, int n) {
+        EnvelopeBuilder b = new EnvelopeBuilder(44100);
+        b.loud = loud;
+        b.bass = bass;
+        b.mid = mid;
+        b.treble = treble;
+        b.count = Math.max(0, Math.min(n, Math.min(loud.length, Math.min(bass.length, Math.min(mid.length, treble.length)))));
+        return b.finish();
     }
 
     /**

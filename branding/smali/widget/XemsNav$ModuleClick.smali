@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 938
+    .line 1110
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 939
+    .line 1111
     iput p1, p0, Lcom/isaigu/gymapp/widget/XemsNav$ModuleClick;->module:I
 
-    .line 940
+    .line 1112
     return-void
 .end method
 
@@ -42,29 +42,29 @@
     .registers 3
 
     .prologue
-    .line 944
+    .line 1116
     # getter for: Lcom/isaigu/gymapp/widget/XemsNav;->menu:Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
-    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$300()Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$000()Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
 
     move-result-object v0
 
     if-eqz v0, :cond_d
 
-    .line 945
+    .line 1117
     # getter for: Lcom/isaigu/gymapp/widget/XemsNav;->menu:Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
-    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$300()Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsNav;->access$000()Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;
 
     move-result-object v0
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/widget/XemsNav$MenuLayer;->dismiss()V
 
-    .line 947
+    .line 1119
     :cond_d
     iget v0, p0, Lcom/isaigu/gymapp/widget/XemsNav$ModuleClick;->module:I
 
     # invokes: Lcom/isaigu/gymapp/widget/XemsNav;->openModule(Landroid/view/View;I)V
-    invoke-static {p1, v0}, Lcom/isaigu/gymapp/widget/XemsNav;->access$400(Landroid/view/View;I)V
+    invoke-static {p1, v0}, Lcom/isaigu/gymapp/widget/XemsNav;->access$800(Landroid/view/View;I)V
 
-    .line 948
+    .line 1120
     return-void
 .end method

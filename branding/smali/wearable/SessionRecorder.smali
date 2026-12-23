@@ -150,7 +150,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 468
+    .line 482
     :try_start_1
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiSession;->getStage()Lcom/isaigu/gymapp/ai/AiSession$Stage;
 
@@ -160,18 +160,18 @@
 
     if-eq v1, v2, :cond_a
 
-    .line 474
+    .line 488
     :cond_9
     :goto_9
     return v0
 
-    .line 471
+    .line 485
     :cond_a
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiSession;->getEngine()Lcom/isaigu/gymapp/ai/AiEngine;
 
     move-result-object v1
 
-    .line 472
+    .line 486
     if-eqz v1, :cond_9
 
     invoke-virtual {v1}, Lcom/isaigu/gymapp/ai/AiEngine;->phase()Lcom/isaigu/gymapp/ai/AiModel$Phase;
@@ -204,7 +204,7 @@
 
     goto :goto_9
 
-    .line 473
+    .line 487
     :catch_2b
     move-exception v1
 
@@ -217,18 +217,18 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 424
+    .line 438
     :try_start_1
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiSession;->getStage()Lcom/isaigu/gymapp/ai/AiSession$Stage;
 
     move-result-object v1
 
-    .line 425
+    .line 439
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getStage()Lcom/isaigu/gymapp/ai/AutoSession$Stage;
 
     move-result-object v2
 
-    .line 426
+    .line 440
     sget-object v3, Lcom/isaigu/gymapp/ai/AiSession$Stage;->CALIB:Lcom/isaigu/gymapp/ai/AiSession$Stage;
 
     if-eq v1, v3, :cond_19
@@ -250,12 +250,12 @@
     :cond_19
     const/4 v0, 0x1
 
-    .line 429
+    .line 443
     :cond_1a
     :goto_1a
     return v0
 
-    .line 428
+    .line 442
     :catch_1b
     move-exception v1
 
@@ -268,7 +268,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 446
+    .line 460
     :try_start_1
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getStage()Lcom/isaigu/gymapp/ai/AutoSession$Stage;
 
@@ -278,19 +278,19 @@
 
     if-ne v1, v2, :cond_f
 
-    .line 447
+    .line 461
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getPlan()Lcom/isaigu/gymapp/ai/AutoModel$Plan;
 
     move-result-object v1
 
     if-nez v1, :cond_10
 
-    .line 452
+    .line 466
     :cond_f
     :goto_f
     return-object v0
 
-    .line 450
+    .line 464
     :cond_10
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getPlan()Lcom/isaigu/gymapp/ai/AutoModel$Plan;
 
@@ -306,7 +306,7 @@
 
     goto :goto_f
 
-    .line 451
+    .line 465
     :catch_1b
     move-exception v1
 
@@ -319,13 +319,13 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 437
+    .line 451
     :try_start_1
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getPlan()Lcom/isaigu/gymapp/ai/AutoModel$Plan;
 
     move-result-object v1
 
-    .line 438
+    .line 452
     if-eqz v1, :cond_f
 
     iget-object v2, v1, Lcom/isaigu/gymapp/ai/AutoModel$Plan;->program:Lcom/isaigu/gymapp/ai/AutoCatalog$Program;
@@ -338,12 +338,12 @@
     :try_end_f
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_f} :catch_10
 
-    .line 440
+    .line 454
     :cond_f
     :goto_f
     return-object v0
 
-    .line 439
+    .line 453
     :catch_10
     move-exception v1
 
@@ -883,7 +883,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 458
+    .line 472
     const-wide/16 v2, 0x1f40
 
     :try_start_3
@@ -891,7 +891,7 @@
 
     move-result-object v1
 
-    .line 459
+    .line 473
     invoke-virtual {v1}, Lcom/isaigu/gymapp/wearable/HrHistory$Series;->size()I
 
     move-result v2
@@ -904,23 +904,157 @@
 
     move-result v0
 
-    .line 461
+    .line 475
     :cond_11
     :goto_11
     return v0
 
-    .line 460
+    .line 474
     :catch_12
     move-exception v1
 
     goto :goto_11
 .end method
 
+.method private static logUse(Landroid/content/Context;Lcom/isaigu/gymapp/wearable/SessionRec;)V
+    .registers 16
+
+    .prologue
+    .line 407
+    :try_start_0
+    iget-boolean v0, p1, Lcom/isaigu/gymapp/wearable/SessionRec;->auto:Z
+
+    if-eqz v0, :cond_2e
+
+    const-string v7, "auto"
+
+    .line 408
+    :goto_6
+    invoke-virtual {p1}, Lcom/isaigu/gymapp/wearable/SessionRec;->activeS()I
+
+    move-result v6
+
+    .line 409
+    iget-wide v0, p1, Lcom/isaigu/gymapp/wearable/SessionRec;->end:J
+
+    iget-wide v2, p1, Lcom/isaigu/gymapp/wearable/SessionRec;->start:J
+
+    cmp-long v0, v0, v2
+
+    if-lez v0, :cond_41
+
+    iget-wide v4, p1, Lcom/isaigu/gymapp/wearable/SessionRec;->end:J
+
+    .line 410
+    :goto_14
+    iget-wide v2, p1, Lcom/isaigu/gymapp/wearable/SessionRec;->start:J
+
+    iget-object v8, p1, Lcom/isaigu/gymapp/wearable/SessionRec;->program:Ljava/lang/String;
+
+    iget-wide v9, p1, Lcom/isaigu/gymapp/wearable/SessionRec;->userId:J
+
+    iget-object v11, p1, Lcom/isaigu/gymapp/wearable/SessionRec;->userName:Ljava/lang/String;
+
+    const-string v12, ""
+
+    iget v0, p1, Lcom/isaigu/gymapp/wearable/SessionRec;->planS:I
+
+    if-lez v0, :cond_46
+
+    iget v0, p1, Lcom/isaigu/gymapp/wearable/SessionRec;->planS:I
+
+    add-int/lit8 v0, v0, -0x3c
+
+    if-ge v6, v0, :cond_46
+
+    const/4 v13, 0x1
+
+    :goto_29
+    move-object v1, p0
+
+    invoke-static/range {v1 .. v13}, Lcom/isaigu/gymapp/widget/XemsUsageLog;->record(Landroid/content/Context;JJILjava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Z)V
+
+    .line 415
+    :goto_2d
+    return-void
+
+    .line 407
+    :cond_2e
+    iget-boolean v0, p1, Lcom/isaigu/gymapp/wearable/SessionRec;->ai:Z
+
+    if-eqz v0, :cond_35
+
+    const-string v7, "ai"
+
+    goto :goto_6
+
+    :cond_35
+    iget v0, p1, Lcom/isaigu/gymapp/wearable/SessionRec;->modes:I
+
+    const/16 v1, 0x8
+
+    if-ne v0, v1, :cond_3e
+
+    const-string v7, "massage"
+
+    goto :goto_6
+
+    :cond_3e
+    const-string v7, "manual"
+
+    goto :goto_6
+
+    .line 409
+    :cond_41
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+    :try_end_44
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_44} :catch_48
+
+    move-result-wide v4
+
+    goto :goto_14
+
+    .line 410
+    :cond_46
+    const/4 v13, 0x0
+
+    goto :goto_29
+
+    .line 412
+    :catch_48
+    move-exception v0
+
+    .line 413
+    const-string v1, "report"
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "usage log: "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, Lcom/isaigu/gymapp/wearable/WearableBleDiagLog;->log(Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_2d
+.end method
+
 .method private static musicOn()Z
     .registers 1
 
     .prologue
-    .line 480
+    .line 494
     :try_start_0
     invoke-static {}, Lcom/isaigu/gymapp/train/utils/MusicSync;->isRunning()Z
     :try_end_3
@@ -928,15 +1062,15 @@
 
     move-result v0
 
-    .line 482
+    .line 496
     :goto_4
     return v0
 
-    .line 481
+    .line 495
     :catch_5
     move-exception v0
 
-    .line 482
+    .line 496
     const/4 v0, 0x0
 
     goto :goto_4
@@ -952,7 +1086,7 @@
     .line 393
     if-nez v0, :cond_5
 
-    .line 401
+    .line 402
     :cond_4
     :goto_4
     return-void
@@ -967,9 +1101,12 @@
     invoke-static {v0, p0, v1}, Lcom/isaigu/gymapp/wearable/SessionStore;->save(Landroid/content/Context;Lcom/isaigu/gymapp/wearable/SessionRec;I)V
 
     .line 398
-    if-eqz p1, :cond_4
+    invoke-static {v0, p0}, Lcom/isaigu/gymapp/wearable/SessionRecorder;->logUse(Landroid/content/Context;Lcom/isaigu/gymapp/wearable/SessionRec;)V
 
     .line 399
+    if-eqz p1, :cond_4
+
+    .line 400
     invoke-static {p0}, Lcom/isaigu/gymapp/wearable/SessionRecorder;->toastSaved(Lcom/isaigu/gymapp/wearable/SessionRec;)V
 
     goto :goto_4
@@ -2711,10 +2848,10 @@
     .registers 5
 
     .prologue
-    .line 404
+    .line 418
     sget-object v1, Lcom/isaigu/gymapp/wearable/SessionRecorder;->app:Landroid/content/Context;
 
-    .line 406
+    .line 420
     :try_start_2
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -2732,7 +2869,7 @@
 
     move-result-object v2
 
-    .line 407
+    .line 421
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/SessionRec;->userName:Ljava/lang/String;
 
     if-eqz v0, :cond_2a
@@ -2750,19 +2887,19 @@
 
     const/4 v2, 0x1
 
-    .line 406
+    .line 420
     invoke-static {v1, v0, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
     move-result-object v0
 
-    .line 408
+    .line 422
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 411
+    .line 425
     :goto_29
     return-void
 
-    .line 407
+    .line 421
     :cond_2a
     const-string v0, ""
     :try_end_2c
@@ -2770,7 +2907,7 @@
 
     goto :goto_19
 
-    .line 409
+    .line 423
     :catch_2d
     move-exception v0
 
@@ -2783,7 +2920,7 @@
     .prologue
     const/4 v0, -0x1
 
-    .line 415
+    .line 429
     :try_start_1
     invoke-virtual {p0}, Lcom/isaigu/gymapp/train/model/TrainItem;->getTrainProgram()Lcom/isaigu/gymapp/bean/TrainProgram;
 
@@ -2799,12 +2936,12 @@
     :try_end_d
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_d} :catch_e
 
-    .line 417
+    .line 431
     :cond_d
     :goto_d
     return v0
 
-    .line 416
+    .line 430
     :catch_e
     move-exception v1
 

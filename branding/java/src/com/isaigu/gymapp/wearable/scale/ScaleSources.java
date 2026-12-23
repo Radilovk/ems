@@ -77,8 +77,10 @@ public final class ScaleSources {
                 "Janssen I, Heymsfield SB, Baumgartner RN, Ross R. J Appl Physiol 2000;89:465–471",
                 "388 души · ЯМР на цялото тяло", "388 adults · whole-body MRI", 388, "10.1152/jappl.2000.89.2.465"));
         s.add(new Source(T_STUDY, "Нормата за мазнините", "The healthy fat range",
-                "Здравословният % мазнини по пол и възраст — средата на скалата и здравословното тегло.",
-                "The healthy body fat % by sex and age — the middle of the scale and the healthy weight.",
+                "Здравословният % мазнини по пол и възраст — по уравнението на изследването, плавно с годините "
+                        + "(без скок на 40 и 60); средата на скалата и здравословното тегло. Важи от 18 години.",
+                "The healthy body fat % by sex and age — from the study's equation, smooth with age (no jump at 40 "
+                        + "and 60); the middle of the scale and the healthy weight. Valid from 18.",
                 "Gallagher D, Heymsfield SB, Heo M et al. Am J Clin Nutr 2000;72:694–701",
                 "1 626 души · DXA и 4-компонентен модел · три етнически групи",
                 "1,626 adults · DXA and a 4-compartment model · three ethnic groups", 1626, "10.1093/ajcn/72.3.694"));
@@ -87,6 +89,13 @@ public final class ScaleSources {
                 "FFMI and FMI — why a muscular person is not \"overweight\" and a lean woman not \"in deficit\".",
                 "Schutz Y, Kyle UUG, Pichard C. Int J Obes 2002;26:953–960",
                 "5 635 души, 18–98 г.", "5,635 adults aged 18–98", 5635, "10.1038/sj.ijo.0802037"));
+        s.add(new Source(T_STUDY, "Колко мускули носи по-тежкото тяло", "How much muscle a heavier body carries",
+                "Излишното тегло е около ¾ мазнини и ¼ безмастна маса — затова нормата на мускулите расте с теглото "
+                        + "и пълен човек не е „с отлични мускули“ само защото е тежък.",
+                "Excess weight is about ¾ fat and ¼ fat-free mass — so the muscle norm grows with the weight and a "
+                        + "heavy body is not \"excellent muscle\" for its weight alone.",
+                "Webster JD, Hesp R, Garrow JS. Hum Nutr Clin Nutr 1984;38:299–306",
+                "104 жени · плътност, вода, калий", "104 women · density, water, potassium", 104, ""));
         s.add(new Source(T_STUDY, "Граници за наднормено и затлъстяване", "Overweight and obesity limits",
                 "Праговете на мазнините спрямо ръста (FMI) — по национална извадка, не по ИТМ.",
                 "The fat-for-height (FMI) limits — from a national sample, not from BMI.",
@@ -94,10 +103,16 @@ public final class ScaleSources {
                 "NHANES 1999–2004 · DXA · национална извадка на САЩ", "NHANES 1999–2004 · DXA · US national sample", 0,
                 "10.1371/journal.pone.0007038"));
         s.add(new Source(T_STUDY, "Възраст на тялото", "Body age",
-                "Мускулите на ръцете и краката и мазнините спрямо хората на твоята възраст (медиана и разсейване) — изразено в години.",
-                "Arm + leg muscle and fat against people of the client's own age (median and spread) — said in years.",
+                "Средните мазнини и мускули на ръцете и краката по възраст — на колко години хората обикновено имат такова тяло.",
+                "Median fat and arm + leg muscle by age — at what age people usually have such a body.",
                 "Imboden MT, Welch WA, Swartz AM et al. PLoS One 2017;12(4):e0175110 и e0176161",
                 "3 327 възрастни · DXA", "3,327 adults · DXA", 3327, "10.1371/journal.pone.0175110"));
+        s.add(new Source(T_STUDY, "Загуба на мускули с възрастта", "Muscle loss with age",
+                "Колко мускули губи тялото на година (около 1 %) — така разликата в мускулите става години.",
+                "How much muscle the body loses a year (about 1 %) — how a muscle difference becomes years.",
+                "Mitchell WK, Williams J, Atherton P et al. Front Physiol 2012;3:260",
+                "преглед на надлъжните изследвания", "a review of the longitudinal studies", 0,
+                "10.3389/fphys.2012.00260"));
         s.add(new Source(T_STUDY, "Пулс в покой — норма", "Resting pulse — norms",
                 "Пулсът в покой по пол и възраст (квартили) — третата част на възрастта на тялото, когато е измерен.",
                 "Resting pulse by sex and age (quartiles) — the third part of body age when measured.",
@@ -150,9 +165,60 @@ public final class ScaleSources {
                         + "висцерални мазнини.",
                 "The sensor maker's algorithm (iComon WLA25): segmental analysis, bone mass and visceral fat.",
                 "iComon WLA25", "алгоритъм на производителя", "manufacturer's algorithm", 0, ""));
-        s.add(new Source(T_VENDOR, "Норми на костите и подкожните мазнини", "Bone and subcutaneous ranges",
-                "Референтни таблици за костна маса и подкожни мазнини.",
-                "Reference tables for bone mass and subcutaneous fat.",
+        s.add(new Source(T_VENDOR, "Кантар Lefu (Webber PS577): вода и безмазнена маса",
+                "Lefu scale (Webber PS577): water and fat-free mass",
+                "При кантар Lefu процентът мазнини е средното от Sun 2003 и уравнението на производителя му (BH270) "
+                        + "върху импедансите, калибрирани с коефициентите на самия уред.",
+                "On a Lefu scale the fat percentage is the mean of Sun 2003 and its maker's equation (BH270) over "
+                        + "the impedances calibrated with the device's own factors.",
+                "BestHealth BH270 · Lefu CF577 калибриране", "алгоритъм на производителя", "manufacturer's algorithm",
+                0, ""));
+        s.add(new Source(T_STANDARD, "Индекс на мускулите на крайниците", "Limb muscle index",
+                "Мускулите на ръцете и краката на м² ръст; под 7,0 (мъже) / 5,5 (жени) — признак за саркопения.",
+                "Arm and leg muscle per m² of height; below 7.0 (men) / 5.5 (women) signals sarcopenia.",
+                "Cruz-Jentoft AJ et al. Age Ageing 2019;48:16–31 (EWGSOP2)", "европейски консенсус",
+                "European consensus", 0, "10.1093/ageing/afy169"));
+        s.add(new Source(T_STUDY, "Извънклетъчна вода", "Extracellular water",
+                "Делът на водата извън клетките от двете честоти на тока (теория на Hanai): извънклетъчната вода се "
+                        + "оценява от ниската, общата — от високата честота. Отправна точка 38 % при обичайното "
+                        + "съотношение на импедансите; нормата 36–39 % е тази на InBody.",
+                "The share of water outside the cells from the two frequencies (Hanai's theory): extracellular water "
+                        + "from the low, total water from the high frequency. Anchored at 38 % for the usual impedance "
+                        + "ratio; the 36–39 % normal range is InBody's.",
+                "De Lorenzo A et al. J Appl Physiol 1997;82:1542–58", "обзор", "review", 0,
+                "10.1152/jappl.1997.82.5.1542"));
+        s.add(new Source(T_STANDARD, "Дневни калории", "Daily calories",
+                "Базовият метаболизъм × 1,55 — коефициентът на физическа активност за умерено активен живот.",
+                "Basal metabolic rate × 1.55 — the physical activity level of a moderately active life.",
+                "FAO/WHO/UNU. Human energy requirements, 2004", "международна норма", "international standard", 0,
+                ""));
+        s.add(new Source(T_VENDOR, "Степен на затлъстяване, баланс, оценка на тялото",
+                "Obesity degree, balance, body score",
+                "Показателите от листа на InBody 270 (който повтаря и кантарът Lefu): теглото спрямо стандартното, "
+                        + "разликата ляво/дясно и горе/долу в мускулите, оценка от 80 точки ± килограмите мазнини и "
+                        + "мускули спрямо нормата. Изчисляват се от нашите стойности, не от уравненията на производителя.",
+                "The values of the InBody 270 sheet (which the Lefu scale repeats): weight against the standard, the "
+                        + "left/right and upper/lower muscle difference, a score of 80 points ± the kg of fat and muscle "
+                        + "against the norm. Computed from our own values, not the vendor's equations.",
+                "InBody 270 result sheet", "лист на производителя", "manufacturer's sheet", 0, ""));
+        s.add(new Source(T_STUDY, "Висцерални мазнини при жени и мъже", "Visceral fat in women and men",
+                "При едни и същи мазнини жените имат около половината висцерални мазнини на мъжете — затова "
+                        + "степента за жени е по-ниска.",
+                "At the same total fat women carry about half the visceral fat of men — so the grade for women is lower.",
+                "Lemieux S, Prud'homme D, Bouchard C et al. Am J Clin Nutr 1993;58:463–467",
+                "мъже и жени · компютърна томография", "men and women · CT", 0,
+                "10.1093/ajcn/58.4.463"));
+        s.add(new Source(T_STUDY, "Висцерални мазнини след менопаузата", "Visceral fat after menopause",
+                "След менопаузата висцералните мазнини растат с около половина при същите общи мазнини.",
+                "After menopause visceral fat rises by about half at the same total fat.",
+                "Toth MJ, Tchernof A, Sites CK, Poehlman ET. Int J Obes 2000;24:226–231",
+                "жени преди и след менопаузата · КТ", "pre- and postmenopausal women · CT", 0,
+                ""));
+        s.add(new Source(T_VENDOR, "Подкожни мазнини и кост", "Subcutaneous fat and bone",
+                "Подкожните мазнини са част от общите — оценяват се по нормата на мазнините. Костната маса е оценка "
+                        + "от безмазнената маса (кантарът не мери костите), затова е без оценка „ниско / норма“.",
+                "Subcutaneous fat is a share of the total — judged by the fat norm. Bone mass is an estimate from the "
+                        + "fat-free mass (the scale does not measure bone), so it has no low / normal verdict.",
                 "Tanita / iComon", "таблици на производителите", "manufacturers' tables", 0,
                 ""));
         s.add(new Source(T_XEMS, "Готовност за тренировка", "Readiness for training",

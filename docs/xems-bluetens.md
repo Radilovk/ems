@@ -116,6 +116,54 @@ of it mixes into the training screen. The owner has a classic pad and a Duo.
   - **Only on an unlocked (admin) tablet** (`SuitStandard.unlocked()`): a locked tablet has no dock tile, no menu row,
     and `BluetensScreen.open` does nothing.
 - Not done yet: no device test (protocol from the vendor app only); `>mode` (async, Eurocept) is not sent.
+- **Second device test (owner's log, Duo 3.0.12, 1.1.610):** `>md5 XACT10` → `1002: failure` (no file); `>cat XACT10
+  -l=84` → `1028: failure` at once — **a new file is refused when the memory is full** (filled by the earlier "Ритъм"
+  parts); rewriting an existing file (`XLIVA`) works, so "На живо" and the face (files already there) ran, "Готови"
+  did not. Codes are 4-digit on this firmware (0 = ok, 3 = end of cat, 1000+ = failure). 1.1.611: (1) `refused()` = a
+  negative or 1000+ code; (2) the program's bytes wait 450 ms after `>cat` and are not sent after a refusal (before,
+  they landed in the command line); (3) on a refusal `>ls`, `>rm` of **our** files (`X…`; the vendor's never start
+  with X) that this link does not use, then the upload once more; (4) "🧹 Изчисти паметта" in the log window (the pad
+  has no button for it); (5) "Ритъм" as a **stream**: 30 s parts (≈ 2–3 KB), only two on the pad (`XMA` / `XMB`), the
+  next one sent while the other plays — a training of any length, never more than ~6 KB in the pad. Tested offline:
+  `full()`, `stream()` in `BluetensSim` (a 7 KB pad).
+- **First device test (owner's Duo, 1.1.607–608, 2026-12-02): uploads of the "Ритъм" parts (~10 KB) never finished, and
+  after that the plain Bluetens page did not work either.** Cause (1.1.609): `BluetensLink.pump` dropped a 20-byte write
+  when Android refused it (GATT busy) and sent the next one — rare with small programs, near certain over 500 writes. A
+  pad that misses bytes of a `>cat` keeps counting: every later command is file data to it, it answers nothing — deaf
+  until power-off. Fix: a piece leaves the queue only once delivered (refused → the same bytes again after 40 ms, up to
+  100×; a write that returns an error → again, up to 3×). Recovery: an upload with no "end of cat" is finished with
+  spaces + one line end of its own length (`BluetensShell.fill`); a pad that does not answer the first `>ver` after
+  linking gets 13 000 of them (stuck from an earlier session), then the hello again. The pads' conversation is in
+  `BluetensShell.log` (tap the footer line). Offline test: `stuck()` in `BluetensSim`.
+
+## Music on the pads — removed (1.1.635-ai)
+
+Owner, 2026-12-03: "remove every idea of music on Bluetens — the whole module; music stays only for XEMS".
+Gone: the "Ритъм" page and its dock / menu item (`XemsNav.K_RHYTHM`; a saved bar drops the key by itself),
+`BluetensMusicTab`, `BluetensMusic`, `BluetensMusicPick`, `BluetensMusicStrip`, `BluetensMedia`, `BluetensTube`
+(+ `branding/bluetens/yt-xems.js`), `BluetensVideo`, `BluetensLive`, `BluetensSegments`, `BluetensBeat`,
+`BluetensMaps`, their tests (`SegSim`, `yt-learn`, app-sim `SimBluetensMusic`, the music parts of `BluetensSim`).
+What was tried and why it failed (1.1.603–631): files rendered from the song (every start / pause / seek = upload +
+restart), the music as live `>str` (70–100 ms a round trip — too slow for a beat), a metronome holding the song by
+speed (chopped the music), a drum machine of the song's patterns (only the beats), the full engine in ~7 s segments
+re-anchored on the sound (untested on a pad). The pad has no live stream; precise timing exists only inside a file
+it plays on its own clock. Kept from that work: the shell fixes from the device tests above (write retry, stuck-pad
+recovery, memory full → `>ls` / `>rm` of our files — now also the old music files `XM..`, `XQ0–2`, `XQZ`).
+
+## The full session time, never the pad's (1.1.645-ai)
+Owner: with our own programs the pads stopped by themselves after some minutes, before the 20 (or whatever was set).
+- **Cause (from the code; a pad log will confirm):** a continuous step was one block of `C = Hz × seconds` pulses —
+  50 Hz · 20 min = 60000, 100 Hz · 20 min = 120000. None of the vendor's 219 programs passes C 1800 (their long runs
+  repeat with R, up to 36000), so the firmware's pulse counter most likely wraps: 120000 → 54464 pulses ≈ 9 min.
+  The ready programs (small C, repeated sections) were not affected; Live and Mine were.
+- **Ranges:** `BluetensLok.block` splits any `C > MAX_CLUSTER` (1800) into repeats of C ≤ 1800 with the same pulses,
+  the same time and the pause only after the whole train. BluetensSim `ranges645` checks every program we can build
+  (ready × minutes, live / mine at 1–120 Hz, bursts, up to 60 min) stays at C ≤ 1800, R ≤ 36000, section R ≤ 27481.
+- **Safety net:** `NOTIFY stop` sets `BluetensShell.endedByPad`. If a pad ends that way with more than 10 s of the
+  session left and the trainer did not press ■, the page starts the same file again at the strength it ran at
+  (`play`), shows a line about it, and ends the session on time (`tick` stops the pads at the session's length).
+  At most 12 restarts; a restart the pad does not take within 15 s counts as stopped. The pad log (tap the hint)
+  shows "■ падът спря сам след N s" and "↻ … пускам … отново" — send it if a pad still stops early.
 
 ## Notes
 - Legal: talking to the device for interoperability is normally allowed; copying the vendor's programs or app

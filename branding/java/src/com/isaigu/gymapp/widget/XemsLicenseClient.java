@@ -99,6 +99,8 @@ public final class XemsLicenseClient {
                         if (why == null) {
                             XemsLicense.applyPhase(r.get("phase"));
                             saveStudio(c, r.get("studio"));
+                            // the studio code: the studio's tablet at once, not at the next daily refresh (1.1.685)
+                            if (r.get("deepwave") != null) XemsDwMode.onRefresh(c, r.get("deepwave"));
                         }
                         post(cb, why == null, why == null ? (setupCode ? "setup" : "server") : why);
                     } else {
@@ -137,6 +139,8 @@ public final class XemsLicenseClient {
                         XemsLicense.applyPhase(r.get("phase"));
                         saveStudio(c, r.get("studio"));
                         saveLatest(r.get("app_latest"));
+                        XemsUsageLog.onRefresh(c, r.get("reporting"));
+                        XemsDwMode.onRefresh(c, r.get("deepwave"));
                     } else if ("revoked".equals(r.get("error")) || "unknown".equals(r.get("error"))) {
                         XemsLicense.revoke();
                     } else {
@@ -756,6 +760,19 @@ public final class XemsLicenseClient {
     }
 
     /**
+     * The day's procedures (XemsUsageLog → POST /v1/usage): {@code rowsJson} a JSON array of entries. Call it off
+     * the main thread. Returns the server's answer ({ok, stored, reporting}).
+     */
+    static Map<String, Object> postUsage(Context c, String rowsJson) throws Exception {
+        String token = XemsLicense.token();
+        if (!serverConfigured() || token == null || token.length() == 0) {
+            throw new IllegalStateException("no license server");
+        }
+        String body = "{" + common(c) + ",\"token\":" + XemsLicenseToken.quote(token) + ",\"rows\":" + rowsJson + "}";
+        return XemsLicenseToken.parseFlat(http("POST", "/v1/usage", body));
+    }
+
+    /**
      * One training for the client's analysis (POST /v1/session, kept in D1): {@code sumJson} is its summary,
      * {@code dataJson} the per-second record — sent gzip-compressed (base64), opened only in the client's
      * browser. Call it off the main thread.
@@ -801,6 +818,37 @@ public final class XemsLicenseClient {
         if (!Boolean.TRUE.equals(r.get("ok"))) {
             throw new Exception("measures: " + r.get("error"));
         }
+    }
+
+    /** The detailed body analysis of the newest weigh-in (an HTML page, no script) → POST /v1/measures/report. */
+    public static void postBodyReport(Context c, String clientKey, long t, String html) throws Exception {
+        String token = XemsLicense.token();
+        if (!serverConfigured() || token == null || token.length() == 0) {
+            throw new IllegalStateException("no license server");
+        }
+        String body = "{" + common(c) + ",\"token\":" + XemsLicenseToken.quote(token)
+                + ",\"client_key\":" + XemsLicenseToken.quote(clientKey) + ",\"t\":" + t
+                + ",\"html\":" + XemsLicenseToken.quote(html) + "}";
+        Map<String, Object> r = XemsLicenseToken.parseFlat(http("POST", "/v1/measures/report", body));
+        if (!Boolean.TRUE.equals(r.get("ok"))) {
+            throw new Exception("report: " + r.get("error"));
+        }
+    }
+
+    /** A guest's weigh-in (no client): the page + the numbers → POST /v1/guest/report → the page's link (/g/<id>). */
+    public static String postGuest(Context c, long t, String html, String dataJson) throws Exception {
+        String token = XemsLicense.token();
+        if (!serverConfigured() || token == null || token.length() == 0) {
+            throw new IllegalStateException("no license server");
+        }
+        String body = "{" + common(c) + ",\"token\":" + XemsLicenseToken.quote(token) + ",\"t\":" + t
+                + ",\"html\":" + XemsLicenseToken.quote(html) + ",\"data\":" + dataJson + "}";
+        Map<String, Object> r = XemsLicenseToken.parseFlat(http("POST", "/v1/guest/report", body));
+        Object u = r.get("url");
+        if (!Boolean.TRUE.equals(r.get("ok")) || !(u instanceof String) || !((String) u).startsWith("https://")) {
+            throw new Exception("guest: " + r.get("error"));
+        }
+        return (String) u;
     }
 
     // ================================================================ plumbing

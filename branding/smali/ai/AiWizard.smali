@@ -126,12 +126,12 @@
 
     const/high16 v5, 0x41600000    # 14.0f
 
-    .line 535
+    .line 544
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 536
+    .line 545
     invoke-static {p0, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v1
@@ -152,7 +152,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 537
+    .line 546
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->BG:I
 
     invoke-static {p0, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -175,7 +175,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 538
+    .line 547
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->ACCENT:I
 
     const/4 v2, 0x1
@@ -186,7 +186,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 539
+    .line 548
     const/high16 v1, 0x41700000    # 15.0f
 
     sget v2, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
@@ -197,14 +197,14 @@
 
     move-result-object v1
 
-    .line 540
+    .line 549
     const/4 v2, 0x0
 
     const v3, 0x3f8f5c29    # 1.12f
 
     invoke-virtual {v1, v2, v3}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    .line 541
+    .line 550
     const/4 v2, 0x3
 
     invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -213,7 +213,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 542
+    .line 551
     return-object v0
 .end method
 
@@ -231,15 +231,15 @@
 
     const/4 v5, 0x1
 
-    .line 623
+    .line 632
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 624
+    .line 633
     invoke-virtual {v0, v6}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 625
+    .line 634
     const/4 v1, 0x0
 
     invoke-static {p0, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -254,7 +254,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 626
+    .line 635
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->CARD:I
 
     const/high16 v2, 0x41600000    # 14.0f
@@ -279,7 +279,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 627
+    .line 636
     const/high16 v1, 0x41b00000    # 22.0f
 
     sget v2, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
@@ -288,20 +288,20 @@
 
     move-result-object v1
 
-    .line 628
+    .line 637
     invoke-virtual {v1, v5}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 629
+    .line 638
     invoke-virtual {v1, v6}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 630
+    .line 639
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v2, v8, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 631
+    .line 640
     const/high16 v1, 0x41400000    # 12.0f
 
     sget v2, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
@@ -310,20 +310,20 @@
 
     move-result-object v1
 
-    .line 632
+    .line 641
     invoke-virtual {v1, v6}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 633
+    .line 642
     invoke-virtual {v1, v5}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 634
+    .line 643
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v2, v8, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 635
+    .line 644
     return-object v0
 .end method
 
@@ -425,12 +425,12 @@
 
     const/4 v3, 0x0
 
-    .line 444
+    .line 453
     invoke-static {p0}, Lcom/isaigu/gymapp/ai/AiWizard;->tile(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v5
 
-    .line 445
+    .line 454
     invoke-static {p0, v10}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v0
@@ -453,7 +453,7 @@
 
     invoke-virtual {v5, v0, v1, v4, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 446
+    .line 455
     invoke-static {p0}, Lcom/isaigu/gymapp/ai/AiWizard;->status(Landroid/content/Context;)Landroid/view/View;
 
     move-result-object v0
@@ -464,30 +464,30 @@
 
     invoke-virtual {v5, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 447
+    .line 456
     new-instance v4, Landroid/widget/ScrollView;
 
     invoke-direct {v4, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 448
+    .line 457
     invoke-virtual {v4, v2}, Landroid/widget/ScrollView;->setFillViewport(Z)V
 
-    .line 449
+    .line 458
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v6
 
-    .line 450
+    .line 459
     const/16 v0, 0x50
 
     invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 451
+    .line 460
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiCoach;->chat()Ljava/util/List;
 
     move-result-object v7
 
-    .line 452
+    .line 461
     invoke-interface {v7}, Ljava/util/List;->size()I
 
     move-result v0
@@ -507,7 +507,7 @@
 
     if-ge v1, v0, :cond_6e
 
-    .line 453
+    .line 462
     invoke-interface {v7, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
@@ -530,20 +530,20 @@
 
     invoke-virtual {v6, v8, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 452
+    .line 461
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0
 
     goto :goto_4d
 
-    .line 455
+    .line 464
     :cond_6e
     sget-boolean v0, Lcom/isaigu/gymapp/ai/AiTrain;->busy:Z
 
     if-eqz v0, :cond_b5
 
-    .line 456
+    .line 465
     const-string v0, "\u2022  \u2022  \u2022"
 
     const/high16 v1, 0x41900000    # 18.0f
@@ -554,7 +554,7 @@
 
     move-result-object v0
 
-    .line 457
+    .line 466
     invoke-static {p0, v10}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v1
@@ -573,7 +573,7 @@
 
     invoke-virtual {v0, v1, v7, v8, v9}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 458
+    .line 467
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
 
     invoke-static {p0, v10}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -596,12 +596,12 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 459
+    .line 468
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v1, v11, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 461
+    .line 470
     const/high16 v7, 0x40c00000    # 6.0f
 
     invoke-static {p0, v7}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -610,10 +610,10 @@
 
     iput v7, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 462
+    .line 471
     invoke-virtual {v6, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 464
+    .line 473
     :cond_b5
     new-instance v0, Landroid/view/ViewGroup$LayoutParams;
 
@@ -623,7 +623,7 @@
 
     invoke-virtual {v4, v6, v0}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 465
+    .line 474
     const/4 v0, 0x6
 
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/ai/AiWizard;->fill(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -632,31 +632,31 @@
 
     invoke-virtual {v5, v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 466
+    .line 475
     new-instance v0, Lcom/isaigu/gymapp/ai/AiChatDrawer$ToEnd;
 
     invoke-direct {v0, v4}, Lcom/isaigu/gymapp/ai/AiChatDrawer$ToEnd;-><init>(Landroid/widget/ScrollView;)V
 
     invoke-virtual {v4, v0}, Landroid/widget/ScrollView;->post(Ljava/lang/Runnable;)Z
 
-    .line 467
+    .line 476
     sget-boolean v0, Lcom/isaigu/gymapp/ai/AiTrain;->busy:Z
 
     if-nez v0, :cond_12a
 
-    .line 468
+    .line 477
     new-instance v6, Lcom/isaigu/gymapp/ai/AiUi$FlowRow;
 
     invoke-direct {v6, p0}, Lcom/isaigu/gymapp/ai/AiUi$FlowRow;-><init>(Landroid/content/Context;)V
 
-    .line 469
+    .line 478
     sget-object v0, Lcom/isaigu/gymapp/ai/AiTrain;->pending:[Ljava/lang/String;
 
     if-eqz v0, :cond_fd
 
     sget-object v0, Lcom/isaigu/gymapp/ai/AiTrain;->pending:[Ljava/lang/String;
 
-    .line 471
+    .line 480
     :goto_dd
     array-length v7, v0
 
@@ -667,7 +667,7 @@
 
     aget-object v8, v0, v4
 
-    .line 472
+    .line 481
     sget-object v1, Lcom/isaigu/gymapp/ai/AiTrain;->pending:[Ljava/lang/String;
 
     if-eqz v1, :cond_120
@@ -681,24 +681,24 @@
 
     move-result-object v1
 
-    .line 473
+    .line 482
     new-instance v9, Lcom/isaigu/gymapp/ai/AiTrain$Quick;
 
     invoke-direct {v9, v8, v3}, Lcom/isaigu/gymapp/ai/AiTrain$Quick;-><init>(Ljava/lang/String;Z)V
 
     invoke-virtual {v1, v9}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 474
+    .line 483
     invoke-virtual {v6, v1}, Lcom/isaigu/gymapp/ai/AiUi$FlowRow;->add(Landroid/view/View;)V
 
-    .line 471
+    .line 480
     add-int/lit8 v1, v4, 0x1
 
     move v4, v1
 
     goto :goto_df
 
-    .line 469
+    .line 478
     :cond_fd
     const/4 v0, 0x3
 
@@ -708,7 +708,7 @@
 
     const-string v4, "lighter"
 
-    .line 470
+    .line 479
     invoke-static {v1, v4}, Lcom/isaigu/gymapp/ai/AiText;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -742,10 +742,10 @@
     :cond_120
     move v1, v3
 
-    .line 472
+    .line 481
     goto :goto_e8
 
-    .line 476
+    .line 485
     :cond_122
     const/4 v0, 0x6
 
@@ -755,7 +755,7 @@
 
     invoke-virtual {v5, v6, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 478
+    .line 487
     :cond_12a
     const-string v0, "\u041d\u0430\u043f\u0438\u0448\u0438 \u0438\u043b\u0438 \u043a\u0430\u0436\u0438 \u043d\u0430 AI\u2026"
 
@@ -779,7 +779,7 @@
 
     invoke-virtual {v5, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 479
+    .line 488
     return-object v5
 .end method
 
@@ -787,7 +787,7 @@
     .registers 5
 
     .prologue
-    .line 347
+    .line 356
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x2
@@ -800,7 +800,7 @@
 
     invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 348
+    .line 357
     int-to-float v1, p1
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -809,7 +809,7 @@
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 349
+    .line 358
     return-object v0
 .end method
 
@@ -975,11 +975,11 @@
     .registers 16
 
     .prologue
-    const/high16 v13, 0x42700000    # 60.0f
-
     const-wide/16 v10, 0x0
 
-    const/16 v12, 0x11
+    const/16 v13, 0x11
+
+    const/high16 v12, 0x42700000    # 60.0f
 
     const/4 v2, 0x1
 
@@ -1236,7 +1236,8 @@
 
     invoke-virtual {v5, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 228
+    .line 237
+    :cond_f9
     :goto_f9
     return-void
 
@@ -1302,7 +1303,7 @@
 
     sget-object v9, Lcom/isaigu/gymapp/ai/AiModel$Sex;->FEMALE:Lcom/isaigu/gymapp/ai/AiModel$Sex;
 
-    if-ne v1, v9, :cond_20b
+    if-ne v1, v9, :cond_24f
 
     move v1, v2
 
@@ -1325,7 +1326,7 @@
 
     move-result v9
 
-    invoke-static {p0, v13}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+    invoke-static {p0, v12}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v10
 
@@ -1450,7 +1451,7 @@
     move-result-object v4
 
     .line 220
-    invoke-virtual {v4, v12}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {v4, v13}, Landroid/widget/LinearLayout;->setGravity(I)V
 
     .line 221
     const/high16 v8, 0x41900000    # 18.0f
@@ -1459,7 +1460,7 @@
 
     cmpl-double v1, v6, v10
 
-    if-ltz v1, :cond_20e
+    if-ltz v1, :cond_252
 
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->AMBER:I
 
@@ -1469,7 +1470,7 @@
     move-result-object v0
 
     .line 222
-    invoke-virtual {v0, v12}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v0, v13}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 223
     invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -1496,7 +1497,7 @@
     move-result-object v0
 
     .line 225
-    invoke-virtual {v0, v12}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v0, v13}, Landroid/widget/TextView;->setGravity(I)V
 
     .line 226
     invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -1514,7 +1515,7 @@
 
     move-result v1
 
-    invoke-static {p0, v13}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+    invoke-static {p0, v12}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v2
 
@@ -1522,26 +1523,97 @@
 
     invoke-virtual {v5, v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    .line 228
+    invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->isGuest()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_f9
+
+    .line 230
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "\u2696  "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "\u041a\u0430\u043d\u0442\u0430\u0440"
+
+    const-string v2, "Scale"
+
+    invoke-static {v1, v2}, Lcom/isaigu/gymapp/ai/AiText;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->ACCENT:I
+
+    invoke-static {p0, v0, v3, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->chip(Landroid/content/Context;Ljava/lang/String;ZI)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    .line 231
+    new-instance v1, Lcom/isaigu/gymapp/ai/AiGuestScale$Open;
+
+    invoke-direct {v1}, Lcom/isaigu/gymapp/ai/AiGuestScale$Open;-><init>()V
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 232
+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v2, -0x2
+
+    .line 233
+    invoke-static {p0, v12}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v3
+
+    invoke-direct {v1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 234
+    const/high16 v2, 0x41000000    # 8.0f
+
+    invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    .line 235
+    invoke-virtual {v5, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
     goto/16 :goto_f9
 
-    :cond_20b
+    :cond_24f
     move v1, v3
 
     .line 214
     goto/16 :goto_132
 
     .line 221
-    :cond_20e
+    :cond_252
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
 
-    goto :goto_1cf
+    goto/16 :goto_1cf
 .end method
 
 .method private static colW(Landroid/content/Context;FI)Landroid/widget/LinearLayout$LayoutParams;
     .registers 6
 
     .prologue
-    .line 639
+    .line 648
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, 0x0
@@ -1550,7 +1622,7 @@
 
     invoke-direct {v0, v1, v2, p1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 640
+    .line 649
     int-to-float v1, p2
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -1559,7 +1631,7 @@
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 641
+    .line 650
     return-object v0
 .end method
 
@@ -1571,18 +1643,18 @@
 
     const/4 v5, 0x0
 
-    .line 256
+    .line 265
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->isGuest()Z
 
     move-result v0
 
     if-nez v0, :cond_9
 
-    .line 263
+    .line 272
     :goto_8
     return-void
 
-    .line 259
+    .line 268
     :cond_9
     const-string v0, "\u041e\u043f\u0438\u0442 \u0441 EMS"
 
@@ -1598,7 +1670,7 @@
 
     move-result-object v0
 
-    .line 260
+    .line 269
     const/4 v1, 0x3
 
     new-array v1, v1, [Ljava/lang/String;
@@ -1629,7 +1701,7 @@
 
     const-string v4, "Regularly"
 
-    .line 261
+    .line 270
     invoke-static {v3, v4}, Lcom/isaigu/gymapp/ai/AiText;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
@@ -1648,7 +1720,7 @@
 
     invoke-direct {v3, v6}, Lcom/isaigu/gymapp/ai/AiTrain$Pick;-><init>(I)V
 
-    .line 260
+    .line 269
     invoke-static {p0, v1, v2, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->segmented(Landroid/content/Context;[Ljava/lang/String;ILcom/isaigu/gymapp/widget/XemsUi$OnIndex;)Landroid/widget/LinearLayout;
 
     move-result-object v1
@@ -1657,7 +1729,7 @@
 
     const/high16 v3, 0x42700000    # 60.0f
 
-    .line 262
+    .line 271
     invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v3
@@ -1666,7 +1738,7 @@
 
     invoke-direct {v2, v5, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 260
+    .line 269
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     goto :goto_8
@@ -1676,7 +1748,7 @@
     .registers 6
 
     .prologue
-    .line 645
+    .line 654
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x1
@@ -1687,7 +1759,7 @@
 
     invoke-direct {v0, v1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 646
+    .line 655
     int-to-float v1, p1
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -1696,7 +1768,7 @@
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 647
+    .line 656
     return-object v0
 .end method
 
@@ -1958,13 +2030,13 @@
 
     const/4 v7, 0x1
 
-    .line 586
+    .line 595
     sget-object v3, Lcom/isaigu/gymapp/ai/AiTrain;->freePlan:Lcom/isaigu/gymapp/ai/AiWorkout$Plan;
 
-    .line 587
+    .line 596
     if-nez v3, :cond_27
 
-    .line 588
+    .line 597
     sget-boolean v0, Lcom/isaigu/gymapp/ai/AiTrain;->busy:Z
 
     if-eqz v0, :cond_1e
@@ -1977,24 +2049,24 @@
 
     move-result-object v0
 
-    .line 589
+    .line 598
     :goto_12
     const/high16 v1, 0x41800000    # 16.0f
 
     sget v3, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
-    .line 588
+    .line 597
     invoke-static {p0, v0, v1, v3, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v0
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 605
+    .line 614
     :cond_1d
     return-void
 
-    .line 589
+    .line 598
     :cond_1e
     const-string v0, "AI \u0449\u0435 \u0441\u044a\u0441\u0442\u0430\u0432\u0438 \u0443\u043f\u0440\u0430\u0436\u043d\u0435\u043d\u0438\u044f\u0442\u0430 \u0441\u043b\u0435\u0434 \u043c\u0430\u043b\u043a\u043e."
 
@@ -2006,7 +2078,7 @@
 
     goto :goto_12
 
-    .line 593
+    .line 602
     :cond_27
     iget-object v0, v3, Lcom/isaigu/gymapp/ai/AiWorkout$Plan;->title:Ljava/lang/String;
 
@@ -2027,25 +2099,25 @@
 
     move-result-object v0
 
-    .line 594
+    .line 603
     invoke-virtual {v0, v7}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 595
+    .line 604
     sget-object v1, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 596
+    .line 605
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 597
+    .line 606
     invoke-static {v3}, Lcom/isaigu/gymapp/ai/AiWorkout;->lines(Lcom/isaigu/gymapp/ai/AiWorkout$Plan;)Ljava/util/List;
 
     move-result-object v4
 
     move v1, v2
 
-    .line 598
+    .line 607
     :goto_49
     invoke-interface {v4}, Ljava/util/List;->size()I
 
@@ -2053,7 +2125,7 @@
 
     if-ge v1, v0, :cond_1d
 
-    .line 599
+    .line 608
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2103,7 +2175,7 @@
 
     invoke-virtual {p1, v5, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 600
+    .line 609
     iget-object v0, v3, Lcom/isaigu/gymapp/ai/AiWorkout$Plan;->items:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -2114,14 +2186,14 @@
 
     iget-object v0, v0, Lcom/isaigu/gymapp/ai/AiWorkout$Item;->how:Ljava/lang/String;
 
-    .line 601
+    .line 610
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v5
 
     if-lez v5, :cond_9f
 
-    .line 602
+    .line 611
     const/high16 v5, 0x41500000    # 13.0f
 
     sget v6, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
@@ -2136,7 +2208,7 @@
 
     invoke-virtual {p1, v0, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 598
+    .line 607
     :cond_9f
     add-int/lit8 v0, v1, 0x1
 
@@ -2144,7 +2216,7 @@
 
     goto :goto_49
 
-    .line 593
+    .line 602
     :cond_a3
     const-string v0, "AI \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430"
 
@@ -2156,7 +2228,7 @@
 
     goto :goto_31
 
-    .line 599
+    .line 608
     :cond_ac
     const/16 v0, 0x8
 
@@ -2425,12 +2497,12 @@
 
     const/4 v6, 0x0
 
-    .line 300
+    .line 309
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getInput()Lcom/isaigu/gymapp/ai/AutoModel$Input;
 
     move-result-object v0
 
-    .line 301
+    .line 310
     const-string v1, "\u0417\u0434\u0440\u0430\u0432\u0435"
 
     const-string v2, "Health"
@@ -2445,29 +2517,29 @@
 
     move-result-object v2
 
-    .line 302
+    .line 311
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v3
 
-    .line 303
+    .line 312
     const/16 v1, 0x10
 
     invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 304
+    .line 313
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/AiWizard;->healthLabels(Lcom/isaigu/gymapp/ai/AutoModel$Input;)Ljava/util/List;
 
     move-result-object v0
 
-    .line 305
+    .line 314
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v1
 
     if-eqz v1, :cond_91
 
-    .line 306
+    .line 315
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2500,21 +2572,21 @@
 
     move-result-object v0
 
-    .line 307
+    .line 316
     new-instance v1, Lcom/isaigu/gymapp/ai/AiWizard$HealthOpen;
 
     invoke-direct {v1}, Lcom/isaigu/gymapp/ai/AiWizard$HealthOpen;-><init>()V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 308
+    .line 317
     invoke-static {p0, v6}, Lcom/isaigu/gymapp/ai/AiWizard;->chipP(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v1
 
     invoke-virtual {v3, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 309
+    .line 318
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2547,21 +2619,21 @@
 
     move-result-object v0
 
-    .line 310
+    .line 319
     new-instance v1, Lcom/isaigu/gymapp/ai/AiWizard$HealthOpen;
 
     invoke-direct {v1}, Lcom/isaigu/gymapp/ai/AiWizard$HealthOpen;-><init>()V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 311
+    .line 320
     invoke-static {p0, v8}, Lcom/isaigu/gymapp/ai/AiWizard;->chipP(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v1
 
     invoke-virtual {v3, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 327
+    .line 336
     :goto_89
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiWizard;->grow()Landroid/widget/LinearLayout$LayoutParams;
 
@@ -2569,16 +2641,16 @@
 
     invoke-virtual {v2, v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 328
+    .line 337
     return-void
 
-    .line 313
+    .line 322
     :cond_91
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 314
+    .line 323
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v5
@@ -2596,7 +2668,7 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 315
+    .line 324
     invoke-virtual {v4}, Ljava/lang/StringBuilder;->length()I
 
     move-result v1
@@ -2619,7 +2691,7 @@
 
     goto :goto_ae
 
-    .line 317
+    .line 326
     :cond_b9
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -2645,22 +2717,22 @@
 
     move-result-object v0
 
-    .line 318
+    .line 327
     invoke-virtual {v0, v7}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 319
+    .line 328
     sget-object v1, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 320
+    .line 329
     new-instance v1, Lcom/isaigu/gymapp/ai/AiWizard$HealthOpen;
 
     invoke-direct {v1}, Lcom/isaigu/gymapp/ai/AiWizard$HealthOpen;-><init>()V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 321
+    .line 330
     const/high16 v1, 0x43c80000    # 400.0f
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -2669,14 +2741,14 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setMaxWidth(I)V
 
-    .line 322
+    .line 331
     invoke-static {p0, v6}, Lcom/isaigu/gymapp/ai/AiWizard;->chipP(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v1
 
     invoke-virtual {v3, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 323
+    .line 332
     const-string v0, "\u270e"
 
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->ACCENT:I
@@ -2685,14 +2757,14 @@
 
     move-result-object v0
 
-    .line 324
+    .line 333
     new-instance v1, Lcom/isaigu/gymapp/ai/AiWizard$HealthOpen;
 
     invoke-direct {v1}, Lcom/isaigu/gymapp/ai/AiWizard$HealthOpen;-><init>()V
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 325
+    .line 334
     invoke-static {p0, v8}, Lcom/isaigu/gymapp/ai/AiWizard;->chipP(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v1
@@ -2719,14 +2791,14 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 332
+    .line 341
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
     move v0, v1
 
-    .line 333
+    .line 342
     :goto_7
     sget-object v3, Lcom/isaigu/gymapp/ai/AiCoach;->HEALTH:[Ljava/lang/String;
 
@@ -2734,7 +2806,7 @@
 
     if-ge v0, v3, :cond_20
 
-    .line 334
+    .line 343
     sget-object v3, Lcom/isaigu/gymapp/ai/AiCoach;->HEALTH:[Ljava/lang/String;
 
     aget-object v3, v3, v0
@@ -2745,20 +2817,20 @@
 
     if-eqz v3, :cond_1d
 
-    .line 335
+    .line 344
     sget-object v3, Lcom/isaigu/gymapp/ai/AiCoach;->HEALTH_BG:[Ljava/lang/String;
 
     aget-object v3, v3, v0
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 333
+    .line 342
     :cond_1d
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_7
 
-    .line 338
+    .line 347
     :cond_20
     :goto_20
     sget-object v0, Lcom/isaigu/gymapp/ai/AiCoach;->CONTRA:[Ljava/lang/String;
@@ -2767,7 +2839,7 @@
 
     if-ge v1, v0, :cond_39
 
-    .line 339
+    .line 348
     sget-object v0, Lcom/isaigu/gymapp/ai/AiCoach;->CONTRA:[Ljava/lang/String;
 
     aget-object v0, v0, v1
@@ -2778,20 +2850,20 @@
 
     if-eqz v0, :cond_36
 
-    .line 340
+    .line 349
     sget-object v0, Lcom/isaigu/gymapp/ai/AiCoach;->CONTRA_BG:[Ljava/lang/String;
 
     aget-object v0, v0, v1
 
     invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 338
+    .line 347
     :cond_36
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_20
 
-    .line 343
+    .line 352
     :cond_39
     return-object v2
 .end method
@@ -2810,17 +2882,17 @@
 
     const/4 v1, 0x0
 
-    .line 775
+    .line 784
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getInput()Lcom/isaigu/gymapp/ai/AutoModel$Input;
 
     move-result-object v3
 
-    .line 776
+    .line 785
     invoke-static {p0}, Lcom/isaigu/gymapp/ai/AutoUi;->nativeCard(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v4
 
-    .line 777
+    .line 786
     invoke-static {p0, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v0
@@ -2841,7 +2913,7 @@
 
     invoke-virtual {v4, v0, v2, v5, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 778
+    .line 787
     const-string v0, "\u041a\u0430\u043a\u0432\u043e \u0438\u043c\u0430 \u043a\u043b\u0438\u0435\u043d\u0442\u044a\u0442?"
 
     const-string v2, "What does the client have?"
@@ -2862,14 +2934,14 @@
 
     invoke-virtual {v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 779
+    .line 788
     new-instance v5, Lcom/isaigu/gymapp/ai/AiUi$FlowRow;
 
     invoke-direct {v5, p0}, Lcom/isaigu/gymapp/ai/AiUi$FlowRow;-><init>(Landroid/content/Context;)V
 
     move v0, v1
 
-    .line 780
+    .line 789
     :goto_40
     sget-object v2, Lcom/isaigu/gymapp/ai/AiCoach;->HEALTH:[Ljava/lang/String;
 
@@ -2877,12 +2949,12 @@
 
     if-ge v0, v2, :cond_9f
 
-    .line 781
+    .line 790
     sget-object v2, Lcom/isaigu/gymapp/ai/AiCoach;->HEALTH:[Ljava/lang/String;
 
     aget-object v6, v2, v0
 
-    .line 782
+    .line 791
     iget-object v2, v3, Lcom/isaigu/gymapp/ai/AutoModel$Input;->sex:Lcom/isaigu/gymapp/ai/AiModel$Sex;
 
     sget-object v7, Lcom/isaigu/gymapp/ai/AiModel$Sex;->MALE:Lcom/isaigu/gymapp/ai/AiModel$Sex;
@@ -2913,20 +2985,20 @@
 
     if-eqz v2, :cond_6a
 
-    .line 780
+    .line 789
     :cond_67
     :goto_67
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_40
 
-    .line 785
+    .line 794
     :cond_6a
     invoke-static {v3, v6}, Lcom/isaigu/gymapp/ai/AiCoach;->healthOn(Lcom/isaigu/gymapp/ai/AutoModel$Input;Ljava/lang/String;)Z
 
     move-result v7
 
-    .line 786
+    .line 795
     new-instance v8, Ljava/lang/StringBuilder;
 
     invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
@@ -2958,28 +3030,28 @@
 
     move-result-object v2
 
-    .line 787
+    .line 796
     invoke-virtual {v2, v9}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 788
+    .line 797
     new-instance v7, Lcom/isaigu/gymapp/ai/AiWizard$HealthKey;
 
     invoke-direct {v7, v6}, Lcom/isaigu/gymapp/ai/AiWizard$HealthKey;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v2, v7}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 789
+    .line 798
     invoke-virtual {v5, v2}, Lcom/isaigu/gymapp/ai/AiUi$FlowRow;->add(Landroid/view/View;)V
 
     goto :goto_67
 
-    .line 786
+    .line 795
     :cond_9c
     const-string v2, ""
 
     goto :goto_77
 
-    .line 791
+    .line 800
     :cond_9f
     const/16 v0, 0xc
 
@@ -2989,7 +3061,7 @@
 
     invoke-virtual {v4, v5, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 792
+    .line 801
     const-string v0, "\u041d\u0435 \u0441\u0435 \u0442\u0440\u0435\u043d\u0438\u0440\u0430 \u0441 EMS \u043f\u0440\u0438"
 
     const-string v2, "No EMS with"
@@ -3010,14 +3082,14 @@
 
     invoke-virtual {v4, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 793
+    .line 802
     new-instance v5, Lcom/isaigu/gymapp/ai/AiUi$FlowRow;
 
     invoke-direct {v5, p0}, Lcom/isaigu/gymapp/ai/AiUi$FlowRow;-><init>(Landroid/content/Context;)V
 
     move v0, v1
 
-    .line 794
+    .line 803
     :goto_c3
     sget-object v2, Lcom/isaigu/gymapp/ai/AiCoach;->CONTRA:[Ljava/lang/String;
 
@@ -3025,12 +3097,12 @@
 
     if-ge v0, v2, :cond_112
 
-    .line 795
+    .line 804
     sget-object v2, Lcom/isaigu/gymapp/ai/AiCoach;->CONTRA:[Ljava/lang/String;
 
     aget-object v6, v2, v0
 
-    .line 796
+    .line 805
     iget-object v2, v3, Lcom/isaigu/gymapp/ai/AutoModel$Input;->sex:Lcom/isaigu/gymapp/ai/AiModel$Sex;
 
     sget-object v7, Lcom/isaigu/gymapp/ai/AiModel$Sex;->MALE:Lcom/isaigu/gymapp/ai/AiModel$Sex;
@@ -3045,19 +3117,19 @@
 
     if-eqz v2, :cond_dd
 
-    .line 794
+    .line 803
     :goto_da
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_c3
 
-    .line 799
+    .line 808
     :cond_dd
     invoke-static {v3, v6}, Lcom/isaigu/gymapp/ai/AiCoach;->healthOn(Lcom/isaigu/gymapp/ai/AutoModel$Input;Ljava/lang/String;)Z
 
     move-result v7
 
-    .line 800
+    .line 809
     new-instance v8, Ljava/lang/StringBuilder;
 
     invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
@@ -3089,28 +3161,28 @@
 
     move-result-object v2
 
-    .line 801
+    .line 810
     invoke-virtual {v2, v9}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 802
+    .line 811
     new-instance v7, Lcom/isaigu/gymapp/ai/AiWizard$HealthKey;
 
     invoke-direct {v7, v6}, Lcom/isaigu/gymapp/ai/AiWizard$HealthKey;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v2, v7}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 803
+    .line 812
     invoke-virtual {v5, v2}, Lcom/isaigu/gymapp/ai/AiUi$FlowRow;->add(Landroid/view/View;)V
 
     goto :goto_da
 
-    .line 800
+    .line 809
     :cond_10f
     const-string v2, ""
 
     goto :goto_ea
 
-    .line 805
+    .line 814
     :cond_112
     const/4 v0, 0x6
 
@@ -3120,12 +3192,12 @@
 
     invoke-virtual {v4, v5, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 806
+    .line 815
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 807
+    .line 816
     const-string v2, "\u041d\u0438\u0449\u043e \u2014 \u0437\u0434\u0440\u0430\u0432/\u0430"
 
     const-string v3, "Nothing \u2014 healthy"
@@ -3140,7 +3212,7 @@
 
     move-result-object v2
 
-    .line 808
+    .line 817
     new-instance v3, Lcom/isaigu/gymapp/ai/AiWizard$HealthDone;
 
     const/4 v5, 0x1
@@ -3149,7 +3221,7 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 809
+    .line 818
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-static {p0, v11}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -3160,7 +3232,7 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 810
+    .line 819
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -3191,14 +3263,14 @@
 
     move-result-object v2
 
-    .line 811
+    .line 820
     new-instance v3, Lcom/isaigu/gymapp/ai/AiWizard$HealthDone;
 
     invoke-direct {v3, v1}, Lcom/isaigu/gymapp/ai/AiWizard$HealthDone;-><init>(Z)V
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 812
+    .line 821
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-static {p0, v11}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -3207,7 +3279,7 @@
 
     invoke-direct {v3, v1, v5, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 813
+    .line 822
     const/high16 v1, 0x41400000    # 12.0f
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -3216,10 +3288,10 @@
 
     iput v1, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 814
+    .line 823
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 815
+    .line 824
     const/16 v1, 0x12
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -3228,7 +3300,7 @@
 
     invoke-virtual {v4, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 816
+    .line 825
     return-object v4
 .end method
 
@@ -3244,60 +3316,60 @@
 
     const/high16 v7, 0x3f800000    # 1.0f
 
-    .line 372
+    .line 381
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v2
 
-    .line 373
+    .line 382
     const/16 v0, 0x10
 
     invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 374
+    .line 383
     new-instance v3, Landroid/widget/EditText;
 
     invoke-direct {v3, p0}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 
-    .line 375
+    .line 384
     invoke-virtual {v3, p1}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 376
+    .line 385
     sget-object v0, Lcom/isaigu/gymapp/ai/AiTrain;->draft:Ljava/lang/String;
 
     invoke-virtual {v3, v0}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 377
+    .line 386
     const/high16 v0, 0x41800000    # 16.0f
 
     invoke-virtual {v3, v0}, Landroid/widget/EditText;->setTextSize(F)V
 
-    .line 378
+    .line 387
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
 
     invoke-virtual {v3, v0}, Landroid/widget/EditText;->setTextColor(I)V
 
-    .line 379
+    .line 388
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->HINT:I
 
     invoke-virtual {v3, v0}, Landroid/widget/EditText;->setHintTextColor(I)V
 
-    .line 380
+    .line 389
     const/4 v0, 0x2
 
     invoke-virtual {v3, v0}, Landroid/widget/EditText;->setMaxLines(I)V
 
-    .line 381
+    .line 390
     const/16 v0, 0x4001
 
     invoke-virtual {v3, v0}, Landroid/widget/EditText;->setInputType(I)V
 
-    .line 382
+    .line 391
     const v0, 0x12000004
 
     invoke-virtual {v3, v0}, Landroid/widget/EditText;->setImeOptions(I)V
 
-    .line 383
+    .line 392
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
 
     const/high16 v4, 0x41e00000    # 28.0f
@@ -3320,7 +3392,7 @@
 
     invoke-virtual {v3, v0}, Landroid/widget/EditText;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 384
+    .line 393
     invoke-static {p0, v9}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v0
@@ -3339,19 +3411,19 @@
 
     invoke-virtual {v3, v0, v4, v5, v6}, Landroid/widget/EditText;->setPadding(IIII)V
 
-    .line 385
+    .line 394
     new-instance v0, Lcom/isaigu/gymapp/ai/AiWizard$SayKey;
 
     invoke-direct {v0}, Lcom/isaigu/gymapp/ai/AiWizard$SayKey;-><init>()V
 
     invoke-virtual {v3, v0}, Landroid/widget/EditText;->setOnEditorActionListener(Landroid/widget/TextView$OnEditorActionListener;)V
 
-    .line 386
+    .line 395
     new-instance v4, Lcom/isaigu/gymapp/ai/TalkButton;
 
     invoke-direct {v4, p0}, Lcom/isaigu/gymapp/ai/TalkButton;-><init>(Landroid/content/Context;)V
 
-    .line 387
+    .line 396
     sget-object v0, Lcom/isaigu/gymapp/ai/AiTrain;->draft:Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -3369,21 +3441,21 @@
     :goto_7e
     invoke-virtual {v4, v0}, Lcom/isaigu/gymapp/ai/TalkButton;->setSend(Z)V
 
-    .line 388
+    .line 397
     new-instance v0, Lcom/isaigu/gymapp/ai/AiWizard$Draft;
 
     invoke-direct {v0, v4}, Lcom/isaigu/gymapp/ai/AiWizard$Draft;-><init>(Lcom/isaigu/gymapp/ai/TalkButton;)V
 
     invoke-virtual {v3, v0}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
 
-    .line 389
+    .line 398
     new-instance v0, Lcom/isaigu/gymapp/ai/AiWizard$SayClick;
 
     invoke-direct {v0, v3}, Lcom/isaigu/gymapp/ai/AiWizard$SayClick;-><init>(Landroid/widget/EditText;)V
 
     invoke-virtual {v4, v0}, Lcom/isaigu/gymapp/ai/TalkButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 390
+    .line 399
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     int-to-float v5, p2
@@ -3396,7 +3468,7 @@
 
     invoke-virtual {v2, v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 391
+    .line 400
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     add-int/lit8 v1, p2, 0x4
@@ -3417,7 +3489,7 @@
 
     invoke-direct {v0, v1, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 392
+    .line 401
     const/high16 v1, 0x41200000    # 10.0f
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -3426,16 +3498,16 @@
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 393
+    .line 402
     invoke-virtual {v2, v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 394
+    .line 403
     return-object v2
 
     :cond_bd
     move v0, v1
 
-    .line 387
+    .line 396
     goto :goto_7e
 .end method
 
@@ -3443,7 +3515,7 @@
     .registers 6
 
     .prologue
-    .line 617
+    .line 626
     new-instance v0, Ljava/util/Locale;
 
     const-string v1, "bg"
@@ -3464,12 +3536,12 @@
 
     move-result-object v0
 
-    .line 618
+    .line 627
     const v1, 0x3d75c28f    # 0.06f
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
-    .line 619
+    .line 628
     return-object v0
 .end method
 
@@ -3477,12 +3549,12 @@
     .registers 3
 
     .prologue
-    .line 576
+    .line 585
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiCoach;->chat()Ljava/util/List;
 
     move-result-object v2
 
-    .line 577
+    .line 586
     invoke-interface {v2}, Ljava/util/List;->size()I
 
     move-result v0
@@ -3494,7 +3566,7 @@
     :goto_b
     if-ltz v1, :cond_24
 
-    .line 578
+    .line 587
     invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
@@ -3505,7 +3577,7 @@
 
     if-eqz v0, :cond_20
 
-    .line 579
+    .line 588
     invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
@@ -3514,11 +3586,11 @@
 
     iget-object v0, v0, Lcom/isaigu/gymapp/ai/AiCoach$Turn;->text:Ljava/lang/String;
 
-    .line 582
+    .line 591
     :goto_1f
     return-object v0
 
-    .line 577
+    .line 586
     :cond_20
     add-int/lit8 v0, v1, -0x1
 
@@ -3526,7 +3598,7 @@
 
     goto :goto_b
 
-    .line 582
+    .line 591
     :cond_24
     const-string v0, ""
 
@@ -3539,17 +3611,17 @@
     .prologue
     const/4 v5, 0x1
 
-    .line 238
+    .line 247
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 239
+    .line 248
     const/16 v1, 0x11
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 240
+    .line 249
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
 
     const/high16 v2, 0x41600000    # 14.0f
@@ -3574,7 +3646,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 241
+    .line 250
     const/high16 v1, 0x41b00000    # 22.0f
 
     sget v2, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
@@ -3583,13 +3655,13 @@
 
     move-result-object v1
 
-    .line 242
+    .line 251
     invoke-virtual {v1, v5}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 243
+    .line 252
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 244
+    .line 253
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -3616,23 +3688,23 @@
 
     move-result-object v1
 
-    .line 245
+    .line 254
     invoke-virtual {v1, v5}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 246
+    .line 255
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 247
+    .line 256
     new-instance v1, Lcom/isaigu/gymapp/ai/AiWizard$NumOpen;
 
     invoke-direct {v1, p3}, Lcom/isaigu/gymapp/ai/AiWizard$NumOpen;-><init>(I)V
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 248
+    .line 257
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsUi;->pressable(Landroid/view/View;)V
 
-    .line 249
+    .line 258
     return-object v0
 .end method
 
@@ -3640,7 +3712,7 @@
     .registers 5
 
     .prologue
-    .line 231
+    .line 240
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, 0x0
@@ -3655,7 +3727,7 @@
 
     invoke-direct {v0, v1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 232
+    .line 241
     const/high16 v1, 0x41000000    # 8.0f
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -3664,7 +3736,7 @@
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 233
+    .line 242
     return-object v0
 .end method
 
@@ -3672,7 +3744,7 @@
     .registers 3
 
     .prologue
-    .line 546
+    .line 555
     const-string v0, "\u041d\u044f\u043c\u0430 \u0432\u0440\u044a\u0437\u043a\u0430"
 
     const-string v1, "No AI"
@@ -3692,32 +3764,32 @@
     .registers 5
 
     .prologue
-    .line 749
+    .line 758
     if-nez p0, :cond_3
 
-    .line 764
+    .line 773
     :goto_2
     return-void
 
-    .line 752
+    .line 761
     :cond_3
     new-instance v0, Landroid/app/Dialog;
 
     invoke-direct {v0, p0}, Landroid/app/Dialog;-><init>(Landroid/content/Context;)V
 
-    .line 753
+    .line 762
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/app/Dialog;->requestWindowFeature(I)Z
 
-    .line 754
+    .line 763
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v1
 
     sput-object v1, Lcom/isaigu/gymapp/ai/AiWizard;->healthBox:Landroid/widget/LinearLayout;
 
-    .line 755
+    .line 764
     sget-object v1, Lcom/isaigu/gymapp/ai/AiWizard;->healthBox:Landroid/widget/LinearLayout;
 
     invoke-static {p0}, Lcom/isaigu/gymapp/ai/AiWizard;->healthView(Landroid/content/Context;)Landroid/view/View;
@@ -3726,12 +3798,12 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 756
+    .line 765
     sget-object v1, Lcom/isaigu/gymapp/ai/AiWizard;->healthBox:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v1}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
 
-    .line 758
+    .line 767
     :try_start_20
     invoke-virtual {v0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
@@ -3745,7 +3817,7 @@
 
     invoke-virtual {v1, v2}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 759
+    .line 768
     invoke-virtual {v0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
     move-result-object v1
@@ -3762,16 +3834,16 @@
     :try_end_3b
     .catch Ljava/lang/Throwable; {:try_start_20 .. :try_end_3b} :catch_41
 
-    .line 762
+    .line 771
     :goto_3b
     sput-object v0, Lcom/isaigu/gymapp/ai/AiWizard;->healthDlg:Landroid/app/Dialog;
 
-    .line 763
+    .line 772
     invoke-virtual {v0}, Landroid/app/Dialog;->show()V
 
     goto :goto_2
 
-    .line 760
+    .line 769
     :catch_41
     move-exception v1
 
@@ -3782,32 +3854,32 @@
     .registers 6
 
     .prologue
-    .line 655
+    .line 664
     if-nez p0, :cond_3
 
-    .line 668
+    .line 677
     :goto_2
     return-void
 
-    .line 658
+    .line 667
     :cond_3
     new-instance v0, Landroid/app/Dialog;
 
     invoke-direct {v0, p0}, Landroid/app/Dialog;-><init>(Landroid/content/Context;)V
 
-    .line 659
+    .line 668
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/app/Dialog;->requestWindowFeature(I)Z
 
-    .line 660
+    .line 669
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/ai/AiWizard;->padView(Landroid/content/Context;I)Landroid/view/View;
 
     move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
 
-    .line 662
+    .line 671
     :try_start_13
     invoke-virtual {v0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
@@ -3821,7 +3893,7 @@
 
     invoke-virtual {v1, v2}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 663
+    .line 672
     invoke-virtual {v0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
     move-result-object v1
@@ -3838,16 +3910,16 @@
     :try_end_2e
     .catch Ljava/lang/Throwable; {:try_start_13 .. :try_end_2e} :catch_34
 
-    .line 666
+    .line 675
     :goto_2e
     sput-object v0, Lcom/isaigu/gymapp/ai/AiWizard;->pad:Landroid/app/Dialog;
 
-    .line 667
+    .line 676
     invoke-virtual {v0}, Landroid/app/Dialog;->show()V
 
     goto :goto_2
 
-    .line 664
+    .line 673
     :catch_34
     move-exception v1
 
@@ -3868,17 +3940,17 @@
 
     const/4 v1, 0x0
 
-    .line 672
+    .line 681
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getInput()Lcom/isaigu/gymapp/ai/AutoModel$Input;
 
     move-result-object v4
 
-    .line 673
+    .line 682
     invoke-static {p0}, Lcom/isaigu/gymapp/ai/AutoUi;->nativeCard(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v5
 
-    .line 674
+    .line 683
     invoke-static {p0, v7}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v0
@@ -3899,7 +3971,7 @@
 
     invoke-virtual {v5, v0, v3, v6, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 675
+    .line 684
     if-nez p1, :cond_e8
 
     const-string v0, "\u0412\u044a\u0437\u0440\u0430\u0441\u0442"
@@ -3912,13 +3984,13 @@
 
     move-object v3, v0
 
-    .line 677
+    .line 686
     :goto_2e
     if-nez p1, :cond_100
 
     iget v0, v4, Lcom/isaigu/gymapp/ai/AutoModel$Input;->age:I
 
-    .line 678
+    .line 687
     :goto_32
     invoke-static {p0, v3}, Lcom/isaigu/gymapp/ai/AiWizard;->label(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/TextView;
 
@@ -3926,7 +3998,7 @@
 
     invoke-virtual {v5, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 679
+    .line 688
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -3953,24 +4025,24 @@
 
     move-result-object v0
 
-    .line 680
+    .line 689
     const/16 v3, 0x11
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 681
+    .line 690
     invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v3
 
     invoke-virtual {v5, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 682
+    .line 691
     new-instance v6, Lcom/isaigu/gymapp/ai/AiWizard$PadState;
 
     invoke-direct {v6, p1, v0}, Lcom/isaigu/gymapp/ai/AiWizard$PadState;-><init>(ILandroid/widget/TextView;)V
 
-    .line 683
+    .line 692
     const/16 v0, 0xc
 
     new-array v7, v0, [Ljava/lang/String;
@@ -4041,31 +4113,31 @@
 
     move v4, v1
 
-    .line 684
+    .line 693
     :goto_a6
     const/4 v0, 0x4
 
     if-ge v4, v0, :cond_125
 
-    .line 685
+    .line 694
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v8
 
     move v3, v1
 
-    .line 686
+    .line 695
     :goto_ae
     if-ge v3, v12, :cond_118
 
-    .line 687
+    .line 696
     mul-int/lit8 v0, v4, 0x3
 
     add-int/2addr v0, v3
 
     aget-object v9, v7, v0
 
-    .line 688
+    .line 697
     const-string v0, "\u2713"
 
     invoke-virtual {v0, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -4081,19 +4153,19 @@
 
     move-result-object v10
 
-    .line 689
+    .line 698
     const/high16 v0, 0x41c00000    # 24.0f
 
     invoke-virtual {v10, v0}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 690
+    .line 699
     new-instance v0, Lcom/isaigu/gymapp/ai/AiWizard$PadKey;
 
     invoke-direct {v0, v6, v9}, Lcom/isaigu/gymapp/ai/AiWizard$PadKey;-><init>(Lcom/isaigu/gymapp/ai/AiWizard$PadState;Ljava/lang/String;)V
 
     invoke-virtual {v10, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 691
+    .line 700
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v0, 0x42700000    # 60.0f
@@ -4106,7 +4178,7 @@
 
     invoke-direct {v9, v1, v0, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 692
+    .line 701
     if-nez v3, :cond_111
 
     move v0, v1
@@ -4114,21 +4186,21 @@
     :goto_df
     iput v0, v9, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 693
+    .line 702
     invoke-virtual {v8, v10, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 686
+    .line 695
     add-int/lit8 v0, v3, 0x1
 
     move v3, v0
 
     goto :goto_ae
 
-    .line 675
+    .line 684
     :cond_e8
     if-ne p1, v8, :cond_f5
 
-    .line 676
+    .line 685
     const-string v0, "\u0420\u044a\u0441\u0442, \u0441\u043c"
 
     const-string v3, "Height, cm"
@@ -4154,7 +4226,7 @@
 
     goto/16 :goto_2e
 
-    .line 677
+    .line 686
     :cond_100
     if-ne p1, v8, :cond_106
 
@@ -4176,10 +4248,10 @@
     :cond_10f
     move v0, v2
 
-    .line 688
+    .line 697
     goto :goto_be
 
-    .line 692
+    .line 701
     :cond_111
     const/high16 v0, 0x41000000    # 8.0f
 
@@ -4189,7 +4261,7 @@
 
     goto :goto_df
 
-    .line 695
+    .line 704
     :cond_118
     const/16 v0, 0x8
 
@@ -4199,14 +4271,14 @@
 
     invoke-virtual {v5, v8, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 684
+    .line 693
     add-int/lit8 v0, v4, 0x1
 
     move v4, v0
 
     goto :goto_a6
 
-    .line 697
+    .line 706
     :cond_125
     return-object v5
 .end method
@@ -4225,12 +4297,12 @@
 
     const/4 v1, 0x0
 
-    .line 484
+    .line 493
     invoke-static {p0}, Lcom/isaigu/gymapp/ai/AiWizard;->tile(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v3
 
-    .line 485
+    .line 494
     invoke-static {p0, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v0
@@ -4249,38 +4321,38 @@
 
     invoke-virtual {v3, v0, v2, v4, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 486
+    .line 495
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v2
 
-    .line 487
+    .line 496
     new-instance v0, Landroid/widget/ScrollView;
 
     invoke-direct {v0, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 488
+    .line 497
     invoke-virtual {v0, v2}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
 
-    .line 489
+    .line 498
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/ai/AiWizard;->fill(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v4
 
     invoke-virtual {v3, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 490
+    .line 499
     invoke-static {p0, v2}, Lcom/isaigu/gymapp/ai/AiWizard;->planFacts(Landroid/content/Context;Landroid/widget/LinearLayout;)V
 
-    .line 491
+    .line 500
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiCoach;->advice()[Ljava/lang/String;
 
     move-result-object v4
 
-    .line 492
+    .line 501
     if-nez v4, :cond_15b
 
-    .line 493
+    .line 502
     sget-boolean v0, Lcom/isaigu/gymapp/ai/AiTrain;->busy:Z
 
     if-eqz v0, :cond_151
@@ -4311,32 +4383,32 @@
 
     move-result-object v0
 
-    .line 494
+    .line 503
     :goto_5a
     sget v5, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
-    .line 493
+    .line 502
     invoke-static {p0, v0, v7, v5, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v0
 
     const/16 v5, 0xc
 
-    .line 495
+    .line 504
     invoke-static {p0, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v5
 
-    .line 493
+    .line 502
     invoke-virtual {v2, v0, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 504
+    .line 513
     :cond_69
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiWizard;->lastAiWord()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 505
+    .line 514
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v5
@@ -4371,7 +4443,7 @@
 
     if-nez v4, :cond_9e
 
-    .line 506
+    .line 515
     :cond_8d
     const/high16 v4, 0x41700000    # 15.0f
 
@@ -4389,7 +4461,7 @@
 
     invoke-virtual {v2, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 508
+    .line 517
     :cond_9e
     sget-boolean v0, Lcom/isaigu/gymapp/ai/AiTrain;->free:Z
 
@@ -4406,18 +4478,18 @@
 
     const/4 v0, 0x1
 
-    .line 509
+    .line 518
     :goto_ab
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v4
 
-    .line 510
+    .line 519
     const/16 v2, 0x10
 
     invoke-virtual {v4, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 511
+    .line 520
     const-string v2, "\u041f\u0440\u043e\u043c\u0435\u043d\u0438 \u0438\u0437\u0431\u043e\u0440\u0430"
 
     const-string v5, "Change the choice"
@@ -4430,7 +4502,7 @@
 
     move-result-object v2
 
-    .line 512
+    .line 521
     new-instance v5, Lcom/isaigu/gymapp/ai/AiWizard$Nav;
 
     const/4 v6, 0x7
@@ -4439,7 +4511,7 @@
 
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 513
+    .line 522
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v6, 0x43520000    # 210.0f
@@ -4456,7 +4528,7 @@
 
     invoke-virtual {v4, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 514
+    .line 523
     if-eqz v0, :cond_19e
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -4490,30 +4562,30 @@
 
     move-result-object v2
 
-    .line 516
+    .line 525
     const/high16 v5, 0x41a00000    # 20.0f
 
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 517
+    .line 526
     new-instance v5, Lcom/isaigu/gymapp/ai/AiTrain$Act;
 
     invoke-direct {v5, v9}, Lcom/isaigu/gymapp/ai/AiTrain$Act;-><init>(I)V
 
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 518
+    .line 527
     if-nez v0, :cond_114
 
-    .line 519
+    .line 528
     const v0, 0x3ee66666    # 0.45f
 
     invoke-virtual {v2, v0}, Landroid/widget/TextView;->setAlpha(F)V
 
-    .line 520
+    .line 529
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setEnabled(Z)V
 
-    .line 522
+    .line 531
     :cond_114
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -4525,7 +4597,7 @@
 
     invoke-direct {v0, v1, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 523
+    .line 532
     const/high16 v5, 0x41200000    # 10.0f
 
     invoke-static {p0, v5}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -4534,10 +4606,10 @@
 
     iput v5, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 524
+    .line 533
     invoke-virtual {v4, v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 525
+    .line 534
     const/16 v0, 0xa
 
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -4546,7 +4618,7 @@
 
     invoke-virtual {v3, v4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 526
+    .line 535
     const-string v0, "\u0421\u0438\u043b\u0430\u0442\u0430 \u0442\u0440\u044a\u0433\u0432\u0430 \u043e\u0442 0 \u2014 \u043a\u0430\u0447\u0432\u0430\u0448 \u044f \u043f\u043e \u0432\u0440\u0435\u043c\u0435 \u043d\u0430 \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430\u0442\u0430."
 
     const-string v2, "Strength starts at 0 \u2014 raise it during the session."
@@ -4563,12 +4635,12 @@
 
     move-result-object v0
 
-    .line 528
+    .line 537
     const/16 v1, 0x11
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 529
+    .line 538
     const/4 v1, 0x6
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -4577,10 +4649,10 @@
 
     invoke-virtual {v3, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 530
+    .line 539
     return-object v3
 
-    .line 494
+    .line 503
     :cond_151
     const-string v0, "\u041f\u0440\u0435\u043f\u043e\u0440\u044a\u043a\u0438\u0442\u0435 \u0441\u0435 \u043f\u043e\u044f\u0432\u044f\u0432\u0430\u0442 \u0442\u0443\u043a, \u043a\u043e\u0433\u0430\u0442\u043e AI \u0441\u044a\u0441\u0442\u0430\u0432\u0438 \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430\u0442\u0430."
 
@@ -4592,7 +4664,7 @@
 
     goto/16 :goto_5a
 
-    .line 497
+    .line 506
     :cond_15b
     const-string v0, "\u041d\u0430\u0441\u043e\u043a\u0438 \u043e\u0442 AI \u0442\u0440\u0435\u043d\u044c\u043e\u0440\u0430"
 
@@ -4616,7 +4688,7 @@
 
     move v0, v1
 
-    .line 498
+    .line 507
     :goto_171
     sget-object v5, Lcom/isaigu/gymapp/ai/AiCoach;->ADVICE:[Ljava/lang/String;
 
@@ -4628,7 +4700,7 @@
 
     if-ge v0, v5, :cond_69
 
-    .line 499
+    .line 508
     aget-object v5, v4, v0
 
     if-eqz v5, :cond_198
@@ -4641,7 +4713,7 @@
 
     if-lez v5, :cond_198
 
-    .line 500
+    .line 509
     sget-object v5, Lcom/isaigu/gymapp/ai/AiCoach;->ADVICE_BG:[Ljava/lang/String;
 
     aget-object v5, v5, v0
@@ -4660,7 +4732,7 @@
 
     invoke-virtual {v2, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 498
+    .line 507
     :cond_198
     add-int/lit8 v0, v0, 0x1
 
@@ -4669,10 +4741,10 @@
     :cond_19b
     move v0, v1
 
-    .line 508
+    .line 517
     goto/16 :goto_ab
 
-    .line 515
+    .line 524
     :cond_19e
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -4717,34 +4789,34 @@
 
     const/4 v7, 0x1
 
-    .line 401
+    .line 410
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getInput()Lcom/isaigu/gymapp/ai/AutoModel$Input;
 
     move-result-object v1
 
-    .line 402
+    .line 411
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getPlan()Lcom/isaigu/gymapp/ai/AutoModel$Plan;
 
     move-result-object v2
 
-    .line 403
+    .line 412
     sget-boolean v0, Lcom/isaigu/gymapp/ai/AiTrain;->free:Z
 
     if-eqz v0, :cond_17
 
-    .line 404
+    .line 413
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/ai/AiWizard;->freeTraining(Landroid/content/Context;Landroid/widget/LinearLayout;)V
 
-    .line 429
+    .line 438
     :cond_16
     :goto_16
     return-void
 
-    .line 405
+    .line 414
     :cond_17
     if-eqz v2, :cond_16
 
-    .line 406
+    .line 415
     iget-object v0, v2, Lcom/isaigu/gymapp/ai/AutoModel$Plan;->program:Lcom/isaigu/gymapp/ai/AutoCatalog$Program;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/ai/AutoCatalog$Program;->name()Ljava/lang/String;
@@ -4759,18 +4831,18 @@
 
     move-result-object v0
 
-    .line 407
+    .line 416
     invoke-virtual {v0, v11}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 408
+    .line 417
     sget-object v3, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 409
+    .line 418
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 410
+    .line 419
     iget-object v0, v2, Lcom/isaigu/gymapp/ai/AutoModel$Plan;->program:Lcom/isaigu/gymapp/ai/AutoCatalog$Program;
 
     iget-object v3, v1, Lcom/isaigu/gymapp/ai/AutoModel$Input;->goal:Lcom/isaigu/gymapp/ai/AutoModel$Goal;
@@ -4779,12 +4851,12 @@
 
     move-result-object v0
 
-    .line 411
+    .line 420
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v3
 
-    .line 412
+    .line 421
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -4829,7 +4901,7 @@
 
     invoke-virtual {v3, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 413
+    .line 422
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -4870,7 +4942,7 @@
 
     invoke-virtual {v3, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 414
+    .line 423
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -4920,25 +4992,25 @@
 
     const-string v5, "feel of 10"
 
-    .line 415
+    .line 424
     invoke-static {v4, v5}, Lcom/isaigu/gymapp/ai/AiText;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
-    .line 414
+    .line 423
     invoke-static {p0, v0, v4}, Lcom/isaigu/gymapp/ai/AiWizard;->big(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v0
 
-    .line 415
+    .line 424
     invoke-static {p0, v8, v9}, Lcom/isaigu/gymapp/ai/AiWizard;->colW(Landroid/content/Context;FI)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v4
 
-    .line 414
+    .line 423
     invoke-virtual {v3, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 416
+    .line 425
     const/16 v0, 0xa
 
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -4947,15 +5019,15 @@
 
     invoke-virtual {p1, v3, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 417
+    .line 426
     invoke-static {v2}, Lcom/isaigu/gymapp/ai/AiTrain;->mainStep(Lcom/isaigu/gymapp/ai/AutoModel$Plan;)Lcom/isaigu/gymapp/ai/AutoModel$Step;
 
     move-result-object v3
 
-    .line 418
+    .line 427
     if-eqz v3, :cond_167
 
-    .line 419
+    .line 428
     sget v0, Lcom/isaigu/gymapp/ai/AutoSession;->vetoHz:I
 
     if-lez v0, :cond_196
@@ -4972,7 +5044,7 @@
 
     move-result v0
 
-    .line 420
+    .line 429
     :goto_f5
     sget v1, Lcom/isaigu/gymapp/ai/AutoSession;->vetoOn:I
 
@@ -4980,7 +5052,7 @@
 
     sget v1, Lcom/isaigu/gymapp/ai/AutoSession;->vetoOn:I
 
-    .line 421
+    .line 430
     :goto_fb
     sget v2, Lcom/isaigu/gymapp/ai/AutoSession;->vetoOff:I
 
@@ -4988,7 +5060,7 @@
 
     sget v2, Lcom/isaigu/gymapp/ai/AutoSession;->vetoOff:I
 
-    .line 422
+    .line 431
     :goto_101
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -5046,7 +5118,7 @@
 
     const-string v2, "pause"
 
-    .line 423
+    .line 432
     invoke-static {v1, v2}, Lcom/isaigu/gymapp/ai/AiText;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -5081,26 +5153,26 @@
 
     sget v2, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
-    .line 422
+    .line 431
     invoke-static {p0, v0, v1, v2, v7}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v0
 
-    .line 423
+    .line 432
     invoke-static {p0, v9}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v1
 
-    .line 422
+    .line 431
     invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 425
+    .line 434
     :cond_167
     sget-object v0, Lcom/isaigu/gymapp/ai/AutoSession;->vetoReason:Ljava/lang/String;
 
     if-eqz v0, :cond_16
 
-    .line 426
+    .line 435
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -5139,25 +5211,25 @@
 
     goto/16 :goto_16
 
-    .line 414
+    .line 423
     :cond_192
     const-string v0, ""
 
     goto/16 :goto_bb
 
-    .line 419
+    .line 428
     :cond_196
     iget v0, v3, Lcom/isaigu/gymapp/ai/AutoModel$Step;->hz:I
 
     goto/16 :goto_f5
 
-    .line 420
+    .line 429
     :cond_19a
     iget v1, v3, Lcom/isaigu/gymapp/ai/AutoModel$Step;->onS:I
 
     goto/16 :goto_fb
 
-    .line 421
+    .line 430
     :cond_19e
     iget v2, v3, Lcom/isaigu/gymapp/ai/AutoModel$Step;->offS:I
 
@@ -5250,17 +5322,17 @@
     .registers 2
 
     .prologue
-    .line 767
+    .line 776
     sget-object v0, Lcom/isaigu/gymapp/ai/AiWizard;->healthBox:Landroid/widget/LinearLayout;
 
     if-eqz v0, :cond_18
 
-    .line 768
+    .line 777
     sget-object v0, Lcom/isaigu/gymapp/ai/AiWizard;->healthBox:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 769
+    .line 778
     sget-object v0, Lcom/isaigu/gymapp/ai/AiWizard;->healthBox:Landroid/widget/LinearLayout;
 
     sget-object v1, Lcom/isaigu/gymapp/ai/AiWizard;->healthBox:Landroid/widget/LinearLayout;
@@ -5275,7 +5347,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 771
+    .line 780
     :cond_18
     return-void
 .end method
@@ -5304,12 +5376,12 @@
 
     const/4 v4, -0x1
 
-    .line 434
+    .line 443
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->horizontal(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 435
+    .line 444
     invoke-static {p0}, Lcom/isaigu/gymapp/ai/AiWizard;->chatColumn(Landroid/content/Context;)Landroid/view/View;
 
     move-result-object v1
@@ -5322,14 +5394,14 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 436
+    .line 445
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const v2, 0x3f933333    # 1.15f
 
     invoke-direct {v1, v5, v4, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 437
+    .line 446
     const/high16 v2, 0x41900000    # 18.0f
 
     invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
@@ -5338,14 +5410,14 @@
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 438
+    .line 447
     invoke-static {p0}, Lcom/isaigu/gymapp/ai/AiWizard;->planColumn(Landroid/content/Context;)Landroid/view/View;
 
     move-result-object v2
 
     invoke-virtual {v0, v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 439
+    .line 448
     const/16 v1, 0xa
 
     invoke-static {p0, v1}, Lcom/isaigu/gymapp/ai/AiWizard;->fill(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
@@ -5354,7 +5426,7 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 440
+    .line 449
     return-void
 .end method
 
@@ -5409,17 +5481,17 @@
     .prologue
     const/4 v3, 0x1
 
-    .line 553
+    .line 562
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiWizard;->lastAiWord()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 554
+    .line 563
     sget-boolean v1, Lcom/isaigu/gymapp/ai/AiTrain;->busy:Z
 
     if-eqz v1, :cond_35
 
-    .line 555
+    .line 564
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -5446,10 +5518,10 @@
 
     move-result-object v1
 
-    .line 556
+    .line 565
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->AMBER:I
 
-    .line 568
+    .line 577
     :goto_26
     const/high16 v2, 0x41500000    # 13.0f
 
@@ -5457,18 +5529,18 @@
 
     move-result-object v0
 
-    .line 569
+    .line 578
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 570
+    .line 579
     sget-object v1, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 571
+    .line 580
     return-object v0
 
-    .line 557
+    .line 566
     :cond_35
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/AiWizard;->offline(Ljava/lang/String;)Z
 
@@ -5476,7 +5548,7 @@
 
     if-eqz v1, :cond_46
 
-    .line 558
+    .line 567
     const-string v0, "\u0411\u0435\u0437 \u0432\u0440\u044a\u0437\u043a\u0430 \u0441 AI \u2014 \u043f\u043b\u0430\u043d\u044a\u0442 \u0435 \u043f\u043e \u0430\u043b\u0433\u043e\u0440\u0438\u0442\u044a\u043c\u0430"
 
     const-string v1, "No AI link \u2014 the plan follows the algorithm"
@@ -5485,12 +5557,12 @@
 
     move-result-object v1
 
-    .line 559
+    .line 568
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
     goto :goto_26
 
-    .line 560
+    .line 569
     :cond_46
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
@@ -5498,7 +5570,7 @@
 
     if-lez v0, :cond_8e
 
-    .line 561
+    .line 570
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -5521,7 +5593,7 @@
 
     move-result-object v1
 
-    .line 562
+    .line 571
     sget-object v0, Lcom/isaigu/gymapp/ai/AiTrain;->lastChanges:Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -5559,18 +5631,18 @@
 
     move-result-object v1
 
-    .line 563
+    .line 572
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->GO_TEXT:I
 
     goto :goto_26
 
-    .line 562
+    .line 571
     :cond_8b
     const-string v0, ""
 
     goto :goto_80
 
-    .line 565
+    .line 574
     :cond_8e
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -5598,7 +5670,7 @@
 
     move-result-object v1
 
-    .line 566
+    .line 575
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
     goto/16 :goto_26
@@ -5856,12 +5928,12 @@
 
     const/high16 v4, 0x41400000    # 12.0f
 
-    .line 610
+    .line 619
     invoke-static {p0}, Lcom/isaigu/gymapp/widget/XemsUi;->vertical(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 611
+    .line 620
     invoke-static {p0, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v1
@@ -5880,7 +5952,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 612
+    .line 621
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->SURFACE:I
 
     const/high16 v2, 0x41900000    # 18.0f
@@ -5905,7 +5977,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 613
+    .line 622
     return-object v0
 .end method
 
@@ -5915,7 +5987,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 355
+    .line 364
     const-string v0, "\u043a\u0430\u0436\u0438 \u043d\u0430 AI \u2014 \u201e\u0443\u043c\u043e\u0440\u0435\u043d\u0430 \u0435, \u0431\u043e\u043b\u0438 \u044f \u043a\u043e\u043b\u044f\u043d\u043e\u0442\u043e\u201c"
 
     const-string v2, "tell the AI \u2014 \u201ctired, knee hurts\u201d"
@@ -5932,20 +6004,20 @@
 
     const/16 v2, 0xe
 
-    .line 356
+    .line 365
     invoke-static {p0, v2}, Lcom/isaigu/gymapp/widget/XemsUi;->matchWrap(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v2
 
-    .line 355
+    .line 364
     invoke-virtual {p1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 358
+    .line 367
     new-instance v2, Lcom/isaigu/gymapp/ai/AiUi$FlowRow;
 
     invoke-direct {v2, p0}, Lcom/isaigu/gymapp/ai/AiUi$FlowRow;-><init>(Landroid/content/Context;)V
 
-    .line 359
+    .line 368
     const/4 v0, 0x6
 
     new-array v3, v0, [Ljava/lang/String;
@@ -5978,7 +6050,7 @@
 
     const-string v5, "lighter today"
 
-    .line 360
+    .line 369
     invoke-static {v4, v5}, Lcom/isaigu/gymapp/ai/AiText;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
@@ -6003,7 +6075,7 @@
 
     const-string v5, "more abs"
 
-    .line 361
+    .line 370
     invoke-static {v4, v5}, Lcom/isaigu/gymapp/ai/AiText;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
@@ -6022,7 +6094,7 @@
 
     aput-object v4, v3, v0
 
-    .line 362
+    .line 371
     array-length v4, v3
 
     move v0, v1
@@ -6032,29 +6104,29 @@
 
     aget-object v5, v3, v0
 
-    .line 363
+    .line 372
     sget v6, Lcom/isaigu/gymapp/widget/XemsUi;->ACCENT:I
 
     invoke-static {p0, v5, v1, v6}, Lcom/isaigu/gymapp/widget/XemsUi;->chip(Landroid/content/Context;Ljava/lang/String;ZI)Landroid/widget/TextView;
 
     move-result-object v6
 
-    .line 364
+    .line 373
     new-instance v7, Lcom/isaigu/gymapp/ai/AiWizard$Phrase;
 
     invoke-direct {v7, v5}, Lcom/isaigu/gymapp/ai/AiWizard$Phrase;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 365
+    .line 374
     invoke-virtual {v2, v6}, Lcom/isaigu/gymapp/ai/AiUi$FlowRow;->add(Landroid/view/View;)V
 
-    .line 362
+    .line 371
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_63
 
-    .line 367
+    .line 376
     :cond_7b
     const/16 v0, 0xc
 
@@ -6064,7 +6136,7 @@
 
     invoke-virtual {p1, v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 368
+    .line 377
     return-void
 .end method
 
@@ -6082,12 +6154,12 @@
 
     const/4 v1, 0x0
 
-    .line 266
+    .line 275
     invoke-static {}, Lcom/isaigu/gymapp/ai/AutoSession;->getInput()Lcom/isaigu/gymapp/ai/AutoModel$Input;
 
     move-result-object v4
 
-    .line 267
+    .line 276
     const-string v0, "\u0426\u0435\u043b"
 
     const-string v2, "Goal"
@@ -6102,7 +6174,7 @@
 
     move-result-object v5
 
-    .line 268
+    .line 277
     const/4 v0, 0x3
 
     new-array v6, v0, [Lcom/isaigu/gymapp/ai/AutoModel$Goal;
@@ -6119,7 +6191,7 @@
 
     aput-object v0, v6, v10
 
-    .line 269
+    .line 278
     array-length v0, v6
 
     new-array v7, v0, [Ljava/lang/String;
@@ -6128,13 +6200,13 @@
 
     move v2, v1
 
-    .line 271
+    .line 280
     :goto_2d
     array-length v8, v6
 
     if-ge v0, v8, :cond_42
 
-    .line 272
+    .line 281
     aget-object v8, v6, v0
 
     invoke-static {v8}, Lcom/isaigu/gymapp/ai/AutoUi;->goalName(Lcom/isaigu/gymapp/ai/AutoModel$Goal;)Ljava/lang/String;
@@ -6143,7 +6215,7 @@
 
     aput-object v8, v7, v0
 
-    .line 273
+    .line 282
     iget-object v8, v4, Lcom/isaigu/gymapp/ai/AutoModel$Input;->goal:Lcom/isaigu/gymapp/ai/AutoModel$Goal;
 
     aget-object v9, v6, v0
@@ -6152,13 +6224,13 @@
 
     move v2, v0
 
-    .line 271
+    .line 280
     :cond_3f
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_2d
 
-    .line 277
+    .line 286
     :cond_42
     new-instance v0, Lcom/isaigu/gymapp/ai/AiTrain$Pick;
 
@@ -6170,17 +6242,17 @@
 
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 278
+    .line 287
     invoke-static {p0, v12}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v6
 
     invoke-direct {v2, v1, v6, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 277
+    .line 286
     invoke-virtual {v5, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 280
+    .line 289
     const-string v0, "\u0412\u0438\u0434"
 
     const-string v2, "Kind"
@@ -6195,7 +6267,7 @@
 
     move-result-object v2
 
-    .line 281
+    .line 290
     iget-object v0, v4, Lcom/isaigu/gymapp/ai/AutoModel$Input;->goal:Lcom/isaigu/gymapp/ai/AutoModel$Goal;
 
     sget-object v5, Lcom/isaigu/gymapp/ai/AutoModel$Kind;->ACTIVE:Lcom/isaigu/gymapp/ai/AutoModel$Kind;
@@ -6226,11 +6298,11 @@
 
     move v0, v3
 
-    .line 282
+    .line 291
     :goto_82
     if-eqz v0, :cond_10e
 
-    .line 283
+    .line 292
     new-array v5, v10, [Ljava/lang/String;
 
     const-string v0, "\u0410\u043a\u0442\u0438\u0432\u043d\u0430 \u00b7 \u0441 \u0443\u043f\u0440\u0430\u0436\u043d\u0435\u043d\u0438\u044f"
@@ -6247,7 +6319,7 @@
 
     const-string v6, "Passive \u00b7 at rest"
 
-    .line 284
+    .line 293
     invoke-static {v0, v6}, Lcom/isaigu/gymapp/ai/AiText;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -6269,24 +6341,24 @@
 
     invoke-direct {v4, v6}, Lcom/isaigu/gymapp/ai/AiTrain$Pick;-><init>(I)V
 
-    .line 283
+    .line 292
     invoke-static {p0, v5, v0, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->segmented(Landroid/content/Context;[Ljava/lang/String;ILcom/isaigu/gymapp/widget/XemsUi$OnIndex;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 285
+    .line 294
     invoke-static {p0, v12}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v5
 
     invoke-direct {v4, v1, v5, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 283
+    .line 292
     invoke-virtual {v2, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 291
+    .line 300
     :goto_b7
     const-string v0, "\u041f\u0440\u043e\u0433\u0440\u0430\u043c\u0430"
 
@@ -6302,7 +6374,7 @@
 
     move-result-object v0
 
-    .line 292
+    .line 301
     new-array v2, v10, [Ljava/lang/String;
 
     const-string v4, "\u0413\u043e\u0442\u043e\u0432\u0430 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0430"
@@ -6329,7 +6401,7 @@
 
     const-string v6, "The AI writes it"
 
-    .line 293
+    .line 302
     invoke-static {v5, v6}, Lcom/isaigu/gymapp/ai/AiText;->t(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
@@ -6355,39 +6427,39 @@
 
     invoke-direct {v4, v5}, Lcom/isaigu/gymapp/ai/AiTrain$Pick;-><init>(I)V
 
-    .line 292
+    .line 301
     invoke-static {p0, v2, v3, v4}, Lcom/isaigu/gymapp/widget/XemsUi;->segmented(Landroid/content/Context;[Ljava/lang/String;ILcom/isaigu/gymapp/widget/XemsUi$OnIndex;)Landroid/widget/LinearLayout;
 
     move-result-object v2
 
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 294
+    .line 303
     invoke-static {p0, v12}, Lcom/isaigu/gymapp/widget/XemsUi;->dp(Landroid/content/Context;F)I
 
     move-result v4
 
     invoke-direct {v3, v1, v4, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 292
+    .line 301
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 295
+    .line 304
     return-void
 
     :cond_109
     move v0, v1
 
-    .line 281
+    .line 290
     goto/16 :goto_82
 
     :cond_10c
     move v0, v1
 
-    .line 284
+    .line 293
     goto :goto_a1
 
-    .line 287
+    .line 296
     :cond_10e
     iget-object v0, v4, Lcom/isaigu/gymapp/ai/AutoModel$Input;->kind:Lcom/isaigu/gymapp/ai/AutoModel$Kind;
 
@@ -6403,28 +6475,28 @@
 
     move-result-object v0
 
-    .line 288
+    .line 297
     :goto_11c
     const/high16 v4, 0x41800000    # 16.0f
 
     sget v5, Lcom/isaigu/gymapp/widget/XemsUi;->TEXT:I
 
-    .line 287
+    .line 296
     invoke-static {p0, v0, v4, v5, v3}, Lcom/isaigu/gymapp/widget/XemsUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v0
 
-    .line 288
+    .line 297
     invoke-static {}, Lcom/isaigu/gymapp/ai/AiWizard;->grow()Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v4
 
-    .line 287
+    .line 296
     invoke-virtual {v2, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     goto :goto_b7
 
-    .line 288
+    .line 297
     :cond_12c
     const-string v0, "\u0410\u043a\u0442\u0438\u0432\u043d\u0430 \u00b7 \u0441 \u0443\u043f\u0440\u0430\u0436\u043d\u0435\u043d\u0438\u044f"
 
@@ -6439,6 +6511,6 @@
     :cond_135
     move v3, v1
 
-    .line 293
+    .line 302
     goto :goto_f2
 .end method

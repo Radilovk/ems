@@ -35,7 +35,7 @@
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 16
-    const/4 v0, 0x3
+    const/4 v0, 0x6
 
     new-array v0, v0, [Lcom/isaigu/gymapp/wearable/face/FaceTimeline;
 

@@ -31,7 +31,7 @@
     .end annotation
 
     .prologue
-    .line 129
+    .line 131
     iput-object p1, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$2;->val$c:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,7 +47,7 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 133
+    .line 135
     :try_start_1
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -97,7 +97,7 @@
 
     move-result-object v0
 
-    .line 134
+    .line 136
     const-string v1, "POST"
 
     const-string v2, "/v1/license/refresh"
@@ -110,7 +110,7 @@
 
     move-result-object v0
 
-    .line 135
+    .line 137
     sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     const-string v2, "ok"
@@ -123,7 +123,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_83
+    if-eqz v1, :cond_99
 
     const-string v1, "token"
 
@@ -131,9 +131,9 @@
 
     move-result-object v1
 
-    if-eqz v1, :cond_83
+    if-eqz v1, :cond_99
 
-    .line 136
+    .line 138
     const/4 v1, 0x0
 
     const-string v2, "token"
@@ -148,7 +148,7 @@
 
     invoke-static {v1, v2}, Lcom/isaigu/gymapp/widget/XemsLicense;->applyToken(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    .line 137
+    .line 139
     const-string v1, "phase"
 
     invoke-interface {v0, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -157,7 +157,7 @@
 
     invoke-static {v1}, Lcom/isaigu/gymapp/widget/XemsLicense;->applyPhase(Ljava/lang/Object;)V
 
-    .line 138
+    .line 140
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$2;->val$c:Landroid/content/Context;
 
     const-string v2, "studio"
@@ -168,30 +168,52 @@
 
     invoke-static {v1, v2}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->saveStudio(Landroid/content/Context;Ljava/lang/Object;)V
 
-    .line 139
+    .line 141
     const-string v1, "app_latest"
 
     invoke-interface {v0, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->saveLatest(Ljava/lang/Object;)V
+
+    .line 142
+    iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$2;->val$c:Landroid/content/Context;
+
+    const-string v2, "reporting"
+
+    invoke-interface {v0, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    invoke-static {v1, v2}, Lcom/isaigu/gymapp/widget/XemsUsageLog;->onRefresh(Landroid/content/Context;Ljava/lang/Object;)V
+
+    .line 143
+    iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$2;->val$c:Landroid/content/Context;
+
+    const-string v2, "deepwave"
+
+    invoke-interface {v0, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
     move-result-object v0
 
-    invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->saveLatest(Ljava/lang/Object;)V
-    :try_end_7f
-    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_7f} :catch_a3
-    .catchall {:try_start_1 .. :try_end_7f} :catchall_ac
+    invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsDwMode;->onRefresh(Landroid/content/Context;Ljava/lang/Object;)V
+    :try_end_95
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_95} :catch_b9
+    .catchall {:try_start_1 .. :try_end_95} :catchall_c2
 
-    .line 148
-    :goto_7f
+    .line 152
+    :goto_95
     # setter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->refreshing:Z
     invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$102(Z)Z
 
-    .line 150
-    :goto_82
+    .line 154
+    :goto_98
     return-void
 
-    .line 140
-    :cond_83
-    :try_start_83
+    .line 144
+    :cond_99
+    :try_start_99
     const-string v1, "revoked"
 
     const-string v2, "error"
@@ -204,7 +226,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_9f
+    if-nez v1, :cond_b5
 
     const-string v1, "unknown"
 
@@ -218,44 +240,44 @@
 
     move-result v0
 
-    if-eqz v0, :cond_a8
-
-    .line 141
-    :cond_9f
-    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->revoke()V
-    :try_end_a2
-    .catch Ljava/lang/Throwable; {:try_start_83 .. :try_end_a2} :catch_a3
-    .catchall {:try_start_83 .. :try_end_a2} :catchall_ac
-
-    goto :goto_7f
+    if-eqz v0, :cond_be
 
     .line 145
-    :catch_a3
-    move-exception v0
+    :cond_b5
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->revoke()V
+    :try_end_b8
+    .catch Ljava/lang/Throwable; {:try_start_99 .. :try_end_b8} :catch_b9
+    .catchall {:try_start_99 .. :try_end_b8} :catchall_c2
 
-    .line 148
-    # setter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->refreshing:Z
-    invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$102(Z)Z
-
-    goto :goto_82
-
-    .line 143
-    :cond_a8
-    :try_start_a8
-    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->markChecked()V
-    :try_end_ab
-    .catch Ljava/lang/Throwable; {:try_start_a8 .. :try_end_ab} :catch_a3
-    .catchall {:try_start_a8 .. :try_end_ab} :catchall_ac
-
-    goto :goto_7f
-
-    .line 148
-    :catchall_ac
-    move-exception v0
-
-    # setter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->refreshing:Z
-    invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$102(Z)Z
+    goto :goto_95
 
     .line 149
+    :catch_b9
+    move-exception v0
+
+    .line 152
+    # setter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->refreshing:Z
+    invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$102(Z)Z
+
+    goto :goto_98
+
+    .line 147
+    :cond_be
+    :try_start_be
+    invoke-static {}, Lcom/isaigu/gymapp/widget/XemsLicense;->markChecked()V
+    :try_end_c1
+    .catch Ljava/lang/Throwable; {:try_start_be .. :try_end_c1} :catch_b9
+    .catchall {:try_start_be .. :try_end_c1} :catchall_c2
+
+    goto :goto_95
+
+    .line 152
+    :catchall_c2
+    move-exception v0
+
+    # setter for: Lcom/isaigu/gymapp/widget/XemsLicenseClient;->refreshing:Z
+    invoke-static {v3}, Lcom/isaigu/gymapp/widget/XemsLicenseClient;->access$102(Z)Z
+
+    .line 153
     throw v0
 .end method

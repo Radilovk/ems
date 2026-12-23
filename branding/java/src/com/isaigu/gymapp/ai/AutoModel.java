@@ -127,6 +127,9 @@ public final class AutoModel {
         public java.util.Set<String> cond = new java.util.HashSet<String>();
         /** How the client is today (AiPersonal.TODAY): never blocks, quietly softens the session. */
         public java.util.Set<String> today = new java.util.HashSet<String>();
+        /** Today from the client's phone (AiProfile.phoneHints / phoneLine): pre-marks "Как е днес" at setup. */
+        public java.util.Set<String> phoneHints = new java.util.HashSet<String>();
+        public String phoneLine = "";
         /** AI brief (owner, 1.1.534): a channel forced on (100) / off (0) by the trainer's text; null or −1 = the
          *  program's own. The row's channel sliders still move it. */
         public int[] zoneForce;

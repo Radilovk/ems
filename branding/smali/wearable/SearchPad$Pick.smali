@@ -28,16 +28,16 @@
     .registers 3
 
     .prologue
-    .line 426
+    .line 443
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 427
+    .line 444
     iput-object p1, p0, Lcom/isaigu/gymapp/wearable/SearchPad$Pick;->pad:Lcom/isaigu/gymapp/wearable/SearchPad;
 
-    .line 428
+    .line 445
     iput-object p2, p0, Lcom/isaigu/gymapp/wearable/SearchPad$Pick;->name:Ljava/lang/String;
 
-    .line 429
+    .line 446
     return-void
 .end method
 
@@ -47,10 +47,10 @@
     .registers 4
 
     .prologue
-    .line 433
+    .line 450
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 434
+    .line 451
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/SearchPad$Pick;->pad:Lcom/isaigu/gymapp/wearable/SearchPad;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/SearchPad$Pick;->name:Ljava/lang/String;
@@ -58,6 +58,6 @@
     # invokes: Lcom/isaigu/gymapp/wearable/SearchPad;->picked(Ljava/lang/String;)V
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/wearable/SearchPad;->access$300(Lcom/isaigu/gymapp/wearable/SearchPad;Ljava/lang/String;)V
 
-    .line 435
+    .line 452
     return-void
 .end method

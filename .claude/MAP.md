@@ -1797,7 +1797,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L36 ## Tests
   - L42 ## Not known until the device
 
-`docs/xems-wiems-app.md` (591L)
+`docs/xems-wiems-app.md` (595L)
   - L1 # XEMS WiEMS — light tablet app for one WiEMS unit, XEMS or bodytech suit (wiems/app, v1.21)
   - L7 ## What it is
   - L31 ## Look (v1.1, owner: XBody's design level or better, never lower)
@@ -1833,14 +1833,14 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L458 ## v1.35 — the vendor app has no quota key (decompiled NooFit Pro 1.1.4, 17.11)
   - L477 ## v1.36 — broad quota-key sweep on uuidSerieMinutos (after the 1.35 live test)
   - L486 ## v1.46 — "02" is not a counter: drop the minutes-quota story and the Dur ladder (owner, 2026-12-23)
-  - L505 ## v1.45 — currents=0 keep-alive through arm + count-down (owner's capture finding, 2026-12-23)
-  - L518 ## v1.44 — retire the quota probe (it was the phantom second start) (owner, 2026-11-28)
-  - L528 ## v1.43 — the real cause: the start sequence, not the minutes (vendor capture 2, 2026-11-28)
-  - L543 ## v1.42 — the hold covers a full pass (report #40, 17.11)
-  - L552 ## v1.41 — the quota search gets a fair chance before a real start (report #39, 17.11)
-  - L570 ## v1.37 — the self-update retries a failed install by itself (owner: the client tablet must update with no one there)
-  - L581 ## Build / test
-  - L588 ## Not verified yet
+  - L509 ## v1.45 — currents=0 keep-alive through arm + count-down (owner's capture finding, 2026-12-23)
+  - L522 ## v1.44 — retire the quota probe (it was the phantom second start) (owner, 2026-11-28)
+  - L532 ## v1.43 — the real cause: the start sequence, not the minutes (vendor capture 2, 2026-11-28)
+  - L547 ## v1.42 — the hold covers a full pass (report #40, 17.11)
+  - L556 ## v1.41 — the quota search gets a fair chance before a real start (report #39, 17.11)
+  - L574 ## v1.37 — the self-update retries a failed install by itself (owner: the client tablet must update with no one there)
+  - L585 ## Build / test
+  - L592 ## Not verified yet
 
 `docs/xems-wiems.md` (83L)
   - L1 # WiEMS unit in XEMS and on the XBody machine (1.1.446-ai, XBody mod v7, bridge v3)
@@ -2016,7 +2016,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 `vr-workout/assets/CREDITS.md` (29L)
   - L1 # Asset credits
 
-`wiems/PROTOCOL.md` (234L)
+`wiems/PROTOCOL.md` (249L)
   - L1 # WiEMS unit — BLE protocol (from capture 1)
   - L16 ## Device
   - L24 ## Characteristics (value handle on this unit; match by UUID, never by handle)
@@ -2026,12 +2026,13 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L125 ## Every BLE write in the vendor app (complete inventory, 17.11)
   - L135 ## Live probe result on the owner's unit (1.35, 17.11 13:15 Sofia, report #18)
   - L146 ## Capture 2 (2026-11-28) — the vendor starting THIS unit, and what "02" really is
-  - L162 ## Sequences seen
-  - L185 ## Still open
-  - L193 ## Wiems Easy (com.wiemspro.wiemsProEasy 2.0.1)
-  - L197 ## Seen on the unit (XEMS WiEMS app trace, 2026-10-16)
-  - L208 ## The strengths write carries a check (decoded 2026-10-16) — the cause of "86"
-  - L216 ## From the vendor's code (NooFit Pro = Wiems Easy for Android, `com.wiemspro.wiemsProEasy`, 2026-11-09)
+  - L162 ## Report #62 (2026-12-23, app 1.46) — the unit refuses the low-Hz / long-work program shape
+  - L177 ## Sequences seen
+  - L200 ## Still open
+  - L208 ## Wiems Easy (com.wiemspro.wiemsProEasy 2.0.1)
+  - L212 ## Seen on the unit (XEMS WiEMS app trace, 2026-10-16)
+  - L223 ## The strengths write carries a check (decoded 2026-10-16) — the cause of "86"
+  - L231 ## From the vendor's code (NooFit Pro = Wiems Easy for Android, `com.wiemspro.wiemsProEasy`, 2026-11-09)
 
 `wiems/README.md` (74L)
   - L1 # WiEMS (WiemsPro) EMS unit → XEMS — how we get the BLE protocol

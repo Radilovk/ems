@@ -159,6 +159,21 @@ unit** while its counter reads **073226** (ASCII, read at 7764d000). Decisive fi
   program — harmless to the start, left as is since changing it risks output in the pause).
 - Fix shipped in XEMS WiEMS 1.43 (`docs/xems-wiems-app.md` "v1.43"): arm, wait ~1.5 s, arm again, then "25".
 
+## Report #62 (2026-12-23, app 1.46) — the unit refuses the low-Hz / long-work program shape
+First on-device report on 1.46 (the honest-no-start build), unit `886b0fccbe49`, counter 74424. The app's start is
+now fully vendor-faithful: double-arm ~1.5 s apart + the `currents=0` keep-alive, Dur 41, correct XOR; the unit
+**accepted every arm write** (all reflected in the failure snapshot) and refused only the run — `25` → `02` in ~71 ms,
+three times (the two `retryDur` re-arms both at **Dur 41**, no ladder), then the honest card. So on 1.46 it is neither
+the minutes counter (irrelevant), nor the sequence, nor our encoding.
+- The refused program was `29 07 14 0a 00 00 7e 05 02 49` = Dur 41, **fr 7 Hz, work 20 s, rest 10 s** = XBody's
+  **Кардио** mode (`Procs.java` MODE_CARDIO: `hz 7, onS 20, offS 10, cont`).
+- **Every** vendor-confirmed start on this unit (captures 1 & 2) is `29 54/59/5c 04 08 …` = Dur 41, **fr 84–92 Hz,
+  work 4 s, rest 8 s**. This unit has **never** been seen to accept so low a frequency / so long a work phase.
+- Working hypothesis: a **unit-side limit on the program shape** (Hz too low and/or work too long for this firmware),
+  not an app bug. Evidence-first: do **not** guess new Кардио bytes — first isolate which of the two (7 Hz vs 20 s work)
+  trips it. Next test on the tablet: run **Мускули** (80 Hz, 4 s / 2 s — a shape this unit runs) → if it starts, the
+  Кардио shape is the cause; then narrow with one capture of a cardio-style vendor program before changing the table.
+
 ## Sequences seen
 Connect: MTU → read 2A25, 2A24 → CCCD on 2A19, 0x0031, 0x0035 → read 0x0039, 0x003d, 0x0043 (`00`) → CCCD 0x0043
 → read 0x004d → write 0x0043 `00`.

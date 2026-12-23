@@ -497,10 +497,14 @@ the v1.25–1.42 quota saga chased a wall that is not there. Fix (on top of v1.4
   минути"), and the retired probe is **not** re-armed from it.
 - `Quota` / `Probe` stay (still unit-tested) but the live start path no longer drives the ladder, the segments or the
   key probe.
-- Tests: `wiems/app/test/run.sh` 94 + 86 + 65 + 20 green (`UnitSim` 5c/5g rewritten, 5d/5e/5j retired). **Not verified
-  on the unit yet** — if v1.45's keep-alive + this cleanup still gets `02`, the next step is a fresh Apple capture of the
-  vendor starting this unit **at the current counter** (the only vendor-success capture on hand is at 073226), or a
-  standard high-Hz muscle program on the tablet.
+- Tests: `wiems/app/test/run.sh` 94 + 86 + 65 + 20 green (`UnitSim` 5c/5g rewritten, 5d/5e/5j retired).
+- **Verified on the unit (report #62, 2026-12-23):** 1.46 ran on the Lenovo — the honest card showed (no "брояч" claim),
+  the two re-arms stayed at Dur 41 (no ladder). The residual `02` is now pinned to the **program shape**: the refused
+  start was the **Кардио** mode (`29 07 14 0a` = 7 Hz, 20 s work), while every vendor-confirmed start on this unit is
+  84–92 Hz / 4 s work (`wiems/PROTOCOL.md` "Report #62"). The unit accepts every arm write and refuses only the run, so
+  it is a unit-side limit on low-Hz / long-work programs, not an app bug. Next test: run **Мускули** (80 Hz) on the
+  tablet — if it starts, the Кардио shape is the cause; then narrow (7 Hz vs 20 s work) with a vendor capture before
+  touching the Кардио table (evidence-first).
 
 ## v1.45 — currents=0 keep-alive through arm + count-down (owner's capture finding, 2026-12-23)
 Reports 52–61 (on-terrain Lenovo TB-8505F) showed 1.44 running many sessions, then refusing every start with "02"

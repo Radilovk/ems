@@ -319,8 +319,8 @@ public final class DayScreen {
                     19, XemsUi.TEXT, true);
             t.setGravity(Gravity.CENTER);
             v.addView(t, XemsUi.matchWrap(a, 16));
-            TextView h = XemsUi.text(a, tr("Клиентът ги включва в приложението XB-Studio: Профил → Активност за треньора.",
-                    "The client turns them on in the XB-Studio app: Profile → Activity for the trainer."), 15, XemsUi.MUTED, false);
+            TextView h = XemsUi.text(a, tr("Клиентът ги включва в приложението XB-Studio: Профил → Биометрични данни.",
+                    "The client turns them on in the XB-Studio app: Profile → Biometric data."), 15, XemsUi.MUTED, false);
             h.setGravity(Gravity.CENTER);
             v.addView(h, XemsUi.matchWrap(a, 6));
             return v;

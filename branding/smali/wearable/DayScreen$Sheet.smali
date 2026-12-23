@@ -260,9 +260,9 @@
     .line 322
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/DayScreen$Sheet;->a:Landroid/app/Activity;
 
-    const-string v2, "\u041a\u043b\u0438\u0435\u043d\u0442\u044a\u0442 \u0433\u0438 \u0432\u043a\u043b\u044e\u0447\u0432\u0430 \u0432 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435\u0442\u043e XB-Studio: \u041f\u0440\u043e\u0444\u0438\u043b \u2192 \u0410\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442 \u0437\u0430 \u0442\u0440\u0435\u043d\u044c\u043e\u0440\u0430."
+    const-string v2, "\u041a\u043b\u0438\u0435\u043d\u0442\u044a\u0442 \u0433\u0438 \u0432\u043a\u043b\u044e\u0447\u0432\u0430 \u0432 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435\u0442\u043e XB-Studio: \u041f\u0440\u043e\u0444\u0438\u043b \u2192 \u0411\u0438\u043e\u043c\u0435\u0442\u0440\u0438\u0447\u043d\u0438 \u0434\u0430\u043d\u043d\u0438."
 
-    const-string v3, "The client turns them on in the XB-Studio app: Profile \u2192 Activity for the trainer."
+    const-string v3, "The client turns them on in the XB-Studio app: Profile \u2192 Biometric data."
 
     invoke-static {v2, v3}, Lcom/isaigu/gymapp/wearable/DayScreen;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 

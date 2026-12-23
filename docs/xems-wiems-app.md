@@ -483,6 +483,25 @@ command-prefixed form. All on `77645cb2` only, zero current; firmware char and t
 written. Still a guess, not a known key — if the unlock is a signed/per-device token none open it. New helpers
 `Probe.le/be(value,width)`. Tests unchanged (ProbeTest 20, dynamic candidate count).
 
+## v1.46 — "02" is not a counter: drop the minutes-quota story and the Dur ladder (owner, 2026-12-23)
+v1.45 added the vendor's `currents=0` keep-alive (good — the protocol mirror), but it kept telling the user the unit's
+**minutes counter** had hit its limit and kept running the Dur ladder (41 → 25 → 1 → 0). The owner's own **Apple
+sysdiagnose** of the vendor app starting this unit (decoded with `wiems/pklg_att.py`) settles it: the vendor **never
+writes** a quota characteristic (`7764a25c`, `77645cb2` untouched), the counter `7764d000` stays **frozen** the whole
+session and the unit runs (184× `01`). So `02` is **not** a minutes/counter limit and there is **no activation packet** —
+the v1.25–1.42 quota saga chased a wall that is not there. Fix (on top of v1.45's keep-alive):
+- `Session.start()` always uses the vendor's Dur (41); the "tight → smaller Dur" path is gone, so a stale
+  `quota tight · Dur 25` in a field tablet's prefs no longer arms a non-vendor program.
+- On `02`, `retryDur` re-arms with the vendor's **own recipe (same Dur 41), up to `RELATCH_TRIES` (2)** times, never a
+  shrunk Dur; if it still refuses, an **honest** no-start card ("модулът не прие старта (код 2) … това НЕ е лимит на
+  минути"), and the retired probe is **not** re-armed from it.
+- `Quota` / `Probe` stay (still unit-tested) but the live start path no longer drives the ladder, the segments or the
+  key probe.
+- Tests: `wiems/app/test/run.sh` 94 + 86 + 65 + 20 green (`UnitSim` 5c/5g rewritten, 5d/5e/5j retired). **Not verified
+  on the unit yet** — if v1.45's keep-alive + this cleanup still gets `02`, the next step is a fresh Apple capture of the
+  vendor starting this unit **at the current counter** (the only vendor-success capture on hand is at 073226), or a
+  standard high-Hz muscle program on the tablet.
+
 ## v1.45 — currents=0 keep-alive through arm + count-down (owner's capture finding, 2026-12-23)
 Reports 52–61 (on-terrain Lenovo TB-8505F) showed 1.44 running many sessions, then refusing every start with "02"
 again — and the app still mislabelling it "броячът на минути". The owner decoded a fresh iPad sysdiagnose (28–29.11)

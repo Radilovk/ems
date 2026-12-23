@@ -342,6 +342,7 @@ final class Session {
             wi = WI_ARM;
             wiGo = false;
             armAt = now;
+            lastKa = now;
             wiAt = now;
             countCode = -1;
             durTries = 0;
@@ -384,6 +385,9 @@ final class Session {
     /** v1.43: the settle between the first arm and the second arm + "25" (vendor capture 2: a ~1.3–1.9 s gap). */
     static final long ARM_GAP_MS = 1500;
     private long armAt;
+    /** v1.45: the zero-current keep-alive cadence while arming / counting down (the vendor's ~0.5 s). */
+    static final long KEEPALIVE_MS = 500;
+    private long lastKa;
 
     /** The unit's rest: continuous = the same Hz at full; the double impulse's Hz and %; else 0 % (nothing). */
     private static byte[] rest(Program p) {
@@ -471,6 +475,15 @@ final class Session {
             wi = WI_COUNT;
             wiGo = false;
             wiAt = now;
+            lastKa = now;
+        }
+        // v1.45 (owner's finding from the Apple capture): the vendor keeps writing currents=0 (0x002e) every ~0.5 s
+        // through the arm and the count-down; our app went silent after the arm block and the unit aborted the start
+        // with "02". Keep the unit "fed" with a zero-current frame while we arm and wait for "01" — no output on the
+        // body. Only when idle in the queue (nothing else waiting), so it never disturbs the arm / run writes.
+        if ((wi == WI_ARM || wi == WI_COUNT) && now - lastKa >= KEEPALIVE_MS && out.isEmpty() && !inflight) {
+            push(WiProto.zero(), T_PLAIN);
+            lastKa = now;
         }
         // v1.19 (owner: "it links, ▶ does nothing, its LEDs stay dark"): with the run notifications on, a unit
         // that took "25" and gave no "01" in NO_START_MS did NOT start — say so instead of running the clock blind
@@ -605,6 +618,7 @@ final class Session {
         wi = WI_ARM;
         wiGo = false;
         armAt = now;
+        lastKa = now;
         wiAt = now;
         countCode = -1;
         durTries = 0;
@@ -747,6 +761,7 @@ final class Session {
         sendArmBlock();                                 // v1.43: double-arm here too (tick sends arm 2 + "25")
         wi = WI_ARM;
         armAt = now;
+        lastKa = now;
         wiAt = now;
         wiGo = false;
         countCode = -1;

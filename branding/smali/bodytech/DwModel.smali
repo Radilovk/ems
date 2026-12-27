@@ -26,6 +26,10 @@
 
 .field public static final CALM:I = 0x8
 
+.field static final CARRY_UP_MAX:F = 1.4f
+
+.field static final CHRONAXIE_MS:F = 1.5f
+
 .field public static final CONTRA:Ljava/lang/String; = "\u041f\u0435\u0439\u0441\u043c\u0435\u0439\u043a\u044a\u0440, \u0434\u0435\u0444\u0438\u0431\u0440\u0438\u043b\u0430\u0442\u043e\u0440 \u0438\u043b\u0438 \u0434\u0440\u0443\u0433 \u0438\u043c\u043f\u043b\u0430\u043d\u0442\u0438\u0440\u0430\u043d \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u0435\u043d \u0443\u0440\u0435\u0434\n\u0411\u0440\u0435\u043c\u0435\u043d\u043d\u043e\u0441\u0442\n\u0415\u043f\u0438\u043b\u0435\u043f\u0441\u0438\u044f\n\u0422\u0440\u043e\u043c\u0431\u043e\u0437\u0430 \u0441\u0435\u0433\u0430 \u0438\u043b\u0438 \u0432 \u043c\u0438\u043d\u0430\u043b\u043e\u0442\u043e (\u043a\u0440\u0430\u043a\u0430\u0442\u0430)\n\u0410\u043a\u0442\u0438\u0432\u043d\u043e \u043e\u043d\u043a\u043e\u043b\u043e\u0433\u0438\u0447\u043d\u043e \u0437\u0430\u0431\u043e\u043b\u044f\u0432\u0430\u043d\u0435\n\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u043e\u0441\u0442\u0440\u043e \u0432\u044a\u0437\u043f\u0430\u043b\u0435\u043d\u0438\u0435 \u0438\u043b\u0438 \u0438\u043d\u0444\u0435\u043a\u0446\u0438\u044f\n\u041c\u0435\u0442\u0430\u043b\u0435\u043d \u0438\u043c\u043f\u043b\u0430\u043d\u0442 \u0432 \u0437\u043e\u043d\u0430\u0442\u0430 \u043d\u0430 \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u0434\u0438\u0442\u0435\n\u0420\u0430\u043d\u0430, \u0435\u043a\u0437\u0435\u043c\u0430, \u0438\u0437\u0433\u0430\u0440\u044f\u043d\u0435 \u0438\u043b\u0438 \u043f\u0440\u044f\u0441\u043d\u0430 \u043e\u043f\u0435\u0440\u0430\u0446\u0438\u044f \u0432 \u0437\u043e\u043d\u0430\u0442\u0430\n\u041d\u0435\u043a\u043e\u043d\u0442\u0440\u043e\u043b\u0438\u0440\u0430\u043d\u043e \u0432\u0438\u0441\u043e\u043a\u043e \u043a\u0440\u044a\u0432\u043d\u043e \u0438\u043b\u0438 \u0441\u044a\u0440\u0434\u0435\u0447\u043d\u043e \u0437\u0430\u0431\u043e\u043b\u044f\u0432\u0430\u043d\u0435\n\u041d\u0430\u0440\u0443\u0448\u0435\u043d\u0430 \u0447\u0443\u0432\u0441\u0442\u0432\u0438\u0442\u0435\u043b\u043d\u043e\u0441\u0442 \u043d\u0430 \u043a\u043e\u0436\u0430\u0442\u0430 \u0432 \u0437\u043e\u043d\u0430\u0442\u0430"
 
 .field public static final CONTRA_DAYS:I = 0x5a
@@ -101,6 +105,8 @@
 .field public static final RAMP_MAX:F = 1.5f
 
 .field public static final RAMP_MIN:F = 1.0f
+
+.field static final ROLE:[F
 
 .field public static final SEX_ANY:I = 0x0
 
@@ -261,7 +267,7 @@
 
     new-array v1, v1, [I
 
-    fill-array-data v1, :array_640
+    fill-array-data v1, :array_64a
 
     sput-object v1, Lcom/isaigu/gymapp/bodytech/DwModel;->WAVE_ORDER:[I
 
@@ -627,7 +633,7 @@
 
     new-array v3, v3, [F
 
-    fill-array-data v3, :array_64e
+    fill-array-data v3, :array_658
 
     aput-object v3, v1, v2
 
@@ -637,7 +643,7 @@
 
     new-array v3, v3, [F
 
-    fill-array-data v3, :array_65a
+    fill-array-data v3, :array_664
 
     aput-object v3, v1, v2
 
@@ -647,7 +653,7 @@
 
     new-array v3, v3, [F
 
-    fill-array-data v3, :array_666
+    fill-array-data v3, :array_670
 
     aput-object v3, v1, v2
 
@@ -657,7 +663,7 @@
 
     new-array v3, v3, [F
 
-    fill-array-data v3, :array_672
+    fill-array-data v3, :array_67c
 
     aput-object v3, v1, v2
 
@@ -667,7 +673,7 @@
 
     new-array v3, v3, [F
 
-    fill-array-data v3, :array_67e
+    fill-array-data v3, :array_688
 
     aput-object v3, v1, v2
 
@@ -677,7 +683,7 @@
 
     new-array v3, v3, [F
 
-    fill-array-data v3, :array_68a
+    fill-array-data v3, :array_694
 
     aput-object v3, v1, v2
 
@@ -687,7 +693,7 @@
 
     new-array v3, v3, [F
 
-    fill-array-data v3, :array_696
+    fill-array-data v3, :array_6a0
 
     aput-object v3, v1, v2
 
@@ -697,7 +703,7 @@
 
     new-array v3, v3, [F
 
-    fill-array-data v3, :array_6a2
+    fill-array-data v3, :array_6ac
 
     aput-object v3, v1, v2
 
@@ -707,7 +713,7 @@
 
     new-array v3, v3, [F
 
-    fill-array-data v3, :array_6ae
+    fill-array-data v3, :array_6b8
 
     aput-object v3, v1, v2
 
@@ -718,7 +724,7 @@
 
     new-array v1, v1, [F
 
-    fill-array-data v1, :array_6ba
+    fill-array-data v1, :array_6c4
 
     sput-object v1, Lcom/isaigu/gymapp/bodytech/DwModel;->MAX_ON:[F
 
@@ -727,7 +733,7 @@
 
     new-array v1, v1, [Z
 
-    fill-array-data v1, :array_6d0
+    fill-array-data v1, :array_6da
 
     sput-object v1, Lcom/isaigu/gymapp/bodytech/DwModel;->ALL:[Z
 
@@ -1866,11 +1872,21 @@
 
     sput-object v19, Lcom/isaigu/gymapp/bodytech/DwModel;->PROGRAMS:[Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
-    .line 433
+    .line 748
+    const/16 v1, 0x9
+
+    new-array v1, v1, [F
+
+    fill-array-data v1, :array_6e2
+
+    sput-object v1, Lcom/isaigu/gymapp/bodytech/DwModel;->ROLE:[F
+
     return-void
 
     .line 41
-    :array_640
+    nop
+
+    :array_64a
     .array-data 4
         0x3
         0x4
@@ -1880,7 +1896,7 @@
     .end array-data
 
     .line 274
-    :array_64e
+    :array_658
     .array-data 4
         0x3fc00000    # 1.5f
         0x41400000    # 12.0f
@@ -1888,7 +1904,7 @@
         0x0
     .end array-data
 
-    :array_65a
+    :array_664
     .array-data 4
         0x3f800000    # 1.0f
         0x40400000    # 3.0f
@@ -1896,7 +1912,7 @@
         0x40a00000    # 5.0f
     .end array-data
 
-    :array_666
+    :array_670
     .array-data 4
         0x3fc00000    # 1.5f
         0x40a00000    # 5.0f
@@ -1904,7 +1920,7 @@
         0x41700000    # 15.0f
     .end array-data
 
-    :array_672
+    :array_67c
     .array-data 4
         0x3f800000    # 1.0f
         0x40000000    # 2.0f
@@ -1912,7 +1928,7 @@
         0x0
     .end array-data
 
-    :array_67e
+    :array_688
     .array-data 4
         0x3fc00000    # 1.5f
         0x41880000    # 17.0f
@@ -1920,7 +1936,7 @@
         0x0
     .end array-data
 
-    :array_68a
+    :array_694
     .array-data 4
         0x3fc00000    # 1.5f
         0x41880000    # 17.0f
@@ -1928,7 +1944,7 @@
         0x0
     .end array-data
 
-    :array_696
+    :array_6a0
     .array-data 4
         0x3fc00000    # 1.5f
         0x40a00000    # 5.0f
@@ -1936,7 +1952,7 @@
         0x41400000    # 12.0f
     .end array-data
 
-    :array_6a2
+    :array_6ac
     .array-data 4
         0x3f800000    # 1.0f
         0x40000000    # 2.0f
@@ -1944,7 +1960,7 @@
         0x41000000    # 8.0f
     .end array-data
 
-    :array_6ae
+    :array_6b8
     .array-data 4
         0x3fc00000    # 1.5f
         0x41880000    # 17.0f
@@ -1953,7 +1969,7 @@
     .end array-data
 
     .line 294
-    :array_6ba
+    :array_6c4
     .array-data 4
         0x42c60000    # 99.0f
         0x40e00000    # 7.0f
@@ -1967,13 +1983,29 @@
     .end array-data
 
     .line 428
-    :array_6d0
+    :array_6da
     .array-data 1
         0x1t
         0x1t
         0x1t
         0x1t
         0x1t
+    .end array-data
+
+    .line 748
+    nop
+
+    :array_6e2
+    .array-data 4
+        0x3f59999a    # 0.85f
+        0x3f800000    # 1.0f
+        0x3f866666    # 1.05f
+        0x3f7851ec    # 0.97f
+        0x3f6b851f    # 0.92f
+        0x3f666666    # 0.9f
+        0x3f733333    # 0.95f
+        0x3f733333    # 0.95f
+        0x3ef0a3d7    # 0.47f
     .end array-data
 .end method
 
@@ -1991,7 +2023,7 @@
     .registers 3
 
     .prologue
-    .line 755
+    .line 807
     if-eqz p1, :cond_6
 
     const/16 v0, 0xc
@@ -2059,6 +2091,126 @@
     move v2, v1
 
     goto :goto_9
+.end method
+
+.method public static carry(IIIII)I
+    .registers 11
+
+    .prologue
+    const/16 v2, 0x63
+
+    .line 767
+    invoke-static {p2}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
+
+    move-result-object v0
+
+    iget v1, v0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->level:I
+
+    .line 768
+    if-gtz p0, :cond_f
+
+    invoke-static {p4, p2}, Lcom/isaigu/gymapp/bodytech/DwModel;->startLevel(II)I
+
+    move-result v0
+
+    .line 778
+    :cond_e
+    :goto_e
+    return v0
+
+    .line 769
+    :cond_f
+    invoke-static {p2}, Lcom/isaigu/gymapp/bodytech/DwModel;->eq(I)F
+
+    move-result v0
+
+    invoke-static {p1}, Lcom/isaigu/gymapp/bodytech/DwModel;->eq(I)F
+
+    move-result v3
+
+    div-float/2addr v0, v3
+
+    .line 771
+    if-lez p3, :cond_2f
+
+    if-lez p4, :cond_2f
+
+    .line 772
+    int-to-float v3, p4
+
+    int-to-float v4, p3
+
+    div-float/2addr v3, v4
+
+    .line 773
+    const v4, 0x3f19999a    # 0.6f
+
+    mul-float/2addr v4, v0
+
+    const v5, 0x3fcccccd    # 1.6f
+
+    mul-float/2addr v0, v5
+
+    invoke-static {v0, v3}, Ljava/lang/Math;->min(FF)F
+
+    move-result v0
+
+    invoke-static {v4, v0}, Ljava/lang/Math;->max(FF)F
+
+    move-result v0
+
+    .line 775
+    :cond_2f
+    int-to-float v3, p0
+
+    mul-float/2addr v0, v3
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v0
+
+    .line 776
+    if-lez p4, :cond_41
+
+    if-gtz p3, :cond_41
+
+    invoke-static {p4, p2}, Lcom/isaigu/gymapp/bodytech/DwModel;->startLevel(II)I
+
+    move-result v3
+
+    invoke-static {v0, v3}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    .line 777
+    :cond_41
+    int-to-float v3, p0
+
+    const v4, 0x3fb33333    # 1.4f
+
+    mul-float/2addr v3, v4
+
+    invoke-static {v3}, Ljava/lang/Math;->round(F)I
+
+    move-result v3
+
+    invoke-static {v0, v3}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    .line 778
+    if-ge v0, v1, :cond_52
+
+    move v0, v1
+
+    goto :goto_e
+
+    :cond_52
+    if-le v0, v2, :cond_e
+
+    move v0, v2
+
+    goto :goto_e
 .end method
 
 .method public static count([Z)I
@@ -2455,6 +2607,121 @@
     iget v0, v2, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->rampS:F
 
     goto :goto_43
+.end method
+
+.method public static eq(I)F
+    .registers 11
+
+    .prologue
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    .line 754
+    invoke-static {p0}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
+
+    move-result-object v1
+
+    .line 755
+    const/high16 v2, 0x3fc00000    # 1.5f
+
+    iget v3, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstMs:I
+
+    int-to-float v3, v3
+
+    div-float/2addr v2, v3
+
+    add-float/2addr v2, v0
+
+    const/high16 v3, 0x3fe00000    # 1.75f
+
+    div-float/2addr v2, v3
+
+    .line 756
+    iget v3, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->carrier:I
+
+    int-to-double v4, v3
+
+    const-wide v6, 0x408f400000000000L    # 1000.0
+
+    div-double/2addr v4, v6
+
+    const-wide v6, 0x3fdd70a3d70a3d71L    # 0.46
+
+    invoke-static {v4, v5, v6, v7}, Ljava/lang/Math;->pow(DD)D
+
+    move-result-wide v4
+
+    double-to-float v3, v4
+
+    .line 757
+    const-wide/high16 v4, 0x4049000000000000L    # 50.0
+
+    iget v6, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstHz:I
+
+    int-to-double v6, v6
+
+    div-double/2addr v4, v6
+
+    const-wide v6, 0x3fbeb851eb851eb8L    # 0.12
+
+    invoke-static {v4, v5, v6, v7}, Ljava/lang/Math;->pow(DD)D
+
+    move-result-wide v4
+
+    double-to-float v4, v4
+
+    .line 758
+    iget v5, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->mode:I
+
+    const/4 v6, 0x2
+
+    if-eq v5, v6, :cond_3f
+
+    iget v5, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->onS:F
+
+    const/4 v6, 0x0
+
+    cmpg-float v5, v5, v6
+
+    if-gtz v5, :cond_4a
+
+    .line 759
+    :cond_3f
+    :goto_3f
+    mul-float/2addr v2, v3
+
+    mul-float/2addr v2, v4
+
+    mul-float/2addr v0, v2
+
+    sget-object v2, Lcom/isaigu/gymapp/bodytech/DwModel;->ROLE:[F
+
+    iget v1, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
+
+    aget v1, v2, v1
+
+    mul-float/2addr v0, v1
+
+    return v0
+
+    .line 758
+    :cond_4a
+    const-wide/high16 v6, 0x4010000000000000L    # 4.0
+
+    iget v0, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->onS:F
+
+    float-to-double v8, v0
+
+    div-double/2addr v6, v8
+
+    const-wide v8, 0x3fb999999999999aL    # 0.1
+
+    invoke-static {v6, v7, v8, v9}, Ljava/lang/Math;->pow(DD)D
+
+    move-result-wide v6
+
+    double-to-float v0, v6
+
+    goto :goto_3f
 .end method
 
 .method public static factor(IIID)F
@@ -3014,16 +3281,16 @@
     .registers 3
 
     .prologue
-    .line 749
+    .line 801
     if-gez p0, :cond_5
 
     const-string v0, "\u041a\u043e\u0433\u0430 \u0431\u0435\u0448\u0435 \u0440\u0430\u0436\u0434\u0430\u043d\u0435\u0442\u043e?"
 
-    .line 751
+    .line 803
     :goto_4
     return-object v0
 
-    .line 750
+    .line 802
     :cond_5
     const/4 v0, 0x6
 
@@ -3033,7 +3300,7 @@
 
     goto :goto_4
 
-    .line 751
+    .line 803
     :cond_b
     const/4 v0, 0x0
 
@@ -3371,20 +3638,20 @@
     .prologue
     const/16 v0, 0x63
 
-    .line 731
+    .line 783
     const/16 v1, 0xf
 
     if-ge p0, v1, :cond_d
 
     const/4 v1, 0x1
 
-    .line 732
+    .line 784
     :goto_7
     mul-int/2addr v1, p1
 
     add-int/2addr v1, p0
 
-    .line 733
+    .line 785
     if-gez v1, :cond_15
 
     const/4 v0, 0x0
@@ -3393,7 +3660,7 @@
     :goto_c
     return v0
 
-    .line 731
+    .line 783
     :cond_d
     const/16 v1, 0x28
 
@@ -3408,7 +3675,7 @@
 
     goto :goto_7
 
-    .line 733
+    .line 785
     :cond_15
     if-gt v1, v0, :cond_c
 

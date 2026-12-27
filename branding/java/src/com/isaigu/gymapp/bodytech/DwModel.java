@@ -726,6 +726,58 @@ public final class DwModel {
         return v < def ? def : (v > MAX_LEVEL ? MAX_LEVEL : v);
     }
 
+    // ------------------------------------------------------------------ the strength from phase to phase
+
+    /*
+     * Owner (1.1.689): once the client's strength is set in the first phase, the next phases must feel right without
+     * + / − — before, each new kind started at its own first level (6–8 %) and the strength fell far down. The level
+     * is carried: the client's felt strength stays, the % changes by how strongly each kind is felt per % —
+     *   burst length (strength–duration of the kHz burst, Lapicque, effective chronaxie 1.5 ms: a 4 ms burst needs
+     *   ~21 % less current than a 2 ms one for the same effect; Ward: 1 kHz, 2–4 ms bursts),
+     *   carrier (4 kHz needs ~1.9× the current of 1 kHz for the same motor effect; Ward & Robertson),
+     *   burst rate (single twitches at 2–8 Hz feel lighter than a fused 50 Hz contraction at the same current,
+     *   temporal summation: (50 / Hz)^0.12),
+     *   hold (a long hold builds up: (4 s / ON)^0.1),
+     *   and the kind's role — how strong it is meant to feel next to «Стягане» (light warm-up, strong lift,
+     *   sub-motor calm).
+     * The client's own ratios win once known: a kind the client set before is carried by the client's remembered
+     * levels (today's level × theirs), so a correction made once is never needed again.
+     */
+    static final float CHRONAXIE_MS = 1.5f;
+    /** How strong each kind is meant to feel next to «Стягане» (in multiples of the client's threshold). */
+    static final float[] ROLE = {0.85f, 1.00f, 1.05f, 0.97f, 0.92f, 0.90f, 0.95f, 0.95f, 0.47f};
+    /** A carried level never jumps up more than this from the phase before (the soft start does the rest). */
+    static final float CARRY_UP_MAX = 1.4f;
+
+    /** The level % a kind needs for the client's felt strength, «Стягане» = 1. */
+    public static float eq(int kind) {
+        Kind k = kind(kind);
+        float burst = (1f + CHRONAXIE_MS / k.burstMs) / (1f + CHRONAXIE_MS / 2f);
+        float carrier = (float) Math.pow(k.carrier / 1000.0, 0.46);
+        float rate = (float) Math.pow(50.0 / k.burstHz, 0.12);
+        float hold = k.mode == STEADY || k.onS <= 0 ? 1f : (float) Math.pow(4.0 / k.onS, 0.1);
+        return burst * carrier * rate * hold * ROLE[k.id];
+    }
+
+    /**
+     * The level the next phase starts at, from the phase before: its level (as the client has it now), its kind, the
+     * next kind, and the client's remembered levels of both (0 = none).
+     */
+    public static int carry(int prevLevel, int from, int to, int remFrom, int remTo) {
+        int def = kind(to).level;
+        if (prevLevel <= 0) return startLevel(remTo, to);
+        float model = eq(to) / eq(from);
+        float r = model;
+        if (remFrom > 0 && remTo > 0) {
+            float own = remTo / (float) remFrom;            // the client's own ratio, within reason
+            r = Math.max(model * 0.6f, Math.min(model * 1.6f, own));
+        }
+        int v = Math.round(prevLevel * r);
+        if (remTo > 0 && remFrom <= 0) v = Math.max(v, startLevel(remTo, to));
+        v = Math.min(v, Math.round(prevLevel * CARRY_UP_MAX));
+        return v < def ? def : (v > MAX_LEVEL ? MAX_LEVEL : v);
+    }
+
     /** A + / − step for a level: fine low, coarser high. */
     public static int step(int level, int dir) {
         int s = level < 15 ? 1 : (level < 40 ? 2 : 3);

@@ -169,8 +169,32 @@ stretched abdomen after pregnancy / weight loss = **flat** (or **mama** when pos
 
 - Per **zone**, raised by the trainer or the client (−/+, hold to repeat; "Всички зони"); step 1 / 2 / 3 %
   (below 15 / below 40 / above). Cap 99 %. Channel gain from `BtSettings` multiplies.
-- Remembered per client × **kind** × zone the moment it changes. Next phase of the same kind starts at
-  **85 %** of the remembered level (skin and day differ), never below the kind's own first level.
+- Remembered per client × **kind** × zone the moment it changes. The **first** phase (WAKE) starts at **85 %** of the
+  remembered level (skin and day differ), never below the kind's own first level; a kind already set today keeps it.
+- **Carried from phase to phase (owner, 1.1.689):** every next phase starts at the strength the client has now,
+  re-weighed for the new kind — `DwModel.carry` / `eq` — so the trainer sets it once and needs no + / − at each phase
+  (before: each kind restarted at its own 6–8 % and the strength fell far down). `eq(kind)` = the level a kind needs
+  for the same felt strength, «Стягане» = 1:
+  burst (Lapicque, effective chronaxie 1.5 ms: 4 ms ≈ 0.79 of 2 ms; Ward: 1 kHz, 2–4 ms bursts) × carrier
+  ((kHz)^0.46: 4 kHz ≈ 1.9×; Ward & Robertson) × burst rate (twitches feel lighter than a fused contraction,
+  (50 / Hz)^0.12) × hold ((4 s / ON)^0.1) × role (how strong the kind is meant to feel: WAKE 0.85, FIRM 1, LIFT 1.05,
+  WAVE 0.97, PUMP 0.92, MICRO 0.90, HOLD / QUICK 0.95, CALM 0.47 — under the motor threshold).
+
+  | Kind | eq | WAKE set at 20 → |
+  |---|---|---|
+  | Събуждане | 0.86 | 20 |
+  | Стягане | 1.00 | 23 |
+  | Лифтинг | 0.79 | 18 (a 4 ms burst: the same feel at fewer %) |
+  | Вълна | 0.82 | 19 |
+  | Помпа | 1.06 | 25 |
+  | Микромасаж | 0.88 | 20 |
+  | Тазово дъно · задържане / бързи | 0.78 / 0.98 | 18 / 23 |
+  | Отпускане | 0.66 | 15 |
+
+  The client's own ratio wins once known: both kinds remembered → today's level × remembered(next) / remembered(prev)
+  (kept within 0.6–1.6× the model) — a correction made once is not needed next time. Only the next kind remembered →
+  at least 85 % of it. Never up more than **1.4×** in one step (and the 2.5 s soft start), never below the kind's
+  first level, cap 99 %.
 - Soft start 2.5 s on every start / resume. Motor kinds record the top level (shown on DONE).
 - A session counts for the course from **60 %** of its minutes; under that, ■ asks for a second tap.
 

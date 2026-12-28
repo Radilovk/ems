@@ -366,8 +366,8 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `BtTranslator.java` (897L, compile:music-sync*) — XEMS suit commands → bodytech frames (bodytech/PROTOCOL.md) for ONE suit.
 - `DeviceAlias.java` (140L, compile:music-sync*) — Own names for the suits in the device list (owner, 1.1.353): long-press a row (or tap its "i") → a name of one's own.
 - `DwArt.java` (1637L, compile:music-sync*) — Deep Wave's drawn parts (docs/xems-deep-wave.md §UI), all native, no bitmaps of text: <ul> <li>{@link Theme} — the bran…
-- `DwModel.java` (855L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): passive body procedures of the Australian current (Aussie, Ward…
-- `DwRun.java` (348L, compile:music-sync*) — Runs one Deep Wave program ({@link DwModel}) on a bodytech suit: every {@link #TICK_MS} it works out the phase, each zo…
+- `DwModel.java` (881L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): passive body procedures of the Australian current (Aussie, Ward…
+- `DwRun.java` (352L, compile:music-sync*) — Runs one Deep Wave program ({@link DwModel}) on a bodytech suit: every {@link #TICK_MS} it works out the phase, each zo…
 - `DwScreen.java` (2303L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): its own full-screen page, menu ☰ → "Deep Wave", for the passive…
 - `DwStore.java` (216L, compile:music-sync*) — Deep Wave's memory on this tablet (prefs "xems_deepwave"), per client (TrainUser.id; 0 = a guest, nothing kept): the se…
 - `FigureLook.java` (240L, compile:music-sync*) — The material of the body figures (owner, 1.1.651): the report's anthracite or Deep Wave's fine glass, one choice for th…
@@ -1289,7 +1289,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L11 ## Текст (bg)
   - L25 ## Защо така (правни бележки — не е правен съвет; препоръчва се преглед от юрист)
 
-`docs/xems-deep-wave.md` (401L)
+`docs/xems-deep-wave.md` (406L)
   - L1 # Deep Wave — passive Aussie-current procedures on the bodytech suit
   - L12 ## Files
   - L22 ## The suit's limits (they shape the design)
@@ -1298,25 +1298,25 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L120 ## Phase kinds
   - L141 ## Programs
   - L168 ## Levels (strength)
-  - L177 ## Safety
-  - L188 ## UI (landscape)
-  - L227 ### Run screen: no stretched controls (owner, 1.1.653)
-  - L235 ### Zones screen: calm, no filler (owner, 1.1.655)
-  - L244 ### No labels on the figures (owner, 1.1.656)
-  - L248 ### A ground with depth (owner, 1.1.657)
-  - L258 ### Glass relief (owner, 1.1.665)
-  - L263 ### One ground, shared with the focus board (owner, 1.1.666)
-  - L270 ### The wider spot (owner, 1.1.667)
-  - L278 ## Evidence (what the texts may claim)
-  - L297 ### 1.1.668 — one first screen, smooth figures, zones that belong to the figure
-  - L311 ### 1.1.669 — matte glare on the glass
-  - L316 ### 1.1.670 — smooth glass (owner's own retouch as the reference)
-  - L322 ### 1.1.680 — anthracite zones with the focus board's relief
-  - L329 ## Deep Wave per tablet (owner, 1.1.681)
-  - L357 ## Left / right legs and calves (owner, 1.1.682)
-  - L366 ### Set on the tablet, suits allowed by themselves (owner, 1.1.683)
-  - L374 ### Лифтинг, the calves at rest (owner, 1.1.684)
-  - L380 ## One name per idea, the active pause (owner, 1.1.686)
+  - L182 ## Safety
+  - L193 ## UI (landscape)
+  - L232 ### Run screen: no stretched controls (owner, 1.1.653)
+  - L240 ### Zones screen: calm, no filler (owner, 1.1.655)
+  - L249 ### No labels on the figures (owner, 1.1.656)
+  - L253 ### A ground with depth (owner, 1.1.657)
+  - L263 ### Glass relief (owner, 1.1.665)
+  - L268 ### One ground, shared with the focus board (owner, 1.1.666)
+  - L275 ### The wider spot (owner, 1.1.667)
+  - L283 ## Evidence (what the texts may claim)
+  - L302 ### 1.1.668 — one first screen, smooth figures, zones that belong to the figure
+  - L316 ### 1.1.669 — matte glare on the glass
+  - L321 ### 1.1.670 — smooth glass (owner's own retouch as the reference)
+  - L327 ### 1.1.680 — anthracite zones with the focus board's relief
+  - L334 ## Deep Wave per tablet (owner, 1.1.681)
+  - L362 ## Left / right legs and calves (owner, 1.1.682)
+  - L371 ### Set on the tablet, suits allowed by themselves (owner, 1.1.683)
+  - L379 ### Лифтинг, the calves at rest (owner, 1.1.684)
+  - L385 ## One name per idea, the active pause (owner, 1.1.686)
 
 `docs/xems-ems-physiology.md` (269L)
   - L1 # EMS physiology — the knowledge the algorithms stand on

@@ -225,9 +225,19 @@ public class DwModelTest {
         eq("pct at least 1 when on", 1, DwModel.pct(1, 0.1f, 100));
         eq("pct gain", 30, DwModel.pct(20, 1f, 150));
         eq("start first time", DwModel.kind(DwModel.LIFT).level, DwModel.startLevel(0, DwModel.LIFT));
-        eq("start a step lower", 34, DwModel.startLevel(40, DwModel.LIFT));
-        eq("start never below default", DwModel.kind(DwModel.LIFT).level,
-                DwModel.startLevel(DwModel.kind(DwModel.LIFT).level, DwModel.LIFT));
+        eq("motor: the last level and a step more", 43, DwModel.startLevel(40, DwModel.LIFT));
+        eq("not motor: the last level", 40, DwModel.startLevel(40, DwModel.WAVE));
+        // no drop between the phases: carried over by the felt strength, a little higher, never > +25 %
+        eq("firm 40 → lift", 37, DwModel.carry(40, DwModel.FIRM, DwModel.LIFT));
+        eq("lift 40 → firm", 48, DwModel.carry(40, DwModel.LIFT, DwModel.FIRM));
+        eq("wake 30 → firm", 36, DwModel.carry(30, DwModel.WAKE, DwModel.FIRM));
+        eq("lift 40 → wave", 44, DwModel.carry(40, DwModel.LIFT, DwModel.WAVE));
+        eq("lift 40 → calm", 42, DwModel.carry(40, DwModel.LIFT, DwModel.CALM));
+        eq("none carried from 0", 0, DwModel.carry(0, DwModel.LIFT, DwModel.FIRM));
+        for (int f = 0; f < DwModel.KINDS; f++) for (int t2 = 0; t2 < DwModel.KINDS; t2++)
+            eq("carry cap " + f + "→" + t2, true, DwModel.carry(80, f, t2) <= 99 && DwModel.carry(40, f, t2) <= 50);
+        eq("start never below default", DwModel.kind(DwModel.WAVE).level,
+                DwModel.startLevel(2, DwModel.WAVE));
         eq("step fine low", 11, DwModel.step(10, 1));
         eq("step coarse high", 53, DwModel.step(50, 1));
         eq("step floor", 0, DwModel.step(0, -1));

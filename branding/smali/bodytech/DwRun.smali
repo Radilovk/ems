@@ -318,104 +318,169 @@
 .end method
 
 .method private enter(IDJ)V
-    .registers 12
+    .registers 14
 
     .prologue
+    const/4 v2, 0x0
+
     .line 268
-    iput p1, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->cur:I
+    iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->cur:I
 
-    .line 269
-    iput-wide p2, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->phaseStart:D
+    if-ltz v0, :cond_55
 
-    .line 270
-    iput-wide p4, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->softFrom:J
+    iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->cur:I
 
-    .line 271
+    iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
+
+    iget-object v1, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->ph:[Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
+
+    array-length v1, v1
+
+    if-ge v0, v1, :cond_55
+
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->ph:[Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
 
-    aget-object v0, v0, p1
+    iget v1, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->cur:I
 
-    iget v2, v0, Lcom/isaigu/gymapp/bodytech/DwModel$Ph;->kind:I
+    aget-object v0, v0, v1
 
-    .line 272
-    const/4 v0, 0x0
+    iget v0, v0, Lcom/isaigu/gymapp/bodytech/DwModel$Ph;->kind:I
 
-    move v1, v0
+    .line 269
+    :goto_18
+    iput p1, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->cur:I
 
-    :goto_10
-    const/4 v0, 0x5
+    .line 270
+    iput-wide p2, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->phaseStart:D
 
-    if-ge v1, v0, :cond_36
-
-    .line 273
-    iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->level:[I
-
-    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->session:[[I
-
-    aget-object v0, v0, v2
-
-    aget v0, v0, v1
-
-    if-ltz v0, :cond_29
-
-    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->session:[[I
-
-    aget-object v0, v0, v2
-
-    aget v0, v0, v1
-
-    :goto_23
-    aput v0, v3, v1
+    .line 271
+    iput-wide p4, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->softFrom:J
 
     .line 272
-    add-int/lit8 v0, v1, 0x1
+    iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
-    move v1, v0
+    iget-object v1, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->ph:[Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
 
-    goto :goto_10
+    aget-object v1, v1, p1
+
+    iget v5, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Ph;->kind:I
+
+    move v4, v2
 
     .line 273
-    :cond_29
-    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
+    :goto_27
+    const/4 v1, 0x5
 
-    iget-wide v4, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->uid:J
+    if-ge v4, v1, :cond_67
 
-    invoke-virtual {v0, v4, v5, v2, v1}, Lcom/isaigu/gymapp/bodytech/DwStore;->level(JII)I
+    .line 274
+    iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->session:[[I
 
-    move-result v0
+    aget-object v1, v1, v5
 
-    invoke-static {v0, v2}, Lcom/isaigu/gymapp/bodytech/DwModel;->startLevel(II)I
+    aget v1, v1, v4
 
-    move-result v0
+    if-ltz v1, :cond_57
 
-    goto :goto_23
+    iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->session:[[I
 
-    .line 275
-    :cond_36
+    aget-object v1, v1, v5
+
+    aget v1, v1, v4
+
+    move v3, v1
+
+    .line 276
+    :goto_39
+    if-ltz v0, :cond_65
+
+    iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->zoneOn:[Z
+
+    aget-boolean v1, v1, v4
+
+    if-eqz v1, :cond_65
+
+    iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->level:[I
+
+    aget v1, v1, v4
+
+    invoke-static {v1, v0, v5}, Lcom/isaigu/gymapp/bodytech/DwModel;->carry(III)I
+
+    move-result v1
+
+    .line 277
+    :goto_49
+    iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->level:[I
+
+    invoke-static {v3, v1}, Ljava/lang/Math;->max(II)I
+
+    move-result v1
+
+    aput v1, v6, v4
+
+    .line 273
+    add-int/lit8 v1, v4, 0x1
+
+    move v4, v1
+
+    goto :goto_27
+
+    .line 268
+    :cond_55
+    const/4 v0, -0x1
+
+    goto :goto_18
+
+    .line 274
+    :cond_57
+    iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
+
+    iget-wide v6, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->uid:J
+
+    invoke-virtual {v1, v6, v7, v5, v4}, Lcom/isaigu/gymapp/bodytech/DwStore;->level(JII)I
+
+    move-result v1
+
+    invoke-static {v1, v5}, Lcom/isaigu/gymapp/bodytech/DwModel;->startLevel(II)I
+
+    move-result v1
+
+    move v3, v1
+
+    goto :goto_39
+
+    :cond_65
+    move v1, v2
+
+    .line 276
+    goto :goto_49
+
+    .line 279
+    :cond_67
     const-wide/16 v0, 0x0
 
     cmpl-double v0, p2, v0
 
-    if-lez v0, :cond_3f
-
-    .line 277
-    :try_start_3c
-    invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtBeep;->start()V
-    :try_end_3f
-    .catch Ljava/lang/Throwable; {:try_start_3c .. :try_end_3f} :catch_40
+    if-lez v0, :cond_70
 
     .line 281
-    :cond_3f
-    :goto_3f
+    :try_start_6d
+    invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtBeep;->start()V
+    :try_end_70
+    .catch Ljava/lang/Throwable; {:try_start_6d .. :try_end_70} :catch_71
+
+    .line 285
+    :cond_70
+    :goto_70
     return-void
 
-    .line 278
-    :catch_40
+    .line 282
+    :catch_71
     move-exception v0
 
-    goto :goto_3f
+    goto :goto_70
 .end method
 
 .method private halt()V
@@ -1240,32 +1305,32 @@
     .registers 14
 
     .prologue
-    .line 285
+    .line 289
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->state:I
 
     const/4 v1, 0x1
 
     if-eq v0, v1, :cond_6
 
-    .line 346
+    .line 350
     :goto_5
     return-void
 
-    .line 286
+    .line 290
     :cond_6
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v4
 
-    .line 287
+    .line 291
     iget-wide v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->last:J
 
     sub-long v0, v4, v0
 
-    .line 288
+    .line 292
     iput-wide v4, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->last:J
 
-    .line 289
+    .line 293
     const-wide/16 v2, 0x3e8
 
     cmp-long v2, v0, v2
@@ -1274,7 +1339,7 @@
 
     const-wide/16 v0, 0x3e8
 
-    .line 290
+    .line 294
     :cond_18
     iget-wide v2, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->elapsed:D
 
@@ -1288,7 +1353,7 @@
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->elapsed:D
 
-    .line 291
+    .line 295
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->minutes:[I
 
     iget-wide v2, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->elapsed:D
@@ -1297,43 +1362,43 @@
 
     move-result-object v0
 
-    .line 292
+    .line 296
     const/4 v1, 0x0
 
     aget v1, v0, v1
 
     if-gez v1, :cond_4d
 
-    .line 293
+    .line 297
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwRun;->totalSec()D
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->elapsed:D
 
-    .line 294
+    .line 298
     invoke-direct {p0}, Lcom/isaigu/gymapp/bodytech/DwRun;->halt()V
 
-    .line 295
+    .line 299
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwRun;->recordIfDone()V
 
-    .line 296
+    .line 300
     const/4 v0, 0x0
 
     invoke-direct {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwRun;->logUse(Z)V
 
-    .line 297
+    .line 301
     const/4 v0, 0x3
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->state:I
 
-    .line 299
+    .line 303
     :try_start_44
     invoke-static {}, Lcom/isaigu/gymapp/bodytech/BtBeep;->stop()V
     :try_end_47
     .catch Ljava/lang/Throwable; {:try_start_44 .. :try_end_47} :catch_18c
 
-    .line 302
+    .line 306
     :goto_47
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->ui:Ljava/lang/Runnable;
 
@@ -1341,7 +1406,7 @@
 
     goto :goto_5
 
-    .line 305
+    .line 309
     :cond_4d
     const/4 v1, 0x0
 
@@ -1365,7 +1430,7 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/isaigu/gymapp/bodytech/DwRun;->enter(IDJ)V
 
-    .line 306
+    .line 310
     :cond_5f
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->prog:Lcom/isaigu/gymapp/bodytech/DwModel$Program;
 
@@ -1379,14 +1444,14 @@
 
     move-result-object v9
 
-    .line 307
+    .line 311
     iget-wide v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->elapsed:D
 
     iget-wide v2, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->phaseStart:D
 
     sub-double v10, v0, v2
 
-    .line 308
+    .line 312
     const/high16 v0, 0x3f800000    # 1.0f
 
     iget-wide v2, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->softFrom:J
@@ -1403,7 +1468,7 @@
 
     move-result v8
 
-    .line 310
+    .line 314
     const/4 v2, 0x0
 
     :goto_81
@@ -1445,11 +1510,11 @@
 
     goto :goto_98
 
-    .line 311
+    .line 315
     :cond_9f
     const/4 v0, 0x0
 
-    .line 312
+    .line 316
     const/4 v2, 0x0
 
     move v7, v0
@@ -1459,7 +1524,7 @@
 
     if-ge v2, v0, :cond_d2
 
-    .line 313
+    .line 317
     iget-object v12, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->twitch:[F
 
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->pauseMassage:Z
@@ -1489,7 +1554,7 @@
     :goto_bd
     aput v0, v12, v2
 
-    .line 314
+    .line 318
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->twitch:[F
 
     aget v0, v0, v2
@@ -1505,32 +1570,32 @@
     :goto_c9
     or-int/2addr v0, v7
 
-    .line 312
+    .line 316
     add-int/lit8 v2, v2, 0x1
 
     move v7, v0
 
     goto :goto_a2
 
-    .line 313
+    .line 317
     :cond_ce
     const/4 v0, 0x0
 
     goto :goto_bd
 
-    .line 314
+    .line 318
     :cond_d0
     const/4 v0, 0x0
 
     goto :goto_c9
 
-    .line 316
+    .line 320
     :cond_d2
     const/4 v1, 0x0
 
     const/4 v8, 0x0
 
-    .line 317
+    .line 321
     const/4 v0, 0x1
 
     move v2, v0
@@ -1540,21 +1605,21 @@
 
     if-gt v2, v0, :cond_120
 
-    .line 318
+    .line 322
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->pcts:[I
 
     const/4 v3, 0x0
 
     aput v3, v0, v2
 
-    .line 319
+    .line 323
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->hzs:[I
 
     iget v3, v9, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->carrier:I
 
     aput v3, v0, v2
 
-    .line 320
+    .line 324
     invoke-static {v2}, Lcom/isaigu/gymapp/bodytech/BtSettings;->slider(I)I
 
     move-result v0
@@ -1563,7 +1628,7 @@
 
     move-result v0
 
-    .line 321
+    .line 325
     if-ltz v0, :cond_18f
 
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->zoneOn:[Z
@@ -1574,7 +1639,7 @@
 
     move v0, v1
 
-    .line 317
+    .line 321
     :goto_f6
     add-int/lit8 v2, v2, 0x1
 
@@ -1582,7 +1647,7 @@
 
     goto :goto_d6
 
-    .line 322
+    .line 326
     :cond_fa
     const/4 v3, 0x1
 
@@ -1592,7 +1657,7 @@
 
     or-int/2addr v8, v3
 
-    .line 323
+    .line 327
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->pcts:[I
 
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->level:[I
@@ -1616,7 +1681,7 @@
 
     aput v0, v3, v2
 
-    .line 324
+    .line 328
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->pcts:[I
 
     aget v0, v0, v2
@@ -1625,7 +1690,7 @@
 
     goto :goto_f6
 
-    .line 323
+    .line 327
     :cond_11b
     iget-object v5, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->live:[F
 
@@ -1633,16 +1698,16 @@
 
     goto :goto_10b
 
-    .line 326
+    .line 330
     :cond_120
     if-nez v1, :cond_144
 
-    .line 327
+    .line 331
     iget-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->sentOff:Z
 
     if-nez v0, :cond_136
 
-    .line 328
+    .line 332
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->mac:Ljava/lang/String;
 
     const/4 v1, 0x0
@@ -1663,18 +1728,18 @@
 
     invoke-static/range {v0 .. v8}, Lcom/isaigu/gymapp/bodytech/BtBridge;->program(Ljava/lang/String;[I[IIIIIIZ)Ljava/lang/String;
 
-    .line 329
+    .line 333
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->sentOff:Z
 
-    .line 344
+    .line 348
     :cond_136
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->ui:Ljava/lang/Runnable;
 
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
-    .line 345
+    .line 349
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->handler:Landroid/os/Handler;
 
     const-wide/16 v2, 0x96
@@ -1683,7 +1748,7 @@
 
     goto/16 :goto_5
 
-    .line 332
+    .line 336
     :cond_144
     if-eqz v7, :cond_183
 
@@ -1693,7 +1758,7 @@
 
     move-object v6, v0
 
-    .line 333
+    .line 337
     :goto_14b
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->mac:Ljava/lang/String;
 
@@ -1727,12 +1792,12 @@
 
     move-result-object v0
 
-    .line 335
+    .line 339
     const/4 v1, 0x0
 
     iput-boolean v1, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->sentOff:Z
 
-    .line 336
+    .line 340
     const-string v1, "ok"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1741,7 +1806,7 @@
 
     if-nez v1, :cond_136
 
-    .line 337
+    .line 341
     const-string v1, "no_suit"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1750,19 +1815,19 @@
 
     if-eqz v0, :cond_189
 
-    .line 338
+    .line 342
     const-string v0, "\u041a\u043e\u0441\u0442\u044e\u043c\u044a\u0442 \u043d\u0435 \u0435 \u0441\u0432\u044a\u0440\u0437\u0430\u043d \u2014 \u0441\u0432\u044a\u0440\u0436\u0438 \u0433\u043e \u043e\u0442 \u0435\u043a\u0440\u0430\u043d\u0430 \u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430"
 
-    .line 339
+    .line 343
     :goto_17c
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwRun;->error:Ljava/lang/String;
 
-    .line 340
+    .line 344
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwRun;->pause()V
 
     goto/16 :goto_5
 
-    .line 332
+    .line 336
     :cond_183
     invoke-virtual {v9}, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burst()[I
 
@@ -1772,13 +1837,13 @@
 
     goto :goto_14b
 
-    .line 339
+    .line 343
     :cond_189
     const-string v0, "\u041d\u0430 \u043a\u043e\u0441\u0442\u044e\u043c\u0430 \u0432\u044a\u0440\u0432\u0438 \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 \u2014 \u0441\u043f\u0440\u0438 \u044f, \u0437\u0430 \u0434\u0430 \u043f\u0443\u0441\u043d\u0435\u0448 Deep Wave"
 
     goto :goto_17c
 
-    .line 300
+    .line 304
     :catch_18c
     move-exception v0
 

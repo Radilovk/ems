@@ -265,12 +265,16 @@ final class DwRun implements Runnable {
     }
 
     private void enter(int i, double start, long now) {
+        int from = cur >= 0 && cur < prog.ph.length ? prog.ph[cur].kind : -1;
         cur = i;
         phaseStart = start;
         softFrom = now;
         int k = prog.ph[i].kind;
         for (int z = 0; z < DwModel.ZONES; z++) {
-            level[z] = session[k][z] >= 0 ? session[k][z] : DwModel.startLevel(store.level(uid, k, z), k);
+            int base = session[k][z] >= 0 ? session[k][z] : DwModel.startLevel(store.level(uid, k, z), k);
+            // no drop between the phases (owner, 1.1.687): the strength reached carries over to the next kind
+            int carried = from >= 0 && zoneOn[z] ? DwModel.carry(level[z], from, k) : 0;
+            level[z] = Math.max(base, carried);
         }
         if (start > 0) {
             try {

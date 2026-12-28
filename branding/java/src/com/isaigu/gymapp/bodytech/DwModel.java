@@ -800,13 +800,39 @@ public final class DwModel {
 
     public static final int MAX_LEVEL = 99;
 
-    /** The level a phase starts at: the client's last one for this kind and zone, a step lower (the skin and the day
-     *  differ); never below the kind's own first level; the first time the kind's own. */
+    /**
+     * The level a kind starts at from the client's last one for it (owner, 1.1.687 — real test: the levels fell between
+     * the phases and between the sessions): the same level, and one step more for a motor kind — the receptors get used
+     * to the current and a course is progressive (the trainer and «Силно» take it back at once). Never below the kind's
+     * own first level; the first time the kind's own.
+     */
     public static int startLevel(int remembered, int kind) {
         int def = kind(kind).level;
         if (remembered <= 0) return def;
-        int v = Math.round(remembered * 0.85f);
+        int v = kind(kind).motor() ? step(remembered, 1) : remembered;
         return v < def ? def : (v > MAX_LEVEL ? MAX_LEVEL : v);
+    }
+
+    /**
+     * How strong a kind feels at the same %, the hardest (LIFT: 50 Hz × 4 ms of 1 kHz) = 1: the % that feels like it is
+     * level / EQUIV. Shorter bursts carry less charge (2 ms: FIRM, QUICK — Ward: less torque, more comfort), fewer bursts
+     * a second less summation (WAVE 30, HOLD 20); twitch kinds (WAKE, PUMP, MICRO) are taps, not a held contraction —
+     * felt alike per pulse; the calm (4 kHz, 125 µs) stays at the same % and so is softer by itself (sub-motor).
+     */
+    public static final float[] EQUIV = {1f, 0.87f, 1f, 0.95f, 1f, 1f, 0.95f, 0.87f, 1f};
+    /** The receptors got used to the current during the last phase: the next one starts a little higher. */
+    public static final float HABITUATION = 1.05f;
+
+    /**
+     * The level the next phase starts at, carried over from the one before (owner, 1.1.687: no drop between the phases):
+     * the felt strength of the last level, converted to the new kind, plus the habituation. Never more than a quarter
+     * above the last level (a safe step; the 2.5 s soft start rides on every phase change).
+     */
+    public static int carry(int lastLevel, int fromKind, int toKind) {
+        if (lastLevel <= 0) return 0;
+        float v = lastLevel * EQUIV[kind(fromKind).id] / EQUIV[kind(toKind).id] * HABITUATION;
+        int c = Math.round(Math.min(v, lastLevel * 1.25f));
+        return c > MAX_LEVEL ? MAX_LEVEL : c;
     }
 
     /** A + / − step for a level: fine low, coarser high. */

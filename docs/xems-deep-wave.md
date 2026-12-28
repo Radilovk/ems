@@ -169,8 +169,13 @@ stretched abdomen after pregnancy / weight loss = **flat** (or **mama** when pos
 
 - Per **zone**, raised by the trainer or the client (−/+, hold to repeat; "Всички зони"); step 1 / 2 / 3 %
   (below 15 / below 40 / above). Cap 99 %. Channel gain from `BtSettings` multiplies.
-- Remembered per client × **kind** × zone the moment it changes. Next phase of the same kind starts at
-  **85 %** of the remembered level (skin and day differ), never below the kind's own first level.
+- Remembered per client × **kind** × zone the moment it changes. Since 1.1.687 (owner, real test: the levels fell
+  between the phases and the sessions) a kind starts at the **remembered level**, a **motor** kind one step more
+  (habituation, a progressive course); never below the kind's own first level.
+- **No drop between the phases** (`DwModel.carry`, `DwRun.enter`): the next phase starts at the higher of its own start
+  and the last phase's level carried over — the felt strength converted by `EQUIV` (LIFT 1; FIRM / QUICK 0.87: 2 ms
+  bursts carry less charge; WAVE / HOLD 0.95: fewer bursts; twitch kinds and the calm 1) × `HABITUATION` 1.05, never
+  more than +25 % over the last level. The 2.5 s soft start rides on every phase change.
 - Soft start 2.5 s on every start / resume. Motor kinds record the top level (shown on DONE).
 - A session counts for the course from **60 %** of its minutes; under that, ■ asks for a second tap.
 

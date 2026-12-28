@@ -39,6 +39,8 @@ public class UnitSim {
         boolean refuses;            // takes "25" but never runs (its minutes are used up?) — owner, v1.19
         int quotaLeft = -1;         // v1.25: minutes left of its quota; "25" with Dur > that → "02", stays idle
         boolean quotaGone;          // every "25" → "02" (whatever the Dur)
+        int minHz = 0;              // v1.47: refuses "25" when the program's Hz is below this (0 = no limit)
+        int maxWork = 0;            // v1.47: refuses "25" when the work phase is longer than this, s (0 = no limit)
         int dur = 41;
         // v1.26: the minutes counter as one hypothesis — +1 per whole minute of ONE run (a stop resets the minute);
         // a run that reaches the quota stops by itself ("00")
@@ -94,7 +96,8 @@ public class UnitSim {
                 if ((v[0] & 0xFF) == WiProto.RUN_START) {
                     starts++;
                     if (state != IDLE) faults.add("t=" + t + " start while not idle");
-                    if (quotaGone || (quotaLeft >= 0 && dur > quotaLeft)) {
+                    boolean shapeBad = (minHz > 0 && hz < minHz) || (maxWork > 0 && work > maxWork);
+                    if (quotaGone || (quotaLeft >= 0 && dur > quotaLeft) || shapeBad) {
                         notify.add(new byte[] {2});
                     } else if (!refuses) {
                         state = COUNT;
@@ -159,6 +162,7 @@ public class UnitSim {
         long t;
         boolean linkUp = true;
         long ackAt = -1;
+        SelfTest st;                // v1.47: when set, the shape self-test is driven alongside the session
 
         Rig() {
             s.setStrength(100);
@@ -175,6 +179,7 @@ public class UnitSim {
                 }
                 u.notify.clear();
                 s.tick(t);
+                if (st != null && st.active()) st.tick(s, t);
                 s.takeUnitStopped();
                 if (s.takeMinutesWanted()) s.minutes(u.counter);   // MainActivity reads it after a stop / re-arm
                 if (!linkUp) continue;
@@ -523,6 +528,31 @@ public class UnitSim {
         ok("10 link drop in the count-down: nothing runs by itself", r.u.state == Unit.IDLE && r.s.state() == Session.IDLE
                 && !r.s.preparing(), "unit " + r.u.state + " session " + r.s.state());
         ok("10 no fault", r.u.faults.isEmpty(), r.faults());
+
+        // 12. v1.47 — the zero-current shape self-test on a unit that refuses a long (> 10 s) work phase (as the field
+        // WiEMS refuses Кардио's 20 s work). The 2×2: 80/4 ✓, 80/20 ✗, 7/4 ✓, 7/20 ✗ → conclusion = the work length.
+        r = new Rig();
+        r.u.maxWork = 10;                          // refuses any program whose work phase is longer than 10 s
+        r.st = new SelfTest();
+        r.st.start(r.s, r.t);
+        r.run(40000);                              // all four shapes (two accepted ~5.6 s each, two refused ~1.6 s)
+        ok("12 self-test finished, unit idle, no training ran", r.st.takeDone() && !r.st.active()
+                && r.s.state() == Session.IDLE && r.u.state == Unit.IDLE, "session " + r.s.state() + " unit " + r.u.state);
+        ok("12 self-test output stayed at 0 on the body", r.u.outputsOff(), "");
+        ok("12 self-test conclusion: the long work phase", r.st.conclusion().contains("дългата"), r.st.conclusion());
+        ok("12 self-test 2×2 as expected (80/4 ran, 80/20 refused, 7/4 ran, 7/20 refused)",
+                r.st.summary().contains("вендор 80 Hz · 4 s → тръгна")
+                        && r.st.summary().contains("80 Hz · 20 s работа → код 2")
+                        && r.st.summary().contains("7 Hz · 4 s работа → тръгна")
+                        && r.st.summary().contains("Кардио 7 Hz · 20 s → код 2"), r.st.summary().replace("\n", " | "));
+        ok("12 no fault during the self-test", r.u.faults.isEmpty(), r.faults());
+        // the same self-test on a unit that refuses a low frequency (< 20 Hz) instead → conclusion = the frequency
+        r = new Rig();
+        r.u.minHz = 20;
+        r.st = new SelfTest();
+        r.st.start(r.s, r.t);
+        r.run(40000);
+        ok("12 self-test conclusion: the low frequency", r.st.conclusion().contains("ниската честота"), r.st.conclusion());
 
         System.out.println(fails == 0 ? "UnitSim: ALL OK (" + checks + " checks)" : "UnitSim: " + fails + " FAIL of " + checks);
         if (fails != 0) System.exit(1);

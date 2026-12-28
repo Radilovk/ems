@@ -483,6 +483,29 @@ command-prefixed form. All on `77645cb2` only, zero current; firmware char and t
 written. Still a guess, not a known key — if the unlock is a signed/per-device token none open it. New helpers
 `Probe.le/be(value,width)`. Tests unchanged (ProbeTest 20, dynamic candidate count).
 
+## v1.47 — the automatic zero-current shape self-test (owner, 2026-12-28)
+Report #63 (1.46) was **again** a 7 Hz / 20 s-work program refused with `02` — the trainer kept launching low-Hz
+programs and never the vendor-proven 80 Hz / 4 s, so we still could not isolate WHICH part of the shape the unit
+rejects (the low frequency, the long work phase, or their combination). The owner's call: don't depend on the trainer —
+the app should test the unit itself.
+- **What it does.** On the **first link** to a unit (and once after each app update — prefs `selftest_<mac>` = the app
+  `versionCode` that last ran it), the app automatically drives the unit through four program shapes and records
+  whether it ran (`01`) or refused (`02`) each, then logs the 2×2 + a one-line cause and **sends the report by itself**.
+  The trainer only sees a note ("Автоматична проверка на модула… не пипай ~20 с"); a `▶` tap cancels it and starts the
+  training at once.
+- **Zero current, always.** Each shape is armed with the vendor's **exact double-arm recipe** (so `02` means the shape,
+  not the start sequence), but **no `levels()` is ever sent** — the only currents written are `WiProto.zero()`. The
+  state stays `IDLE` (no clock, no training); the trainer's program, strength and zones are left untouched.
+- **The 2×2 (rest held constant at 5 Hz / 100 %, only the program bytes change):** `80 Hz · 4 s` (vendor control),
+  `80 Hz · 20 s`, `7 Hz · 4 s`, `7 Hz · 20 s` (Кардио). From which ran, `SelfTest.conclusion()` names the cause: the long
+  work phase, the low frequency, their combination, or — if even the vendor shape is refused — the connection / unit.
+- **Code.** `SelfTest.java` (orchestrator: the shape list, the 2×2 verdict, the summary) drives `Session`'s real start
+  machinery via `Session.selfTestShape()` / `takeSelfTestVerdict()` / `endSelfTest()`; `MainActivity` arms it on link
+  (idle, run-notifications on), ticks it, and on done logs the summary + `autoReport("shape self-test")`.
+- Tests: `wiems/app/test/run.sh` 94 + 92 + 65 + 20 green (`UnitSim` test 12: a shape-limited sim unit — the self-test
+  isolates the long work phase, and separately the low frequency; output stays at 0; no fault).
+- **Not verified on the unit yet** — awaiting the next field report (#64), which will carry the 2×2 and the cause.
+
 ## v1.46 — "02" is not a counter: drop the minutes-quota story and the Dur ladder (owner, 2026-12-23)
 v1.45 added the vendor's `currents=0` keep-alive (good — the protocol mirror), but it kept telling the user the unit's
 **minutes counter** had hit its limit and kept running the Dur ladder (41 → 25 → 1 → 0). The owner's own **Apple
@@ -497,10 +520,14 @@ the v1.25–1.42 quota saga chased a wall that is not there. Fix (on top of v1.4
   минути"), and the retired probe is **not** re-armed from it.
 - `Quota` / `Probe` stay (still unit-tested) but the live start path no longer drives the ladder, the segments or the
   key probe.
-- Tests: `wiems/app/test/run.sh` 94 + 86 + 65 + 20 green (`UnitSim` 5c/5g rewritten, 5d/5e/5j retired). **Not verified
-  on the unit yet** — if v1.45's keep-alive + this cleanup still gets `02`, the next step is a fresh Apple capture of the
-  vendor starting this unit **at the current counter** (the only vendor-success capture on hand is at 073226), or a
-  standard high-Hz muscle program on the tablet.
+- Tests: `wiems/app/test/run.sh` 94 + 86 + 65 + 20 green (`UnitSim` 5c/5g rewritten, 5d/5e/5j retired).
+- **Verified on the unit (report #62, 2026-12-23):** 1.46 ran on the Lenovo — the honest card showed (no "брояч" claim),
+  the two re-arms stayed at Dur 41 (no ladder). The residual `02` is now pinned to the **program shape**: the refused
+  start was the **Кардио** mode (`29 07 14 0a` = 7 Hz, 20 s work), while every vendor-confirmed start on this unit is
+  84–92 Hz / 4 s work (`wiems/PROTOCOL.md` "Report #62"). The unit accepts every arm write and refuses only the run, so
+  it is a unit-side limit on low-Hz / long-work programs, not an app bug. Next test: run **Мускули** (80 Hz) on the
+  tablet — if it starts, the Кардио shape is the cause; then narrow (7 Hz vs 20 s work) with a vendor capture before
+  touching the Кардио table (evidence-first).
 
 ## v1.45 — currents=0 keep-alive through arm + count-down (owner's capture finding, 2026-12-23)
 Reports 52–61 (on-terrain Lenovo TB-8505F) showed 1.44 running many sessions, then refusing every start with "02"

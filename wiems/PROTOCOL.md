@@ -159,6 +159,34 @@ unit** while its counter reads **073226** (ASCII, read at 7764d000). Decisive fi
   program — harmless to the start, left as is since changing it risks output in the pause).
 - Fix shipped in XEMS WiEMS 1.43 (`docs/xems-wiems-app.md` "v1.43"): arm, wait ~1.5 s, arm again, then "25".
 
+## Report #62 (2026-12-23, app 1.46) — the unit refuses the low-Hz / long-work program shape
+First on-device report on 1.46 (the honest-no-start build), unit `886b0fccbe49`, counter 74424. The app's start is
+now fully vendor-faithful: double-arm ~1.5 s apart + the `currents=0` keep-alive, Dur 41, correct XOR; the unit
+**accepted every arm write** (all reflected in the failure snapshot) and refused only the run — `25` → `02` in ~71 ms,
+three times (the two `retryDur` re-arms both at **Dur 41**, no ladder), then the honest card. So on 1.46 it is neither
+the minutes counter (irrelevant), nor the sequence, nor our encoding.
+- The refused program was `29 07 14 0a 00 00 7e 05 02 49` = Dur 41, **fr 7 Hz, work 20 s, rest 10 s** = XBody's
+  **Кардио** mode (`Procs.java` MODE_CARDIO: `hz 7, onS 20, offS 10, cont`).
+- **Every** vendor-confirmed start on this unit (captures 1 & 2) is `29 54/59/5c 04 08 …` = Dur 41, **fr 84–92 Hz,
+  work 4 s, rest 8 s**. This unit has **never** been seen to accept so low a frequency / so long a work phase.
+- Working hypothesis: a **unit-side limit on the program shape** (Hz too low and/or work too long for this firmware),
+  not an app bug. Evidence-first: do **not** guess new Кардио bytes — first isolate which of the two (7 Hz vs 20 s work)
+  trips it. Next test on the tablet: run **Мускули** (80 Hz, 4 s / 2 s — a shape this unit runs) → if it starts, the
+  Кардио shape is the cause; then narrow with one capture of a cardio-style vendor program before changing the table.
+
+## Report #63 (2026-12-28, app 1.46) — the same shape refusal, so the app now tests itself (→ 1.47)
+Another on-device 1.46 failure, same unit, counter 74424. The refused program was `29 07 14 01 00 00 7e 05 02 42` =
+Dur 41, **fr 7 Hz, work 20 s, rest 1 s** — still a **7 Hz / 20 s-work** program (not Кардио's 20/10, but the same
+low-Hz / long-work family). `25` → `02` three times (both re-arms at Dur 41), then the honest card. The trainer had
+still not run a high-Hz (**Мускули**) program, so the 7 Hz-vs-20 s-work question stayed open.
+- Note: the unit **does** produce low Hz in the pause — the vendor's rest frequency goes down to 5–7 Hz
+  (`frecuenciaResting: 5–100`). So low Hz per se is not impossible; the suspect is the **20 s work phase** (or the
+  low-Hz + long-work combination), which the vendor never uses.
+- Fix (1.47): stop depending on the trainer. On the first link the app runs a **zero-current self-test** of four
+  shapes — `80/4`, `80/20`, `7/4`, `7/20` — with the vendor's exact double-arm recipe and the rest char held constant,
+  and reports which ran. The 2×2 names the cause (work length, frequency, or the combination) without anyone picking a
+  program. See `docs/xems-wiems-app.md` "v1.47" and `SelfTest.java`. Awaiting report #64 with the result.
+
 ## Sequences seen
 Connect: MTU → read 2A25, 2A24 → CCCD on 2A19, 0x0031, 0x0035 → read 0x0039, 0x003d, 0x0043 (`00`) → CCCD 0x0043
 → read 0x004d → write 0x0043 `00`.

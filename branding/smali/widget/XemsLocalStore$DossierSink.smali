@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 1181
+    .line 1183
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,10 +34,10 @@
     .registers 4
 
     .prologue
-    .line 1189
+    .line 1191
     invoke-static {p1, p2}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->removeUserQuiet(J)V
 
-    .line 1190
+    .line 1192
     return-void
 .end method
 
@@ -45,9 +45,9 @@
     .registers 3
 
     .prologue
-    .line 1184
+    .line 1186
     invoke-static {p1, p2}, Lcom/isaigu/gymapp/widget/XemsLocalStore;->saveUserQuiet(Lcom/isaigu/gymapp/bean/TrainUser;Z)V
 
-    .line 1185
+    .line 1187
     return-void
 .end method

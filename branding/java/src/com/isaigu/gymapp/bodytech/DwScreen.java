@@ -73,8 +73,8 @@ public final class DwScreen {
             BtSettings.load(a);
             current = new DwScreen(a);
             current.show();
-            if (com.isaigu.gymapp.widget.XemsDwMode.only(a)) {
-                // the studio's Deep Wave tablet never opens the client list: bring in the studio's clients here
+            if (com.isaigu.gymapp.widget.XemsDwMode.focused(a)) {
+                // the studio's Deep Wave tablet: bring in the studio's clients here: bring in the studio's clients here
                 try {
                     Class.forName("com.isaigu.gymapp.widget.XemsClientSync").getMethod("poke").invoke(null);
                 } catch (Throwable ignored) {
@@ -88,6 +88,11 @@ public final class DwScreen {
     /** The studio's Deep Wave tablet (admin: «Само Deep Wave»), not in the owner's service. */
     boolean kiosk() {
         return com.isaigu.gymapp.widget.XemsDwMode.only(a);
+    }
+
+    /** The Deep Wave tablet of a studio, kiosk or the studio's (Клиенти · Deep Wave · Настройки). */
+    boolean focused() {
+        return com.isaigu.gymapp.widget.XemsDwMode.focused(a);
     }
 
     /** A Deep Wave session runs (or is paused) — the menu row says so. */
@@ -251,6 +256,8 @@ public final class DwScreen {
             return;
         }
         close();
+        // the studio's tablet: behind Deep Wave is its client list (owner, 1.1.685)
+        if (com.isaigu.gymapp.widget.XemsDwMode.studio(a)) com.isaigu.gymapp.widget.XemsNav.goClients();
     }
 
     /** The owner held the logo {@link LogoHold#MS}: the whole app until it restarts (setup, settings). */
@@ -287,7 +294,7 @@ public final class DwScreen {
 
         @Override
         public void run() {
-            if (s.closed || !s.kiosk() || (s.d != null && s.d.isShowing()) || --left < 0) return;
+            if (s.closed || !s.focused() || (s.d != null && s.d.isShowing()) || --left < 0) return;
             if (BtBridge.connectedMac(null, null) != null) {
                 s.main.postDelayed(new Reshow(s), 1500L);       // the row settles first (the program written)
                 return;
@@ -305,7 +312,7 @@ public final class DwScreen {
 
         @Override
         public void run() {
-            if (!s.closed && s.kiosk()) s.reshow(s.a);
+            if (!s.closed && s.focused()) s.reshow(s.a);
         }
     }
 
@@ -356,6 +363,7 @@ public final class DwScreen {
         clientChip.setOnClickListener(new Click(this, A_STEP, CLIENT));
         header.addView(clientChip, chipLp());
         suitChip = chip("", th.muted, false);
+        suitChip.setOnClickListener(new Click(this, A_DEVICES, 0));     // the devices near (owner, 1.1.687)
         header.addView(suitChip, chipLp());
         TextView info = round("i");
         info.setOnClickListener(new Click(this, A_INFO, 0));
@@ -427,14 +435,14 @@ public final class DwScreen {
         training = mac != null && out[0] == 1;
         if (suitChip == null) return;
         if (mac == null) {
-            suitChip.setText("○  Няма костюм");
+            suitChip.setText("○  Свържи устройство");
             suitChip.setTextColor(th.amber);
         } else if (training) {
             suitChip.setText("●  На тренировка");
             suitChip.setTextColor(th.amber);
         } else {
             String tail = mac.length() >= 5 ? mac.substring(mac.length() - 5) : mac;
-            suitChip.setText("●  Костюм …" + tail);
+            suitChip.setText("●  Устройство …" + tail);
             suitChip.setTextColor(th.go);
         }
     }
@@ -720,7 +728,7 @@ public final class DwScreen {
             if (dm != null && dm.trainUsers != null) out.addAll(dm.trainUsers);
             // the studio's Deep Wave tablet: its clients only — the tablet's own Demo (id −1) is not one of them
             android.content.Context c = BtBridge.app();
-            if (c != null && com.isaigu.gymapp.widget.XemsDwMode.only(c)) {
+            if (c != null && com.isaigu.gymapp.widget.XemsDwMode.focused(c)) {
                 for (int i = out.size() - 1; i >= 0; i--) {
                     if (out.get(i) == null || out.get(i).id < 0) out.remove(i);
                 }
@@ -741,6 +749,20 @@ public final class DwScreen {
             return y >= 0 && y < 120 ? y : -1;
         } catch (Throwable t) {
             return -1;
+        }
+    }
+
+    /** «⚖ Измерване»: the scale page for the chosen client; no client (or a guest) → the guest's weigh-in. */
+    void scale(View v) {
+        try {
+            TrainUser u = null;
+            if (chosen && uid > 0) {
+                for (TrainUser x : allUsers()) if (x != null && x.id == uid) u = x;
+            }
+            if (u != null) com.isaigu.gymapp.wearable.scale.ScaleScreen.open(a, u);
+            else new com.isaigu.gymapp.wearable.scale.GuestWeigh.Open().onClick(v);
+        } catch (Throwable t) {
+            XemsGuard.report("DwScreen.scale", t);
         }
     }
 
@@ -844,6 +866,17 @@ public final class DwScreen {
                 hint.setText(c + " · " + prog.minutes + " мин · " + prog.perWeek);
             }
         }
+        // from here: the scale for this client (or a guest) and, on the studio's tablet, the client list (owner, 1.1.687)
+        if (com.isaigu.gymapp.widget.XemsDwMode.studio(a)) {
+            TextView cl = button("Клиенти", B_GHOST);
+            cl.setMinWidth(dp(110));
+            cl.setOnClickListener(new Click(this, A_CLIENT_PAGE, 0));
+            addButton(cl);
+        }
+        TextView sc = button("⚖  Измерване", B_GHOST);
+        sc.setMinWidth(dp(130));
+        sc.setOnClickListener(new Click(this, A_SCALE, 0));
+        addButton(sc);
         TextView next = button("Зони и старт  ›", B_PRIMARY);
         next.setOnClickListener(new Click(this, A_NEXT, 0));
         enable(next, chosen && prog != null);
@@ -1002,9 +1035,15 @@ public final class DwScreen {
         back.setOnClickListener(new Click(this, A_STEP, GOAL));
         addButton(back);
         if (mac == null) {
-            TextView tr = button("Към Тренировка  ›", B_GHOST);
-            tr.setOnClickListener(new Click(this, A_TRAINING, 0));
-            addButton(tr);
+            // the device from here (owner, 1.1.687); the training page only on the owner's tablet (Deep Wave in the menu)
+            if (!focused()) {
+                TextView tr = button("Към Тренировка  ›", B_GHOST);
+                tr.setOnClickListener(new Click(this, A_TRAINING, 0));
+                addButton(tr);
+            }
+            TextView dv = button("Свържи устройство  ›", B_GHOST);
+            dv.setOnClickListener(new Click(this, A_DEVICES, 0));
+            addButton(dv);
         }
         TextView start = button("▶  Старт", B_GO);
         start.setOnClickListener(new Click(this, A_START, 0));
@@ -1057,7 +1096,7 @@ public final class DwScreen {
 
     /** Why the zone cannot be chosen (null = it can). */
     String zoneLock(int z) {
-        if (!DwRun.hasChannel(z)) return "няма канал — Настройки → Костюм bodytech";
+        if (!DwRun.hasChannel(z)) return "няма канал — Настройки → Устройство bodytech";
         if (!prog.allowed[z]) return "не е за тази програма";
         if (prog.postpartum && z == DwModel.ABS) {
             int w = store.ppWeeks(uid);
@@ -1192,8 +1231,8 @@ public final class DwScreen {
             if (b != null) return b;
         }
         if (run.zoneCount() == 0) return "Избери поне една зона";
-        if (mac == null) return "Костюмът bodytech не е свързан — свържи го от екрана Тренировка";
-        if (training) return "На костюма върви тренировка — спри я, за да пуснеш Deep Wave";
+        if (mac == null) return "Устройството не е свързано — „Свържи устройство“ горе";
+        if (training) return "На устройството върви тренировка — спри я, за да пуснеш Deep Wave";
         return null;
     }
 
@@ -1659,7 +1698,8 @@ public final class DwScreen {
     static final int A_CLOSE = 1, A_INFO = 2, A_STEP = 3, A_CLIENT = 4, A_GUEST = 5, A_LETTER = 6, A_PROG = 7,
             A_PROG_INFO = 8, A_NEXT = 9, A_ZONE = 10, A_START = 11, A_PAUSE = 12, A_RESUME = 13, A_SKIP = 14,
             A_STOP = 15, A_CONTRA_LIST = 16, A_CONTRA_HIT = 17, A_PP = 18, A_CS = 19, A_TRAINING = 21,
-            A_AGAIN = 22, A_CONTRA_OK = 23, A_FEEL = 25, A_CLIENTS = 26;
+            A_AGAIN = 22, A_CONTRA_OK = 23, A_FEEL = 25, A_CLIENTS = 26, A_DEVICES = 27, A_SCALE = 28,
+            A_CLIENT_PAGE = 29;
 
     void act(int what, int arg, View v) {
         XemsUi.haptic(v);
@@ -1693,6 +1733,16 @@ public final class DwScreen {
             }
             case A_CLIENTS:
                 clientsSheet();
+                break;
+            case A_DEVICES:
+                if (step != RUN) DwDevices.open(this);
+                break;
+            case A_SCALE:
+                scale(v);
+                break;
+            case A_CLIENT_PAGE:
+                close();
+                com.isaigu.gymapp.widget.XemsNav.goClients();
                 break;
             case A_PROG:
                 prog = DwModel.PROGRAMS[arg];
@@ -1762,7 +1812,7 @@ public final class DwScreen {
                 } catch (Throwable t) {
                     XemsGuard.report("DwScreen.training", t);
                 }
-                if (kiosk()) watchSuit();
+                if (focused()) watchSuit();
                 break;
             case A_FEEL:
                 feel(arg);
@@ -1790,9 +1840,9 @@ public final class DwScreen {
                 + "австралийският (Aussie) ток на Alex Ward, La Trobe University. При kHz кожата пропуска тока по-лесно, "
                 + "а пакетите от 2–4 ms дават най-голямата сила (4 ms) или най-голям комфорт (2 ms) от kHz токовете. "
                 + "Ритъмът на пакетите (2–80 в секунда) решава какво прави мускулът: потрепване, вибрация или пълно "
-                + "съкращение. Костюмът дава една форма на тока на всички зони, а силата — на всяка отделно.");
+                + "съкращение. Устройството дава една форма на тока на всички зони, а силата — на всяка отделно.");
         sheetText(s, "Една зона наведнъж", "Зоните никога не работят едновременно: редуват се отдолу нагоре — прасците (ако са "
-                + "включени), двата крака — бедро и седалище на всяка страна, корем — с половин секунда пауза между тях, а почиващата зона е изключена. Костюмът няма "
+                + "включени), двата крака — бедро и седалище на всяка страна, корем — с половин секунда пауза между тях, а почиващата зона е изключена. Устройството няма "
                 + "галванично разделяне между каналите и при Aussie тока пакетите на зоните, пуснати заедно, се "
                 + "застъпват през цялото време — токът би минавал и между електроди на различни зони (парене в една "
                 + "точка, неравна сила). На смени всеки ток се затваря само между своите два електрода. Всяка зона "
@@ -1803,7 +1853,7 @@ public final class DwScreen {
         sheetText(s, "Силата", "Всяка зона има своя сила, вдигана по усещането на клиента: двигателните фази — "
                 + "„най-силното съкращение, което се търпи спокойно, без болка и парене“; отпускането — само изтръпване. "
                 + "Deep Wave помни силата на всяка зона за всеки вид фаза и следващия път започва малко по-ниско от нея. "
-                + "Усилването на канала от Настройки → Костюм bodytech се прилага отгоре.");
+                + "Усилването на канала от Настройки → Устройство bodytech се прилага отгоре.");
         sheetText(s, "Курс и почивка", "Двигателните програми — през поне 48 часа (мускулът укрепва в почивката), "
                 + "„Антиейджинг“ — през 72; „Дренаж“ — и през ден. Процедурата се брои за курса от 60 % от плана.");
         sheetText(s, "Какво е доказано", "Електростимулацията доказано увеличава силата, мускулната маса и синтеза на "
@@ -2070,6 +2120,7 @@ public final class DwScreen {
             try {
                 if (s.closed || s.d == null || !s.d.isShowing()) return;
                 s.updateSuit();
+                if (s.mac == null) BtBridge.seek(s.a);          // an approved suit switched on: it connects by itself
                 boolean changed = !(s.mac == null ? lastMac == null : s.mac.equals(lastMac)) || s.training != lastTraining;
                 lastMac = s.mac;
                 lastTraining = s.training;

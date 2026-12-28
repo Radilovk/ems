@@ -22,6 +22,11 @@ import android.os.Looper;
  */
 public final class XemsDwMode {
     public static final int OFF = 0, MENU = 1, ONLY = 2;
+    /**
+     * The studio's tablet (owner, 1.1.685 — set by the studio code, e.g. ergoline): Клиенти · Deep Wave · Настройки,
+     * the clients and the scale with Deep Wave, the rest hidden; it opens into Deep Wave and pairs any suit.
+     */
+    public static final int STUDIO = 3;
     private static final String PREFS = "xems_deepwave_mode";
     private static int cached = -1;
     /** The owner's way out of {@link #ONLY} until the app restarts (in memory only). */
@@ -52,6 +57,17 @@ public final class XemsDwMode {
         return mode(c) == ONLY && !service;
     }
 
+    /** The studio's Deep Wave tablet: Клиенти · Deep Wave · Настройки (not in service). */
+    public static boolean studio(Context c) {
+        return mode(c) == STUDIO && !service;
+    }
+
+    /** Deep Wave is what this tablet is for («Само Deep Wave» or the studio's tablet), not in service. */
+    public static boolean focused(Context c) {
+        int m = mode(c);
+        return (m == ONLY || m == STUDIO) && !service;
+    }
+
     /** The refresh answer's {@code deepwave} (any thread). */
     public static void onRefresh(Context c, Object v) {
         int m = OFF;
@@ -61,7 +77,7 @@ public final class XemsDwMode {
         } catch (Throwable ignored) {
             m = OFF;
         }
-        if (m != MENU && m != ONLY) m = OFF;
+        if (m != MENU && m != ONLY && m != STUDIO) m = OFF;
         int srv;
         try {
             srv = prefs(c).getInt("srv", -1);
@@ -75,7 +91,7 @@ public final class XemsDwMode {
 
     /** The tablet's own choice (Settings → «Таблет и данни»). */
     public static void set(Context c, int m) {
-        if (m != MENU && m != ONLY) m = OFF;
+        if (m != MENU && m != ONLY && m != STUDIO) m = OFF;
         try {
             // never heard from the server yet: its value is the default (Deep Wave hidden) — the first refresh must
             // not take the tablet's choice back

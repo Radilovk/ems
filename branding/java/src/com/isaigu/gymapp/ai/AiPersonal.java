@@ -99,7 +99,9 @@ public final class AiPersonal {
 
     /**
      * The profile plus how the client is today. Today's state never stops the session — it is folded in quietly:
-     * lower ceiling, longer pauses, softer onset, lower belly during the period.
+     * lower ceiling, longer pauses, softer onset, lower belly during the period. Sleep, a heavy day and stress — the
+     * states the client's phone may mark by itself — never lower the strength (owner, 2026-12-23: the system does not
+     * decide the strength): only the pause and the onset.
      */
     public static Effect of(Set<String> focus, Set<String> cond, Set<String> today) {
         Effect e = ofProfile(focus, cond);
@@ -107,9 +109,8 @@ public final class AiPersonal {
             return e;
         }
         if (today.contains("t_sleep")) {
-            e.phi *= 0.9;
             e.offS += 1;
-            e.note("Днес: недоспиване — −10 %, +1 s пауза", "Today: short on sleep — −10 %, +1 s pause");
+            e.note("Днес: недоспиване — +1 s пауза", "Today: short on sleep — +1 s pause");
         }
         if (today.contains("t_food")) {
             e.phi *= 0.92;
@@ -117,15 +118,13 @@ public final class AiPersonal {
             e.note("Днес: малко храна — −8 %, +1 s пауза", "Today: little food — −8 %, +1 s pause");
         }
         if (today.contains("t_active")) {
-            e.phi *= 0.9;
             e.rampUpMs += 200;
-            e.note("Днес: натоварен ден — −10 %, по-плавно включване", "Today: heavy day — −10 %, softer onset");
+            e.note("Днес: натоварен ден — по-плавно включване", "Today: heavy day — softer onset");
         }
         if (today.contains("t_stress")) {
-            e.phi *= 0.95;
             e.offS += 1;
             e.rampUpMs += 200;
-            e.note("Днес: стрес — −5 %, +1 s пауза, по-плавно", "Today: stress — −5 %, +1 s pause, softer");
+            e.note("Днес: стрес — +1 s пауза, по-плавно", "Today: stress — +1 s pause, softer");
         }
         if (today.contains("t_sore")) {
             e.phi *= 0.9;

@@ -9,8 +9,9 @@ import android.os.SystemClock;
  * zone's envelope (together / the wave from the ankle up / steady) and sends every channel of a chosen zone its strength
  * — the zone's level × the envelope × the channel's own gain (Settings → Костюм bodytech) — through
  * {@link BtBridge#program}, held like a test (renewed each tick; the suit switches off by itself 1.5 s after the
- * tablet stops renewing). A new phase starts soft at the client's remembered level for that kind and zone
- * ({@link DwStore}); every + / − is remembered at once. Pause = off, a resume ramps up again.
+ * tablet stops renewing). A new phase starts soft at the strength carried from the phase before
+ * ({@link DwModel#carry}: the client's felt strength, re-weighed for the new kind and by the client's own remembered
+ * levels, {@link DwStore}); every + / − is remembered at once. Pause = off, a resume ramps up again.
  */
 final class DwRun implements Runnable {
     static final int IDLE = 0, RUN = 1, PAUSE = 2, DONE = 3;
@@ -271,10 +272,14 @@ final class DwRun implements Runnable {
         softFrom = now;
         int k = prog.ph[i].kind;
         for (int z = 0; z < DwModel.ZONES; z++) {
-            int base = session[k][z] >= 0 ? session[k][z] : DwModel.startLevel(store.level(uid, k, z), k);
-            // no drop between the phases (owner, 1.1.687): the strength reached carries over to the next kind
-            int carried = from >= 0 && zoneOn[z] ? DwModel.carry(level[z], from, k) : 0;
-            level[z] = Math.max(base, carried);
+            if (session[k][z] >= 0) {
+                level[z] = session[k][z];                  // set for this kind today: as it was
+            } else if (from >= 0 && from != k && level[z] > 0) {
+                // the client's strength carried from the phase before (owner, 1.1.689): no + / − at every phase
+                level[z] = DwModel.carry(level[z], from, k, store.level(uid, from, z), store.level(uid, k, z));
+            } else {
+                level[z] = DwModel.startLevel(store.level(uid, k, z), k);
+            }
         }
         if (start > 0) {
             try {
@@ -339,8 +344,8 @@ final class DwRun implements Runnable {
             sentOff = false;
             if (!"ok".equals(r)) {
                 error = "no_suit".equals(r)
-                        ? "Костюмът не е свързан — свържи го от екрана Тренировка"
-                        : "На костюма върви тренировка — спри я, за да пуснеш Deep Wave";
+                        ? "Устройството не е свързано — „Свържи устройство“ горе"
+                        : "На устройството върви тренировка — спри я, за да пуснеш Deep Wave";
                 pause();
                 return;
             }

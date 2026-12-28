@@ -225,7 +225,8 @@ public class AppTest {
         s.runNotify(new byte[] {1}, 5100);
         s.tick(5100);
         eq("running", Session.RUNNING, s.state());
-        eq("begin: zero, the program, the strengths once", "[0000000000000000000000, 012955040401007e050006, 0000000080990000800000]", drain(s, 5100));
+        // v1.45: one zero-current keep-alive frame precedes the count-down-over sequence (the vendor's ~0.5 s feed)
+        eq("begin: keep-alive zero, then zero, the program, the strengths once", "[0000000000000000000000, 0000000000000000000000, 012955040401007e050006, 0000000080990000800000]", drain(s, 5100));
         for (int z = 0; z < Session.ZONES; z++) s.setZone(z, 100);   // ten taps in a row …
         eq("… held a moment", "[]", drain(s, 5200));
         eq("… then ONE write (40 % → 50)", "[0032323232323232323232]", drain(s, 6000));
@@ -250,7 +251,7 @@ public class AppTest {
         eq("… does not end the new count-down", "[]", drain(s, 16000));
         s.runNotify(new byte[] {1}, 18100);
         s.tick(18100);
-        eq("resume: the strengths again", "003232b232b219b2b23232", drain(s, 18100).get(2));
+        eq("resume: the strengths again", "003232b232b219b2b23232", drain(s, 18100).get(3));   // +1: the keep-alive zero
         s.runNotify(new byte[] {0}, 19000);                     // the unit stopped by itself
         eq("unit stop seen", Session.PAUSED + " true", s.state() + " " + s.takeUnitStopped());
         eq("… and it gets 0 + stop", "[0000000000000000000000, 0400]", drain(s, 19000));
@@ -306,7 +307,7 @@ public class AppTest {
         sm.runNotify(new byte[] {1}, 5100);
         sm.tick(5100);
         eq("Седалище goes out on channel 4 (50 % → 63)", hex(com.isaigu.gymapp.bodytech.WiProto.currents(new int[] {0, 0, 0, 0, 63, 0, 0, 0, 0, 0})),
-                drain(sm, 5100).get(2));
+                drain(sm, 5100).get(3));   // +1: the keep-alive zero before the count-down-over sequence
         sm.setMap(Channels.DEFAULT[Dev.WIEMS][Channels.XBODY]);
         eq("a new map while running: one write, Седалище back on channel 1 (к.2)",
                 "[" + hex(com.isaigu.gymapp.bodytech.WiProto.currents(new int[] {0, 63, 0, 0, 0, 0, 0, 0, 0, 0})) + "]", drain(sm, 6000));

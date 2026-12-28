@@ -325,13 +325,12 @@ final class Session {
             for (int i = 0; i < share.length; i++) share[i] = 100;
         }
         if (kind == Dev.WIEMS && wi == WI_IDLE) {
-            if (quota.relaxed() && dur != quota.dur) {
-                log("start with the Dur that last ran on this unit: " + quota.dur + " (" + quota + ")");
-                dur = quota.dur;
-            } else if (quota.keyed && dur != DUR_VENDOR) {
-                log("quota key active: the vendor's Dur " + DUR_VENDOR + " (was " + dur + ")");
-                dur = DUR_VENDOR;
-            }
+            // v1.46: always the vendor's Dur (41). "02" is NOT a minutes quota — the owner's own Apple capture of the
+            // vendor app on this unit runs with the counter frozen ABOVE the supposed cap and writes no quota
+            // characteristic at all (docs "v1.46"). The old "tight → smaller Dur" ladder only sent the unit a program
+            // the vendor never sends; it never helped and is gone. A stale "quota tight · Dur N" in a field tablet's
+            // prefs therefore no longer makes us arm with a non-vendor program.
+            dur = DUR_VENDOR;
             // v1.43: arm the unit the way the vendor's own app does (capture 2, 2026-11-28) — send the program
             // block, wait ~1.7 s, send the SAME block again, and only THEN "25". Our old single-arm + immediate
             // "25" made THIS unit refuse the start with "02" in ~40 ms; the vendor's run characteristic in the
@@ -342,6 +341,7 @@ final class Session {
             wi = WI_ARM;
             wiGo = false;
             armAt = now;
+            lastKa = now;
             wiAt = now;
             countCode = -1;
             durTries = 0;
@@ -384,6 +384,9 @@ final class Session {
     /** v1.43: the settle between the first arm and the second arm + "25" (vendor capture 2: a ~1.3–1.9 s gap). */
     static final long ARM_GAP_MS = 1500;
     private long armAt;
+    /** v1.45: the zero-current keep-alive cadence while arming / counting down (the vendor's ~0.5 s). */
+    static final long KEEPALIVE_MS = 500;
+    private long lastKa;
 
     /** The unit's rest: continuous = the same Hz at full; the double impulse's Hz and %; else 0 % (nothing). */
     private static byte[] rest(Program p) {
@@ -471,6 +474,30 @@ final class Session {
             wi = WI_COUNT;
             wiGo = false;
             wiAt = now;
+            lastKa = now;
+        }
+        // v1.45 (owner's finding from the Apple capture): the vendor keeps writing currents=0 (0x002e) every ~0.5 s
+        // through the arm and the count-down; our app went silent after the arm block and the unit aborted the start
+        // with "02". Keep the unit "fed" with a zero-current frame while we arm and wait for "01" — no output on the
+        // body. Only when idle in the queue (nothing else waiting), so it never disturbs the arm / run writes.
+        if ((wi == WI_ARM || wi == WI_COUNT) && now - lastKa >= KEEPALIVE_MS && out.isEmpty() && !inflight) {
+            push(WiProto.zero(), T_PLAIN);
+            lastKa = now;
+        }
+        // v1.47: the zero-current self-test — one program shape is armed (the vendor's exact double-arm), and the
+        // unit's first answer is the verdict (no re-arms, no training). The orchestrator ({@link SelfTest}) reads it
+        // and arms the next shape. Resolved here, before the training count-down logic below, so a refusal never
+        // raises the no-start card and an accept never starts a clock.
+        if (selfTest && wi == WI_COUNT && !progQueued()) {
+            if (wiGo) selfVerdict = 1;                       // "01": the unit would run this shape
+            else if (countCode >= 2) selfVerdict = countCode;   // "02" (or another code): refused
+            else if (now - wiAt >= NO_START_MS) selfVerdict = 0;   // silent
+            if (selfVerdict >= 0) {
+                log("self-test: shape verdict " + (selfVerdict == 1 ? "ran \"01\""
+                        : selfVerdict == 0 ? "silent" : "refused \"" + Integer.toHexString(selfVerdict) + "\""));
+                selfTestStop();
+            }
+            return;
         }
         // v1.19 (owner: "it links, ▶ does nothing, its LEDs stay dark"): with the run notifications on, a unit
         // that took "25" and gave no "01" in NO_START_MS did NOT start — say so instead of running the clock blind
@@ -605,6 +632,7 @@ final class Session {
         wi = WI_ARM;
         wiGo = false;
         armAt = now;
+        lastKa = now;
         wiAt = now;
         countCode = -1;
         durTries = 0;
@@ -644,7 +672,7 @@ final class Session {
         // status characteristic). The zones and strength go back to what the unit last ran with — else the next ▶
         // sends the same and it trips again — and the screen names what changed.
         int b = v[0] & 0xFF;
-        if (wi == WI_COUNT && b == 2 && retryDur(now)) return;
+        if (!selfTest && wi == WI_COUNT && b == 2 && retryDur(now)) return;
         if (wi == WI_COUNT && b != 1) {
             countCode = b;                          // the unit answered the start with something else: shown if it never runs
             log("count-down: the unit notified " + Integer.toHexString(b));
@@ -728,25 +756,25 @@ final class Session {
         return dur;
     }
 
-    /** "02" in the count-down: the quota — arm the unit again with a smaller Dur (true: a new try went out). */
+    /** "02" after a "25": re-arm with the vendor's recipe before giving up (then an honest no-start card). */
+    static final int RELATCH_TRIES = 2;
+
+    /**
+     * "02" after "25": the unit did not latch the program. This is NOT a minutes quota — the owner's own Apple capture
+     * of the vendor app on this unit (docs "v1.46") runs with the counter frozen above the supposed cap and never
+     * writes a quota characteristic. So we simply re-arm the unit exactly as the vendor does — the same block, the same
+     * Dur (41) — up to {@link #RELATCH_TRIES} times. true: a new try went out; false: give up (the no-start card).
+     */
     private boolean retryDur(long now) {
-        if (quota.keyed) {                            // v1.29: the key did not hold — fall back to the 1.26 layer now
-            quota.keyed = false;
-            quota.keyStale = true;
-            log("count-down: \"02\" although the quota key is active — the key is stale, falling back");
-        }
-        quota.setTight();
-        int mins = (int) Math.max(1, Math.min(DUR_VENDOR - 1, (prog.totalS + 59) / 60));
-        int next = dur > mins ? mins : dur > 1 ? 1 : dur > 0 ? 0 : -1;
-        if (next < 0 || durTries >= 3) return false;
+        if (durTries >= RELATCH_TRIES) return false;
         durTries++;
-        log("count-down: \"02\" — the unit's minutes quota; arm again with Dur " + next + " (was " + dur + ")");
-        dur = next;
+        log("count-down: \"02\" — the unit did not latch; re-arm (vendor recipe, Dur " + dur + "), try " + durTries);
         dropQueued(T_PROG);
         push(WiProto.run(false), T_PROG);
-        sendArmBlock();                                 // v1.43: double-arm here too (tick sends arm 2 + "25")
+        sendArmBlock();                                 // tick() sends the second arm + the keep-alive + "25"
         wi = WI_ARM;
         armAt = now;
+        lastKa = now;
         wiAt = now;
         wiGo = false;
         countCode = -1;
@@ -787,6 +815,83 @@ final class Session {
         stopUnit();
         sent = null;
         noStart = true;
+    }
+
+    // ---------------------------------------------------------------- v1.47: the zero-current program-shape self-test
+    /** On link, the orchestrator arms a few program shapes here (no output on the body) to learn which the unit runs. */
+    boolean selfTest;
+    /** The verdict for the shape now armed: −1 pending, 0 silent, 1 ran ("01"), ≥ 2 refused with that code. */
+    private int selfVerdict = -1;
+    /** The training's live program, kept while the self-test borrows {@link #cur}, put back in {@link #endSelfTest}. */
+    private Program savedCur;
+    private boolean savedCurSet;
+
+    boolean selfTesting() {
+        return selfTest;
+    }
+
+    /**
+     * Arm ONE program shape at zero current with the vendor's exact double-arm recipe (as a real start, but strengths
+     * stay 0 so nothing goes to the body), and read the unit's first answer as the verdict. The state stays IDLE — no
+     * clock, no training. {@link #tick} resolves the verdict; the orchestrator takes it and arms the next shape.
+     */
+    void selfTestShape(Program shape, long now) {
+        if (!selfTest) {                             // entering the self-test: remember the training's live program
+            savedCur = cur;
+            savedCurSet = true;
+        }
+        selfTest = true;
+        selfVerdict = -1;
+        // Only {@link #cur} is borrowed for the arm (program()/rest() read it). The training's program ({@link #prog}),
+        // strength and zones ({@link #ch}) are left untouched — nothing of the trainer's setup is lost. No output ever
+        // reaches the body: the self-test only ever sends zero currents (the arm's {@link WiProto#zero}); it never
+        // calls levels(), because the state stays IDLE (no training, no clock).
+        cur = shape;
+        dur = DUR_VENDOR;
+        sendArmBlock();
+        wi = WI_ARM;
+        wiGo = false;
+        armAt = now;
+        lastKa = now;
+        wiAt = now;
+        countCode = -1;
+        durTries = 0;
+        rearm = false;
+        autoRearms = 0;
+    }
+
+    /** A shape is resolved: stop the unit (zero current), back to idle; the verdict waits for the orchestrator. */
+    private void selfTestStop() {
+        dropQueued(T_PROG);
+        push(WiProto.run(false), T_PLAIN);
+        push(WiProto.zero(), T_PLAIN);
+        wi = WI_IDLE;
+        wiGo = false;
+        sent = null;
+    }
+
+    /** The resolved verdict (−1 while the shape is still being tried); taken once, then back to pending. */
+    int takeSelfTestVerdict() {
+        int v = selfVerdict;
+        if (v >= 0) selfVerdict = -1;
+        return v;
+    }
+
+    /** End the self-test (all shapes done, or a ▶ tap took over) — leave the unit stopped. */
+    void endSelfTest() {
+        selfTest = false;
+        selfVerdict = -1;
+        if (savedCurSet) {                           // put the training's program back
+            cur = savedCur;
+            savedCur = null;
+            savedCurSet = false;
+        }
+        dropQueued(T_PROG);
+        push(WiProto.run(false), T_PLAIN);
+        push(WiProto.zero(), T_PLAIN);
+        wi = WI_IDLE;
+        wiGo = false;
+        sent = null;
     }
 
     private void unitHalted(String why) {

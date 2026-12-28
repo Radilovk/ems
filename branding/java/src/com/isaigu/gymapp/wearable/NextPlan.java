@@ -116,6 +116,7 @@ public final class NextPlan {
                     s.ch[i] = r.ch[i].get(last);
                 }
             }
+            DayAdapt.clean(r.userId, s);                 // the day's easing (DayScreen) is not for the next time
             s.work = s.planS;
             // A massage alone (passive procedure, e.g. after a manual training): the working settings stay.
             boolean passive = r.mainType < 0 && (r.modes & (1 << SessionRecorder.TYPE_MASSAGE)) != 0;

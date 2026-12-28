@@ -483,6 +483,65 @@ command-prefixed form. All on `77645cb2` only, zero current; firmware char and t
 written. Still a guess, not a known key — if the unlock is a signed/per-device token none open it. New helpers
 `Probe.le/be(value,width)`. Tests unchanged (ProbeTest 20, dynamic candidate count).
 
+## v1.47 — the automatic zero-current shape self-test (owner, 2026-12-28)
+Report #63 (1.46) was **again** a 7 Hz / 20 s-work program refused with `02` — the trainer kept launching low-Hz
+programs and never the vendor-proven 80 Hz / 4 s, so we still could not isolate WHICH part of the shape the unit
+rejects (the low frequency, the long work phase, or their combination). The owner's call: don't depend on the trainer —
+the app should test the unit itself.
+- **What it does.** On the **first link** to a unit (and once after each app update — prefs `selftest_<mac>` = the app
+  `versionCode` that last ran it), the app automatically drives the unit through four program shapes and records
+  whether it ran (`01`) or refused (`02`) each, then logs the 2×2 + a one-line cause and **sends the report by itself**.
+  The trainer only sees a note ("Автоматична проверка на модула… не пипай ~20 с"); a `▶` tap cancels it and starts the
+  training at once.
+- **Zero current, always.** Each shape is armed with the vendor's **exact double-arm recipe** (so `02` means the shape,
+  not the start sequence), but **no `levels()` is ever sent** — the only currents written are `WiProto.zero()`. The
+  state stays `IDLE` (no clock, no training); the trainer's program, strength and zones are left untouched.
+- **The 2×2 (rest held constant at 5 Hz / 100 %, only the program bytes change):** `80 Hz · 4 s` (vendor control),
+  `80 Hz · 20 s`, `7 Hz · 4 s`, `7 Hz · 20 s` (Кардио). From which ran, `SelfTest.conclusion()` names the cause: the long
+  work phase, the low frequency, their combination, or — if even the vendor shape is refused — the connection / unit.
+- **Code.** `SelfTest.java` (orchestrator: the shape list, the 2×2 verdict, the summary) drives `Session`'s real start
+  machinery via `Session.selfTestShape()` / `takeSelfTestVerdict()` / `endSelfTest()`; `MainActivity` arms it on link
+  (idle, run-notifications on), ticks it, and on done logs the summary + `autoReport("shape self-test")`.
+- Tests: `wiems/app/test/run.sh` 94 + 92 + 65 + 20 green (`UnitSim` test 12: a shape-limited sim unit — the self-test
+  isolates the long work phase, and separately the low frequency; output stays at 0; no fault).
+- **Not verified on the unit yet** — awaiting the next field report (#64), which will carry the 2×2 and the cause.
+
+## v1.46 — "02" is not a counter: drop the minutes-quota story and the Dur ladder (owner, 2026-12-23)
+v1.45 added the vendor's `currents=0` keep-alive (good — the protocol mirror), but it kept telling the user the unit's
+**minutes counter** had hit its limit and kept running the Dur ladder (41 → 25 → 1 → 0). The owner's own **Apple
+sysdiagnose** of the vendor app starting this unit (decoded with `wiems/pklg_att.py`) settles it: the vendor **never
+writes** a quota characteristic (`7764a25c`, `77645cb2` untouched), the counter `7764d000` stays **frozen** the whole
+session and the unit runs (184× `01`). So `02` is **not** a minutes/counter limit and there is **no activation packet** —
+the v1.25–1.42 quota saga chased a wall that is not there. Fix (on top of v1.45's keep-alive):
+- `Session.start()` always uses the vendor's Dur (41); the "tight → smaller Dur" path is gone, so a stale
+  `quota tight · Dur 25` in a field tablet's prefs no longer arms a non-vendor program.
+- On `02`, `retryDur` re-arms with the vendor's **own recipe (same Dur 41), up to `RELATCH_TRIES` (2)** times, never a
+  shrunk Dur; if it still refuses, an **honest** no-start card ("модулът не прие старта (код 2) … това НЕ е лимит на
+  минути"), and the retired probe is **not** re-armed from it.
+- `Quota` / `Probe` stay (still unit-tested) but the live start path no longer drives the ladder, the segments or the
+  key probe.
+- Tests: `wiems/app/test/run.sh` 94 + 86 + 65 + 20 green (`UnitSim` 5c/5g rewritten, 5d/5e/5j retired).
+- **Verified on the unit (report #62, 2026-12-23):** 1.46 ran on the Lenovo — the honest card showed (no "брояч" claim),
+  the two re-arms stayed at Dur 41 (no ladder). The residual `02` is now pinned to the **program shape**: the refused
+  start was the **Кардио** mode (`29 07 14 0a` = 7 Hz, 20 s work), while every vendor-confirmed start on this unit is
+  84–92 Hz / 4 s work (`wiems/PROTOCOL.md` "Report #62"). The unit accepts every arm write and refuses only the run, so
+  it is a unit-side limit on low-Hz / long-work programs, not an app bug. Next test: run **Мускули** (80 Hz) on the
+  tablet — if it starts, the Кардио shape is the cause; then narrow (7 Hz vs 20 s work) with a vendor capture before
+  touching the Кардио table (evidence-first).
+
+## v1.45 — currents=0 keep-alive through arm + count-down (owner's capture finding, 2026-12-23)
+Reports 52–61 (on-terrain Lenovo TB-8505F) showed 1.44 running many sessions, then refusing every start with "02"
+again — and the app still mislabelling it "броячът на минути". The owner decoded a fresh iPad sysdiagnose (28–29.11)
+with `pklg_att.py` and found the real difference: **the vendor keeps writing a zero-current frame (`966e06c6`
+/ 0x002e) roughly every 0.5 s through the arm phase and the count-down; our app went silent after the arm block, so
+the unit aborted the start.** (The quota reading is a red herring: the vendor runs with the `7764d000` counter
+frozen and never writes the "quota" characteristics.) Fix: `Session.tick` now sends `WiProto.zero()` every
+`KEEPALIVE_MS` = 500 ms while `wi` is WI_ARM or WI_COUNT — but only when the queue is idle (`out.isEmpty()
+&& !inflight`), so it never disturbs the arm / "25" writes. Zero current throughout — no output on the body. Honest
+caveat kept in the trace/commit: on the two starts in the capture Claude decoded, the count-down had ~4 s quiet gaps
+yet still ran, so this is the best lead from the owner's analysis, confirmed by the on-terrain Android, not proven
+from Claude's own read. Tests updated for the extra keep-alive zero (AppTest), green (94+97+65+20).
+
 ## v1.44 — retire the quota probe (it was the phantom second start) (owner, 2026-11-28)
 After 1.43 the unit started, but the owner heard it "start twice": a ready-beep + a start the moment the training
 screen opened (no impulses), then a second start on ▶ where the strengths work. Cause: the unit is still marked

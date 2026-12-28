@@ -228,14 +228,15 @@ public class DwModelTest {
         eq("motor: the last level and a step more", 43, DwModel.startLevel(40, DwModel.LIFT));
         eq("not motor: the last level", 40, DwModel.startLevel(40, DwModel.WAVE));
         // no drop between the phases: carried over by the felt strength, a little higher, never > +25 %
-        eq("firm 40 → lift", 37, DwModel.carry(40, DwModel.FIRM, DwModel.LIFT));
-        eq("lift 40 → firm", 48, DwModel.carry(40, DwModel.LIFT, DwModel.FIRM));
-        eq("wake 30 → firm", 36, DwModel.carry(30, DwModel.WAKE, DwModel.FIRM));
-        eq("lift 40 → wave", 44, DwModel.carry(40, DwModel.LIFT, DwModel.WAVE));
-        eq("lift 40 → calm", 42, DwModel.carry(40, DwModel.LIFT, DwModel.CALM));
-        eq("none carried from 0", 0, DwModel.carry(0, DwModel.LIFT, DwModel.FIRM));
+        // carried by felt strength (1.1.689) + habituation for motor kinds (1.1.687)
+        eq("firm 40 → lift: felt × 1.05", Math.round(40 * DwModel.eq(DwModel.LIFT) / DwModel.eq(DwModel.FIRM) * 1.05f),
+                DwModel.carry(40, DwModel.FIRM, DwModel.LIFT, 0, 0));
+        eq("lift 40 → calm: felt, no habituation (sensory)", Math.round(40 * DwModel.eq(DwModel.CALM) / DwModel.eq(DwModel.LIFT)),
+                DwModel.carry(40, DwModel.LIFT, DwModel.CALM, 0, 0));
+        eq("wake 30 → firm: up", true, DwModel.carry(30, DwModel.WAKE, DwModel.FIRM, 0, 0) > 30);
         for (int f = 0; f < DwModel.KINDS; f++) for (int t2 = 0; t2 < DwModel.KINDS; t2++)
-            eq("carry cap " + f + "→" + t2, true, DwModel.carry(80, f, t2) <= 99 && DwModel.carry(40, f, t2) <= 50);
+            eq("carry cap " + f + "→" + t2, true, DwModel.carry(80, f, t2, 0, 0) <= 99
+                    && DwModel.carry(40, f, t2, 0, 0) <= 56);
         eq("start never below default", DwModel.kind(DwModel.WAVE).level,
                 DwModel.startLevel(2, DwModel.WAVE));
         eq("step fine low", 11, DwModel.step(10, 1));

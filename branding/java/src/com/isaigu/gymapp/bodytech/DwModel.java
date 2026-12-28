@@ -514,7 +514,7 @@ public final class DwModel {
                             + "по-силен корем), вълна за подуването и тежестта в краката. Силата се вдига бавно, "
                             + "първите сесии — по-ниско.",
                     "Електростимулация + упражнения прибират диастазата повече от упражненията сами (рандомизирани "
-                            + "проучвания след раждане, 8 седмици). Тазовото дъно не се стимулира пряко от костюма — "
+                            + "проучвания след раждане, 8 седмици). Тазовото дъно не се стимулира пряко от устройството — "
                             + "включва се заедно с корема и седалището и със съзнателното стягане; при изпускане на урина "
                             + "— и при специалист.",
                     ph(WAKE, 3), ph(HOLD, 5), ph(FIRM, 6), ph(QUICK, 3), ph(WAVE, 5), ph(CALM, 3)),
@@ -527,7 +527,7 @@ public final class DwModel {
                             + "кратки бързи стягания за рефлекса. Клиентът стяга „отдолу и навътре“ заедно с всеки "
                             + "импулс — на екрана се вижда кога (СТЕГНИ / ОТПУСНИ).",
                     "Тренировката на тазовото дъно е доказаната първа стъпка; електростимулацията помага повече, когато "
-                            + "клиентът стяга заедно с нея. Костюмът не стимулира тазовото дъно пряко — то се включва "
+                            + "клиентът стяга заедно с нея. Устройството не стимулира тазовото дъно пряко — то се включва "
                             + "заедно с корема (ко-активация) и със съзнателното стягане.",
                     ph(WAKE, 2), ph(HOLD, 6), ph(QUICK, 4), ph(HOLD, 4), ph(QUICK, 2), ph(CALM, 2)),
             new Program("flat", "Стегнат корем", "Flat",
@@ -813,26 +813,62 @@ public final class DwModel {
         return v < def ? def : (v > MAX_LEVEL ? MAX_LEVEL : v);
     }
 
-    /**
-     * How strong a kind feels at the same %, the hardest (LIFT: 50 Hz × 4 ms of 1 kHz) = 1: the % that feels like it is
-     * level / EQUIV. Shorter bursts carry less charge (2 ms: FIRM, QUICK — Ward: less torque, more comfort), fewer bursts
-     * a second less summation (WAVE 30, HOLD 20); twitch kinds (WAKE, PUMP, MICRO) are taps, not a held contraction —
-     * felt alike per pulse; the calm (4 kHz, 125 µs) stays at the same % and so is softer by itself (sub-motor).
+    // ------------------------------------------------------------------ the strength from phase to phase
+
+    /*
+     * Owner (1.1.689): once the client's strength is set in the first phase, the next phases must feel right without
+     * + / − — before, each new kind started at its own first level (6–8 %) and the strength fell far down. The level
+     * is carried: the client's felt strength stays, the % changes by how strongly each kind is felt per % —
+     *   burst length (strength–duration of the kHz burst, Lapicque, effective chronaxie 1.5 ms: a 4 ms burst needs
+     *   ~21 % less current than a 2 ms one for the same effect; Ward: 1 kHz, 2–4 ms bursts),
+     *   carrier (4 kHz needs ~1.9× the current of 1 kHz for the same motor effect; Ward & Robertson),
+     *   burst rate (single twitches at 2–8 Hz feel lighter than a fused 50 Hz contraction at the same current,
+     *   temporal summation: (50 / Hz)^0.12),
+     *   hold (a long hold builds up: (4 s / ON)^0.1),
+     *   and the kind's role — how strong it is meant to feel next to «Стягане» (light warm-up, strong lift,
+     *   sub-motor calm).
+     * The client's own ratios win once known: a kind the client set before is carried by the client's remembered
+     * levels (today's level × theirs), so a correction made once is never needed again.
      */
-    public static final float[] EQUIV = {1f, 0.87f, 1f, 0.95f, 1f, 1f, 0.95f, 0.87f, 1f};
-    /** The receptors got used to the current during the last phase: the next one starts a little higher. */
+    static final float CHRONAXIE_MS = 1.5f;
+    /** How strong each kind is meant to feel next to «Стягане» (in multiples of the client's threshold). */
+    static final float[] ROLE = {0.85f, 1.00f, 1.05f, 0.97f, 0.92f, 0.90f, 0.95f, 0.95f, 0.47f};
+    /** A carried level never jumps up more than this from the phase before (the soft start does the rest). */
+    static final float CARRY_UP_MAX = 1.4f;
+    /**
+     * The receptors got used to the current in the phase before (owner, 1.1.687 — real test: the strength must not
+     * fall, rather rise where the physiology says so): a motor phase starts 5 % above the felt strength carried.
+     */
     public static final float HABITUATION = 1.05f;
 
+    /** The level % a kind needs for the client's felt strength, «Стягане» = 1. */
+    public static float eq(int kind) {
+        Kind k = kind(kind);
+        float burst = (1f + CHRONAXIE_MS / k.burstMs) / (1f + CHRONAXIE_MS / 2f);
+        float carrier = (float) Math.pow(k.carrier / 1000.0, 0.46);
+        float rate = (float) Math.pow(50.0 / k.burstHz, 0.12);
+        float hold = k.mode == STEADY || k.onS <= 0 ? 1f : (float) Math.pow(4.0 / k.onS, 0.1);
+        return burst * carrier * rate * hold * ROLE[k.id];
+    }
+
     /**
-     * The level the next phase starts at, carried over from the one before (owner, 1.1.687: no drop between the phases):
-     * the felt strength of the last level, converted to the new kind, plus the habituation. Never more than a quarter
-     * above the last level (a safe step; the 2.5 s soft start rides on every phase change).
+     * The level the next phase starts at, from the phase before: its level (as the client has it now), its kind, the
+     * next kind, and the client's remembered levels of both (0 = none).
      */
-    public static int carry(int lastLevel, int fromKind, int toKind) {
-        if (lastLevel <= 0) return 0;
-        float v = lastLevel * EQUIV[kind(fromKind).id] / EQUIV[kind(toKind).id] * HABITUATION;
-        int c = Math.round(Math.min(v, lastLevel * 1.25f));
-        return c > MAX_LEVEL ? MAX_LEVEL : c;
+    public static int carry(int prevLevel, int from, int to, int remFrom, int remTo) {
+        int def = kind(to).level;
+        if (prevLevel <= 0) return startLevel(remTo, to);
+        float model = eq(to) / eq(from);
+        float r = model;
+        if (remFrom > 0 && remTo > 0) {
+            float own = remTo / (float) remFrom;            // the client's own ratio, within reason
+            r = Math.max(model * 0.6f, Math.min(model * 1.6f, own));
+        }
+        if (kind(to).motor()) r *= HABITUATION;
+        int v = Math.round(prevLevel * r);
+        if (remTo > 0 && remFrom <= 0) v = Math.max(v, startLevel(remTo, to));
+        v = Math.min(v, Math.round(prevLevel * CARRY_UP_MAX));
+        return v < def ? def : (v > MAX_LEVEL ? MAX_LEVEL : v);
     }
 
     /** A + / − step for a level: fine low, coarser high. */

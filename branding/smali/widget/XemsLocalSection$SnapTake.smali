@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 297
+    .line 299
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 298
+    .line 300
     iput-object p1, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$SnapTake;->a:Landroid/app/Activity;
 
-    .line 299
+    .line 301
     return-void
 .end method
 
@@ -42,11 +42,11 @@
     .registers 3
 
     .prologue
-    .line 303
+    .line 305
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$SnapTake;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/isaigu/gymapp/widget/XemsSnapshot;->pick(Landroid/app/Activity;)V
 
-    .line 304
+    .line 306
     return-void
 .end method

@@ -35,34 +35,34 @@
     .registers 3
 
     .prologue
-    .line 417
+    .line 418
     packed-switch p1, :pswitch_data_10
 
-    .line 425
+    .line 426
     iget-object v0, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->programDataBean:Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
     :goto_5
     return-object v0
 
-    .line 419
+    .line 420
     :pswitch_6
     iget-object v0, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->muscleTrainingProgramDataBean:Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
     goto :goto_5
 
-    .line 421
+    .line 422
     :pswitch_9
     iget-object v0, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->aerobicTrainingProgramDataBean:Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
     goto :goto_5
 
-    .line 423
+    .line 424
     :pswitch_c
     iget-object v0, p0, Lcom/isaigu/gymapp/bean/TrainProgram;->massageModeProgramDataBean:Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
     goto :goto_5
 
-    .line 417
+    .line 418
     nop
 
     :pswitch_data_10
@@ -81,16 +81,16 @@
 
     const/4 v1, 0x0
 
-    .line 399
+    .line 400
     move v3, v1
 
     move v4, v1
 
-    .line 400
+    .line 401
     :goto_5
     if-ge v3, v2, :cond_15
 
-    .line 401
+    .line 402
     iget-object v0, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->ch:[I
 
     aget v0, v0, v3
@@ -102,7 +102,7 @@
     :goto_e
     or-int/2addr v4, v0
 
-    .line 400
+    .line 401
     add-int/lit8 v0, v3, 0x1
 
     move v3, v0
@@ -112,26 +112,26 @@
     :cond_13
     move v0, v1
 
-    .line 401
+    .line 402
     goto :goto_e
 
-    .line 403
+    .line 404
     :cond_15
     if-eqz v4, :cond_5a
 
-    .line 404
+    .line 405
     iget-object v0, p0, Lcom/isaigu/gymapp/bean/ProgramDataBean;->strenthBean:Lcom/isaigu/gymapp/bean/PartStrenthBean;
 
     if-nez v0, :cond_22
 
-    .line 405
+    .line 406
     new-instance v0, Lcom/isaigu/gymapp/bean/PartStrenthBean;
 
     invoke-direct {v0}, Lcom/isaigu/gymapp/bean/PartStrenthBean;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bean/ProgramDataBean;->strenthBean:Lcom/isaigu/gymapp/bean/PartStrenthBean;
 
-    .line 407
+    .line 408
     :cond_22
     iget-object v0, p0, Lcom/isaigu/gymapp/bean/ProgramDataBean;->strenthBean:Lcom/isaigu/gymapp/bean/PartStrenthBean;
 
@@ -149,7 +149,7 @@
 
     move-result v0
 
-    .line 408
+    .line 409
     :goto_31
     iget-object v3, p0, Lcom/isaigu/gymapp/bean/ProgramDataBean;->strenthBean:Lcom/isaigu/gymapp/bean/PartStrenthBean;
 
@@ -168,11 +168,11 @@
     :goto_3f
     move v3, v1
 
-    .line 409
+    .line 410
     :goto_40
     if-ge v3, v2, :cond_56
 
-    .line 410
+    .line 411
     iget-object v4, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->ch:[I
 
     aget v4, v4, v3
@@ -185,7 +185,7 @@
 
     aput v4, v0, v3
 
-    .line 409
+    .line 410
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_40
@@ -193,22 +193,22 @@
     :cond_51
     move v0, v2
 
-    .line 407
+    .line 408
     goto :goto_31
 
-    .line 408
+    .line 409
     :cond_53
     new-array v0, v0, [I
 
     goto :goto_3f
 
-    .line 412
+    .line 413
     :cond_56
     iget-object v1, p0, Lcom/isaigu/gymapp/bean/ProgramDataBean;->strenthBean:Lcom/isaigu/gymapp/bean/PartStrenthBean;
 
     iput-object v0, v1, Lcom/isaigu/gymapp/bean/PartStrenthBean;->buwei:[I
 
-    .line 414
+    .line 415
     :cond_5a
     return-void
 .end method
@@ -217,7 +217,7 @@
     .registers 3
 
     .prologue
-    .line 284
+    .line 285
     if-ge p0, p1, :cond_3
 
     :goto_2
@@ -240,7 +240,7 @@
     .registers 3
 
     .prologue
-    .line 275
+    .line 276
     const-string v0, "abs"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -257,11 +257,11 @@
 
     move-result-object v0
 
-    .line 280
+    .line 281
     :goto_10
     return-object v0
 
-    .line 276
+    .line 277
     :cond_11
     const-string v0, "glutes"
 
@@ -281,7 +281,7 @@
 
     goto :goto_10
 
-    .line 277
+    .line 278
     :cond_22
     const-string v0, "legs"
 
@@ -301,7 +301,7 @@
 
     goto :goto_10
 
-    .line 278
+    .line 279
     :cond_33
     const-string v0, "arms"
 
@@ -321,7 +321,7 @@
 
     goto :goto_10
 
-    .line 279
+    .line 280
     :cond_44
     const-string v0, "back"
 
@@ -341,7 +341,7 @@
 
     goto :goto_10
 
-    .line 280
+    .line 281
     :cond_55
     const-string v0, "\u0433\u044a\u0440\u0434\u0438"
 
@@ -358,12 +358,12 @@
     .registers 6
 
     .prologue
-    .line 208
+    .line 209
     new-instance v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;
 
     invoke-direct {v1}, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;-><init>()V
 
-    .line 209
+    .line 210
     const-string v0, "t"
 
     invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;)J
@@ -372,7 +372,7 @@
 
     iput-wide v2, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->t:J
 
-    .line 210
+    .line 211
     const-string v0, "program"
 
     const-string v2, ""
@@ -383,7 +383,7 @@
 
     iput-object v0, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->program:Ljava/lang/String;
 
-    .line 211
+    .line 212
     const-string v0, "type"
 
     invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
@@ -392,7 +392,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->type:I
 
-    .line 212
+    .line 213
     const-string v0, "st"
 
     invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
@@ -401,7 +401,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->st:I
 
-    .line 213
+    .line 214
     const-string v0, "hz"
 
     invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
@@ -410,7 +410,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->hz:I
 
-    .line 214
+    .line 215
     const-string v0, "pw"
 
     invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
@@ -419,7 +419,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->pw:I
 
-    .line 215
+    .line 216
     const-string v0, "on"
 
     invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
@@ -428,7 +428,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->on:I
 
-    .line 216
+    .line 217
     const-string v0, "off"
 
     invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
@@ -437,7 +437,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->off:I
 
-    .line 217
+    .line 218
     const-string v0, "ps"
 
     invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
@@ -446,7 +446,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->ps:I
 
-    .line 218
+    .line 219
     const-string v0, "phz"
 
     invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
@@ -455,7 +455,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->phz:I
 
-    .line 219
+    .line 220
     const-string v0, "ap"
 
     invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
@@ -464,7 +464,7 @@
 
     iput-boolean v0, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->ap:Z
 
-    .line 220
+    .line 221
     const-string v0, "work"
 
     invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
@@ -473,7 +473,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->work:I
 
-    .line 221
+    .line 222
     const-string v0, "activeS"
 
     invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
@@ -482,7 +482,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->activeS:I
 
-    .line 222
+    .line 223
     const-string v0, "planS"
 
     invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
@@ -491,7 +491,7 @@
 
     iput v0, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->planS:I
 
-    .line 223
+    .line 224
     const-string v0, "assisted"
 
     invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
@@ -500,14 +500,14 @@
 
     iput-boolean v0, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->assisted:Z
 
-    .line 224
+    .line 225
     const-string v0, "ch"
 
     invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object v2
 
-    .line 225
+    .line 226
     const/4 v0, 0x0
 
     :goto_86
@@ -523,7 +523,7 @@
 
     if-ge v0, v3, :cond_9d
 
-    .line 226
+    .line 227
     iget-object v3, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->ch:[I
 
     invoke-virtual {v2, v0}, Lorg/json/JSONArray;->optInt(I)I
@@ -532,12 +532,12 @@
 
     aput v4, v3, v0
 
-    .line 225
+    .line 226
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_86
 
-    .line 228
+    .line 229
     :cond_9d
     return-object v1
 .end method
@@ -557,12 +557,12 @@
     .end annotation
 
     .prologue
-    .line 294
+    .line 295
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 295
+    .line 296
     if-eqz p0, :cond_d
 
     const-wide/16 v2, 0x0
@@ -571,12 +571,12 @@
 
     if-gez v1, :cond_e
 
-    .line 308
+    .line 309
     :cond_d
     :goto_d
     return-object v0
 
-    .line 299
+    .line 300
     :cond_e
     :try_start_e
     new-instance v2, Lorg/json/JSONArray;
@@ -587,7 +587,7 @@
 
     invoke-direct {v2, v1}, Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V
 
-    .line 300
+    .line 301
     const/4 v1, 0x0
 
     :goto_18
@@ -597,12 +597,12 @@
 
     if-ge v1, v3, :cond_d
 
-    .line 301
+    .line 302
     invoke-virtual {v2, v1}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v3
 
-    .line 302
+    .line 303
     if-eqz v3, :cond_31
 
     const-string v4, "activeS"
@@ -615,18 +615,18 @@
 
     if-lt v4, v5, :cond_31
 
-    .line 303
+    .line 304
     invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
     :try_end_31
     .catch Ljava/lang/Throwable; {:try_start_e .. :try_end_31} :catch_34
 
-    .line 300
+    .line 301
     :cond_31
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_18
 
-    .line 306
+    .line 307
     :catch_34
     move-exception v1
 
@@ -637,10 +637,10 @@
     .registers 5
 
     .prologue
-    .line 144
+    .line 145
     const/4 v0, -0x1
 
-    .line 145
+    .line 146
     iget-object v1, p0, Lcom/isaigu/gymapp/wearable/SessionRec;->run:Lcom/isaigu/gymapp/wearable/SessionInts;
 
     invoke-virtual {v1}, Lcom/isaigu/gymapp/wearable/SessionInts;->size()I
@@ -652,7 +652,7 @@
     :goto_9
     if-ltz v1, :cond_2b
 
-    .line 146
+    .line 147
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/SessionRec;->run:Lcom/isaigu/gymapp/wearable/SessionInts;
 
     invoke-virtual {v2, v1}, Lcom/isaigu/gymapp/wearable/SessionInts;->get(I)I
@@ -663,7 +663,7 @@
 
     if-ne v2, v3, :cond_28
 
-    .line 147
+    .line 148
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/SessionRec;->pv:Lcom/isaigu/gymapp/wearable/SessionInts;
 
     invoke-virtual {v2}, Lcom/isaigu/gymapp/wearable/SessionInts;->size()I
@@ -680,18 +680,18 @@
 
     if-nez v2, :cond_25
 
-    .line 155
+    .line 156
     :cond_24
     :goto_24
     return v1
 
-    .line 150
+    .line 151
     :cond_25
     if-gez v0, :cond_28
 
     move v0, v1
 
-    .line 145
+    .line 146
     :cond_28
     add-int/lit8 v1, v1, -0x1
 
@@ -700,7 +700,7 @@
     :cond_2b
     move v1, v0
 
-    .line 155
+    .line 156
     goto :goto_24
 .end method
 
@@ -708,23 +708,23 @@
     .registers 7
 
     .prologue
-    .line 431
+    .line 432
     if-nez p0, :cond_5
 
-    .line 432
+    .line 433
     const-string v0, ""
 
-    .line 442
+    .line 443
     :goto_4
     return-object v0
 
-    .line 434
+    .line 435
     :cond_5
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 435
+    .line 436
     const-string v1, "\u0441\u0438\u043b\u0430 "
 
     const-string v2, "strength "
@@ -741,12 +741,12 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    .line 436
+    .line 437
     iget v1, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->hz:I
 
     if-lez v1, :cond_30
 
-    .line 437
+    .line 438
     const-string v1, " \u00b7 "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -763,13 +763,13 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 439
+    .line 440
     :cond_30
     iget v1, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->work:I
 
     if-lez v1, :cond_53
 
-    .line 440
+    .line 441
     const-string v1, " \u00b7 "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -802,7 +802,7 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 442
+    .line 443
     :cond_53
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -817,7 +817,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 175
+    .line 176
     :try_start_1
     const-string v1, "xems_next_plan"
 
@@ -851,7 +851,7 @@
 
     move-result-object v1
 
-    .line 176
+    .line 177
     if-eqz v1, :cond_2b
 
     new-instance v2, Lorg/json/JSONObject;
@@ -864,12 +864,12 @@
 
     move-result-object v0
 
-    .line 178
+    .line 179
     :cond_2b
     :goto_2b
     return-object v0
 
-    .line 177
+    .line 178
     :catch_2c
     move-exception v1
 
@@ -891,7 +891,7 @@
     .end annotation
 
     .prologue
-    .line 289
+    .line 290
     invoke-static {p0, p1, p2}, Lcom/isaigu/gymapp/wearable/NextPlan;->history(Landroid/content/Context;J)Ljava/util/List;
 
     move-result-object v0
@@ -903,7 +903,7 @@
     .registers 4
 
     .prologue
-    .line 394
+    .line 395
     iget-object v0, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->program:Ljava/lang/String;
 
     if-eqz v0, :cond_1a
@@ -954,12 +954,12 @@
 
     const/4 v6, 0x0
 
-    .line 266
+    .line 267
     if-eqz p0, :cond_8
 
     if-nez p1, :cond_17
 
-    .line 267
+    .line 268
     :cond_8
     new-array v0, v4, [Ljava/lang/String;
 
@@ -975,11 +975,11 @@
 
     aput-object v1, v0, v8
 
-    .line 271
+    .line 272
     :goto_16
     return-object v0
 
-    .line 269
+    .line 270
     :cond_17
     const-string v0, "xems_user_profiles"
 
@@ -987,7 +987,7 @@
 
     move-result-object v1
 
-    .line 270
+    .line 271
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1022,7 +1022,7 @@
 
     move-result-object v2
 
-    .line 271
+    .line 272
     new-array v0, v4, [Ljava/lang/String;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1100,14 +1100,14 @@
 
     const/4 v2, 0x0
 
-    .line 316
-    .line 318
+    .line 317
+    .line 319
     :try_start_5
     invoke-static {}, Lcom/isaigu/gymapp/mgr/DataMgr;->getInstance()Lcom/isaigu/gymapp/mgr/DataMgr;
 
     move-result-object v4
 
-    .line 319
+    .line 320
     if-eqz v4, :cond_103
 
     if-eqz p0, :cond_103
@@ -1124,7 +1124,7 @@
 
     if-lez v0, :cond_103
 
-    .line 320
+    .line 321
     iget-object v0, p0, Lcom/isaigu/gymapp/bean/TrainUser;->trainName:Ljava/lang/String;
 
     invoke-virtual {v4, v0}, Lcom/isaigu/gymapp/mgr/DataMgr;->getProgramData(Ljava/lang/String;)Lcom/isaigu/gymapp/bean/TrainProgram;
@@ -1133,7 +1133,7 @@
 
     move-result-object v0
 
-    .line 322
+    .line 323
     :goto_1f
     if-nez v0, :cond_37
 
@@ -1154,7 +1154,7 @@
 
     if-nez v5, :cond_37
 
-    .line 323
+    .line 324
     iget-object v5, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->program:Ljava/lang/String;
 
     invoke-virtual {v4, v5}, Lcom/isaigu/gymapp/mgr/DataMgr;->getProgramData(Ljava/lang/String;)Lcom/isaigu/gymapp/bean/TrainProgram;
@@ -1163,32 +1163,32 @@
 
     move-result-object v0
 
-    .line 327
+    .line 328
     :cond_37
     :goto_37
     if-nez v0, :cond_100
 
     if-eqz p2, :cond_100
 
-    .line 328
+    .line 329
     invoke-virtual {p2}, Lcom/isaigu/gymapp/train/model/TrainItem;->getTrainProgram()Lcom/isaigu/gymapp/bean/TrainProgram;
 
     move-result-object v0
 
     move-object v4, v0
 
-    .line 330
+    .line 331
     :goto_40
     if-nez v4, :cond_44
 
     move-object v0, v3
 
-    .line 389
+    .line 390
     :cond_43
     :goto_43
     return-object v0
 
-    .line 333
+    .line 334
     :cond_44
     iget-object v0, v4, Lcom/isaigu/gymapp/bean/TrainProgram;->name:Ljava/lang/String;
 
@@ -1196,10 +1196,10 @@
 
     move-result-object v0
 
-    .line 334
+    .line 335
     if-eqz v0, :cond_88
 
-    .line 335
+    .line 336
     if-eqz p1, :cond_5a
 
     iget v1, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->type:I
@@ -1210,12 +1210,12 @@
 
     if-eqz v1, :cond_5a
 
-    .line 336
+    .line 337
     iget v1, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->type:I
 
     iput v1, v0, Lcom/isaigu/gymapp/bean/TrainProgram;->useType:I
 
-    .line 341
+    .line 342
     :cond_5a
     if-eqz p1, :cond_6c
 
@@ -1235,11 +1235,11 @@
 
     move-result-object v3
 
-    .line 342
+    .line 343
     :cond_6c
     if-eqz v3, :cond_43
 
-    .line 343
+    .line 344
     iget v1, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->st:I
 
     if-lez v1, :cond_7e
@@ -1248,7 +1248,7 @@
 
     if-gtz v1, :cond_7e
 
-    .line 344
+    .line 345
     iget v1, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->st:I
 
     invoke-static {v1, v2, v6}, Lcom/isaigu/gymapp/wearable/NextPlan;->clamp(III)I
@@ -1257,7 +1257,7 @@
 
     iput v1, v3, Lcom/isaigu/gymapp/bean/ProgramDataBean;->strenth:I
 
-    .line 346
+    .line 347
     :cond_7e
     invoke-static {v3}, Lcom/isaigu/gymapp/wearable/ClientPrograms;->any(Lcom/isaigu/gymapp/bean/ProgramDataBean;)Z
 
@@ -1265,12 +1265,12 @@
 
     if-nez v1, :cond_43
 
-    .line 347
+    .line 348
     invoke-static {v3, p1}, Lcom/isaigu/gymapp/wearable/NextPlan;->channels(Lcom/isaigu/gymapp/bean/ProgramDataBean;Lcom/isaigu/gymapp/wearable/NextPlan$Snap;)V
 
     goto :goto_43
 
-    .line 352
+    .line 353
     :cond_88
     invoke-static {v4}, Lcom/isaigu/gymapp/utils/BeanUtils;->cloneObject(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1278,12 +1278,12 @@
 
     check-cast v0, Lcom/isaigu/gymapp/bean/TrainProgram;
 
-    .line 353
+    .line 354
     if-eqz v0, :cond_43
 
     if-eqz p1, :cond_43
 
-    .line 356
+    .line 357
     iget v3, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->type:I
 
     invoke-static {v0, v3}, Lcom/isaigu/gymapp/wearable/NextPlan;->bean(Lcom/isaigu/gymapp/bean/TrainProgram;I)Lcom/isaigu/gymapp/bean/ProgramDataBean;
@@ -1292,26 +1292,26 @@
 
     if-eqz v3, :cond_9e
 
-    .line 357
+    .line 358
     iget v3, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->type:I
 
     iput v3, v0, Lcom/isaigu/gymapp/bean/TrainProgram;->useType:I
 
-    .line 359
+    .line 360
     :cond_9e
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bean/TrainProgram;->matchProgram()Lcom/isaigu/gymapp/bean/ProgramDataBean;
 
     move-result-object v3
 
-    .line 360
+    .line 361
     if-eqz v3, :cond_43
 
-    .line 363
+    .line 364
     iget v4, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->st:I
 
     if-lez v4, :cond_b0
 
-    .line 364
+    .line 365
     iget v4, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->st:I
 
     invoke-static {v4, v2, v6}, Lcom/isaigu/gymapp/wearable/NextPlan;->clamp(III)I
@@ -1320,62 +1320,62 @@
 
     iput v4, v3, Lcom/isaigu/gymapp/bean/ProgramDataBean;->strenth:I
 
-    .line 366
+    .line 367
     :cond_b0
     iget v4, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->hz:I
 
     if-lez v4, :cond_b8
 
-    .line 367
+    .line 368
     iget v4, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->hz:I
 
     iput v4, v3, Lcom/isaigu/gymapp/bean/ProgramDataBean;->hz:I
 
-    .line 369
+    .line 370
     :cond_b8
     iget v4, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->pw:I
 
     if-lez v4, :cond_c0
 
-    .line 370
+    .line 371
     iget v4, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->pw:I
 
     iput v4, v3, Lcom/isaigu/gymapp/bean/ProgramDataBean;->pulseWidth:I
 
-    .line 372
+    .line 373
     :cond_c0
     iget v4, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->on:I
 
     if-lez v4, :cond_c8
 
-    .line 373
+    .line 374
     iget v4, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->on:I
 
     iput v4, v3, Lcom/isaigu/gymapp/bean/ProgramDataBean;->pulseContinue:I
 
-    .line 375
+    .line 376
     :cond_c8
     iget v4, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->off:I
 
     if-lez v4, :cond_d0
 
-    .line 376
+    .line 377
     iget v4, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->off:I
 
     iput v4, v3, Lcom/isaigu/gymapp/bean/ProgramDataBean;->pulsePause:I
 
-    .line 378
+    .line 379
     :cond_d0
     iget v4, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->work:I
 
     if-lez v4, :cond_d8
 
-    .line 379
+    .line 380
     iget v4, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->work:I
 
     iput v4, v3, Lcom/isaigu/gymapp/bean/ProgramDataBean;->workLength:I
 
-    .line 381
+    .line 382
     :cond_d8
     iget-boolean v4, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->ap:Z
 
@@ -1388,28 +1388,28 @@
     :goto_e0
     iput-boolean v1, v3, Lcom/isaigu/gymapp/bean/ProgramDataBean;->activePause:Z
 
-    .line 382
+    .line 383
     iget v1, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->ps:I
 
     if-lez v1, :cond_ea
 
-    .line 383
+    .line 384
     iget v1, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->ps:I
 
     iput v1, v3, Lcom/isaigu/gymapp/bean/ProgramDataBean;->pauseStrenthPercent:I
 
-    .line 385
+    .line 386
     :cond_ea
     iget v1, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->phz:I
 
     if-lez v1, :cond_f2
 
-    .line 386
+    .line 387
     iget v1, p1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->phz:I
 
     iput v1, v3, Lcom/isaigu/gymapp/bean/ProgramDataBean;->pauseHz:I
 
-    .line 388
+    .line 389
     :cond_f2
     invoke-static {v3, p1}, Lcom/isaigu/gymapp/wearable/NextPlan;->channels(Lcom/isaigu/gymapp/bean/ProgramDataBean;Lcom/isaigu/gymapp/wearable/NextPlan$Snap;)V
 
@@ -1418,10 +1418,10 @@
     :cond_f7
     move v1, v2
 
-    .line 381
+    .line 382
     goto :goto_e0
 
-    .line 325
+    .line 326
     :catch_f9
     move-exception v0
 
@@ -1451,15 +1451,15 @@
     .prologue
     const/4 v8, 0x1
 
-    .line 243
+    .line 244
     new-instance v3, Lcom/isaigu/gymapp/wearable/NextPlan$Rec;
 
     invoke-direct {v3}, Lcom/isaigu/gymapp/wearable/NextPlan$Rec;-><init>()V
 
-    .line 244
+    .line 245
     iput-wide p4, v3, Lcom/isaigu/gymapp/wearable/NextPlan$Rec;->nextApptMs:J
 
-    .line 245
+    .line 246
     if-eqz p0, :cond_3b
 
     if-eqz p1, :cond_3b
@@ -1472,7 +1472,7 @@
 
     move-object v6, v0
 
-    .line 246
+    .line 247
     :goto_13
     if-eqz p1, :cond_3e
 
@@ -1483,12 +1483,12 @@
 
     move-result-object v7
 
-    .line 247
+    .line 248
     if-eqz v6, :cond_41
 
     iget-wide v0, v6, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->t:J
 
-    .line 248
+    .line 249
     :goto_1f
     const/4 v2, 0x0
 
@@ -1501,7 +1501,7 @@
 
     if-ge v2, v0, :cond_44
 
-    .line 249
+    .line 250
     invoke-interface {v7, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
@@ -1518,14 +1518,14 @@
 
     move-result-wide v4
 
-    .line 248
+    .line 249
     add-int/lit8 v0, v2, 0x1
 
     move v2, v0
 
     goto :goto_21
 
-    .line 245
+    .line 246
     :cond_3b
     const/4 v0, 0x0
 
@@ -1533,51 +1533,51 @@
 
     goto :goto_13
 
-    .line 246
+    .line 247
     :cond_3e
     const-wide/16 v0, -0x1
 
     goto :goto_17
 
-    .line 247
+    .line 248
     :cond_41
     const-wide/16 v0, 0x0
 
     goto :goto_1f
 
-    .line 251
+    .line 252
     :cond_44
     iput-wide v4, v3, Lcom/isaigu/gymapp/wearable/NextPlan$Rec;->lastMs:J
 
-    .line 252
+    .line 253
     if-nez v6, :cond_4c
 
-    .line 253
+    .line 254
     iput-boolean v8, v3, Lcom/isaigu/gymapp/wearable/NextPlan$Rec;->first:Z
 
     move-object v0, v3
 
-    .line 259
+    .line 260
     :goto_4b
     return-object v0
 
-    .line 256
+    .line 257
     :cond_4c
     iput-object v6, v3, Lcom/isaigu/gymapp/wearable/NextPlan$Rec;->last:Lcom/isaigu/gymapp/wearable/NextPlan$Snap;
 
-    .line 257
+    .line 258
     invoke-virtual {v6}, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->copy()Lcom/isaigu/gymapp/wearable/NextPlan$Snap;
 
     move-result-object v0
 
     iput-object v0, v3, Lcom/isaigu/gymapp/wearable/NextPlan$Rec;->next:Lcom/isaigu/gymapp/wearable/NextPlan$Snap;
 
-    .line 258
+    .line 259
     iput-boolean v8, v3, Lcom/isaigu/gymapp/wearable/NextPlan$Rec;->same:Z
 
     move-object v0, v3
 
-    .line 259
+    .line 260
     goto :goto_4b
 .end method
 
@@ -1602,7 +1602,7 @@
 
     if-ge v1, v3, :cond_f
 
-    .line 140
+    .line 141
     :cond_e
     :goto_e
     return-void
@@ -1834,39 +1834,44 @@
 
     .line 119
     :cond_bc
+    iget-wide v6, p1, Lcom/isaigu/gymapp/wearable/SessionRec;->userId:J
+
+    invoke-static {v6, v7, v1}, Lcom/isaigu/gymapp/wearable/DayAdapt;->clean(JLcom/isaigu/gymapp/wearable/NextPlan$Snap;)V
+
+    .line 120
     iget v3, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->planS:I
 
     iput v3, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->work:I
 
-    .line 121
+    .line 122
     iget v3, p1, Lcom/isaigu/gymapp/wearable/SessionRec;->mainType:I
 
-    if-gez v3, :cond_11b
+    if-gez v3, :cond_120
 
     iget v3, p1, Lcom/isaigu/gymapp/wearable/SessionRec;->modes:I
 
     and-int/lit8 v3, v3, 0x8
 
-    if-eqz v3, :cond_11b
-
-    .line 122
-    :goto_ca
-    if-eqz v0, :cond_11d
-
-    if-eqz v5, :cond_11d
+    if-eqz v3, :cond_120
 
     .line 123
+    :goto_cf
+    if-eqz v0, :cond_122
+
+    if-eqz v5, :cond_122
+
+    .line 124
     invoke-virtual {v5}, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->copy()Lcom/isaigu/gymapp/wearable/NextPlan$Snap;
 
     move-result-object v0
 
-    .line 124
+    .line 125
     iget-wide v2, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->t:J
 
     iput-wide v2, v0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->t:J
 
-    .line 136
-    :goto_d6
+    .line 137
+    :goto_db
     invoke-interface {v4}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v1
@@ -1904,16 +1909,16 @@
     move-result-object v0
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
-    :try_end_fe
-    .catch Ljava/lang/Throwable; {:try_start_f .. :try_end_fe} :catch_100
+    :try_end_103
+    .catch Ljava/lang/Throwable; {:try_start_f .. :try_end_103} :catch_105
 
     goto/16 :goto_e
 
-    .line 137
-    :catch_100
+    .line 138
+    :catch_105
     move-exception v0
 
-    .line 138
+    .line 139
     const-string v1, "next"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -1938,59 +1943,59 @@
 
     goto/16 :goto_e
 
-    :cond_11b
+    :cond_120
     move v0, v2
 
-    .line 121
-    goto :goto_ca
+    .line 122
+    goto :goto_cf
 
-    .line 126
-    :cond_11d
-    :try_start_11d
+    .line 127
+    :cond_122
+    :try_start_122
     iget-boolean v0, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->assisted:Z
 
-    if-eqz v0, :cond_13b
+    if-eqz v0, :cond_140
 
-    if-eqz v5, :cond_13b
+    if-eqz v5, :cond_140
 
-    .line 128
+    .line 129
     invoke-virtual {v5}, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->copy()Lcom/isaigu/gymapp/wearable/NextPlan$Snap;
 
     move-result-object v0
 
-    .line 129
+    .line 130
     iget-wide v2, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->t:J
 
     iput-wide v2, v0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->t:J
 
-    .line 130
+    .line 131
     const/4 v2, 0x1
 
     iput-boolean v2, v0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->assisted:Z
 
-    .line 131
+    .line 132
     iget-object v2, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->program:Ljava/lang/String;
 
     iput-object v2, v0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->program:Ljava/lang/String;
 
-    .line 132
+    .line 133
     iget v1, v1, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->activeS:I
 
     iput v1, v0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->activeS:I
 
-    .line 133
+    .line 134
     iget v1, v5, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->planS:I
 
     iput v1, v0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->planS:I
-    :try_end_13a
-    .catch Ljava/lang/Throwable; {:try_start_11d .. :try_end_13a} :catch_100
+    :try_end_13f
+    .catch Ljava/lang/Throwable; {:try_start_122 .. :try_end_13f} :catch_105
 
-    goto :goto_d6
+    goto :goto_db
 
-    :cond_13b
+    :cond_140
     move-object v0, v1
 
-    goto :goto_d6
+    goto :goto_db
 .end method
 
 .method private static runMedian(Lcom/isaigu/gymapp/wearable/SessionRec;Lcom/isaigu/gymapp/wearable/SessionInts;)I
@@ -2001,14 +2006,14 @@
 
     const/4 v1, 0x0
 
-    .line 159
+    .line 160
     new-instance v4, Ljava/util/ArrayList;
 
     invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
 
     move v0, v1
 
-    .line 160
+    .line 161
     :goto_8
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/SessionRec;->run:Lcom/isaigu/gymapp/wearable/SessionInts;
 
@@ -2024,7 +2029,7 @@
 
     if-ge v0, v2, :cond_4b
 
-    .line 161
+    .line 162
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/SessionRec;->pv:Lcom/isaigu/gymapp/wearable/SessionInts;
 
     invoke-virtual {v2}, Lcom/isaigu/gymapp/wearable/SessionInts;->size()I
@@ -2047,7 +2052,7 @@
 
     move v2, v3
 
-    .line 162
+    .line 163
     :goto_2b
     iget-object v5, p0, Lcom/isaigu/gymapp/wearable/SessionRec;->run:Lcom/isaigu/gymapp/wearable/SessionInts;
 
@@ -2065,7 +2070,7 @@
 
     if-nez v2, :cond_46
 
-    .line 163
+    .line 164
     invoke-virtual {p1, v0}, Lcom/isaigu/gymapp/wearable/SessionInts;->get(I)I
 
     move-result v2
@@ -2076,7 +2081,7 @@
 
     invoke-interface {v4, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 160
+    .line 161
     :cond_46
     add-int/lit8 v0, v0, 0x1
 
@@ -2085,10 +2090,10 @@
     :cond_49
     move v2, v1
 
-    .line 161
+    .line 162
     goto :goto_2b
 
-    .line 166
+    .line 167
     :cond_4b
     invoke-interface {v4}, Ljava/util/List;->isEmpty()Z
 
@@ -2096,15 +2101,15 @@
 
     if-eqz v0, :cond_52
 
-    .line 170
+    .line 171
     :goto_51
     return v1
 
-    .line 169
+    .line 170
     :cond_52
     invoke-static {v4}, Ljava/util/Collections;->sort(Ljava/util/List;)V
 
-    .line 170
+    .line 171
     invoke-interface {v4}, Ljava/util/List;->size()I
 
     move-result v0
@@ -2133,122 +2138,122 @@
     .end annotation
 
     .prologue
-    .line 183
+    .line 184
     new-instance v1, Lorg/json/JSONObject;
 
     invoke-direct {v1}, Lorg/json/JSONObject;-><init>()V
 
-    .line 184
+    .line 185
     const-string v0, "t"
 
     iget-wide v2, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->t:J
 
     invoke-virtual {v1, v0, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
 
-    .line 185
+    .line 186
     const-string v0, "program"
 
     iget-object v2, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->program:Ljava/lang/String;
 
     invoke-virtual {v1, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 186
+    .line 187
     const-string v0, "type"
 
     iget v2, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->type:I
 
     invoke-virtual {v1, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 187
+    .line 188
     const-string v0, "st"
 
     iget v2, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->st:I
 
     invoke-virtual {v1, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 188
+    .line 189
     const-string v0, "hz"
 
     iget v2, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->hz:I
 
     invoke-virtual {v1, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 189
+    .line 190
     const-string v0, "pw"
 
     iget v2, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->pw:I
 
     invoke-virtual {v1, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 190
+    .line 191
     const-string v0, "on"
 
     iget v2, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->on:I
 
     invoke-virtual {v1, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 191
+    .line 192
     const-string v0, "off"
 
     iget v2, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->off:I
 
     invoke-virtual {v1, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 192
+    .line 193
     const-string v0, "ps"
 
     iget v2, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->ps:I
 
     invoke-virtual {v1, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 193
+    .line 194
     const-string v0, "phz"
 
     iget v2, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->phz:I
 
     invoke-virtual {v1, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 194
+    .line 195
     const-string v0, "ap"
 
     iget-boolean v2, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->ap:Z
 
     invoke-virtual {v1, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
 
-    .line 195
+    .line 196
     const-string v0, "work"
 
     iget v2, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->work:I
 
     invoke-virtual {v1, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 196
+    .line 197
     const-string v0, "activeS"
 
     iget v2, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->activeS:I
 
     invoke-virtual {v1, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 197
+    .line 198
     const-string v0, "planS"
 
     iget v2, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->planS:I
 
     invoke-virtual {v1, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 198
+    .line 199
     const-string v0, "assisted"
 
     iget-boolean v2, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->assisted:Z
 
     invoke-virtual {v1, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
 
-    .line 199
+    .line 200
     new-instance v2, Lorg/json/JSONArray;
 
     invoke-direct {v2}, Lorg/json/JSONArray;-><init>()V
 
-    .line 200
+    .line 201
     const/4 v0, 0x0
 
     :goto_74
@@ -2256,25 +2261,25 @@
 
     if-ge v0, v3, :cond_82
 
-    .line 201
+    .line 202
     iget-object v3, p0, Lcom/isaigu/gymapp/wearable/NextPlan$Snap;->ch:[I
 
     aget v3, v3, v0
 
     invoke-virtual {v2, v3}, Lorg/json/JSONArray;->put(I)Lorg/json/JSONArray;
 
-    .line 200
+    .line 201
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_74
 
-    .line 203
+    .line 204
     :cond_82
     const-string v0, "ch"
 
     invoke-virtual {v1, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 204
+    .line 205
     return-object v1
 .end method
 
@@ -2282,7 +2287,7 @@
     .registers 3
 
     .prologue
-    .line 234
+    .line 235
     invoke-static {p0, p1}, Lcom/isaigu/gymapp/widget/XemsLang;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0

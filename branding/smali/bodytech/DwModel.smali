@@ -26,6 +26,10 @@
 
 .field public static final CALM:I = 0x8
 
+.field static final CARRY_UP_MAX:F = 1.4f
+
+.field static final CHRONAXIE_MS:F = 1.5f
+
 .field public static final CONTRA:Ljava/lang/String; = "\u041f\u0435\u0439\u0441\u043c\u0435\u0439\u043a\u044a\u0440, \u0434\u0435\u0444\u0438\u0431\u0440\u0438\u043b\u0430\u0442\u043e\u0440 \u0438\u043b\u0438 \u0434\u0440\u0443\u0433 \u0438\u043c\u043f\u043b\u0430\u043d\u0442\u0438\u0440\u0430\u043d \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u0435\u043d \u0443\u0440\u0435\u0434\n\u0411\u0440\u0435\u043c\u0435\u043d\u043d\u043e\u0441\u0442\n\u0415\u043f\u0438\u043b\u0435\u043f\u0441\u0438\u044f\n\u0422\u0440\u043e\u043c\u0431\u043e\u0437\u0430 \u0441\u0435\u0433\u0430 \u0438\u043b\u0438 \u0432 \u043c\u0438\u043d\u0430\u043b\u043e\u0442\u043e (\u043a\u0440\u0430\u043a\u0430\u0442\u0430)\n\u0410\u043a\u0442\u0438\u0432\u043d\u043e \u043e\u043d\u043a\u043e\u043b\u043e\u0433\u0438\u0447\u043d\u043e \u0437\u0430\u0431\u043e\u043b\u044f\u0432\u0430\u043d\u0435\n\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430, \u043e\u0441\u0442\u0440\u043e \u0432\u044a\u0437\u043f\u0430\u043b\u0435\u043d\u0438\u0435 \u0438\u043b\u0438 \u0438\u043d\u0444\u0435\u043a\u0446\u0438\u044f\n\u041c\u0435\u0442\u0430\u043b\u0435\u043d \u0438\u043c\u043f\u043b\u0430\u043d\u0442 \u0432 \u0437\u043e\u043d\u0430\u0442\u0430 \u043d\u0430 \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u0434\u0438\u0442\u0435\n\u0420\u0430\u043d\u0430, \u0435\u043a\u0437\u0435\u043c\u0430, \u0438\u0437\u0433\u0430\u0440\u044f\u043d\u0435 \u0438\u043b\u0438 \u043f\u0440\u044f\u0441\u043d\u0430 \u043e\u043f\u0435\u0440\u0430\u0446\u0438\u044f \u0432 \u0437\u043e\u043d\u0430\u0442\u0430\n\u041d\u0435\u043a\u043e\u043d\u0442\u0440\u043e\u043b\u0438\u0440\u0430\u043d\u043e \u0432\u0438\u0441\u043e\u043a\u043e \u043a\u0440\u044a\u0432\u043d\u043e \u0438\u043b\u0438 \u0441\u044a\u0440\u0434\u0435\u0447\u043d\u043e \u0437\u0430\u0431\u043e\u043b\u044f\u0432\u0430\u043d\u0435\n\u041d\u0430\u0440\u0443\u0448\u0435\u043d\u0430 \u0447\u0443\u0432\u0441\u0442\u0432\u0438\u0442\u0435\u043b\u043d\u043e\u0441\u0442 \u043d\u0430 \u043a\u043e\u0436\u0430\u0442\u0430 \u0432 \u0437\u043e\u043d\u0430\u0442\u0430"
 
 .field public static final CONTRA_DAYS:I = 0x5a
@@ -49,8 +53,6 @@
 .field public static final C_WAKE:I = -0xa13701
 
 .field public static final C_WAVE:I = -0xe62c3b
-
-.field public static final EQUIV:[F
 
 .field public static final FIRM:I = 0x1
 
@@ -117,6 +119,8 @@
 .field public static final RAMP_MAX:F = 1.5f
 
 .field public static final RAMP_MIN:F = 1.0f
+
+.field static final ROLE:[F
 
 .field public static final SEX_ANY:I = 0x0
 
@@ -1411,7 +1415,7 @@
 
     const-string v16, "\u041c\u0435\u043a\u043e \u0438 \u043f\u043e\u0441\u0442\u0435\u043f\u0435\u043d\u043d\u043e: \u0442\u0430\u0437\u043e\u0432\u043e\u0442\u043e \u0434\u044a\u043d\u043e \u0432 \u0440\u0438\u0442\u044a\u043c\u0430 \u043d\u0430 \u0431\u0430\u0432\u043d\u0438\u0442\u0435 \u0438 \u0431\u044a\u0440\u0437\u0438\u0442\u0435 \u0432\u043b\u0430\u043a\u043d\u0430 (\u0441\u0442\u044f\u0433\u0430 \u0441\u0435 \u0437\u0430\u0435\u0434\u043d\u043e \u0441 \u0438\u043c\u043f\u0443\u043b\u0441\u0430), \u043a\u043e\u0440\u0435\u043c\u044a\u0442 \u2014 \u0441\u0442\u044f\u0433\u0430\u043d\u0435 \u0437\u0430 \u043f\u0440\u0430\u0432\u0438\u044f \u0438 \u043d\u0430\u043f\u0440\u0435\u0447\u043d\u0438\u044f \u043c\u0443\u0441\u043a\u0443\u043b (\u0434\u0438\u0430\u0441\u0442\u0430\u0437\u0430\u0442\u0430 \u0441\u0435 \u043f\u0440\u0438\u0431\u0438\u0440\u0430 \u0441 \u043f\u043e-\u0441\u0438\u043b\u0435\u043d \u043a\u043e\u0440\u0435\u043c), \u0432\u044a\u043b\u043d\u0430 \u0437\u0430 \u043f\u043e\u0434\u0443\u0432\u0430\u043d\u0435\u0442\u043e \u0438 \u0442\u0435\u0436\u0435\u0441\u0442\u0442\u0430 \u0432 \u043a\u0440\u0430\u043a\u0430\u0442\u0430. \u0421\u0438\u043b\u0430\u0442\u0430 \u0441\u0435 \u0432\u0434\u0438\u0433\u0430 \u0431\u0430\u0432\u043d\u043e, \u043f\u044a\u0440\u0432\u0438\u0442\u0435 \u0441\u0435\u0441\u0438\u0438 \u2014 \u043f\u043e-\u043d\u0438\u0441\u043a\u043e."
 
-    const-string v17, "\u0415\u043b\u0435\u043a\u0442\u0440\u043e\u0441\u0442\u0438\u043c\u0443\u043b\u0430\u0446\u0438\u044f + \u0443\u043f\u0440\u0430\u0436\u043d\u0435\u043d\u0438\u044f \u043f\u0440\u0438\u0431\u0438\u0440\u0430\u0442 \u0434\u0438\u0430\u0441\u0442\u0430\u0437\u0430\u0442\u0430 \u043f\u043e\u0432\u0435\u0447\u0435 \u043e\u0442 \u0443\u043f\u0440\u0430\u0436\u043d\u0435\u043d\u0438\u044f\u0442\u0430 \u0441\u0430\u043c\u0438 (\u0440\u0430\u043d\u0434\u043e\u043c\u0438\u0437\u0438\u0440\u0430\u043d\u0438 \u043f\u0440\u043e\u0443\u0447\u0432\u0430\u043d\u0438\u044f \u0441\u043b\u0435\u0434 \u0440\u0430\u0436\u0434\u0430\u043d\u0435, 8 \u0441\u0435\u0434\u043c\u0438\u0446\u0438). \u0422\u0430\u0437\u043e\u0432\u043e\u0442\u043e \u0434\u044a\u043d\u043e \u043d\u0435 \u0441\u0435 \u0441\u0442\u0438\u043c\u0443\u043b\u0438\u0440\u0430 \u043f\u0440\u044f\u043a\u043e \u043e\u0442 \u043a\u043e\u0441\u0442\u044e\u043c\u0430 \u2014 \u0432\u043a\u043b\u044e\u0447\u0432\u0430 \u0441\u0435 \u0437\u0430\u0435\u0434\u043d\u043e \u0441 \u043a\u043e\u0440\u0435\u043c\u0430 \u0438 \u0441\u0435\u0434\u0430\u043b\u0438\u0449\u0435\u0442\u043e \u0438 \u0441\u044a\u0441 \u0441\u044a\u0437\u043d\u0430\u0442\u0435\u043b\u043d\u043e\u0442\u043e \u0441\u0442\u044f\u0433\u0430\u043d\u0435; \u043f\u0440\u0438 \u0438\u0437\u043f\u0443\u0441\u043a\u0430\u043d\u0435 \u043d\u0430 \u0443\u0440\u0438\u043d\u0430 \u2014 \u0438 \u043f\u0440\u0438 \u0441\u043f\u0435\u0446\u0438\u0430\u043b\u0438\u0441\u0442."
+    const-string v17, "\u0415\u043b\u0435\u043a\u0442\u0440\u043e\u0441\u0442\u0438\u043c\u0443\u043b\u0430\u0446\u0438\u044f + \u0443\u043f\u0440\u0430\u0436\u043d\u0435\u043d\u0438\u044f \u043f\u0440\u0438\u0431\u0438\u0440\u0430\u0442 \u0434\u0438\u0430\u0441\u0442\u0430\u0437\u0430\u0442\u0430 \u043f\u043e\u0432\u0435\u0447\u0435 \u043e\u0442 \u0443\u043f\u0440\u0430\u0436\u043d\u0435\u043d\u0438\u044f\u0442\u0430 \u0441\u0430\u043c\u0438 (\u0440\u0430\u043d\u0434\u043e\u043c\u0438\u0437\u0438\u0440\u0430\u043d\u0438 \u043f\u0440\u043e\u0443\u0447\u0432\u0430\u043d\u0438\u044f \u0441\u043b\u0435\u0434 \u0440\u0430\u0436\u0434\u0430\u043d\u0435, 8 \u0441\u0435\u0434\u043c\u0438\u0446\u0438). \u0422\u0430\u0437\u043e\u0432\u043e\u0442\u043e \u0434\u044a\u043d\u043e \u043d\u0435 \u0441\u0435 \u0441\u0442\u0438\u043c\u0443\u043b\u0438\u0440\u0430 \u043f\u0440\u044f\u043a\u043e \u043e\u0442 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e\u0442\u043e \u2014 \u0432\u043a\u043b\u044e\u0447\u0432\u0430 \u0441\u0435 \u0437\u0430\u0435\u0434\u043d\u043e \u0441 \u043a\u043e\u0440\u0435\u043c\u0430 \u0438 \u0441\u0435\u0434\u0430\u043b\u0438\u0449\u0435\u0442\u043e \u0438 \u0441\u044a\u0441 \u0441\u044a\u0437\u043d\u0430\u0442\u0435\u043b\u043d\u043e\u0442\u043e \u0441\u0442\u044f\u0433\u0430\u043d\u0435; \u043f\u0440\u0438 \u0438\u0437\u043f\u0443\u0441\u043a\u0430\u043d\u0435 \u043d\u0430 \u0443\u0440\u0438\u043d\u0430 \u2014 \u0438 \u043f\u0440\u0438 \u0441\u043f\u0435\u0446\u0438\u0430\u043b\u0438\u0441\u0442."
 
     const/16 v18, 0x6
 
@@ -1541,7 +1545,7 @@
 
     const-string v16, "\u041a\u043e\u0440\u0435\u043c\u044a\u0442 \u0438 \u0434\u0432\u0430\u0442\u0430 \u043a\u0440\u0430\u043a\u0430 (\u0431\u0435\u0434\u0440\u043e \u0438 \u0441\u0435\u0434\u0430\u043b\u0438\u0449\u0435) \u0441\u0435 \u0440\u0435\u0434\u0443\u0432\u0430\u0442 \u0432 \u0440\u0438\u0442\u044a\u043c\u0430 \u043d\u0430 \u0442\u0430\u0437\u043e\u0432\u043e\u0442\u043e \u0434\u044a\u043d\u043e: \u0434\u044a\u043b\u0433\u0438 \u0437\u0430\u0434\u044a\u0440\u0436\u0430\u043d\u0438\u044f \u0437\u0430 \u0431\u0430\u0432\u043d\u0438\u0442\u0435 \u0432\u043b\u0430\u043a\u043d\u0430 \u0438 \u043a\u0440\u0430\u0442\u043a\u0438 \u0431\u044a\u0440\u0437\u0438 \u0441\u0442\u044f\u0433\u0430\u043d\u0438\u044f \u0437\u0430 \u0440\u0435\u0444\u043b\u0435\u043a\u0441\u0430. \u041a\u043b\u0438\u0435\u043d\u0442\u044a\u0442 \u0441\u0442\u044f\u0433\u0430 \u201e\u043e\u0442\u0434\u043e\u043b\u0443 \u0438 \u043d\u0430\u0432\u044a\u0442\u0440\u0435\u201c \u0437\u0430\u0435\u0434\u043d\u043e \u0441 \u0432\u0441\u0435\u043a\u0438 \u0438\u043c\u043f\u0443\u043b\u0441 \u2014 \u043d\u0430 \u0435\u043a\u0440\u0430\u043d\u0430 \u0441\u0435 \u0432\u0438\u0436\u0434\u0430 \u043a\u043e\u0433\u0430 (\u0421\u0422\u0415\u0413\u041d\u0418 / \u041e\u0422\u041f\u0423\u0421\u041d\u0418)."
 
-    const-string v17, "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430\u0442\u0430 \u043d\u0430 \u0442\u0430\u0437\u043e\u0432\u043e\u0442\u043e \u0434\u044a\u043d\u043e \u0435 \u0434\u043e\u043a\u0430\u0437\u0430\u043d\u0430\u0442\u0430 \u043f\u044a\u0440\u0432\u0430 \u0441\u0442\u044a\u043f\u043a\u0430; \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u0441\u0442\u0438\u043c\u0443\u043b\u0430\u0446\u0438\u044f\u0442\u0430 \u043f\u043e\u043c\u0430\u0433\u0430 \u043f\u043e\u0432\u0435\u0447\u0435, \u043a\u043e\u0433\u0430\u0442\u043e \u043a\u043b\u0438\u0435\u043d\u0442\u044a\u0442 \u0441\u0442\u044f\u0433\u0430 \u0437\u0430\u0435\u0434\u043d\u043e \u0441 \u043d\u0435\u044f. \u041a\u043e\u0441\u0442\u044e\u043c\u044a\u0442 \u043d\u0435 \u0441\u0442\u0438\u043c\u0443\u043b\u0438\u0440\u0430 \u0442\u0430\u0437\u043e\u0432\u043e\u0442\u043e \u0434\u044a\u043d\u043e \u043f\u0440\u044f\u043a\u043e \u2014 \u0442\u043e \u0441\u0435 \u0432\u043a\u043b\u044e\u0447\u0432\u0430 \u0437\u0430\u0435\u0434\u043d\u043e \u0441 \u043a\u043e\u0440\u0435\u043c\u0430 (\u043a\u043e-\u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u044f) \u0438 \u0441\u044a\u0441 \u0441\u044a\u0437\u043d\u0430\u0442\u0435\u043b\u043d\u043e\u0442\u043e \u0441\u0442\u044f\u0433\u0430\u043d\u0435."
+    const-string v17, "\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430\u0442\u0430 \u043d\u0430 \u0442\u0430\u0437\u043e\u0432\u043e\u0442\u043e \u0434\u044a\u043d\u043e \u0435 \u0434\u043e\u043a\u0430\u0437\u0430\u043d\u0430\u0442\u0430 \u043f\u044a\u0440\u0432\u0430 \u0441\u0442\u044a\u043f\u043a\u0430; \u0435\u043b\u0435\u043a\u0442\u0440\u043e\u0441\u0442\u0438\u043c\u0443\u043b\u0430\u0446\u0438\u044f\u0442\u0430 \u043f\u043e\u043c\u0430\u0433\u0430 \u043f\u043e\u0432\u0435\u0447\u0435, \u043a\u043e\u0433\u0430\u0442\u043e \u043a\u043b\u0438\u0435\u043d\u0442\u044a\u0442 \u0441\u0442\u044f\u0433\u0430 \u0437\u0430\u0435\u0434\u043d\u043e \u0441 \u043d\u0435\u044f. \u0423\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e\u0442\u043e \u043d\u0435 \u0441\u0442\u0438\u043c\u0443\u043b\u0438\u0440\u0430 \u0442\u0430\u0437\u043e\u0432\u043e\u0442\u043e \u0434\u044a\u043d\u043e \u043f\u0440\u044f\u043a\u043e \u2014 \u0442\u043e \u0441\u0435 \u0432\u043a\u043b\u044e\u0447\u0432\u0430 \u0437\u0430\u0435\u0434\u043d\u043e \u0441 \u043a\u043e\u0440\u0435\u043c\u0430 (\u043a\u043e-\u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u044f) \u0438 \u0441\u044a\u0441 \u0441\u044a\u0437\u043d\u0430\u0442\u0435\u043b\u043d\u043e\u0442\u043e \u0441\u0442\u044f\u0433\u0430\u043d\u0435."
 
     const/16 v18, 0x6
 
@@ -1891,14 +1895,14 @@
 
     sput-object v1, Lcom/isaigu/gymapp/bodytech/DwModel;->PAUSE_SHARE:[F
 
-    .line 822
+    .line 835
     const/16 v1, 0x9
 
     new-array v1, v1, [F
 
     fill-array-data v1, :array_700
 
-    sput-object v1, Lcom/isaigu/gymapp/bodytech/DwModel;->EQUIV:[F
+    sput-object v1, Lcom/isaigu/gymapp/bodytech/DwModel;->ROLE:[F
 
     return-void
 
@@ -2025,18 +2029,18 @@
         0x0
     .end array-data
 
-    .line 822
+    .line 835
     :array_700
     .array-data 4
+        0x3f59999a    # 0.85f
         0x3f800000    # 1.0f
-        0x3f5eb852    # 0.87f
-        0x3f800000    # 1.0f
+        0x3f866666    # 1.05f
+        0x3f7851ec    # 0.97f
+        0x3f6b851f    # 0.92f
+        0x3f666666    # 0.9f
         0x3f733333    # 0.95f
-        0x3f800000    # 1.0f
-        0x3f800000    # 1.0f
         0x3f733333    # 0.95f
-        0x3f5eb852    # 0.87f
-        0x3f800000    # 1.0f
+        0x3ef0a3d7    # 0.47f
     .end array-data
 .end method
 
@@ -2054,7 +2058,7 @@
     .registers 3
 
     .prologue
-    .line 864
+    .line 900
     if-eqz p1, :cond_6
 
     const/16 v0, 0xc
@@ -2124,75 +2128,140 @@
     goto :goto_9
 .end method
 
-.method public static carry(III)I
-    .registers 7
+.method public static carry(IIIII)I
+    .registers 11
 
     .prologue
-    const/16 v0, 0x63
+    const/16 v2, 0x63
 
-    .line 832
-    if-gtz p0, :cond_6
+    .line 859
+    invoke-static {p2}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
-    const/4 v0, 0x0
+    move-result-object v0
 
-    .line 835
-    :cond_5
-    :goto_5
+    iget v1, v0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->level:I
+
+    .line 860
+    if-gtz p0, :cond_f
+
+    invoke-static {p4, p2}, Lcom/isaigu/gymapp/bodytech/DwModel;->startLevel(II)I
+
+    move-result v0
+
+    .line 871
+    :cond_e
+    :goto_e
     return v0
 
-    .line 833
-    :cond_6
-    int-to-float v1, p0
+    .line 861
+    :cond_f
+    invoke-static {p2}, Lcom/isaigu/gymapp/bodytech/DwModel;->eq(I)F
 
-    sget-object v2, Lcom/isaigu/gymapp/bodytech/DwModel;->EQUIV:[F
+    move-result v0
 
-    invoke-static {p1}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
+    invoke-static {p1}, Lcom/isaigu/gymapp/bodytech/DwModel;->eq(I)F
 
-    move-result-object v3
+    move-result v3
 
-    iget v3, v3, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
+    div-float/2addr v0, v3
 
-    aget v2, v2, v3
+    .line 863
+    if-lez p3, :cond_2f
 
-    mul-float/2addr v1, v2
+    if-lez p4, :cond_2f
 
-    sget-object v2, Lcom/isaigu/gymapp/bodytech/DwModel;->EQUIV:[F
+    .line 864
+    int-to-float v3, p4
 
+    int-to-float v4, p3
+
+    div-float/2addr v3, v4
+
+    .line 865
+    const v4, 0x3f19999a    # 0.6f
+
+    mul-float/2addr v4, v0
+
+    const v5, 0x3fcccccd    # 1.6f
+
+    mul-float/2addr v0, v5
+
+    invoke-static {v0, v3}, Ljava/lang/Math;->min(FF)F
+
+    move-result v0
+
+    invoke-static {v4, v0}, Ljava/lang/Math;->max(FF)F
+
+    move-result v0
+
+    .line 867
+    :cond_2f
     invoke-static {p2}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
     move-result-object v3
 
-    iget v3, v3, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
+    invoke-virtual {v3}, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->motor()Z
 
-    aget v2, v2, v3
+    move-result v3
 
-    div-float/2addr v1, v2
+    if-eqz v3, :cond_3d
 
-    const v2, 0x3f866666    # 1.05f
+    const v3, 0x3f866666    # 1.05f
 
-    mul-float/2addr v1, v2
+    mul-float/2addr v0, v3
 
-    .line 834
-    int-to-float v2, p0
+    .line 868
+    :cond_3d
+    int-to-float v3, p0
 
-    const/high16 v3, 0x3fa00000    # 1.25f
+    mul-float/2addr v0, v3
 
-    mul-float/2addr v2, v3
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
 
-    invoke-static {v1, v2}, Ljava/lang/Math;->min(FF)F
+    move-result v0
 
-    move-result v1
+    .line 869
+    if-lez p4, :cond_4f
 
-    invoke-static {v1}, Ljava/lang/Math;->round(F)I
+    if-gtz p3, :cond_4f
 
-    move-result v1
+    invoke-static {p4, p2}, Lcom/isaigu/gymapp/bodytech/DwModel;->startLevel(II)I
 
-    .line 835
-    if-gt v1, v0, :cond_5
+    move-result v3
+
+    invoke-static {v0, v3}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    .line 870
+    :cond_4f
+    int-to-float v3, p0
+
+    const v4, 0x3fb33333    # 1.4f
+
+    mul-float/2addr v3, v4
+
+    invoke-static {v3}, Ljava/lang/Math;->round(F)I
+
+    move-result v3
+
+    invoke-static {v0, v3}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    .line 871
+    if-ge v0, v1, :cond_60
 
     move v0, v1
 
-    goto :goto_5
+    goto :goto_e
+
+    :cond_60
+    if-le v0, v2, :cond_e
+
+    move v0, v2
+
+    goto :goto_e
 .end method
 
 .method public static count([Z)I
@@ -2589,6 +2658,121 @@
     iget v0, v2, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->rampS:F
 
     goto :goto_43
+.end method
+
+.method public static eq(I)F
+    .registers 11
+
+    .prologue
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    .line 846
+    invoke-static {p0}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
+
+    move-result-object v1
+
+    .line 847
+    const/high16 v2, 0x3fc00000    # 1.5f
+
+    iget v3, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstMs:I
+
+    int-to-float v3, v3
+
+    div-float/2addr v2, v3
+
+    add-float/2addr v2, v0
+
+    const/high16 v3, 0x3fe00000    # 1.75f
+
+    div-float/2addr v2, v3
+
+    .line 848
+    iget v3, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->carrier:I
+
+    int-to-double v4, v3
+
+    const-wide v6, 0x408f400000000000L    # 1000.0
+
+    div-double/2addr v4, v6
+
+    const-wide v6, 0x3fdd70a3d70a3d71L    # 0.46
+
+    invoke-static {v4, v5, v6, v7}, Ljava/lang/Math;->pow(DD)D
+
+    move-result-wide v4
+
+    double-to-float v3, v4
+
+    .line 849
+    const-wide/high16 v4, 0x4049000000000000L    # 50.0
+
+    iget v6, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstHz:I
+
+    int-to-double v6, v6
+
+    div-double/2addr v4, v6
+
+    const-wide v6, 0x3fbeb851eb851eb8L    # 0.12
+
+    invoke-static {v4, v5, v6, v7}, Ljava/lang/Math;->pow(DD)D
+
+    move-result-wide v4
+
+    double-to-float v4, v4
+
+    .line 850
+    iget v5, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->mode:I
+
+    const/4 v6, 0x2
+
+    if-eq v5, v6, :cond_3f
+
+    iget v5, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->onS:F
+
+    const/4 v6, 0x0
+
+    cmpg-float v5, v5, v6
+
+    if-gtz v5, :cond_4a
+
+    .line 851
+    :cond_3f
+    :goto_3f
+    mul-float/2addr v2, v3
+
+    mul-float/2addr v2, v4
+
+    mul-float/2addr v0, v2
+
+    sget-object v2, Lcom/isaigu/gymapp/bodytech/DwModel;->ROLE:[F
+
+    iget v1, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
+
+    aget v1, v2, v1
+
+    mul-float/2addr v0, v1
+
+    return v0
+
+    .line 850
+    :cond_4a
+    const-wide/high16 v6, 0x4010000000000000L    # 4.0
+
+    iget v0, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->onS:F
+
+    float-to-double v8, v0
+
+    div-double/2addr v6, v8
+
+    const-wide v8, 0x3fb999999999999aL    # 0.1
+
+    invoke-static {v6, v7, v8, v9}, Ljava/lang/Math;->pow(DD)D
+
+    move-result-wide v6
+
+    double-to-float v0, v6
+
+    goto :goto_3f
 .end method
 
 .method public static factor(IIID)F
@@ -3638,16 +3822,16 @@
     .registers 3
 
     .prologue
-    .line 858
+    .line 894
     if-gez p0, :cond_5
 
     const-string v0, "\u041a\u043e\u0433\u0430 \u0431\u0435\u0448\u0435 \u0440\u0430\u0436\u0434\u0430\u043d\u0435\u0442\u043e?"
 
-    .line 860
+    .line 896
     :goto_4
     return-object v0
 
-    .line 859
+    .line 895
     :cond_5
     const/4 v0, 0x6
 
@@ -3657,7 +3841,7 @@
 
     goto :goto_4
 
-    .line 860
+    .line 896
     :cond_b
     const/4 v0, 0x0
 
@@ -4009,20 +4193,20 @@
     .prologue
     const/16 v0, 0x63
 
-    .line 840
+    .line 876
     const/16 v1, 0xf
 
     if-ge p0, v1, :cond_d
 
     const/4 v1, 0x1
 
-    .line 841
+    .line 877
     :goto_7
     mul-int/2addr v1, p1
 
     add-int/2addr v1, p0
 
-    .line 842
+    .line 878
     if-gez v1, :cond_15
 
     const/4 v0, 0x0
@@ -4031,7 +4215,7 @@
     :goto_c
     return v0
 
-    .line 840
+    .line 876
     :cond_d
     const/16 v1, 0x28
 
@@ -4046,7 +4230,7 @@
 
     goto :goto_7
 
-    .line 842
+    .line 878
     :cond_15
     if-gt v1, v0, :cond_c
 

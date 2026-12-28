@@ -169,13 +169,34 @@ stretched abdomen after pregnancy / weight loss = **flat** (or **mama** when pos
 
 - Per **zone**, raised by the trainer or the client (−/+, hold to repeat; "Всички зони"); step 1 / 2 / 3 %
   (below 15 / below 40 / above). Cap 99 %. Channel gain from `BtSettings` multiplies.
-- Remembered per client × **kind** × zone the moment it changes. Since 1.1.687 (owner, real test: the levels fell
+- Remembered per client × **kind** × zone the moment it changes. Since 1.1.687/690 (owner, real test: the levels fell
   between the phases and the sessions) a kind starts at the **remembered level**, a **motor** kind one step more
-  (habituation, a progressive course); never below the kind's own first level.
-- **No drop between the phases** (`DwModel.carry`, `DwRun.enter`): the next phase starts at the higher of its own start
-  and the last phase's level carried over — the felt strength converted by `EQUIV` (LIFT 1; FIRM / QUICK 0.87: 2 ms
-  bursts carry less charge; WAVE / HOLD 0.95: fewer bursts; twitch kinds and the calm 1) × `HABITUATION` 1.05, never
-  more than +25 % over the last level. The 2.5 s soft start rides on every phase change.
+  (habituation, a progressive course); never below the kind's own first level; a kind already set today keeps it.
+- **Carried from phase to phase (owner, 1.1.689):** every next phase starts at the strength the client has now,
+  re-weighed for the new kind — `DwModel.carry` / `eq` — so the trainer sets it once and needs no + / − at each phase
+  (before: each kind restarted at its own 6–8 % and the strength fell far down). `eq(kind)` = the level a kind needs
+  for the same felt strength, «Стягане» = 1:
+  burst (Lapicque, effective chronaxie 1.5 ms: 4 ms ≈ 0.79 of 2 ms; Ward: 1 kHz, 2–4 ms bursts) × carrier
+  ((kHz)^0.46: 4 kHz ≈ 1.9×; Ward & Robertson) × burst rate (twitches feel lighter than a fused contraction,
+  (50 / Hz)^0.12) × hold ((4 s / ON)^0.1) × role (how strong the kind is meant to feel: WAKE 0.85, FIRM 1, LIFT 1.05,
+  WAVE 0.97, PUMP 0.92, MICRO 0.90, HOLD / QUICK 0.95, CALM 0.47 — under the motor threshold).
+
+  | Kind | eq | WAKE set at 20 → |
+  |---|---|---|
+  | Събуждане | 0.86 | 20 |
+  | Стягане | 1.00 | 23 |
+  | Лифтинг | 0.79 | 18 (a 4 ms burst: the same feel at fewer %) |
+  | Вълна | 0.82 | 19 |
+  | Помпа | 1.06 | 25 |
+  | Микромасаж | 0.88 | 20 |
+  | Тазово дъно · задържане / бързи | 0.78 / 0.98 | 18 / 23 |
+  | Отпускане | 0.66 | 15 |
+
+  The client's own ratio wins once known: both kinds remembered → today's level × remembered(next) / remembered(prev)
+  (kept within 0.6–1.6× the model) — a correction made once is not needed next time. Only the next kind remembered →
+  at least its start level. **Habituation:** a motor next kind starts 5 % above the felt strength carried
+  (`HABITUATION` 1.05; not the calm). Never up more than **1.4×** in one step (and the 2.5 s soft start), never below the kind's
+  first level, cap 99 %.
 - Soft start 2.5 s on every start / resume. Motor kinds record the top level (shown on DONE).
 - A session counts for the course from **60 %** of its minutes; under that, ■ asks for a second tap.
 
@@ -340,6 +361,7 @@ license refresh (`deepwave`), kept on the tablet by `widget/XemsDwMode` (prefs `
 | 0 | — | no Deep Wave anywhere (every tablet by default) |
 | 1 | В менюто | Deep Wave in the menu / bar (the owner's tablet) |
 | 2 | Само Deep Wave | the studio's Deep Wave tablet (Ergoline) — see below |
+| 3 | Студио | the studio's tablet by the studio code (1.1.685) — Клиенти · Deep Wave · Настройки, see below |
 
 Either value 1 / 2 also lets the tablet drive a bodytech suit without the admin's setup (`SuitStandard.bodytech()` =
 setup **or** Deep Wave given; used by `BtBridge.isBodytech / isBodytechMac`, `BtSettingsSection`). The suit itself must
@@ -358,6 +380,33 @@ still be allowed on the license by MAC (admin → Ключове → Управ�
 4. Deep Wave has no ✕; back / «Затвори» never close it — a finished page goes to the first step («Следващ клиент»).
 5. The owner's way out: hold the Deep Wave logo **5 s** → «Сервизен режим» — the whole app (settings, Костюм
    bodytech, clients) until the app restarts (`XemsDwMode.service`, memory only). Not during a running session.
+
+**Студио (3) — a tablet activated with the studio code** (e.g. `ergoline` in „Потребителски ключ“, 1.1.685):
+- the server's join (`server/src/studiojoin.js`) gives the row `deepwave = 3` (an active row with none gets it too;
+  the owner's choice in Таблети stays) and sends `deepwave` in the activate answer — `XemsLicenseClient.activate`
+  applies it at once, not at the next daily refresh;
+- the bar is fixed: **Клиенти** (the scale «⚖ Гост», body analysis, new profiles) · **Deep Wave** · **Настройки** —
+  no menu, no other modes, never the training page (`XemsNav.dwStudio`, owner 1.1.687); the app opens into Deep Wave
+  with Клиенти behind it once the tablet is set up (`studioReady`: setup over, or a Deep Wave device approved), else on
+  Клиенти; Deep Wave has its ✕ and «Затвори», both go to Клиенти (`XemsNav.goClients`);
+- Deep Wave's first step has **Клиенти** (studio) and **⚖ Измерване** (`DwScreen.scale`: the chosen client's scale
+  page, else the guest's weigh-in) next to «Зони и старт»;
+- every suit it connects is allowed at once (`XemsLocalStore.pairsAny`), bodytech included (`visible` ≥ 1): no MAC
+  on the license is needed; the tablet's Demo is hidden; Settings → «Таблет и данни» has the 4th choice «Студио».
+**«Свържи устройство» in Deep Wave (1.1.687, every mode):** the header chip («○ Свържи устройство» / «● Устройство
+…XX») and the zones step's button open `DwDevices`: a BLE scan (15 s) lists the bodytech devices near (FE50 / names) and
+the approved ones; on a locked tablet without the studio's Deep Wave only those the licence allows (`BtBridge.mayPair`).
+A tap connects (`BtBridge.connectPicked` → stock connect) and, linked, approves it on the tablet
+(`XemsLocalStore.onDeviceConnected`). «Към Тренировка ›» stays only on a tablet with Deep Wave in the menu. Deep Wave's
+texts say «устройство», not «костюм»; Settings' card is «Устройство bodytech».
+
+**An approved suit connects by itself (1.1.686, every Deep Wave mode):** while Deep Wave is open and no suit is
+connected, `DwScreen.Tick` calls `BtBridge.seek` — the suits paired on this tablet (`xems_local_store/paired_macs`)
+that are bodytech (`isBodytechMac`) and not linked are tried in turn, one `BleDeviceManager.connect(mac)` every 12 s
+(the stock connect, 10 s timeout; only the connect dialog listens to its event). Switch the suit on → it connects in
+≤ 12 s, no «Към Тренировка». A device never connected on this tablet is approved once, from «Свържи устройство».
+Log: `suit seek MAC`.
+Older apps (≤ 1.1.684) read 3 as «no Deep Wave»: the studio's tablet needs 1.1.685.
 
 ## Left / right legs and calves (owner, 1.1.682)
 

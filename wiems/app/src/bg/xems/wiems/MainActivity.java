@@ -151,10 +151,15 @@ public final class MainActivity extends Activity implements Ble.Listener, Host, 
     private String quotaMac;
     /** v1.27 / v1.28: the quota probe, the reset found for this unit, and the unattended triggers. */
     final Probe probe = new Probe(new ProbeIo());
+    /** v1.47: the automatic zero-current program-shape self-test — runs on the first link to a unit (and after an app
+     * update), with no trainer involved; the host logs and auto-reports the result. */
+    final SelfTest selfTest = new SelfTest();
     private Probe.Cand knownReset;
     private boolean resetVerified;
     /** wantVerify: re-check the stored reset silently before any training; wantProbe: search for one. */
     private boolean wantProbe, wantVerify;
+    /** v1.47: run the shape self-test once this unit is linked and idle (set on the first link / after an update). */
+    private boolean wantSelfTest;
     /** Candidate keys already tried and seen fail for this unit (prefs tried_&lt;mac&gt;), so the search converges. */
     private java.util.List<String> triedKeys = new java.util.ArrayList<String>();
     /**
@@ -631,6 +636,12 @@ public final class MainActivity extends Activity implements Ble.Listener, Host, 
 
     public void startPause() {
         if (session == null) return;
+        if (selfTest.active()) {                        // v1.47: the trainer tapped ▶ during the self-test — drop it
+            selfTest.cancel();
+            wantSelfTest = false;
+            session.endSelfTest();
+            trace("self-test: cancelled by ▶ — starting the training");
+        }
         if (session.state() == Session.RUNNING || session.startPending()) session.pause(now());
         else if (startQueuedForProbe) {                 // v1.41: second tap during the hold — start right away
             startQueuedForProbe = false;
@@ -766,6 +777,10 @@ public final class MainActivity extends Activity implements Ble.Listener, Host, 
                 resetVerified = false;
                 wantVerify = false;
                 wantProbe = false;
+                // v1.47: the first time we meet a unit (and once after each app update), learn which program shapes it
+                // runs — a short zero-current self-test, driven automatically, no trainer needed. "selftest_<mac>" in
+                // prefs stores the app build that last ran it on this unit.
+                wantSelfTest = ble.runNotifyOk() && pr.getInt("selftest_" + linkingMac, -1) != appCode;
             }
             long n = unitMinutes != null ? Quota.parse(unitMinutes.getBytes()) : -1;
             if (n >= 0) session.minutes(n);
@@ -789,8 +804,11 @@ public final class MainActivity extends Activity implements Ble.Listener, Host, 
     public void lost(String why) {
         trace("LOST: " + why);
         cancelProbe("link lost");
+        if (selfTest.active() && session != null) session.endSelfTest();
+        selfTest.cancel();
         wantProbe = false;
         wantVerify = false;
+        wantSelfTest = false;
         startQueuedForProbe = false;
         if (linkingMac != null && session == null) linkFailed(why);
         // keep the training (unless it was being closed): the last unit reconnects by itself and it goes on
@@ -942,22 +960,23 @@ public final class MainActivity extends Activity implements Ble.Listener, Host, 
         if (session != null) {
             boolean was = session.state() != Session.IDLE;
             session.tick(t);
+            if (selfTest.active()) selfTest.tick(session, t);
+            if (selfTest.takeDone()) {               // v1.47: all shapes tried — log the 2×2 + cause, send the report
+                trace(selfTest.summary());
+                if (lastMac != null) getSharedPreferences("wiems", MODE_PRIVATE)
+                        .edit().putInt("selftest_" + lastMac, appCode).apply();
+                setNote("Модулът е проверен ✓ — дневникът тръгва сам, можеш да тренираш", false);
+                noteUntil = now() + 15000;
+                autoReport("shape self-test");
+            }
             if (session.takeNoStart()) {
                 int code = session.noStartCode();
                 int bat = session.battery();
                 setNote("WiEMS не стартира", true);
-                if (code == 2 && knownReset != null && quotaMac != null) {  // v1.28: a verified key went stale — drop it
-                    getSharedPreferences("wiems", MODE_PRIVATE).edit().remove("reset_" + quotaMac).apply();
-                    trace("quota reset failed on a real start — discarded, will search again");
-                    knownReset = null;
-                }
-                if (code == 2) wantProbe = true;        // search again when the unit is next idle (the session already fell back)
-                if (code == 2) showProblem("WiEMS не стартира — броячът на минути",
-                        "Модулът отказва СТАРТ (код 2): вграденият му брояч"
-                                + (unitMinutes != null ? " (" + unitMinutes + " мин)" : "") + " е стигнал лимита си."
-                                + (knownReset == null ? " Приложението ще потърси ключ срещу това само (без импулс по тялото)." : ""),
-                        "Остави модула свързан и в покой за около минута — ще пробва автоматично.",
-                        "Ако не успее: изключи и включи модула и натисни ▶ пак.",
+                if (code == 2) showProblem("WiEMS не стартира — модулът не прие старта",
+                        "Модулът отговори с код 2 — не закачи програмата. Това НЕ е лимит на минути: същият модул тръгва с вендорското приложение при същия брояч.",
+                        "Изключи и включи модула (копчето отзад) и натисни ▶ пак.",
+                        "Ако пак не тръгва — пробвай стандартна мускулна програма (по-висока честота).",
                         "При нужда — изпрати дневника (задръж логото).");
                 else showProblem("WiEMS не стартира",
                         "Модулът прие СТАРТ, но не тръгна — няма потвърждение до " + Session.NO_START_MS / 1000 + " s ("
@@ -1017,6 +1036,15 @@ public final class MainActivity extends Activity implements Ble.Listener, Host, 
                 // v1.27/28: a tight unit with no working key — search (idle, zero current), skipping what already failed
                 wantProbe = false;
                 probe.start(t, triedKeys);
+            } else if (wantSelfTest && !selfTest.active() && !probe.running() && session.state() == Session.IDLE
+                    && !session.busy() && !session.inFlight() && ble.ready() && !ble.snapBusy()) {
+                // v1.47: first link to this unit (or after an app update) — the automatic shape self-test (zero
+                // current). It drives the unit itself and reports; the trainer only sees the note.
+                wantSelfTest = false;
+                trace("self-test: start (zero current, no output on the body)");
+                setNote("Проверявам модула автоматично (~20 с) — само изчакай, нищо не е нужно от теб", false);
+                noteUntil = now() + 25000;
+                selfTest.start(session, t);
             } else if (!probe.running() && ble.ready() && !ble.snapBusy()) {
                 byte[] op = session.next(t);
                 if (op != null) lastOp = session.kind == Dev.WIEMS ? opName(op[0]) : "0x" + Trace.hex(new byte[] {op[0]});

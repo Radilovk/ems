@@ -92,7 +92,9 @@ public final class XemsLocalStore {
         if (isAdminSession()) return true;
         try {
             Context ctx = getAppContext();
-            return ctx != null && XemsDwMode.mode(ctx) == XemsDwMode.ONLY;
+            if (ctx == null) return false;
+            int m = XemsDwMode.mode(ctx);
+            return m == XemsDwMode.ONLY || m == XemsDwMode.STUDIO;   // and the studio's tablet (1.1.685)
         } catch (Throwable t) {
             return false;
         }

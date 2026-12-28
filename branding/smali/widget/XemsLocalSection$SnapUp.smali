@@ -29,16 +29,16 @@
     .registers 3
 
     .prologue
-    .line 278
+    .line 280
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 279
+    .line 281
     iput-object p1, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$SnapUp;->a:Landroid/app/Activity;
 
-    .line 280
+    .line 282
     iput-object p2, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$SnapUp;->root:Landroid/view/View;
 
-    .line 281
+    .line 283
     return-void
 .end method
 
@@ -48,12 +48,12 @@
     .registers 3
 
     .prologue
-    .line 285
+    .line 287
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$SnapUp;->a:Landroid/app/Activity;
 
     invoke-static {v0, p0}, Lcom/isaigu/gymapp/widget/XemsSnapshot;->now(Landroid/app/Activity;Ljava/lang/Runnable;)V
 
-    .line 286
+    .line 288
     return-void
 .end method
 
@@ -61,7 +61,7 @@
     .registers 3
 
     .prologue
-    .line 290
+    .line 292
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$SnapUp;->a:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsLocalSection$SnapUp;->root:Landroid/view/View;
@@ -69,6 +69,6 @@
     # invokes: Lcom/isaigu/gymapp/widget/XemsLocalSection;->build(Landroid/app/Activity;Landroid/view/View;)V
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/widget/XemsLocalSection;->access$400(Landroid/app/Activity;Landroid/view/View;)V
 
-    .line 291
+    .line 293
     return-void
 .end method

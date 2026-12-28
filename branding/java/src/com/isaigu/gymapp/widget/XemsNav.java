@@ -186,8 +186,8 @@ public final class XemsNav {
         bar.addOnAttachStateChangeListener(new BarAttach());
         refreshTiles();
         XemsDwMode.onChange = new DwModeChanged();
-        if (dwOnly() && c instanceof android.app.Activity) {
-            // the studio's Deep Wave tablet: the app opens straight into Deep Wave
+        if (dwFixed() && c instanceof android.app.Activity) {
+            // the app opens straight into Deep Wave; the studio's tablet once it is set up (owner, 1.1.687), else on Клиенти
             bar.postDelayed(new OpenDeepWave((android.app.Activity) c), 700);
         }
     }
@@ -202,6 +202,26 @@ public final class XemsNav {
         return mainRoot != null && XemsDwMode.only(mainRoot.getContext());
     }
 
+    /** The studio's tablet (studio code): Клиенти · Deep Wave · Настройки, not in the owner's service. */
+    static boolean dwStudio() {
+        return mainRoot != null && XemsDwMode.studio(mainRoot.getContext());
+    }
+
+    /** The studio's tablet is set up: the setup is over, or a Deep Wave device is approved on it already. */
+    static boolean studioReady() {
+        try {
+            if (!XemsLicense.isSetupMode()) return true;
+            return mainRoot != null && com.isaigu.gymapp.bodytech.BtBridge.hasApproved(mainRoot.getContext());
+        } catch (Throwable t) {
+            return true;
+        }
+    }
+
+    /** The bar is fixed and holds only what the Deep Wave tablet needs («Само Deep Wave» or the studio's). */
+    static boolean dwFixed() {
+        return dwOnly() || dwStudio();
+    }
+
     /** The admin changed this tablet's Deep Wave (refresh) or the owner opened the service: the bar again. */
     static final class DwModeChanged implements Runnable {
         @Override
@@ -214,7 +234,10 @@ public final class XemsNav {
                     fillBar(barView);
                     refreshTiles();
                 }
-                if (dwOnly() && mainRoot != null && mainRoot.getContext() instanceof android.app.Activity) {
+                if (dwStudio() && !studioReady()) {
+                    goClients();
+                } else if (dwFixed() && mainRoot != null && mainRoot.getContext() instanceof android.app.Activity) {
+                    if (dwStudio()) goClients();
                     com.isaigu.gymapp.bodytech.DwScreen.open((android.app.Activity) mainRoot.getContext());
                 }
             } catch (Throwable t) {
@@ -232,9 +255,9 @@ public final class XemsNav {
 
         @Override
         public void run() {
-            if (dwOnly() && !a.isFinishing()) {
-                com.isaigu.gymapp.bodytech.DwScreen.open(a);
-            }
+            if (a.isFinishing()) return;
+            if (dwStudio()) goClients();                 // Клиенти behind Deep Wave
+            if (dwOnly() || (dwStudio() && studioReady())) com.isaigu.gymapp.bodytech.DwScreen.open(a);
         }
     }
 
@@ -356,6 +379,15 @@ public final class XemsNav {
             only.add(K_DEEPWAVE);
             return only;
         }
+        if (dwStudio()) {
+            // the studio's tablet: its clients (the scale, the body analysis), Deep Wave (its device connected there,
+            // owner 1.1.687 — never the training page), the settings — fixed
+            List<String> st = new ArrayList<String>();
+            st.add("page:1");
+            st.add(K_DEEPWAVE);
+            st.add("page:2");
+            return st;
+        }
         StringBuilder def = new StringBuilder();
         for (int m : BAR_DEFAULT) {
             def.append(def.length() > 0 ? "," : "").append("mod:").append(m);
@@ -384,7 +416,7 @@ public final class XemsNav {
     static List<String> menuKeys(Context c) {
         List<String> bar = barKeys(c);
         List<String> out = new ArrayList<String>();
-        if (dwOnly()) {
+        if (dwFixed()) {
             return out;
         }
         for (String k : read(c, "menu", "")) {
@@ -417,7 +449,7 @@ public final class XemsNav {
         bar.removeAllViews();
         bar.setTag(null);                               // new tiles: compact() applies again
         java.util.Arrays.fill(tiles, null);
-        if (!dwOnly()) {
+        if (!dwFixed()) {
             addMenuTile(bar);
         }
         for (String k : barKeys(c)) {
@@ -585,7 +617,7 @@ public final class XemsNav {
         @Override
         @SuppressWarnings("deprecation")
         public boolean onLongClick(View v) {
-            if (dwOnly()) {
+            if (dwFixed()) {
                 return false;                    // the Deep Wave tablet's bar is fixed
             }
             try {
@@ -1178,6 +1210,15 @@ public final class XemsNav {
             goPage(ID_TAB_FIRST);
         } catch (Throwable t) {
             XemsGuard.report("XemsNav.goTraining", t);
+        }
+    }
+
+    /** Opens the client list (the scale, the body analysis) — the studio's tablet behind Deep Wave. */
+    public static void goClients() {
+        try {
+            goPage(ID_TAB_FIRST + 1);
+        } catch (Throwable t) {
+            XemsGuard.report("XemsNav.goClients", t);
         }
     }
 

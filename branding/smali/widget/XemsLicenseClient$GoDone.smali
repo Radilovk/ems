@@ -30,19 +30,19 @@
     .registers 4
 
     .prologue
-    .line 558
+    .line 560
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 559
+    .line 561
     iput-object p1, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$GoDone;->a:Landroid/app/Activity;
 
-    .line 560
+    .line 562
     iput-object p2, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$GoDone;->u:Lcom/isaigu/gymapp/widget/XemsLicenseClient$Update;
 
-    .line 561
+    .line 563
     iput-object p3, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$GoDone;->prog:Landroid/app/AlertDialog;
 
-    .line 562
+    .line 564
     return-void
 .end method
 
@@ -52,7 +52,7 @@
     .registers 7
 
     .prologue
-    .line 567
+    .line 569
     :try_start_0
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$GoDone;->prog:Landroid/app/AlertDialog;
 
@@ -60,7 +60,7 @@
     :try_end_5
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_5} :catch_65
 
-    .line 570
+    .line 572
     :goto_5
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$GoDone;->a:Landroid/app/Activity;
 
@@ -70,23 +70,23 @@
 
     if-eqz v0, :cond_e
 
-    .line 585
+    .line 587
     :cond_d
     :goto_d
     return-void
 
-    .line 573
+    .line 575
     :cond_e
     if-eqz p1, :cond_20
 
-    .line 574
+    .line 576
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$GoDone;->u:Lcom/isaigu/gymapp/widget/XemsLicenseClient$Update;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$Update;->mandatory:Z
 
     if-eqz v0, :cond_d
 
-    .line 576
+    .line 578
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$GoDone;->a:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$GoDone;->u:Lcom/isaigu/gymapp/widget/XemsLicenseClient$Update;
@@ -97,7 +97,7 @@
 
     goto :goto_d
 
-    .line 580
+    .line 582
     :cond_20
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$GoDone;->u:Lcom/isaigu/gymapp/widget/XemsLicenseClient$Update;
 
@@ -105,7 +105,7 @@
 
     if-eqz v0, :cond_47
 
-    .line 581
+    .line 583
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$GoDone;->a:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$GoDone;->u:Lcom/isaigu/gymapp/widget/XemsLicenseClient$Update;
@@ -138,7 +138,7 @@
 
     goto :goto_d
 
-    .line 583
+    .line 585
     :cond_47
     iget-object v0, p0, Lcom/isaigu/gymapp/widget/XemsLicenseClient$GoDone;->a:Landroid/app/Activity;
 
@@ -170,7 +170,7 @@
 
     goto :goto_d
 
-    .line 568
+    .line 570
     :catch_65
     move-exception v0
 

@@ -21,8 +21,8 @@ const num = (v, lo, hi, dec = 0) => {
 export function cleanActivity(d) {
   if (!d || typeof d !== 'object' || Array.isArray(d)) return null;
   const out = {
-    steps: num(d.steps, 0, 100000), steps7: num(d.steps7, 0, 100000), kcal: num(d.kcal, 0, 10000),
-    sleep: num(d.sleep, 0, 16, 1), rhr: num(d.rhr, 25, 150), rhr14: num(d.rhr14, 25, 150),
+    steps: num(d.steps, 0, 100000), steps1: num(d.steps1, 0, 100000), steps7: num(d.steps7, 0, 100000), kcal: num(d.kcal, 0, 10000),
+    sleep: num(d.sleep, 0, 16, 1), sleep1: num(d.sleep1, 0, 16, 1), rhr: num(d.rhr, 25, 150), rhr14: num(d.rhr14, 25, 150),
     hrv: num(d.hrv, 3, 300), hrv14: num(d.hrv14, 3, 300), weight: num(d.weight, 25, 350, 1),
   };
   if (Array.isArray(d.workouts)) {
@@ -39,16 +39,18 @@ export function cleanActivity(d) {
 /**
  * What the day says for "Как е днес" (AiPersonal.TODAY keys) — a suggestion the trainer confirms, never a diagnosis:
  *   t_sleep  — under 6 h of sleep last night;
- *   t_active — a training of 30+ min in the 24 h before, or 12 000+ steps today;
+ *   t_active — a training of 30+ min in the 24 h before (60+ min in all in the 48 h before), or 12 000+ steps today /
+ *              15 000+ yesterday;
  *   t_stress — the body is under strain: resting pulse 5+ above the client's own 14-day norm, or HRV 20 %+ below it.
- * `nowMs` = when the tablet asks (a workout "in the 24 h before" is counted to then).
+ * `nowMs` = when the tablet asks (the hours before are counted to then).
  */
 export function todayHints(a, nowMs) {
   const h = [];
   if (!a) return h;
   if (a.sleep && a.sleep < 6) h.push('t_sleep');
-  const trained = (a.workouts || []).some((w) => w.min >= 30 && nowMs - w.end < 24 * 3600e3 && w.end <= nowMs + 60e3);
-  if (trained || (a.steps && a.steps >= 12000)) h.push('t_active');
+  const ws = (a.workouts || []).filter((w) => nowMs - w.end < 48 * 3600e3 && w.end <= nowMs + 60e3);
+  const trained = ws.some((w) => w.min >= 30 && nowMs - w.end < 24 * 3600e3) || ws.reduce((s, w) => s + w.min, 0) >= 60;
+  if (trained || (a.steps && a.steps >= 12000) || (a.steps1 && a.steps1 >= 15000)) h.push('t_active');
   if ((a.rhr && a.rhr14 && a.rhr - a.rhr14 >= 5) || (a.hrv && a.hrv14 && a.hrv <= a.hrv14 * 0.8)) h.push('t_stress');
   return h;
 }

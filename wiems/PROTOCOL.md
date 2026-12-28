@@ -174,6 +174,19 @@ the minutes counter (irrelevant), nor the sequence, nor our encoding.
   trips it. Next test on the tablet: run **Мускули** (80 Hz, 4 s / 2 s — a shape this unit runs) → if it starts, the
   Кардио shape is the cause; then narrow with one capture of a cardio-style vendor program before changing the table.
 
+## Report #63 (2026-12-28, app 1.46) — the same shape refusal, so the app now tests itself (→ 1.47)
+Another on-device 1.46 failure, same unit, counter 74424. The refused program was `29 07 14 01 00 00 7e 05 02 42` =
+Dur 41, **fr 7 Hz, work 20 s, rest 1 s** — still a **7 Hz / 20 s-work** program (not Кардио's 20/10, but the same
+low-Hz / long-work family). `25` → `02` three times (both re-arms at Dur 41), then the honest card. The trainer had
+still not run a high-Hz (**Мускули**) program, so the 7 Hz-vs-20 s-work question stayed open.
+- Note: the unit **does** produce low Hz in the pause — the vendor's rest frequency goes down to 5–7 Hz
+  (`frecuenciaResting: 5–100`). So low Hz per se is not impossible; the suspect is the **20 s work phase** (or the
+  low-Hz + long-work combination), which the vendor never uses.
+- Fix (1.47): stop depending on the trainer. On the first link the app runs a **zero-current self-test** of four
+  shapes — `80/4`, `80/20`, `7/4`, `7/20` — with the vendor's exact double-arm recipe and the rest char held constant,
+  and reports which ran. The 2×2 names the cause (work length, frequency, or the combination) without anyone picking a
+  program. See `docs/xems-wiems-app.md` "v1.47" and `SelfTest.java`. Awaiting report #64 with the result.
+
 ## Sequences seen
 Connect: MTU → read 2A25, 2A24 → CCCD on 2A19, 0x0031, 0x0035 → read 0x0039, 0x003d, 0x0043 (`00`) → CCCD 0x0043
 → read 0x004d → write 0x0043 `00`.

@@ -483,6 +483,29 @@ command-prefixed form. All on `77645cb2` only, zero current; firmware char and t
 written. Still a guess, not a known key — if the unlock is a signed/per-device token none open it. New helpers
 `Probe.le/be(value,width)`. Tests unchanged (ProbeTest 20, dynamic candidate count).
 
+## v1.47 — the automatic zero-current shape self-test (owner, 2026-12-28)
+Report #63 (1.46) was **again** a 7 Hz / 20 s-work program refused with `02` — the trainer kept launching low-Hz
+programs and never the vendor-proven 80 Hz / 4 s, so we still could not isolate WHICH part of the shape the unit
+rejects (the low frequency, the long work phase, or their combination). The owner's call: don't depend on the trainer —
+the app should test the unit itself.
+- **What it does.** On the **first link** to a unit (and once after each app update — prefs `selftest_<mac>` = the app
+  `versionCode` that last ran it), the app automatically drives the unit through four program shapes and records
+  whether it ran (`01`) or refused (`02`) each, then logs the 2×2 + a one-line cause and **sends the report by itself**.
+  The trainer only sees a note ("Автоматична проверка на модула… не пипай ~20 с"); a `▶` tap cancels it and starts the
+  training at once.
+- **Zero current, always.** Each shape is armed with the vendor's **exact double-arm recipe** (so `02` means the shape,
+  not the start sequence), but **no `levels()` is ever sent** — the only currents written are `WiProto.zero()`. The
+  state stays `IDLE` (no clock, no training); the trainer's program, strength and zones are left untouched.
+- **The 2×2 (rest held constant at 5 Hz / 100 %, only the program bytes change):** `80 Hz · 4 s` (vendor control),
+  `80 Hz · 20 s`, `7 Hz · 4 s`, `7 Hz · 20 s` (Кардио). From which ran, `SelfTest.conclusion()` names the cause: the long
+  work phase, the low frequency, their combination, or — if even the vendor shape is refused — the connection / unit.
+- **Code.** `SelfTest.java` (orchestrator: the shape list, the 2×2 verdict, the summary) drives `Session`'s real start
+  machinery via `Session.selfTestShape()` / `takeSelfTestVerdict()` / `endSelfTest()`; `MainActivity` arms it on link
+  (idle, run-notifications on), ticks it, and on done logs the summary + `autoReport("shape self-test")`.
+- Tests: `wiems/app/test/run.sh` 94 + 92 + 65 + 20 green (`UnitSim` test 12: a shape-limited sim unit — the self-test
+  isolates the long work phase, and separately the low frequency; output stays at 0; no fault).
+- **Not verified on the unit yet** — awaiting the next field report (#64), which will carry the 2×2 and the cause.
+
 ## v1.46 — "02" is not a counter: drop the minutes-quota story and the Dur ladder (owner, 2026-12-23)
 v1.45 added the vendor's `currents=0` keep-alive (good — the protocol mirror), but it kept telling the user the unit's
 **minutes counter** had hit its limit and kept running the Dur ladder (41 → 25 → 1 → 0). The owner's own **Apple

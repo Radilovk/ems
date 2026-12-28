@@ -369,8 +369,8 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `DeviceAlias.java` (140L, compile:music-sync*) — Own names for the suits in the device list (owner, 1.1.353): long-press a row (or tap its "i") → a name of one's own.
 - `DwArt.java` (1637L, compile:music-sync*) — Deep Wave's drawn parts (docs/xems-deep-wave.md §UI), all native, no bitmaps of text: <ul> <li>{@link Theme} — the bran…
 - `DwDevices.java` (320L, compile:music-sync*) — «Свържи устройство» on the Deep Wave page (owner, 1.1.687): the devices near, found here, one tap connects — never the …
-- `DwModel.java` (772L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): passive body procedures of the Australian current (Aussie, Ward…
-- `DwRun.java` (335L, compile:music-sync*) — Runs one Deep Wave program ({@link DwModel}) on a bodytech suit: every {@link #TICK_MS} it works out the phase, each zo…
+- `DwModel.java` (824L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): passive body procedures of the Australian current (Aussie, Ward…
+- `DwRun.java` (344L, compile:music-sync*) — Runs one Deep Wave program ({@link DwModel}) on a bodytech suit: every {@link #TICK_MS} it works out the phase, each zo…
 - `DwScreen.java` (2334L, compile:music-sync*) — Deep Wave (owner, 2026-12-15 — docs/xems-deep-wave.md): its own full-screen page, menu ☰ → "Deep Wave", for the passive…
 - `DwStore.java` (207L, compile:music-sync*) — Deep Wave's memory on this tablet (prefs "xems_deepwave"), per client (TrainUser.id; 0 = a guest, nothing kept): the se…
 - `FigureLook.java` (240L, compile:music-sync*) — The material of the body figures (owner, 1.1.651): the report's anthracite or Deep Wave's fine glass, one choice for th…
@@ -1300,7 +1300,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L13 ## What is shown (`wearable/DayCore`, pure Java, no AI)
   - L31 ## The easing (`DayCore.adapt`, `wearable/DayAdapt`)
 
-`docs/xems-deep-wave.md` (407L)
+`docs/xems-deep-wave.md` (431L)
   - L1 # Deep Wave — passive Aussie-current procedures on the bodytech suit
   - L12 ## Files
   - L22 ## The suit's limits (they shape the design)
@@ -1309,24 +1309,24 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L120 ## Phase kinds
   - L141 ## Programs
   - L168 ## Levels (strength)
-  - L177 ## Safety
-  - L188 ## UI (landscape)
-  - L227 ### Run screen: no stretched controls (owner, 1.1.653)
-  - L235 ### Zones screen: calm, no filler (owner, 1.1.655)
-  - L244 ### No labels on the figures (owner, 1.1.656)
-  - L248 ### A ground with depth (owner, 1.1.657)
-  - L258 ### Glass relief (owner, 1.1.665)
-  - L263 ### One ground, shared with the focus board (owner, 1.1.666)
-  - L270 ### The wider spot (owner, 1.1.667)
-  - L278 ## Evidence (what the texts may claim)
-  - L297 ### 1.1.668 — one first screen, smooth figures, zones that belong to the figure
-  - L311 ### 1.1.669 — matte glare on the glass
-  - L316 ### 1.1.670 — smooth glass (owner's own retouch as the reference)
-  - L322 ### 1.1.680 — anthracite zones with the focus board's relief
-  - L329 ## Deep Wave per tablet (owner, 1.1.681)
-  - L385 ## Left / right legs and calves (owner, 1.1.682)
-  - L394 ### Set on the tablet, suits allowed by themselves (owner, 1.1.683)
-  - L402 ### Лифтинг, the calves at rest (owner, 1.1.684)
+  - L201 ## Safety
+  - L212 ## UI (landscape)
+  - L251 ### Run screen: no stretched controls (owner, 1.1.653)
+  - L259 ### Zones screen: calm, no filler (owner, 1.1.655)
+  - L268 ### No labels on the figures (owner, 1.1.656)
+  - L272 ### A ground with depth (owner, 1.1.657)
+  - L282 ### Glass relief (owner, 1.1.665)
+  - L287 ### One ground, shared with the focus board (owner, 1.1.666)
+  - L294 ### The wider spot (owner, 1.1.667)
+  - L302 ## Evidence (what the texts may claim)
+  - L321 ### 1.1.668 — one first screen, smooth figures, zones that belong to the figure
+  - L335 ### 1.1.669 — matte glare on the glass
+  - L340 ### 1.1.670 — smooth glass (owner's own retouch as the reference)
+  - L346 ### 1.1.680 — anthracite zones with the focus board's relief
+  - L353 ## Deep Wave per tablet (owner, 1.1.681)
+  - L409 ## Left / right legs and calves (owner, 1.1.682)
+  - L418 ### Set on the tablet, suits allowed by themselves (owner, 1.1.683)
+  - L426 ### Лифтинг, the calves at rest (owner, 1.1.684)
 
 `docs/xems-ems-physiology.md` (269L)
   - L1 # EMS physiology — the knowledge the algorithms stand on
@@ -1797,7 +1797,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L36 ## Tests
   - L42 ## Not known until the device
 
-`docs/xems-wiems-app.md` (595L)
+`docs/xems-wiems-app.md` (618L)
   - L1 # XEMS WiEMS — light tablet app for one WiEMS unit, XEMS or bodytech suit (wiems/app, v1.21)
   - L7 ## What it is
   - L31 ## Look (v1.1, owner: XBody's design level or better, never lower)
@@ -1832,15 +1832,16 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L436 ## v1.34 — the key search really runs (reports 13–15, 16–17.11)
   - L458 ## v1.35 — the vendor app has no quota key (decompiled NooFit Pro 1.1.4, 17.11)
   - L477 ## v1.36 — broad quota-key sweep on uuidSerieMinutos (after the 1.35 live test)
-  - L486 ## v1.46 — "02" is not a counter: drop the minutes-quota story and the Dur ladder (owner, 2026-12-23)
-  - L509 ## v1.45 — currents=0 keep-alive through arm + count-down (owner's capture finding, 2026-12-23)
-  - L522 ## v1.44 — retire the quota probe (it was the phantom second start) (owner, 2026-11-28)
-  - L532 ## v1.43 — the real cause: the start sequence, not the minutes (vendor capture 2, 2026-11-28)
-  - L547 ## v1.42 — the hold covers a full pass (report #40, 17.11)
-  - L556 ## v1.41 — the quota search gets a fair chance before a real start (report #39, 17.11)
-  - L574 ## v1.37 — the self-update retries a failed install by itself (owner: the client tablet must update with no one there)
-  - L585 ## Build / test
-  - L592 ## Not verified yet
+  - L486 ## v1.47 — the automatic zero-current shape self-test (owner, 2026-12-28)
+  - L509 ## v1.46 — "02" is not a counter: drop the minutes-quota story and the Dur ladder (owner, 2026-12-23)
+  - L532 ## v1.45 — currents=0 keep-alive through arm + count-down (owner's capture finding, 2026-12-23)
+  - L545 ## v1.44 — retire the quota probe (it was the phantom second start) (owner, 2026-11-28)
+  - L555 ## v1.43 — the real cause: the start sequence, not the minutes (vendor capture 2, 2026-11-28)
+  - L570 ## v1.42 — the hold covers a full pass (report #40, 17.11)
+  - L579 ## v1.41 — the quota search gets a fair chance before a real start (report #39, 17.11)
+  - L597 ## v1.37 — the self-update retries a failed install by itself (owner: the client tablet must update with no one there)
+  - L608 ## Build / test
+  - L615 ## Not verified yet
 
 `docs/xems-wiems.md` (83L)
   - L1 # WiEMS unit in XEMS and on the XBody machine (1.1.446-ai, XBody mod v7, bridge v3)
@@ -2016,7 +2017,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 `vr-workout/assets/CREDITS.md` (29L)
   - L1 # Asset credits
 
-`wiems/PROTOCOL.md` (249L)
+`wiems/PROTOCOL.md` (262L)
   - L1 # WiEMS unit — BLE protocol (from capture 1)
   - L16 ## Device
   - L24 ## Characteristics (value handle on this unit; match by UUID, never by handle)
@@ -2027,12 +2028,13 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L135 ## Live probe result on the owner's unit (1.35, 17.11 13:15 Sofia, report #18)
   - L146 ## Capture 2 (2026-11-28) — the vendor starting THIS unit, and what "02" really is
   - L162 ## Report #62 (2026-12-23, app 1.46) — the unit refuses the low-Hz / long-work program shape
-  - L177 ## Sequences seen
-  - L200 ## Still open
-  - L208 ## Wiems Easy (com.wiemspro.wiemsProEasy 2.0.1)
-  - L212 ## Seen on the unit (XEMS WiEMS app trace, 2026-10-16)
-  - L223 ## The strengths write carries a check (decoded 2026-10-16) — the cause of "86"
-  - L231 ## From the vendor's code (NooFit Pro = Wiems Easy for Android, `com.wiemspro.wiemsProEasy`, 2026-11-09)
+  - L177 ## Report #63 (2026-12-28, app 1.46) — the same shape refusal, so the app now tests itself (→ 1.47)
+  - L190 ## Sequences seen
+  - L213 ## Still open
+  - L221 ## Wiems Easy (com.wiemspro.wiemsProEasy 2.0.1)
+  - L225 ## Seen on the unit (XEMS WiEMS app trace, 2026-10-16)
+  - L236 ## The strengths write carries a check (decoded 2026-10-16) — the cause of "86"
+  - L244 ## From the vendor's code (NooFit Pro = Wiems Easy for Android, `com.wiemspro.wiemsProEasy`, 2026-11-09)
 
 `wiems/README.md` (74L)
   - L1 # WiEMS (WiemsPro) EMS unit → XEMS — how we get the BLE protocol

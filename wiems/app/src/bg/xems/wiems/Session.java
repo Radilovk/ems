@@ -484,6 +484,21 @@ final class Session {
             push(WiProto.zero(), T_PLAIN);
             lastKa = now;
         }
+        // v1.47: the zero-current self-test — one program shape is armed (the vendor's exact double-arm), and the
+        // unit's first answer is the verdict (no re-arms, no training). The orchestrator ({@link SelfTest}) reads it
+        // and arms the next shape. Resolved here, before the training count-down logic below, so a refusal never
+        // raises the no-start card and an accept never starts a clock.
+        if (selfTest && wi == WI_COUNT && !progQueued()) {
+            if (wiGo) selfVerdict = 1;                       // "01": the unit would run this shape
+            else if (countCode >= 2) selfVerdict = countCode;   // "02" (or another code): refused
+            else if (now - wiAt >= NO_START_MS) selfVerdict = 0;   // silent
+            if (selfVerdict >= 0) {
+                log("self-test: shape verdict " + (selfVerdict == 1 ? "ran \"01\""
+                        : selfVerdict == 0 ? "silent" : "refused \"" + Integer.toHexString(selfVerdict) + "\""));
+                selfTestStop();
+            }
+            return;
+        }
         // v1.19 (owner: "it links, ▶ does nothing, its LEDs stay dark"): with the run notifications on, a unit
         // that took "25" and gave no "01" in NO_START_MS did NOT start — say so instead of running the clock blind
         if (wi == WI_COUNT && !progQueued() && !wiGo && runNotifyArmed && now - wiAt >= NO_START_MS) {
@@ -657,7 +672,7 @@ final class Session {
         // status characteristic). The zones and strength go back to what the unit last ran with — else the next ▶
         // sends the same and it trips again — and the screen names what changed.
         int b = v[0] & 0xFF;
-        if (wi == WI_COUNT && b == 2 && retryDur(now)) return;
+        if (!selfTest && wi == WI_COUNT && b == 2 && retryDur(now)) return;
         if (wi == WI_COUNT && b != 1) {
             countCode = b;                          // the unit answered the start with something else: shown if it never runs
             log("count-down: the unit notified " + Integer.toHexString(b));
@@ -800,6 +815,83 @@ final class Session {
         stopUnit();
         sent = null;
         noStart = true;
+    }
+
+    // ---------------------------------------------------------------- v1.47: the zero-current program-shape self-test
+    /** On link, the orchestrator arms a few program shapes here (no output on the body) to learn which the unit runs. */
+    boolean selfTest;
+    /** The verdict for the shape now armed: −1 pending, 0 silent, 1 ran ("01"), ≥ 2 refused with that code. */
+    private int selfVerdict = -1;
+    /** The training's live program, kept while the self-test borrows {@link #cur}, put back in {@link #endSelfTest}. */
+    private Program savedCur;
+    private boolean savedCurSet;
+
+    boolean selfTesting() {
+        return selfTest;
+    }
+
+    /**
+     * Arm ONE program shape at zero current with the vendor's exact double-arm recipe (as a real start, but strengths
+     * stay 0 so nothing goes to the body), and read the unit's first answer as the verdict. The state stays IDLE — no
+     * clock, no training. {@link #tick} resolves the verdict; the orchestrator takes it and arms the next shape.
+     */
+    void selfTestShape(Program shape, long now) {
+        if (!selfTest) {                             // entering the self-test: remember the training's live program
+            savedCur = cur;
+            savedCurSet = true;
+        }
+        selfTest = true;
+        selfVerdict = -1;
+        // Only {@link #cur} is borrowed for the arm (program()/rest() read it). The training's program ({@link #prog}),
+        // strength and zones ({@link #ch}) are left untouched — nothing of the trainer's setup is lost. No output ever
+        // reaches the body: the self-test only ever sends zero currents (the arm's {@link WiProto#zero}); it never
+        // calls levels(), because the state stays IDLE (no training, no clock).
+        cur = shape;
+        dur = DUR_VENDOR;
+        sendArmBlock();
+        wi = WI_ARM;
+        wiGo = false;
+        armAt = now;
+        lastKa = now;
+        wiAt = now;
+        countCode = -1;
+        durTries = 0;
+        rearm = false;
+        autoRearms = 0;
+    }
+
+    /** A shape is resolved: stop the unit (zero current), back to idle; the verdict waits for the orchestrator. */
+    private void selfTestStop() {
+        dropQueued(T_PROG);
+        push(WiProto.run(false), T_PLAIN);
+        push(WiProto.zero(), T_PLAIN);
+        wi = WI_IDLE;
+        wiGo = false;
+        sent = null;
+    }
+
+    /** The resolved verdict (−1 while the shape is still being tried); taken once, then back to pending. */
+    int takeSelfTestVerdict() {
+        int v = selfVerdict;
+        if (v >= 0) selfVerdict = -1;
+        return v;
+    }
+
+    /** End the self-test (all shapes done, or a ▶ tap took over) — leave the unit stopped. */
+    void endSelfTest() {
+        selfTest = false;
+        selfVerdict = -1;
+        if (savedCurSet) {                           // put the training's program back
+            cur = savedCur;
+            savedCur = null;
+            savedCurSet = false;
+        }
+        dropQueued(T_PROG);
+        push(WiProto.run(false), T_PLAIN);
+        push(WiProto.zero(), T_PLAIN);
+        wi = WI_IDLE;
+        wiGo = false;
+        sent = null;
     }
 
     private void unitHalted(String why) {

@@ -179,7 +179,8 @@ public final class DwModel {
                     "Ясно стягане и отпускане в ритъм — силно, но спокойно.",
                     "1 kHz на пакети по 2 ms (Aussie, оптимумът на комфорта при Ward): плътно, гладко съкращение по "
                             + "4 с на зона, зоните се редуват — много повторения, тонус и издръжливост на влакната "
-                            + "(тип IIa), повтарящо се опъване на фасцията и кожата над мускула.",
+                            + "(тип IIa), повтарящо се опъване на фасцията и кожата над мускула. В паузата — меки потрепвания "
+                            + "6 пъти в секунда: мускулната помпа движи кръвта и водата и в почивката, почти без умора.",
                     1000, 500, 50, 2, 4, 4, 1, TOGETHER, 8, C_FIRM, false),
             new Kind(LIFT, "Лифтинг",
                     "Дълбоко, силно задържано стягане — най-много, колкото се търпи спокойно.",
@@ -187,7 +188,8 @@ public final class DwModel {
                             + "(тетанично) съкращение. Токът включва и бързите влакна тип II от първата секунда, "
                             + "без тежест за ставите — те дават плътността и формата и първи намаляват с възрастта. "
                             + "6 с задържане на зона, после следващата — всяка почива поне 12 с: влакната се "
-                            + "възстановяват и всяко съкращение е пълно.",
+                            + "възстановяват и всяко съкращение е пълно. В паузата — леки потрепвания (6 в секунда, "
+                            + "под половината от силата): кръвта отнася умората, а бързите влакна почиват.",
                     1000, 500, 50, 4, 6, 12, 1.5f, TOGETHER, 8, C_LIFT, false),
             new Kind(WAVE, "Вълна",
                     "Стягане, което тръгва отдолу и се качва към корема — като вълна.",
@@ -195,7 +197,8 @@ public final class DwModel {
                             + "ако са включени; после почивка. "
                             + "Всяко съкращение притиска вените и лимфните съдове и ги изпразва нагоре, всяко "
                             + "отпускане ги пълни отново — мускулна помпа в посоката на оттока (като пресотерапия, но "
-                            + "отвътре). 30 пакета в секунда — гладко, по-малко уморяващо стягане.",
+                            + "отвътре). 30 пакета в секунда — гладко, по-малко уморяващо стягане. Докато вълната почива, "
+                            + "краката потрепват леко — помпата не спира.",
                     1000, 500, 30, 4, 3.5f, 0, 0.8f, WAVE_UP, 8, C_WAVE, false),
             new Kind(PUMP, "Помпа",
                     "Бавни ритмични потрепвания, два пъти в секунда.",
@@ -432,12 +435,13 @@ public final class DwModel {
 
     public static final Program[] PROGRAMS = {
             new Program("lift", "Лифтинг на седалището", "Lift",
-                    "Повдигнато, стегнато, заоблено седалище",
+                    "Повдигнато, заоблено седалище — повече обем и форма",
                     "Увиснало или „плоско“ седалище; форма без тренировка.", C_LIFT, G_LIFT,
                     z(false, true, false), ALL, 10, 48, "2 пъти седмично",
                     SEX_ANY, false,
                     "Дълбокото Aussie стягане натоварва седалището и бедрото на всяка страна (един канал, своя сила) с пълна "
-                            + "сила, докато клиентът лежи. "
+                            + "сила, докато клиентът лежи — тук води най-силното задържано стягане (обем и повдигане; "
+                            + "за тонус на цялото тяло — „Стягане на тялото“). "
                             + "Бързите влакна тип II (те държат плътността и формата и първи намаляват след 25 г.) "
                             + "се включват още от първите минути. Ритъм 6 с работа / 12 с почивка — пълни "
                             + "съкращения без изтощаване. Накрая вълната изтегля метаболитите и водата, отпускането "
@@ -447,19 +451,20 @@ public final class DwModel {
                             + "kHz токовете (Ward); спрямо обикновени импулси — сравнимо. Видимият лифтинг идва от по-плътния "
                             + "мускул; резултатът зависи и от храненето.",
                     ph(WAKE, 3), ph(FIRM, 4), ph(LIFT, 12), ph(WAVE, 4), ph(CALM, 2)),
-            new Program("shape", "Оформяне и стягане", "Shape",
-                    "По-изваяна линия на ханша, бедрата и корема",
-                    "Форма, а не просто по-малко килограми; стягане след отслабване.", C_FIRM, G_SHAPE,
+            new Program("shape", "Стягане на тялото", "Tone",
+                    "Плътни, стегнати крака и корем — тонус, без обем",
+                    "Отпуснато тяло, стягане след отслабване, малко време за спорт.", C_FIRM, G_SHAPE,
                     z(true, true, false), ALL, 10, 48, "2 пъти седмично",
                     SEX_ANY, false,
-                    "Бедрото и седалището на всяка страна работят заедно, на смени с корема: първо стягане в ритъм (тонус, "
-                            + "плътност), после силен лифтинг, накрая вълна отдолу нагоре. Силата на всяка страна е отделна — избирателно точно там, "
+                    "Бедрото и седалището на всяка страна работят заедно, на смени с корема: най-дълго — стягане в ритъм "
+                            + "(тонус и плътност, то води тук), после кратък лифтинг, накрая вълна отдолу нагоре. За обем и повдигане на "
+                            + "седалището — „Лифтинг на седалището“. Силата на всяка страна е отделна — избирателно точно там, "
                             + "където трябва, без обема, който дава тежката тренировка на бедрата.",
                     "Тонус и сила от електростимулация: доказани. Оформянето е резултат от по-плътния мускул и по-малко "
                             + "задържана вода; мазнините се топят от общия разход и храненето, не локално.",
-                    ph(WAKE, 3), ph(FIRM, 8), ph(LIFT, 8), ph(WAVE, 4), ph(CALM, 2)),
+                    ph(WAKE, 3), ph(FIRM, 10), ph(LIFT, 6), ph(WAVE, 4), ph(CALM, 2)),
             new Program("drain", "Дренаж", "Drain",
-                    "По-прибрани обиколки, леки крака",
+                    "Леки крака и по-прибрани обиколки — изтегля задържаната вода",
                     "Задържана вода, тежки и подути крака, дълго седене или стоене.", C_WAVE, G_DRAIN,
                     z(true, true, false), ALL, 8, 24, "2–3 пъти седмично",
                     SEX_ANY, false,
@@ -472,7 +477,7 @@ public final class DwModel {
                             + "изследвано за седалището). Обиколките се прибират от изведената вода — бърз, но "
                             + "временен ефект, който се поддържа с курс и движение. Не е лечение на лимфедем.",
                     ph(WAKE, 2), ph(PUMP, 4), ph(WAVE, 15), ph(PUMP, 2), ph(CALM, 2)),
-            new Program("smooth", "Гладка кожа · антицелулит", "Smooth",
+            new Program("smooth", "Гладка кожа", "Smooth",
                     "По-гладка, плътна кожа; колаген и по-малко целулит",
                     "Целулит, неравна и отпусната кожа на седалището и бедрата.", C_MICRO, G_SMOOTH,
                     z(false, true, false), ALL, 10, 48, "2 пъти седмично",
@@ -485,9 +490,9 @@ public final class DwModel {
                             + "лаборатория и при животни, при хора — непряко. Целулитът намалява видимо, но не изчезва "
                             + "напълно; най-добре с движение, вода и хранене.",
                     ph(WAKE, 2), ph(MICRO, 6), ph(WAVE, 6), ph(FIRM, 5), ph(LIFT, 4), ph(CALM, 2)),
-            new Program("renew", "Антиейджинг 40+", "Renew",
-                    "Тонус, стойка и свежи мускули за цялото тяло",
-                    "Над 40 г., когато тялото „се отпуска“; малко време за тренировка.", 0xFFFFB547, G_RENEW,
+            new Program("renew", "Стягане на тялото", "Tone 40+",
+                    "Плътни, стегнати крака и корем — тонус, без обем",
+                    "След 40 г., когато тялото „се отпуска“: по-дълги почивки, бързите влакна на фокус.", 0xFFFFB547, G_RENEW,
                     z(true, true, false), ALL, 10, 72, "2 пъти седмично, после поддръжка",
                     SEX_ANY, false,
                     "Работят най-големите мускули на тялото — седалище, бедра, корем — с акцент върху бързите влакна, "
@@ -538,7 +543,7 @@ public final class DwModel {
                             + "стена и общия разход. Не на пълен стомах.",
                     ph(WAKE, 2), ph(FIRM, 6), ph(LIFT, 12), ph(MICRO, 3), ph(CALM, 2)),
             // owner, 1.1.651: a man's passive procedure is the abdomen only (his electrodes there, no other zone)
-            new Program("men", "Корем за мъже", "Core Men",
+            new Program("men", "Стегнат корем", "Core",
                     "Плътна, релефна коремна стена и по-стегната талия",
                     "Мъже: отпуснат корем от седене, корем без релеф, слаб корем и кръст.", 0xFF22D3EE, G_FLAT,
                     z(true, false, false), z(true, false, false), 12, 48, "2–3 пъти седмично",
@@ -562,6 +567,28 @@ public final class DwModel {
             if (female ? p.sex != SEX_MALE : p.sex == SEX_MALE) out.add(p);
         }
         return out;
+    }
+
+    /**
+     * The programs a client sees (owner, 1.1.686: one name per idea): by sex, and «Стягане на тялото» in its 40+ form
+     * (renew: longer rests, 72 h) for a client of 40 or more — the age is known, never asked. Unknown age (a guest):
+     * the base form.
+     */
+    public static List<Program> forClient(boolean female, int age) {
+        List<Program> out = new ArrayList<Program>();
+        for (Program p : forSex(female)) {
+            Program q = forAge(p, age);
+            if (!out.contains(q)) out.add(q);
+        }
+        return out;
+    }
+
+    /** The form of a program for this age: shape ↔ renew (the same «Стягане на тялото»). */
+    public static Program forAge(Program p, int age) {
+        if (p == null) return null;
+        if ("shape".equals(p.id) && age >= 40) return byId("renew");
+        if ("renew".equals(p.id) && age < 40) return byId("shape");
+        return p;
     }
 
     /** May a client of this sex have the program? */
@@ -668,6 +695,62 @@ public final class DwModel {
 
     public static float zoneFactor(int kind, int z, boolean[] on, double t) {
         return zoneFactor(kind, z, on, t, false);
+    }
+
+    // ------------------------------------------------------------------ active pause (owner, 1.1.686)
+
+    /*
+     * In the rest of a rhythmic kind the muscle gets soft twitches, 6 a second (Aussie bursts at a low rate, the same
+     * carrier: no waveform change): the muscle pump keeps the blood and the water moving in the pause, almost without
+     * fatigue (a twitch, not a contraction; stimulation in the rest raises the muscle's blood flow — docs/xems-deep-wave.md
+     * «Active pause»). Automatic, never a choice on the procedure (Settings can turn it off: DwStore.pauseMassage).
+     * Only where nothing else works (one zone at a time): the common rest after the last turn of the round, 1 s clear
+     * of every contraction; the turn that twitches is the legs, else the calves, else the abdomen (the biggest pump).
+     * Not in the pelvic kinds (their rest is "relax"), the steady kinds (no rest) and the calm.
+     */
+
+    /** Share of the zone's level for the pause twitches, per kind (0 = none): tone and wave ½, strength 0.4. */
+    public static final float[] PAUSE_SHARE = {0f, 0.5f, 0.4f, 0.5f, 0f, 0f, 0f, 0f, 0f};
+    public static final int PAUSE_HZ = 6, PAUSE_MS = 4;
+    /** Clear of every contraction on both sides; the twitches' own soft edge; the shortest window worth it. */
+    public static final float PAUSE_MARGIN = 1f, PAUSE_EDGE = 0.5f, PAUSE_MIN = 1.5f;
+
+    /** Burst ON / OFF ms of the pause twitches. */
+    public static int[] pauseBurst() {
+        return new int[]{PAUSE_MS, 1000 / PAUSE_HZ - PAUSE_MS};
+    }
+
+    /** The turn that twitches in the common rest: the legs, else the calves, else the abdomen. */
+    static int pauseTurn(boolean[] on) {
+        if (on[LEG_L] || on[LEG_R]) return turn(LEG_L);
+        if (on[CALF_L] || on[CALF_R]) return turn(CALF_L);
+        return turn(ABS);
+    }
+
+    /** The twitch level 0..PAUSE_SHARE of zone z at second t (0 = no twitch). Never while any zone contracts (test). */
+    public static float pauseFactor(int kind, int z, boolean[] on, double t, boolean smooth) {
+        Kind k = kind(kind);
+        if (t < 0 || PAUSE_SHARE[k.id] <= 0f || k.cue || k.mode == STEADY) return 0f;
+        if (z < 0 || z >= ZONES || !on[z] || turn(z) != pauseTurn(on)) return 0f;
+        int n = turns(on);
+        float[] e = env(kind, smooth);
+        float slot = on(e) + GAP_S;
+        double cyc = cycle(kind, n, smooth);
+        double a = (n - 1) * slot + on(e) + PAUSE_MARGIN, b = cyc - PAUSE_MARGIN;
+        if (b - a < PAUSE_MIN) return 0f;
+        double c = t % cyc;
+        if (c < a || c >= b) return 0f;
+        return PAUSE_SHARE[k.id] * ramp(Math.min(c - a, b - c) / PAUSE_EDGE, true);
+    }
+
+    /** Seconds of pause twitches in one round (0 = none) — for the texts. */
+    public static double pauseSeconds(int kind, boolean[] on, boolean smooth) {
+        Kind k = kind(kind);
+        if (PAUSE_SHARE[k.id] <= 0f || k.cue || k.mode == STEADY) return 0;
+        int n = turns(on);
+        float[] e = env(kind, smooth);
+        double w = cycle(kind, n, smooth) - PAUSE_MARGIN - ((n - 1) * (on(e) + GAP_S) + on(e) + PAUSE_MARGIN);
+        return w < PAUSE_MIN ? 0 : w;
     }
 
     /** Zones on in on[]. */

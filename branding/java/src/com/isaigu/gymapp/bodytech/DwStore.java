@@ -196,6 +196,15 @@ final class DwStore {
      * The contraction's shape: the smooth wave (S-shaped ramps 1–1.5 s, default) or firm (short straight ramps). A
      * tablet setting (Settings → Костюм bodytech → «Deep Wave · плавна вълна», owner 1.1.649), not on the page.
      */
+    /** The pause twitches of the rhythmic kinds (DwModel «active pause»): on unless turned off in Settings. */
+    boolean pauseMassage() {
+        return p.getBoolean("pause_massage", true);
+    }
+
+    void setPauseMassage(boolean on) {
+        p.edit().putBoolean("pause_massage", on).apply();
+    }
+
     boolean smooth() {
         return p.getBoolean("smooth", true);
     }

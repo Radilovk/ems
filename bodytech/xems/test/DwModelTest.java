@@ -260,6 +260,59 @@ public class DwModelTest {
         eq("drain: calves allowed", true, DwModel.byId("drain").allowed[DwModel.CALF_L] && DwModel.byId("drain").allowed[DwModel.CALF_R]);
         eq("drain: both legs on", true, DwModel.byId("drain").zones[DwModel.LEG_L] && DwModel.byId("drain").zones[DwModel.LEG_R]);
         eq("lift's name", "Лифтинг на седалището", DwModel.byId("lift").name);
+
+        // one name per idea (owner, 1.1.686): a client sees distinct names; 40+ gets the 40+ form of «Стягане на тялото»
+        for (int age : new int[]{-1, 30, 45}) {
+            for (boolean fem : new boolean[]{true, false}) {
+                java.util.List<DwModel.Program> l = DwModel.forClient(fem, age);
+                java.util.Set<String> names = new java.util.HashSet<String>();
+                for (DwModel.Program p : l) eq("distinct name " + p.name + " age " + age, true, names.add(p.name));
+                if (fem) eq("women " + age + ": seven", 7, l.size());
+                else eq("men " + age + ": one", 1, l.size());
+            }
+        }
+        eq("30: shape", true, DwModel.forClient(true, 30).contains(DwModel.byId("shape")));
+        eq("45: renew", true, DwModel.forClient(true, 45).contains(DwModel.byId("renew")));
+        eq("45: no shape", false, DwModel.forClient(true, 45).contains(DwModel.byId("shape")));
+        eq("guest: shape", true, DwModel.forClient(true, -1).contains(DwModel.byId("shape")));
+        eq("forAge back", DwModel.byId("shape"), DwModel.forAge(DwModel.byId("renew"), 35));
+
+        // active pause: never with a contraction (any kind, any zones, both shapes), legs first, never pelvic / steady
+        int combos = 1 << DwModel.ZONES;
+        for (int mask = 1; mask < combos; mask++) {
+            boolean[] on = new boolean[DwModel.ZONES];
+            for (int z = 0; z < DwModel.ZONES; z++) on[z] = (mask & (1 << z)) != 0;
+            for (int kd = 0; kd < DwModel.KINDS; kd++) {
+                for (boolean sm : new boolean[]{false, true}) {
+                    double cyc = DwModel.cycle(kd, DwModel.turns(on), sm);
+                    boolean bad = false;
+                    for (double t = 0; t < 3 * cyc && !bad; t += 0.05) {
+                        float tw = 0, work = 0;
+                        int twTurns = 0;
+                        boolean[] tt = new boolean[DwModel.TURNS];
+                        for (int z = 0; z < DwModel.ZONES; z++) {
+                            float p = DwModel.pauseFactor(kd, z, on, t, sm);
+                            if (p > 0 && !tt[DwModel.turn(z)]) { tt[DwModel.turn(z)] = true; twTurns++; }
+                            tw = Math.max(tw, p);
+                            // a contraction within the margin on either side
+                            for (double d = -0.95; d <= 0.95; d += 0.05) work = Math.max(work, DwModel.zoneFactor(kd, z, on, t + d, sm));
+                        }
+                        if (tw > 0 && (work > 0 || twTurns > 1)) bad = true;
+                    }
+                    if (bad) eq("pause clear of work: kind " + kd + " mask " + mask + (sm ? " smooth" : ""), 0, 1);
+                }
+            }
+        }
+        boolean[] legs = {false, true, true, false, false};
+        eq("lift, legs: ≥ 10 s of twitches a round", true, DwModel.pauseSeconds(DwModel.LIFT, legs, true) >= 10);
+        eq("firm, legs: twitches", true, DwModel.pauseSeconds(DwModel.FIRM, legs, true) > 0);
+        eq("hold: none", 0.0, DwModel.pauseSeconds(DwModel.HOLD, legs, true));
+        eq("pump (steady): none", 0.0, DwModel.pauseSeconds(DwModel.PUMP, legs, true));
+        boolean[] absLegs = {true, true, true, false, false};
+        boolean absTw = false;
+        for (double t = 0; t < 60; t += 0.1) absTw |= DwModel.pauseFactor(DwModel.LIFT, DwModel.ABS, absLegs, t, true) > 0;
+        eq("abdomen + legs: the legs twitch, not the abdomen", false, absTw);
+        eq("pause burst 6 Hz", 166, DwModel.pauseBurst()[0] + DwModel.pauseBurst()[1]);
         eq("men: calves never", false, DwModel.byId("men").allowed[DwModel.CALF_L]);
 
         if (fails > 0) {

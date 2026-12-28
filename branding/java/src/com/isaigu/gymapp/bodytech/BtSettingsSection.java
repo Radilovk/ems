@@ -160,6 +160,10 @@ public final class BtSettingsSection {
                             + "ефектът остава, усещането е по-приятно. Изкл: кратки прави рампи — най-силният тласък "
                             + "за дренаж и по-бързи стягания за тазовото дъно, но по-рязко усещане.",
                     dw.smooth(), new DwSmooth(dw)), XemsUi.matchWrap(a, 16));
+            sh.body.addView(XemsUi.toggleRow(a, "Deep Wave · масаж в паузите",
+                    "Вкл: в почивката между стяганията мускулът леко потрепва (6 пъти в секунда) — кръвта и водата се "
+                            + "движат и в паузата, почти без умора. Изкл: паузите са тихи (ако на някого е неприятно).",
+                    dw.pauseMassage(), new DwPause(dw)), XemsUi.matchWrap(a, 16));
             TextView more = XemsUi.chip(a, adv ? "Разширени ▴" : "Разширени ▾", adv, XemsUi.ACCENT);
             more.setOnClickListener(new Adv(this));
             LinearLayout.LayoutParams mp = XemsUi.matchWrap(a, 16);
@@ -397,6 +401,19 @@ public final class BtSettingsSection {
         @Override
         public void onToggle(boolean on) {
             store.setSmooth(on);
+        }
+    }
+
+    static final class DwPause implements XemsUi.OnToggle {
+        private final DwStore store;
+
+        DwPause(DwStore store) {
+            this.store = store;
+        }
+
+        @Override
+        public void onToggle(boolean on) {
+            store.setPauseMassage(on);
         }
     }
 

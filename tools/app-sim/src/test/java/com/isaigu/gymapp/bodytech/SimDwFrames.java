@@ -44,6 +44,7 @@ public class SimDwFrames {
         for (int i = 0; i < 8; i++) {
             double t = i * 2.0;
             for (int z = 0; z < DwModel.ZONES; z++) s.run.live[z] = DwModel.zoneFactor(DwModel.WAVE, z, s.run.zoneOn, t, true);
+            for (int z = 0; z < DwModel.ZONES; z++) s.run.twitch[z] = DwModel.pauseFactor(DwModel.WAVE, z, s.run.zoneOn, t, true);
             Ui.real(300);
             Ui.shotPx(SimDeepWave.top(), "dwf-run-" + i, 1920, 1200);
         }

@@ -34,13 +34,13 @@
     .registers 2
 
     .prologue
-    .line 282
+    .line 284
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 283
+    .line 285
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$SuitWatch;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
-    .line 284
+    .line 286
     return-void
 .end method
 
@@ -52,7 +52,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 288
+    .line 290
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$SuitWatch;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/bodytech/DwScreen;->closed:Z
@@ -92,12 +92,12 @@
 
     if-gez v0, :cond_28
 
-    .line 294
+    .line 296
     :cond_27
     :goto_27
     return-void
 
-    .line 289
+    .line 291
     :cond_28
     invoke-static {v1, v1}, Lcom/isaigu/gymapp/bodytech/BtBridge;->connectedMac(Ljava/lang/String;[I)Ljava/lang/String;
 
@@ -105,7 +105,7 @@
 
     if-eqz v0, :cond_3f
 
-    .line 290
+    .line 292
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$SuitWatch;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwScreen;->main:Landroid/os/Handler;
@@ -122,7 +122,7 @@
 
     goto :goto_27
 
-    .line 293
+    .line 295
     :cond_3f
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$SuitWatch;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 

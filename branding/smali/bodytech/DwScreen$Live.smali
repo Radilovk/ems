@@ -26,154 +26,185 @@
     .registers 2
 
     .prologue
-    .line 2184
+    .line 2203
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2185
+    .line 2204
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Live;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
-    .line 2186
+    .line 2205
     return-void
 .end method
 
 
 # virtual methods
 .method public fill(Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;J)V
-    .registers 11
+    .registers 15
 
     .prologue
-    const/4 v1, 0x1
+    const/4 v2, 0x1
 
-    const/4 v2, 0x0
+    const/4 v3, 0x0
 
-    .line 2190
+    const/high16 v10, 0x3e800000    # 0.25f
+
+    const/4 v1, 0x0
+
+    .line 2209
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Live;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
-    iget-object v4, v0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
+    iget-object v5, v0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
 
-    .line 2191
-    invoke-virtual {v4}, Lcom/isaigu/gymapp/bodytech/DwRun;->kind()Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
+    .line 2210
+    invoke-virtual {v5}, Lcom/isaigu/gymapp/bodytech/DwRun;->kind()Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
-    move-result-object v5
+    move-result-object v6
 
-    move v3, v2
+    move v4, v3
 
-    .line 2192
-    :goto_b
+    .line 2211
+    :goto_e
     const/4 v0, 0x5
 
-    if-ge v3, v0, :cond_32
+    if-ge v4, v0, :cond_4b
 
-    .line 2193
+    .line 2212
     iget-object v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->on:[Z
 
-    iget-object v6, v4, Lcom/isaigu/gymapp/bodytech/DwRun;->zoneOn:[Z
+    iget-object v7, v5, Lcom/isaigu/gymapp/bodytech/DwRun;->zoneOn:[Z
 
-    aget-boolean v6, v6, v3
+    aget-boolean v7, v7, v4
 
-    aput-boolean v6, v0, v3
+    aput-boolean v7, v0, v4
 
-    .line 2194
-    iget-object v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->live:[F
+    .line 2214
+    iget-object v7, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->live:[F
 
-    iget-object v6, v4, Lcom/isaigu/gymapp/bodytech/DwRun;->live:[F
+    iget-object v0, v5, Lcom/isaigu/gymapp/bodytech/DwRun;->live:[F
 
-    aget v6, v6, v3
+    aget v8, v0, v4
 
-    aput v6, v0, v3
+    iget-object v0, v5, Lcom/isaigu/gymapp/bodytech/DwRun;->twitch:[F
 
-    .line 2195
-    iget-object v6, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->level:[I
+    aget v0, v0, v4
 
-    iget-object v0, v4, Lcom/isaigu/gymapp/bodytech/DwRun;->zoneOn:[Z
+    cmpl-float v0, v0, v1
 
-    aget-boolean v0, v0, v3
+    if-lez v0, :cond_47
 
-    if-eqz v0, :cond_30
+    const/high16 v0, 0x3f000000    # 0.5f
 
-    iget-object v0, v4, Lcom/isaigu/gymapp/bodytech/DwRun;->level:[I
+    iget-object v9, v5, Lcom/isaigu/gymapp/bodytech/DwRun;->twitch:[F
 
-    aget v0, v0, v3
+    aget v9, v9, v4
 
-    :goto_2a
-    aput v0, v6, v3
+    mul-float/2addr v0, v9
 
-    .line 2192
-    add-int/lit8 v0, v3, 0x1
+    add-float/2addr v0, v10
 
-    move v3, v0
+    :goto_2f
+    invoke-static {v8, v0}, Ljava/lang/Math;->max(FF)F
 
-    goto :goto_b
+    move-result v0
 
-    .line 2195
-    :cond_30
+    aput v0, v7, v4
+
+    .line 2215
+    iget-object v7, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->level:[I
+
+    iget-object v0, v5, Lcom/isaigu/gymapp/bodytech/DwRun;->zoneOn:[Z
+
+    aget-boolean v0, v0, v4
+
+    if-eqz v0, :cond_49
+
+    iget-object v0, v5, Lcom/isaigu/gymapp/bodytech/DwRun;->level:[I
+
+    aget v0, v0, v4
+
+    :goto_41
+    aput v0, v7, v4
+
+    .line 2211
+    add-int/lit8 v0, v4, 0x1
+
+    move v4, v0
+
+    goto :goto_e
+
+    :cond_47
+    move v0, v1
+
+    .line 2214
+    goto :goto_2f
+
+    .line 2215
+    :cond_49
     const/4 v0, -0x1
 
-    goto :goto_2a
+    goto :goto_41
 
-    .line 2197
-    :cond_32
-    iget v0, v5, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->color:I
+    .line 2217
+    :cond_4b
+    iget v0, v6, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->color:I
 
     iput v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->color:I
 
-    .line 2198
-    invoke-static {v5}, Lcom/isaigu/gymapp/bodytech/DwScreen;->motion(Lcom/isaigu/gymapp/bodytech/DwModel$Kind;)I
+    .line 2218
+    invoke-static {v6}, Lcom/isaigu/gymapp/bodytech/DwScreen;->motion(Lcom/isaigu/gymapp/bodytech/DwModel$Kind;)I
 
     move-result v0
 
     iput v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->mode:I
 
-    .line 2199
-    iget v0, v4, Lcom/isaigu/gymapp/bodytech/DwRun;->state:I
+    .line 2219
+    iget v0, v5, Lcom/isaigu/gymapp/bodytech/DwRun;->state:I
 
-    if-ne v0, v1, :cond_5b
+    if-ne v0, v2, :cond_72
 
-    move v0, v1
+    move v0, v2
 
-    :goto_41
+    :goto_5a
     iput-boolean v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->flow:Z
 
-    .line 2200
-    iget v0, v5, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->mode:I
+    .line 2220
+    iget v0, v6, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->mode:I
 
     const/4 v1, 0x2
 
-    if-ne v0, v1, :cond_5d
+    if-ne v0, v1, :cond_74
 
     const v0, 0x3fcccccd    # 1.6f
 
-    const/high16 v1, 0x3e800000    # 0.25f
+    iget v1, v6, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstHz:I
 
-    iget v2, v5, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstHz:I
+    int-to-float v1, v1
 
-    int-to-float v2, v2
+    const/high16 v2, 0x41200000    # 10.0f
 
-    const/high16 v3, 0x41200000    # 10.0f
+    div-float/2addr v1, v2
 
-    div-float/2addr v2, v3
-
-    add-float/2addr v1, v2
+    add-float/2addr v1, v10
 
     invoke-static {v0, v1}, Ljava/lang/Math;->min(FF)F
 
     move-result v0
 
-    :goto_58
+    :goto_6f
     iput v0, p1, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->speed:F
 
-    .line 2201
+    .line 2221
     return-void
 
-    :cond_5b
-    move v0, v2
+    :cond_72
+    move v0, v3
 
-    .line 2199
-    goto :goto_41
+    .line 2219
+    goto :goto_5a
 
-    .line 2200
-    :cond_5d
+    .line 2220
+    :cond_74
     const v0, 0x3f19999a    # 0.6f
 
-    goto :goto_58
+    goto :goto_6f
 .end method

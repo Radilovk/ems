@@ -111,6 +111,8 @@ public final class DwScreen {
     long uid;
     String who = "";
     boolean female = true;
+    /** The client's age in years (−1 = unknown: a guest, no birth date) — picks the 40+ form of a program. */
+    int age = -1;
     /** The guest's sex (the guest buttons). */
     boolean guestFemale = true;
     boolean chosen;
@@ -729,6 +731,19 @@ public final class DwScreen {
         return out;
     }
 
+    static int ageOf(TrainUser u) {
+        try {
+            if (u == null || u.birtyday == null || u.birtyday.getTime() <= 0) return -1;
+            java.util.Calendar b = java.util.Calendar.getInstance(), n = java.util.Calendar.getInstance();
+            b.setTime(u.birtyday);
+            int y = n.get(java.util.Calendar.YEAR) - b.get(java.util.Calendar.YEAR);
+            if (n.get(java.util.Calendar.DAY_OF_YEAR) < b.get(java.util.Calendar.DAY_OF_YEAR)) y--;
+            return y >= 0 && y < 120 ? y : -1;
+        } catch (Throwable t) {
+            return -1;
+        }
+    }
+
     void pickClient(TrainUser u) {
         clientSheet = null;
         clientList = null;
@@ -737,10 +752,12 @@ public final class DwScreen {
             uid = 0;
             who = guestFemale ? "Гост" : "Гост · мъж";
             female = guestFemale;
+            age = -1;
         } else {
             uid = u.id;
             who = name(u);
             female = u.gender != Gender.Male;
+            age = ageOf(u);
         }
         chosen = true;
         if (!same) {
@@ -749,6 +766,7 @@ public final class DwScreen {
             contraHit = false;
         }
         if (prog != null && !DwModel.fits(prog, female)) prog = null;
+        prog = DwModel.forAge(prog, age);
         if (!female) {
             // a man has one procedure, the abdomen (owner, 1.1.651): nothing to choose — straight to its zones
             List<DwModel.Program> men = DwModel.forSex(false);
@@ -784,11 +802,11 @@ public final class DwScreen {
         crl.bottomMargin = dp(18);
         right.addView(clientRow(), crl);
         right.addView(title("Каква е целта?"));
-        TextView s = sub(prog != null ? prog.result : "Осем програми, по 20–25 минути, клиентът лежи и си почива.");
+        TextView s = sub(prog != null ? prog.result : DwModel.forClient(female, age).size() + " програми, по 20–25 минути, клиентът лежи и си почива.");
         s.setPadding(0, dp(4), 0, dp(12));
         right.addView(s);
         List<DwModel.Program> list = new ArrayList<DwModel.Program>();
-        list.addAll(DwModel.forSex(female));
+        list.addAll(DwModel.forClient(female, age));
         LinearLayout grid = XemsUi.vertical(a);
         int rows = (list.size() + 1) / 2;
         for (int r = 0; r < rows; r++) {
@@ -1513,9 +1531,10 @@ public final class DwScreen {
             }
             if (on) {
                 // the zones take turns: which one works now, which one waits
-                boolean now = run.live[z] > 0.02f;
-                zoneSub[z].setText((now ? "●  работи сега" : "почива") + "  ·  " + DwRun.channels(z, false));
-                zoneSub[z].setTextColor(now ? DwArt.mix(k.color, th.text, th.dark ? 0.2f : 0.4f) : th.hint);
+                boolean now = run.live[z] > 0.02f, tw = run.twitch[z] > 0.02f;
+                zoneSub[z].setText((now ? "●  работи сега" : tw ? "●  масаж в паузата" : "почива") + "  ·  "
+                        + DwRun.channels(z, false));
+                zoneSub[z].setTextColor(now || tw ? DwArt.mix(k.color, th.text, th.dark ? 0.2f : 0.4f) : th.hint);
             }
             tvLevel[z].setText(on ? run.level[z] + "%" : (can ? "+" : ""));
             tvLevel[z].setTextSize(on ? 30 : 22);
@@ -2191,7 +2210,8 @@ public final class DwScreen {
             DwModel.Kind k = r.kind();
             for (int z = 0; z < DwModel.ZONES; z++) {
                 st.on[z] = r.zoneOn[z];
-                st.live[z] = r.live[z];
+                // the pause twitches glow softly (a pulse of 6 Hz would flicker: a calm half-glow instead)
+                st.live[z] = Math.max(r.live[z], r.twitch[z] > 0f ? 0.25f + 0.5f * r.twitch[z] : 0f);
                 st.level[z] = r.zoneOn[z] ? r.level[z] : -1;
             }
             st.color = k.color;

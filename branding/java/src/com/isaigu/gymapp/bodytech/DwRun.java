@@ -33,6 +33,9 @@ final class DwRun implements Runnable {
     private final int[][] session = new int[DwModel.KINDS][DwModel.ZONES];
     /** The envelope of each zone now (0..1, with the soft start) — for the picture and the meters. */
     final float[] live = new float[DwModel.ZONES];
+    /** The pause twitches now, 0..PAUSE_SHARE per zone (DwModel «active pause»); never with a contraction. */
+    final float[] twitch = new float[DwModel.ZONES];
+    boolean pauseMassage = true;
     final int[] pcts = new int[BtSettings.CHANNELS + 1];
     private final int[] hzs = new int[BtSettings.CHANNELS + 1];
 
@@ -67,6 +70,7 @@ final class DwRun implements Runnable {
             level[z] = 0;
             top[z] = 0;
             live[z] = 0;
+            twitch[z] = 0;
         }
         for (int[] row : session) java.util.Arrays.fill(row, -1);
         cur = -1;
@@ -76,6 +80,7 @@ final class DwRun implements Runnable {
         error = null;
         wave = DwModel.SINE;
         smooth = store.smooth();
+        pauseMassage = store.pauseMassage();
     }
 
     // ------------------------------------------------------------------ zones ↔ channels
@@ -251,7 +256,10 @@ final class DwRun implements Runnable {
 
     private void halt() {
         for (int ch = 1; ch <= BtSettings.CHANNELS; ch++) pcts[ch] = 0;
-        for (int z = 0; z < DwModel.ZONES; z++) live[z] = 0;
+        for (int z = 0; z < DwModel.ZONES; z++) {
+            live[z] = 0;
+            twitch[z] = 0;
+        }
         BtBridge.program(mac, null, null, 0, 0, 0, 0, 1, false);
         sentOff = true;
     }
@@ -300,6 +308,11 @@ final class DwRun implements Runnable {
         float soft = Math.min(1f, (now - softFrom) / (float) SOFT_MS);
         // one zone at a time (DwModel «one zone at a time»): the others are 0 → SEL off on the suit
         for (int z = 0; z < DwModel.ZONES; z++) live[z] = zoneOn[z] ? DwModel.zoneFactor(k.id, z, zoneOn, t, smooth) * soft : 0f;
+        boolean tw = false;
+        for (int z = 0; z < DwModel.ZONES; z++) {
+            twitch[z] = pauseMassage && zoneOn[z] ? DwModel.pauseFactor(k.id, z, zoneOn, t, smooth) * soft : 0f;
+            tw |= twitch[z] > 0f;
+        }
         int any = 0, owned = 0;
         for (int ch = 1; ch <= BtSettings.CHANNELS; ch++) {
             pcts[ch] = 0;
@@ -307,7 +320,7 @@ final class DwRun implements Runnable {
             int z = DwModel.zoneOfSlider(BtSettings.slider(ch));
             if (z < 0 || !zoneOn[z]) continue;
             owned |= 1 << (ch - 1);
-            pcts[ch] = DwModel.pct(level[z], live[z], BtSettings.chGain(ch));
+            pcts[ch] = DwModel.pct(level[z], tw ? twitch[z] : live[z], BtSettings.chGain(ch));
             any += pcts[ch];
         }
         if (any == 0) {
@@ -316,7 +329,7 @@ final class DwRun implements Runnable {
                 sentOff = true;
             }
         } else {
-            int[] b = k.burst();
+            int[] b = tw ? DwModel.pauseBurst() : k.burst();      // the twitches: 6 bursts a second
             String r = BtBridge.program(mac, pcts, hzs, BtAus.widthFor(k.carrier, k.us), wave, b[0], b[1], 1, owned,
                     true);
             sentOff = false;

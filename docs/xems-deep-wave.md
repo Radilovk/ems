@@ -153,10 +153,10 @@ cards); with one zone the run has no «Всички зони» row.
 | id | Name | Phases (min) | Zones on / may add | Course · gap |
 |---|---|---|---|---|
 | lift | Лифтинг на седалището | WAKE 3 · FIRM 4 · LIFT 12 · WAVE 4 · CALM 2 = 25 | legs / all | 10 · 48 h |
-| shape | Оформяне и стягане | WAKE 3 · FIRM 8 · LIFT 8 · WAVE 4 · CALM 2 = 25 | all | 10 · 48 h |
+| shape | Стягане на тялото | WAKE 3 · FIRM 8 · LIFT 8 · WAVE 4 · CALM 2 = 25 | all | 10 · 48 h |
 | drain | Дренаж | WAKE 2 · PUMP 4 · WAVE 15 · PUMP 2 · CALM 2 = 25 | all | 8 · 24 h |
-| smooth | Гладка кожа · антицелулит | WAKE 2 · MICRO 6 · WAVE 6 · FIRM 5 · LIFT 4 · CALM 2 = 25 | legs / all | 10 · 48 h |
-| renew | Антиейджинг 40+ | WAKE 3 · FIRM 4 · LIFT 10 · MICRO 3 · WAVE 3 · CALM 2 = 25 | all | 10 · 72 h |
+| smooth | Гладка кожа | WAKE 2 · MICRO 6 · WAVE 6 · FIRM 5 · LIFT 4 · CALM 2 = 25 | legs / all | 10 · 48 h |
+| renew | Стягане на тялото (40+ form) | WAKE 3 · FIRM 4 · LIFT 10 · MICRO 3 · WAVE 3 · CALM 2 = 25 | all | 10 · 72 h |
 | mama | След раждане (women only) | WAKE 3 · HOLD 5 · FIRM 6 · QUICK 3 · WAVE 5 · CALM 3 = 25 | all | 12 · 48 h |
 | core | Тазово дъно | WAKE 2 · HOLD 6 · QUICK 4 · HOLD 4 · QUICK 2 · CALM 2 = 20 | abdomen, legs / + calves | 12 · 48 h |
 | flat | Стегнат корем | WAKE 2 · FIRM 6 · LIFT 12 · MICRO 3 · CALM 2 = 25 | abdomen / + legs | 10 · 48 h |
@@ -376,3 +376,25 @@ changes the mode only when the server's value itself changed; `XemsDwMode` keeps
 «Лифтинг на седалището» (not «Лифт»), the phase «Лифтинг». The texts speak of thigh and glute of each side as one
 (one channel, its own strength). The calves are **off by default in every program** (allowed where they were): the
 usual set is the left and the right leg (+ abdomen where the program has it); the zones step decides before the start.
+
+## One name per idea, the active pause (owner, 1.1.686)
+
+**Names.** Two close names were one idea ("lifting or firming — is it the same?"), so a client sees one name per
+effect: **Лифтинг на седалището** (strength, volume and lift of the glutes — the hardest hold leads), **Стягане на
+тялото** (tone and density of legs + abdomen, no volume — rhythmic firming leads; FIRM 10 · LIFT 6), **Стегнат корем**,
+**Дренаж**, **Гладка кожа**, **След раждане**, **Тазово дъно** — seven for a woman, one (Стегнат корем) for a man.
+«Оформяне и стягане» became «Стягане на тялото»; «Антиейджинг 40+» is its **40+ form** (`renew`: longer rests,
+72 h), picked by the client's age (`DwModel.forClient / forAge`, `DwScreen.ageOf`; unknown age = the base form);
+«Корем за мъже» shows as «Стегнат корем». Ids stay (sessions keep counting).
+
+**Active pause.** In the common rest of a rhythmic kind (FIRM, LIFT, WAVE) the muscle gets soft twitches, 6 a second:
+Aussie bursts at a low rate (`PAUSE_HZ` 6, `PAUSE_MS` 4, the same 1 kHz carrier — no waveform change), at a share of
+the zone's level (`PAUSE_SHARE`: tone / wave 0.5, strength 0.4 — the fast fibres still rest). Why: a twitch, not a
+contraction (fusion starts ≈ 15 Hz) — the muscle pump moves blood and water in the rest, almost without fatigue;
+stimulation in the rest raises muscle blood flow (proven), the effect on lactate / next force is mixed — so the texts
+promise flow and a pleasant pause, never more strength. Rules (`DwModel.pauseFactor`, test): only in the rest after
+the round's last turn, ≥ 1 s clear of every contraction (one zone at a time holds), a window ≥ 1.5 s, soft 0.5 s
+edges; the turn that twitches is the legs, else the calves, else the abdomen. Never in the pelvic kinds (their rest
+is "relax"), the steady kinds and the calm. Automatic; Settings → «Костюм bodytech» → «Deep Wave · масаж в паузите»
+turns it off (`DwStore.pauseMassage`). The run cards say «● масаж в паузата»; the figure glows softly.
+The suit: the runner switches the burst T2 / T4 between the kind's and the pause's — to be felt on the suit.

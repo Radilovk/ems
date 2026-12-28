@@ -485,6 +485,24 @@
     goto :goto_1a
 .end method
 
+.method pauseMassage()Z
+    .registers 4
+
+    .prologue
+    .line 201
+    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
+
+    const-string v1, "pause_massage"
+
+    const/4 v2, 0x1
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    return v0
+.end method
+
 .method ppCsection(J)Z
     .registers 6
 
@@ -1317,11 +1335,34 @@
     goto :goto_6
 .end method
 
+.method setPauseMassage(Z)V
+    .registers 4
+
+    .prologue
+    .line 205
+    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v1, "pause_massage"
+
+    invoke-interface {v0, v1, p1}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    .line 206
+    return-void
+.end method
+
 .method setSmooth(Z)V
     .registers 4
 
     .prologue
-    .line 204
+    .line 213
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -1336,7 +1377,7 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 205
+    .line 214
     return-void
 .end method
 
@@ -1344,7 +1385,7 @@
     .registers 4
 
     .prologue
-    .line 200
+    .line 209
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
     const-string v1, "smooth"

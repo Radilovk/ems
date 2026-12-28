@@ -31,13 +31,13 @@
     .registers 2
 
     .prologue
-    .line 315
+    .line 317
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 316
+    .line 318
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$LogoHold;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
-    .line 317
+    .line 319
     return-void
 .end method
 
@@ -49,15 +49,15 @@
     .prologue
     const/4 v4, 0x1
 
-    .line 321
+    .line 323
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
-    .line 322
+    .line 324
     if-nez v0, :cond_11
 
-    .line 323
+    .line 325
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$LogoHold;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwScreen;->main:Landroid/os/Handler;
@@ -66,12 +66,12 @@
 
     invoke-virtual {v0, p0, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 327
+    .line 329
     :cond_10
     :goto_10
     return v4
 
-    .line 324
+    .line 326
     :cond_11
     if-eq v0, v4, :cond_16
 
@@ -79,7 +79,7 @@
 
     if-ne v0, v1, :cond_10
 
-    .line 325
+    .line 327
     :cond_16
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$LogoHold;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
@@ -94,11 +94,11 @@
     .registers 2
 
     .prologue
-    .line 332
+    .line 334
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$LogoHold;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->service()V
 
-    .line 333
+    .line 335
     return-void
 .end method

@@ -153,7 +153,7 @@ cards); with one zone the run has no «Всички зони» row.
 | id | Name | Phases (min) | Zones on / may add | Course · gap |
 |---|---|---|---|---|
 | lift | Лифтинг на седалището | WAKE 3 · FIRM 4 · LIFT 12 · WAVE 4 · CALM 2 = 25 | legs / all | 10 · 48 h |
-| shape | Стягане на тялото | WAKE 3 · FIRM 8 · LIFT 8 · WAVE 4 · CALM 2 = 25 | all | 10 · 48 h |
+| shape | Стягане на тялото | WAKE 3 · FIRM 10 · LIFT 6 · WAVE 4 · CALM 2 = 25 | all | 10 · 48 h |
 | drain | Дренаж | WAKE 2 · PUMP 4 · WAVE 15 · PUMP 2 · CALM 2 = 25 | all | 8 · 24 h |
 | smooth | Гладка кожа | WAKE 2 · MICRO 6 · WAVE 6 · FIRM 5 · LIFT 4 · CALM 2 = 25 | legs / all | 10 · 48 h |
 | renew | Стягане на тялото (40+ form) | WAKE 3 · FIRM 4 · LIFT 10 · MICRO 3 · WAVE 3 · CALM 2 = 25 | all | 10 · 72 h |

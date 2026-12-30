@@ -516,3 +516,6 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
   the black rim was the generator's own — the painted edge's darkest channel (~0) stood for the skin's grey;
   now the glow on the skin is never below 0.72 × the body's grey, and the light of every zone pixel comes from the
   painting itself (a crease between two heads stays a dark line, no left-over texture).
+- 1.1.701 (owner: show every figure): the calves ended in a straight cut where the paint gets dark — the zone now
+  grows from its core into the same hue's darker tail (lowest sixth of the muscle only), so it tapers as painted.
+  Sim: `tools/app-sim/.../bodytech/SimDwFigures.java` (woman / man, both looks, peak / half / rest).

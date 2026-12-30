@@ -77,13 +77,13 @@ def views(al: np.ndarray):
     return [((a + b) // 2 - half, y0, (a + b) // 2 + half, y1) for a, b in boxes]
 
 
-def hue_rules(rgb, al, side):
+def hue_rules(rgb, al, side, smin=0.5, vmin=0.33):
     """Per pixel zone from its hue and height on the body (ry: 0 head … 1 feet)."""
     h, s, v = hsv(rgb)
     rows = np.nonzero(al.max(1) > 0.5)[0]
     top, bot = rows[0], rows[-1]
     ry = ((np.arange(rgb.shape[0]) - top) / max(1, bot - top))[:, None] * np.ones(rgb.shape[:2])
-    sat = (al > 0.5) & (s > 0.5) & (v > 0.33)
+    sat = (al > 0.5) & (s > smin) & (v > vmin)
     z = np.full(rgb.shape[:2], -1, np.int8)
     blue = sat & (h >= 180) & (h < 245)
     green = sat & (h >= 85) & (h < 165)
@@ -148,7 +148,7 @@ def smooth(x, a, b):
     return t * t * (3 - 2 * t)
 
 
-def tidy(zone, w, shade, body_m, L, meds):
+def tidy(zone, w, shade, body_m, L, meds, loose=None):
     """Precise outlines (owner, 1.1.699 — a photo of the tablet: the zones' edges were torn, crumbs and whiskers of
     the painting's glow spilled past the muscle): each zone's core (w ≥ 0.5) is opened, closed, holes filled, crumbs
     dropped, then its edge is drawn again at sub-pixel level — one smooth anti-aliased line along the muscle. The
@@ -162,6 +162,16 @@ def tidy(zone, w, shade, body_m, L, meds):
         m = ndimage.binary_opening(m, iterations=2)
         m = ndimage.binary_closing(m, iterations=3)
         m = ndimage.binary_fill_holes(m) & body_m
+        if loose is not None:
+            # the muscle's darker tail in the same hue (a calf fading to the ankle): grown from the core, so the
+            # zone tapers as painted instead of a straight cut where the paint gets dark (owner, 1.1.701)
+            rows = np.nonzero(m.any(1))[0]
+            if len(rows):
+                low = np.zeros_like(m)
+                low[rows[-1] - (rows[-1] - rows[0]) // 6:, :] = True      # only the tail: the muscle's lowest sixth on
+                grown = ndimage.binary_propagation(m, mask=m | ((loose == k) & body_m & low))
+                m = m | ndimage.binary_opening(grown & ~m, iterations=1) & grown
+                m = ndimage.binary_closing(m, iterations=1)
         lab, n = ndimage.label(m)
         if not n:
             continue
@@ -213,7 +223,7 @@ def build(rgb, al, side, layers):
         med = float(np.median(L[m]))
         meds[k] = med
         shade[take] = np.clip(L[take] * 0.5 / max(med, 1e-3), 0, 1)
-    zone, w, shade = tidy(zone, w, shade, body_m, L, meds)
+    zone, w, shade = tidy(zone, w, shade, body_m, L, meds, hue_rules(rgb, al, side, 0.5, 0.10))
     w *= al
     body = (zone < 0) & (al > 0.9) & (s < 0.2)
     body_l = float(np.median(lum[body])) if body.any() else 0.25

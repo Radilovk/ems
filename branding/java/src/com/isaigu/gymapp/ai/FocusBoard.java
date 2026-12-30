@@ -1541,8 +1541,10 @@ public final class FocusBoard {
         keys.addView(startKey, slp);
 
         FrameLayout stop = new FrameLayout(c);
-        GradientDrawable sg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[] {XemsUi.mix(XemsUi.DANGER, 0xFFFFFFFF, 0.08f), XemsUi.mix(XemsUi.DANGER, 0xFF000000, 0.25f)});
+        // the one solid key: a deep wine red that sits on the navy (owner, 1.1.698 — as in Deep Wave: the bright red
+        // shouted louder than the client's numbers)
+        GradientDrawable sg = new GradientDrawable();
+        sg.setColor(XemsUi.dark ? 0xFF8E2A38 : 0xFFB3343F);
         sg.setCornerRadius(r);
         stop.setBackgroundDrawable(XemsUi.ripple(sg, 0xFFFFFFFF, r));
         ImageView si = new ImageView(c);
@@ -1824,9 +1826,13 @@ public final class FocusBoard {
             String wkey = (two ? "on" : "off") + (musc ? "m" : "");
             if (!wkey.equals(wt)) {
                 waveKey.setTag(wkey);
-                waveKey.setTextColor(two ? XemsUi.TEXT : XemsUi.AMBER);
-                waveKey.setBackgroundDrawable(XemsUi.ripple(two ? XemsUi.glow(c, XemsUi.AMBER, r) : XemsUi.glass(c, r),
-                        XemsUi.TEXT, r));
+                // the same glass family as ▶ / ❚❚ (owner, 1.1.698): on = an amber edge and a faint amber fill
+                waveKey.setTextColor(two ? XemsUi.mix(XemsUi.AMBER, XemsUi.TEXT, 0.2f) : XemsUi.AMBER);
+                GradientDrawable wg = new GradientDrawable();
+                wg.setCornerRadius(r);
+                wg.setColor(two ? XemsUi.alpha(XemsUi.AMBER, 0x1E) : 0);
+                wg.setStroke(XemsUi.dp(c, 1.5f), two ? XemsUi.alpha(XemsUi.AMBER, 0xB0) : XemsUi.alpha(XemsUi.TEXT, 0x26));
+                waveKey.setBackgroundDrawable(XemsUi.ripple(two ? wg : XemsUi.glass(c, r), XemsUi.TEXT, r));
                 waveKey.setAlpha(musc ? 0.35f : 1f);
             }
             List<TrainItem> tg = targets();
@@ -1836,20 +1842,24 @@ public final class FocusBoard {
                 shownStart = st;
                 boolean on = (st & 1) == 1;
                 int col = on ? XemsUi.PAUSE : XemsUi.GO;   // ❚❚ its own colour: accent = impulse 1, amber = 2 (1.1.523)
-                GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                        new int[] {XemsUi.mix(col, 0xFFFFFFFF, 0.12f), XemsUi.mix(col, 0xFF000000, 0.22f)});
+                // glass keys in the colour of their meaning (owner, 1.1.698 — the family of Deep Wave's keys): a faint
+                // fill and a clear edge, ▶ a shade fuller (the next step); the icon and the word in the colour
+                GradientDrawable g = new GradientDrawable();
+                g.setColor(XemsUi.alpha(col, on ? 0x16 : 0x26));
                 g.setCornerRadius(r);
-                g.setStroke(XemsUi.dp(c, 1), XemsUi.alpha(XemsUi.mix(col, 0xFFFFFFFF, 0.35f), 0xAA));
-                startKey.setBackgroundDrawable(XemsUi.ripple(g, 0xFFFFFFFF, r));
-                startIcon.setImageDrawable(new XemsIcon(on ? XemsIcon.PAUSE : XemsIcon.PLAY, 0xFFFFFFFF));
+                g.setStroke(XemsUi.dp(c, 1.5f), XemsUi.alpha(col, on ? 0x99 : 0xCC));
+                int fg = XemsUi.mix(col, XemsUi.TEXT, on ? 0.25f : 0.2f);
+                startKey.setBackgroundDrawable(XemsUi.ripple(g, fg, r));
+                startIcon.setImageDrawable(new XemsIcon(on ? XemsIcon.PAUSE : XemsIcon.PLAY, fg));
+                startLabel.setTextColor(fg);
                 String word = on ? AiText.t("Пауза", "Pause") : AiText.t("Старт", "Start");
                 if (many) {
                     // for everyone: a small second line says so
                     String sub = AiText.t("за всички", "for all");
                     android.text.SpannableString sp = new android.text.SpannableString(word + "\n" + sub);
                     sp.setSpan(new android.text.style.RelativeSizeSpan(0.72f), word.length() + 1, sp.length(), 0);
-                    sp.setSpan(new android.text.style.ForegroundColorSpan(0xDDFFFFFF), word.length() + 1, sp.length(),
-                            0);
+                    sp.setSpan(new android.text.style.ForegroundColorSpan(XemsUi.alpha(fg, 0xDD)), word.length() + 1,
+                            sp.length(), 0);
                     startLabel.setText(sp);
                 } else {
                     startLabel.setText(word);

@@ -239,3 +239,10 @@ was 0.18 + 0.95·broad light (σ 7) + 0.9·muscle forms, where the broad light f
 ### 1.1.668 — smooth figure
 The art is pre-scaled to the view's size once (`FigureLook.fit`, cached by key + size) and drawn 1:1; it no
 longer looks oversharp or pixelated on the tablet.
+
+## The keys ∿ · ▶ · ■ in the Deep Wave family (owner, 1.1.698)
+
+▶ Старт / ❚❚ Пауза are glass keys in the colour of their meaning (green / amber: a faint fill, a 1.5 dp edge, the icon
+and the word in the colour; ▶ a shade fuller — the next step); ∿ on = the same amber glass (was a solid amber glow);
+■ is the one solid key, a deep wine red (8E2A38 dark / B3343F light). The bright gradients are gone. Sim:
+`tools/app-sim/.../sim/SimFocusKeys.java`.

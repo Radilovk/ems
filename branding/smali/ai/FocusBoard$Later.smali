@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 1671
+    .line 1673
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,9 +34,9 @@
     .registers 1
 
     .prologue
-    .line 1674
+    .line 1676
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->refresh()V
 
-    .line 1675
+    .line 1677
     return-void
 .end method

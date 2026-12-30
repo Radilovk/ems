@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 2182
+    .line 2195
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2183
+    .line 2196
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$ZoneTap;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
-    .line 2184
+    .line 2197
     return-void
 .end method
 
@@ -42,11 +42,11 @@
     .registers 3
 
     .prologue
-    .line 2188
+    .line 2201
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$ZoneTap;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     invoke-virtual {v0, p1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->toggleZone(I)V
 
-    .line 2189
+    .line 2202
     return-void
 .end method

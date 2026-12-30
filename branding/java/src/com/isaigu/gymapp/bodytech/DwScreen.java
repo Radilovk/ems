@@ -1693,7 +1693,7 @@ rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
         boolean paused = run.state == DwRun.PAUSE;
         if (pauseBtn != null) {
             pauseBtn.setText(paused ? "▶  Продължи" : "❚❚  Пауза");
-            style(pauseBtn, paused ? B_GO : B_PAUSE);
+            style(pauseBtn, paused ? B_RESUME : B_PAUSE);
             pauseBtn.setOnClickListener(new Click(this, paused ? A_RESUME : A_PAUSE, 0));
         }
         if (stopBtn != null && stopArmed > 0 && System.currentTimeMillis() - stopArmed > 3000) {
@@ -2018,7 +2018,13 @@ rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
 
     // ================================================================ kit
 
-    static final int B_PRIMARY = 0, B_GO = 1, B_GHOST = 2, B_DANGER = 3, B_PAUSE = 4;
+    static final int B_PRIMARY = 0, B_GO = 1, B_GHOST = 2, B_DANGER = 3, B_PAUSE = 4, B_RESUME = 5;
+    static final int WINE = 0xFF8E2A38;
+
+    /** A glass key: a faint fill and a thin edge in the colour of its meaning. */
+    GradientDrawable glass(int col, int fill, int edge) {
+        return XemsUi.rounded(DwArt.alpha(col, fill), dp(28), DwArt.alpha(col, edge), dp(1.5f));
+    }
 
     TextView button(String label, int kind) {
         TextView b = XemsUi.text(a, label, 16, 0xFFFFFFFF, true);
@@ -2043,11 +2049,18 @@ rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
                 g = XemsUi.rounded(th.go, dp(28), 0, 0);
                 break;
             case B_DANGER:
-                g = XemsUi.rounded(th.danger, dp(28), 0, 0);
+                // the one solid key of the run: a deep wine red that sits on the navy (owner, 1.1.695: the bright red
+                // and yellow shouted louder than the timer)
+                g = XemsUi.rounded(th.dark ? WINE : 0xFFB3343F, dp(28), 0, 0);
                 break;
             case B_PAUSE:
-                g = XemsUi.rounded(th.amber, dp(28), 0, 0);
-                fg = 0xFF1B1300;
+                g = glass(th.amber, 0x14, 0x99);
+                fg = DwArt.mix(th.amber, th.text, 0.25f);
+                break;
+            case B_RESUME:
+                // the next step while paused: the same glass, a shade fuller
+                g = glass(th.go, 0x26, 0xCC);
+                fg = DwArt.mix(th.go, th.text, 0.2f);
                 break;
             default:
                 g = XemsUi.rounded(0x00000000, dp(28), th.stroke, dp(1.5f));

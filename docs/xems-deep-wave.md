@@ -488,3 +488,6 @@ The suit: the runner switches the burst T2 / T4 between the kind's and the pause
   side's level × the share (`DwRun.pauseLevel`); − / + step that level and move the share (`adjustPause`), so every
   side keeps its ratio. Share default **50 %** (`DwModel.PAUSE_PCT`, 20–100 %, never above the zone's level),
   remembered per client (`DwStore.pausePct`). On / off is the tablet setting (Settings «Deep Wave · втори импулс»).
+- 1.1.695 (owner): the run's bottom keys are one family — «Пауза» a glass key with an amber edge, «Продължи» the same
+  in green (a shade fuller: the next step while paused), «Край» the one solid key in a deep wine red (`WINE`) that sits
+  on the navy; the bright red / yellow fills are gone.

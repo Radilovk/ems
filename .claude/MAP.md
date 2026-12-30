@@ -142,7 +142,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
 - `scripts/fit-sim/run.sh` (15L) — Offline test of ai/SafeLimits (the absolute limits of every mode) and the
 - `scripts/fix-body-holes.py` (39L) — Close a gap in the body figures' art (branding/body/*-art.webp) that is not a real gap of the body: male_back had a tra…
 - `scripts/gen-body-figures.py` (54L) — The body figures of the Auto live board (ai/BodyHeatView): the report's anatomical art and channel maps (branding/repor…
-- `scripts/gen-card-art.py` (315L) — Client card figures from the illustrated art in branding/report/figures/.
+- `scripts/gen-card-art.py` (365L) — Client card figures from the illustrated art in branding/report/figures/.
 - `scripts/gen-deepwave-assets.py` (213L) — Deep Wave's assets (docs/xems-deep-wave.md) → branding/deepwave/, shipped by apply-exercise-assets.py to assets/xems/de…
 - `scripts/gen-exercise-library.py` (117L) — branding/exercises/library-src.json (all 302 exercises: names, steps, muscles, pattern) → library.json, the library the…
 - `scripts/gen-exercises.py` (97L) — branding/exercises/{programs,exercises}.json → ai/AutoTemplateData.java (the template data as plain Java, so the logic …
@@ -1304,7 +1304,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L13 ## What is shown (`wearable/DayCore`, pure Java, no AI)
   - L31 ## The easing (`DayCore.adapt`, `wearable/DayAdapt`)
 
-`docs/xems-deep-wave.md` (548L)
+`docs/xems-deep-wave.md` (553L)
   - L1 # Deep Wave — passive Aussie-current procedures on the bodytech suit
   - L12 ## Files
   - L22 ## The suit's limits (they shape the design)

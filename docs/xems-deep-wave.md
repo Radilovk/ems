@@ -545,3 +545,8 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
   was an ellipse cut straight over the arm and faded into the neck. `gen-card-art`: thin strands a zone caught
   from the rim light (< ~6 px, a blue line up the shoulder from the biceps) are cut back, calves excepted.
   Band 5.9.50 / 76 from the same maps.
+- 1.1.707 (owner, photos: "you go out of the outlines, the curves and shapes are plainly off — the algorithm is
+  wrong"): `gen-card-art.shapes()` — a pixel cut of the painting kept its every flaw (ragged edge where the glow
+  fades, one-sided spills, notches). Now each zone (deltoid too) = the mean of its cut and its mirror image laid
+  over it (best shift ±14 px), smoothed ~3 px, kept above half; the zones share the figure by the strongest field;
+  a soft 1.5 px edge; the light stays the painting's. Smooth curves, both sides the same. Band 5.9.51 / 77.

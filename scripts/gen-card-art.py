@@ -263,7 +263,57 @@ def build(rgb, al, side, layers):
     zmap[..., 1] = np.clip(shade * 255, 0, 255).astype(np.uint8)
     zmap[..., 2] = np.clip(w * 255, 0, 255).astype(np.uint8)
     art_im = Image.fromarray((art_rgba * 255).astype(np.uint8), "RGBA")
-    return art_im, add_deltoid(art_im, Image.fromarray(zmap, "RGB"))
+    return art_im, shapes(add_deltoid(art_im, Image.fromarray(zmap, "RGB")), al)
+
+
+def _mirror_shift(f, g):
+    """The (dy, dx) that lays g (a mirrored field) best over f: the painted figure stands a few px off its middle."""
+    best, arg = -1.0, (0, 0)
+    for dy in range(-6, 7, 2):
+        for dx in range(-14, 15, 2):
+            o = float((f * np.roll(g, (dy, dx), (0, 1))).sum())
+            if o > best:
+                best, arg = o, (dy, dx)
+    y0, x0 = arg
+    for dy in range(y0 - 1, y0 + 2):
+        for dx in range(x0 - 1, x0 + 2):
+            o = float((f * np.roll(g, (dy, dx), (0, 1))).sum())
+            if o > best:
+                best, arg = o, (dy, dx)
+    return arg
+
+
+def shapes(zim: Image.Image, al) -> Image.Image:
+    """Every muscle one clean shape, the same on both sides (owner, 1.1.707 — "you go out of the outlines, the
+    curves and the shapes are plainly off"): a pixel cut of the painting keeps its every flaw — a ragged edge where
+    the neon glow fades, a one-sided spill, a notch where a highlight broke the hue. So each zone (the deltoid too)
+    is the mean of its own cut and its mirror image laid over it, smoothed by ~3 px, kept where that is above half:
+    a flaw on one side only falls below half and is gone, the edge is one smooth curve, both sides match. The zones
+    then share the figure by the strongest field; the light (G) stays the painting's own."""
+    z = np.array(zim.convert("RGB"))
+    r, g, b = z[..., 0], z[..., 1].astype(np.float32), z[..., 2].astype(np.float32) / 255
+    labels = [int(v) for v in np.unique(r) if v > 0]
+    body = al > 0.5
+    fields = np.zeros((len(labels),) + r.shape, np.float32)
+    for i, lv in enumerate(labels):
+        f = ndimage.gaussian_filter(np.where(r == lv, b, 0).astype(np.float32), 2.6)
+        m = f[:, ::-1]
+        dy, dx = _mirror_shift(f, m)
+        fields[i] = (f + np.roll(m, (dy, dx), (0, 1))) / 2
+    best = fields.argmax(0)
+    top = fields.max(0)
+    out_r = np.where((top > 0.5) & body, np.array(labels, np.uint8)[best], 0).astype(np.uint8)
+    # coverage: a soft ~1.5 px edge on the 0.5 line, × the silhouette
+    cov = np.clip((top - 0.5) / 0.18 + 0.5, 0, 1) * (out_r > 0) * np.clip(al, 0, 1)
+    # the light of a pixel the shape took newly: its nearest painted light of the same muscle
+    known = (r > 0) & (r == out_r)
+    _, (iy, ix) = ndimage.distance_transform_edt(~known, return_indices=True)
+    g2 = np.where(known, g, g[iy, ix])
+    out = np.zeros_like(z)
+    out[..., 0] = out_r
+    out[..., 1] = np.where(out_r > 0, g2, 0).astype(np.uint8)
+    out[..., 2] = (cov * 255).astype(np.uint8)
+    return Image.fromarray(out, "RGB")
 
 
 def uri(im: Image.Image, lossless: bool) -> str:

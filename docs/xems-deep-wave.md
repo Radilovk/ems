@@ -525,3 +525,6 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
   the man's glutes is body, not background (`silhouette`: only a dim, wide slit is closed — real gaps stay open);
   the painting's isolated near-black specks take their neighbours' grey; the tail growth only for the calves (it
   spilled onto the man's knee); Deep Wave's zone glow stays on the body (`DwArt.Body.load`: × the art's alpha).
+- 1.1.703 (owner: "Стъклото отпада нацяло"): one material, anthracite. `FigureLook.get()` is always CLASSIC,
+  `toggle()` does nothing, `onHead()` is false (a hold on the head switches nothing); `gen-deepwave-assets.py` no
+  longer writes `deepwave/*-art.webp` / `body/*-glass.webp` (removed; `apply-exercise-assets.py` expects 8 + 8).

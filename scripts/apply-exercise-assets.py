@@ -63,9 +63,9 @@ def main() -> int:
         size += p.stat().st_size
     print(f"assets/xems/programs/ ({len(have)} pictures, {size} B)")
     body = ROOT / "branding" / "body"                # Auto live board figures (scripts/gen-body-figures.py)
-    figs = sorted(body.glob("*.webp"))
-    if len(figs) != 12:   # 4 × art + idx (gen-body-figures.py) + 4 × glass (gen-deepwave-assets.py, owner 1.1.651)
-        raise SystemExit("branding/body: expected 12 figures — run scripts/gen-body-figures.py, gen-deepwave-assets.py")
+    figs = sorted(p for p in body.glob("*.webp") if not p.name.endswith("-glass.webp"))
+    if len(figs) != 8:    # 4 × art + idx (gen-body-figures.py); the glass look is gone (owner, 1.1.703)
+        raise SystemExit("branding/body: expected 8 figures — run scripts/gen-body-figures.py")
     bout = DEST.parent / "body"
     bout.mkdir(parents=True, exist_ok=True)
     for p in figs:
@@ -105,9 +105,9 @@ def main() -> int:
     print(f"assets/xems/face/face.webp ({face.stat().st_size} B)")
     # Deep Wave: the vector logo and the body figures — glass art, classic art, idx (scripts/gen-deepwave-assets.py)
     dw = ROOT / "branding" / "deepwave"
-    dfiles = sorted(dw.glob("*.webp")) + [dw / "logo.txt"]
-    if len(dfiles) != 13 or not (dw / "logo.txt").is_file():
-        raise SystemExit("branding/deepwave: expected logo.txt + 12 figures — run scripts/gen-deepwave-assets.py")
+    dfiles = sorted(p for p in dw.glob("*.webp") if not p.name.endswith("-art.webp")) + [dw / "logo.txt"]
+    if len(dfiles) != 9 or not (dw / "logo.txt").is_file():   # classic + idx × 4; no glass (owner, 1.1.703)
+        raise SystemExit("branding/deepwave: expected logo.txt + 8 figures — run scripts/gen-deepwave-assets.py")
     dout = DEST.parent / "deepwave"
     dout.mkdir(parents=True, exist_ok=True)
     for p in dfiles:

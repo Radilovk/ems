@@ -11,7 +11,7 @@ import org.robolectric.annotation.GraphicsMode;
 import sim.App;
 import sim.Ui;
 
-/** Owner, 1.1.700: the figures front and back, woman and man, every zone contracting (peak and half) — both looks. */
+/** Owner, 1.1.700: the figures front and back, woman and man, every zone contracting (peak and half) — anthracite (the glass gone, 1.1.703). */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 30, qualifiers = "w1280dp-h800dp-land-hdpi", instrumentedPackages = {"com.isaigu"})
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -22,7 +22,7 @@ public class SimDwFigures {
         DwScreen.open(a);
         Ui.real(1200);
         DwScreen s = SimDeepWave.currentScreen();
-        for (int look = 0; look < 2; look++) {
+        for (int look = 0; look < 1; look++) {   // one material since 1.1.703
             for (int sex = 0; sex < 2; sex++) {
                 s.run.state = DwRun.IDLE;
                 s.guestFemale = sex == 1;
@@ -44,7 +44,6 @@ public class SimDwFigures {
                     Ui.shotPx(SimDeepWave.top(), "dwfig-" + who + "-" + nm[i], 1920, 1200);
                 }
             }
-            FigureLook.toggle(a);
             Ui.real(300);
         }
         s.body.invalidate();

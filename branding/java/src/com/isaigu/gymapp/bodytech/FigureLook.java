@@ -28,15 +28,9 @@ public final class FigureLook {
 
     private FigureLook() {}
 
+    /** One material: anthracite (owner, 1.1.703 — the glass is gone for good; its assets are not shipped). */
     public static int get(Context c) {
-        if (cached < 0) {
-            try {
-                cached = c.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt("look", CLASSIC);
-            } catch (Throwable t) {
-                cached = CLASSIC;
-            }
-        }
-        return cached;
+        return CLASSIC;
     }
 
     public static boolean glass(Context c) {
@@ -45,13 +39,7 @@ public final class FigureLook {
 
     /** The other material; saved. */
     public static int toggle(Context c) {
-        int n = get(c) == GLASS ? CLASSIC : GLASS;
-        cached = n;
-        try {
-            c.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("look", n).apply();
-        } catch (Throwable ignored) {
-        }
-        return n;
+        return CLASSIC;                         // one material (1.1.703)
     }
 
     public static String name(int look) {
@@ -60,6 +48,7 @@ public final class FigureLook {
 
     /** Is (x, y) on the head of a figure drawn in {@code fig} (view px)? The head: the top ~12 % around the middle. */
     public static boolean onHead(RectF fig, float x, float y) {
+        if (fig != null) return false;          // no material switch any more (1.1.703): a hold on the head does nothing
         float h = fig.height();
         float cx = fig.centerX(), cy = fig.top + h * 0.07f;
         float rx = Math.max(fig.width() * 0.16f, h * 0.06f), ry = h * 0.075f;

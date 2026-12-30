@@ -188,11 +188,8 @@ def figures() -> None:
         art = grab(html, "art", key).convert("RGBA")
         idx = grab(html, "fig", key).convert("RGB")
         box = (0, round(art.height * TOP), art.width, round(art.height * BOTTOM))
-        g = glass(art.crop(box))
-        g.save(OUT / f"{key}-art.webp", "WEBP", quality=92, method=6)
+        # the glass look is gone (owner, 1.1.703): anthracite only — glass() stays for reference, unused
         art.crop(box).save(OUT / f"{key}-classic.webp", "WEBP", quality=90, method=6)
-        small = g.resize((round(g.width * BODY_H / g.height), BODY_H), Image.LANCZOS)
-        small.save(BODY / f"{key}-glass.webp", "WEBP", quality=92, method=6)
         # only Deep Wave's zones stay in the map (the rest of the body is plain art): a smaller asset
         keep = ZONE_R
         px = idx.load()

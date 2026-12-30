@@ -146,8 +146,10 @@ public final class DwScreen {
     TextView tvPhase;
     TextView tvSpec;
     TextView tvFeel;
-    /** «Масаж в паузите» on the run screen (null when the program has no pause for it). */
-    LinearLayout pauseSw;
+    /** «Масаж в паузите» in the bottom row (null when the program has no pause for it). */
+    TextView pauseSw;
+    /** The live words of the phase: who works now and what comes next (moved from the graph, owner 1.1.693). */
+    TextView tvNow;
     TextView tvCue;
     final TextView[] tvLevel = new TextView[DwModel.ZONES];
     final DwArt.Meter[] meter = new DwArt.Meter[DwModel.ZONES];
@@ -461,7 +463,7 @@ public final class DwScreen {
         ring = null;
         strip = null;
         rhythm = null;
-        tvLeft = tvTotal = tvPhase = tvSpec = tvFeel = tvCue = null;
+        tvLeft = tvTotal = tvPhase = tvSpec = tvFeel = tvCue = tvNow = null;
         pauseBtn = stopBtn = null;
         hint = null;
         for (int z = 0; z < DwModel.ZONES; z++) {
@@ -1322,6 +1324,10 @@ public final class DwScreen {
         tvPhase.setGravity(Gravity.CENTER);
         tvPhase.setPadding(0, dp(10), 0, 0);
         mid.addView(tvPhase);
+        tvNow = XemsUi.text(a, "", 17, th.text, false);
+        tvNow.setGravity(Gravity.CENTER);
+        tvNow.setPadding(0, dp(4), 0, 0);
+        mid.addView(tvNow);
         tvSpec = XemsUi.text(a, "", 13, th.muted, false);
         tvSpec.setGravity(Gravity.CENTER);
         tvSpec.setPadding(0, dp(4), 0, 0);
@@ -1355,18 +1361,7 @@ public final class DwScreen {
         rc.setPadding(dp(16), dp(12), dp(16), dp(10));
         rc.setBackground(XemsUi.rounded(th.card, dp(18), th.stroke, dp(1)));
         rhythm = new DwArt.Rhythm(a, th);
-        android.widget.FrameLayout rhf = new android.widget.FrameLayout(a);
-        rhf.addView(rhythm, new android.widget.FrameLayout.LayoutParams(-1, -1));
-        // the 2nd impulse's switch, on the rhythm it changes (owner, 1.1.692): only where the program has a pause for it
-        pauseSw = null;
-        if (DwModel.hasPause(prog)) {
-            pauseSw = pauseSwitch();
-            android.widget.FrameLayout.LayoutParams pl = new android.widget.FrameLayout.LayoutParams(-2, dp(26));
-            pl.gravity = Gravity.TOP | Gravity.END;
-            rhf.addView(pauseSw, pl);
-            rhythm.headTaken = true;
-        }
-        rc.addView(rhf, new LinearLayout.LayoutParams(-1, 0, 1f));
+rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
         LinearLayout.LayoutParams rcl = new LinearLayout.LayoutParams(-1, 0, 1f);
         rcl.topMargin = dp(10);
         right.addView(rc, rcl);
@@ -1404,6 +1399,11 @@ public final class DwScreen {
         col.addView(strip, sp);
 
         hintView();
+        pauseSw = null;
+        if (DwModel.hasPause(prog)) {
+            pauseSw = pauseButton();
+            addButton(pauseSw);
+        }
         TextView skip = button("⏭  Следваща фаза", B_GHOST);
         skip.setOnClickListener(new Click(this, A_SKIP, 0));
         addButton(skip);
@@ -1519,39 +1519,24 @@ public final class DwScreen {
         updateRun();
     }
 
-    /** A small switch: «Масаж в паузите» and a knob in the client's colour; the same setting as in Settings. */
-    LinearLayout pauseSwitch() {
-        LinearLayout row = XemsUi.horizontal(a);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(12), 0, dp(4), 0);
-        TextView t = XemsUi.text(a, "Масаж в паузите", 13, th.text, false);
-        row.addView(t);
-        android.widget.FrameLayout track = new android.widget.FrameLayout(a);
-        View knob = new View(a);
-        android.graphics.drawable.GradientDrawable k = new android.graphics.drawable.GradientDrawable();
-        k.setShape(android.graphics.drawable.GradientDrawable.OVAL);
-        k.setColor(0xFFFFFFFF);
-        knob.setBackground(k);
-        track.addView(knob, new android.widget.FrameLayout.LayoutParams(dp(16), dp(16)));
-        track.setPadding(dp(2), 0, dp(2), 0);
-        LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(dp(34), dp(20));
-        tl.leftMargin = dp(8);
-        row.addView(track, tl);
-        row.setOnClickListener(new PauseTap(this));
-        stylePause(row, run.pauseMassage);
-        return row;
+    /**
+     * «Масаж в паузите» in the bottom row with the other actions (owner, 1.1.693): an outlined button — on = magenta
+     * (the colour of the ripples in the graph) with a lit dot, off = plain with an empty one. The same setting as in
+     * Settings; it acts on the next tick.
+     */
+    TextView pauseButton() {
+        TextView b = button("", B_GHOST);
+        b.setOnClickListener(new PauseTap(this));
+        stylePause(b, run.pauseMassage);
+        return b;
     }
 
-    void stylePause(LinearLayout row, boolean on) {
-        int col = DwArt.Body.zoneColor(female, 1f);
-        row.setBackground(XemsUi.rounded(on ? DwArt.alpha(col, 0x22) : 0, dp(13), on ? DwArt.alpha(col, 0x66) : th.stroke, dp(1)));
-        ((TextView) row.getChildAt(0)).setTextColor(on ? th.text : th.muted);
-        android.widget.FrameLayout track = (android.widget.FrameLayout) row.getChildAt(1);
-        track.setBackground(XemsUi.rounded(on ? col : DwArt.alpha(th.text, 0x30), dp(10), 0, 0));
-        View knob = track.getChildAt(0);
-        android.widget.FrameLayout.LayoutParams kl = (android.widget.FrameLayout.LayoutParams) knob.getLayoutParams();
-        kl.gravity = Gravity.CENTER_VERTICAL | (on ? Gravity.END : Gravity.START);
-        knob.setLayoutParams(kl);
+    void stylePause(TextView b, boolean on) {
+        int m = DwArt.Rhythm.RIPPLE;
+        b.setText((on ? "●  " : "○  ") + "Масаж в паузите");
+        b.setTextColor(on ? th.text : th.muted);
+        b.setBackground(XemsUi.ripple(XemsUi.rounded(on ? DwArt.alpha(m, 0x24) : 0, dp(28),
+                on ? DwArt.alpha(m, 0xB0) : th.stroke, dp(1.5f)), th.text, dp(28)));
     }
 
     static final class PauseTap implements View.OnClickListener {
@@ -1567,7 +1552,7 @@ public final class DwScreen {
             s.run.pauseMassage = on;
             s.store.setPauseMassage(on);
             XemsUi.haptic(v);
-            s.stylePause((LinearLayout) v, on);
+            s.stylePause((TextView) v, on);
             s.updateRun();
         }
     }
@@ -1605,6 +1590,10 @@ public final class DwScreen {
             rhythm.set(k.id, run.zoneOn, run.smooth, Math.max(0, run.inPhase()), run.phaseLeft(),
                     run.state == DwRun.RUN && run.cur >= 0, female, run.pauseMassage);
         }
+        // now / next: only while it runs (in a pause nothing comes "in 16 s")
+        String nowWords = run.state == DwRun.RUN && rhythm != null ? rhythm.captionNow() : "";
+        tvNow.setText(nowWords);
+        tvNow.setVisibility(nowWords.length() > 0 ? View.VISIBLE : View.GONE);
         if (k.cue && run.state == DwRun.RUN && run.cur >= 0) {
             boolean sq = DwModel.squeeze(k.id, run.inPhase(), run.smooth);
             tvCue.setText((sq ? "СТЕГНИ  " : "ОТПУСНИ  ") + DwModel.cueLeft(k.id, run.inPhase(), run.smooth));

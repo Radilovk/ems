@@ -1247,6 +1247,51 @@ final class DwArt {
             return Math.max(v, a * (0.32f + 0.22f * (float) (0.5 - 0.5 * Math.cos(ph))));
         }
 
+        static final int WORK = CYAN, RIPPLE = 0xFFFF3BD4;
+        static final int STOPS = 72;
+
+        /** The lane's colours along the window ({@link #STOPS} even stops): cyan ↔ magenta, softly blended. */
+        private int[] laneColours(int z, double now, float win, int alphaV) {
+            int fine = STOPS * 4;
+            float[] m = new float[fine + 1];
+            for (int i = 0; i <= fine; i++) {
+                double tt = now - PAST_S + win * i / (double) fine;
+                float a = tw(z, tt), v = f(z, tt);
+                m[i] = a > 0.01f && v < 0.05f ? 1f : (v > 0.01f ? 0f : -1f);   // −1: the floor between, takes the neighbours'
+            }
+            // the floor between takes the nearer side; then a box blur of ~0.8 s for the soft change
+            float last = 0f;
+            for (int i = 0; i <= fine; i++) if (m[i] >= 0) last = m[i]; else m[i] = -2 - last;
+            float next = 0f;
+            for (int i = fine; i >= 0; i--) {
+                if (m[i] >= 0) next = m[i];
+                else {
+                    float prev = -2 - m[i];
+                    m[i] = prev == next ? next : 0.5f * (prev + next);
+                }
+            }
+            int r = Math.max(1, Math.round(fine * 0.4f / win));
+            int[] out = new int[STOPS];
+            for (int k = 0; k < STOPS; k++) {
+                int c0 = k * fine / (STOPS - 1);
+                float sum = 0;
+                int cnt = 0;
+                for (int i = Math.max(0, c0 - r); i <= Math.min(fine, c0 + r); i++) {
+                    sum += m[i];
+                    cnt++;
+                }
+                out[k] = alpha(mix(WORK, RIPPLE, sum / cnt), alphaV);
+            }
+            return out;
+        }
+
+        /** The words for the middle of the screen: who works now and what comes next (the time moves smoothly). */
+        String captionNow() {
+            if (kind < 0) return "";
+            double now = t + (running ? (SystemClock.uptimeMillis() - setAt) / 1000.0 : 0);
+            return caption(now);
+        }
+
         private boolean twitching(double tt) {
             for (int z = 0; z < DwModel.ZONES; z++) if (on[z] && tw(z, tt) > 0.02f) return true;
             return false;
@@ -1302,27 +1347,15 @@ final class DwArt {
             // the window: one whole rotation of the zones and a bit, 10–45 s
             double cyc = n > 0 ? DwModel.cycle(kind, n, smooth) : 12;
             final float WINDOW_S = (float) Math.max(10, Math.min(45, cyc * 1.15 + PAST_S));
-            // header: the title, and now / next (under it when both do not fit on one line)
-            txt.setTextAlign(Paint.Align.LEFT);
-            txt.setTextSize(13 * d);
-            txt.setColor(th.muted);
-            c.drawText("Ритъм сега", 0, 14 * d, txt);
-            float titleW = txt.measureText("Ритъм сега");
-            String cap = caption(now);
-            txt.setTypeface(Typeface.DEFAULT);
-            txt.setColor(th.text);
-            boolean two = headTaken || titleW + 16 * d + txt.measureText(cap) > w;
-            txt.setTextAlign(two ? Paint.Align.LEFT : Paint.Align.RIGHT);
-            c.drawText(cap, two ? 0 : w, (two ? 33 : 14) * d, txt);
-            txt.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+            // the graph only (owner, 1.1.693): the words — now / next — are in the phase's text in the middle
             if (n == 0) return;
-            float top = (two ? 46 : 28) * d, labelW = 0;
+            float top = 4 * d, labelW = 0;
+            txt.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
             txt.setTextSize(11 * d);
             for (int z = 0; z < DwModel.ZONES; z++) if (on[z]) labelW = Math.max(labelW, txt.measureText(DwModel.ZONE[z]));
             float x0 = labelW + 10 * d, x1 = w;
-            // the envelope's numbers under the lanes when there is room for them
-            float legendH = 40 * d;
-            boolean legend = (h - top) / n > 70 * d + legendH / n;
+            float legendH = 0;
+            boolean legend = false;
             float laneH = Math.min((h - top - (legend ? legendH : 0)) / n, (n == 1 ? 220 : 120) * d);
             float gap = 8 * d;
             float nowX = x0 + (x1 - x0) * (PAST_S / WINDOW_S);
@@ -1355,10 +1388,16 @@ final class DwArt {
                 nowY = base - (base - peak) * v0;
                 path.lineTo(x1, base);
                 path.close();
+                // the colour along the time: cyan where the zone contracts, magenta where it gets the pause ripples,
+                // blended over ~0.8 s (owner, 1.1.693: a soft change, not a cut)
+                int[] cols = laneColours(z, now, WINDOW_S, 0xFF);
+                int[] soft = laneColours(z, now, WINDOW_S, 0x70);
                 // opaque paint under the shader: the paint's alpha multiplies the gradient, and the last frame left it at
                 // the dim rectangles' 0x40 / 0x80 — the first lane came out paler than the others (owner, 1.1.691)
                 fill.setColor(0xFFFFFFFF);
-                fill.setShader(new LinearGradient(0, peak, 0, base, alpha(col, 0x70), alpha(col, 0x08), Shader.TileMode.CLAMP));
+                fill.setShader(new android.graphics.ComposeShader(
+                        new LinearGradient(0, peak, 0, base, 0xFF000000, 0x14000000, Shader.TileMode.CLAMP),
+                        new LinearGradient(x0, 0, x1, 0, soft, null, Shader.TileMode.CLAMP), PorterDuff.Mode.SRC_IN));
                 c.drawPath(path, fill);
                 fill.setShader(null);
                 // the outline (the path without its closing edges)
@@ -1371,14 +1410,18 @@ final class DwArt {
                     else path.lineTo(x, y);
                 }
                 // the outline with the same soft glow on every lane (owner, 1.1.691: the lanes looked different)
+                int[] glow = laneColours(z, now, WINDOW_S, 0x30);
+                line.setColor(0xFFFFFFFF);
                 line.setStrokeWidth(7 * d);
-                line.setColor(alpha(col, 0x30));
+                line.setShader(new LinearGradient(x0, 0, x1, 0, glow, null, Shader.TileMode.CLAMP));
                 c.drawPath(path, line);
                 line.setStrokeWidth(2 * d);
-                line.setColor(col);
+                line.setShader(new LinearGradient(x0, 0, x1, 0, cols, null, Shader.TileMode.CLAMP));
                 c.drawPath(path, line);
-                // the dot at "now"
-                fill.setColor(alpha(col, 0x55));
+                line.setShader(null);
+                // the dot at "now", in the colour of the moment
+                int nowCol = cols[Math.round((cols.length - 1) * PAST_S / WINDOW_S)];
+                fill.setColor(alpha(nowCol, 0x55));
                 c.drawCircle(nowX, nowY, 7 * d * (0.6f + 0.4f * v0), fill);
                 fill.setColor(0xFFFFFFFF);
                 c.drawCircle(nowX, nowY, 3 * d, fill);

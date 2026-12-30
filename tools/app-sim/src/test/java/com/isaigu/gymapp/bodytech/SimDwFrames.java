@@ -69,5 +69,11 @@ public class SimDwFrames {
             Ui.real(300);
             Ui.shotPx(SimDeepWave.top(), "dwf-legs-" + i, 1920, 1200);
         }
+        // running (the words now / next in the middle), the runner not started: a frame as on the tablet
+        s.run.state = DwRun.RUN;
+        s.updateRun();
+        Ui.real(400);
+        Ui.shotPx(SimDeepWave.top(), "dwf-legs-run", 1920, 1200);
+        s.run.state = DwRun.PAUSE;
     }
 }

@@ -460,8 +460,14 @@ The suit: the runner switches the burst T2 / T4 between the kind's and the pause
 - «Ритъм сега» draws the active pause on the zone's own line (1.1.692, owner: no second line, no sharp edges): a low
   swell (0.32–0.54 of the twitch share) with small round ripples every 6 dp, anchored to time so they glide with the
   curve (`Rhythm.g`); the caption says «масаж в паузата · следващо стягане след N с»; the rest chip «почивка с масаж
-  N с». The card's title line carries the switch **«Масаж в паузите»** (knob in the client's colour, the same setting
-  as Settings, live on the next tick; shown only when the program has a phase with a pause — `DwModel.hasPause`).
+  N с».
+- 1.1.693 (owner): the rhythm card is **the graph only** — no title, no caption, no chips; the words now / next
+  (`Rhythm.captionNow`) are in the middle under the phase name (`tvNow`, only while it runs), then «още M:SS от
+  фазата», then the feel. Colours along the time: **cyan** where the zone contracts, **magenta** for the pause
+  ripples, blended over ~0.8 s (`Rhythm.laneColours`, a horizontal gradient for the line, its glow and the fill —
+  the fill masked by the vertical fade with a ComposeShader). **«Масаж в паузите»** is a button in the bottom row
+  with the other actions: on = magenta outline + ●, off = plain + ○; the same setting as Settings, live on the next
+  tick; shown only when the program has a phase with a pause (`DwModel.hasPause`).
 - The bottom line says the program (and the client's procedure count) only: the client is on the chip above, the
   next phase on the strip.
 - Every lane has the same soft glow under its outline. Bug fixed: the paint's alpha multiplies a shader, and the last

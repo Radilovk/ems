@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 1560
+    .line 1545
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1561
+    .line 1546
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$PauseTap;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
-    .line 1562
+    .line 1547
     return-void
 .end method
 
@@ -42,7 +42,7 @@
     .registers 4
 
     .prologue
-    .line 1566
+    .line 1551
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$PauseTap;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwScreen;->run:Lcom/isaigu/gymapp/bodytech/DwRun;
@@ -53,7 +53,7 @@
 
     const/4 v0, 0x1
 
-    .line 1567
+    .line 1552
     :goto_9
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$PauseTap;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
@@ -61,32 +61,32 @@
 
     iput-boolean v0, v1, Lcom/isaigu/gymapp/bodytech/DwRun;->pauseMassage:Z
 
-    .line 1568
+    .line 1553
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$PauseTap;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget-object v1, v1, Lcom/isaigu/gymapp/bodytech/DwScreen;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
 
     invoke-virtual {v1, v0}, Lcom/isaigu/gymapp/bodytech/DwStore;->setPauseMassage(Z)V
 
-    .line 1569
+    .line 1554
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 1570
+    .line 1555
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$PauseTap;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
-    check-cast p1, Landroid/widget/LinearLayout;
+    check-cast p1, Landroid/widget/TextView;
 
-    invoke-virtual {v1, p1, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->stylePause(Landroid/widget/LinearLayout;Z)V
+    invoke-virtual {v1, p1, v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->stylePause(Landroid/widget/TextView;Z)V
 
-    .line 1571
+    .line 1556
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$PauseTap;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/DwScreen;->updateRun()V
 
-    .line 1572
+    .line 1557
     return-void
 
-    .line 1566
+    .line 1551
     :cond_26
     const/4 v0, 0x0
 

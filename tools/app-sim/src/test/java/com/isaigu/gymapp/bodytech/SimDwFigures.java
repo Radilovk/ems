@@ -25,7 +25,7 @@ public class SimDwFigures {
         for (int look = 0; look < 2; look++) {
             for (int sex = 0; sex < 2; sex++) {
                 s.run.state = DwRun.IDLE;
-                s.guestFemale = sex == 0;
+                s.guestFemale = sex == 1;
                 s.pickClient(null);
                 Ui.real(400);
                 s.prog = DwModel.byId("drain");
@@ -35,7 +35,7 @@ public class SimDwFigures {
                 s.run.state = DwRun.PAUSE;
                 s.go(DwScreen.RUN);
                 Ui.real(600);
-                String who = (sex == 0 ? "f" : "m") + (look == 0 ? "-anthr" : "-glass");
+                String who = (sex == 1 ? "f" : "m") + (look == 0 ? "-anthr" : "-glass");
                 float[] lv = {1f, 0.5f, 0f};
                 String[] nm = {"peak", "half", "rest"};
                 for (int i = 0; i < 3; i++) {
@@ -47,6 +47,21 @@ public class SimDwFigures {
             FigureLook.toggle(a);
             Ui.real(300);
         }
+        s.body.invalidate();
+        Ui.real(800);
+        Ui.shotPx(SimDeepWave.top(), "dwfig-other", 1920, 1200);
         s.run.state = DwRun.IDLE;
+        java.lang.reflect.Field cf = DwArt.Body.class.getDeclaredField("CACHE");
+        cf.setAccessible(true);
+        java.util.Map<?, ?> cache = (java.util.Map<?, ?>) cf.get(null);
+        for (java.util.Map.Entry<?, ?> e : cache.entrySet()) {
+            DwArt.Body.Fig f = (DwArt.Body.Fig) e.getValue();
+            if (f.artS == null) continue;
+            String n = String.valueOf(e.getKey()).replace('/', '-');
+            java.io.FileOutputStream o = new java.io.FileOutputStream("out/artS-" + n + ".png");
+            f.artS.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, o);
+            o.close();
+            System.out.println("SIM artS " + n + " " + f.artS.getWidth() + "x" + f.artS.getHeight() + " premul=" + f.artS.isPremultiplied());
+        }
     }
 }

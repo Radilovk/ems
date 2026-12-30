@@ -53,7 +53,18 @@ def hsv(rgb: np.ndarray):
 def silhouette(rgb: np.ndarray) -> np.ndarray:
     """The figure on black: bright enough, solid inside, soft 1 px edge."""
     lum = rgb.max(-1)
-    solid = ndimage.binary_fill_holes(lum > 0.045)
+    # a very dark crease (under the glutes) is body, not background: narrow slits are closed (owner, 1.1.702 —
+    # the background showed through as black dashes under the man's glutes)
+    base = ndimage.binary_fill_holes(lum > 0.045)
+    add = ndimage.binary_fill_holes(ndimage.binary_closing(lum > 0.045, iterations=4) | base) & ~base
+    lab, n = ndimage.label(add)
+    keep = np.zeros_like(base)
+    for i in range(1, n + 1):
+        m = lab == i
+        # a crease is painted (dim, not the black background) and wide; a real gap (hand / thigh, the crotch) is ~0
+        if m.sum() >= 200 and lum[m].mean() >= 0.018:
+            keep |= m
+    solid = base | keep
     lab, n = ndimage.label(solid)
     if n > 1:
         sizes = ndimage.sum(solid, lab, range(1, n + 1))
@@ -148,6 +159,27 @@ def smooth(x, a, b):
     return t * t * (3 - 2 * t)
 
 
+def taper(m: np.ndarray) -> np.ndarray:
+    """Each calf head ends in a point, as a muscle runs into its tendon (owner, 1.1.702: the heads ended in a blunt
+    flat edge): over its lowest 22 % the head narrows toward its own middle line, to nothing at its last row."""
+    lab, n = ndimage.label(m)
+    out = m.copy()
+    for i in range(1, n + 1):
+        c = lab == i
+        rows = np.nonzero(c.any(1))[0]
+        y0, y1 = rows[0], rows[-1]
+        span = max(4, int((y1 - y0) * 0.22))
+        for y in range(y1 - span, y1 + 1):
+            xs = np.nonzero(c[y])[0]
+            if not len(xs):
+                continue
+            cx, hw = (xs[0] + xs[-1]) / 2, (xs[-1] - xs[0] + 1) / 2
+            t = max(0.0, (y1 - y) / span) ** 0.75          # 1 at the start of the tip … 0 at its end
+            keep = np.abs(np.arange(c.shape[1]) - cx) <= max(0.6, hw * t)
+            out[y] &= ~c[y] | keep
+    return out
+
+
 def tidy(zone, w, shade, body_m, L, meds, loose=None):
     """Precise outlines (owner, 1.1.699 — a photo of the tablet: the zones' edges were torn, crumbs and whiskers of
     the painting's glow spilled past the muscle): each zone's core (w ≥ 0.5) is opened, closed, holes filled, crumbs
@@ -162,7 +194,7 @@ def tidy(zone, w, shade, body_m, L, meds, loose=None):
         m = ndimage.binary_opening(m, iterations=2)
         m = ndimage.binary_closing(m, iterations=3)
         m = ndimage.binary_fill_holes(m) & body_m
-        if loose is not None:
+        if loose is not None and k == CALVES:
             # the muscle's darker tail in the same hue (a calf fading to the ankle): grown from the core, so the
             # zone tapers as painted instead of a straight cut where the paint gets dark (owner, 1.1.701)
             rows = np.nonzero(m.any(1))[0]
@@ -177,6 +209,8 @@ def tidy(zone, w, shade, body_m, L, meds, loose=None):
             continue
         sizes = ndimage.sum(m, lab, range(1, n + 1))
         m = np.isin(lab, [i + 1 for i, sz in enumerate(sizes) if sz >= max(300, sizes.max() * 0.04)])
+        if k == CALVES:
+            m = taper(m)
         soft = ndimage.gaussian_filter(m.astype(np.float32), 1.6)
         wk = np.clip((soft - 0.25) / 0.5, 0, 1) * body_m
         take = (wk > 0.02) & (wk > nw)
@@ -184,7 +218,13 @@ def tidy(zone, w, shade, body_m, L, meds, loose=None):
         nw[take] = wk[take]
     # the light of every zone pixel from the painting itself (a crease between two heads stays a dark line)
     med = meds[np.clip(nz, 0, 9)]
-    shade = np.where(nz >= 0, np.clip(L * 0.5 / np.maximum(med, 1e-3), 0, 1), 0)
+    raw = np.clip(L * 0.5 / np.maximum(med, 1e-3), 0, 1)
+    # the relief kept (the fine light: creases, heads, fibres), the broad dark (a tail fading to the ankle, the
+    # muscle's shadow side) lifted: the colour reaches the tip instead of sinking into black (owner, 1.1.702)
+    inside = (nz >= 0).astype(np.float32)
+    broad = ndimage.gaussian_filter(raw * inside, 9) / np.maximum(ndimage.gaussian_filter(inside, 9), 1e-3)
+    shade = np.clip(0.5 + 0.4 * (broad - 0.5) + 1.15 * (raw - broad), 0.18, 1)
+    shade = np.where(nz >= 0, shade, 0)
     return nz, nw, shade
 
 
@@ -234,6 +274,9 @@ def build(rgb, al, side, layers):
     base = lum * (1 - tinted) + np.maximum(rgb.min(-1) * 1.15, 0.72 * body_l) * tinted
     zgrey = body_l * (0.55 + 0.75 * shade)
     grey = base * (1 - w) + zgrey * w
+    # isolated near-black specks of the painting's noise (dashes under the glutes) take their neighbours' grey
+    med5 = ndimage.median_filter(grey, 9)
+    grey = np.where((grey < 0.6 * med5) & (al > 0.5), med5, grey)
     tint = np.array([0.97, 0.99, 1.06], np.float32)
     art = np.clip(grey[..., None] * tint[None, None, :], 0, 1)
     art_rgba = np.dstack([art, al])

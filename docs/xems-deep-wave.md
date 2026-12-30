@@ -519,3 +519,9 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
 - 1.1.701 (owner: show every figure): the calves ended in a straight cut where the paint gets dark — the zone now
   grows from its core into the same hue's darker tail (lowest sixth of the muscle only), so it tapers as painted.
   Sim: `tools/app-sim/.../bodytech/SimDwFigures.java` (woman / man, both looks, peak / half / rest).
+- 1.1.702 (owner: "Не!!! Преразгледай"): every figure checked up close, front and back, woman and man —
+  the zone's light keeps the relief but lifts the broad dark (`tidy`: 0.5 + 0.4·broad + 1.15·detail), so a tail
+  fading to the ankle stays coloured; each calf head ends in a point (`taper`, lowest 22 %); the dark crease under
+  the man's glutes is body, not background (`silhouette`: only a dim, wide slit is closed — real gaps stay open);
+  the painting's isolated near-black specks take their neighbours' grey; the tail growth only for the calves (it
+  spilled onto the man's knee); Deep Wave's zone glow stays on the body (`DwArt.Body.load`: × the art's alpha).

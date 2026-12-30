@@ -620,7 +620,14 @@ final class DwArt {
                     f.gbox[z] = g;
                     f.mask[z] = alphaBitmap(cut(cov[z], w, b), b.width(), b.height());
                     byte[] gc = cut(cov[z], w, g);
-                    f.glow[z] = alphaBitmap(blur(gc, g.width(), g.height(), rad), g.width(), g.height());
+                    byte[] gl = blur(gc, g.width(), g.height(), rad);
+                    // the glow stays on the body: no coloured haze on the background around the legs (owner, 1.1.702)
+                    if (f.art.getWidth() == w && f.art.getHeight() == h) {
+                        int[] ap = new int[g.width() * g.height()];
+                        f.art.getPixels(ap, 0, g.width(), g.left, g.top, g.width(), g.height());
+                        for (int i = 0; i < gl.length; i++) gl[i] = (byte) (((gl[i] & 0xFF) * (ap[i] >>> 24)) / 255);
+                    }
+                    f.glow[z] = alphaBitmap(gl, g.width(), g.height());
                     light(f, z, cov[z], gsh, w, glass);
                 }
             } catch (Throwable t) {

@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 397
+    .line 398
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 398
+    .line 399
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtSettingsSection$DwSmooth;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
 
-    .line 399
+    .line 400
     return-void
 .end method
 
@@ -42,11 +42,11 @@
     .registers 3
 
     .prologue
-    .line 403
+    .line 404
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtSettingsSection$DwSmooth;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
 
     invoke-virtual {v0, p1}, Lcom/isaigu/gymapp/bodytech/DwStore;->setSmooth(Z)V
 
-    .line 404
+    .line 405
     return-void
 .end method

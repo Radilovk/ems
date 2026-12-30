@@ -503,6 +503,40 @@
     return v0
 .end method
 
+.method pausePct(J)I
+    .registers 6
+
+    .prologue
+    .line 210
+    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "pause_pct:"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1, p2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const/16 v2, 0x32
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+
+    move-result v0
+
+    return v0
+.end method
+
 .method ppCsection(J)Z
     .registers 6
 
@@ -1358,11 +1392,50 @@
     return-void
 .end method
 
+.method setPausePct(JI)V
+    .registers 7
+
+    .prologue
+    .line 214
+    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "pause_pct:"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1, p2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-interface {v0, v1, p3}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    .line 215
+    return-void
+.end method
+
 .method setSmooth(Z)V
     .registers 4
 
     .prologue
-    .line 213
+    .line 222
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -1377,7 +1450,7 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 214
+    .line 223
     return-void
 .end method
 
@@ -1385,7 +1458,7 @@
     .registers 4
 
     .prologue
-    .line 209
+    .line 218
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwStore;->p:Landroid/content/SharedPreferences;
 
     const-string v1, "smooth"

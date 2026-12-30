@@ -205,6 +205,15 @@ final class DwStore {
         p.edit().putBoolean("pause_massage", on).apply();
     }
 
+    /** The client's 2nd impulse share, % (DwModel.PAUSE_PCT the first time). */
+    int pausePct(long uid) {
+        return p.getInt("pause_pct:" + uid, DwModel.PAUSE_PCT);
+    }
+
+    void setPausePct(long uid, int pct) {
+        p.edit().putInt("pause_pct:" + uid, pct).apply();
+    }
+
     boolean smooth() {
         return p.getBoolean("smooth", true);
     }

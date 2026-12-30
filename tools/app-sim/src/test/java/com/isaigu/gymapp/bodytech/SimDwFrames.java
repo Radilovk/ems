@@ -74,6 +74,14 @@ public class SimDwFrames {
         s.updateRun();
         Ui.real(400);
         Ui.shotPx(SimDeepWave.top(), "dwf-legs-run", 1920, 1200);
+        // the 2nd impulse off: «▶ Старт втори импулс», the graph back to cyan only
+        s.impCard.performClick();                                  // on: the card itself does nothing
+        System.out.println("SIM imp card tap while on → still on: " + s.run.pauseMassage);
+        ((android.view.View) s.impName.getParent()).performClick();  // the middle turns it off
+        Ui.real(400);
+        System.out.println("SIM imp middle tap → on: " + s.run.pauseMassage);
+        Ui.shotPx(SimDeepWave.top(), "dwf-legs-imp-off", 1920, 1200);
+        s.impCard.performClick();
         s.run.state = DwRun.PAUSE;
     }
 }

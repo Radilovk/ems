@@ -473,3 +473,18 @@ The suit: the runner switches the burst T2 / T4 between the kind's and the pause
 - Every lane has the same soft glow under its outline. Bug fixed: the paint's alpha multiplies a shader, and the last
   frame left the fill paint at the dim rectangles' 0x40 / 0x80, so the first lane's fill came out paler than the
   others; the zone cards' live bar had the same fault (it kept the track's 0x55). Both paints are set opaque first.
+
+## Zone cards and the 2nd impulse control (owner, 1.1.694)
+
+- The legs are **Лява страна / Дясна страна** (`DwModel.ZONE`). A zone card holds only − (left end), the name and
+  the level (middle), + (right end); the middle switches the zone, the keys only step (hold = repeat). An off zone
+  says «изключена» and is one tap to turn on. No channel / state words in the card.
+- Keys are calm glass keys with a thin cyan edge (+ a shade stronger than −); no solid colours, no pink. The graph
+  is blue only: contraction cyan, the 2nd impulse's ripples a softer blue (`Rhythm.RIPPLE`), the meters cyan.
+- **«Всички зони»** sits in the middle under the phase's text (320 dp, − | name | +).
+- **«Втори импулс»** takes its place in the right column (only with a pause phase): off = «▶ Старт втори импулс»,
+  a tap anywhere turns it on; on = − / + at the ends and the level in the middle, a tap in the middle turns it off
+  (the keys and the card's edges never do). One control for every twitching zone: the shown level is the strongest
+  side's level × the share (`DwRun.pauseLevel`); − / + step that level and move the share (`adjustPause`), so every
+  side keeps its ratio. Share default **50 %** (`DwModel.PAUSE_PCT`, 20–100 %, never above the zone's level),
+  remembered per client (`DwStore.pausePct`). On / off is the tablet setting (Settings «Deep Wave · втори импулс»).

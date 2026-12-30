@@ -1192,6 +1192,8 @@ final class DwArt {
         boolean smooth = true, running, female = true;
         /** The pause twitches are on (DwStore.pauseMassage): drawn as small teeth in the rest (1.1.691). */
         boolean pause = true;
+        /** The 2nd impulse's share (0..1): the ripples' height. */
+        float share = DwModel.PAUSE_PCT / 100f;
         /** A control sits at the right of the title line: the caption goes under the title. */
         boolean headTaken;
         /** Seconds into the phase at {@link #setAt}; seconds left in it. */
@@ -1208,8 +1210,9 @@ final class DwArt {
         }
 
         void set(int kind, boolean[] zoneOn, boolean smooth, double t, double left, boolean running, boolean female,
-                boolean pause) {
+                boolean pause, float share) {
             this.pause = pause;
+            this.share = share;
             this.kind = kind;
             System.arraycopy(zoneOn, 0, on, 0, on.length);
             this.smooth = smooth;
@@ -1229,7 +1232,7 @@ final class DwArt {
         /** The pause twitch share of zone z at tt (0 = none). */
         private float tw(int z, double tt) {
             if (!pause || tt < 0) return 0f;
-            return DwModel.pauseFactor(kind, z, on, tt, smooth);
+            return DwModel.pauseFactor(kind, z, on, tt, smooth) * share;
         }
 
         /** Seconds per drawn ripple of the pause twitches (a fixed width on the screen, set per frame). */
@@ -1247,7 +1250,9 @@ final class DwArt {
             return Math.max(v, a * (0.32f + 0.22f * (float) (0.5 - 0.5 * Math.cos(ph))));
         }
 
-        static final int WORK = CYAN, RIPPLE = 0xFFFF3BD4;
+        // both blue (owner, 1.1.694: the pink was loud, not serious): the contraction the brand cyan, the 2nd
+        // impulse's ripples a softer, cooler blue — the shape tells them apart, the tone only helps
+        static final int WORK = CYAN, RIPPLE = 0xFF7C9CFF;
         static final int STOPS = 72;
 
         /** The lane's colours along the window ({@link #STOPS} even stops): cyan ↔ magenta, softly blended. */
@@ -1327,12 +1332,12 @@ final class DwArt {
                 if (w != cur) {
                     int s = (int) Math.ceil(d);
                     if (w < 0) return cur >= 0 ? DwModel.turnName(cur) + " стяга · още " + s + " с" : "";
-                    if (n == 1 || cur < 0) return (cur < 0 ? (twitching(now) ? "масаж в паузата · " : "почивка · ") : "")
+                    if (n == 1 || cur < 0) return (cur < 0 ? (twitching(now) ? "втори импулс · " : "почивка · ") : "")
                             + "следващо стягане след " + s + " с";
                     return DwModel.turnName(cur) + " · следва " + DwModel.turnName(w).toLowerCase() + " след " + s + " с";
                 }
             }
-            return cur >= 0 ? DwModel.turnName(cur) + " работи" : (twitching(now) ? "масаж в паузата" : "почивка");
+            return cur >= 0 ? DwModel.turnName(cur) + " работи" : (twitching(now) ? "втори импулс" : "почивка");
         }
 
         @Override

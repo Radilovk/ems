@@ -548,7 +548,7 @@
     .registers 7
 
     .prologue
-    .line 1718
+    .line 1723
     const-wide v0, 0x3fd322d0e5604189L    # 0.299
 
     invoke-static {p0}, Landroid/graphics/Color;->red(I)I
@@ -587,7 +587,7 @@
 
     div-double/2addr v0, v2
 
-    .line 1719
+    .line 1724
     const-wide v2, 0x3fe3d70a3d70a3d7L    # 0.62
 
     cmpl-double v0, v0, v2

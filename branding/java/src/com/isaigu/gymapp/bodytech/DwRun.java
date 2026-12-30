@@ -37,6 +37,8 @@ final class DwRun implements Runnable {
     /** The pause twitches now, 0..PAUSE_SHARE per zone (DwModel «active pause»); never with a contraction. */
     final float[] twitch = new float[DwModel.ZONES];
     boolean pauseMassage = true;
+    /** The 2nd impulse's share of each twitching zone's level, % (per client, DwStore.pausePct). */
+    int pausePct = DwModel.PAUSE_PCT;
     final int[] pcts = new int[BtSettings.CHANNELS + 1];
     private final int[] hzs = new int[BtSettings.CHANNELS + 1];
 
@@ -82,6 +84,7 @@ final class DwRun implements Runnable {
         wave = DwModel.SINE;
         smooth = store.smooth();
         pauseMassage = store.pauseMassage();
+        pausePct = store.pausePct(uid);
     }
 
     // ------------------------------------------------------------------ zones ↔ channels
@@ -265,6 +268,29 @@ final class DwRun implements Runnable {
         sentOff = true;
     }
 
+    /** The 2nd impulse's level as the trainer sees it: the strongest twitching zone's level × the share. */
+    int pauseLevel() {
+        int top = 0, t = DwModel.pauseTurn(zoneOn);
+        for (int z = 0; z < DwModel.ZONES; z++) if (zoneOn[z] && DwModel.turn(z) == t) top = Math.max(top, level[z]);
+        return Math.round(top * pausePct / 100f);
+    }
+
+    /** − / + on the 2nd impulse: a level step on the strongest side, the share follows (every side keeps its ratio). */
+    void adjustPause(int dir) {
+        int top = 0, t = DwModel.pauseTurn(zoneOn);
+        for (int z = 0; z < DwModel.ZONES; z++) if (zoneOn[z] && DwModel.turn(z) == t) top = Math.max(top, level[z]);
+        int p = pausePct;
+        if (top > 0) {
+            int want = DwModel.step(Math.round(top * p / 100f), dir);
+            p = Math.round(want * 100f / top);
+            if (p == pausePct) p += dir;
+        } else {
+            p += dir * 5;
+        }
+        pausePct = Math.max(DwModel.PAUSE_PCT_MIN, Math.min(DwModel.PAUSE_PCT_MAX, p));
+        store.setPausePct(uid, pausePct);
+    }
+
     private void enter(int i, double start, long now) {
         int from = cur >= 0 && cur < prog.ph.length ? prog.ph[cur].kind : -1;
         cur = i;
@@ -319,7 +345,8 @@ final class DwRun implements Runnable {
         for (int z = 0; z < DwModel.ZONES; z++) live[z] = zoneOn[z] ? DwModel.zoneFactor(k.id, z, zoneOn, t, smooth) * soft : 0f;
         boolean tw = false;
         for (int z = 0; z < DwModel.ZONES; z++) {
-            twitch[z] = pauseMassage && zoneOn[z] ? DwModel.pauseFactor(k.id, z, zoneOn, t, smooth) * soft : 0f;
+            twitch[z] = pauseMassage && zoneOn[z] ? DwModel.pauseFactor(k.id, z, zoneOn, t, smooth) * soft
+                    * pausePct / 100f : 0f;
             tw |= twitch[z] > 0f;
         }
         int any = 0, owned = 0;

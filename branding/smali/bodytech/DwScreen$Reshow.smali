@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 313
+    .line 311
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 314
+    .line 312
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Reshow;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
-    .line 315
+    .line 313
     return-void
 .end method
 
@@ -42,7 +42,7 @@
     .registers 3
 
     .prologue
-    .line 319
+    .line 317
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Reshow;->s:Lcom/isaigu/gymapp/bodytech/DwScreen;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/bodytech/DwScreen;->closed:Z
@@ -65,7 +65,7 @@
 
     invoke-virtual {v0, v1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->reshow(Landroid/app/Activity;)V
 
-    .line 320
+    .line 318
     :cond_17
     return-void
 .end method

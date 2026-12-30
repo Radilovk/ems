@@ -146,8 +146,6 @@ public final class DwScreen {
     TextView tvPhase;
     TextView tvSpec;
     TextView tvFeel;
-    /** «Масаж в паузите» in the bottom row (null when the program has no pause for it). */
-    TextView pauseSw;
     /** The live words of the phase: who works now and what comes next (moved from the graph, owner 1.1.693). */
     TextView tvNow;
     TextView tvCue;
@@ -1372,20 +1370,29 @@ rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
             fl.topMargin = dp(10);
             right.addView(feelCard(), fl);
         }
-        LinearLayout all = XemsUi.horizontal(a);
-        all.setGravity(Gravity.CENTER_VERTICAL);
-        all.setPadding(dp(16), 0, dp(10), 0);
-        all.setBackground(XemsUi.rounded(th.card, dp(18), th.stroke, dp(1)));
-        TextView al = XemsUi.text(a, "Всички зони", 15, th.muted, true);
-        all.addView(al, new LinearLayout.LayoutParams(0, -2, 1f));
-        int ah = compactZ ? 44 : 48;
-        all.addView(stepBtn("−", -1, -1), new LinearLayout.LayoutParams(dp(64), dp(ah)));
-        LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(dp(64), dp(ah));
-        pl.leftMargin = dp(8);
-        all.addView(stepBtn("+", -1, 1), pl);
-        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(-1, dp(compactZ ? 56 : 64));
-        alp.topMargin = dp(compactZ ? 8 : 10);
-        if (shownZ > 1) right.addView(all, alp);     // one zone (a man's abdomen): its own − / + is all
+        // the 2nd impulse where «Всички зони» was (owner, 1.1.694); only where the program has a pause for it
+        impCard = null;
+        if (DwModel.hasPause(prog)) {
+            LinearLayout.LayoutParams il = new LinearLayout.LayoutParams(-1, -2);
+            il.topMargin = dp(compactZ ? 8 : 10);
+            right.addView(impControl(), il);
+        }
+        // «Всички зони» in the middle, under the phase's text: − cyan at the left end, + magenta at the right
+        if (shownZ > 1) {
+            LinearLayout all = XemsUi.horizontal(a);
+            all.setGravity(Gravity.CENTER_VERTICAL);
+            all.setPadding(dp(8), dp(6), dp(8), dp(6));
+            all.setBackground(XemsUi.rounded(th.card, dp(18), th.stroke, dp(1)));
+            all.addView(stepBtn("−", -1, -1), new LinearLayout.LayoutParams(dp(56), dp(48)));
+            TextView al = XemsUi.text(a, "Всички зони", 16, th.text, true);
+            al.setGravity(Gravity.CENTER);
+            all.addView(al, new LinearLayout.LayoutParams(0, -2, 1f));
+            all.addView(stepBtn("+", -1, 1), new LinearLayout.LayoutParams(dp(56), dp(48)));
+            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(dp(320), -2);
+            alp.topMargin = dp(18);
+            alp.gravity = Gravity.CENTER_HORIZONTAL;
+            mid.addView(all, alp);
+        }
         LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(dp(340), -1);
         rl.leftMargin = dp(18);
         row.addView(right, rl);
@@ -1399,11 +1406,6 @@ rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
         col.addView(strip, sp);
 
         hintView();
-        pauseSw = null;
-        if (DwModel.hasPause(prog)) {
-            pauseSw = pauseButton();
-            addButton(pauseSw);
-        }
         TextView skip = button("⏭  Следваща фаза", B_GHOST);
         skip.setOnClickListener(new Click(this, A_SKIP, 0));
         addButton(skip);
@@ -1419,40 +1421,123 @@ rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
     /** Four zones on the run screen: smaller cards (keys 44 dp, the kit's minimum touch). */
     boolean compactZ;
 
+    /** The zone's − and + (hidden while the zone is off). */
+    final View[] zoneMinus = new View[DwModel.ZONES], zonePlus = new View[DwModel.ZONES];
+
+    /**
+     * One zone (owner, 1.1.694): − at the left end, + at the right end, the name and the level in the middle — nothing
+     * else in the card. The middle switches the zone; the keys only step (hold = repeat).
+     */
     View zoneControl(int z) {
         LinearLayout c = XemsUi.vertical(a);
-        int pv = compactZ ? 6 : 10, kb = compactZ ? 44 : 52;
-        c.setPadding(dp(16), dp(pv), dp(12), dp(pv));
+        int pv = compactZ ? 6 : 8, kb = compactZ ? 44 : 52;
+        c.setPadding(dp(8), dp(pv), dp(8), dp(pv));
         c.setBackground(XemsUi.rounded(th.card, dp(18), th.stroke, dp(1)));
         zoneCard[z] = c;
         LinearLayout top = XemsUi.horizontal(a);
         top.setGravity(Gravity.CENTER_VERTICAL);
+        zoneMinus[z] = stepBtn("−", z, -1);
+        top.addView(zoneMinus[z], new LinearLayout.LayoutParams(dp(kb), dp(kb)));
         LinearLayout names = XemsUi.vertical(a);
-        TextView n = XemsUi.text(a, DwModel.ZONE[z], 17, th.text, true);
+        names.setGravity(Gravity.CENTER);
+        TextView n = XemsUi.text(a, DwModel.ZONE[z], 14, th.muted, true);
+        n.setGravity(Gravity.CENTER);
         names.addView(n);
-        TextView ch = XemsUi.text(a, DwRun.channels(z, false), 11, th.hint, false);
-        ch.setPadding(0, dp(2), 0, 0);
-        names.addView(ch);
-        zoneSub[z] = ch;
+        zoneSub[z] = n;
+        tvLevel[z] = XemsUi.text(a, "", compactZ ? 24 : 28, th.text, true);
+        tvLevel[z].setGravity(Gravity.CENTER);
+        tvLevel[z].setIncludeFontPadding(false);
+        names.addView(tvLevel[z]);
         names.setOnClickListener(new Click(this, A_ZONE, z));
         shownOn[z] = -1;
         top.addView(names, new LinearLayout.LayoutParams(0, -2, 1f));
-        // owner, 1.1.653: keys of the kit's size in one row with the level, never stretched to fill the column
-        LinearLayout btns = XemsUi.horizontal(a);
-        btns.setGravity(Gravity.CENTER_VERTICAL);
-        btns.addView(stepBtn("−", z, -1), new LinearLayout.LayoutParams(dp(kb), dp(kb)));
-        tvLevel[z] = XemsUi.text(a, "", compactZ ? 24 : 28, th.text, true);
-        tvLevel[z].setGravity(Gravity.CENTER);
-        btns.addView(tvLevel[z], new LinearLayout.LayoutParams(dp(84), -2));
-        btns.addView(stepBtn("+", z, 1), new LinearLayout.LayoutParams(dp(kb), dp(kb)));
-        top.addView(btns);
-        zoneBtns[z] = btns;
+        zonePlus[z] = stepBtn("+", z, 1);
+        top.addView(zonePlus[z], new LinearLayout.LayoutParams(dp(kb), dp(kb)));
+        zoneBtns[z] = top;
         c.addView(top);
         meter[z] = new DwArt.Meter(a, th);
-        LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(-1, dp(compactZ ? 5 : 6));
-        ml.topMargin = dp(compactZ ? 6 : 8);
+        LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(-1, dp(compactZ ? 4 : 5));
+        ml.topMargin = dp(compactZ ? 5 : 7);
+        ml.leftMargin = ml.rightMargin = dp(8);
         c.addView(meter[z], ml);
         return c;
+    }
+
+    // ------------------------------------------------------------------ the 2nd impulse (owner, 1.1.694)
+
+    LinearLayout impCard;
+    View impMinus, impPlus;
+    TextView impName, impLevel;
+
+    /**
+     * «Втори импулс» — the same card as a zone: off = one line «▶ Старт втори импулс», a tap anywhere turns it on;
+     * on = − / + at the ends (they only step, hold = repeat), the name and the level in the middle (a tap there turns
+     * it off). One control for every twitching zone: the level is the strongest side's, the others keep their ratio.
+     */
+    View impControl() {
+        LinearLayout c = XemsUi.vertical(a);
+        int pv = compactZ ? 6 : 8, kb = compactZ ? 44 : 52;
+        c.setPadding(dp(8), dp(pv), dp(8), dp(pv));
+        impCard = c;
+        LinearLayout top = XemsUi.horizontal(a);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.setMinimumHeight(dp(kb));
+        impMinus = stepBtn("−", IMP, -1);
+        top.addView(impMinus, new LinearLayout.LayoutParams(dp(kb), dp(kb)));
+        LinearLayout names = XemsUi.vertical(a);
+        names.setGravity(Gravity.CENTER);
+        impName = XemsUi.text(a, "", 14, th.muted, true);
+        impName.setGravity(Gravity.CENTER);
+        names.addView(impName);
+        impLevel = XemsUi.text(a, "", compactZ ? 24 : 28, th.text, true);
+        impLevel.setGravity(Gravity.CENTER);
+        impLevel.setIncludeFontPadding(false);
+        names.addView(impLevel);
+        names.setOnClickListener(new ImpTap(this));
+        top.addView(names, new LinearLayout.LayoutParams(0, -2, 1f));
+        impPlus = stepBtn("+", IMP, 1);
+        top.addView(impPlus, new LinearLayout.LayoutParams(dp(kb), dp(kb)));
+        c.addView(top);
+        styleImp();
+        return c;
+    }
+
+    static final int IMP = -2;
+
+    void styleImp() {
+        if (impCard == null) return;
+        boolean on = run.pauseMassage;
+        int m = DwArt.Rhythm.RIPPLE;
+        impMinus.setVisibility(on ? View.VISIBLE : View.GONE);
+        impPlus.setVisibility(on ? View.VISIBLE : View.GONE);
+        impLevel.setVisibility(on ? View.VISIBLE : View.GONE);
+        impName.setText(on ? "Втори импулс" : "▶  Старт втори импулс");
+        impName.setTextSize(on ? 14 : 17);
+        impName.setTextColor(on ? th.muted : th.text);
+        if (on) impLevel.setText(run.pauseLevel() + "%");
+        // off: the whole card starts it; on: only the middle stops it (the keys at the ends never do)
+        impCard.setOnClickListener(on ? null : new ImpTap(this));
+        impCard.setClickable(!on);
+        impCard.setBackground(on ? XemsUi.rounded(DwArt.alpha(m, 0x14), dp(18), DwArt.alpha(m, 0x66), dp(1))
+                : XemsUi.ripple(XemsUi.rounded(th.card, dp(18), th.stroke, dp(1)), th.text, dp(18)));
+    }
+
+    static final class ImpTap implements View.OnClickListener {
+        private final DwScreen s;
+
+        ImpTap(DwScreen s) {
+            this.s = s;
+        }
+
+        @Override
+        public void onClick(View v) {
+            boolean on = !s.run.pauseMassage;
+            s.run.pauseMassage = on;
+            s.store.setPauseMassage(on);
+            XemsUi.haptic(v);
+            s.styleImp();
+            s.updateRun();
+        }
     }
 
     TextView feelLine;
@@ -1503,58 +1588,24 @@ rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
     }
 
     TextView stepBtn(String s, int z, int dir) {
-        TextView b = XemsUi.text(a, s, 24, dir > 0 ? 0xFFFFFFFF : th.text, true);
+        // calm keys (owner, 1.1.694: solid cyan / magenta were loud): a glass key with a thin cyan edge; + a shade
+        // stronger than −, both in the page's one accent
+        int c = DwArt.CYAN;
+        TextView b = XemsUi.text(a, s, 24, dir > 0 ? th.text : DwArt.mix(c, th.text, 0.35f), false);
         b.setGravity(Gravity.CENTER);
         b.setIncludeFontPadding(false);
-        b.setBackground(dir > 0 ? gradient(dp(14), DwArt.CYAN, DwArt.mix(DwArt.CYAN, DwArt.MAGENTA, 0.55f))
-                : XemsUi.rounded(th.dark ? 0x1FFFFFFF : 0x120B2348, dp(14), th.stroke, dp(1)));
+        b.setBackground(XemsUi.ripple(XemsUi.rounded(DwArt.alpha(c, dir > 0 ? 0x2E : 0x14), dp(14),
+                DwArt.alpha(c, dir > 0 ? 0x80 : 0x4D), dp(1)), th.text, dp(14)));
         XemsUi.repeatOnHold(b, new Step(this, z), dir);
         return b;
     }
 
     void adjust(int z, int dir) {
         if (run.state != DwRun.RUN && run.state != DwRun.PAUSE) return;
-        if (z < 0) run.adjustAll(dir);
+        if (z == IMP) run.adjustPause(dir);
+        else if (z < 0) run.adjustAll(dir);
         else run.adjust(z, dir);
         updateRun();
-    }
-
-    /**
-     * «Масаж в паузите» in the bottom row with the other actions (owner, 1.1.693): an outlined button — on = magenta
-     * (the colour of the ripples in the graph) with a lit dot, off = plain with an empty one. The same setting as in
-     * Settings; it acts on the next tick.
-     */
-    TextView pauseButton() {
-        TextView b = button("", B_GHOST);
-        b.setOnClickListener(new PauseTap(this));
-        stylePause(b, run.pauseMassage);
-        return b;
-    }
-
-    void stylePause(TextView b, boolean on) {
-        int m = DwArt.Rhythm.RIPPLE;
-        b.setText((on ? "●  " : "○  ") + "Масаж в паузите");
-        b.setTextColor(on ? th.text : th.muted);
-        b.setBackground(XemsUi.ripple(XemsUi.rounded(on ? DwArt.alpha(m, 0x24) : 0, dp(28),
-                on ? DwArt.alpha(m, 0xB0) : th.stroke, dp(1.5f)), th.text, dp(28)));
-    }
-
-    static final class PauseTap implements View.OnClickListener {
-        private final DwScreen s;
-
-        PauseTap(DwScreen s) {
-            this.s = s;
-        }
-
-        @Override
-        public void onClick(View v) {
-            boolean on = !s.run.pauseMassage;
-            s.run.pauseMassage = on;
-            s.store.setPauseMassage(on);
-            XemsUi.haptic(v);
-            s.stylePause((TextView) v, on);
-            s.updateRun();
-        }
     }
 
     /** Every runner tick: the live parts only. */
@@ -1588,7 +1639,10 @@ rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
         tvFeel.setText(k.feel);
         if (rhythm != null) {
             rhythm.set(k.id, run.zoneOn, run.smooth, Math.max(0, run.inPhase()), run.phaseLeft(),
-                    run.state == DwRun.RUN && run.cur >= 0, female, run.pauseMassage);
+                    run.state == DwRun.RUN && run.cur >= 0, female, run.pauseMassage, run.pausePct / 100f);
+        }
+        if (impCard != null && run.pauseMassage) {
+            impLevel.setText(run.pauseLevel() + "%");
         }
         // now / next: only while it runs (in a pause nothing comes "in 16 s")
         String nowWords = run.state == DwRun.RUN && rhythm != null ? rhythm.captionNow() : "";
@@ -1606,7 +1660,7 @@ rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
         for (int z = 0; z < DwModel.ZONES; z++) {
             if (tvLevel[z] == null || !prog.allowed[z]) continue;     // not in the program: not on the page
             boolean on = run.zoneOn[z];
-            meter[z].color = zoneCol();
+            meter[z].color = DwArt.CYAN;                 // calm: the page accent, not the figure's pink
             meter[z].level = run.level[z] / 60f;
             meter[z].live = on ? run.live[z] : 0f;
             meter[z].invalidate();
@@ -1614,26 +1668,18 @@ rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
             if (shownOn[z] != (on ? 1 : 0)) {
                 // an off zone folds to one line (tap → on); the on ones share the height
                 shownOn[z] = on ? 1 : 0;
-                zoneBtns[z].setVisibility(on ? View.VISIBLE : View.GONE);
+                zoneMinus[z].setVisibility(on ? View.VISIBLE : View.INVISIBLE);
+                zonePlus[z].setVisibility(on ? View.VISIBLE : View.INVISIBLE);
                 meter[z].setVisibility(on ? View.VISIBLE : View.GONE);
                 LinearLayout.LayoutParams zl = (LinearLayout.LayoutParams) zoneCard[z].getLayoutParams();
                 zl.height = -2;
                 zl.weight = 0f;
                 zoneCard[z].setLayoutParams(zl);
-                zoneSub[z].setText(on ? DwRun.channels(z, false) : (can ? "изключена · докосни, за да я включиш"
-                        : (prog.allowed[z] ? "няма канал" : "не е в тази програма")));
                 if (on) zoneCard[z].setOnClickListener(null);
                 else if (can) zoneCard[z].setOnClickListener(new Click(this, A_ZONE, z));
             }
-            if (on) {
-                // the zones take turns: which one works now, which one waits
-                boolean now = run.live[z] > 0.02f, tw = run.twitch[z] > 0.02f;
-                zoneSub[z].setText((now ? "●  работи сега" : tw ? "●  масаж в паузата" : "почива") + "  ·  "
-                        + DwRun.channels(z, false));
-                zoneSub[z].setTextColor(now || tw ? DwArt.mix(k.color, th.text, th.dark ? 0.2f : 0.4f) : th.hint);
-            }
-            tvLevel[z].setText(on ? run.level[z] + "%" : (can ? "+" : ""));
-            tvLevel[z].setTextSize(on ? 30 : 22);
+            tvLevel[z].setText(on ? run.level[z] + "%" : (can ? "изключена" : "няма канал"));
+            tvLevel[z].setTextSize(on ? (compactZ ? 24 : 28) : 13);
             tvLevel[z].setTextColor(on ? th.text : DwArt.alpha(th.text, 0x99));
             zoneCard[z].setAlpha(on ? 1f : (can ? 0.75f : 0.4f));
             zoneCard[z].setBackground(on && run.live[z] > 0.05f

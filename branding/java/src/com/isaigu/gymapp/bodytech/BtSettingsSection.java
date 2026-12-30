@@ -160,9 +160,10 @@ public final class BtSettingsSection {
                             + "ефектът остава, усещането е по-приятно. Изкл: кратки прави рампи — най-силният тласък "
                             + "за дренаж и по-бързи стягания за тазовото дъно, но по-рязко усещане.",
                     dw.smooth(), new DwSmooth(dw)), XemsUi.matchWrap(a, 16));
-            sh.body.addView(XemsUi.toggleRow(a, "Deep Wave · масаж в паузите",
+            sh.body.addView(XemsUi.toggleRow(a, "Deep Wave · втори импулс",
                     "Вкл: в почивката между стяганията мускулът леко потрепва (6 пъти в секунда) — кръвта и водата се "
-                            + "движат и в паузата, почти без умора. Изкл: паузите са тихи (ако на някого е неприятно).",
+                            + "движат и в паузата, почти без умора. Силата му е на екрана на процедурата. Изкл: паузите "
+                            + "са тихи.",
                     dw.pauseMassage(), new DwPause(dw)), XemsUi.matchWrap(a, 16));
             TextView more = XemsUi.chip(a, adv ? "Разширени ▴" : "Разширени ▾", adv, XemsUi.ACCENT);
             more.setOnClickListener(new Adv(this));

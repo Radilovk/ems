@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 410
+    .line 411
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 411
+    .line 412
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtSettingsSection$DwPause;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
 
-    .line 412
+    .line 413
     return-void
 .end method
 
@@ -42,11 +42,11 @@
     .registers 3
 
     .prologue
-    .line 416
+    .line 417
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/BtSettingsSection$DwPause;->store:Lcom/isaigu/gymapp/bodytech/DwStore;
 
     invoke-virtual {v0, p1}, Lcom/isaigu/gymapp/bodytech/DwStore;->setPauseMassage(Z)V
 
-    .line 417
+    .line 418
     return-void
 .end method

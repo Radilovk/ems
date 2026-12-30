@@ -24,7 +24,7 @@ public final class DwModel {
      * one its own channel and its own strength.
      */
     public static final int ABS = 0, LEG_L = 1, LEG_R = 2, CALF_L = 3, CALF_R = 4, ZONES = 5;
-    public static final String[] ZONE = {"Корем", "Ляв крак", "Десен крак", "Ляв прасец", "Десен прасец"};
+    public static final String[] ZONE = {"Корем", "Лява страна", "Дясна страна", "Ляв прасец", "Десен прасец"};
     /**
      * XEMS slider indexes (BtSettings.SLIDERS) whose bodytech channel feeds the zone in Deep Wave (the pads are placed
      * for Deep Wave, not by the XEMS labels): Корем → abdomen, Гръб → left leg (left thigh + left glute), Седалище →
@@ -709,8 +709,14 @@ public final class DwModel {
      * Not in the pelvic kinds (their rest is "relax"), the steady kinds (no rest) and the calm.
      */
 
-    /** Share of the zone's level for the pause twitches, per kind (0 = none): tone and wave ½, strength 0.4. */
-    public static final float[] PAUSE_SHARE = {0f, 0.5f, 0.4f, 0.5f, 0f, 0f, 0f, 0f, 0f};
+    /** The kinds whose rest gets the 2nd impulse (1 = yes): tone, strength, wave. */
+    public static final float[] PAUSE_SHARE = {0f, 1f, 1f, 1f, 0f, 0f, 0f, 0f, 0f};
+    /**
+     * The 2nd impulse's strength: one share of each twitching zone's own level, so the sides keep their ratio
+     * (owner, 1.1.694: one control for all, proportional). Default 50 % — felt as clear twitches, far from the
+     * contraction's strength; 20–100 % (never above the zone's own level).
+     */
+    public static final int PAUSE_PCT = 50, PAUSE_PCT_MIN = 20, PAUSE_PCT_MAX = 100;
     public static final int PAUSE_HZ = 6, PAUSE_MS = 4;
     /** Clear of every contraction on both sides; the twitches' own soft edge; the shortest window worth it. */
     public static final float PAUSE_MARGIN = 1f, PAUSE_EDGE = 0.5f, PAUSE_MIN = 1.5f;
@@ -737,7 +743,8 @@ public final class DwModel {
         return turn(ABS);
     }
 
-    /** The twitch level 0..PAUSE_SHARE of zone z at second t (0 = no twitch). Never while any zone contracts (test). */
+    /** The twitch envelope 0..1 of zone z at second t (0 = no twitch; × the share = its level). Never while any zone
+     *  contracts (test). */
     public static float pauseFactor(int kind, int z, boolean[] on, double t, boolean smooth) {
         Kind k = kind(kind);
         if (t < 0 || PAUSE_SHARE[k.id] <= 0f || k.cue || k.mode == STEADY) return 0f;

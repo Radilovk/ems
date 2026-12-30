@@ -104,6 +104,12 @@
 
 .field public static final PAUSE_MS:I = 0x4
 
+.field public static final PAUSE_PCT:I = 0x32
+
+.field public static final PAUSE_PCT_MAX:I = 0x64
+
+.field public static final PAUSE_PCT_MIN:I = 0x14
+
 .field public static final PAUSE_SHARE:[F
 
 .field public static final PP_CS_WEEKS:I = 0xc
@@ -175,13 +181,13 @@
 
     const/4 v2, 0x1
 
-    const-string v3, "\u041b\u044f\u0432 \u043a\u0440\u0430\u043a"
+    const-string v3, "\u041b\u044f\u0432\u0430 \u0441\u0442\u0440\u0430\u043d\u0430"
 
     aput-object v3, v1, v2
 
     const/4 v2, 0x2
 
-    const-string v3, "\u0414\u0435\u0441\u0435\u043d \u043a\u0440\u0430\u043a"
+    const-string v3, "\u0414\u044f\u0441\u043d\u0430 \u0441\u0442\u0440\u0430\u043d\u0430"
 
     aput-object v3, v1, v2
 
@@ -1895,7 +1901,7 @@
 
     sput-object v1, Lcom/isaigu/gymapp/bodytech/DwModel;->PAUSE_SHARE:[F
 
-    .line 845
+    .line 852
     const/16 v1, 0x9
 
     new-array v1, v1, [F
@@ -2019,9 +2025,9 @@
     :array_6ea
     .array-data 4
         0x0
-        0x3f000000    # 0.5f
-        0x3ecccccd    # 0.4f
-        0x3f000000    # 0.5f
+        0x3f800000    # 1.0f
+        0x3f800000    # 1.0f
+        0x3f800000    # 1.0f
         0x0
         0x0
         0x0
@@ -2029,7 +2035,7 @@
         0x0
     .end array-data
 
-    .line 845
+    .line 852
     :array_700
     .array-data 4
         0x3f59999a    # 0.85f
@@ -2058,7 +2064,7 @@
     .registers 3
 
     .prologue
-    .line 910
+    .line 917
     if-eqz p1, :cond_6
 
     const/16 v0, 0xc
@@ -2134,26 +2140,26 @@
     .prologue
     const/16 v2, 0x63
 
-    .line 869
+    .line 876
     invoke-static {p2}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
     move-result-object v0
 
     iget v1, v0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->level:I
 
-    .line 870
+    .line 877
     if-gtz p0, :cond_f
 
     invoke-static {p4, p2}, Lcom/isaigu/gymapp/bodytech/DwModel;->startLevel(II)I
 
     move-result v0
 
-    .line 881
+    .line 888
     :cond_e
     :goto_e
     return v0
 
-    .line 871
+    .line 878
     :cond_f
     invoke-static {p2}, Lcom/isaigu/gymapp/bodytech/DwModel;->eq(I)F
 
@@ -2165,19 +2171,19 @@
 
     div-float/2addr v0, v3
 
-    .line 873
+    .line 880
     if-lez p3, :cond_2f
 
     if-lez p4, :cond_2f
 
-    .line 874
+    .line 881
     int-to-float v3, p4
 
     int-to-float v4, p3
 
     div-float/2addr v3, v4
 
-    .line 875
+    .line 882
     const v4, 0x3f19999a    # 0.6f
 
     mul-float/2addr v4, v0
@@ -2194,7 +2200,7 @@
 
     move-result v0
 
-    .line 877
+    .line 884
     :cond_2f
     invoke-static {p2}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
@@ -2210,7 +2216,7 @@
 
     mul-float/2addr v0, v3
 
-    .line 878
+    .line 885
     :cond_3d
     int-to-float v3, p0
 
@@ -2220,7 +2226,7 @@
 
     move-result v0
 
-    .line 879
+    .line 886
     if-lez p4, :cond_4f
 
     if-gtz p3, :cond_4f
@@ -2233,7 +2239,7 @@
 
     move-result v0
 
-    .line 880
+    .line 887
     :cond_4f
     int-to-float v3, p0
 
@@ -2249,7 +2255,7 @@
 
     move-result v0
 
-    .line 881
+    .line 888
     if-ge v0, v1, :cond_60
 
     move v0, v1
@@ -2270,8 +2276,8 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 768
-    .line 769
+    .line 775
+    .line 776
     array-length v3, p0
 
     move v1, v2
@@ -2292,7 +2298,7 @@
 
     goto :goto_4
 
-    .line 770
+    .line 777
     :cond_f
     return v0
 .end method
@@ -2301,7 +2307,7 @@
     .registers 8
 
     .prologue
-    .line 788
+    .line 795
     const/4 v0, 0x0
 
     aget v0, p0, v0
@@ -2341,7 +2347,7 @@
     .registers 4
 
     .prologue
-    .line 801
+    .line 808
     const/4 v0, 0x0
 
     invoke-static {p0, p1, p2, v0}, Lcom/isaigu/gymapp/bodytech/DwModel;->cueLeft(IDZ)I
@@ -2355,12 +2361,12 @@
     .registers 11
 
     .prologue
-    .line 793
+    .line 800
     invoke-static {p0, p3}, Lcom/isaigu/gymapp/bodytech/DwModel;->env(IZ)[F
 
     move-result-object v0
 
-    .line 794
+    .line 801
     invoke-static {v0}, Lcom/isaigu/gymapp/bodytech/DwModel;->on([F)F
 
     move-result v1
@@ -2373,15 +2379,15 @@
 
     float-to-double v2, v1
 
-    .line 795
+    .line 802
     rem-double v4, p1, v2
 
-    .line 796
+    .line 803
     invoke-static {v0, p3}, Lcom/isaigu/gymapp/bodytech/DwModel;->cueEdge([FZ)D
 
     move-result-wide v0
 
-    .line 797
+    .line 804
     cmpg-double v6, v4, v0
 
     if-gez v6, :cond_1e
@@ -2666,12 +2672,12 @@
     .prologue
     const/high16 v0, 0x3f800000    # 1.0f
 
-    .line 856
+    .line 863
     invoke-static {p0}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
     move-result-object v1
 
-    .line 857
+    .line 864
     const/high16 v2, 0x3fc00000    # 1.5f
 
     iget v3, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstMs:I
@@ -2686,7 +2692,7 @@
 
     div-float/2addr v2, v3
 
-    .line 858
+    .line 865
     iget v3, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->carrier:I
 
     int-to-double v4, v3
@@ -2703,7 +2709,7 @@
 
     double-to-float v3, v4
 
-    .line 859
+    .line 866
     const-wide/high16 v4, 0x4049000000000000L    # 50.0
 
     iget v6, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->burstHz:I
@@ -2720,7 +2726,7 @@
 
     double-to-float v4, v4
 
-    .line 860
+    .line 867
     iget v5, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->mode:I
 
     const/4 v6, 0x2
@@ -2735,7 +2741,7 @@
 
     if-gtz v5, :cond_4a
 
-    .line 861
+    .line 868
     :cond_3f
     :goto_3f
     mul-float/2addr v2, v3
@@ -2754,7 +2760,7 @@
 
     return v0
 
-    .line 860
+    .line 867
     :cond_4a
     const-wide/high16 v6, 0x4010000000000000L    # 4.0
 
@@ -3265,15 +3271,15 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 720
+    .line 726
     if-nez p0, :cond_4
 
-    .line 725
+    .line 731
     :cond_3
     :goto_3
     return v0
 
-    .line 721
+    .line 727
     :cond_4
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwModel$Program;->ph:[Lcom/isaigu/gymapp/bodytech/DwModel$Ph;
 
@@ -3286,12 +3292,12 @@
 
     aget-object v4, v2, v1
 
-    .line 722
+    .line 728
     invoke-virtual {v4}, Lcom/isaigu/gymapp/bodytech/DwModel$Ph;->k()Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
     move-result-object v4
 
-    .line 723
+    .line 729
     sget-object v5, Lcom/isaigu/gymapp/bodytech/DwModel;->PAUSE_SHARE:[F
 
     iget v6, v4, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
@@ -3318,7 +3324,7 @@
 
     goto :goto_3
 
-    .line 721
+    .line 727
     :cond_26
     add-int/lit8 v1, v1, 0x1
 
@@ -3380,7 +3386,7 @@
     .registers 1
 
     .prologue
-    .line 730
+    .line 736
     const/4 v0, 0x2
 
     new-array v0, v0, [I
@@ -3402,12 +3408,12 @@
     .registers 21
 
     .prologue
-    .line 742
+    .line 749
     invoke-static {p0}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
     move-result-object v2
 
-    .line 743
+    .line 750
     const-wide/16 v4, 0x0
 
     cmpg-double v3, p3, v4
@@ -3439,11 +3445,11 @@
     :cond_1e
     const/4 v2, 0x0
 
-    .line 753
+    .line 760
     :goto_1f
     return v2
 
-    .line 744
+    .line 751
     :cond_20
     if-ltz p1, :cond_35
 
@@ -3472,20 +3478,20 @@
 
     goto :goto_1f
 
-    .line 745
+    .line 752
     :cond_37
     invoke-static/range {p2 .. p2}, Lcom/isaigu/gymapp/bodytech/DwModel;->turns([Z)I
 
     move-result v3
 
-    .line 746
+    .line 753
     move/from16 v0, p5
 
     invoke-static {p0, v0}, Lcom/isaigu/gymapp/bodytech/DwModel;->env(IZ)[F
 
     move-result-object v4
 
-    .line 747
+    .line 754
     invoke-static {v4}, Lcom/isaigu/gymapp/bodytech/DwModel;->on([F)F
 
     move-result v5
@@ -3494,14 +3500,14 @@
 
     add-float/2addr v5, v6
 
-    .line 748
+    .line 755
     move/from16 v0, p5
 
     invoke-static {p0, v3, v0}, Lcom/isaigu/gymapp/bodytech/DwModel;->cycle(IIZ)D
 
     move-result-wide v6
 
-    .line 749
+    .line 756
     add-int/lit8 v3, v3, -0x1
 
     int-to-float v3, v3
@@ -3524,7 +3530,7 @@
 
     sub-double v8, v6, v8
 
-    .line 750
+    .line 757
     sub-double v10, v8, v4
 
     const-wide/high16 v12, 0x3ff8000000000000L    # 1.5
@@ -3537,11 +3543,11 @@
 
     goto :goto_1f
 
-    .line 751
+    .line 758
     :cond_69
     rem-double v6, p3, v6
 
-    .line 752
+    .line 759
     cmpg-double v3, v6, v4
 
     if-ltz v3, :cond_73
@@ -3555,7 +3561,7 @@
 
     goto :goto_1f
 
-    .line 753
+    .line 760
     :cond_75
     sget-object v3, Lcom/isaigu/gymapp/bodytech/DwModel;->PAUSE_SHARE:[F
 
@@ -3592,12 +3598,12 @@
     .prologue
     const-wide/16 v0, 0x0
 
-    .line 758
+    .line 765
     invoke-static {p0}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
     move-result-object v2
 
-    .line 759
+    .line 766
     sget-object v3, Lcom/isaigu/gymapp/bodytech/DwModel;->PAUSE_SHARE:[F
 
     iget v4, v2, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->id:I
@@ -3620,23 +3626,23 @@
 
     if-ne v2, v3, :cond_1b
 
-    .line 763
+    .line 770
     :cond_1a
     :goto_1a
     return-wide v0
 
-    .line 760
+    .line 767
     :cond_1b
     invoke-static {p1}, Lcom/isaigu/gymapp/bodytech/DwModel;->turns([Z)I
 
     move-result v2
 
-    .line 761
+    .line 768
     invoke-static {p0, p2}, Lcom/isaigu/gymapp/bodytech/DwModel;->env(IZ)[F
 
     move-result-object v3
 
-    .line 762
+    .line 769
     invoke-static {p0, v2, p2}, Lcom/isaigu/gymapp/bodytech/DwModel;->cycle(IIZ)D
 
     move-result-wide v4
@@ -3673,7 +3679,7 @@
 
     sub-double v2, v4, v2
 
-    .line 763
+    .line 770
     const-wide/high16 v4, 0x3ff8000000000000L    # 1.5
 
     cmpg-double v4, v2, v4
@@ -3693,7 +3699,7 @@
 
     const/4 v1, 0x1
 
-    .line 735
+    .line 741
     aget-boolean v0, p0, v1
 
     if-nez v0, :cond_b
@@ -3709,11 +3715,11 @@
 
     move-result v0
 
-    .line 737
+    .line 743
     :goto_f
     return v0
 
-    .line 736
+    .line 742
     :cond_10
     aget-boolean v0, p0, v2
 
@@ -3732,7 +3738,7 @@
 
     goto :goto_f
 
-    .line 737
+    .line 743
     :cond_1e
     const/4 v0, 0x0
 
@@ -3751,7 +3757,7 @@
 
     const/4 v1, 0x1
 
-    .line 806
+    .line 813
     int-to-float v2, p0
 
     mul-float/2addr v2, p1
@@ -3768,7 +3774,7 @@
 
     move-result v2
 
-    .line 807
+    .line 814
     const/4 v3, 0x0
 
     cmpl-float v3, p1, v3
@@ -3781,7 +3787,7 @@
 
     if-lez p2, :cond_21
 
-    .line 808
+    .line 815
     :goto_19
     if-gez v1, :cond_1d
 
@@ -3888,16 +3894,16 @@
     .registers 3
 
     .prologue
-    .line 904
+    .line 911
     if-gez p0, :cond_5
 
     const-string v0, "\u041a\u043e\u0433\u0430 \u0431\u0435\u0448\u0435 \u0440\u0430\u0436\u0434\u0430\u043d\u0435\u0442\u043e?"
 
-    .line 906
+    .line 913
     :goto_4
     return-object v0
 
-    .line 905
+    .line 912
     :cond_5
     const/4 v0, 0x6
 
@@ -3907,7 +3913,7 @@
 
     goto :goto_4
 
-    .line 906
+    .line 913
     :cond_b
     const/4 v0, 0x0
 
@@ -4125,7 +4131,7 @@
     .registers 4
 
     .prologue
-    .line 783
+    .line 790
     const/4 v0, 0x0
 
     invoke-static {p0, p1, p2, v0}, Lcom/isaigu/gymapp/bodytech/DwModel;->squeeze(IDZ)Z
@@ -4141,28 +4147,28 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 775
+    .line 782
     invoke-static {p0}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
     move-result-object v1
 
-    .line 776
+    .line 783
     iget-boolean v1, v1, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->cue:Z
 
     if-nez v1, :cond_a
 
-    .line 779
+    .line 786
     :cond_9
     :goto_9
     return v0
 
-    .line 777
+    .line 784
     :cond_a
     invoke-static {p0, p3}, Lcom/isaigu/gymapp/bodytech/DwModel;->env(IZ)[F
 
     move-result-object v1
 
-    .line 778
+    .line 785
     invoke-static {v1}, Lcom/isaigu/gymapp/bodytech/DwModel;->on([F)F
 
     move-result v2
@@ -4177,7 +4183,7 @@
 
     rem-double v2, p1, v2
 
-    .line 779
+    .line 786
     invoke-static {v1, p3}, Lcom/isaigu/gymapp/bodytech/DwModel;->cueEdge([FZ)D
 
     move-result-wide v4
@@ -4197,22 +4203,22 @@
     .prologue
     const/16 v1, 0x63
 
-    .line 820
+    .line 827
     invoke-static {p1}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
     move-result-object v0
 
     iget v0, v0, Lcom/isaigu/gymapp/bodytech/DwModel$Kind;->level:I
 
-    .line 821
+    .line 828
     if-gtz p0, :cond_b
 
-    .line 823
+    .line 830
     :cond_a
     :goto_a
     return v0
 
-    .line 822
+    .line 829
     :cond_b
     invoke-static {p1}, Lcom/isaigu/gymapp/bodytech/DwModel;->kind(I)Lcom/isaigu/gymapp/bodytech/DwModel$Kind;
 
@@ -4230,7 +4236,7 @@
 
     move-result v2
 
-    .line 823
+    .line 830
     :goto_1a
     if-lt v2, v0, :cond_a
 
@@ -4243,13 +4249,13 @@
     :cond_20
     move v2, p0
 
-    .line 822
+    .line 829
     goto :goto_1a
 
     :cond_22
     move v0, v2
 
-    .line 823
+    .line 830
     goto :goto_a
 .end method
 
@@ -4259,20 +4265,20 @@
     .prologue
     const/16 v0, 0x63
 
-    .line 886
+    .line 893
     const/16 v1, 0xf
 
     if-ge p0, v1, :cond_d
 
     const/4 v1, 0x1
 
-    .line 887
+    .line 894
     :goto_7
     mul-int/2addr v1, p1
 
     add-int/2addr v1, p0
 
-    .line 888
+    .line 895
     if-gez v1, :cond_15
 
     const/4 v0, 0x0
@@ -4281,7 +4287,7 @@
     :goto_c
     return v0
 
-    .line 886
+    .line 893
     :cond_d
     const/16 v1, 0x28
 
@@ -4296,7 +4302,7 @@
 
     goto :goto_7
 
-    .line 888
+    .line 895
     :cond_15
     if-gt v1, v0, :cond_c
 

@@ -535,3 +535,5 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
   muscle's own hue (±22° of the nearest core): the painting's orange-red neon rim and glow stay out. Holes: a bright
   highlight is filled, a dark painted gap between muscles stays open. Light = the painted lightness, unlifted, so
   every crease (the linea alba, the heads) is the painted dark line. The deltoid is not touched.
+- 1.1.705: the band's figure (`band-app/scripts/gen-body.py`, band 5.9.49 / 75) from the same new zones — every
+  screen now has them: Deep Wave, the focus board, Auto, the report, the client card, WiEMS, XBody, the band.

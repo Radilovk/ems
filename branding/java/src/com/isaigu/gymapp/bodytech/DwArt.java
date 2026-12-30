@@ -1190,6 +1190,8 @@ final class DwArt {
         int kind = -1;
         final boolean[] on = new boolean[DwModel.ZONES];
         boolean smooth = true, running, female = true;
+        /** The pause twitches are on (DwStore.pauseMassage): drawn as small teeth in the rest (1.1.691). */
+        boolean pause = true;
         /** Seconds into the phase at {@link #setAt}; seconds left in it. */
         double t, left = 1e9;
         long setAt;
@@ -1203,7 +1205,9 @@ final class DwArt {
             txt.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
         }
 
-        void set(int kind, boolean[] zoneOn, boolean smooth, double t, double left, boolean running, boolean female) {
+        void set(int kind, boolean[] zoneOn, boolean smooth, double t, double left, boolean running, boolean female,
+                boolean pause) {
+            this.pause = pause;
             this.kind = kind;
             System.arraycopy(zoneOn, 0, on, 0, on.length);
             this.smooth = smooth;
@@ -1218,6 +1222,17 @@ final class DwArt {
         private float f(int z, double tt) {
             if (tt < 0) return 0f;
             return DwModel.zoneFactor(kind, z, on, tt, smooth);
+        }
+
+        /** The pause twitch share of zone z at tt (0 = none). */
+        private float tw(int z, double tt) {
+            if (!pause || tt < 0) return 0f;
+            return DwModel.pauseFactor(kind, z, on, tt, smooth);
+        }
+
+        private boolean twitching(double tt) {
+            for (int z = 0; z < DwModel.ZONES; z++) if (on[z] && tw(z, tt) > 0.02f) return true;
+            return false;
         }
 
         static String num(double v) {
@@ -1250,11 +1265,12 @@ final class DwArt {
                 if (w != cur) {
                     int s = (int) Math.ceil(d);
                     if (w < 0) return cur >= 0 ? DwModel.turnName(cur) + " стяга · още " + s + " с" : "";
-                    if (n == 1 || cur < 0) return (cur < 0 ? "почивка · " : "") + "следващо стягане след " + s + " с";
+                    if (n == 1 || cur < 0) return (cur < 0 ? (twitching(now) ? "масаж в паузата · " : "почивка · ") : "")
+                            + "следващо стягане след " + s + " с";
                     return DwModel.turnName(cur) + " · следва " + DwModel.turnName(w).toLowerCase() + " след " + s + " с";
                 }
             }
-            return cur >= 0 ? DwModel.turnName(cur) + " работи" : "почивка";
+            return cur >= 0 ? DwModel.turnName(cur) + " работи" : (twitching(now) ? "масаж в паузата" : "почивка");
         }
 
         @Override
@@ -1322,6 +1338,9 @@ final class DwArt {
                 nowY = base - (base - peak) * v0;
                 path.lineTo(x1, base);
                 path.close();
+                // opaque paint under the shader: the paint's alpha multiplies the gradient, and the last frame left it at
+                // the dim rectangles' 0x40 / 0x80 — the first lane came out paler than the others (owner, 1.1.691)
+                fill.setColor(0xFFFFFFFF);
                 fill.setShader(new LinearGradient(0, peak, 0, base, alpha(col, 0x70), alpha(col, 0x08), Shader.TileMode.CLAMP));
                 c.drawPath(path, fill);
                 fill.setShader(null);
@@ -1334,9 +1353,39 @@ final class DwArt {
                     if (i == 0) path.moveTo(x, y);
                     else path.lineTo(x, y);
                 }
+                // the outline with the same soft glow on every lane (owner, 1.1.691: the lanes looked different)
+                line.setStrokeWidth(7 * d);
+                line.setColor(alpha(col, 0x30));
+                c.drawPath(path, line);
                 line.setStrokeWidth(2 * d);
                 line.setColor(col);
                 c.drawPath(path, line);
+                // the pause twitches: small teeth at their share of the level, in the rest (a tap, not a squeeze)
+                if (pause) {
+                    float tooth = 9 * d;
+                    path.reset();
+                    boolean open = false;
+                    int k2 = 0;
+                    for (float x = x0; x <= x1; x += tooth / 2, k2++) {
+                        double tt = now - PAST_S + WINDOW_S * (x - x0) / (x1 - x0);
+                        float a = tw(z, tt);
+                        if (a <= 0.01f) {
+                            open = false;
+                            continue;
+                        }
+                        float y = base - (base - peak) * a * ((k2 & 1) == 0 ? 1f : 0.35f);
+                        if (!open) {
+                            path.moveTo(x, base);
+                            open = true;
+                        }
+                        path.lineTo(x, y);
+                    }
+                    line.setStrokeWidth(1.5f * d);
+                    line.setColor(alpha(col, 0xA0));
+                    c.drawPath(path, line);
+                }
+                v0 = Math.max(v0, tw(z, now));
+                nowY = base - (base - peak) * v0;
                 // the dot at "now"
                 fill.setColor(alpha(col, 0x55));
                 c.drawCircle(nowX, nowY, 7 * d * (0.6f + 0.4f * v0), fill);
@@ -1357,8 +1406,9 @@ final class DwArt {
             if (legend) {
                 float[] e = DwModel.env(kind, smooth);
                 double rest = Math.max(0, cyc - DwModel.on(e));
+                boolean massage = pause && DwModel.pauseSeconds(kind, on, smooth) > 0;
                 String[] parts = {"↑ " + num(e[0]) + " с", "задържане " + num(e[1]) + " с", "↓ " + num(e[2]) + " с",
-                        "почивка " + num(rest) + " с"};
+                        (massage ? "почивка с масаж " : "почивка ") + num(rest) + " с"};
                 txt.setTextSize(12 * d);
                 txt.setTypeface(Typeface.DEFAULT);
                 float tw = 0;
@@ -1409,6 +1459,7 @@ final class DwArt {
             float vw = lw * Math.min(1f, live);
             if (vw > h * 0.5f) {
                 r.set(0, 0, vw, h);
+                p.setColor(0xFFFFFFFF);                     // opaque under the shader (it kept the track's 0x55)
                 p.setShader(new LinearGradient(0, 0, vw, 0, mix(color, 0xFFFFFFFF, 0.1f), mix(color, 0xFFFFFFFF, 0.45f),
                         Shader.TileMode.CLAMP));
                 c.drawRoundRect(r, rad, rad, p);

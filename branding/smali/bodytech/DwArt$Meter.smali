@@ -33,10 +33,10 @@
     .registers 5
 
     .prologue
-    .line 1394
+    .line 1444
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1387
+    .line 1437
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -45,22 +45,22 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
 
-    .line 1388
+    .line 1438
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->r:Landroid/graphics/RectF;
 
-    .line 1389
+    .line 1439
     const v0, -0xff5111
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->color:I
 
-    .line 1395
+    .line 1445
     iput-object p2, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
-    .line 1396
+    .line 1446
     return-void
 .end method
 
@@ -72,13 +72,13 @@
     .prologue
     const/4 v10, 0x0
 
-    const/4 v7, -0x1
+    const/high16 v7, 0x3f800000    # 1.0f
 
-    const/high16 v6, 0x3f800000    # 1.0f
+    const/4 v6, -0x1
 
     const/4 v1, 0x0
 
-    .line 1400
+    .line 1450
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->getHeight()I
 
     move-result v0
@@ -95,41 +95,41 @@
 
     div-float v8, v2, v0
 
-    .line 1401
+    .line 1451
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->r:Landroid/graphics/RectF;
 
     invoke-virtual {v0, v1, v1, v3, v2}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 1402
+    .line 1452
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v10}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 1403
+    .line 1453
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
 
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
     iget-boolean v0, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->dark:Z
 
-    if-eqz v0, :cond_96
+    if-eqz v0, :cond_9b
 
     const v0, 0x1affffff
 
     :goto_28
     invoke-virtual {v4, v0}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1404
+    .line 1454
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->r:Landroid/graphics/RectF;
 
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v8, v8, v4}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 1405
+    .line 1455
     iget v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->level:F
 
-    invoke-static {v6, v0}, Ljava/lang/Math;->min(FF)F
+    invoke-static {v7, v0}, Ljava/lang/Math;->min(FF)F
 
     move-result v0
 
@@ -139,12 +139,12 @@
 
     move-result v0
 
-    .line 1406
+    .line 1456
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->r:Landroid/graphics/RectF;
 
     invoke-virtual {v3, v1, v1, v0, v2}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 1407
+    .line 1457
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
 
     iget v4, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->color:I
@@ -157,37 +157,42 @@
 
     invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1408
+    .line 1458
     iget-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->r:Landroid/graphics/RectF;
 
     iget-object v4, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v3, v8, v8, v4}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 1409
+    .line 1459
     iget v3, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->live:F
 
-    invoke-static {v6, v3}, Ljava/lang/Math;->min(FF)F
+    invoke-static {v7, v3}, Ljava/lang/Math;->min(FF)F
 
     move-result v3
 
     mul-float/2addr v3, v0
 
-    .line 1410
+    .line 1460
     const/high16 v0, 0x3f000000    # 0.5f
 
     mul-float/2addr v0, v2
 
     cmpl-float v0, v3, v0
 
-    if-lez v0, :cond_95
+    if-lez v0, :cond_9a
 
-    .line 1411
+    .line 1461
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->r:Landroid/graphics/RectF;
 
     invoke-virtual {v0, v1, v1, v3, v2}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 1412
+    .line 1462
+    iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
+
+    invoke-virtual {v0, v6}, Landroid/graphics/Paint;->setColor(I)V
+
+    .line 1463
     iget-object v9, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
 
     new-instance v0, Landroid/graphics/LinearGradient;
@@ -196,7 +201,7 @@
 
     const v4, 0x3dcccccd    # 0.1f
 
-    invoke-static {v2, v7, v4}, Lcom/isaigu/gymapp/bodytech/DwArt;->mix(IIF)I
+    invoke-static {v2, v6, v4}, Lcom/isaigu/gymapp/bodytech/DwArt;->mix(IIF)I
 
     move-result v5
 
@@ -204,7 +209,7 @@
 
     const v4, 0x3ee66666    # 0.45f
 
-    invoke-static {v2, v7, v4}, Lcom/isaigu/gymapp/bodytech/DwArt;->mix(IIF)I
+    invoke-static {v2, v6, v4}, Lcom/isaigu/gymapp/bodytech/DwArt;->mix(IIF)I
 
     move-result v6
 
@@ -218,24 +223,24 @@
 
     invoke-virtual {v9, v0}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 1414
+    .line 1465
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->r:Landroid/graphics/RectF;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v8, v8, v1}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 1415
+    .line 1466
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Meter;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v10}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 1417
-    :cond_95
+    .line 1468
+    :cond_9a
     return-void
 
-    .line 1403
-    :cond_96
+    .line 1453
+    :cond_9b
     const v0, 0x140b2348
 
     goto :goto_28

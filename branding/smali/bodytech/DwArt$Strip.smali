@@ -43,66 +43,66 @@
 
     const/4 v1, 0x0
 
-    .line 1580
+    .line 1631
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 1569
+    .line 1620
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->p:Landroid/graphics/Paint;
 
-    .line 1570
+    .line 1621
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->txt:Landroid/graphics/Paint;
 
-    .line 1571
+    .line 1622
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->r:Landroid/graphics/RectF;
 
-    .line 1572
+    .line 1623
     new-array v0, v1, [I
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->minutes:[I
 
-    .line 1573
+    .line 1624
     new-array v0, v1, [I
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->colors:[I
 
-    .line 1574
+    .line 1625
     new-array v0, v1, [Ljava/lang/String;
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->names:[Ljava/lang/String;
 
-    .line 1576
+    .line 1627
     const-wide/high16 v0, -0x4010000000000000L    # -1.0
 
     iput-wide v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->elapsed:D
 
-    .line 1577
+    .line 1628
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->lit:I
 
-    .line 1581
+    .line 1632
     iput-object p2, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
 
-    .line 1582
+    .line 1633
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->txt:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 1583
+    .line 1634
     return-void
 .end method
 
@@ -112,7 +112,7 @@
     .registers 26
 
     .prologue
-    .line 1587
+    .line 1638
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->getResources()Landroid/content/res/Resources;
 
     move-result-object v4
@@ -123,10 +123,10 @@
 
     iget v12, v4, Landroid/util/DisplayMetrics;->density:F
 
-    .line 1588
+    .line 1639
     const-wide/16 v6, 0x0
 
-    .line 1589
+    .line 1640
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->minutes:[I
@@ -152,7 +152,7 @@
 
     goto :goto_13
 
-    .line 1590
+    .line 1641
     :cond_1d
     const-wide/16 v4, 0x0
 
@@ -160,12 +160,12 @@
 
     if-gtz v4, :cond_24
 
-    .line 1628
+    .line 1679
     :cond_23
     :goto_23
     return-void
 
-    .line 1591
+    .line 1642
     :cond_24
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->getWidth()I
 
@@ -173,7 +173,7 @@
 
     int-to-float v13, v4
 
-    .line 1592
+    .line 1643
     const/high16 v4, 0x41200000    # 10.0f
 
     mul-float v14, v4, v12
@@ -182,7 +182,7 @@
 
     mul-float v15, v4, v12
 
-    .line 1593
+    .line 1644
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->minutes:[I
@@ -197,13 +197,13 @@
 
     sub-float v16, v13, v4
 
-    .line 1594
+    .line 1645
     const/4 v5, 0x0
 
-    .line 1595
+    .line 1646
     const-wide/16 v6, 0x0
 
-    .line 1596
+    .line 1647
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->txt:Landroid/graphics/Paint;
@@ -214,7 +214,7 @@
 
     invoke-virtual {v4, v8}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 1597
+    .line 1648
     const/4 v4, 0x0
 
     :goto_4a
@@ -226,7 +226,7 @@
 
     if-ge v4, v8, :cond_231
 
-    .line 1598
+    .line 1649
     move-object/from16 v0, p0
 
     iget-object v8, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->minutes:[I
@@ -245,7 +245,7 @@
 
     move/from16 v17, v0
 
-    .line 1599
+    .line 1650
     move-object/from16 v0, p0
 
     iget-object v8, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->r:Landroid/graphics/RectF;
@@ -258,7 +258,7 @@
 
     invoke-virtual {v8, v5, v9, v0, v14}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 1600
+    .line 1651
     move-object/from16 v0, p0
 
     iget-wide v8, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->elapsed:D
@@ -271,7 +271,7 @@
 
     const/4 v8, 0x0
 
-    .line 1601
+    .line 1652
     :goto_76
     move-object/from16 v0, p0
 
@@ -298,7 +298,7 @@
 
     invoke-virtual {v9, v8}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1602
+    .line 1653
     move-object/from16 v0, p0
 
     iget-object v8, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->r:Landroid/graphics/RectF;
@@ -325,7 +325,7 @@
 
     invoke-virtual {v0, v8, v9, v1, v2}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 1603
+    .line 1654
     move-object/from16 v0, p0
 
     iget-wide v8, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->elapsed:D
@@ -336,7 +336,7 @@
 
     if-ltz v8, :cond_126
 
-    .line 1604
+    .line 1655
     const-wide/high16 v8, 0x404e000000000000L    # 60.0
 
     mul-double/2addr v8, v6
@@ -359,7 +359,7 @@
 
     mul-double v18, v18, v20
 
-    .line 1605
+    .line 1656
     const-wide/16 v20, 0x0
 
     move-object/from16 v0, p0
@@ -382,14 +382,14 @@
 
     move-result-wide v8
 
-    .line 1606
+    .line 1657
     const-wide/16 v20, 0x0
 
     cmpl-double v20, v8, v20
 
     if-lez v20, :cond_126
 
-    .line 1607
+    .line 1658
     move-object/from16 v0, p0
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->r:Landroid/graphics/RectF;
@@ -418,7 +418,7 @@
 
     invoke-virtual {v0, v5, v1, v8, v14}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 1608
+    .line 1659
     move-object/from16 v0, p0
 
     iget-object v8, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->p:Landroid/graphics/Paint;
@@ -431,7 +431,7 @@
 
     invoke-virtual {v8, v9}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1609
+    .line 1660
     move-object/from16 v0, p0
 
     iget-object v8, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->r:Landroid/graphics/RectF;
@@ -458,7 +458,7 @@
 
     invoke-virtual {v0, v8, v9, v1, v2}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 1612
+    .line 1663
     :cond_126
     move-object/from16 v0, p0
 
@@ -512,7 +512,7 @@
 
     const/4 v8, 0x1
 
-    .line 1613
+    .line 1664
     :goto_158
     new-instance v9, Ljava/lang/StringBuilder;
 
@@ -558,7 +558,7 @@
 
     move-result-object v9
 
-    .line 1614
+    .line 1665
     move-object/from16 v0, p0
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->txt:Landroid/graphics/Paint;
@@ -569,7 +569,7 @@
 
     invoke-virtual {v0, v8}, Landroid/graphics/Paint;->setFakeBoldText(Z)V
 
-    .line 1615
+    .line 1666
     move-object/from16 v0, p0
 
     iget-object v0, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->txt:Landroid/graphics/Paint;
@@ -589,7 +589,7 @@
 
     invoke-virtual {v0, v8}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1616
+    .line 1667
     move-object/from16 v0, p0
 
     iget-object v8, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->txt:Landroid/graphics/Paint;
@@ -618,7 +618,7 @@
 
     move-result-object v8
 
-    .line 1617
+    .line 1668
     :goto_1bf
     const/high16 v9, 0x40000000    # 2.0f
 
@@ -646,7 +646,7 @@
 
     invoke-virtual {v0, v8, v9, v1, v2}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 1618
+    .line 1669
     move-object/from16 v0, p0
 
     iget-object v8, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->minutes:[I
@@ -657,17 +657,17 @@
 
     add-double/2addr v6, v8
 
-    .line 1619
+    .line 1670
     add-float v8, v17, v15
 
     add-float/2addr v5, v8
 
-    .line 1597
+    .line 1648
     add-int/lit8 v4, v4, 0x1
 
     goto/16 :goto_4a
 
-    .line 1600
+    .line 1651
     :cond_1e8
     move-object/from16 v0, p0
 
@@ -690,7 +690,7 @@
 
     goto/16 :goto_76
 
-    .line 1601
+    .line 1652
     :cond_1fa
     move-object/from16 v0, p0
 
@@ -726,7 +726,7 @@
 
     goto/16 :goto_86
 
-    .line 1612
+    .line 1663
     :cond_21a
     const/4 v8, 0x0
 
@@ -748,7 +748,7 @@
 
     goto/16 :goto_158
 
-    .line 1615
+    .line 1666
     :cond_229
     move-object/from16 v0, p0
 
@@ -758,7 +758,7 @@
 
     goto/16 :goto_19e
 
-    .line 1621
+    .line 1672
     :cond_231
     move-object/from16 v0, p0
 
@@ -770,7 +770,7 @@
 
     if-ltz v4, :cond_23
 
-    .line 1622
+    .line 1673
     move-object/from16 v0, p0
 
     iget-wide v4, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->elapsed:D
@@ -793,7 +793,7 @@
 
     mul-float v5, v4, v13
 
-    .line 1623
+    .line 1674
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->p:Landroid/graphics/Paint;
@@ -806,7 +806,7 @@
 
     invoke-virtual {v4, v6}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1624
+    .line 1675
     const/high16 v4, 0x40a00000    # 5.0f
 
     mul-float/2addr v4, v12
@@ -841,7 +841,7 @@
 
     invoke-virtual {v0, v4, v6, v7, v8}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 1625
+    .line 1676
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lcom/isaigu/gymapp/bodytech/DwArt$Strip;->p:Landroid/graphics/Paint;
@@ -859,7 +859,7 @@
     :goto_289
     invoke-virtual {v6, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 1626
+    .line 1677
     const/high16 v4, 0x40a00000    # 5.0f
 
     mul-float/2addr v4, v12
@@ -896,7 +896,7 @@
 
     goto/16 :goto_23
 
-    .line 1625
+    .line 1676
     :cond_2ae
     const/4 v4, -0x1
 

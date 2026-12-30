@@ -452,3 +452,14 @@ edges; the turn that twitches is the legs, else the calves, else the abdomen. Ne
 is "relax"), the steady kinds and the calm. Automatic; Settings → «Костюм bodytech» → «Deep Wave · масаж в паузите»
 turns it off (`DwStore.pauseMassage`). The run cards say «● масаж в паузата»; the figure glows softly.
 The suit: the runner switches the burst T2 / T4 between the kind's and the pause's — to be felt on the suit.
+
+## The run screen, lighter (owner, 1.1.691)
+
+- Under the phase name only "още M:SS от фазата" and the feel; the rhythm numbers live in «Ритъм сега» (its chips),
+  the impulse (kHz, Hz × ms) in ⓘ.
+- «Ритъм сега» draws the active pause: small teeth at the twitch share in the rest of the turn that twitches; the
+  caption says «масаж в паузата · следващо стягане след N с»; the rest chip «почивка с масаж N с». Off in Settings →
+  no teeth.
+- Every lane has the same soft glow under its outline. Bug fixed: the paint's alpha multiplies a shader, and the last
+  frame left the fill paint at the dim rectangles' 0x40 / 0x80, so the first lane's fill came out paler than the
+  others; the zone cards' live bar had the same fault (it kept the track's 0x55). Both paints are set opaque first.

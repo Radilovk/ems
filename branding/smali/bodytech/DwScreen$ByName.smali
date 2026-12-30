@@ -32,7 +32,7 @@
     .registers 1
 
     .prologue
-    .line 2169
+    .line 2171
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -44,7 +44,7 @@
     .registers 5
 
     .prologue
-    .line 2172
+    .line 2174
     invoke-static {p1}, Lcom/isaigu/gymapp/bodytech/DwScreen;->name(Lcom/isaigu/gymapp/bean/TrainUser;)Ljava/lang/String;
 
     move-result-object v0
@@ -64,7 +64,7 @@
     .registers 4
 
     .prologue
-    .line 2169
+    .line 2171
     check-cast p1, Lcom/isaigu/gymapp/bean/TrainUser;
 
     check-cast p2, Lcom/isaigu/gymapp/bean/TrainUser;

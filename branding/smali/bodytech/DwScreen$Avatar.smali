@@ -39,17 +39,17 @@
 
     const/4 v7, 0x2
 
-    .line 2306
+    .line 2308
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 2300
+    .line 2302
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v8}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Avatar;->p:Landroid/graphics/Paint;
 
-    .line 2307
+    .line 2309
     invoke-virtual {p2}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v0
@@ -60,12 +60,12 @@
 
     move-result-object v4
 
-    .line 2308
+    .line 2310
     const-string v0, ""
 
     move v1, v2
 
-    .line 2309
+    .line 2311
     :goto_1b
     array-length v5, v4
 
@@ -77,7 +77,7 @@
 
     if-ge v5, v7, :cond_4e
 
-    .line 2310
+    .line 2312
     aget-object v5, v4, v1
 
     invoke-virtual {v5}, Ljava/lang/String;->length()I
@@ -116,13 +116,13 @@
 
     move-result-object v0
 
-    .line 2309
+    .line 2311
     :cond_4b
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_1b
 
-    .line 2312
+    .line 2314
     :cond_4e
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
@@ -133,7 +133,7 @@
     :goto_54
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Avatar;->initials:Ljava/lang/String;
 
-    .line 2313
+    .line 2315
     const/4 v0, 0x5
 
     new-array v0, v0, [[I
@@ -172,7 +172,7 @@
 
     aput-object v4, v0, v1
 
-    .line 2315
+    .line 2317
     invoke-static {p4, p5}, Ljava/lang/Math;->abs(J)J
 
     move-result-wide v4
@@ -185,21 +185,21 @@
 
     long-to-int v1, v4
 
-    .line 2316
+    .line 2318
     aget-object v4, v0, v1
 
     aget v2, v4, v2
 
     iput v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Avatar;->c1:I
 
-    .line 2317
+    .line 2319
     aget-object v0, v0, v1
 
     aget v0, v0, v8
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Avatar;->c2:I
 
-    .line 2320
+    .line 2322
     if-eqz p3, :cond_b5
 
     :try_start_94
@@ -211,7 +211,7 @@
 
     if-eqz v0, :cond_b5
 
-    .line 2321
+    .line 2323
     invoke-static {p3}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object v0
@@ -224,7 +224,7 @@
 
     move-result-object v0
 
-    .line 2322
+    .line 2324
     if-eqz v0, :cond_b9
 
     const/16 v1, 0x78
@@ -242,12 +242,12 @@
     :try_end_b5
     .catch Ljava/lang/Throwable; {:try_start_94 .. :try_end_b5} :catch_bb
 
-    .line 2327
+    .line 2329
     :cond_b5
     :goto_b5
     return-void
 
-    .line 2312
+    .line 2314
     :cond_b6
     const-string v0, "?"
 
@@ -256,19 +256,19 @@
     :cond_b9
     move-object v0, v3
 
-    .line 2322
+    .line 2324
     goto :goto_b3
 
-    .line 2324
+    .line 2326
     :catch_bb
     move-exception v0
 
-    .line 2325
+    .line 2327
     iput-object v3, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Avatar;->photo:Landroid/graphics/Bitmap;
 
     goto :goto_b5
 
-    .line 2313
+    .line 2315
     nop
 
     :array_c0
@@ -314,7 +314,7 @@
 
     const/high16 v9, 0x40000000    # 2.0f
 
-    .line 2331
+    .line 2333
     invoke-virtual {p0}, Lcom/isaigu/gymapp/bodytech/DwScreen$Avatar;->getWidth()I
 
     move-result v0
@@ -329,12 +329,12 @@
 
     int-to-float v3, v0
 
-    .line 2332
+    .line 2334
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Avatar;->photo:Landroid/graphics/Bitmap;
 
     if-eqz v0, :cond_53
 
-    .line 2333
+    .line 2335
     new-instance v0, Landroid/graphics/BitmapShader;
 
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Avatar;->photo:Landroid/graphics/Bitmap;
@@ -345,12 +345,12 @@
 
     invoke-direct {v0, v1, v2, v4}, Landroid/graphics/BitmapShader;-><init>(Landroid/graphics/Bitmap;Landroid/graphics/Shader$TileMode;Landroid/graphics/Shader$TileMode;)V
 
-    .line 2335
+    .line 2337
     new-instance v1, Landroid/graphics/Matrix;
 
     invoke-direct {v1}, Landroid/graphics/Matrix;-><init>()V
 
-    .line 2336
+    .line 2338
     iget-object v2, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Avatar;->photo:Landroid/graphics/Bitmap;
 
     invoke-virtual {v2}, Landroid/graphics/Bitmap;->getWidth()I
@@ -373,15 +373,15 @@
 
     invoke-virtual {v1, v2, v4}, Landroid/graphics/Matrix;->setScale(FF)V
 
-    .line 2337
+    .line 2339
     invoke-virtual {v0, v1}, Landroid/graphics/BitmapShader;->setLocalMatrix(Landroid/graphics/Matrix;)V
 
-    .line 2338
+    .line 2340
     iget-object v1, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Avatar;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v1, v0}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 2339
+    .line 2341
     div-float v0, v3, v9
 
     div-float v1, v3, v9
@@ -392,16 +392,16 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 2340
+    .line 2342
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Avatar;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v10}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 2351
+    .line 2353
     :goto_52
     return-void
 
-    .line 2343
+    .line 2345
     :cond_53
     iget-object v8, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Avatar;->p:Landroid/graphics/Paint;
 
@@ -421,7 +421,7 @@
 
     invoke-virtual {v8, v0}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 2344
+    .line 2346
     div-float v0, v3, v9
 
     div-float v1, v3, v9
@@ -432,26 +432,26 @@
 
     invoke-virtual {p1, v0, v1, v2, v4}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 2345
+    .line 2347
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Avatar;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v10}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 2346
+    .line 2348
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Avatar;->p:Landroid/graphics/Paint;
 
     const/4 v1, -0x1
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 2347
+    .line 2349
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Avatar;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 2348
+    .line 2350
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Avatar;->p:Landroid/graphics/Paint;
 
     const v1, 0x3eb851ec    # 0.36f
@@ -460,14 +460,14 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 2349
+    .line 2351
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Avatar;->p:Landroid/graphics/Paint;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setFakeBoldText(Z)V
 
-    .line 2350
+    .line 2352
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwScreen$Avatar;->initials:Ljava/lang/String;
 
     div-float v1, v3, v9

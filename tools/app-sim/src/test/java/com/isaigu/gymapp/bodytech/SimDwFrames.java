@@ -48,5 +48,26 @@ public class SimDwFrames {
             Ui.real(300);
             Ui.shotPx(SimDeepWave.top(), "dwf-run-" + i, 1920, 1200);
         }
+        // the legs only, before ▶ (IDLE) and in the lift's rest (the pause twitches)
+        s.prog = DwModel.byId("lift");
+        s.run.load(s.prog, 0);
+        s.run.mac = "C0:00:00:00:00:01";
+        for (int z = 0; z < DwModel.ZONES; z++) s.run.level[z] = 40;
+        s.go(DwScreen.RUN);
+        Ui.real(800);
+        Ui.shotPx(SimDeepWave.top(), "dwf-legs-idle", 1920, 1200);
+        s.run.state = DwRun.PAUSE;
+        s.run.cur = 2;
+        s.run.elapsed = 9 * 60;
+        s.run.phaseStart = 7 * 60;
+        s.go(DwScreen.RUN);
+        Ui.real(600);
+        for (int i = 0; i < 3; i++) {
+            double t = 2 + i * 6.0;
+            for (int z = 0; z < DwModel.ZONES; z++) s.run.live[z] = DwModel.zoneFactor(DwModel.LIFT, z, s.run.zoneOn, t, true);
+            for (int z = 0; z < DwModel.ZONES; z++) s.run.twitch[z] = DwModel.pauseFactor(DwModel.LIFT, z, s.run.zoneOn, t, true);
+            Ui.real(300);
+            Ui.shotPx(SimDeepWave.top(), "dwf-legs-" + i, 1920, 1200);
+        }
     }
 }

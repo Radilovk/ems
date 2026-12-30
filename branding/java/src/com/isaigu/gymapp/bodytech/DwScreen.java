@@ -1531,11 +1531,13 @@ public final class DwScreen {
         tvTotal.setTextColor(run.state == DwRun.PAUSE ? th.amber : th.muted);
         tvPhase.setText(run.cur < 0 ? "Старт…" : k.name);
         tvPhase.setTextColor(DwArt.mix(k.color, th.text, th.dark ? 0.25f : 0.35f));
-        tvSpec.setText("още " + clock(run.phaseLeft()) + "  ·  " + k.rhythm(DwModel.turns(run.zoneOn), run.smooth) + "  ·  " + k.spec());
+        // one short line (owner, 1.1.691: too much under the phase name): the time left; the rhythm is in «Ритъм сега»,
+        // the impulse's numbers in ⓘ
+        tvSpec.setText("още " + clock(run.phaseLeft()) + " от фазата");
         tvFeel.setText(k.feel);
         if (rhythm != null) {
             rhythm.set(k.id, run.zoneOn, run.smooth, Math.max(0, run.inPhase()), run.phaseLeft(),
-                    run.state == DwRun.RUN && run.cur >= 0, female);
+                    run.state == DwRun.RUN && run.cur >= 0, female, run.pauseMassage);
         }
         if (k.cue && run.state == DwRun.RUN && run.cur >= 0) {
             boolean sq = DwModel.squeeze(k.id, run.inPhase(), run.smooth);

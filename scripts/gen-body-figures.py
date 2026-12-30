@@ -4,7 +4,7 @@
 scaled to HEIGHT px for the tablet. art = the grey figure (RGBA); idx = R channel + 1 (0 outside, 1..10 the suit
 channels in PartStrenthBean.buwei order, 11 other muscle, 12 body, 13 the deltoid), G shade, B coverage — R scaled
 nearest (a region id must never blend), G / B smooth. The deltoid (no suit channel: the exercises only) comes with the
-report's maps (scripts/body_deltoid.py, cut in gen-card-art.py). Shipped by scripts/apply-exercise-assets.py → assets/xems/body/.
+report's maps (the deltoid from the owner's mask, gen-card-art.py). Shipped by scripts/apply-exercise-assets.py → assets/xems/body/.
 Run after the report's figures change.
 """
 

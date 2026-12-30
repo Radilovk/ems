@@ -41,9 +41,9 @@ art = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(art)
 
 
-def stencil(rgb, al, side):
-    """Full-resolution premultiplied stencil (S·a, a) and the colour share k per zone."""
-    art_im, zmap = art.build(rgb, al, side, None)
+def stencil(art_im, zmap):
+    """Full-resolution premultiplied stencil (S·a, a) and the colour share k per zone (from gen-card-art's figure:
+    the owner's drawn muscle mask, the painting's light)."""
     A = np.asarray(art_im).astype(np.float32) / 255
     Z = np.asarray(zmap).astype(np.float32)
     zone = Z[..., 0].astype(int) - 1
@@ -99,10 +99,8 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     data = {"w": W, "views": {}}
     for sex in ("female", "male"):
-        rgb = np.asarray(Image.open(REPO / "branding/report/figures" / f"{sex}.png").convert("RGB")).astype(np.float32) / 255
-        al = art.silhouette(rgb)
-        for side, box in zip(("front", "back"), art.views(al)):
-            Sa, a, k, zone = stencil(art.crop(rgb, box), art.crop(al, box), side)
+        for side, art_im, zmap in art.figures(sex):
+            Sa, a, k, zone = stencil(art_im, zmap)
             f = Sa.shape[1] / W
             Sa_s, a_s = down(Sa, f), down(a, f)
             H = a_s.shape[0]

@@ -550,3 +550,9 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
   fades, one-sided spills, notches). Now each zone (deltoid too) = the mean of its cut and its mirror image laid
   over it (best shift ±14 px), smoothed ~3 px, kept above half; the zones share the figure by the strongest field;
   a soft 1.5 px edge; the light stays the painting's. Smooth curves, both sides the same. Band 5.9.51 / 77.
+- 1.1.708 (owner drew the outlines: `branding/report/figures/<sex>_mask.png`, flat colours on black, the
+  same figure at 2100 px): the mask is the only source of the shapes and of the deltoid
+  (`gen-card-art.mask_zones`: hue + value → zone; dark violet beside the arm = deltoid, inside the woman's chest
+  = the breast, left out; bright violet = lower back; its 1–3 px fibre strokes filled, the painted gaps between
+  muscles kept). Art, light, relief and colours are the painting's as before. `body_deltoid.py` and the
+  computed cuts are gone. Band 5.9.52 / 78 (gen-body uses `gen-card-art.figures`).

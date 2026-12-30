@@ -166,12 +166,26 @@ def build(rgb, al, zone, cov):
     L = (rgb.max(-1) + rgb.min(-1)) / 2
     w = (cov * np.clip(al, 0, 1)).astype(np.float32)
     zone = np.where(w > 0.02, zone, -1).astype(np.int8)
-    meds = np.ones(13, np.float32) * 0.5
+    # the light: the painting's lightness over the muscle's own median. A drawn zone can hold both painted muscle
+    # (bright colour) and the plain grey suit (the man's inner thigh, the deltoid): each kind has its own median,
+    # so both come out the same solid colour with their own relief (owner, 1.1.709 — "not pale, the same solid
+    # colour, with its curve and light and shade")
+    painted = ndimage.gaussian_filter(np.clip((s - 0.25) / 0.3, 0, 1), 2.5)
+    med_p = np.ones(13, np.float32) * 0.5
+    med_g = np.ones(13, np.float32) * 0.5
     for k in np.unique(zone[zone >= 0]):
-        m = (zone == k) & (w > 0.5) & (v > 0.2)
-        if m.any():
-            meds[k] = float(np.median(L[m]))
-    med = meds[np.clip(zone, 0, 12)]
+        m = (zone == k) & (w > 0.5)
+        mp, mg = m & (painted > 0.6) & (v > 0.2), m & (painted < 0.4)
+        if mp.sum() > 50:
+            med_p[k] = float(np.median(L[mp]))
+        if mg.sum() > 50:
+            med_g[k] = float(np.median(L[mg]))
+        if mp.sum() <= 50:
+            med_p[k] = med_g[k]
+        if mg.sum() <= 50:
+            med_g[k] = med_p[k]
+    zi = np.clip(zone, 0, 12)
+    med = med_p[zi] * painted + med_g[zi] * (1 - painted)
     shade = np.where(zone >= 0, np.clip(L * 0.5 / np.maximum(med, 1e-3), 0.06, 1), 0).astype(np.float32)
     body = (w < 0.05) & (al > 0.9) & (s < 0.2)
     body_l = float(np.median(lum[body])) if body.any() else 0.25

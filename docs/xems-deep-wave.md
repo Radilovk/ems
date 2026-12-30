@@ -556,3 +556,8 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
   = the breast, left out; bright violet = lower back; its 1–3 px fibre strokes filled, the painted gaps between
   muscles kept). Art, light, relief and colours are the painting's as before. `body_deltoid.py` and the
   computed cuts are gone. Band 5.9.52 / 78 (gen-body uses `gen-card-art.figures`).
+- 1.1.709 (owner: "the man's inner thigh is a pale, see-through blue — the same solid colour, with relief; the
+  same for the woman"): the light inside a zone has two medians — over its painted pixels and over the plain grey
+  suit it covers (the man's adductors, the deltoid) — so both are the same solid colour with their own relief.
+  `female_mask.png`: the inner thigh (adductors) added to the front-thigh zone, from the owner's painted figure,
+  medial of the quadriceps down to ~70 % of the thigh, kept off the suit's dark band. Band 5.9.53 / 79.

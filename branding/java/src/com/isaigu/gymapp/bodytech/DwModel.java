@@ -715,6 +715,16 @@ public final class DwModel {
     /** Clear of every contraction on both sides; the twitches' own soft edge; the shortest window worth it. */
     public static final float PAUSE_MARGIN = 1f, PAUSE_EDGE = 0.5f, PAUSE_MIN = 1.5f;
 
+    /** Has the program a phase with pause twitches? (the run screen shows the switch only then) */
+    public static boolean hasPause(Program p) {
+        if (p == null) return false;
+        for (Ph x : p.ph) {
+            Kind k = x.k();
+            if (PAUSE_SHARE[k.id] > 0f && !k.cue && k.mode != STEADY) return true;
+        }
+        return false;
+    }
+
     /** Burst ON / OFF ms of the pause twitches. */
     public static int[] pauseBurst() {
         return new int[]{PAUSE_MS, 1000 / PAUSE_HZ - PAUSE_MS};

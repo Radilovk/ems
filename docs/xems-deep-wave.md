@@ -457,9 +457,13 @@ The suit: the runner switches the burst T2 / T4 between the kind's and the pause
 
 - Under the phase name only "още M:SS от фазата" and the feel; the rhythm numbers live in «Ритъм сега» (its chips),
   the impulse (kHz, Hz × ms) in ⓘ.
-- «Ритъм сега» draws the active pause: small teeth at the twitch share in the rest of the turn that twitches; the
-  caption says «масаж в паузата · следващо стягане след N с»; the rest chip «почивка с масаж N с». Off in Settings →
-  no teeth.
+- «Ритъм сега» draws the active pause on the zone's own line (1.1.692, owner: no second line, no sharp edges): a low
+  swell (0.32–0.54 of the twitch share) with small round ripples every 6 dp, anchored to time so they glide with the
+  curve (`Rhythm.g`); the caption says «масаж в паузата · следващо стягане след N с»; the rest chip «почивка с масаж
+  N с». The card's title line carries the switch **«Масаж в паузите»** (knob in the client's colour, the same setting
+  as Settings, live on the next tick; shown only when the program has a phase with a pause — `DwModel.hasPause`).
+- The bottom line says the program (and the client's procedure count) only: the client is on the chip above, the
+  next phase on the strip.
 - Every lane has the same soft glow under its outline. Bug fixed: the paint's alpha multiplies a shader, and the last
   frame left the fill paint at the dim rectangles' 0x40 / 0x80, so the first lane's fill came out paler than the
   others; the zone cards' live bar had the same fault (it kept the track's 0x55). Both paints are set opaque first.

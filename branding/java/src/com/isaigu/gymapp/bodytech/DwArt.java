@@ -1192,6 +1192,8 @@ final class DwArt {
         boolean smooth = true, running, female = true;
         /** The pause twitches are on (DwStore.pauseMassage): drawn as small teeth in the rest (1.1.691). */
         boolean pause = true;
+        /** A control sits at the right of the title line: the caption goes under the title. */
+        boolean headTaken;
         /** Seconds into the phase at {@link #setAt}; seconds left in it. */
         double t, left = 1e9;
         long setAt;
@@ -1228,6 +1230,21 @@ final class DwArt {
         private float tw(int z, double tt) {
             if (!pause || tt < 0) return 0f;
             return DwModel.pauseFactor(kind, z, on, tt, smooth);
+        }
+
+        /** Seconds per drawn ripple of the pause twitches (a fixed width on the screen, set per frame). */
+        private double rippleS = 0.1;
+
+        /**
+         * The drawn curve: the contraction, or in the rest the twitches as low, close, round ripples on the same line
+         * (owner, 1.1.692: no second line, no sharp edges) — anchored to time, so they glide with the curve.
+         */
+        private float g(int z, double tt) {
+            float v = f(z, tt), a = tw(z, tt);
+            if (a <= 0f) return v;
+            double ph = 2 * Math.PI * tt / rippleS;
+            // a low, gently undulating swell: lifted off the floor, small round ripples on top
+            return Math.max(v, a * (0.32f + 0.22f * (float) (0.5 - 0.5 * Math.cos(ph))));
         }
 
         private boolean twitching(double tt) {
@@ -1294,7 +1311,7 @@ final class DwArt {
             String cap = caption(now);
             txt.setTypeface(Typeface.DEFAULT);
             txt.setColor(th.text);
-            boolean two = titleW + 16 * d + txt.measureText(cap) > w;
+            boolean two = headTaken || titleW + 16 * d + txt.measureText(cap) > w;
             txt.setTextAlign(two ? Paint.Align.LEFT : Paint.Align.RIGHT);
             c.drawText(cap, two ? 0 : w, (two ? 33 : 14) * d, txt);
             txt.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
@@ -1312,6 +1329,8 @@ final class DwArt {
             float endX = (float) (nowX + (x1 - x0) * (leftNow / WINDOW_S));
             int col = Body.zoneColor(female, 1f);
             int lane = 0;
+            rippleS = WINDOW_S * (6 * d) / Math.max(1f, x1 - x0);   // one ripple every 6 dp
+            int steps = Math.max(140, (int) ((x1 - x0) / d));          // ≥ 8 points per ripple: round, never jagged
             for (int z = 0; z < DwModel.ZONES; z++) {
                 if (!on[z]) continue;
                 float ly = top + lane * laneH, base = ly + laneH - gap / 2, peak = ly + gap / 2 + 2 * d;
@@ -1323,18 +1342,16 @@ final class DwArt {
                 txt.setColor(th.muted);
                 c.drawText(DwModel.ZONE[z], 0, base - 3 * d, txt);
                 // the envelope over the window
-                int steps = 140;
                 path.reset();
                 path.moveTo(x0, base);
                 float nowY = base;
                 for (int i = 0; i <= steps; i++) {
                     float x = x0 + (x1 - x0) * i / steps;
                     double tt = now - PAST_S + WINDOW_S * i / (double) steps;
-                    float v = f(z, tt);
-                    float y = base - (base - peak) * v;
+                    float y = base - (base - peak) * g(z, tt);
                     path.lineTo(x, y);
                 }
-                float v0 = f(z, now);
+                float v0 = g(z, now);
                 nowY = base - (base - peak) * v0;
                 path.lineTo(x1, base);
                 path.close();
@@ -1349,7 +1366,7 @@ final class DwArt {
                 for (int i = 0; i <= steps; i++) {
                     float x = x0 + (x1 - x0) * i / steps;
                     double tt = now - PAST_S + WINDOW_S * i / (double) steps;
-                    float y = base - (base - peak) * f(z, tt);
+                    float y = base - (base - peak) * g(z, tt);
                     if (i == 0) path.moveTo(x, y);
                     else path.lineTo(x, y);
                 }
@@ -1360,32 +1377,6 @@ final class DwArt {
                 line.setStrokeWidth(2 * d);
                 line.setColor(col);
                 c.drawPath(path, line);
-                // the pause twitches: small teeth at their share of the level, in the rest (a tap, not a squeeze)
-                if (pause) {
-                    float tooth = 9 * d;
-                    path.reset();
-                    boolean open = false;
-                    int k2 = 0;
-                    for (float x = x0; x <= x1; x += tooth / 2, k2++) {
-                        double tt = now - PAST_S + WINDOW_S * (x - x0) / (x1 - x0);
-                        float a = tw(z, tt);
-                        if (a <= 0.01f) {
-                            open = false;
-                            continue;
-                        }
-                        float y = base - (base - peak) * a * ((k2 & 1) == 0 ? 1f : 0.35f);
-                        if (!open) {
-                            path.moveTo(x, base);
-                            open = true;
-                        }
-                        path.lineTo(x, y);
-                    }
-                    line.setStrokeWidth(1.5f * d);
-                    line.setColor(alpha(col, 0xA0));
-                    c.drawPath(path, line);
-                }
-                v0 = Math.max(v0, tw(z, now));
-                nowY = base - (base - peak) * v0;
                 // the dot at "now"
                 fill.setColor(alpha(col, 0x55));
                 c.drawCircle(nowX, nowY, 7 * d * (0.6f + 0.4f * v0), fill);

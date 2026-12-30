@@ -146,6 +146,8 @@ public final class DwScreen {
     TextView tvPhase;
     TextView tvSpec;
     TextView tvFeel;
+    /** «Масаж в паузите» on the run screen (null when the program has no pause for it). */
+    LinearLayout pauseSw;
     TextView tvCue;
     final TextView[] tvLevel = new TextView[DwModel.ZONES];
     final DwArt.Meter[] meter = new DwArt.Meter[DwModel.ZONES];
@@ -1353,7 +1355,18 @@ public final class DwScreen {
         rc.setPadding(dp(16), dp(12), dp(16), dp(10));
         rc.setBackground(XemsUi.rounded(th.card, dp(18), th.stroke, dp(1)));
         rhythm = new DwArt.Rhythm(a, th);
-        rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
+        android.widget.FrameLayout rhf = new android.widget.FrameLayout(a);
+        rhf.addView(rhythm, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        // the 2nd impulse's switch, on the rhythm it changes (owner, 1.1.692): only where the program has a pause for it
+        pauseSw = null;
+        if (DwModel.hasPause(prog)) {
+            pauseSw = pauseSwitch();
+            android.widget.FrameLayout.LayoutParams pl = new android.widget.FrameLayout.LayoutParams(-2, dp(26));
+            pl.gravity = Gravity.TOP | Gravity.END;
+            rhf.addView(pauseSw, pl);
+            rhythm.headTaken = true;
+        }
+        rc.addView(rhf, new LinearLayout.LayoutParams(-1, 0, 1f));
         LinearLayout.LayoutParams rcl = new LinearLayout.LayoutParams(-1, 0, 1f);
         rcl.topMargin = dp(10);
         right.addView(rc, rcl);
@@ -1506,6 +1519,59 @@ public final class DwScreen {
         updateRun();
     }
 
+    /** A small switch: «Масаж в паузите» and a knob in the client's colour; the same setting as in Settings. */
+    LinearLayout pauseSwitch() {
+        LinearLayout row = XemsUi.horizontal(a);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(12), 0, dp(4), 0);
+        TextView t = XemsUi.text(a, "Масаж в паузите", 13, th.text, false);
+        row.addView(t);
+        android.widget.FrameLayout track = new android.widget.FrameLayout(a);
+        View knob = new View(a);
+        android.graphics.drawable.GradientDrawable k = new android.graphics.drawable.GradientDrawable();
+        k.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        k.setColor(0xFFFFFFFF);
+        knob.setBackground(k);
+        track.addView(knob, new android.widget.FrameLayout.LayoutParams(dp(16), dp(16)));
+        track.setPadding(dp(2), 0, dp(2), 0);
+        LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(dp(34), dp(20));
+        tl.leftMargin = dp(8);
+        row.addView(track, tl);
+        row.setOnClickListener(new PauseTap(this));
+        stylePause(row, run.pauseMassage);
+        return row;
+    }
+
+    void stylePause(LinearLayout row, boolean on) {
+        int col = DwArt.Body.zoneColor(female, 1f);
+        row.setBackground(XemsUi.rounded(on ? DwArt.alpha(col, 0x22) : 0, dp(13), on ? DwArt.alpha(col, 0x66) : th.stroke, dp(1)));
+        ((TextView) row.getChildAt(0)).setTextColor(on ? th.text : th.muted);
+        android.widget.FrameLayout track = (android.widget.FrameLayout) row.getChildAt(1);
+        track.setBackground(XemsUi.rounded(on ? col : DwArt.alpha(th.text, 0x30), dp(10), 0, 0));
+        View knob = track.getChildAt(0);
+        android.widget.FrameLayout.LayoutParams kl = (android.widget.FrameLayout.LayoutParams) knob.getLayoutParams();
+        kl.gravity = Gravity.CENTER_VERTICAL | (on ? Gravity.END : Gravity.START);
+        knob.setLayoutParams(kl);
+    }
+
+    static final class PauseTap implements View.OnClickListener {
+        private final DwScreen s;
+
+        PauseTap(DwScreen s) {
+            this.s = s;
+        }
+
+        @Override
+        public void onClick(View v) {
+            boolean on = !s.run.pauseMassage;
+            s.run.pauseMassage = on;
+            s.store.setPauseMassage(on);
+            XemsUi.haptic(v);
+            s.stylePause((LinearLayout) v, on);
+            s.updateRun();
+        }
+    }
+
     /** Every runner tick: the live parts only. */
     void updateRun() {
         if (step != RUN || ring == null) return;
@@ -1605,8 +1671,8 @@ public final class DwScreen {
                 hint.setTextColor(th.amber);
             } else {
                 int n = store.count(uid, prog.id);
-                hint.setText(who + "  ·  " + prog.name + (uid > 0 ? "  ·  " + (n + 1) + "-а процедура" : "")
-                        + (run.cur >= 0 && run.cur + 1 < run.n ? "  ·  после: " + prog.ph[run.cur + 1].k().name : ""));
+                // the program and the count only: the client is on the chip above, the next phase on the strip
+                hint.setText(prog.name + (uid > 0 ? "  ·  " + (n + 1) + "-а процедура" : ""));
                 hint.setTextColor(th.muted);
             }
         }

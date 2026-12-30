@@ -537,3 +537,11 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
   every crease (the linea alba, the heads) is the painted dark line. The deltoid is not touched.
 - 1.1.705: the band's figure (`band-app/scripts/gen-body.py`, band 5.9.49 / 75) from the same new zones — every
   screen now has them: Deep Wave, the focus board, Auto, the report, the client card, WiEMS, XBody, the band.
+- 1.1.706 (owner: "the shoulders follow the same outlines as the other muscles, by the deltoid's three heads"):
+  `body_deltoid.add_deltoid` cuts the painted deltoid — outer arc = a circle fitted to the shoulder's silhouette,
+  held by the other zones, the background, the neck and the armpit; medial edge = the painting's own dark groove
+  (the darkest smooth path from the chest's / back's corner to the cap's top); the point runs down the outer arm.
+  Its light = the painted lightness over its own median, as every zone (it was a line fit: blotchy). The old cap
+  was an ellipse cut straight over the arm and faded into the neck. `gen-card-art`: thin strands a zone caught
+  from the rim light (< ~6 px, a blue line up the shoulder from the biceps) are cut back, calves excepted.
+  Band 5.9.50 / 76 from the same maps.

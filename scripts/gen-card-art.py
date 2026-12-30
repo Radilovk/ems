@@ -228,6 +228,18 @@ def build(rgb, al, side, layers):
     region |= holes
     _, (iy, ix) = ndimage.distance_transform_edt(cores < 0, return_indices=True)
     zone = np.where(region, cores[iy, ix], -1).astype(np.int8)
+    # thin strands a muscle's zone caught from the painted rim light (a blue line up the deltoid from the biceps):
+    # anything narrower than ~6 px is cut back to its 2 px base; the calves keep their painted pointed tails
+    for k in range(10):
+        if k == CALVES:
+            continue
+        m = zone == k
+        if not m.any():
+            continue
+        op = ndimage.binary_opening(m, iterations=3)
+        cut = m & ~(op | (ndimage.binary_dilation(op, iterations=2) & m))
+        zone[cut] = -1
+        w[cut] = 0
     med = meds[np.clip(zone, 0, 9)]
     shade = np.where(zone >= 0, np.clip(L * 0.5 / np.maximum(med, 1e-3), 0.06, 1), 0).astype(np.float32)
     w *= al

@@ -565,3 +565,7 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
   is no muscle zone on either figure; man's back — the innermost hamstring piece and the strip under the glutes
   left out. Applied as cuts to `<sex>_mask.png` (the owner's pictures fitted to the views by their silhouette).
   The art is unchanged. Band 5.9.54 / 80.
+- 1.1.711 (owner: "take my template directly — it shows which muscles and how"): the owner's redrawn thighs
+  (both figures, front) and the man's back from the glutes down (hamstrings, calves) are pasted into
+  `<sex>.png` — the drawing itself, its grooves and shapes, fitted to the views by the silhouette — and
+  `<sex>_mask.png` there takes their coloured areas as the zones. Band 5.9.55 / 81.

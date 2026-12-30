@@ -1555,7 +1555,7 @@ rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
         c.addView(top);
         LinearLayout r = XemsUi.horizontal(a);
         String[] l = {"Слабо", "Приятно", "Силно"};
-        int[] col = {DwArt.CYAN, th.go, DwArt.MAGENTA};
+        int[] col = {DwArt.CYAN, th.go, th.amber};
         for (int i = 0; i < 3; i++) {
             TextView p = pill(l[i], false, col[i]);
             p.setGravity(Gravity.CENTER);

@@ -59,166 +59,166 @@
 
     const/4 v1, -0x1
 
-    .line 86
+    .line 88
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 87
+    .line 89
     iput-boolean p1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->dark:Z
 
-    .line 88
+    .line 90
     if-eqz p1, :cond_56
 
-    .line 89
+    .line 91
     const v0, -0xfcf5e6
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->bgTop:I
 
-    .line 90
+    .line 92
     const v0, -0xf5e0be
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->bgMid:I
 
-    .line 91
+    .line 93
     const v0, -0xf8ebd0
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->bgBottom:I
 
-    .line 92
+    .line 94
     const v0, 0x14ffffff
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->card:I
 
-    .line 93
+    .line 95
     const v0, 0x24ffffff
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->cardHi:I
 
-    .line 94
+    .line 96
     const v0, 0x26ffffff
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->stroke:I
 
-    .line 95
+    .line 97
     const v0, -0xd0801
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->text:I
 
-    .line 96
+    .line 98
     const v0, -0x584426
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->muted:I
 
-    .line 97
+    .line 99
     const v0, -0x907956
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->hint:I
 
-    .line 98
+    .line 100
     iput v1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->letters:I
 
-    .line 99
+    .line 101
     const v0, -0xff5111
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->accent:I
 
-    .line 100
+    .line 102
     const v0, -0xb050
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->accent2:I
 
-    .line 101
+    .line 103
     const v0, -0xdd3aa2
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->go:I
 
-    .line 102
+    .line 104
     const v0, -0xa4fdf
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->amber:I
 
-    .line 103
+    .line 105
     const v0, -0x10bbbc
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->danger:I
 
-    .line 104
+    .line 106
     iput v1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->onAccent:I
 
-    .line 123
+    .line 125
     :goto_55
     return-void
 
-    .line 106
+    .line 108
     :cond_56
     const v0, -0x80401
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->bgTop:I
 
-    .line 107
+    .line 109
     const v0, -0x150c04
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->bgMid:I
 
-    .line 108
+    .line 110
     const v0, -0xd0905
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->bgBottom:I
 
-    .line 109
+    .line 111
     const v0, -0x33000001    # -1.3421772E8f
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->card:I
 
-    .line 110
+    .line 112
     iput v1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->cardHi:I
 
-    .line 111
+    .line 113
     const v0, 0x1f0b2348
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->stroke:I
 
-    .line 112
+    .line 114
     iput v2, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->text:I
 
-    .line 113
+    .line 115
     const v0, -0xb19a79
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->muted:I
 
-    .line 114
+    .line 116
     const v0, -0x7e6c52
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->hint:I
 
-    .line 115
+    .line 117
     iput v2, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->letters:I
 
-    .line 116
+    .line 118
     const v0, -0xff692f
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->accent:I
 
-    .line 117
+    .line 119
     const v0, -0x29e074
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->accent2:I
 
-    .line 118
+    .line 120
     const v0, -0xe95cb6
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->go:I
 
-    .line 119
+    .line 121
     const v0, -0x2688fa
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->amber:I
 
-    .line 120
+    .line 122
     const v0, -0x23d9da
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->danger:I
 
-    .line 121
+    .line 123
     iput v1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->onAccent:I
 
     goto :goto_55

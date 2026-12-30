@@ -8084,15 +8084,17 @@
 
     const/4 v0, 0x2
 
-    const v6, -0x29e074
+    iget-object v6, p0, Lcom/isaigu/gymapp/bodytech/DwScreen;->th:Lcom/isaigu/gymapp/bodytech/DwArt$Theme;
+
+    iget v6, v6, Lcom/isaigu/gymapp/bodytech/DwArt$Theme;->amber:I
 
     aput v6, v5, v0
 
     move v0, v1
 
     .line 1559
-    :goto_9f
-    if-ge v0, v10, :cond_d3
+    :goto_a0
+    if-ge v0, v10, :cond_d4
 
     .line 1560
     aget-object v6, v4, v0
@@ -8129,7 +8131,7 @@
     invoke-direct {v7, v1, v8, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     .line 1564
-    if-lez v0, :cond_cd
+    if-lez v0, :cond_ce
 
     const/high16 v8, 0x41000000    # 8.0f
 
@@ -8140,16 +8142,16 @@
     iput v8, v7, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
     .line 1565
-    :cond_cd
+    :cond_ce
     invoke-virtual {v3, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1559
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_9f
+    goto :goto_a0
 
     .line 1567
-    :cond_d3
+    :cond_d4
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x1

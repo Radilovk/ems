@@ -42,7 +42,7 @@
 
 .field public static final C_FIRM:I = -0xff5111
 
-.field public static final C_LIFT:I = -0x29e074
+.field public static final C_LIFT:I = -0x639401
 
 .field public static final C_MICRO:I = -0x746301
 
@@ -404,7 +404,7 @@
 
     const/16 v14, 0x8
 
-    const v15, -0x29e074
+    const v15, -0x639401
 
     const/16 v16, 0x0
 
@@ -778,7 +778,7 @@
 
     const-string v6, "\u0423\u0432\u0438\u0441\u043d\u0430\u043b\u043e \u0438\u043b\u0438 \u201e\u043f\u043b\u043e\u0441\u043a\u043e\u201c \u0441\u0435\u0434\u0430\u043b\u0438\u0449\u0435; \u0444\u043e\u0440\u043c\u0430 \u0431\u0435\u0437 \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430."
 
-    const v7, -0x29e074
+    const v7, -0x639401
 
     const/4 v8, 0x0
 

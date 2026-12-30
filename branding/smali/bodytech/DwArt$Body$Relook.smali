@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 488
+    .line 492
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 489
+    .line 493
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$Relook;->b:Lcom/isaigu/gymapp/bodytech/DwArt$Body;
 
-    .line 490
+    .line 494
     return-void
 .end method
 
@@ -42,11 +42,11 @@
     .registers 3
 
     .prologue
-    .line 494
+    .line 498
     iget-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$Relook;->b:Lcom/isaigu/gymapp/bodytech/DwArt$Body;
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/bodytech/DwArt$Body;->relook()V
 
-    .line 495
+    .line 499
     return-void
 .end method

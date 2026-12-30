@@ -49,40 +49,40 @@
     .prologue
     const/4 v1, 0x5
 
-    .line 414
+    .line 418
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 415
+    .line 419
     new-array v0, v1, [Z
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->on:[Z
 
-    .line 416
+    .line 420
     new-array v0, v1, [Z
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->locked:[Z
 
-    .line 417
+    .line 421
     new-array v0, v1, [F
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->live:[F
 
-    .line 418
+    .line 422
     new-array v0, v1, [I
 
     iput-object v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->level:[I
 
-    .line 419
+    .line 423
     const v0, -0xff5111
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->color:I
 
-    .line 423
+    .line 427
     const v0, 0x3f19999a    # 0.6f
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->speed:F
 
-    .line 426
+    .line 430
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/isaigu/gymapp/bodytech/DwArt$Body$State;->mode:I

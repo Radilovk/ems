@@ -491,3 +491,8 @@ The suit: the runner switches the burst T2 / T4 between the kind's and the pause
 - 1.1.695 (owner): the run's bottom keys are one family — «Пауза» a glass key with an amber edge, «Продължи» the same
   in green (a shade fuller: the next step while paused), «Край» the one solid key in a deep wine red (`WINE`) that sits
   on the navy; the bright red / yellow fills are gone.
+- 1.1.696 (owner, a colour review of the run screen): one cool family — navy ground, cyan the accent, violet the
+  second hue. Лифтинг's colour (`C_LIFT`) is violet 9C6BFF (was the brand magenta) — the ring, the strip, the phase
+  name; the woman's figure lavender → violet (`GAMUT_F` 9C8CFF → B07CFF; was lavender → hot pink); the background's
+  corner glow and second ribbon violet (`VIOLET`). Warm colours only as meaning: amber = attention (Пауза, no device),
+  green = go on, wine = stop; the brand magenta stays in the logo only. Edges: cards 1 dp, keys 1 dp, pills 1.5 dp.

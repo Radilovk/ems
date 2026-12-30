@@ -165,7 +165,7 @@ public final class DwModel {
 
     // colours of the kinds: the brand's cyan for the deep work, magenta for lift, violet for the pelvic floor, teal for
     // the flow, ice for the calm
-    public static final int C_WAKE = 0xFF5EC8FF, C_FIRM = 0xFF00AEEF, C_LIFT = 0xFFD61F8C, C_WAVE = 0xFF19D3C5,
+    public static final int C_WAKE = 0xFF5EC8FF, C_FIRM = 0xFF00AEEF, C_LIFT = 0xFF9C6BFF, C_WAVE = 0xFF19D3C5,
             C_PUMP = 0xFF2DD4BF, C_MICRO = 0xFF8B9CFF, C_PELVIC = 0xFFB56BFF, C_CALM = 0xFFBFE9FF;
 
     /** The kinds (index = id). Sources and what is proven / not: docs/xems-deep-wave.md. */

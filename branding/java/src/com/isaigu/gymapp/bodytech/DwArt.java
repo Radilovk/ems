@@ -62,6 +62,8 @@ final class DwArt {
     private DwArt() {}
 
     static final int NAVY = 0xFF0B2348, CYAN = 0xFF00AEEF, MAGENTA = 0xFFD61F8C;
+    /** The page's second hue (the background's glow and ribbon): a quiet violet, not the brand magenta. */
+    static final int VIOLET = 0xFF7C5CFF;
 
     static int alpha(int c, int a) {
         return (c & 0x00FFFFFF) | ((a & 0xFF) << 24);
@@ -360,14 +362,14 @@ final class DwArt {
                 c.drawBitmap(spot, null, spotDst, spotPaint);
             }
             RadialGradient glow2 = new RadialGradient(w * 0.86f, h * 0.18f, Math.max(w, h) * 0.38f,
-                    alpha(MAGENTA, glass ? 0x14 : 0x22), 0x00D61F8C, Shader.TileMode.CLAMP);
+                    alpha(VIOLET, glass ? 0x10 : 0x1A), 0x007C5CFF, Shader.TileMode.CLAMP);
             fill.setShader(glow2);
             c.drawRect(0, 0, w, h, fill);
             fill.setShader(null);
             float t = (SystemClock.uptimeMillis() % 60000L) / 60000f;
             int ra = glass ? 2 : 3;     // the ribbons quieter on obsidian
             ribbon(c, w, h, h * 0.80f, h * 0.05f, 1.3f, t, alpha(CYAN, 0x0E * ra), 2.2f);
-            ribbon(c, w, h, h * 0.86f, h * 0.04f, 1.8f, -t * 1.4f, alpha(MAGENTA, 0x0D * ra), 1.6f);
+            ribbon(c, w, h, h * 0.86f, h * 0.04f, 1.8f, -t * 1.4f, alpha(VIOLET, 0x0B * ra), 1.6f);
             ribbon(c, w, h, h * 0.90f, h * 0.03f, 2.4f, t * 2f, alpha(CYAN, 0x09 * ra), 1.2f);
             if (animate && isShown()) postInvalidateDelayed(66);
         }
@@ -402,7 +404,9 @@ final class DwArt {
      */
     static final class Body extends View {
         /** AutoViews.GAMUT_F / GAMUT_M, low end … the optimum (the colour of a zone at full work). */
-        static final int[] GAMUT_F = {0xFFC478FF, 0xFFFF3BD4};
+        // Deep Wave's own (owner, 1.1.696: the hot pink was the loudest thing on a calm blue page): soft lavender at
+        // rest → violet at full work, the same family as the page's blues
+        static final int[] GAMUT_F = {0xFF9C8CFF, 0xFFB07CFF};
         static final int[] GAMUT_M = {0xFF7D96FF, 0xFF22E3FF};
 
         /** A zone's colour on this figure at envelope lv (0 resting … 1 full), like AutoViews.bodyHeat(p ≤ 1). */

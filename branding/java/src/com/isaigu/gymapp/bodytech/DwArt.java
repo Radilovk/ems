@@ -639,7 +639,7 @@ final class DwArt {
 
         /** The glass's light under zone z (art and idx have one size): its grey shade and its sheen. */
         static void light(Fig f, int z, byte[] cov, byte[] gsh, int w, boolean glass) {
-            float s0 = glass ? SHADE_0 : 0.28f, sk = glass ? SHADE_K : 1.75f;
+            float s0 = glass ? SHADE_0 : 0.20f, sk = glass ? SHADE_K : 1.35f;
             float sf = glass ? SHEEN_FROM : 0.42f, sk2 = glass ? SHEEN_K : 0.6f;
             Rect b = f.box[z];
             if (f.art.getWidth() != w) return;
@@ -665,7 +665,9 @@ final class DwArt {
                     int c = cov[(b.top + y) * w + b.left + x] & 0xFF;
                     if (report) {
                         float l = (gsh[(b.top + y) * w + b.left + x] & 0xFF) / 255f;
-                        int g = (int) (255 * Math.min(1f, 2f * l));
+                        // 1.1.699 (owner's photo: a flat pink sticker at full work): a wider ramp, so the light half
+                        // of the muscle keeps its gradation instead of clipping to one flat colour
+                        int g = (int) (255 * Math.max(0f, Math.min(1f, 0.10f + 1.25f * l)));
                         float k2 = Math.max(0f, (2f * l - 1f) * 0.55f);
                         sh[i] = c << 24 | g << 16 | g << 8 | g;
                         sn[i] = ((int) (c * k2)) << 24 | 0xFFFFFF;
@@ -866,7 +868,8 @@ final class DwArt {
                     // the zone itself (owner, 1.1.650): the glass's own light × the colour — the hue exact, every
                     // muscle line and sheen kept — over the glass, stronger with the envelope
                     // anthracite: the zone's own shading carries the relief, so it may cover more (focus: full at the target)
-                    int k = (int) (255 * (glassLook ? 0.52f + 0.30f * lv : 0.66f + 0.34f * lv));
+                    // never the full cover: the figure's own relief shows through even at the peak (1.1.699)
+                    int k = (int) (255 * (glassLook ? 0.50f + 0.28f * lv : 0.56f + 0.30f * lv));
                     RectF zr = at(dst, s, f.box[z]);
                     if (f.shade[z] != null) {
                         paint.setColorFilter(new android.graphics.PorterDuffColorFilter(col | 0xFF000000, PorterDuff.Mode.MULTIPLY));

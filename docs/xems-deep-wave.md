@@ -501,3 +501,14 @@ The suit: the runner switches the burst T2 / T4 between the kind's and the pause
   only while the zone contracts (`GAMUT_F` 8A7BFF → E548C4, eased `lv^1.3`), so the pink means "now"; the steps'
   chosen-zone colour is the violet (`zoneColor(f, 0.35)`). Steps of importance: the phase and the working zone
   brightest, the on cards normal, an **off zone folds to one thin quiet line** («Корем · изключена», 60 %).
+
+## Precise zone outlines, the relief at full work (1.1.699)
+
+Owner's photo of the tablet: the zones were a flat pink sticker with torn edges. Two causes, both fixed:
+- **The maps** (all screens — report, card, focus board, Deep Wave, WiEMS app, XBody panel): `scripts/gen-card-art.py`
+  `tidy()` redraws every zone's outline from its core (open, close, fill holes, drop crumbs, sub-pixel edge), the
+  painting's glow no longer spills past the muscle. Then `gen-body-figures.py`, `fix-body-holes.py`,
+  `gen-deepwave-assets.py`, `gen-wiems-figures.py`, `xbody/gen-panel-body.py` were run. The band's figure (colour
+  boxes, 212 px) is not regenerated yet.
+- **The colouring** (`DwArt.Body`): the anthracite shade ramp is wider (0.10 + 1.25·l, was 2·l clipped) and the
+  colour never covers fully (≤ 86 %), so the muscle's own light shows through at the peak.

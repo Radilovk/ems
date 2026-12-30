@@ -148,6 +148,39 @@ def smooth(x, a, b):
     return t * t * (3 - 2 * t)
 
 
+def tidy(zone, w, shade, body_m):
+    """Precise outlines (owner, 1.1.699 — a photo of the tablet: the zones' edges were torn, crumbs and whiskers of
+    the painting's glow spilled past the muscle): each zone's core (w ≥ 0.5) is opened, closed, holes filled, crumbs
+    dropped, then its edge is drawn again at sub-pixel level — one smooth anti-aliased line along the muscle. The
+    light (G) of a pixel the smoothing adds comes from its nearest painted neighbour."""
+    nz = np.full(zone.shape, -1, np.int8)
+    nw = np.zeros(w.shape, np.float32)
+    for k in range(10):
+        m = (zone == k) & (w >= 0.5)
+        if m.sum() < 50:
+            continue
+        m = ndimage.binary_opening(m, iterations=2)
+        m = ndimage.binary_closing(m, iterations=3)
+        m = ndimage.binary_fill_holes(m) & body_m
+        lab, n = ndimage.label(m)
+        if not n:
+            continue
+        sizes = ndimage.sum(m, lab, range(1, n + 1))
+        m = np.isin(lab, [i + 1 for i, sz in enumerate(sizes) if sz >= max(300, sizes.max() * 0.04)])
+        soft = ndimage.gaussian_filter(m.astype(np.float32), 1.6)
+        wk = np.clip((soft - 0.25) / 0.5, 0, 1) * body_m
+        take = (wk > 0.02) & (wk > nw)
+        nz[take] = k
+        nw[take] = wk[take]
+    known = (zone >= 0) & (w >= 0.5)
+    if known.any():
+        idx = ndimage.distance_transform_edt(~known, return_distances=False, return_indices=True)
+        near = shade[idx[0], idx[1]]
+        shade = np.where(known, shade, near)
+    shade = np.where(nz >= 0, shade, 0)
+    return nz, nw, shade
+
+
 def build(rgb, al, side, layers):
     """Colour follows the painting itself. Each pixel belongs to a zone by its own hue (and height
     on the body); how much of it is muscle comes from its saturation and brightness in the art,
@@ -181,6 +214,7 @@ def build(rgb, al, side, layers):
         L = (rgb.max(-1) + rgb.min(-1)) / 2
         med = float(np.median(L[m]))
         shade[take] = np.clip(L[take] * 0.5 / max(med, 1e-3), 0, 1)
+    zone, w, shade = tidy(zone, w, shade, body_m)
     w *= al
     body = (zone < 0) & (al > 0.9) & (s < 0.2)
     body_l = float(np.median(lum[body])) if body.any() else 0.25

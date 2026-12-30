@@ -159,111 +159,77 @@ def smooth(x, a, b):
     return t * t * (3 - 2 * t)
 
 
-def taper(m: np.ndarray) -> np.ndarray:
-    """Each calf head ends in a point, as a muscle runs into its tendon (owner, 1.1.702: the heads ended in a blunt
-    flat edge): over its lowest 22 % the head narrows toward its own middle line, to nothing at its last row."""
-    lab, n = ndimage.label(m)
-    out = m.copy()
-    for i in range(1, n + 1):
-        c = lab == i
-        rows = np.nonzero(c.any(1))[0]
-        y0, y1 = rows[0], rows[-1]
-        span = max(4, int((y1 - y0) * 0.22))
-        for y in range(y1 - span, y1 + 1):
-            xs = np.nonzero(c[y])[0]
-            if not len(xs):
-                continue
-            cx, hw = (xs[0] + xs[-1]) / 2, (xs[-1] - xs[0] + 1) / 2
-            t = max(0.0, (y1 - y) / span) ** 0.75          # 1 at the start of the tip … 0 at its end
-            keep = np.abs(np.arange(c.shape[1]) - cx) <= max(0.6, hw * t)
-            out[y] &= ~c[y] | keep
-    return out
-
-
-def tidy(zone, w, shade, body_m, L, meds, loose=None):
-    """Precise outlines (owner, 1.1.699 — a photo of the tablet: the zones' edges were torn, crumbs and whiskers of
-    the painting's glow spilled past the muscle): each zone's core (w ≥ 0.5) is opened, closed, holes filled, crumbs
-    dropped, then its edge is drawn again at sub-pixel level — one smooth anti-aliased line along the muscle. The
-    light (G) of a pixel the smoothing adds comes from its nearest painted neighbour."""
-    nz = np.full(zone.shape, -1, np.int8)
-    nw = np.zeros(w.shape, np.float32)
-    for k in range(10):
-        m = (zone == k) & (w >= 0.5)
-        if m.sum() < 50:
-            continue
-        m = ndimage.binary_opening(m, iterations=2)
-        m = ndimage.binary_closing(m, iterations=3)
-        m = ndimage.binary_fill_holes(m) & body_m
-        if loose is not None and k == CALVES:
-            # the muscle's darker tail in the same hue (a calf fading to the ankle): grown from the core, so the
-            # zone tapers as painted instead of a straight cut where the paint gets dark (owner, 1.1.701)
-            rows = np.nonzero(m.any(1))[0]
-            if len(rows):
-                low = np.zeros_like(m)
-                low[rows[-1] - (rows[-1] - rows[0]) // 6:, :] = True      # only the tail: the muscle's lowest sixth on
-                grown = ndimage.binary_propagation(m, mask=m | ((loose == k) & body_m & low))
-                m = m | ndimage.binary_opening(grown & ~m, iterations=1) & grown
-                m = ndimage.binary_closing(m, iterations=1)
-        lab, n = ndimage.label(m)
-        if not n:
-            continue
-        sizes = ndimage.sum(m, lab, range(1, n + 1))
-        m = np.isin(lab, [i + 1 for i, sz in enumerate(sizes) if sz >= max(300, sizes.max() * 0.04)])
-        if k == CALVES:
-            m = taper(m)
-        soft = ndimage.gaussian_filter(m.astype(np.float32), 1.6)
-        wk = np.clip((soft - 0.25) / 0.5, 0, 1) * body_m
-        take = (wk > 0.02) & (wk > nw)
-        nz[take] = k
-        nw[take] = wk[take]
-    # the light of every zone pixel from the painting itself (a crease between two heads stays a dark line)
-    med = meds[np.clip(nz, 0, 9)]
-    raw = np.clip(L * 0.5 / np.maximum(med, 1e-3), 0, 1)
-    # the relief kept (the fine light: creases, heads, fibres), the broad dark (a tail fading to the ankle, the
-    # muscle's shadow side) lifted: the colour reaches the tip instead of sinking into black (owner, 1.1.702)
-    inside = (nz >= 0).astype(np.float32)
-    broad = ndimage.gaussian_filter(raw * inside, 9) / np.maximum(ndimage.gaussian_filter(inside, 9), 1e-3)
-    shade = np.clip(0.5 + 0.4 * (broad - 0.5) + 1.15 * (raw - broad), 0.18, 1)
-    shade = np.where(nz >= 0, shade, 0)
-    return nz, nw, shade
-
-
 def build(rgb, al, side, layers):
-    """Colour follows the painting itself. Each pixel belongs to a zone by its own hue (and height
-    on the body); how much of it is muscle comes from its saturation and brightness in the art,
-    so every edge is the painted, anti-aliased edge. Crumbs are dropped; low-saturation pixels
-    enclosed by a muscle (highlights, creases between heads) count as fully inside it."""
+    """Colour follows the painting itself (owner, 1.1.704 — "learn the muscles' anatomical shape": every morphology
+    pass bent the painted muscle). In the painting a muscle is one saturated region with a smooth, anti-aliased
+    outline; the creases between its heads and the lines between muscles are drawn INSIDE it as dark strokes of the
+    same hue. So:
+      outline  = the painted saturation (smooth, sub-pixel), on pixels connected to a hue core — nothing smoothed,
+                 opened or closed: the edge is the artist's edge;
+      zone     = the hue core nearest to the pixel (a dark stroke's hue is noise; its nearest core is not);
+      relief   = the painted lightness: creases, heads and fibres stay dark lines exactly where they are drawn.
+    Holes inside a region are filled only when small (highlights); a painted gap between muscles stays open."""
     lum = rgb @ np.array([0.3, 0.59, 0.11], np.float32)
     h, s, v = hsv(rgb)
-    px = hue_rules(rgb, al, side)                       # sat > .5, v > .3, by hue and height
     body_m = al > 0.5
-    zone = np.full(al.shape, -1, np.int8)
-    w = np.zeros(al.shape, np.float32)
-    shade = np.zeros_like(lum)
-    meds = np.ones(10, np.float32) * 0.5
     L = (rgb.max(-1) + rgb.min(-1)) / 2
-    wsat = smooth(s, 0.3, 0.62) * smooth(v, 0.3, 0.55)
+    core_px = hue_rules(rgb, al, side, 0.5, 0.42)
+    cores = np.full(al.shape, -1, np.int8)
+    meds = np.ones(10, np.float32) * 0.5
     for k in range(10):
-        m = px == k
+        m = core_px == k
         if not m.any():
             continue
         lab, n = ndimage.label(m)
         sizes = ndimage.sum(m, lab, range(1, n + 1))
         m = np.isin(lab, [i + 1 for i, sz in enumerate(sizes) if sz >= max(300, sizes.max() * 0.04)])
-        filled = ndimage.binary_fill_holes(m) & body_m
-        edge = ndimage.binary_dilation(filled, iterations=2) & body_m & (zone < 0)
-        wk = np.where(filled & ~m, 1.0, 0.0)            # enclosed highlights / creases
-        wk = np.maximum(wk, np.where(edge, wsat, 0.0))  # painted edge and body of the muscle
-        take = (wk > 0.02) & (wk > w)
-        zone[take] = k
-        w[take] = wk[take]
-        # light = the painted HSL lightness, scaled so the zone's typical lightness sits at 0.5:
-        # the card recolours with it (dark → black, 0.5 → the colour, bright → white), so every
-        # shadow, highlight and fibre of the painting stays, in the client's colour
-        med = float(np.median(L[m]))
-        meds[k] = med
-        shade[take] = np.clip(L[take] * 0.5 / max(med, 1e-3), 0, 1)
-    zone, w, shade = tidy(zone, w, shade, body_m, L, meds, hue_rules(rgb, al, side, 0.5, 0.10))
+        cores[m] = k
+        meds[k] = float(np.median(L[m & (v > 0.33)])) if (m & (v > 0.33)).any() else 0.5
+    C = rgb.max(-1) - rgb.min(-1)              # chroma: the painted muscle; the grey suit (even its tinted shadow) has ~none
+    ws = smooth(C, 0.12, 0.26) * body_m
+    # the painted body of the muscle (strong chroma) grown from the hue cores; its anti-aliased edge = 2 px around it.
+    # The neon glow the painting spills on the suit (knees, shins, forearm) is weak chroma further out: left out.
+    # bright painted muscle, or its shadow side (dark but fully saturated — the glow on the suit is never above ~0.75);
+    # the shadow's pixel noise evened by a 5×5 majority, so the dark side of a muscle keeps a clean edge too
+    bright = (C > 0.26) & (v > 0.42)
+    dark = ndimage.median_filter(((s > 0.82) & (v > 0.12) & ~bright).astype(np.uint8), 5) > 0
+    # and in the muscle's own painted hue: the painting's neon rim / glow is a shifted hue (orange-red around the pink
+    # thigh, owner 1.1.704 — "it goes out of the outline") — a pixel joins only within 22° of its nearest core's hue
+    _, (iy, ix) = ndimage.distance_transform_edt(cores < 0, return_indices=True)
+    near_k = cores[iy, ix]
+    hue_k = np.zeros(10, np.float32)
+    for k in range(10):
+        if (cores == k).any():
+            a_ = np.deg2rad(h[cores == k])
+            hue_k[k] = np.rad2deg(np.arctan2(np.sin(a_).mean(), np.cos(a_).mean())) % 360
+    dh = np.abs((h - hue_k[np.clip(near_k, 0, 9)] + 180) % 360 - 180)
+    same = dh < 22
+    cores = np.where(same, cores, -1).astype(np.int8)   # the cores too: a bright red rim is not the pink muscle
+    strong = ndimage.binary_propagation(cores >= 0, mask=((bright | dark) & same & body_m) | (cores >= 0))
+    near = ndimage.binary_dilation(strong, iterations=2)
+    region = strong | (near & (ws > 0.02) & (dh < 40))
+    ws = np.where(strong, np.maximum(ws, 0.999), ws)
+    lab, n = ndimage.label(region)                     # crumbs of a stray core
+    if n > 1:
+        sizes = ndimage.sum(region, lab, range(1, n + 1))
+        region = np.isin(lab, [i + 1 for i in range(n) if sizes[i] >= 300])
+    w = np.where(region, ws, 0.0).astype(np.float32)
+    # holes in the muscle: a highlight (bright, the painting's white shine) is inside it; a big dark hole is a painted
+    # gap between muscles and stays out
+    solid = w > 0.5
+    holes = ndimage.binary_fill_holes(solid) & ~solid & body_m
+    lab, n = ndimage.label(holes)
+    if n:
+        sizes = ndimage.sum(holes, lab, range(1, n + 1))
+        bright = ndimage.mean(L, lab, range(1, n + 1))
+        keep = [i + 1 for i in range(n) if (sizes[i] <= 250 and bright[i] >= 0.25) or (sizes[i] <= 4000 and bright[i] >= 0.5)]
+        holes = np.isin(lab, keep)
+    w[holes] = 1.0
+    region |= holes
+    _, (iy, ix) = ndimage.distance_transform_edt(cores < 0, return_indices=True)
+    zone = np.where(region, cores[iy, ix], -1).astype(np.int8)
+    med = meds[np.clip(zone, 0, 9)]
+    shade = np.where(zone >= 0, np.clip(L * 0.5 / np.maximum(med, 1e-3), 0.06, 1), 0).astype(np.float32)
     w *= al
     body = (zone < 0) & (al > 0.9) & (s < 0.2)
     body_l = float(np.median(lum[body])) if body.any() else 0.25

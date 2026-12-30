@@ -528,3 +528,10 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
 - 1.1.703 (owner: "Стъклото отпада нацяло"): one material, anthracite. `FigureLook.get()` is always CLASSIC,
   `toggle()` does nothing, `onHead()` is false (a hold on the head switches nothing); `gen-deepwave-assets.py` no
   longer writes `deepwave/*-art.webp` / `body/*-glass.webp` (removed; `apply-exercise-assets.py` expects 8 + 8).
+- 1.1.704 (owner: the zones went outside the muscles, asymmetric, the abs' midline merged; "the multicolour painting
+  is ready-made — use it"): `gen-card-art.py build()` takes each zone straight from the painting, with no morphology
+  (`tidy` / `taper` removed). Outline = the painted chroma (bright: C > 0.26 & v > 0.42; the shadow side: s > 0.82,
+  5×5 majority), grown from the hue cores; the edge = the painted anti-aliasing (2 px). A pixel joins only in its
+  muscle's own hue (±22° of the nearest core): the painting's orange-red neon rim and glow stay out. Holes: a bright
+  highlight is filled, a dark painted gap between muscles stays open. Light = the painted lightness, unlifted, so
+  every crease (the linea alba, the heads) is the painted dark line. The deltoid is not touched.

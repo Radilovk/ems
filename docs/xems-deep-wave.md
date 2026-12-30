@@ -496,3 +496,8 @@ The suit: the runner switches the burst T2 / T4 between the kind's and the pause
   name; the woman's figure lavender → violet (`GAMUT_F` 9C8CFF → B07CFF; was lavender → hot pink); the background's
   corner glow and second ribbon violet (`VIOLET`). Warm colours only as meaning: amber = attention (Пауза, no device),
   green = go on, wine = stop; the brand magenta stays in the logo only. Edges: cards 1 dp, keys 1 dp, pills 1.5 dp.
+- 1.1.697 (owner: "we want balance and good perception, not calm"): colour with a role. **+** is the action (solid
+  cyan, white), **−** the glass key beside it. The woman's figure is a quiet violet at rest and turns a rich magenta
+  only while the zone contracts (`GAMUT_F` 8A7BFF → E548C4, eased `lv^1.3`), so the pink means "now"; the steps'
+  chosen-zone colour is the violet (`zoneColor(f, 0.35)`). Steps of importance: the phase and the working zone
+  brightest, the on cards normal, an **off zone folds to one thin quiet line** («Корем · изключена», 60 %).

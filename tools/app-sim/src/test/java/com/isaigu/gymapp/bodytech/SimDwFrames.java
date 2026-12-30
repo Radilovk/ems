@@ -74,6 +74,19 @@ public class SimDwFrames {
         s.updateRun();
         Ui.real(400);
         Ui.shotPx(SimDeepWave.top(), "dwf-legs-run", 1920, 1200);
+        // the legs contracting (the figure's work colour), running
+        for (int z = 0; z < DwModel.ZONES; z++) s.run.live[z] = DwModel.zoneFactor(DwModel.LIFT, z, s.run.zoneOn, 4.0, true);
+        for (int z = 0; z < DwModel.ZONES; z++) s.run.twitch[z] = 0f;
+        s.run.phaseStart = s.run.elapsed - 4.0;
+        s.updateRun();
+        Ui.real(400);
+        Ui.shotPx(SimDeepWave.top(), "dwf-legs-work", 1920, 1200);
+        for (int z = 0; z < DwModel.ZONES; z++) s.run.live[z] = 0f;
+        for (int z = 0; z < DwModel.ZONES; z++) s.run.twitch[z] = DwModel.pauseFactor(DwModel.LIFT, z, s.run.zoneOn, 14.0, true) * 0.5f;
+        s.run.phaseStart = s.run.elapsed - 14.0;
+        s.updateRun();
+        Ui.real(400);
+        Ui.shotPx(SimDeepWave.top(), "dwf-legs-rest", 1920, 1200);
         // the 2nd impulse off: «▶ Старт втори импулс», the graph back to cyan only
         s.impCard.performClick();                                  // on: the card itself does nothing
         System.out.println("SIM imp card tap while on → still on: " + s.run.pauseMassage);

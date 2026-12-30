@@ -406,13 +406,16 @@ final class DwArt {
         /** AutoViews.GAMUT_F / GAMUT_M, low end … the optimum (the colour of a zone at full work). */
         // Deep Wave's own (owner, 1.1.696: the hot pink was the loudest thing on a calm blue page): soft lavender at
         // rest → violet at full work, the same family as the page's blues
-        static final int[] GAMUT_F = {0xFF9C8CFF, 0xFFB07CFF};
+        // 1.1.697 (owner: balance, not calm): colour as the signal of work — a quiet violet at rest, a rich magenta
+        // only while the zone contracts, so the pink means "now" and is never wallpaper
+        static final int[] GAMUT_F = {0xFF8A7BFF, 0xFFE548C4};
         static final int[] GAMUT_M = {0xFF7D96FF, 0xFF22E3FF};
 
         /** A zone's colour on this figure at envelope lv (0 resting … 1 full), like AutoViews.bodyHeat(p ≤ 1). */
         static int zoneColor(boolean female, float lv) {
             int[] g = female ? GAMUT_F : GAMUT_M;
-            return mix(g[0], g[1], 0.35f + 0.65f * Math.max(0f, Math.min(1f, lv)));
+            float x = Math.max(0f, Math.min(1f, lv));
+            return mix(g[0], g[1], (float) Math.pow(x, 1.3));
         }
 
         static final class State {
@@ -1014,7 +1017,7 @@ final class DwArt {
                 c.drawRoundRect(r, ph / 2, ph / 2, pill);
                 pill.setStyle(Paint.Style.STROKE);
                 pill.setStrokeWidth(1.2f * dens);
-                pill.setColor(st.locked[z] ? th.hint : alpha(zoneColor(female, 1f), 0xCC));
+                pill.setColor(st.locked[z] ? th.hint : alpha(zoneColor(female, 0.35f), 0xCC));
                 c.drawRoundRect(r, ph / 2, ph / 2, pill);
                 txt.setColor(st.locked[z] ? th.hint : th.text);
                 c.drawText(s, x, y + 4.5f * dens, txt);

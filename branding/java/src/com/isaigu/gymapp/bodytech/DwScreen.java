@@ -1109,7 +1109,7 @@ public final class DwScreen {
 
     /** The client's zone colour, as on the figures and the focus board: a woman's magenta pink, a man's cyan. */
     int zoneCol() {
-        return DwArt.Body.zoneColor(female, 1f);
+        return DwArt.Body.zoneColor(female, 0.35f);     // the chosen-zone colour of the steps: violet, not the work's magenta
     }
 
     View zoneToggle(int z) {
@@ -1591,11 +1591,12 @@ rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
         // calm keys (owner, 1.1.694: solid cyan / magenta were loud): a glass key with a thin cyan edge; + a shade
         // stronger than −, both in the page's one accent
         int c = DwArt.CYAN;
-        TextView b = XemsUi.text(a, s, 24, dir > 0 ? th.text : DwArt.mix(c, th.text, 0.35f), false);
+        // 1.1.697: + is the action (solid cyan, white), − the glass key beside it
+        TextView b = XemsUi.text(a, s, 24, dir > 0 ? 0xFFFFFFFF : DwArt.mix(c, th.text, 0.35f), dir > 0);
         b.setGravity(Gravity.CENTER);
         b.setIncludeFontPadding(false);
-        b.setBackground(XemsUi.ripple(XemsUi.rounded(DwArt.alpha(c, dir > 0 ? 0x2E : 0x14), dp(14),
-                DwArt.alpha(c, dir > 0 ? 0x80 : 0x4D), dp(1)), th.text, dp(14)));
+        b.setBackground(XemsUi.ripple(dir > 0 ? XemsUi.rounded(c, dp(14), 0, 0)
+                : XemsUi.rounded(DwArt.alpha(c, 0x14), dp(14), DwArt.alpha(c, 0x59), dp(1)), 0xFFFFFFFF, dp(14)));
         XemsUi.repeatOnHold(b, new Step(this, z), dir);
         return b;
     }
@@ -1668,8 +1669,11 @@ rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
             if (shownOn[z] != (on ? 1 : 0)) {
                 // an off zone folds to one line (tap → on); the on ones share the height
                 shownOn[z] = on ? 1 : 0;
-                zoneMinus[z].setVisibility(on ? View.VISIBLE : View.INVISIBLE);
-                zonePlus[z].setVisibility(on ? View.VISIBLE : View.INVISIBLE);
+                // an off zone folds to one thin, quiet line (the least important thing on the page)
+                zoneMinus[z].setVisibility(on ? View.VISIBLE : View.GONE);
+                zonePlus[z].setVisibility(on ? View.VISIBLE : View.GONE);
+                tvLevel[z].setVisibility(on ? View.VISIBLE : View.GONE);
+                zoneSub[z].setText(on ? DwModel.ZONE[z] : DwModel.ZONE[z] + "  ·  " + (can ? "изключена" : "няма канал"));
                 meter[z].setVisibility(on ? View.VISIBLE : View.GONE);
                 LinearLayout.LayoutParams zl = (LinearLayout.LayoutParams) zoneCard[z].getLayoutParams();
                 zl.height = -2;
@@ -1681,7 +1685,7 @@ rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
             tvLevel[z].setText(on ? run.level[z] + "%" : (can ? "изключена" : "няма канал"));
             tvLevel[z].setTextSize(on ? (compactZ ? 24 : 28) : 13);
             tvLevel[z].setTextColor(on ? th.text : DwArt.alpha(th.text, 0x99));
-            zoneCard[z].setAlpha(on ? 1f : (can ? 0.75f : 0.4f));
+            zoneCard[z].setAlpha(on ? 1f : (can ? 0.6f : 0.35f));
             zoneCard[z].setBackground(on && run.live[z] > 0.05f
                     ? XemsUi.rounded(DwArt.alpha(k.color, (int) (0x14 + 0x30 * run.live[z])), dp(18),
                     DwArt.alpha(k.color, 0x99), dp(1))

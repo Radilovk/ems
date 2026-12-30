@@ -561,3 +561,7 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
   suit it covers (the man's adductors, the deltoid) — so both are the same solid colour with their own relief.
   `female_mask.png`: the inner thigh (adductors) added to the front-thigh zone, from the owner's painted figure,
   medial of the quadriceps down to ~70 % of the thigh, kept off the suit's dark band. Band 5.9.53 / 79.
+- 1.1.710 (owner's corrected outlines, drawn over our renders): front thigh — the innermost strip by the groin
+  is no muscle zone on either figure; man's back — the innermost hamstring piece and the strip under the glutes
+  left out. Applied as cuts to `<sex>_mask.png` (the owner's pictures fitted to the views by their silhouette).
+  The art is unchanged. Band 5.9.54 / 80.

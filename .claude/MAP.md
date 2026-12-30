@@ -1303,7 +1303,7 @@ build:Ln = called at line n of build-apk.sh (sort by n = pipeline order); [VAR] 
   - L13 ## What is shown (`wearable/DayCore`, pure Java, no AI)
   - L31 ## The easing (`DayCore.adapt`, `wearable/DayAdapt`)
 
-`docs/xems-deep-wave.md` (564L)
+`docs/xems-deep-wave.md` (568L)
   - L1 # Deep Wave — passive Aussie-current procedures on the bodytech suit
   - L12 ## Files
   - L22 ## The suit's limits (they shape the design)

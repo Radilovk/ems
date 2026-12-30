@@ -569,3 +569,6 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
   (both figures, front) and the man's back from the glutes down (hamstrings, calves) are pasted into
   `<sex>.png` — the drawing itself, its grooves and shapes, fitted to the views by the silhouette — and
   `<sex>_mask.png` there takes their coloured areas as the zones. Band 5.9.55 / 81.
+- 1.1.712: the woman's hips — the light pink spots the pasted drawing left just outside the thigh zone (and
+  the light rim at its outer edge) painted over with the suit's grey around them in `female.png`; outline
+  unchanged. Band 5.9.56 / 82.

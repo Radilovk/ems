@@ -148,7 +148,7 @@ def smooth(x, a, b):
     return t * t * (3 - 2 * t)
 
 
-def tidy(zone, w, shade, body_m):
+def tidy(zone, w, shade, body_m, L, meds):
     """Precise outlines (owner, 1.1.699 — a photo of the tablet: the zones' edges were torn, crumbs and whiskers of
     the painting's glow spilled past the muscle): each zone's core (w ≥ 0.5) is opened, closed, holes filled, crumbs
     dropped, then its edge is drawn again at sub-pixel level — one smooth anti-aliased line along the muscle. The
@@ -172,12 +172,9 @@ def tidy(zone, w, shade, body_m):
         take = (wk > 0.02) & (wk > nw)
         nz[take] = k
         nw[take] = wk[take]
-    known = (zone >= 0) & (w >= 0.5)
-    if known.any():
-        idx = ndimage.distance_transform_edt(~known, return_distances=False, return_indices=True)
-        near = shade[idx[0], idx[1]]
-        shade = np.where(known, shade, near)
-    shade = np.where(nz >= 0, shade, 0)
+    # the light of every zone pixel from the painting itself (a crease between two heads stays a dark line)
+    med = meds[np.clip(nz, 0, 9)]
+    shade = np.where(nz >= 0, np.clip(L * 0.5 / np.maximum(med, 1e-3), 0, 1), 0)
     return nz, nw, shade
 
 
@@ -193,6 +190,8 @@ def build(rgb, al, side, layers):
     zone = np.full(al.shape, -1, np.int8)
     w = np.zeros(al.shape, np.float32)
     shade = np.zeros_like(lum)
+    meds = np.ones(10, np.float32) * 0.5
+    L = (rgb.max(-1) + rgb.min(-1)) / 2
     wsat = smooth(s, 0.3, 0.62) * smooth(v, 0.3, 0.55)
     for k in range(10):
         m = px == k
@@ -211,16 +210,18 @@ def build(rgb, al, side, layers):
         # light = the painted HSL lightness, scaled so the zone's typical lightness sits at 0.5:
         # the card recolours with it (dark → black, 0.5 → the colour, bright → white), so every
         # shadow, highlight and fibre of the painting stays, in the client's colour
-        L = (rgb.max(-1) + rgb.min(-1)) / 2
         med = float(np.median(L[m]))
+        meds[k] = med
         shade[take] = np.clip(L[take] * 0.5 / max(med, 1e-3), 0, 1)
-    zone, w, shade = tidy(zone, w, shade, body_m)
+    zone, w, shade = tidy(zone, w, shade, body_m, L, meds)
     w *= al
     body = (zone < 0) & (al > 0.9) & (s < 0.2)
     body_l = float(np.median(lum[body])) if body.any() else 0.25
     # neutral art: grey body as painted; coloured glow left on the skin loses its colour
     tinted = smooth(s, 0.12, 0.35)
-    base = lum * (1 - tinted) + rgb.min(-1) * 1.15 * tinted
+    # the coloured glow on the skin loses its colour; never below the body's darker grey (1.1.700 — a saturated
+    # painted edge's darkest channel is ~0: it drew a black rim around every muscle that the colour did not meet)
+    base = lum * (1 - tinted) + np.maximum(rgb.min(-1) * 1.15, 0.72 * body_l) * tinted
     zgrey = body_l * (0.55 + 0.75 * shade)
     grey = base * (1 - w) + zgrey * w
     tint = np.array([0.97, 0.99, 1.06], np.float32)

@@ -512,3 +512,7 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
   boxes, 212 px) is not regenerated yet.
 - **The colouring** (`DwArt.Body`): the anthracite shade ramp is wider (0.10 + 1.25·l, was 2·l clipped) and the
   colour never covers fully (≤ 86 %), so the muscle's own light shows through at the peak.
+- 1.1.700 (owner's zoom: the colour did not meet the muscle's edge, a black rim and a pink seam between heads):
+  the black rim was the generator's own — the painted edge's darkest channel (~0) stood for the skin's grey;
+  now the glow on the skin is never below 0.72 × the body's grey, and the light of every zone pixel comes from the
+  painting itself (a crease between two heads stays a dark line, no left-over texture).

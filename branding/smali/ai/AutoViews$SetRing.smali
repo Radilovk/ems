@@ -69,112 +69,112 @@
 
     const/4 v2, 0x1
 
-    .line 113
+    .line 118
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 97
+    .line 102
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->track:Landroid/graphics/Paint;
 
-    .line 98
+    .line 103
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->arc:Landroid/graphics/Paint;
 
-    .line 99
+    .line 104
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->glow:Landroid/graphics/Paint;
 
-    .line 100
+    .line 105
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->scrim:Landroid/graphics/Paint;
 
-    .line 101
+    .line 106
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->big:Landroid/graphics/Paint;
 
-    .line 102
+    .line 107
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->box:Landroid/graphics/RectF;
 
-    .line 103
+    .line 108
     new-instance v0, Landroid/graphics/Matrix;
 
     invoke-direct {v0}, Landroid/graphics/Matrix;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->rot:Landroid/graphics/Matrix;
 
-    .line 108
+    .line 113
     iput v3, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->mode:I
 
-    .line 114
+    .line 119
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->track:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 115
+    .line 120
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->arc:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 116
+    .line 121
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->arc:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 117
+    .line 122
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->glow:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 118
+    .line 123
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->glow:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 119
+    .line 124
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->big:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 120
+    .line 125
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->big:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setFakeBoldText(Z)V
 
-    .line 121
+    .line 126
     invoke-direct {p0, v3}, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->colors(I)V
 
-    .line 122
+    .line 127
     return-void
 .end method
 
@@ -182,56 +182,56 @@
     .registers 5
 
     .prologue
-    .line 151
+    .line 156
     packed-switch p1, :pswitch_data_3e
 
-    .line 169
+    .line 174
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->colA:I
 
-    .line 170
+    .line 175
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->MUTED:I
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->colB:I
 
-    .line 173
+    .line 178
     :goto_b
     return-void
 
-    .line 153
+    .line 158
     :pswitch_c
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->ORANGE:I
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->colA:I
 
-    .line 154
+    .line 159
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->DANGER:I
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->colB:I
 
     goto :goto_b
 
-    .line 157
+    .line 162
     :pswitch_15
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->GO_TEXT:I
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->colA:I
 
-    .line 158
+    .line 163
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->GO:I
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->colB:I
 
     goto :goto_b
 
-    .line 161
+    .line 166
     :pswitch_1e
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->AMBER:I
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->colA:I
 
-    .line 162
+    .line 167
     sget v0, Lcom/isaigu/gymapp/widget/XemsUi;->AMBER:I
 
     sget v1, Lcom/isaigu/gymapp/widget/XemsUi;->ORANGE:I
@@ -246,7 +246,7 @@
 
     goto :goto_b
 
-    .line 165
+    .line 170
     :pswitch_2f
     sget-object v0, Lcom/isaigu/gymapp/ai/AutoViews;->HEAT_COL:[I
 
@@ -256,7 +256,7 @@
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->colA:I
 
-    .line 166
+    .line 171
     sget-object v0, Lcom/isaigu/gymapp/ai/AutoViews;->HEAT_COL:[I
 
     const/4 v1, 0x0
@@ -267,7 +267,7 @@
 
     goto :goto_b
 
-    .line 151
+    .line 156
     :pswitch_data_3e
     .packed-switch 0x0
         :pswitch_c
@@ -281,10 +281,10 @@
     .registers 9
 
     .prologue
-    .line 177
+    .line 182
     iget v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->progress:F
 
-    .line 178
+    .line 183
     iget v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->rate:F
 
     const/4 v2, 0x0
@@ -293,7 +293,7 @@
 
     if-lez v1, :cond_24
 
-    .line 179
+    .line 184
     const-wide/16 v2, 0x2bc
 
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
@@ -308,7 +308,7 @@
 
     move-result-wide v2
 
-    .line 180
+    .line 185
     const/high16 v1, 0x3f800000    # 1.0f
 
     iget v4, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->rate:F
@@ -327,7 +327,7 @@
 
     move-result v0
 
-    .line 182
+    .line 187
     :cond_24
     iget v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->shown:F
 
@@ -335,14 +335,14 @@
 
     if-gez v1, :cond_2c
 
-    .line 183
+    .line 188
     iget v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->shown:F
 
-    .line 185
+    .line 190
     :cond_2c
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->shown:F
 
-    .line 186
+    .line 191
     return v0
 .end method
 
@@ -352,24 +352,24 @@
     .registers 21
 
     .prologue
-    .line 191
+    .line 196
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->getWidth()I
 
     move-result v8
 
-    .line 192
+    .line 197
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->getHeight()I
 
     move-result v9
 
-    .line 193
+    .line 198
     invoke-static {v8, v9}, Ljava/lang/Math;->min(II)I
 
     move-result v2
 
     int-to-float v10, v2
 
-    .line 194
+    .line 199
     const/high16 v2, 0x40a00000    # 5.0f
 
     move-object/from16 v0, p0
@@ -386,12 +386,12 @@
 
     move-result v11
 
-    .line 195
+    .line 200
     const v2, 0x3f99999a    # 1.2f
 
     mul-float/2addr v2, v11
 
-    .line 196
+    .line 201
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->box:Landroid/graphics/RectF;
@@ -438,14 +438,14 @@
 
     invoke-virtual {v3, v4, v5, v6, v2}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 197
+    .line 202
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->track:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v11}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 198
+    .line 203
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->track:Landroid/graphics/Paint;
@@ -460,7 +460,7 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 199
+    .line 204
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->box:Landroid/graphics/RectF;
@@ -473,19 +473,19 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/graphics/Canvas;->drawOval(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 200
+    .line 205
     invoke-direct/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->now()F
 
     move-result v12
 
-    .line 201
+    .line 206
     const v2, 0x3a83126f    # 0.001f
 
     cmpl-float v2, v12, v2
 
     if-lez v2, :cond_147
 
-    .line 202
+    .line 207
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->box:Landroid/graphics/RectF;
@@ -498,7 +498,7 @@
 
     div-float/2addr v2, v3
 
-    .line 205
+    .line 210
     const v3, 0x3fa66666    # 1.3f
 
     mul-float/2addr v3, v11
@@ -519,7 +519,7 @@
 
     double-to-float v3, v2
 
-    .line 206
+    .line 211
     const v2, 0x3f7fbe77    # 0.999f
 
     cmpl-float v2, v12, v2
@@ -530,13 +530,13 @@
 
     move v4, v2
 
-    .line 207
+    .line 212
     :goto_95
     if-eqz v4, :cond_1da
 
     const/high16 v5, 0x43b40000    # 360.0f
 
-    .line 208
+    .line 213
     :goto_99
     const/high16 v2, 0x3f800000    # 1.0f
 
@@ -554,7 +554,7 @@
 
     move-result v6
 
-    .line 209
+    .line 214
     const v2, 0x3f7fbe77    # 0.999f
 
     const/high16 v7, 0x3f800000    # 1.0f
@@ -571,10 +571,10 @@
 
     move-result v7
 
-    .line 210
+    .line 215
     if-eqz v4, :cond_1e0
 
-    .line 211
+    .line 216
     new-instance v2, Landroid/graphics/SweepGradient;
 
     int-to-float v6, v8
@@ -625,7 +625,7 @@
 
     invoke-direct {v2, v6, v7, v13, v14}, Landroid/graphics/SweepGradient;-><init>(FF[I[F)V
 
-    .line 214
+    .line 219
     :goto_e1
     move-object/from16 v0, p0
 
@@ -654,28 +654,28 @@
 
     invoke-virtual {v6, v3, v7, v13}, Landroid/graphics/Matrix;->setRotate(FFF)V
 
-    .line 215
+    .line 220
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->rot:Landroid/graphics/Matrix;
 
     invoke-virtual {v2, v3}, Landroid/graphics/SweepGradient;->setLocalMatrix(Landroid/graphics/Matrix;)V
 
-    .line 216
+    .line 221
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->arc:Landroid/graphics/Paint;
 
     invoke-virtual {v3, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 217
+    .line 222
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->glow:Landroid/graphics/Paint;
 
     invoke-virtual {v3, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 218
+    .line 223
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->glow:Landroid/graphics/Paint;
@@ -686,7 +686,7 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 219
+    .line 224
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->glow:Landroid/graphics/Paint;
@@ -700,17 +700,17 @@
     :goto_121
     invoke-virtual {v3, v2}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 220
+    .line 225
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->arc:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v11}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 221
+    .line 226
     if-eqz v4, :cond_243
 
-    .line 222
+    .line 227
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->box:Landroid/graphics/RectF;
@@ -723,7 +723,7 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/graphics/Canvas;->drawOval(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 223
+    .line 228
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->box:Landroid/graphics/RectF;
@@ -736,7 +736,7 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/graphics/Canvas;->drawOval(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 229
+    .line 234
     :cond_147
     :goto_147
     move-object/from16 v0, p0
@@ -745,7 +745,7 @@
 
     if-lez v2, :cond_1b4
 
-    .line 230
+    .line 235
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->scrim:Landroid/graphics/Paint;
@@ -760,7 +760,7 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 231
+    .line 236
     int-to-float v2, v8
 
     const/high16 v3, 0x40000000    # 2.0f
@@ -791,7 +791,7 @@
 
     invoke-virtual {v0, v2, v3, v4, v5}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 232
+    .line 237
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->big:Landroid/graphics/Paint;
@@ -800,7 +800,7 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 233
+    .line 238
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->big:Landroid/graphics/Paint;
@@ -811,7 +811,7 @@
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 234
+    .line 239
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->big:Landroid/graphics/Paint;
@@ -820,7 +820,7 @@
 
     move-result-object v2
 
-    .line 235
+    .line 240
     move-object/from16 v0, p0
 
     iget v3, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->count:I
@@ -861,7 +861,7 @@
 
     invoke-virtual {v0, v3, v4, v2, v5}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 237
+    .line 242
     :cond_1b4
     move-object/from16 v0, p0
 
@@ -895,14 +895,14 @@
 
     if-gez v2, :cond_1d5
 
-    .line 238
+    .line 243
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->postInvalidateOnAnimation()V
 
-    .line 240
+    .line 245
     :cond_1d5
     return-void
 
-    .line 206
+    .line 211
     :cond_1d6
     const/4 v2, 0x0
 
@@ -910,7 +910,7 @@
 
     goto/16 :goto_95
 
-    .line 207
+    .line 212
     :cond_1da
     const/high16 v2, 0x43b40000    # 360.0f
 
@@ -918,7 +918,7 @@
 
     goto/16 :goto_99
 
-    .line 212
+    .line 217
     :cond_1e0
     new-instance v2, Landroid/graphics/SweepGradient;
 
@@ -996,7 +996,7 @@
 
     const v18, 0x3f7f7cee    # 0.998f
 
-    .line 213
+    .line 218
     move/from16 v0, v18
 
     invoke-static {v0, v6}, Ljava/lang/Math;->min(FF)F
@@ -1021,13 +1021,13 @@
 
     goto/16 :goto_e1
 
-    .line 219
+    .line 224
     :cond_23f
     const/16 v2, 0x28
 
     goto/16 :goto_121
 
-    .line 225
+    .line 230
     :cond_243
     move-object/from16 v0, p0
 
@@ -1045,7 +1045,7 @@
 
     invoke-virtual/range {v2 .. v7}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
 
-    .line 226
+    .line 231
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->box:Landroid/graphics/RectF;
@@ -1064,7 +1064,7 @@
 
     goto/16 :goto_147
 
-    .line 211
+    .line 216
     nop
 
     :array_266
@@ -1079,12 +1079,12 @@
     .registers 5
 
     .prologue
-    .line 125
+    .line 130
     const/4 v0, 0x0
 
     invoke-virtual {p0, p1, p2, p3, v0}, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->set(FIIF)V
 
-    .line 126
+    .line 131
     return-void
 .end method
 
@@ -1094,7 +1094,7 @@
     .prologue
     const/4 v5, 0x0
 
-    .line 134
+    .line 139
     const/high16 v0, 0x3f800000    # 1.0f
 
     invoke-static {v0, p1}, Ljava/lang/Math;->min(FF)F
@@ -1105,12 +1105,12 @@
 
     move-result v0
 
-    .line 135
+    .line 140
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v2
 
-    .line 136
+    .line 141
     iget v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->mode:I
 
     if-ne p2, v1, :cond_1d
@@ -1125,42 +1125,42 @@
 
     if-gez v1, :cond_1f
 
-    .line 137
+    .line 142
     :cond_1d
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->shown:F
 
-    .line 139
+    .line 144
     :cond_1f
     iget v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->mode:I
 
     if-eq p2, v1, :cond_26
 
-    .line 140
+    .line 145
     invoke-direct {p0, p2}, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->colors(I)V
 
-    .line 142
+    .line 147
     :cond_26
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->progress:F
 
-    .line 143
+    .line 148
     invoke-static {v5, p4}, Ljava/lang/Math;->max(FF)F
 
     move-result v0
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->rate:F
 
-    .line 144
+    .line 149
     iput-wide v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->setMs:J
 
-    .line 145
+    .line 150
     iput p2, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->mode:I
 
-    .line 146
+    .line 151
     iput p3, p0, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->count:I
 
-    .line 147
+    .line 152
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AutoViews$SetRing;->invalidate()V
 
-    .line 148
+    .line 153
     return-void
 .end method

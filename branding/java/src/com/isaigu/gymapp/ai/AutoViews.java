@@ -71,8 +71,13 @@ public final class AutoViews {
 
     /** How strongly a zone shows at progress p: faint at the start, full at the target (smoothstep). */
     static float bodyFill(double p) {
+        // a resting zone takes no colour at all (owner, 1.1.716: the faint 12 % film made the resting muscle read as a
+        // hollow, a missing piece): the figure stays one even material until the zone starts to work
         double x = Math.max(0, Math.min(1, p));
-        return (float) (0.12 + 0.88 * x * x * (3 - 2 * x));
+        if (x <= 0.02) {
+            return 0f;
+        }
+        return (float) (0.2 + 0.8 * x * x * (3 - 2 * x));
     }
 
     static float dp(View v, float d) {

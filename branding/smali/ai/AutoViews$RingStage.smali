@@ -25,16 +25,16 @@
     .registers 4
 
     .prologue
-    .line 255
+    .line 260
     invoke-direct {p0, p1}, Landroid/view/ViewGroup;-><init>(Landroid/content/Context;)V
 
-    .line 256
+    .line 261
     iput p2, p0, Lcom/isaigu/gymapp/ai/AutoViews$RingStage;->figInset:F
 
-    .line 257
+    .line 262
     iput p3, p0, Lcom/isaigu/gymapp/ai/AutoViews$RingStage;->maxPx:I
 
-    .line 258
+    .line 263
     return-void
 .end method
 
@@ -52,17 +52,17 @@
 
     const/4 v3, 0x0
 
-    .line 276
+    .line 281
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AutoViews$RingStage;->getChildCount()I
 
     move-result v0
 
-    .line 277
+    .line 282
     add-int/lit8 v0, v0, -0x1
 
     if-ne p1, v0, :cond_18
 
-    .line 278
+    .line 283
     new-array v0, v7, [I
 
     aput v3, v0, v3
@@ -73,15 +73,15 @@
 
     aput p2, v0, v6
 
-    .line 286
+    .line 291
     :goto_17
     return-object v0
 
-    .line 280
+    .line 285
     :cond_18
     if-nez p1, :cond_3d
 
-    .line 281
+    .line 286
     int-to-float v0, p2
 
     iget v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$RingStage;->figInset:F
@@ -92,7 +92,7 @@
 
     move-result v1
 
-    .line 282
+    .line 287
     new-array v0, v7, [I
 
     aput v1, v0, v3
@@ -121,7 +121,7 @@
 
     goto :goto_17
 
-    .line 285
+    .line 290
     :cond_3d
     int-to-float v0, p2
 
@@ -137,7 +137,7 @@
 
     move-result v1
 
-    .line 286
+    .line 291
     new-array v0, v7, [I
 
     aput v1, v0, v3
@@ -173,7 +173,7 @@
     .registers 15
 
     .prologue
-    .line 291
+    .line 296
     sub-int v0, p4, p2
 
     sub-int v1, p5, p3
@@ -182,7 +182,7 @@
 
     move-result v1
 
-    .line 292
+    .line 297
     const/4 v0, 0x0
 
     :goto_9
@@ -192,12 +192,12 @@
 
     if-ge v0, v2, :cond_31
 
-    .line 293
+    .line 298
     invoke-direct {p0, v0, v1}, Lcom/isaigu/gymapp/ai/AutoViews$RingStage;->box(II)[I
 
     move-result-object v2
 
-    .line 294
+    .line 299
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/ai/AutoViews$RingStage;->getChildAt(I)Landroid/view/View;
 
     move-result-object v3
@@ -232,12 +232,12 @@
 
     invoke-virtual {v3, v4, v5, v6, v2}, Landroid/view/View;->layout(IIII)V
 
-    .line 292
+    .line 297
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_9
 
-    .line 296
+    .line 301
     :cond_31
     return-void
 .end method
@@ -250,7 +250,7 @@
 
     const/4 v2, 0x0
 
-    .line 262
+    .line 267
     invoke-static {p1}, Landroid/view/View$MeasureSpec;->getMode(I)I
 
     move-result v0
@@ -259,7 +259,7 @@
 
     iget v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$RingStage;->maxPx:I
 
-    .line 263
+    .line 268
     :goto_b
     invoke-static {p2}, Landroid/view/View$MeasureSpec;->getMode(I)I
 
@@ -269,7 +269,7 @@
 
     iget v1, p0, Lcom/isaigu/gymapp/ai/AutoViews$RingStage;->maxPx:I
 
-    .line 264
+    .line 269
     :goto_13
     iget v3, p0, Lcom/isaigu/gymapp/ai/AutoViews$RingStage;->maxPx:I
 
@@ -287,7 +287,7 @@
 
     move v0, v2
 
-    .line 265
+    .line 270
     :goto_22
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AutoViews$RingStage;->getChildCount()I
 
@@ -295,17 +295,17 @@
 
     if-ge v0, v2, :cond_4e
 
-    .line 266
+    .line 271
     invoke-virtual {p0, v0}, Lcom/isaigu/gymapp/ai/AutoViews$RingStage;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 267
+    .line 272
     invoke-direct {p0, v0, v1}, Lcom/isaigu/gymapp/ai/AutoViews$RingStage;->box(II)[I
 
     move-result-object v3
 
-    .line 268
+    .line 273
     const/4 v4, 0x2
 
     aget v4, v3, v4
@@ -318,20 +318,20 @@
 
     aget v3, v3, v5
 
-    .line 269
+    .line 274
     invoke-static {v3, v6}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
 
     move-result v3
 
-    .line 268
+    .line 273
     invoke-virtual {v2, v4, v3}, Landroid/view/View;->measure(II)V
 
-    .line 265
+    .line 270
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_22
 
-    .line 262
+    .line 267
     :cond_44
     invoke-static {p1}, Landroid/view/View$MeasureSpec;->getSize(I)I
 
@@ -339,7 +339,7 @@
 
     goto :goto_b
 
-    .line 263
+    .line 268
     :cond_49
     invoke-static {p2}, Landroid/view/View$MeasureSpec;->getSize(I)I
 
@@ -347,10 +347,10 @@
 
     goto :goto_13
 
-    .line 271
+    .line 276
     :cond_4e
     invoke-virtual {p0, v1, v1}, Lcom/isaigu/gymapp/ai/AutoViews$RingStage;->setMeasuredDimension(II)V
 
-    .line 272
+    .line 277
     return-void
 .end method

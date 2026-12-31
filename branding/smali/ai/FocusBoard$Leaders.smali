@@ -41,108 +41,108 @@
 
     const/4 v1, 0x1
 
-    .line 2701
+    .line 2717
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 2692
+    .line 2708
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->line:Landroid/graphics/Paint;
 
-    .line 2693
+    .line 2709
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->halo:Landroid/graphics/Paint;
 
-    .line 2694
+    .line 2710
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->dot:Landroid/graphics/Paint;
 
-    .line 2695
+    .line 2711
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->path:Landroid/graphics/Path;
 
-    .line 2696
+    .line 2712
     new-array v0, v2, [I
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->me:[I
 
-    .line 2697
+    .line 2713
     new-array v0, v2, [I
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->at:[I
 
-    .line 2698
+    .line 2714
     new-array v0, v2, [F
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->pt:[F
 
-    .line 2702
+    .line 2718
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->line:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 2703
+    .line 2719
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->line:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 2704
+    .line 2720
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->line:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 2705
+    .line 2721
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->halo:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 2706
+    .line 2722
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->halo:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 2707
+    .line 2723
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->halo:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 
-    .line 2708
+    .line 2724
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->dot:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 2709
+    .line 2725
     invoke-virtual {p0, v3}, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->setClickable(Z)V
 
-    .line 2710
+    .line 2726
     invoke-virtual {p0, v3}, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->setFocusable(Z)V
 
-    .line 2711
+    .line 2727
     return-void
 .end method
 
@@ -152,13 +152,13 @@
     .registers 30
 
     .prologue
-    .line 2715
+    .line 2731
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->body:Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$3300()Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;
 
     move-result-object v14
 
-    .line 2716
+    .line 2732
     if-eqz v14, :cond_c
 
     invoke-virtual {v14}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->getWidth()I
@@ -167,12 +167,12 @@
 
     if-gtz v4, :cond_d
 
-    .line 2777
+    .line 2793
     :cond_c
     :goto_c
     return-void
 
-    .line 2719
+    .line 2735
     :cond_d
     move-object/from16 v0, p0
 
@@ -182,14 +182,14 @@
 
     invoke-virtual {v0, v4}, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->getLocationInWindow([I)V
 
-    .line 2720
+    .line 2736
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->at:[I
 
     invoke-virtual {v14, v4}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->getLocationInWindow([I)V
 
-    .line 2721
+    .line 2737
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->at:[I
@@ -210,7 +210,7 @@
 
     int-to-float v15, v4
 
-    .line 2722
+    .line 2738
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->at:[I
@@ -233,7 +233,7 @@
 
     move/from16 v16, v0
 
-    .line 2723
+    .line 2739
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->getContext()Landroid/content/Context;
 
     move-result-object v4
@@ -248,10 +248,10 @@
 
     move/from16 v17, v0
 
-    .line 2724
+    .line 2740
     const/4 v10, 0x0
 
-    .line 2725
+    .line 2741
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->getContext()Landroid/content/Context;
 
     move-result-object v4
@@ -264,7 +264,7 @@
 
     int-to-float v7, v4
 
-    .line 2726
+    .line 2742
     const/4 v4, 0x0
 
     move v13, v4
@@ -274,7 +274,7 @@
 
     if-ge v13, v4, :cond_2b1
 
-    .line 2727
+    .line 2743
     if-nez v13, :cond_9b
 
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->LEFT:[I
@@ -282,7 +282,7 @@
 
     move-result-object v4
 
-    .line 2728
+    .line 2744
     :goto_64
     array-length v0, v4
 
@@ -299,7 +299,7 @@
 
     aget v5, v4, v12
 
-    .line 2729
+    .line 2745
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->chips:[Lcom/isaigu/gymapp/ai/FocusBoard$Chip;
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$3400()[Lcom/isaigu/gymapp/ai/FocusBoard$Chip;
 
@@ -307,7 +307,7 @@
 
     aget-object v19, v6, v5
 
-    .line 2730
+    .line 2746
     if-eqz v19, :cond_2b8
 
     move-object/from16 v0, v19
@@ -334,7 +334,7 @@
 
     iget-object v6, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->pt:[F
 
-    .line 2731
+    .line 2747
     invoke-virtual {v14, v13, v5, v13, v6}, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;->anchor(III[F)Z
 
     move-result v5
@@ -343,7 +343,7 @@
 
     move v5, v10
 
-    .line 2728
+    .line 2744
     :goto_96
     add-int/lit8 v6, v12, 0x1
 
@@ -353,7 +353,7 @@
 
     goto :goto_69
 
-    .line 2727
+    .line 2743
     :cond_9b
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->RIGHT:[I
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$3700()[I
@@ -362,7 +362,7 @@
 
     goto :goto_64
 
-    .line 2734
+    .line 2750
     :cond_a0
     move-object/from16 v0, v19
 
@@ -374,7 +374,7 @@
 
     invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->getLocationInWindow([I)V
 
-    .line 2735
+    .line 2751
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->at:[I
@@ -411,7 +411,7 @@
 
     add-float v20, v5, v6
 
-    .line 2736
+    .line 2752
     if-nez v13, :cond_263
 
     move-object/from16 v0, p0
@@ -446,20 +446,20 @@
 
     move v11, v5
 
-    .line 2737
+    .line 2753
     :goto_e5
     if-nez v13, :cond_276
 
     add-float v5, v11, v17
 
-    .line 2738
+    .line 2754
     :goto_e9
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->builtPortrait:Z
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2100()Z
 
     move-result v21
 
-    .line 2739
+    .line 2755
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->pt:[F
@@ -470,7 +470,7 @@
 
     add-float v22, v15, v6
 
-    .line 2740
+    .line 2756
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->pt:[F
@@ -481,12 +481,12 @@
 
     add-float v23, v16, v6
 
-    .line 2741
+    .line 2757
     move-object/from16 v0, v19
 
     iget v8, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Chip;->tint:I
 
-    .line 2742
+    .line 2758
     move-object/from16 v0, v19
 
     iget-boolean v6, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Chip;->off:Z
@@ -495,7 +495,7 @@
 
     const/16 v6, 0x30
 
-    .line 2743
+    .line 2759
     :goto_10b
     move-object/from16 v0, p0
 
@@ -503,7 +503,7 @@
 
     invoke-virtual {v9}, Landroid/graphics/Path;->reset()V
 
-    .line 2744
+    .line 2760
     move-object/from16 v0, p0
 
     iget-object v9, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->path:Landroid/graphics/Path;
@@ -512,7 +512,7 @@
 
     invoke-virtual {v9, v11, v0}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 2745
+    .line 2761
     move-object/from16 v0, p0
 
     iget-object v9, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->path:Landroid/graphics/Path;
@@ -521,7 +521,7 @@
 
     invoke-virtual {v9, v5, v0}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 2746
+    .line 2762
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->path:Landroid/graphics/Path;
@@ -532,10 +532,10 @@
 
     invoke-virtual {v5, v0, v1}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 2747
+    .line 2763
     if-nez v21, :cond_18a
 
-    .line 2748
+    .line 2764
     move-object/from16 v0, p0
 
     iget-object v9, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->halo:Landroid/graphics/Paint;
@@ -553,7 +553,7 @@
 
     invoke-virtual {v9, v5}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 2749
+    .line 2765
     move-object/from16 v0, p0
 
     iget-object v9, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->halo:Landroid/graphics/Paint;
@@ -573,7 +573,7 @@
 
     invoke-virtual {v9, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 2750
+    .line 2766
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->path:Landroid/graphics/Path;
@@ -586,7 +586,7 @@
 
     invoke-virtual {v0, v5, v9}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 2751
+    .line 2767
     move-object/from16 v0, p0
 
     iget-object v9, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->line:Landroid/graphics/Paint;
@@ -604,7 +604,7 @@
     :goto_16f
     invoke-virtual {v9, v5}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 2752
+    .line 2768
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->line:Landroid/graphics/Paint;
@@ -615,7 +615,7 @@
 
     invoke-virtual {v5, v9}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 2753
+    .line 2769
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->path:Landroid/graphics/Path;
@@ -628,7 +628,7 @@
 
     invoke-virtual {v0, v5, v9}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 2755
+    .line 2771
     :cond_18a
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->getContext()Landroid/content/Context;
 
@@ -651,7 +651,7 @@
 
     move/from16 v24, v0
 
-    .line 2756
+    .line 2772
     move-object/from16 v0, p0
 
     iget-object v9, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->dot:Landroid/graphics/Paint;
@@ -671,7 +671,7 @@
 
     invoke-virtual {v9, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 2757
+    .line 2773
     const v5, 0x40066666    # 2.1f
 
     mul-float v5, v5, v24
@@ -688,7 +688,7 @@
 
     invoke-virtual {v0, v1, v2, v5, v9}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 2758
+    .line 2774
     move-object/from16 v0, p0
 
     iget-object v0, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->dot:Landroid/graphics/Paint;
@@ -721,7 +721,7 @@
 
     invoke-virtual {v0, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 2759
+    .line 2775
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->dot:Landroid/graphics/Paint;
@@ -736,7 +736,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v5}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 2760
+    .line 2776
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->dot:Landroid/graphics/Paint;
@@ -747,10 +747,10 @@
 
     invoke-virtual {v5, v6}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 2761
+    .line 2777
     if-nez v21, :cond_20b
 
-    .line 2762
+    .line 2778
     const v5, 0x3fe66666    # 1.8f
 
     mul-float/2addr v5, v7
@@ -765,7 +765,7 @@
 
     invoke-virtual {v0, v11, v1, v5, v6}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 2764
+    .line 2780
     :cond_20b
     move-object/from16 v0, v19
 
@@ -779,7 +779,7 @@
 
     if-nez v5, :cond_2b8
 
-    .line 2766
+    .line 2782
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v10
@@ -794,7 +794,7 @@
 
     div-double v10, v10, v20
 
-    .line 2767
+    .line 2783
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->halo:Landroid/graphics/Paint;
@@ -805,7 +805,7 @@
 
     invoke-virtual {v5, v6}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 2768
+    .line 2784
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->halo:Landroid/graphics/Paint;
@@ -828,7 +828,7 @@
 
     invoke-virtual {v5, v6}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 2769
+    .line 2785
     const v5, 0x400ccccd    # 2.2f
 
     const v6, 0x4019999a    # 2.4f
@@ -853,12 +853,12 @@
 
     invoke-virtual {v0, v1, v2, v5, v6}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 2770
+    .line 2786
     const/4 v5, 0x1
 
     goto/16 :goto_96
 
-    .line 2736
+    .line 2752
     :cond_263
     move-object/from16 v0, p0
 
@@ -884,13 +884,13 @@
 
     goto/16 :goto_e5
 
-    .line 2737
+    .line 2753
     :cond_276
     sub-float v5, v11, v17
 
     goto/16 :goto_e9
 
-    .line 2742
+    .line 2758
     :cond_27a
     move-object/from16 v0, v19
 
@@ -907,13 +907,13 @@
 
     goto/16 :goto_10b
 
-    .line 2748
+    .line 2764
     :cond_288
     const/high16 v5, 0x40600000    # 3.5f
 
     goto/16 :goto_13d
 
-    .line 2749
+    .line 2765
     :cond_28c
     move-object/from16 v0, v19
 
@@ -933,22 +933,22 @@
     :cond_29a
     move v5, v7
 
-    .line 2751
+    .line 2767
     goto/16 :goto_16f
 
-    .line 2755
+    .line 2771
     :cond_29d
     const/high16 v5, 0x40600000    # 3.5f
 
     goto/16 :goto_196
 
-    .line 2756
+    .line 2772
     :cond_2a1
     const/16 v5, 0x50
 
     goto/16 :goto_1a9
 
-    .line 2758
+    .line 2774
     :cond_2a5
     const/4 v5, -0x1
 
@@ -959,7 +959,7 @@
 
     goto/16 :goto_1d7
 
-    .line 2726
+    .line 2742
     :cond_2ac
     add-int/lit8 v4, v13, 0x1
 
@@ -967,11 +967,11 @@
 
     goto/16 :goto_5b
 
-    .line 2774
+    .line 2790
     :cond_2b1
     if-eqz v10, :cond_c
 
-    .line 2775
+    .line 2791
     invoke-virtual/range {p0 .. p0}, Lcom/isaigu/gymapp/ai/FocusBoard$Leaders;->postInvalidateOnAnimation()V
 
     goto/16 :goto_c

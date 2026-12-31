@@ -125,7 +125,7 @@
     .registers 12
 
     .prologue
-    .line 74
+    .line 76
     const-wide/16 v0, 0x0
 
     const-wide/high16 v2, 0x3ff0000000000000L    # 1.0
@@ -138,10 +138,24 @@
 
     move-result-wide v0
 
-    .line 75
-    const-wide v2, 0x3fbeb851eb851eb8L    # 0.12
+    .line 77
+    const-wide v2, 0x3f947ae147ae147bL    # 0.02
 
-    const-wide v4, 0x3fec28f5c28f5c29L    # 0.88
+    cmpg-double v2, v0, v2
+
+    if-gtz v2, :cond_17
+
+    .line 78
+    const/4 v0, 0x0
+
+    .line 80
+    :goto_16
+    return v0
+
+    :cond_17
+    const-wide v2, 0x3fc999999999999aL    # 0.2
+
+    const-wide v4, 0x3fe999999999999aL    # 0.8
 
     mul-double/2addr v4, v0
 
@@ -161,7 +175,7 @@
 
     double-to-float v0, v0
 
-    return v0
+    goto :goto_16
 .end method
 
 .method public static bodyHeat(ZD)I
@@ -282,7 +296,7 @@
     .registers 3
 
     .prologue
-    .line 79
+    .line 84
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0

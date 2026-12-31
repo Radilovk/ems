@@ -1383,12 +1383,13 @@ rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
             all.setGravity(Gravity.CENTER_VERTICAL);
             all.setPadding(dp(8), dp(6), dp(8), dp(6));
             all.setBackground(XemsUi.rounded(th.card, dp(18), th.stroke, dp(1)));
-            all.addView(stepBtn("−", -1, -1), new LinearLayout.LayoutParams(dp(56), dp(48)));
-            TextView al = XemsUi.text(a, "Всички зони", 16, th.text, true);
+            // the run's most used control (owner, 1.1.716: important keys must stand out) — larger keys
+            all.addView(stepBtn("−", -1, -1), new LinearLayout.LayoutParams(dp(68), dp(58)));
+            TextView al = XemsUi.text(a, "Всички зони", 18, th.text, true);
             al.setGravity(Gravity.CENTER);
             all.addView(al, new LinearLayout.LayoutParams(0, -2, 1f));
-            all.addView(stepBtn("+", -1, 1), new LinearLayout.LayoutParams(dp(56), dp(48)));
-            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(dp(320), -2);
+            all.addView(stepBtn("+", -1, 1), new LinearLayout.LayoutParams(dp(68), dp(58)));
+            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(dp(340), -2);
             alp.topMargin = dp(18);
             alp.gravity = Gravity.CENTER_HORIZONTAL;
             mid.addView(all, alp);
@@ -2058,13 +2059,15 @@ rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
                 g = XemsUi.rounded(th.dark ? WINE : 0xFFB3343F, dp(28), 0, 0);
                 break;
             case B_PAUSE:
-                g = glass(th.amber, 0x14, 0x99);
-                fg = DwArt.mix(th.amber, th.text, 0.25f);
+                // the run's main key (owner, 1.1.716 — the glass keys were washed out, nothing stood out): solid
+                // amber, a dark word; ■ Край the deep wine beside it, ⏭ the ghost
+                g = XemsUi.rounded(th.amber, dp(28), 0, 0);
+                fg = 0xFF10161E;
                 break;
             case B_RESUME:
-                // the next step while paused: the same glass, a shade fuller
-                g = glass(th.go, 0x26, 0xCC);
-                fg = DwArt.mix(th.go, th.text, 0.2f);
+                // the next step while paused: solid green, a dark word
+                g = XemsUi.rounded(th.go, dp(28), 0, 0);
+                fg = 0xFF10161E;
                 break;
             default:
                 g = XemsUi.rounded(0x00000000, dp(28), th.stroke, dp(1.5f));

@@ -1591,15 +1591,31 @@ public final class FocusBoard {
     /** Round − and + (hold = repeat, faster the longer), the one size of the panel. */
     private static LinearLayout stepper(Context c, int what) {
         LinearLayout row = XemsUi.horizontal(c);
-        row.addView(key(c, "−", what, -1));
+        // the strength keys are the second most used on the board (owner, 1.1.716: everything looked one wash):
+        // tonal in the channel's colour, + a shade fuller; the impulse keys below stay plain and quieter
+        int tint = what == INT1 ? XemsUi.ACCENT : XemsUi.AMBER;
+        row.addView(strengthKey(c, "−", what, -1, tint));
         View gap = new View(c);
         row.addView(gap, new LinearLayout.LayoutParams(XemsUi.dp(c, 22), 1));
-        row.addView(key(c, "+", what, +1));
+        row.addView(strengthKey(c, "+", what, +1, tint));
         return row;
     }
 
+    /** A strength − / +: a tinted disc with a clear edge and the glyph in the channel's colour. */
+    private static TextView strengthKey(Context c, String glyph, int what, int dir, int tint) {
+        TextView k = XemsUi.iconButton(c, glyph, XemsUi.SURFACE, XemsUi.mix(tint, XemsUi.TEXT, 0.15f), KEY);
+        GradientDrawable g = new GradientDrawable();
+        g.setShape(GradientDrawable.OVAL);
+        g.setColor(XemsUi.alpha(tint, dir > 0 ? 0x3A : 0x22));
+        g.setStroke(XemsUi.dp(c, 1.5f), XemsUi.alpha(tint, dir > 0 ? 0xD0 : 0x90));
+        k.setBackgroundDrawable(XemsUi.ripple(g, tint, XemsUi.dp(c, KEY)));
+        XemsUi.repeatOnHold(k, new Step(what), dir);
+        return k;
+    }
+
     private static TextView key(Context c, String glyph, int what, int dir) {
-        TextView k = XemsUi.iconButton(c, glyph, XemsUi.SURFACE, XemsUi.TEXT, KEY);
+        // impulse time / Hz: set once per program — plain and a step quieter than the strength keys (1.1.716)
+        TextView k = XemsUi.iconButton(c, glyph, XemsUi.SURFACE, XemsUi.mix(XemsUi.TEXT, XemsUi.MUTED, 0.45f), KEY);
         XemsUi.repeatOnHold(k, new Step(what), dir);
         return k;
     }
@@ -1842,13 +1858,13 @@ public final class FocusBoard {
                 shownStart = st;
                 boolean on = (st & 1) == 1;
                 int col = on ? XemsUi.PAUSE : XemsUi.GO;   // ❚❚ its own colour: accent = impulse 1, amber = 2 (1.1.523)
-                // glass keys in the colour of their meaning (owner, 1.1.698 — the family of Deep Wave's keys): a faint
-                // fill and a clear edge, ▶ a shade fuller (the next step); the icon and the word in the colour
+                // the board's main key (owner, 1.1.716 — the glass keys of 1.1.698 looked washed out on the tablet, the
+                // main key did not stand out): solid in the colour of its meaning, a dark icon and word; ■ stays the
+                // deep wine beside it, ∿ the glass key
                 GradientDrawable g = new GradientDrawable();
-                g.setColor(XemsUi.alpha(col, on ? 0x16 : 0x26));
+                g.setColor(col);
                 g.setCornerRadius(r);
-                g.setStroke(XemsUi.dp(c, 1.5f), XemsUi.alpha(col, on ? 0x99 : 0xCC));
-                int fg = XemsUi.mix(col, XemsUi.TEXT, on ? 0.25f : 0.2f);
+                int fg = 0xFF10161E;
                 startKey.setBackgroundDrawable(XemsUi.ripple(g, fg, r));
                 startIcon.setImageDrawable(new XemsIcon(on ? XemsIcon.PAUSE : XemsIcon.PLAY, fg));
                 startLabel.setTextColor(fg);

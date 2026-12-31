@@ -246,3 +246,11 @@ longer looks oversharp or pixelated on the tablet.
 and the word in the colour; ▶ a shade fuller — the next step); ∿ on = the same amber glass (was a solid amber glow);
 ■ is the one solid key, a deep wine red (8E2A38 dark / B3343F light). The bright gradients are gone. Sim:
 `tools/app-sim/.../sim/SimFocusKeys.java`.
+
+## Key priority and the resting figure (owner, 1.1.716)
+"Everything one wash — the main keys don't stand out." Three tiers by how often a key is used: **solid** = the
+overall strength + (accent; − its tinted partner, 2 dp edge) and ▶ Старт / ❚❚ Пауза (green / amber, dark icon and
+word); ■ stays the deep wine solid; **tinted** = the strength −/+ of Интензитет 1/2 in the channel's colour (+ fuller);
+**plain, quieter** = impulse time / Hz and the timer. Deep Wave the same: ▶ Продължи / ❚❚ Пауза solid, «Всички зони»
+larger keys. A resting zone takes no colour (the 12 % film read as a hollow); `gen-card-art.py` lifts the resting
+muscle a touch over the suit and stretches the light both sides of the muscle's mid tone.

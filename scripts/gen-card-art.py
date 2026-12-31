@@ -189,14 +189,20 @@ def build(rgb, al, zone, cov):
             med_g[k] = med_p[k]
     zi = np.clip(zone, 0, 12)
     med = med_p[zi] * painted + med_g[zi] * (1 - painted)
-    shade = np.where(zone >= 0, np.clip(L * 0.5 / np.maximum(med, 1e-3), 0.06, 1), 0).astype(np.float32)
+    # the light over the muscle's own mid tone, both sides of it stretched to the full range (1.1.716 — the owner's
+    # figures: their deep shade and bright gloss kept; a plain ratio squeezed the gloss into a flat top)
+    lo = L * 0.5 / np.maximum(med, 1e-3)
+    hi = 0.5 + 0.5 * (L - med) / np.maximum(1 - med, 1e-3)
+    shade = np.where(zone >= 0, np.clip(np.where(L < med, lo, hi), 0.06, 1), 0).astype(np.float32)
     body = (w < 0.05) & (al > 0.9) & (s < 0.2)
     body_l = float(np.median(lum[body])) if body.any() else 0.25
     # neutral art: grey body as painted; coloured glow left on the skin loses its colour; never below the body's
     # darker grey (1.1.700 — a saturated painted edge's darkest channel is ~0: a black rim around every muscle)
     tinted = smooth(s, 0.12, 0.35)
     base = lum * (1 - tinted) + np.maximum(rgb.min(-1) * 1.15, 0.72 * body_l) * tinted
-    zgrey = body_l * (0.55 + 0.75 * shade)
+    # the resting muscle a touch lighter than the suit around it, its relief clear (1.1.716 — darker than the suit it
+    # read as a hollow, a missing piece)
+    zgrey = body_l * (0.62 + 1.05 * shade)
     grey = base * (1 - w) + zgrey * w
     # isolated near-black specks of the painting's noise take their neighbours' grey
     med5 = ndimage.median_filter(grey, 9)

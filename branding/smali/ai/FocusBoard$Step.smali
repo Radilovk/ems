@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 2146
+    .line 2162
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2147
+    .line 2163
     iput p1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Step;->what:I
 
-    .line 2148
+    .line 2164
     return-void
 .end method
 
@@ -42,11 +42,11 @@
     .registers 3
 
     .prologue
-    .line 2152
+    .line 2168
     iget v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Step;->what:I
 
     invoke-static {v0, p1}, Lcom/isaigu/gymapp/ai/FocusBoard;->step(II)V
 
-    .line 2153
+    .line 2169
     return-void
 .end method

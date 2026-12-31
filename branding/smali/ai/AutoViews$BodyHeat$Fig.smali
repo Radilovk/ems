@@ -51,10 +51,10 @@
     .registers 2
 
     .prologue
-    .line 403
+    .line 408
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 420
+    .line 425
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat$Fig;->artKey:I

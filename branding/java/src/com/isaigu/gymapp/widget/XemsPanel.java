@@ -160,14 +160,16 @@ public final class XemsPanel {
         col.addView(next, weighted(gap));
 
         FrameLayout plus = tall(c);
-        plus.addView(icon(c, XemsIcon.PLUS, XemsUi.TEXT, null), centered(c, 0.5f));
-        style(plus, XemsUi.SURFACE, false);
+        // the overall strength: the most used keys of the training (owner, 1.1.716 — must stand out at a glance):
+        // + solid accent, − the same accent as a tinted key
+        plus.addView(icon(c, XemsIcon.PLUS, XemsUi.ON_ACCENT, null), centered(c, 0.5f));
+        style(plus, XemsUi.ACCENT, true);
         plus.setOnClickListener(new Delegate(panelRoot, ID_ADD));
         col.addView(plus, weighted(gap));
 
         FrameLayout minus = tall(c);
-        minus.addView(icon(c, XemsIcon.MINUS, XemsUi.TEXT, null), centered(c, 0.5f));
-        style(minus, XemsUi.SURFACE, false);
+        minus.addView(icon(c, XemsIcon.MINUS, XemsUi.mix(XemsUi.ACCENT, XemsUi.TEXT, 0.2f), null), centered(c, 0.5f));
+        tinted(minus, XemsUi.ACCENT);
         minus.setOnClickListener(new Delegate(panelRoot, ID_MINUS));
         col.addView(minus, weighted(gap));
 
@@ -302,6 +304,15 @@ public final class XemsPanel {
         Drawable bg = XemsUi.ripple(g, solid ? XemsUi.ON_ACCENT : XemsUi.TEXT, r);
         v.setBackground(bg);
         v.setElevation(XemsUi.dp(c, solid ? 4 : 1));
+    }
+
+    /** A tinted key: a faint fill and a clear edge in {@code tint} (the partner of a solid key). */
+    private static void tinted(View v, int tint) {
+        Context c = v.getContext();
+        float r = XemsUi.dp(c, 16);
+        GradientDrawable g = XemsUi.rounded(XemsUi.alpha(tint, 0x24), r, XemsUi.alpha(tint, 0xB0), XemsUi.dp(c, 2));
+        v.setBackground(XemsUi.ripple(g, tint, r));
+        v.setElevation(XemsUi.dp(c, 1));
     }
 
     /** FrameLayout whose height equals its width. */

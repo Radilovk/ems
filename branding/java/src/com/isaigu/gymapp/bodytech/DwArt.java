@@ -408,7 +408,8 @@ final class DwArt {
         // rest → violet at full work, the same family as the page's blues
         // 1.1.697 (owner: balance, not calm): colour as the signal of work — a quiet violet at rest, a rich magenta
         // only while the zone contracts, so the pink means "now" and is never wallpaper
-        static final int[] GAMUT_F = {0xFF8A7BFF, 0xFFE548C4};
+        // 1.1.719: the top a step toward magenta-violet (the pink sat candy-like on the violet page)
+        static final int[] GAMUT_F = {0xFF8A7BFF, 0xFFD64AD6};
         static final int[] GAMUT_M = {0xFF7D96FF, 0xFF22E3FF};
 
         /** A zone's colour on this figure at envelope lv (0 resting … 1 full), like AutoViews.bodyHeat(p ≤ 1). */
@@ -674,8 +675,10 @@ final class DwArt {
                         float l = (gsh[(b.top + y) * w + b.left + x] & 0xFF) / 255f;
                         // 1.1.699 (owner's photo: a flat pink sticker at full work): a wider ramp, so the light half
                         // of the muscle keeps its gradation instead of clipping to one flat colour
-                        int g = (int) (255 * Math.max(0f, Math.min(1f, 0.10f + 1.25f * l)));
-                        float k2 = Math.max(0f, (2f * l - 1f) * 0.55f);
+                        // 1.1.719 (owner: matte satin as the black model, no wet gloss): ×0.30 … 1 up to mid, then a
+                        // broad faint sheen (≤ 26 %)
+                        int g = (int) (255 * Math.min(1f, 0.30f + 1.40f * Math.min(l, 0.5f)));
+                        float k2 = l > 0.5f ? 0.26f * (float) Math.pow((l - 0.5f) / 0.5f, 1.4) : 0f;
                         sh[i] = c << 24 | g << 16 | g << 8 | g;
                         sn[i] = ((int) (c * k2)) << 24 | 0xFFFFFF;
                         continue;

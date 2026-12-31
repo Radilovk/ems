@@ -732,16 +732,13 @@ public final class AutoViews {
             int r = (c >> 16) & 0xFF;
             int g = (c >> 8) & 0xFF;
             int b = c & 0xFF;
-            if (l < 0.5f) {
-                r = (int) (r * 2 * l);
-                g = (int) (g * 2 * l);
-                b = (int) (b * 2 * l);
-            } else {
-                float k2 = (2 * l - 1) * 0.55f;
-                r = (int) (r + (255 - r) * k2);
-                g = (int) (g + (255 - g) * k2);
-                b = (int) (b + (255 - b) * k2);
-            }
+            // matte satin, as the black model (owner, 1.1.719 — the wet gloss looked painted on): the colour deepens
+            // softly toward the shade (×0.30 at the darkest), full at mid, a broad faint sheen on the light (≤ 26 %)
+            float k = 0.30f + 1.40f * Math.min(l, 0.5f);
+            float w = l > 0.5f ? 0.26f * (float) Math.pow((l - 0.5f) / 0.5f, 1.4) : 0f;
+            r = (int) (r * k * (1 - w) + 255 * w);
+            g = (int) (g * k * (1 - w) + 255 * w);
+            b = (int) (b * k * (1 - w) + 255 * w);
             return (alpha << 24) | (r << 16) | (g << 8) | b;
         }
 

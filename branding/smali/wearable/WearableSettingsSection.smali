@@ -430,7 +430,7 @@
 
     move-result v0
 
-    const/16 v5, 0x57
+    const/16 v5, 0x58
 
     if-lt v0, v5, :cond_1b4
 

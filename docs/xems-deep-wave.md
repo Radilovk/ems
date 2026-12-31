@@ -589,3 +589,8 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
   drawing as the coloured one, its alpha; man 3555×2000 with alpha), registered by the silhouette box; zones still
   from the coloured figure. `gen-card-art.py` takes the source's alpha when it has one, and a figure without colour
   is kept as drawn (no muscle re-grey): one even material, a zone shows only while it works. Band 5.9.61 / 87.
+- 1.1.719 (owner, a designer's pass): one recolour everywhere — matte satin as the black model: colour ×(0.30 +
+  1.40·min(l, 0.5)), then a broad faint sheen ≤ 26 % ((l − 0.5)/0.5)^1.4 (AutoViews, DwArt, report, card, WiEMS
+  BodyFig, band gen-body). `gen-card-art.py`: the zone light stretched to its own 99.5th percentile, a soft inner
+  shadow ≈ 2.5 px along the zone's edge; the plain model levelled (median 0.17, p99 0.40), its gloss over 0.30 held
+  to 70 %, tinted blue-black. Deep Wave's woman a step toward magenta-violet (D64AD6). Band 5.9.62 / 88.

@@ -192,8 +192,18 @@ def build(rgb, al, zone, cov):
     # the light over the muscle's own mid tone, both sides of it stretched to the full range (1.1.716 — the owner's
     # figures: their deep shade and bright gloss kept; a plain ratio squeezed the gloss into a flat top)
     lo = L * 0.5 / np.maximum(med, 1e-3)
-    hi = 0.5 + 0.5 * (L - med) / np.maximum(1 - med, 1e-3)
+    # the top: the zone's own brightest gloss (its 99.5th percentile) reaches 1 — a dark model's glints are white
+    # again on the colour (1.1.719 — the black model's highlights sit far under 1: the colour lost its shine)
+    top = np.ones(13, np.float32)
+    for k in np.unique(zone[zone >= 0]):
+        m = (zone == k) & (w > 0.5)
+        if m.sum() > 50:
+            top[k] = max(float(np.percentile(L[m], 99.5)), float(med[m].mean()) + 0.05)
+    hi = 0.5 + 0.5 * (L - med) / np.maximum(top[zi] - med, 1e-3)
     shade = np.where(zone >= 0, np.clip(np.where(L < med, lo, hi), 0.06, 1), 0).astype(np.float32)
+    # a soft inner shadow along the zone's edge (≈ 2.5 px): the colour sits in the body, not on it (1.1.719)
+    inside = ndimage.distance_transform_edt(zone >= 0)
+    shade = shade * (0.72 + 0.28 * np.clip(inside / 2.5, 0, 1)).astype(np.float32)
     body = (w < 0.05) & (al > 0.9) & (s < 0.2)
     body_l = float(np.median(lum[body])) if body.any() else 0.25
     # neutral art: grey body as painted; coloured glow left on the skin loses its colour; never below the body's
@@ -211,7 +221,17 @@ def build(rgb, al, zone, cov):
         # a plain model without colour (the owner's black figure, 1.1.718): the art is the drawing itself, one even
         # material — the zones show only when they work
         grey = lum
-    tint = np.array([0.97, 0.99, 1.06], np.float32)
+        # one level for both figures (1.1.719 — the man came brighter and glossier than the woman): the body's median
+        # to 0.17, its 99th percentile to 0.40; above 0.30 the gloss is held back to 70 % — at rest no glint outshines
+        # a working zone
+        inb = al > 0.9
+        md, p99 = float(np.median(lum[inb])), float(np.percentile(lum[inb], 99))
+        g2 = np.where(lum < md, lum * 0.17 / max(md, 1e-3), 0.17 + (lum - md) * 0.23 / max(p99 - md, 1e-3))
+        grey = np.where(g2 > 0.30, 0.30 + (g2 - 0.30) * 0.7, g2)
+        # blue-black, not grey (the page is navy): the shadows cool, the light a cold silver
+        tint = np.array([0.90, 0.97, 1.16], np.float32)
+    else:
+        tint = np.array([0.97, 0.99, 1.06], np.float32)
     art = np.clip(grey[..., None] * tint[None, None, :], 0, 1)
     art_rgba = np.dstack([art, al])
     zmap = np.zeros(al.shape + (3,), np.uint8)

@@ -585,3 +585,7 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
   scaled to 1392 px tall on the 1536×1404 canvas, blurred before the shrink; `<sex>_mask.png` = its coloured
   areas, each piece named by the old zone it lands on (old view fitted onto the new one by their boxes).
   Band 5.9.59 / 85.
+- 1.1.718 (owner's plain black models): the art is the owner's homogeneous black figure (woman 1792×2240, the same
+  drawing as the coloured one, its alpha; man 3555×2000 with alpha), registered by the silhouette box; zones still
+  from the coloured figure. `gen-card-art.py` takes the source's alpha when it has one, and a figure without colour
+  is kept as drawn (no muscle re-grey): one even material, a zone shows only while it works. Band 5.9.61 / 87.

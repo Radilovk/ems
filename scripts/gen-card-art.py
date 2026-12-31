@@ -207,6 +207,10 @@ def build(rgb, al, zone, cov):
     # isolated near-black specks of the painting's noise take their neighbours' grey
     med5 = ndimage.median_filter(grey, 9)
     grey = np.where((grey < 0.6 * med5) & (al > 0.5), med5, grey)
+    if float((painted > 0.6).mean()) < 0.002:
+        # a plain model without colour (the owner's black figure, 1.1.718): the art is the drawing itself, one even
+        # material — the zones show only when they work
+        grey = lum
     tint = np.array([0.97, 0.99, 1.06], np.float32)
     art = np.clip(grey[..., None] * tint[None, None, :], 0, 1)
     art_rgba = np.dstack([art, al])
@@ -236,10 +240,16 @@ def crop(a: np.ndarray, box):
 
 def figures(sex: str):
     """(side, art, zone map) of both views of one figure — the report, the card and the band use these."""
-    src = Image.open(SRC / f"{sex}.png").convert("RGB")
+    img = Image.open(SRC / f"{sex}.png")
+    src = img.convert("RGB")
     size = (WIDTH, round(src.height * WIDTH / src.width))
     rgb = np.asarray(src.resize(size, Image.LANCZOS)).astype(np.float32) / 255
-    al = silhouette(rgb)
+    if img.mode == "RGBA":
+        # the owner's own alpha (1.1.718 — the black model: its darkest hair and creases are not background)
+        al = np.asarray(img.getchannel("A").resize(size, Image.LANCZOS)).astype(np.float32) / 255
+        rgb = rgb * (al[..., None] > 0)
+    else:
+        al = silhouette(rgb)
     boxes = views(al)
     mask = Image.open(SRC / f"{sex}_mask.png").convert("RGB")
     k = mask.width / WIDTH        # the views' boxes on the mask's own canvas

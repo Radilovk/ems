@@ -577,3 +577,6 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
   shrink (no aliasing); `<sex>_mask.png` = its coloured areas (hairline seams between muscles kept inside),
   each piece labelled by the zone it mostly lay on before. `scaled()` coverage = the zones together (the seam
   where two zones touch no longer drawn as a dotted grey line). Band 5.9.57 / 83.
+- 1.1.714: `mask_zones` no longer closes each zone (that rule was for the old hand-drawn masks' fibre strokes; on
+  the owner's solid areas it joined the two pectorals over the sternum's gap) and the seams are not filled when
+  the mask is made. Band 5.9.58 / 84.

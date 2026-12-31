@@ -129,7 +129,8 @@ def mask_zones(mask: np.ndarray, al: np.ndarray, boxes) -> tuple[np.ndarray, np.
     out = np.full_like(z, -1)
     for k in [int(q) for q in np.unique(z) if q >= 0]:
         m = z == k
-        m = ndimage.binary_closing(m, structure=ndimage.generate_binary_structure(2, 1), iterations=3) | m
+        # (1.1.714: no closing — the masks are the owner's solid coloured areas now; closing joined the two
+        # pectorals over the sternum's gap)
         lab, n = ndimage.label(~m)
         if n > 1:   # small enclosed holes (a nipple's circle, a stroke's end)
             sizes = ndimage.sum(~m, lab, range(1, n + 1))

@@ -572,3 +572,8 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
 - 1.1.712: the woman's hips — the light pink spots the pasted drawing left just outside the thigh zone (and
   the light rim at its outer edge) painted over with the suit's grey around them in `female.png`; outline
   unchanged. Band 5.9.56 / 82.
+- 1.1.713 (owner's finished figures, 4000+ px PNG with alpha): `<sex>.png` IS now the owner's full figure,
+  fitted to the canvas by its alpha silhouette (scale + shift per view, IoU 0.96–0.98) and blurred before the
+  shrink (no aliasing); `<sex>_mask.png` = its coloured areas (hairline seams between muscles kept inside),
+  each piece labelled by the zone it mostly lay on before. `scaled()` coverage = the zones together (the seam
+  where two zones touch no longer drawn as a dotted grey line). Band 5.9.57 / 83.

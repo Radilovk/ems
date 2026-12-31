@@ -148,7 +148,9 @@ def scaled(z: np.ndarray, size) -> tuple[np.ndarray, np.ndarray]:
     cov = np.stack([np.asarray(Image.fromarray(((z == k) * 255).astype(np.uint8)).resize(size, Image.BOX),
                                np.float32) / 255 for k in labels])
     best = cov.argmax(0)
-    top = cov.max(0)
+    # coverage is the muscles' together: where two zones touch, the seam between them is fully covered (the
+    # larger one's share alone halves it there, and the art drew the seam as a dotted grey line)
+    top = np.clip(cov.sum(0), 0, 1)
     return np.where(top > 0.02, np.array(labels, np.int8)[best], -1).astype(np.int8), top
 
 

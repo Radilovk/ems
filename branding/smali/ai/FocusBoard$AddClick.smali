@@ -29,10 +29,10 @@
     .registers 2
 
     .prologue
-    .line 2223
+    .line 2226
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2250
+    .line 2253
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$AddClick;->addPos:I
@@ -46,16 +46,16 @@
     .registers 6
 
     .prologue
-    .line 2226
+    .line 2229
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 2228
+    .line 2231
     :try_start_3
     invoke-static {}, Lcom/isaigu/gymapp/wearable/WearableSyncHelper;->getItemManager()Lcom/isaigu/gymapp/train/TrainItemManager;
 
     move-result-object v0
 
-    .line 2229
+    .line 2232
     if-eqz v0, :cond_11
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/train/TrainItemManager;->getItemList()Ljava/util/List;
@@ -64,15 +64,15 @@
 
     move-object v2, v0
 
-    .line 2230
+    .line 2233
     :goto_e
     if-nez v2, :cond_14
 
-    .line 2248
+    .line 2251
     :goto_10
     return-void
 
-    .line 2229
+    .line 2232
     :cond_11
     const/4 v0, 0x0
 
@@ -80,7 +80,7 @@
 
     goto :goto_e
 
-    .line 2233
+    .line 2236
     :cond_14
     invoke-interface {v2}, Ljava/util/List;->size()I
 
@@ -93,14 +93,14 @@
     :goto_1b
     if-ltz v1, :cond_50
 
-    .line 2234
+    .line 2237
     invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lcom/isaigu/gymapp/train/model/TrainItem;
 
-    .line 2235
+    .line 2238
     if-eqz v0, :cond_2b
 
     invoke-virtual {v0}, Lcom/isaigu/gymapp/train/model/TrainItem;->isEmpty()Z
@@ -109,22 +109,22 @@
 
     if-eqz v0, :cond_4c
 
-    .line 2236
+    .line 2239
     :cond_2b
     const/4 v0, 0x1
 
     # invokes: Lcom/isaigu/gymapp/ai/FocusBoard;->rowAt(IZ)Landroid/view/View;
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2900(IZ)Landroid/view/View;
 
-    .line 2237
+    .line 2240
     iput v1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$AddClick;->addPos:I
 
-    .line 2238
+    .line 2241
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$AddClick;->tries:I
 
-    .line 2239
+    .line 2242
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->H:Landroid/os/Handler;
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2500()Landroid/os/Handler;
 
@@ -132,7 +132,7 @@
 
     invoke-virtual {v0, p0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 2240
+    .line 2243
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->H:Landroid/os/Handler;
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2500()Landroid/os/Handler;
 
@@ -146,18 +146,18 @@
 
     goto :goto_10
 
-    .line 2245
+    .line 2248
     :catch_45
     move-exception v0
 
-    .line 2246
+    .line 2249
     const-string v1, "FocusBoard.add"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto :goto_10
 
-    .line 2233
+    .line 2236
     :cond_4c
     add-int/lit8 v0, v1, -0x1
 
@@ -165,7 +165,7 @@
 
     goto :goto_1b
 
-    .line 2244
+    .line 2247
     :cond_50
     :try_start_50
     const-string v0, "\u041d\u044f\u043c\u0430 \u0441\u0432\u043e\u0431\u043e\u0434\u043d\u043e \u043c\u044f\u0441\u0442\u043e \u0437\u0430 \u043a\u043b\u0438\u0435\u043d\u0442."
@@ -188,7 +188,7 @@
     .registers 5
 
     .prologue
-    .line 2255
+    .line 2258
     iget v1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$AddClick;->addPos:I
 
     iget v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$AddClick;->tries:I
@@ -205,7 +205,7 @@
 
     move-result-object v1
 
-    .line 2256
+    .line 2259
     if-eqz v1, :cond_1d
 
     const-string v0, "typeButton"
@@ -215,39 +215,39 @@
 
     move-result-object v0
 
-    .line 2257
+    .line 2260
     :goto_15
     if-eqz v0, :cond_1f
 
-    .line 2258
+    .line 2261
     invoke-virtual {v0}, Landroid/view/View;->performClick()Z
 
-    .line 2266
+    .line 2269
     :goto_1a
     return-void
 
-    .line 2255
+    .line 2258
     :cond_1b
     const/4 v0, 0x0
 
     goto :goto_9
 
-    .line 2256
+    .line 2259
     :cond_1d
     const/4 v0, 0x0
 
     goto :goto_15
 
-    .line 2259
+    .line 2262
     :cond_1f
     if-eqz v1, :cond_25
 
-    .line 2260
+    .line 2263
     invoke-virtual {v1}, Landroid/view/View;->performClick()Z
 
     goto :goto_1a
 
-    .line 2261
+    .line 2264
     :cond_25
     iget v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$AddClick;->tries:I
 
@@ -259,7 +259,7 @@
 
     if-ge v0, v1, :cond_39
 
-    .line 2262
+    .line 2265
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->H:Landroid/os/Handler;
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$2500()Landroid/os/Handler;
 
@@ -271,7 +271,7 @@
 
     goto :goto_1a
 
-    .line 2264
+    .line 2267
     :cond_39
     const-string v0, "\u041c\u044f\u0441\u0442\u043e\u0442\u043e \u0437\u0430 \u043a\u043b\u0438\u0435\u043d\u0442 \u043e\u0449\u0435 \u0441\u0435 \u0437\u0430\u0440\u0435\u0436\u0434\u0430 \u2014 \u043e\u043f\u0438\u0442\u0430\u0439 \u043f\u0430\u043a."
 

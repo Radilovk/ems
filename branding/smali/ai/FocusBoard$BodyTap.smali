@@ -28,7 +28,7 @@
     .registers 1
 
     .prologue
-    .line 2524
+    .line 2527
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -46,7 +46,7 @@
 
     const/4 v6, 0x1
 
-    .line 2531
+    .line 2534
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->body:Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$3300()Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;
 
@@ -65,28 +65,28 @@
 
     if-eqz v0, :cond_17
 
-    .line 2560
+    .line 2563
     :cond_16
     :goto_16
     return v6
 
-    .line 2534
+    .line 2537
     :cond_17
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v0
 
-    .line 2535
+    .line 2538
     if-nez v0, :cond_2a
 
-    .line 2536
+    .line 2539
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$BodyTap;->x0:F
 
-    .line 2537
+    .line 2540
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
 
     move-result v0
@@ -95,11 +95,11 @@
 
     goto :goto_16
 
-    .line 2540
+    .line 2543
     :cond_2a
     if-ne v0, v6, :cond_16
 
-    .line 2541
+    .line 2544
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -112,7 +112,7 @@
 
     int-to-float v0, v0
 
-    .line 2542
+    .line 2545
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
 
     move-result v1
@@ -152,7 +152,7 @@
 
     if-eqz v0, :cond_16
 
-    .line 2545
+    .line 2548
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->body:Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$3300()Lcom/isaigu/gymapp/ai/AutoViews$BodyHeat;
 
@@ -182,12 +182,12 @@
 
     move-result v0
 
-    .line 2546
+    .line 2549
     if-ltz v0, :cond_82
 
     if-ge v0, v7, :cond_82
 
-    .line 2547
+    .line 2550
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->current()Lcom/isaigu/gymapp/train/model/TrainItem;
 
     move-result-object v1
@@ -196,16 +196,16 @@
 
     move-result v0
 
-    .line 2549
+    .line 2552
     :cond_82
     if-ltz v0, :cond_16
 
     if-ge v0, v7, :cond_16
 
-    .line 2550
+    .line 2553
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 2551
+    .line 2554
     # getter for: Lcom/isaigu/gymapp/ai/FocusBoard;->chips:[Lcom/isaigu/gymapp/ai/FocusBoard$Chip;
     invoke-static {}, Lcom/isaigu/gymapp/ai/FocusBoard;->access$3400()[Lcom/isaigu/gymapp/ai/FocusBoard$Chip;
 
@@ -213,10 +213,10 @@
 
     aget-object v1, v1, v0
 
-    .line 2552
+    .line 2555
     if-eqz v1, :cond_b3
 
-    .line 2553
+    .line 2556
     iget-object v2, v1, Lcom/isaigu/gymapp/ai/FocusBoard$Chip;->view:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
@@ -247,10 +247,10 @@
 
     move-result-object v1
 
-    .line 2554
+    .line 2557
     invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 2556
+    .line 2559
     :cond_b3
     invoke-static {v0}, Lcom/isaigu/gymapp/ai/FocusBoard;->chipClick(I)V
 

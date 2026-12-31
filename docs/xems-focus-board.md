@@ -254,3 +254,6 @@ word); ■ stays the deep wine solid; **tinted** = the strength −/+ of Инт�
 **plain, quieter** = impulse time / Hz and the timer. Deep Wave the same: ▶ Продължи / ❚❚ Пауза solid, «Всички зони»
 larger keys. A resting zone takes no colour (the 12 % film read as a hollow); `gen-card-art.py` lifts the resting
 muscle a touch over the suit and stretches the light both sides of the muscle's mid tone.
+- 1.1.717: the keys' own family `XemsUi.KEY_*` — the earlier glass tones made solid (green 2FBF7E, amber E9A93A,
+  wine A63A4C, accent 34C3E0) with dark ink 0E1622 on every solid key; flat, the panels' 16 dp corner, no shadow;
+  СТАРТ / ПАУЗА in the skin's voice (bold capitals, spaced, as ОСНОВЕН / АКТИВЕН). Deep Wave's keys take the same.

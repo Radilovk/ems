@@ -1519,7 +1519,7 @@ public final class FocusBoard {
         LinearLayout keys = XemsUi.horizontal(c);
         keys.setGravity(Gravity.FILL_VERTICAL);
         float r = XemsUi.dp(c, 16);
-        waveKey = XemsUi.text(c, "∿", 34, XemsUi.AMBER, true);
+        waveKey = XemsUi.text(c, "∿", 34, XemsUi.KEY_AMBER, true);
         waveKey.setGravity(Gravity.CENTER);
         waveKey.setOnClickListener(new WaveClick());
         waveKey.setContentDescription(AiText.t("Втори импулс", "Second impulse"));
@@ -1530,8 +1530,11 @@ public final class FocusBoard {
         startKey.setGravity(Gravity.CENTER);
         startIcon = new ImageView(c);
         startKey.addView(startIcon, new LinearLayout.LayoutParams(XemsUi.dp(c, 30), XemsUi.dp(c, 30)));
+        // the skin's own voice (as ОСНОВЕН / АКТИВЕН / ТРЕНИРОВКА): bold capitals, spaced (owner, 1.1.717)
         startLabel = XemsUi.text(c, "", 17, 0xFFFFFFFF, true);
-        startLabel.setPadding(XemsUi.dp(c, 10), 0, 0, 0);
+        startLabel.setLetterSpacing(0.1f);
+        startLabel.setAllCaps(true);
+        startLabel.setPadding(XemsUi.dp(c, 12), 0, 0, 0);
         startKey.addView(startLabel);
         startKey.setClickable(true);
         startKey.setOnClickListener(new StartClick());
@@ -1544,7 +1547,7 @@ public final class FocusBoard {
         // the one solid key: a deep wine red that sits on the navy (owner, 1.1.698 — as in Deep Wave: the bright red
         // shouted louder than the client's numbers)
         GradientDrawable sg = new GradientDrawable();
-        sg.setColor(XemsUi.dark ? 0xFF8E2A38 : 0xFFB3343F);
+        sg.setColor(XemsUi.KEY_WINE);
         sg.setCornerRadius(r);
         stop.setBackgroundDrawable(XemsUi.ripple(sg, 0xFFFFFFFF, r));
         ImageView si = new ImageView(c);
@@ -1593,7 +1596,7 @@ public final class FocusBoard {
         LinearLayout row = XemsUi.horizontal(c);
         // the strength keys are the second most used on the board (owner, 1.1.716: everything looked one wash):
         // tonal in the channel's colour, + a shade fuller; the impulse keys below stay plain and quieter
-        int tint = what == INT1 ? XemsUi.ACCENT : XemsUi.AMBER;
+        int tint = what == INT1 ? XemsUi.KEY_ACC : XemsUi.KEY_AMBER;
         row.addView(strengthKey(c, "−", what, -1, tint));
         View gap = new View(c);
         row.addView(gap, new LinearLayout.LayoutParams(XemsUi.dp(c, 22), 1));
@@ -1843,11 +1846,11 @@ public final class FocusBoard {
             if (!wkey.equals(wt)) {
                 waveKey.setTag(wkey);
                 // the same glass family as ▶ / ❚❚ (owner, 1.1.698): on = an amber edge and a faint amber fill
-                waveKey.setTextColor(two ? XemsUi.mix(XemsUi.AMBER, XemsUi.TEXT, 0.2f) : XemsUi.AMBER);
+                waveKey.setTextColor(two ? XemsUi.mix(XemsUi.KEY_AMBER, XemsUi.TEXT, 0.2f) : XemsUi.KEY_AMBER);
                 GradientDrawable wg = new GradientDrawable();
                 wg.setCornerRadius(r);
-                wg.setColor(two ? XemsUi.alpha(XemsUi.AMBER, 0x1E) : 0);
-                wg.setStroke(XemsUi.dp(c, 1.5f), two ? XemsUi.alpha(XemsUi.AMBER, 0xB0) : XemsUi.alpha(XemsUi.TEXT, 0x26));
+                wg.setColor(two ? XemsUi.alpha(XemsUi.KEY_AMBER, 0x1E) : 0);
+                wg.setStroke(XemsUi.dp(c, 1.5f), two ? XemsUi.alpha(XemsUi.KEY_AMBER, 0xB0) : XemsUi.alpha(XemsUi.TEXT, 0x26));
                 waveKey.setBackgroundDrawable(XemsUi.ripple(two ? wg : XemsUi.glass(c, r), XemsUi.TEXT, r));
                 waveKey.setAlpha(musc ? 0.35f : 1f);
             }
@@ -1857,14 +1860,14 @@ public final class FocusBoard {
             if (st != shownStart) {
                 shownStart = st;
                 boolean on = (st & 1) == 1;
-                int col = on ? XemsUi.PAUSE : XemsUi.GO;   // ❚❚ its own colour: accent = impulse 1, amber = 2 (1.1.523)
+                int col = on ? XemsUi.KEY_AMBER : XemsUi.KEY_GO;   // ❚❚ its own colour: accent = impulse 1, amber = 2 (1.1.523)
                 // the board's main key (owner, 1.1.716 — the glass keys of 1.1.698 looked washed out on the tablet, the
                 // main key did not stand out): solid in the colour of its meaning, a dark icon and word; ■ stays the
                 // deep wine beside it, ∿ the glass key
                 GradientDrawable g = new GradientDrawable();
                 g.setColor(col);
                 g.setCornerRadius(r);
-                int fg = 0xFF10161E;
+                int fg = XemsUi.KEY_INK;
                 startKey.setBackgroundDrawable(XemsUi.ripple(g, fg, r));
                 startIcon.setImageDrawable(new XemsIcon(on ? XemsIcon.PAUSE : XemsIcon.PLAY, fg));
                 startLabel.setTextColor(fg);
@@ -1873,7 +1876,7 @@ public final class FocusBoard {
                     // for everyone: a small second line says so
                     String sub = AiText.t("за всички", "for all");
                     android.text.SpannableString sp = new android.text.SpannableString(word + "\n" + sub);
-                    sp.setSpan(new android.text.style.RelativeSizeSpan(0.72f), word.length() + 1, sp.length(), 0);
+                    sp.setSpan(new android.text.style.RelativeSizeSpan(0.62f), word.length() + 1, sp.length(), 0);
                     sp.setSpan(new android.text.style.ForegroundColorSpan(XemsUi.alpha(fg, 0xDD)), word.length() + 1,
                             sp.length(), 0);
                     startLabel.setText(sp);

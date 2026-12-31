@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 2081
+    .line 2084
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2082
+    .line 2085
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$DayClick;->it:Lcom/isaigu/gymapp/train/model/TrainItem;
 
-    .line 2083
+    .line 2086
     return-void
 .end method
 
@@ -42,10 +42,10 @@
     .registers 4
 
     .prologue
-    .line 2087
+    .line 2090
     invoke-static {p1}, Lcom/isaigu/gymapp/widget/XemsUi;->haptic(Landroid/view/View;)V
 
-    .line 2088
+    .line 2091
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -54,6 +54,6 @@
 
     invoke-static {v0, v1}, Lcom/isaigu/gymapp/wearable/DayScreen;->open(Landroid/content/Context;Lcom/isaigu/gymapp/train/model/TrainItem;)V
 
-    .line 2089
+    .line 2092
     return-void
 .end method

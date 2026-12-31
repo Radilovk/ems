@@ -55,6 +55,12 @@ public final class XemsUi {
     /** ❚❚ Pause everywhere: amber, as it always was (owner, 1.1.524 — the violet of 1.1.523 went back). */
     public static int PAUSE = 0xFFF5B021;
     public static boolean dark = true;
+    /**
+     * The training keys' own family (owner, 1.1.717 — the traffic-light green / yellow sat foreign on the navy skin):
+     * the earlier glass keys' tones, solid and a touch deeper. A solid key carries {@link #KEY_INK} on it.
+     */
+    public static final int KEY_GO = 0xFF2FBF7E, KEY_AMBER = 0xFFE9A93A, KEY_WINE = 0xFFA63A4C,
+            KEY_ACC = 0xFF34C3E0, KEY_INK = 0xFF0E1622;
 
     public static final int PRIMARY = 0;   // green solid — start / activate / save
     public static final int ACCENT_BTN = 1; // accent solid — brand

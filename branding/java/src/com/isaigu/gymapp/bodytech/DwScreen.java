@@ -2056,18 +2056,18 @@ rc.addView(rhythm, new LinearLayout.LayoutParams(-1, 0, 1f));
             case B_DANGER:
                 // the one solid key of the run: a deep wine red that sits on the navy (owner, 1.1.695: the bright red
                 // and yellow shouted louder than the timer)
-                g = XemsUi.rounded(th.dark ? WINE : 0xFFB3343F, dp(28), 0, 0);
+                g = XemsUi.rounded(XemsUi.KEY_WINE, dp(28), 0, 0);
                 break;
             case B_PAUSE:
                 // the run's main key (owner, 1.1.716 — the glass keys were washed out, nothing stood out): solid
                 // amber, a dark word; ■ Край the deep wine beside it, ⏭ the ghost
-                g = XemsUi.rounded(th.amber, dp(28), 0, 0);
-                fg = 0xFF10161E;
+                g = XemsUi.rounded(XemsUi.KEY_AMBER, dp(28), 0, 0);
+                fg = XemsUi.KEY_INK;
                 break;
             case B_RESUME:
                 // the next step while paused: solid green, a dark word
-                g = XemsUi.rounded(th.go, dp(28), 0, 0);
-                fg = 0xFF10161E;
+                g = XemsUi.rounded(XemsUi.KEY_GO, dp(28), 0, 0);
+                fg = XemsUi.KEY_INK;
                 break;
             default:
                 g = XemsUi.rounded(0x00000000, dp(28), th.stroke, dp(1.5f));

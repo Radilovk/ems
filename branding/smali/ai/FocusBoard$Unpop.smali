@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 2567
+    .line 2570
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2568
+    .line 2571
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Unpop;->v:Landroid/view/View;
 
-    .line 2569
+    .line 2572
     return-void
 .end method
 
@@ -44,7 +44,7 @@
     .prologue
     const/high16 v1, 0x3f800000    # 1.0f
 
-    .line 2573
+    .line 2576
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/FocusBoard$Unpop;->v:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
@@ -67,6 +67,6 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 2574
+    .line 2577
     return-void
 .end method

@@ -523,7 +523,11 @@ final class DwArt {
         }
 
         /** The material changed (a hold on the head): the figures again. */
+        /** The material's version the figures were made with (Settings → "Вид на фигурите", 1.1.720). */
+        int matVer = FigureMaterial.version();
+
         void relook() {
+            matVer = FigureMaterial.version();
             boolean f = female;
             sexKey = null;
             setSex(f);
@@ -533,12 +537,12 @@ final class DwArt {
         private static final java.util.HashMap<String, Fig> CACHE = new java.util.HashMap<String, Fig>();
 
         static synchronized Fig cached(Context c, String key, boolean glass) {
-            String k = key + (glass ? "/glass" : "/classic");
+            String k = key + (glass ? "/glass" : "/classic") + "/" + FigureMaterial.version();
             Fig f = CACHE.get(k);
             if (f == null || f.art == null) {
                 // one material in memory at a time: the other one's figures go
                 java.util.Iterator<String> it = CACHE.keySet().iterator();
-                while (it.hasNext()) if (!it.next().endsWith(glass ? "/glass" : "/classic")) it.remove();
+                while (it.hasNext()) if (!it.next().endsWith((glass ? "/glass" : "/classic") + "/" + FigureMaterial.version())) it.remove();
                 f = load(c, key, glass);
                 if (f.art != null) CACHE.put(k, f);
             }
@@ -557,7 +561,9 @@ final class DwArt {
         static Fig load(Context c, String key, boolean glass) {
             Fig f = new Fig();
             try {
-                f.art = decode(c, "xems/deepwave/" + key + (glass ? "-art.webp" : "-classic.webp"), true);
+                // the owner's own material from Settings → "Вид на фигурите" (1.1.720), else the shipped factory art
+                f.art = glass ? null : FigureMaterial.art(c, key);
+                if (f.art == null) f.art = decode(c, "xems/deepwave/" + key + (glass ? "-art.webp" : "-classic.webp"), true);
                 Bitmap ix = decode(c, "xems/deepwave/" + key + "-idx.webp", false);
                 if (f.art == null || ix == null) return f;
                 int w = ix.getWidth(), h = ix.getHeight();
@@ -675,10 +681,10 @@ final class DwArt {
                         float l = (gsh[(b.top + y) * w + b.left + x] & 0xFF) / 255f;
                         // 1.1.699 (owner's photo: a flat pink sticker at full work): a wider ramp, so the light half
                         // of the muscle keeps its gradation instead of clipping to one flat colour
-                        // 1.1.719 (owner: matte satin as the black model, no wet gloss): ×0.30 … 1 up to mid, then a
-                        // broad faint sheen (≤ 26 %)
-                        int g = (int) (255 * Math.min(1f, 0.30f + 1.40f * Math.min(l, 0.5f)));
-                        float k2 = l > 0.5f ? 0.26f * (float) Math.pow((l - 0.5f) / 0.5f, 1.4) : 0f;
+                        // 1.1.720: the owner's own zone colour from the figure tuner (FigureMaterial)
+                        float lr = FigureMaterial.relief(l);
+                        int g = (int) (255 * Math.min(1f, FigureMaterial.k(lr)));
+                        float k2 = FigureMaterial.sheen(lr);
                         sh[i] = c << 24 | g << 16 | g << 8 | g;
                         sn[i] = ((int) (c * k2)) << 24 | 0xFFFFFF;
                         continue;
@@ -818,6 +824,7 @@ final class DwArt {
         protected void onDraw(Canvas c) {
             if (figs[0] == null) setSex(true);
             else if (look != FigureLook.get(getContext())) relook();   // switched on another screen
+            else if (matVer != FigureMaterial.version()) relook();      // the material set in Settings (1.1.720)
             long now = SystemClock.uptimeMillis();
             for (int z = 0; z < DwModel.ZONES; z++) {
                 st.on[z] = false;

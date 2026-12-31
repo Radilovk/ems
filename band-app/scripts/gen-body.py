@@ -52,8 +52,10 @@ def stencil(art_im, zmap):
     w = Z[..., 2] / 255
     cov = A[..., 3]
     # matte satin, as the card (1.1.719): ×0.30 … 1 up to mid, a broad faint sheen (≤ 26 %) on the light
-    q = np.where(l > 0.5, 0.26 * np.clip((l - 0.5) / 0.5, 0, 1) ** 1.4, 0)
-    m = (0.30 + 1.40 * np.minimum(l, 0.5)) * (1 - q)
+    # the owner's zone colour from the figure tuner (1.1.720, scripts/figure_material.py zone_rgb)
+    l = np.clip(0.5 + (l - 0.5) * 1.39, 0, 1)
+    q = np.where(l > 0.5, 0.34 * np.clip((l - 0.5) / 0.5, 0, 1) ** 1.45, 0)
+    m = (0.5 + np.minimum(l, 0.5)) * (1 - q)
     k = w * m * cov                                        # how much of the zone colour shows
     Sa = A[..., :3] * (1 - w)[..., None] * cov[..., None] + (w * q * cov)[..., None]
     a = cov - k

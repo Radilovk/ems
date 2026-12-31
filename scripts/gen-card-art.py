@@ -30,6 +30,9 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import figure_material  # noqa: E402
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "branding" / "report" / "figures"
@@ -39,6 +42,8 @@ REPORT = ROOT / "branding" / "report" / "session-report.html"
 CHEST, ABS, QUADS, CALVES, ARMS, TRAPS, BACK, LOWBACK, GLUTES, HAMS = range(10)
 DELTOID_R = 13  # the deltoid's R in the maps: the suit has no channel there, the exercises alone colour it
 DELTOID = DELTOID_R - 1
+FIGMAT = ROOT / "branding" / "figmat"   # the material's sources for the tablet's own tuning (1.1.720)
+LAST = {}
 WIDTH = 1536   # the canvas the figures are cut from (the owner's canvases are larger; one scale for every view)
 
 
@@ -220,20 +225,14 @@ def build(rgb, al, zone, cov):
     if float((painted > 0.6).mean()) < 0.002:
         # a plain model without colour (the owner's black figure, 1.1.718): the art is the drawing itself, one even
         # material — the zones show only when they work
-        grey = lum
-        # one level for both figures (1.1.719 — the man came brighter and glossier than the woman): the body's median
-        # to 0.17, its 99th percentile to 0.40; above 0.30 the gloss is held back to 70 % — at rest no glint outshines
-        # a working zone
-        inb = al > 0.9
-        md, p99 = float(np.median(lum[inb])), float(np.percentile(lum[inb], 99))
-        g2 = np.where(lum < md, lum * 0.17 / max(md, 1e-3), 0.17 + (lum - md) * 0.23 / max(p99 - md, 1e-3))
-        grey = np.where(g2 > 0.30, 0.30 + (g2 - 0.30) * 0.7, g2)
-        # blue-black, not grey (the page is navy): the shadows cool, the light a cold silver
-        tint = np.array([0.90, 0.97, 1.16], np.float32)
+        # the material is the owner's own, set in the figure tuner (1.1.720 — scripts/figure_material.py)
+        art_rgba = figure_material.body(lum, np.clip(al, 0, 1), w, zone)
+        LAST["mat"] = figure_material.sources(lum, np.clip(al, 0, 1), w, zone)
+        art = None
     else:
         tint = np.array([0.97, 0.99, 1.06], np.float32)
-    art = np.clip(grey[..., None] * tint[None, None, :], 0, 1)
-    art_rgba = np.dstack([art, al])
+        art = np.clip(grey[..., None] * tint[None, None, :], 0, 1)
+        art_rgba = np.dstack([art, al])
     zmap = np.zeros(al.shape + (3,), np.uint8)
     zmap[..., 0] = np.where(zone >= 0, zone + 1, 0)
     zmap[..., 1] = np.clip(shade * 255, 0, 255).astype(np.uint8)
@@ -290,6 +289,11 @@ def main() -> int:
             a, m = uri(art, False), uri(zmap, True)
             blocks += (f'<script type="text/plain" id="art-{key}">{a}</script>'
                        f'<script type="text/plain" id="fig-{key}">{m}</script>')
+            if "mat" in LAST:
+                FIGMAT.mkdir(parents=True, exist_ok=True)
+                ma, mb = LAST.pop("mat")
+                ma.save(FIGMAT / f"{key}-mat.webp", "WEBP", lossless=True, exact=True, method=6)
+                mb.save(FIGMAT / f"{key}-edge.webp", "WEBP", lossless=True, method=6)
             print(f"{key}: {art.size} art {len(a) // 1024} KB, map {len(m) // 1024} KB")
         blocks += f"<!--/FIG:{sex}-->\n"
     for page in (CARD, REPORT):                 # the client card and the tablet report share them

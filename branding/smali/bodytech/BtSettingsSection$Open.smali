@@ -26,13 +26,13 @@
     .registers 2
 
     .prologue
-    .line 62
+    .line 63
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 63
+    .line 64
     iput-object p1, p0, Lcom/isaigu/gymapp/bodytech/BtSettingsSection$Open;->a:Landroid/app/Activity;
 
-    .line 64
+    .line 65
     return-void
 .end method
 
@@ -42,7 +42,7 @@
     .registers 4
 
     .prologue
-    .line 69
+    .line 70
     :try_start_0
     new-instance v0, Lcom/isaigu/gymapp/bodytech/BtSettingsSection$Sheet;
 
@@ -54,15 +54,15 @@
     :try_end_a
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_a} :catch_b
 
-    .line 73
+    .line 74
     :goto_a
     return-void
 
-    .line 70
+    .line 71
     :catch_b
     move-exception v0
 
-    .line 71
+    .line 72
     const-string v1, "BtSettingsSection.open"
 
     invoke-static {v1, v0}, Lcom/isaigu/gymapp/widget/XemsGuard;->report(Ljava/lang/String;Ljava/lang/Throwable;)V

@@ -35,10 +35,10 @@
     .registers 4
 
     .prologue
-    .line 924
+    .line 926
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 919
+    .line 921
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x6
@@ -47,22 +47,22 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->paint:Landroid/graphics/Paint;
 
-    .line 921
+    .line 923
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->spotLook:I
 
-    .line 922
+    .line 924
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->dst:Landroid/graphics/RectF;
 
-    .line 925
+    .line 927
     iput-object p1, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->ctx:Landroid/content/Context;
 
-    .line 926
+    .line 928
     return-void
 .end method
 
@@ -74,12 +74,12 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 930
+    .line 932
     invoke-virtual {p0}, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v1
 
-    .line 931
+    .line 933
     invoke-virtual {v1}, Landroid/graphics/Rect;->width()I
 
     move-result v2
@@ -88,17 +88,17 @@
 
     move-result v3
 
-    .line 932
+    .line 934
     if-lez v2, :cond_11
 
     if-gtz v3, :cond_12
 
-    .line 944
+    .line 946
     :cond_11
     :goto_11
     return-void
 
-    .line 933
+    .line 935
     :cond_12
     iget-object v4, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->ctx:Landroid/content/Context;
 
@@ -106,10 +106,10 @@
 
     move-result v4
 
-    .line 934
+    .line 936
     if-ne v4, v0, :cond_50
 
-    .line 935
+    .line 937
     :goto_1a
     if-nez v0, :cond_20
 
@@ -117,7 +117,7 @@
 
     if-eqz v5, :cond_11
 
-    .line 936
+    .line 938
     :cond_20
     iget-object v5, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->spot:Landroid/graphics/Bitmap;
 
@@ -135,7 +135,7 @@
 
     if-eq v5, v3, :cond_40
 
-    .line 937
+    .line 939
     :cond_30
     invoke-static {v0}, Lcom/isaigu/gymapp/bodytech/FigureLook;->spotColor(Z)I
 
@@ -147,22 +147,22 @@
 
     iput-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->spot:Landroid/graphics/Bitmap;
 
-    .line 938
+    .line 940
     iput v4, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->spotLook:I
 
-    .line 939
+    .line 941
     iput v2, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->spotW:I
 
-    .line 940
+    .line 942
     iput v3, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->spotH:I
 
-    .line 942
+    .line 944
     :cond_40
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->dst:Landroid/graphics/RectF;
 
     invoke-virtual {v0, v1}, Landroid/graphics/RectF;->set(Landroid/graphics/Rect;)V
 
-    .line 943
+    .line 945
     iget-object v0, p0, Lcom/isaigu/gymapp/ai/AutoViews$Ground;->spot:Landroid/graphics/Bitmap;
 
     const/4 v1, 0x0
@@ -175,7 +175,7 @@
 
     goto :goto_11
 
-    .line 934
+    .line 936
     :cond_50
     const/4 v0, 0x0
 
@@ -186,7 +186,7 @@
     .registers 2
 
     .prologue
-    .line 957
+    .line 959
     const/4 v0, -0x3
 
     return v0
@@ -196,7 +196,7 @@
     .registers 2
 
     .prologue
-    .line 949
+    .line 951
     return-void
 .end method
 
@@ -204,6 +204,6 @@
     .registers 2
 
     .prologue
-    .line 953
+    .line 955
     return-void
 .end method

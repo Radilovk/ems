@@ -594,3 +594,15 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
   BodyFig, band gen-body). `gen-card-art.py`: the zone light stretched to its own 99.5th percentile, a soft inner
   shadow ≈ 2.5 px along the zone's edge; the plain model levelled (median 0.17, p99 0.40), its gloss over 0.30 held
   to 70 %, tinted blue-black. Deep Wave's woman a step toward magenta-violet (D64AD6). Band 5.9.62 / 88.
+- 1.1.720 (owner — "I set the material myself"): the material comes from the owner's own values in the figure tuner
+  (a web page first, now native). `scripts/figure_material.py` holds the steps and the factory values (DEFAULT): from
+  the drawing's lightness L and its two blurs (b1 forms, b2 broad light) → fine detail, volume, rest-muscle smoothness,
+  exposure / contrast around a pivot / gamma / shadows / highlights / black / white levels, cold↔warm, tint, tone,
+  gloss, a coloured rim, body opacity with solid edges (a faint glass), dark glass; working zones: depth of the shade,
+  relief, sheen, density. gen-card-art.py bakes the factory look into the art and writes the sources to
+  `branding/figmat/<key>-mat.webp` (L, b1, b2, alpha) + `-edge.webp` (zone cover, rim, edge band), shipped to
+  assets/xems/figmat/. Settings → "Вид на фигурите" (`bodytech/FigureTuner`): the two figures on the focus navy with
+  the working zones lit, "Основни" sliders + folded finer groups, ready looks (factory, raw drawing, black glass,
+  hologram); saved per tablet (`FigureMaterial`, prefs "xems_figure_mat") — a moved slider makes the focus board and
+  Deep Wave render their own art (`FigureMaterial.art`, re-made when `version()` moves). Report, card, band, WiEMS and
+  the XBody panel use the factory look. Zone colour on every tablet: `FigureMaterial.shade` (the zone values).

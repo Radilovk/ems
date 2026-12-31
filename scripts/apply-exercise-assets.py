@@ -113,6 +113,16 @@ def main() -> int:
     for p in dfiles:
         shutil.copy2(p, dout / p.name)
     print(f"assets/xems/deepwave/ ({len(dfiles)} files, {sum(p.stat().st_size for p in dfiles)} B)")
+    # the figures' material sources: the tablet renders the owner's own look from them (Settings → "Вид на фигурите",
+    # bodytech/FigureMaterial — scripts/gen-card-art.py writes them)
+    fm = sorted((ROOT / "branding" / "figmat").glob("*.webp"))
+    if len(fm) != 8:
+        raise SystemExit("branding/figmat: expected 8 files — run scripts/gen-card-art.py")
+    mout = DEST.parent / "figmat"
+    mout.mkdir(parents=True, exist_ok=True)
+    for p in fm:
+        shutil.copy2(p, mout / p.name)
+    print(f"assets/xems/figmat/ ({len(fm)} files, {sum(p.stat().st_size for p in fm)} B)")
     return 0
 
 

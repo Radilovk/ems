@@ -192,10 +192,10 @@ final class BodyFig {
     /** The report's recolour: the shade keeps the volume (dark → black, mid → the colour, light → white). */
     static int shadeOf(int c, float l, int alpha) {
         int r = (c >> 16) & 0xFF, g = (c >> 8) & 0xFF, b = c & 0xFF;
-        // matte satin, as the black model (owner, 1.1.719 — the wet gloss looked painted on): the colour deepens
-        // softly toward the shade (×0.30 at the darkest), full at mid, a broad faint sheen on the light (≤ 26 %)
-        float k = 0.30f + 1.40f * Math.min(l, 0.5f);
-        float w = l > 0.5f ? 0.26f * (float) Math.pow((l - 0.5f) / 0.5f, 1.4) : 0f;
+        // the owner's zone colour from the figure tuner (XEMS 1.1.720, scripts/figure_material.py zone_rgb)
+        l = Math.max(0f, Math.min(1f, 0.5f + (l - 0.5f) * 1.39f));
+        float k = 0.5f + Math.min(l, 0.5f);
+        float w = l > 0.5f ? 0.34f * (float) Math.pow((l - 0.5f) / 0.5f, 1.45) : 0f;
         r = (int) (r * k * (1 - w) + 255 * w);
         g = (int) (g * k * (1 - w) + 255 * w);
         b = (int) (b * k * (1 - w) + 255 * w);

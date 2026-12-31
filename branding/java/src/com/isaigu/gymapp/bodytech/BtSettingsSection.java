@@ -25,6 +25,7 @@ public final class BtSettingsSection {
     private BtSettingsSection() {}
 
     public static void attach(Activity activity, View root) {
+        FigureTuner.attach(activity, root);   // Settings → "Вид на фигурите" (1.1.720), on every tablet
         try {
             build(activity, root);
         } catch (Throwable t) {

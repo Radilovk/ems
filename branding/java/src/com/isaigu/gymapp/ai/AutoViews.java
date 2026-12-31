@@ -621,8 +621,12 @@ public final class AutoViews {
             try {
                 // the figure at full size (owner, 1.1.665: sharp on the tablet, both materials) — Deep Wave's art;
                 // the 640 px body art stays the fallback; zones, map and geometry stay on the 640 px map
+                // the owner's own material from Settings → "Вид на фигурите" (1.1.720), else the shipped factory art
+                f.art = glass ? null : com.isaigu.gymapp.bodytech.FigureMaterial.art(c, key);
                 try {
-                    f.art = decode(c, "xems/deepwave/" + key + (glass ? "-art.webp" : "-classic.webp"), true);
+                    if (f.art == null) {
+                        f.art = decode(c, "xems/deepwave/" + key + (glass ? "-art.webp" : "-classic.webp"), true);
+                    }
                 } catch (Throwable t) {
                     f.art = null;
                 }
@@ -729,17 +733,8 @@ public final class AutoViews {
 
         /** The report's recolour: the shade keeps the volume (dark → black, mid → the colour, light → white). */
         private static int shadeOf(int c, float l, int alpha) {
-            int r = (c >> 16) & 0xFF;
-            int g = (c >> 8) & 0xFF;
-            int b = c & 0xFF;
-            // matte satin, as the black model (owner, 1.1.719 — the wet gloss looked painted on): the colour deepens
-            // softly toward the shade (×0.30 at the darkest), full at mid, a broad faint sheen on the light (≤ 26 %)
-            float k = 0.30f + 1.40f * Math.min(l, 0.5f);
-            float w = l > 0.5f ? 0.26f * (float) Math.pow((l - 0.5f) / 0.5f, 1.4) : 0f;
-            r = (int) (r * k * (1 - w) + 255 * w);
-            g = (int) (g * k * (1 - w) + 255 * w);
-            b = (int) (b * k * (1 - w) + 255 * w);
-            return (alpha << 24) | (r << 16) | (g << 8) | b;
+            // the owner's own zone colour from the figure tuner (1.1.720 — bodytech/FigureMaterial)
+            return com.isaigu.gymapp.bodytech.FigureMaterial.shade(c, l, alpha);
         }
 
         /**
@@ -845,8 +840,15 @@ public final class AutoViews {
             target.setPixels(px, 0, target.getWidth(), 0, 0, target.getWidth(), target.getHeight());
         }
 
+        /** The material's version the figures were made with (Settings → "Вид на фигурите", 1.1.720). */
+        private int matVer = com.isaigu.gymapp.bodytech.FigureMaterial.version();
+
         @Override
         protected void onDraw(Canvas c) {
+            if (matVer != com.isaigu.gymapp.bodytech.FigureMaterial.version()) {
+                matVer = com.isaigu.gymapp.bodytech.FigureMaterial.version();
+                relook();
+            }
             long now = android.os.SystemClock.uptimeMillis();
             boolean fading = false;
             for (int k = 0; k < Z; k++) {

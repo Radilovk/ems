@@ -580,3 +580,8 @@ Owner's photo of the tablet: the zones were a flat pink sticker with torn edges.
 - 1.1.714: `mask_zones` no longer closes each zone (that rule was for the old hand-drawn masks' fibre strokes; on
   the owner's solid areas it joined the two pectorals over the sternum's gap) and the seams are not filled when
   the mask is made. Band 5.9.58 / 84.
+- 1.1.715 (owner's NEW figures, anatomically refined): `<sex>.png` = the owner's new full figure (woman: PNG
+  with alpha 1792×2240; man: the chat turned it into a JPEG on black, its outline taken from the black ground),
+  scaled to 1392 px tall on the 1536×1404 canvas, blurred before the shrink; `<sex>_mask.png` = its coloured
+  areas, each piece named by the old zone it lands on (old view fitted onto the new one by their boxes).
+  Band 5.9.59 / 85.
